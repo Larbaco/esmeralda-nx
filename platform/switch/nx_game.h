@@ -17,6 +17,9 @@
  * host could not start (the reason is in boot.log). */
 int nx_game_start(int *argc, char ***argv);
 
+/* A replay's output folder by default: replay/ in the run's log folder. */
+const char *nx_game_replay_dir(void);
+
 /* Shows why the game cannot run on screen (the system error applet) and
  * in boot.log, then closes the host. */
 void nx_game_fail(const char *reason);

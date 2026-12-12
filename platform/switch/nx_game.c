@@ -122,6 +122,14 @@ int nx_game_start(int *argc, char ***argv)
     return 0;
 }
 
+const char *nx_game_replay_dir(void)
+{
+    static char path[160];
+
+    (void)snprintf(path, sizeof path, "%s/replay", nx_host_run_dir());
+    return path;
+}
+
 void nx_game_fail(const char *reason)
 {
     ErrorApplicationConfig error;
