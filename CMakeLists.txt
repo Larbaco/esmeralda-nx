@@ -91,6 +91,7 @@ set(GAME_POINTER_ERRORS
   -Werror=int-to-pointer-cast
   -Werror=int-conversion)
 
+set(PRET_LAUNCHER ${PRET_TOOL_ENV} "${CMAKE_SOURCE_DIR}/tools/pretcc" "${PRET_DIR}")
 add_library(pret_game OBJECT ${PRET_C_SOURCES})
 add_dependencies(pret_game pret_assets)
 target_compile_definitions(pret_game PRIVATE ${GAME_DEFINES})
@@ -103,7 +104,7 @@ target_compile_options(pret_game PRIVATE
   -Wno-trigraphs)
 set_target_properties(pret_game PROPERTIES
   POSITION_INDEPENDENT_CODE ON
-  C_COMPILER_LAUNCHER "${PRET_TOOL_ENV};${CMAKE_SOURCE_DIR}/tools/pretcc;${PRET_DIR}")
+  C_COMPILER_LAUNCHER "${PRET_LAUNCHER}")
 
 # ---------------------------------------------------------------------------
 # Game data: pret's data/*.s and mid2agb songs, assembled for the host with
