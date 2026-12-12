@@ -1,0 +1,29 @@
+log: run dir sdmc:/switch/esmeralda-nx/logs/20261212-214824 (ok), writer thread rc=0x0
+[     3.601] boot: esmeralda-nx, applet type 0, docked, loader 'none', memory 3285 MiB
+[     3.663] crash: handler installed, module_base=0x8500000 text_size=0x761000 report=/switch/esmeralda-nx/logs/20261212-214824/crash.txt
+[     6.155] video: docked, window 1920x1080, renderer opengles2, vsync off, filter sharp
+[     6.380] audio: audren 48000 Hz stereo, 4 wavebufs x 512 frames, queue cap 3072, prime 1024
+[     6.429] game: rev 3ec50408e9-dirty
+[     6.440] game: 8 option(s) from sdmc:/switch/esmeralda-nx/args.txt, first: --frames
+[     7.735] video: game frame 240x160
+[     7.764] video: output 1920x1080, scale 6.750, filter sharp
+[     8.481] pace: 2083.7 ms behind at frame 0, resync
+[     9.025] pace: 494.2 ms behind at frame 3, resync
+[    30.273] pace: 319.8 ms behind at frame 1253, resync
+[    31.541] pace: 95.5 ms behind at frame 1323, resync
+[    31.758] pace: 200.9 ms behind at frame 1324, resync
+[    31.962] pace: 170.2 ms behind at frame 1326, resync
+[    32.197] pace: 201.3 ms behind at frame 1328, resync
+[    34.352] pace: 79.4 ms behind at frame 1452, resync
+[    45.168] ff: on (x3) at frame 2099
+[    65.170] ff: off at frame 5683
+[    70.483] exit: begin at frame 6000; 64.097 s, mean 93.608 fps, 8 resync(s); audio 9 underrun(s), 1930428 frame(s) dropped, 2887006 played (45040.9 Hz)
+[    70.483] heap probe (before cleanup): borrowed 0x20001c000 +0x9000 perm=0 attr=0x1
+[    70.483] heap probe (before cleanup): borrowed 0x2082ab000 +0x6000 perm=3 attr=0x1
+[    70.483] heap probe (before cleanup): borrowed 0x2082b8000 +0x9000 perm=0 attr=0x1
+[    70.484] heap probe (before cleanup): 137 region(s) in 0x200000000 +3244 MiB, 3 borrowed (a thread stack not threadClosed; hbl fails 0xD401 on it)
+[    70.500] exit: thread audio joined (rc=0x0) and closed (rc=0x0); voice restarts 0
+[    70.651] exit: SDL video closed
+exit: thread log-writer joined (rc=0x0) and closed (rc=0x0)
+[    70.654] heap probe (final): 1 region(s) in 0x200000000 +3244 MiB, 0 borrowed (a thread stack not threadClosed; hbl fails 0xD401 on it)
+[    70.655] exit: done in 172.2 ms, returning to the loader
