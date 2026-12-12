@@ -1,0 +1,36 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 18:49:04 -0300
+Subject: [PATCH] native: battle transitions' last V-Blank after their data is
+ freed
+
+IsBattleTransitionDone frees sTransitionData, but the transition's own
+V-Blank callback (VBlankCB_Slice, the wild battle transition against a
+weaker Pokemon in grass) stays installed until the battle's CB2 replaces it
+a frame later, and reads the freed data. The GBA reads its BIOS through
+NULL there, on a black screen; natively it is a segfault at the start of
+every such wild battle. Natively that last frame runs
+VBlankCB_BattleTransition, the part every transition callback shares.
+---
+ src/battle_transition.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/src/battle_transition.c b/src/battle_transition.c
+index d060ab565..71ae07fc3 100644
+--- a/src/battle_transition.c
++++ b/src/battle_transition.c
+@@ -1044,6 +1044,14 @@ bool8 IsBattleTransitionDone(void)
+     if (gTasks[taskId].tTransitionDone)
+     {
+         DestroyTask(taskId);
++#ifdef PLATFORM_NATIVE
++        // The transition's V-Blank callback (VBlankCB_Slice, ...) stays
++        // installed until the next screen's CB2 replaces it a frame later, and
++        // reads sTransitionData, freed here: the GBA reads its BIOS through
++        // NULL on a black screen. Natively that frame runs the part every
++        // transition callback shares.
++        SetVBlankCallback(VBlankCB_BattleTransition);
++#endif
+         FREE_AND_SET_NULL(sTransitionData);
+         return TRUE;
+     }
