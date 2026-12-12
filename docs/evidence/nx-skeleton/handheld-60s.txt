@@ -1,0 +1,15 @@
+# tools/ryu-run.sh --flags frames=3800 ev-handheld 150 sleep:1
+# host load average before the run: 3.34
+label: ev-handheld  mode: handheld  flags: frames=3800
+nro: ~/Jogos/esmeralda-nx-wt/nx/build/nx-skeleton/esmeralda-nx-skeleton.nro (5817addb83c8)
+guest run: 20261212-205328 (before: 20261212-205148)
+host cpu: mean 21% busy, 0.0 s at >=95%, cpu pressure avg10 max 3.6% (16 cpus)
+~/.cache/esmeralda-nx/ryu-evidence/ev-handheld/guest-logs/frames.csv: rows 120..3799 (warmup 120 skipped)
+GBA frame 16.7427 ms = 59.7275 fps
+1x: 3680 frames over 61.61 s, 59.728 fps
+  dt ms   p50 16.742  p95 16.800  p99 17.352  max 29.593
+  work ms p50 2.190  p95 3.381  p99 5.552  max 22.246
+  draw ms p50 1.746  p95 2.660  p99 5.023  max 21.456  (3680 drawn)
+  frames over 16.74 ms: 1998  over 17.5 ms: 30  over 33 ms: 0
+audio: 0 underrun(s), 308 frame(s) dropped, consumed 47987 frames/s, queue now 2041
+PASS
