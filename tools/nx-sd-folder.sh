@@ -28,7 +28,9 @@ NRO sha1 $sha, revisao $(git -C "$ROOT" rev-parse --short=10 HEAD)
 
 Controles: A, B, L, R; + = Start; - = Select; direcional ou analogico
 esquerdo. Segurar ZR = avanco rapido (3x). HOME sai normalmente.
-Ainda nao salva: o salvamento (formato .sav do GBA) esta em andamento.
+Salvar pelo menu do jogo grava sd:/switch/esmeralda-nx/emerald.sav no
+formato .sav do GBA (abre no mGBA; um .sav do mGBA renomeado para
+emerald.sav continua aqui).
 Logs de cada execucao: sd:/switch/esmeralda-nx/logs/<data-hora>/
 (boot.log, frames.csv, stderr.log; crash.txt se travar).
 EOF
