@@ -1,0 +1,21 @@
+# tools/ryu-run.sh ev-ff 150 sleep:10 down:o sleep:20 up:o sleep:5 down:q sleep:2 up:q sleep:5 down:z down:Up sleep:1 up:z up:Up sleep:2 down:equal down:minus sleep:2 up:equal up:minus
+# host load average before the run: 3.69
+label: ev-ff  mode: handheld  flags: none
+nro: ~/Jogos/esmeralda-nx-wt/nx/build/nx-skeleton/esmeralda-nx-skeleton.nro (5817addb83c8)
+guest run: 20261212-205834 (before: 20261212-205602)
+host cpu: mean 18% busy, 0.0 s at >=95%, cpu pressure avg10 max 3.9% (16 cpus)
+~/.cache/esmeralda-nx/ryu-evidence/ev-ff/guest-logs/frames.csv: rows 120..5305 (warmup 120 skipped)
+GBA frame 16.7427 ms = 59.7275 fps
+1x: 1601 frames over 26.80 s, 59.749 fps
+  dt ms   p50 16.743  p95 16.807  p99 17.778  max 25.878
+  work ms p50 2.148  p95 3.131  p99 6.005  max 16.588
+  draw ms p50 1.699  p95 2.501  p99 5.087  max 16.108  (1601 drawn)
+  frames over 16.74 ms: 876  over 17.5 ms: 21  over 33 ms: 0
+FAIL: 1x p99 17.778 ms > 17.5
+fast-forward (ff_mult 3): 3585 frames over 20.01 s, 179.182 fps
+  dt ms   p50 5.578  p95 5.652  p99 6.085  max 17.001
+  work ms p50 0.496  p95 2.513  p99 3.482  max 16.999
+  draw ms p50 1.745  p95 2.480  p99 4.786  max 16.088  (1163 drawn)
+  frames over 16.74 ms: 1  over 17.5 ms: 0  over 33 ms: 0
+  3.00x GBA speed; drawn 1163 of 3585 frames
+audio: 1 underrun(s), 1920628 frame(s) dropped, consumed 45944 frames/s, queue now 579
