@@ -1,0 +1,53 @@
+# esmeralda-nx
+
+Pokémon Emerald (USA) compiled natively from the pret/pokeemerald
+decompilation: no emulator and no recompiler. pret's C and data run on our
+`platform/` layer, which stands in for the GBA hardware. Linux x86-64 today;
+a Switch NRO is the target (`PLAN.md`). The game runs only beside the owner's
+ROM (`CLAUDE.md` rule 1).
+
+## Build
+
+Needs gcc, CMake ≥ 3.20, Ninja, Python 3, libpng and zlib headers, and
+optionally SDL2 for a window (without it the build runs headless only).
+
+```bash
+git submodule update --init
+cmake -S . -B build/dev -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+  -DCMAKE_PREFIX_PATH=$HOME/.cache/emeraldrecomp/sdl2-2.32.10   # SDL2, optional
+ninja -C build/dev
+```
+
+The configure step copies the pinned `third_party/pokeemerald` to
+`build/dev/pret` and applies `patches/` (`docs/PATCHES.md`). The build runs
+pret's own rules for its tools and assets, compiles the 310 `src/*.c` with
+`-Werror=pointer-to-int-cast,int-to-pointer-cast,int-conversion`, assembles
+`data/*.s` and the songs with the native layout (`docs/DECISIONS.md` D1), and
+links `build/dev/esmeralda`, a position-independent executable. ccache is
+used when it is installed.
+
+## Run
+
+```bash
+export ESMERALDA_ROM="/path/to/Pokemon - Emerald Version (U).gba"   # sha1 f3ae0881…
+build/dev/esmeralda                       # window: arrows, Z = A, X = B,
+                                          # Enter = Start, Backspace = Select, A/S = L/R
+build/dev/esmeralda --headless --frames 1200 --press START@600 --screenshot title.png
+```
+
+`--help` lists the options: `--shot N:PATH` writes frame N as PNG, `--press
+KEYS@N[:H]` holds keys (`START`, `A+B`) from frame N for H frames, `--dump
+N:PATH` writes palette RAM, VRAM, OAM and I/O after frame N, `--save PATH`
+names the 128 KiB flash save (raw GBA layout, as mGBA writes it).
+
+`tools/evidence/p1.sh` regenerates `docs/evidence/p1/`. `tools/oracle/`
+builds an mGBA frame dumper with the same options; `tools/oracle/README.md`
+says how to compare.
+
+## Status
+
+Boots through the copyright screen, the intro and the title screen to the
+main menu and Professor Birch's new-game speech, pixel-identical to mGBA on
+the checked frames (`tools/oracle/README.md`). Saving is disabled until the
+save converter lands (`patches/0005`, `platform/save_seam.c`); there is no
+sound output yet.

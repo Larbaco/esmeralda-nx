@@ -10,13 +10,13 @@ the platform's DMA unit. include/platform/native.h is everything the game
 needs from the platform layer, including the slot-relative pointer reader
 (D1) and the 32-bit pointer packing for task data.
 ---
- include/gba/defines.h      | 33 ++++++++++++++++++++
+ include/gba/defines.h      | 33 +++++++++++++++++++
  include/gba/io_reg.h       |  5 +++
  include/gba/m4a_internal.h |  6 ++++
- include/gba/macro.h        |  8 +++++
+ include/gba/macro.h        | 14 ++++++++
  include/global.h           | 15 +++++++++
- include/platform/native.h  | 64 ++++++++++++++++++++++++++++++++++++++
- 6 files changed, 131 insertions(+)
+ include/platform/native.h  | 65 ++++++++++++++++++++++++++++++++++++++
+ 6 files changed, 138 insertions(+)
  create mode 100644 include/platform/native.h
 
 diff --git a/include/gba/defines.h b/include/gba/defines.h
@@ -132,7 +132,7 @@ index 90e5e421a..f6094ada8 100644
  u32 umul3232H32(u32 multiplier, u32 multiplicand);
  void SoundMain(void);
 diff --git a/include/gba/macro.h b/include/gba/macro.h
-index 8566762fe..1c9586dea 100644
+index 8566762fe..146016e36 100644
 --- a/include/gba/macro.h
 +++ b/include/gba/macro.h
 @@ -54,6 +54,13 @@
@@ -157,6 +157,26 @@ index 8566762fe..1c9586dea 100644
  
  #if MODERN
  // NOTE: Assumes 16-bit DMAs.
+@@ -230,6 +238,11 @@
+ #define DmaClear16Defvars(dmaNum, dest, size) DmaClearDefvars(dmaNum, dest, size, 16)
+ #define DmaClear32Defvars(dmaNum, dest, size) DmaClearDefvars(dmaNum, dest, size, 32)
+ 
++#ifdef PLATFORM_NATIVE
++// Native: the platform's DMA unit runs armed channels itself, so a stop must
++// reach it, not just the register (platform/dma.c).
++#define DmaStop(dmaNum) PlatformDmaStop(dmaNum)
++#else
+ #define DmaStop(dmaNum)                                         \
+ {                                                               \
+     vu16 *dmaRegs = (vu16 *)REG_ADDR_DMA##dmaNum;               \
+@@ -237,6 +250,7 @@
+     dmaRegs[5] &= ~DMA_ENABLE;                                  \
+     dmaRegs[5];                                                 \
+ }
++#endif
+ 
+ #define IntrEnable(flags)                                       \
+ {                                                               \
 diff --git a/include/global.h b/include/global.h
 index bdfc426fb..e6d822928 100644
 --- a/include/global.h
@@ -199,10 +219,10 @@ index bdfc426fb..e6d822928 100644
  #define UNPACK(data, shift, mask) ( ((data) & (mask)) >> (shift) )
 diff --git a/include/platform/native.h b/include/platform/native.h
 new file mode 100644
-index 000000000..a9b3b1d3d
+index 000000000..3c47a5008
 --- /dev/null
 +++ b/include/platform/native.h
-@@ -0,0 +1,64 @@
+@@ -0,0 +1,65 @@
 +#ifndef GUARD_PLATFORM_NATIVE_H
 +#define GUARD_PLATFORM_NATIVE_H
 +
@@ -228,8 +248,9 @@ index 000000000..a9b3b1d3d
 +extern unsigned short gPlatformIntrCheck;
 +extern void *gPlatformIntrVector;
 +
-+// DMA channel start: the game's DmaSet (gba/macro.h).
++// DMA channel start and stop: the game's DmaSet and DmaStop (gba/macro.h).
 +void PlatformDmaSet(int channel, const void *src, void *dest, unsigned int control);
++void PlatformDmaStop(int channel);
 +
 +// D1 (esmeralda-nx docs/DECISIONS.md): a pointer inside bytecode (event,
 +// battle, AI, anim and song scripts) is stored in 4 bytes as the offset of

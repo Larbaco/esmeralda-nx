@@ -1,6 +1,10 @@
 /*
  * ppu_obj.c: the LCD controller's OBJ (sprite) unit.
  *
+ * Copied from uehlbran/pokeemerald-expansion-native (MIT, scoped;
+ * THIRD_PARTY.md) and adapted for esmeralda-nx: the OBJ cycle budget follows
+ * mGBA where GBATEK is silent (below).
+ *
  * Stands in for the GBA's OBJ engine, GBATEK "LCD OBJ - Overview", "LCD OBJ -
  * OAM Attributes", "LCD OBJ - OAM Rotation/Scaling Parameters" and "LCD OBJ -
  * VRAM Character (Tile) Mapping" (https://problemkaputt.de/gbatek.htm#lcdobjoverview
@@ -22,13 +26,14 @@
  * width, a rotation/scaling OBJ 10 + 2 x its area width (doubled for double
  * size). Choices where GBATEK is silent or mGBA differs:
  *   - only OBJs covering the line cost (GBATEK leaves vertically off-screen
- *     OBJs open; mGBA agrees); OBJs horizontally off screen still cost
- *     (GBATEK's caution; mGBA does not charge them);
+ *     OBJs open; mGBA agrees); esmeralda-nx: OBJs wholly off screen
+ *     horizontally cost nothing either, as in mGBA, the oracle (uehlbran
+ *     charged them, after GBATEK's caution);
  *   - disabled OBJs and the prohibited shape and mode cost nothing;
- *   - the OBJ the budget runs out in is drawn only for the columns of its
- *     area, from the left, that the remaining cycles pay for (after the
- *     10-cycle setup for rotation/scaling); later OBJs are not drawn (mGBA
- *     draws it whole and leaves partial drawing as a TODO);
+ *   - esmeralda-nx: the OBJ the budget runs out in is drawn whole, as in
+ *     mGBA (uehlbran drew only the columns the remaining cycles paid for);
+ *     later OBJs are not drawn. The intro's water ripples (frames 587-605)
+ *     match mGBA only this way;
  *   - the OAM fetch time GBATEK's formula omits is not modelled.
  *
  * OTHER INTERPRETATIONS. Y: an OBJ whose area would cross line 255 starts at
@@ -193,15 +198,6 @@ static int32_t cycle_cost(const struct obj *obj)
     return obj->affine ? AFFINE_SETUP_CYCLES + AFFINE_CYCLES_PER_DOT * obj->area_width : obj->area_width;
 }
 
-/* Columns of obj's area that `cycles` pay for, at most all of them. */
-static int32_t affordable_columns(const struct obj *obj, int32_t cycles)
-{
-    const int32_t columns = obj->affine ? (cycles - AFFINE_SETUP_CYCLES) / AFFINE_CYCLES_PER_DOT : cycles;
-    if (columns < 0)
-        return 0;
-    return columns < obj->area_width ? columns : obj->area_width;
-}
-
 /* The OBJs on line, in OAM order, cut by the cycle budget. Returns how many. */
 static unsigned collect_line_objs(uint16_t dispcnt, uint16_t line, struct line_obj list[OAM_OBJ_COUNT])
 {
@@ -211,8 +207,11 @@ static unsigned collect_line_objs(uint16_t dispcnt, uint16_t line, struct line_o
         struct obj obj;
         if (!read_obj(index, &obj) || line < obj.y || line >= obj.y + obj.area_height)
             continue;
+        /* esmeralda-nx: as mGBA (see the file header). */
+        if (obj.x >= PPU_SCREEN_WIDTH || obj.x + obj.area_width <= 0)
+            continue;
         list[count].obj = obj;
-        list[count].columns = affordable_columns(&obj, cycles);
+        list[count].columns = obj.area_width;
         count++;
         cycles -= cycle_cost(&obj);
     }

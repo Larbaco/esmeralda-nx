@@ -16,3 +16,8 @@ void PlatformDmaSet(int channel, const void *src, void *dest, unsigned int contr
 {
     (void)dma_set((unsigned)channel, src, dest, control);
 }
+
+void PlatformDmaStop(int channel)
+{
+    dma_stop((unsigned)channel);
+}

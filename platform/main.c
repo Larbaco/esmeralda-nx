@@ -21,6 +21,7 @@
 #include "dma.h"
 #include "flash.h"
 #include "frame.h"
+#include "gba_memmap.h"
 #include "input.h"
 #include "interrupt.h"
 #include "png.h"
@@ -49,6 +50,13 @@ struct shot {
     const char *path;
 };
 
+/* A raw dump of the display memories, for comparisons with mGBA:
+ * palette RAM, VRAM, OAM and the I/O registers, in that order. */
+struct dump {
+    uint32_t frame;
+    const char *path;
+};
+
 struct press {
     uint32_t frame;
     uint32_t hold;
@@ -64,6 +72,8 @@ static struct {
     bool uncapped;
     struct shot shots[MAX_SHOTS];
     unsigned shot_count;
+    struct dump dumps[MAX_SHOTS];
+    unsigned dump_count;
     struct press presses[MAX_PRESSES];
     unsigned press_count;
 } options;
@@ -82,6 +92,7 @@ static void usage(FILE *out)
                   "  --frames N          stop after N frames\n"
                   "  --screenshot PATH   write the last frame as PNG when the run stops\n"
                   "  --shot N:PATH       write frame N as PNG (repeatable)\n"
+                  "  --dump N:PATH       after frame N, write palette RAM, VRAM, OAM and I/O raw (repeatable)\n"
                   "  --press KEYS@N[:H]  hold KEYS (e.g. START, A+B) from frame N for H frames (default %d)\n"
                   "  --headless          no window, no pacing\n"
                   "  --uncapped          no frame pacing in a window\n",
@@ -113,6 +124,35 @@ static bool parse_shot(char *text)
     options.shots[options.shot_count].path = colon + 1;
     options.shot_count++;
     return true;
+}
+
+static bool parse_dump(char *text)
+{
+    char *colon = strchr(text, ':');
+
+    if (colon == NULL || options.dump_count == MAX_SHOTS)
+        return false;
+    *colon = '\0';
+    if (!parse_u32(text, &options.dumps[options.dump_count].frame))
+        return false;
+    options.dumps[options.dump_count].path = colon + 1;
+    options.dump_count++;
+    return true;
+}
+
+static int write_dump(const char *path)
+{
+    FILE *f = fopen(path, "wb");
+    int ok = f != NULL && fwrite(gPlatformPltt, 1, GBA_PALETTE_RAM_SIZE, f) == GBA_PALETTE_RAM_SIZE
+          && fwrite(gPlatformVram, 1, GBA_VRAM_SIZE, f) == GBA_VRAM_SIZE
+          && fwrite(gPlatformOam, 1, GBA_OAM_SIZE, f) == GBA_OAM_SIZE
+          && fwrite(gPlatformIo, 1, GBA_IO_SIZE, f) == GBA_IO_SIZE;
+
+    if (f != NULL && fclose(f) != 0)
+        ok = 0;
+    if (!ok)
+        (void)fprintf(stderr, "esmeralda: could not write the dump %s\n", path);
+    return ok ? 0 : -1;
 }
 
 static bool parse_press(char *text)
@@ -179,6 +219,8 @@ static int parse_options(int argc, char **argv)
             ok = parse_u32(value, &options.frames);
         else if (strcmp(arg, "--shot") == 0)
             ok = parse_shot(value);
+        else if (strcmp(arg, "--dump") == 0)
+            ok = parse_dump(value);
         else if (strcmp(arg, "--press") == 0)
             ok = parse_press(value);
         else
@@ -247,6 +289,10 @@ static bool host_frame(uint32_t frame, const uint16_t *pixels)
     for (unsigned i = 0; i < options.shot_count; i++) {
         if (options.shots[i].frame == frame
             && png_write_bgr555(options.shots[i].path, pixels, FRAME_WIDTH, FRAME_HEIGHT) != 0)
+            stop(1);
+    }
+    for (unsigned i = 0; i < options.dump_count; i++) {
+        if (options.dumps[i].frame == frame && write_dump(options.dumps[i].path) != 0)
             stop(1);
     }
     if (!options.headless) {
