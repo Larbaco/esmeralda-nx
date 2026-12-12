@@ -161,7 +161,7 @@ int flash_init(const char *path)
 
 int flash_flush(void)
 {
-    char temp[HOST_FILE_PATH_SIZE];
+    char temp[HOST_FILE_PATH_SIZE + sizeof ".tmp"];
     int fd;
 
     if (!chip.dirty || chip.path[0] == '\0')
