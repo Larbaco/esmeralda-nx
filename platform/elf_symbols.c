@@ -36,7 +36,11 @@ static int read_at(int fd, void *out, size_t size, off_t offset)
     size_t done = 0;
 
     while (done < size) {
+#ifdef __SWITCH__ /* newlib on libnx has no pread */
+        ssize_t n = lseek(fd, offset + (off_t)done, SEEK_SET) < 0 ? -1 : read(fd, (char *)out + done, size - done);
+#else
         ssize_t n = pread(fd, (char *)out + done, size - done, offset + (off_t)done);
+#endif
         if (n <= 0)
             return -1;
         done += (size_t)n;

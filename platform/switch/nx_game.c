@@ -30,10 +30,12 @@ _Static_assert(NX_KEY_A == INPUT_A && NX_KEY_B == INPUT_B && NX_KEY_SELECT == IN
                "nx_host's key bits are KEYINPUT's");
 
 static bool s_started;
+static int s_width; /* video_init's: 240, or the wide view's 284 */
 static bool s_skipped; /* this frame's picture was not drawn (fast-forward) */
 
-int video_init(void)
+int video_init(unsigned width)
 {
+    s_width = (int)width;
     if (s_started)
         return 0;
     if (!nx_host_init("esmeralda-nx")) {
@@ -53,7 +55,7 @@ void video_shutdown(void)
 
 bool video_present(const uint16_t *pixels, uint16_t *held)
 {
-    nx_host_present(s_skipped ? NULL : pixels, FRAME_WIDTH, FRAME_HEIGHT);
+    nx_host_present(s_skipped ? NULL : pixels, s_width, FRAME_HEIGHT);
     s_skipped = !nx_host_picture_wanted();
     frame_skip_next_picture(s_skipped);
     *held = nx_host_poll_input().keys;
@@ -115,7 +117,7 @@ static void read_args(int *argc, char ***argv)
 
 int nx_game_start(int *argc, char ***argv)
 {
-    if (video_init() != 0)
+    if (video_init(0) != 0) /* main.c gives the width */
         return -1;
     nx_host_log("game: rev %s", NX_GIT_REV);
     read_args(argc, argv);

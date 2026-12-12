@@ -6,7 +6,8 @@ usage: tools/frame-stats.py [--warmup N] [--min-fps F] [--max-p99 MS] frames.csv
 The CSV comes from nx_host_present (platform/switch/nx_host.c): one row per
 game frame with frame, dt_ms (boundary to boundary), work_ms (boundary to the
 start of the pacing sleep), ff, ff_mult, drawn, draw_ms (upload + render +
-present, included in work_ms), audio columns, keys.
+present, included in work_ms), audio columns, keys, late_ms (the boundary
+minus its pacing deadline; absent in older logs).
 
 Rows split by pacing: 1x rows (ff=0, ff_mult=1) give the G2 numbers, ff=1 rows
 the G5 fast-forward rate. The first --warmup rows (default 120, 2 s) are left
@@ -49,6 +50,18 @@ def describe(name, rows):
         f"  frames over 16.74 ms: {sum(d > 16.74 for d in dts)}  over 17.5 ms: {sum(d > 17.5 for d in dts)}"
         f"  over 33 ms: {sum(d > 33.0 for d in dts)}",
     ]
+    if "late_ms" in rows[0]:
+        # late_ms: the frame boundary minus its deadline (nx_host.c). A frame
+        # over 17.5 ms whose own work fit in a frame was made long by a late
+        # wake from the pacing sleep (or by the previous frame's overrun).
+        lates = sorted(float(r["late_ms"]) for r in rows)
+        slow = [r for r in rows if float(r["dt_ms"]) > 17.5]
+        work_bound = sum(float(r["work_ms"]) > FRAME_MS for r in slow)
+        out += [
+            f"  late ms p50 {pct(lates, 50):.3f}  p95 {pct(lates, 95):.3f}  p99 {pct(lates, 99):.3f}"
+            f"  max {lates[-1]:.3f}",
+            f"  over 17.5 ms: {work_bound} with work over a frame, {len(slow) - work_bound} with work under",
+        ]
     return fps, pct(dts, 99), out
 
 
