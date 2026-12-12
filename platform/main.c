@@ -11,6 +11,11 @@
  */
 #include <errno.h>
 #include <setjmp.h>
+#include <signal.h>
+#include <unistd.h>
+#if defined(__linux__)
+#include <execinfo.h>
+#endif
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -77,6 +82,8 @@ static struct {
     struct press presses[MAX_PRESSES];
     unsigned press_count;
 } options;
+
+static void watchdog_kick(void);
 
 static jmp_buf exit_target;
 static jmp_buf reset_target;
@@ -286,6 +293,7 @@ static bool host_frame(uint32_t frame, const uint16_t *pixels)
 {
     uint16_t keys = scripted_keys(frame);
 
+    watchdog_kick();
     for (unsigned i = 0; i < options.shot_count; i++) {
         if (options.shots[i].frame == frame
             && png_write_bgr555(options.shots[i].path, pixels, FRAME_WIDTH, FRAME_HEIGHT) != 0)
@@ -313,6 +321,31 @@ static bool host_frame(uint32_t frame, const uint16_t *pixels)
         stop(0);
     }
     return true;
+}
+
+/* The frame watchdog. Natively game code takes no emulated time, so a loop
+ * that waits on hardware state without reaching VBlankIntrWait never ends.
+ * If no frame finishes for WATCHDOG_SECONDS, say so with a backtrace. */
+#define WATCHDOG_SECONDS 5u
+
+static void watchdog_fired(int signal_number)
+{
+    static const char message[] = "esmeralda: no frame for 5 s: game code is waiting on hardware state that "
+                                  "never changes natively (a busy wait). Backtrace:\n";
+    (void)signal_number;
+    (void)!write(STDERR_FILENO, message, sizeof message - 1);
+#if defined(__linux__)
+    {
+        void *frames[32];
+        backtrace_symbols_fd(frames, backtrace(frames, 32), STDERR_FILENO);
+    }
+#endif
+    _exit(4);
+}
+
+static void watchdog_kick(void)
+{
+    (void)alarm(WATCHDOG_SECONDS);
 }
 
 static int64_t host_clock(void)
@@ -352,6 +385,8 @@ int main(int argc, char **argv)
         return 1;
     if (start_machine() != 0)
         return 1;
+    (void)signal(SIGALRM, watchdog_fired);
+    watchdog_kick();
     if (setjmp(exit_target) != 0) {
         (void)flash_flush();
         video_shutdown();

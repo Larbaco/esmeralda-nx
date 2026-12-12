@@ -159,4 +159,4 @@ endif()
 set_target_properties(esmeralda PROPERTIES
   POSITION_INDEPENDENT_CODE ON
   RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
-target_link_options(esmeralda PRIVATE -pie -Wl,-z,noexecstack)
+target_link_options(esmeralda PRIVATE -pie -Wl,-z,noexecstack -rdynamic)

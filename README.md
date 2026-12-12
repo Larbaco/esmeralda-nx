@@ -48,6 +48,8 @@ says how to compare.
 
 Boots through the copyright screen, the intro and the title screen to the
 main menu and Professor Birch's new-game speech, pixel-identical to mGBA on
-the checked frames (`tools/oracle/README.md`). Saving is disabled until the
+the checked frames (`tools/oracle/README.md`), and plays a new game through
+the naming screen and the truck to Littleroot Town and the player's house
+(`docs/evidence/p1/`). Saving is disabled until the
 save converter lands (`patches/0005`, `platform/save_seam.c`); there is no
 sound output yet.

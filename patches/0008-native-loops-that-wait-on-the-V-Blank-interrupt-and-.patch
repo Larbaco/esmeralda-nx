@@ -1,0 +1,162 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 17:44:37 -0300
+Subject: [PATCH] native: loops that wait on the V-Blank interrupt, and the
+ naming screen's freed state
+
+Natively frames pass only inside VBlankIntrWait, so a loop that waits for
+something the V-Blank interrupt does (the DMA3 queue's drain) never ends:
+DoMapLoadLoop (a new game's first map) and the FreeTempTileDataBuffers
+loops of the diploma and Rayquaza scenes now wait there
+(SPIN_WAIT_FOR_VBLANK). The naming screen frees its state inside RunTasks
+while its sprite and V-Blank callbacks still read it that frame (the GBA
+reads its BIOS through NULL on a black screen); natively that frame skips
+them.
+---
+ include/global.h          |  1 +
+ include/platform/native.h |  6 ++++++
+ src/diploma.c             |  2 +-
+ src/naming_screen.c       | 12 ++++++++++++
+ src/overworld.c           | 13 +++++++++++++
+ src/rayquaza_scene.c      | 10 +++++-----
+ 6 files changed, 38 insertions(+), 6 deletions(-)
+
+diff --git a/include/global.h b/include/global.h
+index e6d822928..ee834fbe5 100644
+--- a/include/global.h
++++ b/include/global.h
+@@ -30,6 +30,7 @@
+ 
+ #ifndef PLATFORM_NATIVE
+ // See include/platform/native.h for the native versions.
++#define SPIN_WAIT_FOR_VBLANK()
+ #define ReadSlotPtr(slot) ((void *)T2_READ_32((const u8 *)(slot)))
+ #define PackPtr32(ptr) ((u32)(ptr))
+ #define UnpackPtr32(value) ((void *)(value))
+diff --git a/include/platform/native.h b/include/platform/native.h
+index 3c47a5008..9b520c67b 100644
+--- a/include/platform/native.h
++++ b/include/platform/native.h
+@@ -27,6 +27,12 @@ extern void *gPlatformIntrVector;
+ void PlatformDmaSet(int channel, const void *src, void *dest, unsigned int control);
+ void PlatformDmaStop(int channel);
+ 
++// The body of a loop that waits for something the V-Blank interrupt does
++// (the DMA3 queue's drain). On the GBA the interrupt arrives during the
++// loop; natively frames pass only inside VBlankIntrWait, so the loop waits
++// there.
++#define SPIN_WAIT_FOR_VBLANK() VBlankIntrWait()
++
+ // D1 (esmeralda-nx docs/DECISIONS.md): a pointer inside bytecode (event,
+ // battle, AI, anim and song scripts) is stored in 4 bytes as the offset of
+ // its target from the slot that holds it (`.4byte target - .` in the data).
+diff --git a/src/diploma.c b/src/diploma.c
+index 2f4cb4207..bf792c6e2 100644
+--- a/src/diploma.c
++++ b/src/diploma.c
+@@ -79,7 +79,7 @@ void CB2_ShowDiploma(void)
+     ResetTempTileDataBuffers();
+     DecompressAndCopyTileDataToVram(1, &sDiplomaTiles, 0, 0, 0);
+     while (FreeTempTileDataBuffersIfPossible())
+-        ;
++        SPIN_WAIT_FOR_VBLANK();
+     LZDecompressWram(sDiplomaTilemap, sDiplomaTilemapPtr);
+     CopyBgTilemapBufferToVram(1);
+     DisplayDiplomaText();
+diff --git a/src/naming_screen.c b/src/naming_screen.c
+index ca3be258b..100ba1930 100644
+--- a/src/naming_screen.c
++++ b/src/naming_screen.c
+@@ -2008,6 +2008,18 @@ static void PrintControls(void)
+ static void CB2_NamingScreen(void)
+ {
+     RunTasks();
++#ifdef PLATFORM_NATIVE
++    // MainState_Exit frees sNamingScreen inside RunTasks, and this frame's
++    // sprite callbacks and V-Blank callback would still read it. The GBA
++    // reads its BIOS through the NULL pointer and draws a screen that has
++    // already faded to black; natively the reads crash. Skip them: the next
++    // frame runs the return callback, which sets up its own screen.
++    if (sNamingScreen == NULL)
++    {
++        SetVBlankCallback(NULL);
++        return;
++    }
++#endif
+     AnimateSprites();
+     BuildOamBuffer();
+     UpdatePaletteFade();
+diff --git a/src/overworld.c b/src/overworld.c
+index 1d6b81c1f..7cec7df8a 100644
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -2065,7 +2065,20 @@ static bool32 ReturnToFieldLink(u8 *state)
+ 
+ static void DoMapLoadLoop(u8 *state)
+ {
++#ifdef PLATFORM_NATIVE
++    // A step that makes no progress waits for the DMA3 queue, which the
++    // V-Blank interrupt drains (SPIN_WAIT_FOR_VBLANK).
++    for (;;)
++    {
++        u8 before = *state;
++        if (LoadMapInStepsLocal(state, FALSE))
++            break;
++        if (*state == before)
++            SPIN_WAIT_FOR_VBLANK();
++    }
++#else
+     while (!LoadMapInStepsLocal(state, FALSE));
++#endif
+ }
+ 
+ static void ResetMirageTowerAndSaveBlockPtrs(void)
+diff --git a/src/rayquaza_scene.c b/src/rayquaza_scene.c
+index d97d46313..9e7eb92b3 100644
+--- a/src/rayquaza_scene.c
++++ b/src/rayquaza_scene.c
+@@ -1589,7 +1589,7 @@ static void LoadDuoFightSceneGfx(void)
+     ResetTempTileDataBuffers();
+     DecompressAndCopyTileDataToVram(0, gRaySceneDuoFight_Clouds_Gfx, 0, 0, 0);
+     while (FreeTempTileDataBuffersIfPossible())
+-        ;
++        SPIN_WAIT_FOR_VBLANK();
+     LZDecompressWram(gRaySceneDuoFight_Clouds2_Tilemap, sRayScene->tilemapBuffers[0]);
+     LZDecompressWram(gRaySceneDuoFight_Clouds1_Tilemap, sRayScene->tilemapBuffers[1]);
+     LZDecompressWram(gRaySceneDuoFight_Clouds3_Tilemap, sRayScene->tilemapBuffers[2]);
+@@ -2029,7 +2029,7 @@ static void LoadTakesFlightSceneGfx(void)
+     DecompressAndCopyTileDataToVram(1, gRaySceneTakesFlight_Bg_Gfx, 0, 0, 0);
+     DecompressAndCopyTileDataToVram(2, gRaySceneTakesFlight_Rayquaza_Gfx, 0, 0, 0);
+     while (FreeTempTileDataBuffersIfPossible())
+-        ;
++        SPIN_WAIT_FOR_VBLANK();
+     LZDecompressWram(gRaySceneDuoFight_Clouds2_Tilemap, sRayScene->tilemapBuffers[0]);
+     LZDecompressWram(gRaySceneTakesFlight_Bg_Tilemap, sRayScene->tilemapBuffers[1]);
+     LZDecompressWram(gRaySceneTakesFlight_Rayquaza_Tilemap, sRayScene->tilemapBuffers[2]);
+@@ -2232,7 +2232,7 @@ static void LoadDescendsSceneGfx(void)
+     DecompressAndCopyTileDataToVram(0, gRaySceneDescends_Light_Gfx, 0, 0, 0);
+     DecompressAndCopyTileDataToVram(1, gRaySceneDescends_Bg_Gfx, 0, 0, 0);
+     while (FreeTempTileDataBuffersIfPossible())
+-        ;
++        SPIN_WAIT_FOR_VBLANK();
+     LZDecompressWram(gRaySceneDescends_Light_Tilemap, sRayScene->tilemapBuffers[0]);
+     LZDecompressWram(gRaySceneDescends_Bg_Tilemap, sRayScene->tilemapBuffers[3]);
+     CpuFastFill16(0, sRayScene->tilemapBuffers[2], BG_SCREEN_SIZE);
+@@ -2483,7 +2483,7 @@ static void LoadChargesSceneGfx(void)
+     DecompressAndCopyTileDataToVram(2, gRaySceneCharges_Streaks_Gfx, 0, 0, 0);
+     DecompressAndCopyTileDataToVram(3, gRaySceneCharges_Bg_Gfx, 0, 0, 0);
+     while (FreeTempTileDataBuffersIfPossible())
+-        ;
++        SPIN_WAIT_FOR_VBLANK();
+     LZDecompressWram(gRaySceneCharges_Orbs_Tilemap, sRayScene->tilemapBuffers[0]);
+     LZDecompressWram(gRaySceneCharges_Rayquaza_Tilemap, sRayScene->tilemapBuffers[1]);
+     LZDecompressWram(gRaySceneCharges_Streaks_Tilemap, sRayScene->tilemapBuffers[2]);
+@@ -2668,7 +2668,7 @@ static void LoadChasesAwaySceneGfx(void)
+     DecompressAndCopyTileDataToVram(2, gRaySceneChasesAway_Ring_Gfx, 0, 0, 0);
+     DecompressAndCopyTileDataToVram(0, gRaySceneChasesAway_Light_Gfx, 0, 0, 0);
+     while (FreeTempTileDataBuffersIfPossible())
+-        ;
++        SPIN_WAIT_FOR_VBLANK();
+     LZDecompressWram(gRaySceneChasesAway_Bg_Tilemap, sRayScene->tilemapBuffers[1]);
+     LZDecompressWram(gRaySceneChasesAway_Light_Tilemap, sRayScene->tilemapBuffers[0]);
+     LZDecompressWram(gRaySceneChasesAway_Ring_Tilemap, sRayScene->tilemapBuffers[2]);

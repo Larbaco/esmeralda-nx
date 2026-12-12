@@ -23,10 +23,11 @@ tools/patch-workspace.sh --export     # work/pret commits -> patches/*.patch
 
 | Patch | What and why |
 |---|---|
-| 0001 GBA memory, registers and DMA as host objects | The GBA regions are host arrays and the address macros are `u8 *`, so integer use of an address does not compile; `DmaSet` passes host pointers to the platform DMA (DMASAD is 32 bits); `include/platform/native.h` is the game's whole view of the platform |
+| 0001 GBA memory, registers and DMA as host objects | The GBA regions are host arrays and the address macros are `u8 *`, so integer use of an address does not compile; `DmaSet` and `DmaStop` go to the platform DMA (DMASAD is 32 bits, and a stop must disarm the channel); `include/platform/native.h` is the game's whole view of the platform |
 | 0002 read bytecode pointers slot-relative | D1: every reader of a 4-byte pointer inside a script (event, battle, AI, anim, field effect, `trainerbattle`) goes through `ReadSlotPtr` |
 | 0003 64-bit clean game code | Every site the `-Werror` cast flags report, plus the masked and `(u32 *)&` sites they cannot see: split pointers in task/sprite data use `PackPtr32`, window tile data is pointer-sized, `struct Task` has room for the structs laid over `data[]` |
 | 0004 hardware-only code paths | m4a without ARM code or sound DMA, librfu without an adapter (its timer polls cannot end natively), no multiboot delay loop |
 | 0005 save seam | The flash keeps the GBA layout; save.c reads and writes it through GBA-layout images that the save converter fills (`include/platform/save_seam.h`) |
 | 0006 data layout | `slotptr` emits bytecode pointers slot-relative (operand kinds follow the C readers; `tools/asm/check_bytecode_operands.py` checks battle, battle AI and contest AI); C-read structs in the data (map events, songs, music players, voices, the special and command tables) get the native layout; `SPECIAL_*` are local constants (a PIE cannot take a 16-bit word from another object) |
 | 0007 frame boundary and busy waits | `WaitForVBlank` waits in `VBlankIntrWait`, where the native frame runs; no `IntrMain` copy; `SampleFreqSet` does not wait for a VCOUNT that never comes |
+| 0008 V-Blank waits and the naming screen | Loops that wait for the V-Blank interrupt's work (the DMA3 queue) wait in `VBlankIntrWait` (`SPIN_WAIT_FOR_VBLANK`): the new game's first map load, the diploma and Rayquaza scenes; the naming screen skips its sprite and V-Blank callbacks in the frame it frees their state (the GBA reads its BIOS through NULL there) |
