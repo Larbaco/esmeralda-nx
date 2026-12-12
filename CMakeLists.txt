@@ -143,6 +143,8 @@ find_package(SDL2 CONFIG QUIET)
 find_package(ZLIB REQUIRED)
 
 file(GLOB PLATFORM_SOURCES "${CMAKE_SOURCE_DIR}/platform/*.c" "${CMAKE_SOURCE_DIR}/platform/m4a/*.c")
+# The generated save converter (docs/SAVE_LAYOUT.md); its unit test is not linked.
+list(APPEND PLATFORM_SOURCES "${CMAKE_SOURCE_DIR}/platform/save_layout/save_layout_gen.c")
 list(FILTER PLATFORM_SOURCES EXCLUDE REGEX "/(video_sdl|video_none|audio|audio_none)\\.c$")
 if(SDL2_FOUND)
   list(APPEND PLATFORM_SOURCES "${CMAKE_SOURCE_DIR}/platform/video_sdl.c" "${CMAKE_SOURCE_DIR}/platform/audio.c")

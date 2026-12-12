@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 18:04:30 -0300
+Subject: [PATCH] native: RamScript CRC over the same 1000 bytes as the GBA
+
+CalculateRamScriptChecksum CRCs sizeof(struct RamScriptData), which is 1000
+bytes on the GBA (-mabi=apcs-gnu rounds it) and 999 natively. A Mystery Gift
+RAM script imported from a GBA save then fails its CRC and GetRamScript
+clears it. CRC the bytes from data to the end of struct RamScript instead:
+1000 on both, the same code on the GBA.
+---
+ src/script.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/src/script.c b/src/script.c
+index 2b44ec388..4f5b1ed66 100644
+--- a/src/script.c
++++ b/src/script.c
+@@ -382,7 +382,11 @@ void TryRunOnWarpIntoMapScript(void)
+ 
+ u32 CalculateRamScriptChecksum(void)
+ {
+-    return CalcCRC16WithTable((u8 *)(&gSaveBlock1Ptr->ramScript.data), sizeof(gSaveBlock1Ptr->ramScript.data));
++    // The bytes from data to the end of struct RamScript: 1000 on the GBA and
++    // natively, where sizeof(struct RamScriptData) is 1000 and 999. The save
++    // converter carries the GBA's padding byte, so a save's CRC holds both ways.
++    return CalcCRC16WithTable((u8 *)(&gSaveBlock1Ptr->ramScript.data),
++                              sizeof(struct RamScript) - offsetof(struct RamScript, data));
+ }
+ 
+ void ClearRamScript(void)

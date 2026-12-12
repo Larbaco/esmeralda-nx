@@ -61,11 +61,13 @@ Changed from the brief: the Enigma descriptions use raw32 instead of zero. Zero 
 The report lists every struct type whose own layout differs. Only two of them are checksummed:
 
 - `EnigmaBerry`: handled, see above.
-- `RamScriptData` (GBA 1000 bytes, native 999): `CalculateRamScriptChecksum` (src/script.c) CRCs `sizeof(ramScript.data)`. After import the CRC no longer matches, and `GetRamScript` then calls `ClearRamScript()`. That silently deletes a Mystery Gift RAM script. Proposed patch: CRC over `sizeof(struct RamScript) - offsetof(struct RamScript, data)`. That is 1000 on both, and the GBA's padding byte is carried into the native tail padding, which the converter already does.
+- `RamScriptData` (GBA 1000 bytes, native 999): `CalculateRamScriptChecksum` (src/script.c) CRCs `sizeof(ramScript.data)`. After import the CRC no longer matches, and `GetRamScript` then calls `ClearRamScript()`. That silently deletes a Mystery Gift RAM script. Patch 0010 CRCs over `sizeof(struct RamScript) - offsetof(struct RamScript, data)`. That is 1000 on both, and the GBA's padding byte is carried into the native tail padding, which the converter already does.
 
 `WonderNews`, `WonderCard`, `Apprentice`, `EmeraldBattleTowerRecord`, `RecordMixingGift`, `BoxPokemon` and the special-sector structs have identical layouts, so their checksums need nothing.
 
-## Hooking save.c (proposal for the platform patch series)
+## Hooking save.c
+
+Done as proposed below: patch 0005 and `platform/save_seam.c`. Two differences: the seam calls ToGba right after `CopyPartyAndObjectsToSave()` in save.c's writers instead of inside it, and the static asserts live in `save_seam.c`. `tools/check-saves.sh` checks the result against mGBA (`docs/evidence/g4/`).
 
 Use a GBA-layout shadow: one static `u8` buffer per slot root (`SAVE_LAYOUT_GBA_SIZE_*` bytes, 4-aligned for `CalculateChecksum`). save.c's sector table points at the shadow instead of the native blocks.
 

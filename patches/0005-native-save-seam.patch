@@ -9,18 +9,18 @@ the save converter fills them (SaveSeam_StructsToImages before writes and
 reads, SaveSeam_ImagesToStructs after reads). The save blocks move in
 8-byte steps natively, since SaveBlock1 holds pointers.
 ---
- include/platform/save_seam.h | 32 +++++++++++++++
+ include/platform/save_seam.h | 33 +++++++++++++++
  src/load_save.c              |  5 +++
  src/save.c                   | 79 ++++++++++++++++++++++++------------
- 3 files changed, 91 insertions(+), 25 deletions(-)
+ 3 files changed, 92 insertions(+), 25 deletions(-)
  create mode 100644 include/platform/save_seam.h
 
 diff --git a/include/platform/save_seam.h b/include/platform/save_seam.h
 new file mode 100644
-index 000000000..b67253c5a
+index 000000000..2943fee65
 --- /dev/null
 +++ b/include/platform/save_seam.h
-@@ -0,0 +1,32 @@
+@@ -0,0 +1,33 @@
 +#ifndef GUARD_PLATFORM_SAVE_SEAM_H
 +#define GUARD_PLATFORM_SAVE_SEAM_H
 +
@@ -39,9 +39,10 @@ index 000000000..b67253c5a
 +#define GBA_SAVEBLOCK1_SIZE      15752
 +#define GBA_POKEMON_STORAGE_SIZE 33744
 +
-+extern unsigned char gSaveSeamSaveBlock2[GBA_SAVEBLOCK2_SIZE];
-+extern unsigned char gSaveSeamSaveBlock1[GBA_SAVEBLOCK1_SIZE];
-+extern unsigned char gSaveSeamPokemonStorage[GBA_POKEMON_STORAGE_SIZE];
++// 4-aligned: save.c's CalculateChecksum reads them as u32 words.
++extern unsigned char gSaveSeamSaveBlock2[GBA_SAVEBLOCK2_SIZE] __attribute__((aligned(4)));
++extern unsigned char gSaveSeamSaveBlock1[GBA_SAVEBLOCK1_SIZE] __attribute__((aligned(4)));
++extern unsigned char gSaveSeamPokemonStorage[GBA_POKEMON_STORAGE_SIZE] __attribute__((aligned(4)));
 +
 +// gSaveBlock2Ptr, gSaveBlock1Ptr and gPokemonStoragePtr -> the images.
 +// save.c calls it before it writes a save slot, and before it reads one, so
