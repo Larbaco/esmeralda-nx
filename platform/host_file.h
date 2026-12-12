@@ -1,0 +1,34 @@
+/*
+ * host_file.h: the few file and clock calls the copied rtc modules need.
+ *
+ * esmeralda-nx's POSIX version of the interface of uehlbran's
+ * platform/host_file.h (MIT; THIRD_PARTY.md), cut to what rtc.c and
+ * rtc_offset_store.c call. Also used by the save file (save_file.c).
+ */
+#ifndef HOST_FILE_H
+#define HOST_FILE_H
+
+#include <fcntl.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <time.h>
+#include <unistd.h>
+
+#define HOST_FILE_PATH_SIZE 4096u
+
+/* open(2) with O_CLOEXEC added, mode 0644 for a new file; -1 on failure. */
+int host_file_open(const char *path, int flags);
+/* read(2), retried on EINTR. */
+ptrdiff_t host_file_read(int descriptor, void *buffer, size_t size);
+/* Writes all of bytes; 0, or -1 on failure. */
+int host_file_write_all(int descriptor, const void *bytes, size_t size);
+/* fsync(2); 0 or -1. */
+int host_file_sync(int descriptor);
+/* rename(2) over path; 0 or -1. */
+int host_file_replace(const char *from, const char *path);
+/* Syncs the directory holding path, so a rename is durable; 0 or -1. */
+int host_file_sync_directory_of(const char *path);
+/* localtime_r of seconds since the epoch; 0 or -1. */
+int host_file_local_time(int64_t seconds, struct tm *out);
+
+#endif /* HOST_FILE_H */

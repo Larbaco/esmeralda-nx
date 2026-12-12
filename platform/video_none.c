@@ -1,0 +1,27 @@
+/*
+ * video_none.c: video.h without SDL2; only --headless runs.
+ */
+#include <stdio.h>
+
+#include "video.h"
+
+int video_init(void)
+{
+    (void)fprintf(stderr, "video: built without SDL2; run with --headless\n");
+    return -1;
+}
+
+void video_shutdown(void)
+{
+}
+
+bool video_present(const uint16_t *pixels, uint16_t *held)
+{
+    (void)pixels;
+    *held = 0;
+    return true;
+}
+
+void video_pace(void)
+{
+}

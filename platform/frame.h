@@ -1,0 +1,38 @@
+/*
+ * frame.h: one frame of GBA hardware time, run at the game's frame boundary.
+ *
+ * The game calls VBlankIntrWait once per frame (main.c's WaitForVBlank);
+ * bios_control.c calls frame_run until the V-Blank handler has run. A frame
+ * runs lines 0-159 (each line's VCount match, the PPU drawing the line,
+ * H-Blank DMA and the H-Blank interrupt), the timers for a frame of cycles,
+ * V-Blank (DMA, interrupt, the game's VBlankIntr) and line 161, where game
+ * code runs. Then the host part: present or capture the picture, read the
+ * keys, store the save, pace. The order follows uehlbran's frame.c (MIT;
+ * THIRD_PARTY.md), which follows GBATEK "LCD Dimensions and Timings".
+ */
+#ifndef FRAME_H
+#define FRAME_H
+
+#include <stdbool.h>
+#include <stdint.h>
+
+#define FRAME_WIDTH 240
+#define FRAME_HEIGHT 160
+
+/* Called after each frame, with the frame's number (1 = the first frame)
+ * and its picture (BGR555, FRAME_WIDTH x FRAME_HEIGHT). It returns false to
+ * end the run. */
+typedef bool (*frame_host_hook)(uint32_t frame, const uint16_t *pixels);
+
+void frame_init(frame_host_hook host);
+
+/* What the hardware shows before the game's first instruction: VCOUNT in
+ * V-Blank, no keys held. */
+void frame_power_on(void);
+
+/* One frame (bios_control.c's frame hook). */
+void frame_run(void);
+
+uint32_t frame_count(void);
+
+#endif /* FRAME_H */

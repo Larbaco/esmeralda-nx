@@ -1,0 +1,324 @@
+/*
+ * main.c: power-on for the native build.
+ *
+ * Checks the owner's ROM (CLAUDE.md rule 1: the game runs only beside the
+ * USA ROM whose SHA-1 pret's build matches; the ROM is read and hashed,
+ * never used: the game's code and data come from pret), starts the
+ * hardware modules, and enters pret's AgbMain, which never returns. The
+ * frames run inside the game's VBlankIntrWait (bios_control.c, frame.c);
+ * after each one, host_frame here captures screenshots, applies scripted
+ * key presses, stores the save and decides when the run ends.
+ */
+#include <errno.h>
+#include <setjmp.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
+#include "bios.h"
+#include "dma.h"
+#include "flash.h"
+#include "frame.h"
+#include "input.h"
+#include "interrupt.h"
+#include "png.h"
+#include "ppu.h"
+#include "rtc.h"
+#include "sha1.h"
+#include "timer.h"
+#include "transfer_bounds.h"
+#include "video.h"
+
+/* pret's rom.sha1: Pokemon - Emerald Version (USA), BPEE revision 0. */
+static const char kRomSha1[] = "f3ae088181bf583e55daf962a92bb46f4f1d07b7";
+#define ROM_SIZE (16u * 1024u * 1024u)
+
+/* pret src/main.c */
+extern void AgbMain(void);
+extern void (*gIntrTable[])(void);
+#define INTR_COUNT 14
+
+#define MAX_SHOTS 64
+#define MAX_PRESSES 256
+#define DEFAULT_HOLD 6
+
+struct shot {
+    uint32_t frame;
+    const char *path;
+};
+
+struct press {
+    uint32_t frame;
+    uint32_t hold;
+    uint16_t keys;
+};
+
+static struct {
+    const char *rom_path;
+    const char *save_path;
+    const char *screenshot_path;
+    uint32_t frames;
+    bool headless;
+    bool uncapped;
+    struct shot shots[MAX_SHOTS];
+    unsigned shot_count;
+    struct press presses[MAX_PRESSES];
+    unsigned press_count;
+} options;
+
+static jmp_buf exit_target;
+static jmp_buf reset_target;
+static int exit_status;
+
+static void usage(FILE *out)
+{
+    (void)fprintf(out,
+                  "usage: esmeralda [options]\n"
+                  "  --rom PATH          the owner's Pokemon Emerald (USA) ROM, checked by SHA-1\n"
+                  "                      (default: $ESMERALDA_ROM, else ./emerald.gba)\n"
+                  "  --save PATH         the 128 KiB flash save (default: ./emerald.sav)\n"
+                  "  --frames N          stop after N frames\n"
+                  "  --screenshot PATH   write the last frame as PNG when the run stops\n"
+                  "  --shot N:PATH       write frame N as PNG (repeatable)\n"
+                  "  --press KEYS@N[:H]  hold KEYS (e.g. START, A+B) from frame N for H frames (default %d)\n"
+                  "  --headless          no window, no pacing\n"
+                  "  --uncapped          no frame pacing in a window\n",
+                  DEFAULT_HOLD);
+}
+
+static bool parse_u32(const char *text, uint32_t *out)
+{
+    char *end;
+    unsigned long value;
+
+    errno = 0;
+    value = strtoul(text, &end, 10);
+    if (errno != 0 || end == text || *end != '\0' || value > UINT32_MAX)
+        return false;
+    *out = (uint32_t)value;
+    return true;
+}
+
+static bool parse_shot(char *text)
+{
+    char *colon = strchr(text, ':');
+
+    if (colon == NULL || options.shot_count == MAX_SHOTS)
+        return false;
+    *colon = '\0';
+    if (!parse_u32(text, &options.shots[options.shot_count].frame))
+        return false;
+    options.shots[options.shot_count].path = colon + 1;
+    options.shot_count++;
+    return true;
+}
+
+static bool parse_press(char *text)
+{
+    struct press press = {.hold = DEFAULT_HOLD};
+    char *at = strchr(text, '@'), *colon, *name;
+
+    if (at == NULL || options.press_count == MAX_PRESSES)
+        return false;
+    *at = '\0';
+    colon = strchr(at + 1, ':');
+    if (colon != NULL) {
+        *colon = '\0';
+        if (!parse_u32(colon + 1, &press.hold))
+            return false;
+    }
+    if (!parse_u32(at + 1, &press.frame))
+        return false;
+    for (name = strtok(text, "+"); name != NULL; name = strtok(NULL, "+")) {
+        uint16_t key = input_key_from_name(name);
+        if (key == 0)
+            return false;
+        press.keys |= key;
+    }
+    options.presses[options.press_count++] = press;
+    return true;
+}
+
+static int parse_options(int argc, char **argv)
+{
+    options.rom_path = getenv("ESMERALDA_ROM");
+    if (options.rom_path == NULL)
+        options.rom_path = "emerald.gba";
+    options.save_path = "emerald.sav";
+    for (int i = 1; i < argc; i++) {
+        const char *arg = argv[i];
+        char *value = i + 1 < argc ? argv[i + 1] : NULL;
+        bool ok = true;
+
+        if (strcmp(arg, "--headless") == 0) {
+            options.headless = true;
+            continue;
+        }
+        if (strcmp(arg, "--uncapped") == 0) {
+            options.uncapped = true;
+            continue;
+        }
+        if (strcmp(arg, "--help") == 0) {
+            usage(stdout);
+            exit(0);
+        }
+        if (value == NULL) {
+            usage(stderr);
+            return -1;
+        }
+        i++;
+        if (strcmp(arg, "--rom") == 0)
+            options.rom_path = value;
+        else if (strcmp(arg, "--save") == 0)
+            options.save_path = value;
+        else if (strcmp(arg, "--screenshot") == 0)
+            options.screenshot_path = value;
+        else if (strcmp(arg, "--frames") == 0)
+            ok = parse_u32(value, &options.frames);
+        else if (strcmp(arg, "--shot") == 0)
+            ok = parse_shot(value);
+        else if (strcmp(arg, "--press") == 0)
+            ok = parse_press(value);
+        else
+            ok = false;
+        if (!ok) {
+            (void)fprintf(stderr, "esmeralda: bad option %s %s\n", arg, value);
+            usage(stderr);
+            return -1;
+        }
+    }
+    return 0;
+}
+
+/* The ROM gate: the file must be the USA ROM pret's build reproduces. */
+static int check_rom(const char *path)
+{
+    static unsigned char rom[ROM_SIZE + 1];
+    char hex[41];
+    uint8_t digest[20];
+    size_t size;
+    FILE *f = fopen(path, "rb");
+
+    if (f == NULL) {
+        (void)fprintf(stderr, "esmeralda: cannot open the ROM %s (%s). This build runs only beside the owner's "
+                              "Pokemon Emerald (USA) ROM; give it with --rom or ESMERALDA_ROM.\n",
+                      path, strerror(errno));
+        return -1;
+    }
+    size = fread(rom, 1, sizeof rom, f);
+    (void)fclose(f);
+    sha1(rom, size, digest);
+    for (int i = 0; i < 20; i++)
+        (void)snprintf(hex + 2 * i, 3, "%02x", digest[i]);
+    if (size != ROM_SIZE || strcmp(hex, kRomSha1) != 0) {
+        (void)fprintf(stderr, "esmeralda: %s is not Pokemon Emerald (USA): sha1 %s, expected %s\n", path, hex,
+                      kRomSha1);
+        return -1;
+    }
+    return 0;
+}
+
+static uint16_t scripted_keys(uint32_t frame)
+{
+    uint16_t keys = 0;
+
+    for (unsigned i = 0; i < options.press_count; i++) {
+        const struct press *p = &options.presses[i];
+        if (frame >= p->frame && frame - p->frame < p->hold)
+            keys |= p->keys;
+    }
+    return keys;
+}
+
+static void stop(int status)
+{
+    exit_status = status;
+    longjmp(exit_target, 1);
+}
+
+/* After each frame (frame.h). The keys written now are what the game's
+ * next ReadKeys sees, so a press listed for frame N is read in frame N+1. */
+static bool host_frame(uint32_t frame, const uint16_t *pixels)
+{
+    uint16_t keys = scripted_keys(frame);
+
+    for (unsigned i = 0; i < options.shot_count; i++) {
+        if (options.shots[i].frame == frame
+            && png_write_bgr555(options.shots[i].path, pixels, FRAME_WIDTH, FRAME_HEIGHT) != 0)
+            stop(1);
+    }
+    if (!options.headless) {
+        uint16_t held;
+        if (!video_present(pixels, &held))
+            stop(0);
+        keys |= held;
+        if (!options.uncapped)
+            video_pace();
+    }
+    input_write_keyinput(keys);
+    if (flash_flush() != 0)
+        stop(1);
+    if (options.frames != 0 && frame >= options.frames) {
+        if (options.screenshot_path != NULL
+            && png_write_bgr555(options.screenshot_path, pixels, FRAME_WIDTH, FRAME_HEIGHT) != 0)
+            stop(1);
+        stop(0);
+    }
+    return true;
+}
+
+static int64_t host_clock(void)
+{
+    return (int64_t)time(NULL);
+}
+
+static int start_machine(void)
+{
+    char rtc_path[4096];
+
+    if (transfer_bounds_init() != 0 || interrupt_init((interrupt_handler const *)gIntrTable, INTR_COUNT) != 0
+        || dma_init(interrupt_raise) != 0 || timer_init(interrupt_raise) != 0 || ppu_init() != 0
+        || bios_init(frame_run) != 0) {
+        (void)fprintf(stderr, "esmeralda: a hardware module failed to start\n");
+        return -1;
+    }
+    if (flash_init(options.save_path) != 0)
+        return -1;
+    (void)snprintf(rtc_path, sizeof rtc_path, "%s.rtc", options.save_path);
+    if (rtc_init(host_clock, rtc_path) != 0) {
+        (void)fprintf(stderr, "esmeralda: the real-time clock failed to start\n");
+        return -1;
+    }
+    frame_init(host_frame);
+    frame_power_on();
+    return 0;
+}
+
+int main(int argc, char **argv)
+{
+    if (parse_options(argc, argv) != 0)
+        return 2;
+    if (check_rom(options.rom_path) != 0)
+        return 2;
+    if (!options.headless && video_init() != 0)
+        return 1;
+    if (start_machine() != 0)
+        return 1;
+    if (setjmp(exit_target) != 0) {
+        (void)flash_flush();
+        video_shutdown();
+        return exit_status;
+    }
+    if (setjmp(reset_target) != 0) {
+        /* SoftReset: the BIOS cleared the regions; the interrupt controller
+         * starts with no requests, as after power-on. */
+        (void)interrupt_init((interrupt_handler const *)gIntrTable, INTR_COUNT);
+        frame_power_on();
+    }
+    bios_set_reset_target(&reset_target);
+    AgbMain();
+    (void)fprintf(stderr, "esmeralda: AgbMain returned\n");
+    return 1;
+}

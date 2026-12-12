@@ -1,0 +1,3083 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 17:09:17 -0300
+Subject: [PATCH] native: data layout
+
+Bytecode pointer operands go through slotptr (asm/macros/asm.inc): natively
+the 4-byte offset of the target from the slot, 0 for NULL (D1). Which
+operands are pointers follows the C readers; tools/asm/check_bytecode_operands.py
+in esmeralda-nx checks the battle, battle AI and contest AI macros against
+their interpreters. Structs that C reads (map events, songs, music players,
+voices, the special and script command tables) get their native layout:
+8-byte pointers, padding and 8-byte alignment. SPECIAL_* constants are local
+to each file, since a PIE cannot take a 16-bit word from another object.
+---
+ asm/macros/asm.inc                 |  23 +++
+ asm/macros/battle_ai_script.inc    | 140 +++++++++---------
+ asm/macros/battle_anim_script.inc  |  20 +--
+ asm/macros/battle_script.inc       | 228 ++++++++++++++---------------
+ asm/macros/contest_ai_script.inc   | 200 ++++++++++++-------------
+ asm/macros/event.inc               | 140 +++++++++---------
+ asm/macros/field_effect_script.inc |  22 +--
+ asm/macros/m4a.inc                 |  16 ++
+ asm/macros/map.inc                 |  39 ++++-
+ asm/macros/music_voice.inc         |  58 +++++++-
+ data/script_cmd_table.inc          |  12 ++
+ data/specials.inc                  |  15 ++
+ sound/cry_tables.inc               |   8 +
+ sound/music_player_table.inc       |  12 ++
+ sound/song_table.inc               |   5 +-
+ 15 files changed, 552 insertions(+), 386 deletions(-)
+
+diff --git a/asm/macros/asm.inc b/asm/macros/asm.inc
+index 3f70145d3..dfa4fa80c 100644
+--- a/asm/macros/asm.inc
++++ b/asm/macros/asm.inc
+@@ -1,3 +1,26 @@
++	@ A pointer inside bytecode (a script operand). Natively (esmeralda-nx
++	@ D1) it is the 4-byte offset of the target from this slot, and 0 is
++	@ NULL; on the GBA it is the address.
++	.macro slotptr target:req
++	.ifdef PLATFORM_NATIVE
++	.ifc \target, NULL
++	.4byte 0
++	.else
++	.ifc \target, 0
++	.4byte 0
++	.else
++	.ifc \target, 0x0
++	.4byte 0
++	.else
++	.4byte (\target) - .
++	.endif
++	.endif
++	.endif
++	.else
++	.4byte \target
++	.endif
++	.endm
++
+ 	.macro inc x:req
+ 	.set \x, \x + 1
+ 	.endm
+diff --git a/asm/macros/battle_ai_script.inc b/asm/macros/battle_ai_script.inc
+index 78c8131f6..67708418c 100644
+--- a/asm/macros/battle_ai_script.inc
++++ b/asm/macros/battle_ai_script.inc
+@@ -1,25 +1,25 @@
+ 	.macro if_random_less_than param0:req, param1:req
+ 	.byte 0x0
+ 	.byte \param0
+-	.4byte \param1
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_random_greater_than param0:req, param1:req
+ 	.byte 0x1
+ 	.byte \param0
+-	.4byte \param1
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_random_equal param0:req, param1:req
+ 	.byte 0x2
+ 	.byte \param0
+-	.4byte \param1
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_random_not_equal param0:req, param1:req
+ 	.byte 0x3
+ 	.byte \param0
+-	.4byte \param1
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro score param0:req
+@@ -31,178 +31,178 @@
+ 	.byte 0x5
+ 	.byte \battler
+ 	.byte \param1
+-	.4byte \param2
++	slotptr \param2
+ 	.endm
+ 
+ 	.macro if_hp_more_than battler:req, param1:req, param2:req
+ 	.byte 0x6
+ 	.byte \battler
+ 	.byte \param1
+-	.4byte \param2
++	slotptr \param2
+ 	.endm
+ 
+ 	.macro if_hp_equal battler:req, param1:req, param2:req
+ 	.byte 0x7
+ 	.byte \battler
+ 	.byte \param1
+-	.4byte \param2
++	slotptr \param2
+ 	.endm
+ 
+ 	.macro if_hp_not_equal battler:req, param1:req, param2:req
+ 	.byte 0x8
+ 	.byte \battler
+ 	.byte \param1
+-	.4byte \param2
++	slotptr \param2
+ 	.endm
+ 
+ 	.macro if_status battler:req, status1:req, param2:req
+ 	.byte 0x9
+ 	.byte \battler
+ 	.4byte \status1
+-	.4byte \param2
++	slotptr \param2
+ 	.endm
+ 
+ 	.macro if_not_status battler:req, status1:req, param2:req
+ 	.byte 0xa
+ 	.byte \battler
+ 	.4byte \status1
+-	.4byte \param2
++	slotptr \param2
+ 	.endm
+ 
+ 	.macro if_status2 battler:req, status2:req, param2:req
+ 	.byte 0xb
+ 	.byte \battler
+ 	.4byte \status2
+-	.4byte \param2
++	slotptr \param2
+ 	.endm
+ 
+ 	.macro if_not_status2 battler:req, status2:req, param2:req
+ 	.byte 0xc
+ 	.byte \battler
+ 	.4byte \status2
+-	.4byte \param2
++	slotptr \param2
+ 	.endm
+ 
+ 	.macro if_status3 battler:req, status3:req, param2:req
+ 	.byte 0xd
+ 	.byte \battler
+ 	.4byte \status3
+-	.4byte \param2
++	slotptr \param2
+ 	.endm
+ 
+ 	.macro if_not_status3 battler:req, status3:req, param2:req
+ 	.byte 0xe
+ 	.byte \battler
+ 	.4byte \status3
+-	.4byte \param2
++	slotptr \param2
+ 	.endm
+ 
+ 	.macro if_side_affecting battler:req, sidestatus:req, param2:req
+ 	.byte 0xf
+ 	.byte \battler
+ 	.4byte \sidestatus
+-	.4byte \param2
++	slotptr \param2
+ 	.endm
+ 
+ 	.macro if_not_side_affecting battler:req, sidestatus:req, param2:req
+ 	.byte 0x10
+ 	.byte \battler
+ 	.4byte \sidestatus
+-	.4byte \param2
++	slotptr \param2
+ 	.endm
+ 
+ 	.macro if_less_than param0:req, param1:req
+ 	.byte 0x11
+ 	.byte \param0
+-	.4byte \param1
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_more_than param0:req, param1:req
+ 	.byte 0x12
+ 	.byte \param0
+-	.4byte \param1
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_equal param0:req, param1:req
+ 	.byte 0x13
+ 	.byte \param0
+-	.4byte \param1
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_not_equal param0:req, param1:req
+ 	.byte 0x14
+ 	.byte \param0
+-	.4byte \param1
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_less_than_ptr param0:req, param1:req
+ 	.byte 0x15
+-	.4byte \param0
+-	.4byte \param1
++	slotptr \param0
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_more_than_ptr param0:req, param1:req
+ 	.byte 0x16
+-	.4byte \param0
+-	.4byte \param1
++	slotptr \param0
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_equal_ptr param0:req, param1:req
+ 	.byte 0x17
+-	.4byte \param0
+-	.4byte \param1
++	slotptr \param0
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_not_equal_ptr param0:req, param1:req
+ 	.byte 0x18
+-	.4byte \param0
+-	.4byte \param1
++	slotptr \param0
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_move param0:req, param1:req
+ 	.byte 0x19
+ 	.2byte \param0
+-	.4byte \param1
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_not_move param0:req, param1:req
+ 	.byte 0x1a
+ 	.2byte \param0
+-	.4byte \param1
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_in_bytes param0:req, param1:req
+ 	.byte 0x1b
+-	.4byte \param0
+-	.4byte \param1
++	slotptr \param0
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_not_in_bytes param0:req, param1:req
+ 	.byte 0x1c
+-	.4byte \param0
+-	.4byte \param1
++	slotptr \param0
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_in_hwords param0:req, param1:req
+ 	.byte 0x1d
+-	.4byte \param0
+-	.4byte \param1
++	slotptr \param0
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_not_in_hwords param0:req, param1:req
+ 	.byte 0x1e
+-	.4byte \param0
+-	.4byte \param1
++	slotptr \param0
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_user_has_attacking_move param0:req
+ 	.byte 0x1f
+-	.4byte \param0
++	slotptr \param0
+ 	.endm
+ 
+ 	.macro if_user_has_no_attacking_moves param0:req
+ 	.byte 0x20
+-	.4byte \param0
++	slotptr \param0
+ 	.endm
+ 
+ 	.macro get_turn_count
+@@ -230,25 +230,25 @@
+ 	.macro if_equal_ param0:req, param1:req
+ 	.byte 0x26
+ 	.byte \param0
+-	.4byte \param1
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_not_equal_ param0:req, param1:req
+ 	.byte 0x27
+ 	.byte \param0
+-	.4byte \param1
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_user_goes param0:req, param1:req
+ 	.byte 0x28
+ 	.byte \param0
+-	.4byte \param1
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_user_doesnt_go param0:req, param1:req
+ 	.byte 0x29
+ 	.byte \param0
+-	.4byte \param1
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro nop_2A
+@@ -284,7 +284,7 @@
+ 	.macro if_type_effectiveness param0:req, param1:req
+ 	.byte 0x31
+ 	.byte \param0
+-	.4byte \param1
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro nop_32
+@@ -299,14 +299,14 @@
+ 	.byte 0x34
+ 	.byte \battler
+ 	.4byte \status1
+-	.4byte \param2
++	slotptr \param2
+ 	.endm
+ 
+ 	.macro if_status_not_in_party battler:req, status1:req, param2:req
+ 	.byte 0x35
+ 	.byte \battler
+ 	.4byte \status1
+-	.4byte \param2
++	slotptr \param2
+ 	.endm
+ 
+ 	.macro get_weather
+@@ -316,13 +316,13 @@
+ 	.macro if_effect param0:req, param1:req
+ 	.byte 0x37
+ 	.byte \param0
+-	.4byte \param1
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_not_effect param0:req, param1:req
+ 	.byte 0x38
+ 	.byte \param0
+-	.4byte \param1
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_stat_level_less_than battler:req, stat:req, param2:req, param3:req
+@@ -330,7 +330,7 @@
+ 	.byte \battler
+ 	.byte \stat
+ 	.byte \param2
+-	.4byte \param3
++	slotptr \param3
+ 	.endm
+ 
+ 	.macro if_stat_level_more_than battler:req, stat:req, param2:req, param3:req
+@@ -338,7 +338,7 @@
+ 	.byte \battler
+ 	.byte \stat
+ 	.byte \param2
+-	.4byte \param3
++	slotptr \param3
+ 	.endm
+ 
+ 	.macro if_stat_level_equal battler:req, stat:req, param2:req, param3:req
+@@ -346,7 +346,7 @@
+ 	.byte \battler
+ 	.byte \stat
+ 	.byte \param2
+-	.4byte \param3
++	slotptr \param3
+ 	.endm
+ 
+ 	.macro if_stat_level_not_equal battler:req, stat:req, param2:req, param3:req
+@@ -354,58 +354,58 @@
+ 	.byte \battler
+ 	.byte \stat
+ 	.byte \param2
+-	.4byte \param3
++	slotptr \param3
+ 	.endm
+ 
+ 	.macro if_can_faint param0:req
+ 	.byte 0x3d
+-	.4byte \param0
++	slotptr \param0
+ 	.endm
+ 
+ 	.macro if_cant_faint param0:req
+ 	.byte 0x3e
+-	.4byte \param0
++	slotptr \param0
+ 	.endm
+ 
+ 	.macro if_has_move battler:req, param1:req, param2:req
+ 	.byte 0x3f
+ 	.byte \battler
+ 	.2byte \param1
+-	.4byte \param2
++	slotptr \param2
+ 	.endm
+ 
+ 	.macro if_doesnt_have_move battler:req, param1:req, param2:req
+ 	.byte 0x40
+ 	.byte \battler
+ 	.2byte \param1
+-	.4byte \param2
++	slotptr \param2
+ 	.endm
+ 
+ 	.macro if_has_move_with_effect battler:req, param1:req, param2:req
+ 	.byte 0x41
+ 	.byte \battler
+ 	.byte \param1
+-	.4byte \param2
++	slotptr \param2
+ 	.endm
+ 
+ 	.macro if_doesnt_have_move_with_effect battler:req, param1:req, param2:req
+ 	.byte 0x42
+ 	.byte \battler
+ 	.byte \param1
+-	.4byte \param2
++	slotptr \param2
+ 	.endm
+ 
+ 	.macro if_any_move_disabled_or_encored battler:req, param1:req, param2:req
+ 	.byte 0x43
+ 	.byte \battler
+ 	.byte \param1
+-	.4byte \param2
++	slotptr \param2
+ 	.endm
+ 
+ 	.macro if_curr_move_disabled_or_encored param0:req, param1:req
+ 	.byte 0x44
+ 	.byte \param0
+-	.4byte \param1
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro flee
+@@ -414,7 +414,7 @@
+ 
+ 	.macro if_random_safari_flee param0:req
+ 	.byte 0x46
+-	.4byte \param0
++	slotptr \param0
+ 	.endm
+ 
+ 	.macro watch
+@@ -493,12 +493,12 @@
+ 
+ 	.macro call param0:req
+ 	.byte 0x58
+-	.4byte \param0
++	slotptr \param0
+ 	.endm
+ 
+ 	.macro goto param0:req
+ 	.byte 0x59
+-	.4byte \param0
++	slotptr \param0
+ 	.endm
+ 
+ 	.macro end
+@@ -508,22 +508,22 @@
+ 	.macro if_level_cond param0:req, param1:req
+ 	.byte 0x5b
+ 	.byte \param0
+-	.4byte \param1
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_target_taunted param0:req
+ 	.byte 0x5c
+-	.4byte \param0
++	slotptr \param0
+ 	.endm
+ 
+ 	.macro if_target_not_taunted param0:req
+ 	.byte 0x5d
+-	.4byte \param0
++	slotptr \param0
+ 	.endm
+ 
+ 	.macro if_target_is_ally param0:req
+ 	.byte 0x5e
+-	.4byte \param0
++	slotptr \param0
+ 	.endm
+ 
+ 	.macro is_of_type battler:req, type:req
+@@ -541,14 +541,14 @@
+ 	.macro if_flash_fired battler:req, param1:req
+ 	.byte 0x61
+ 	.byte \battler
+-	.4byte \param1
++	slotptr \param1
+ 	.endm
+ 
+ 	.macro if_holds_item battler:req, param1:req, param2:req
+ 	.byte 0x62
+ 	.byte \battler
+ 	.2byte \param1
+-	.4byte \param2
++	slotptr \param2
+ 	.endm
+ 
+ @ useful script macros
+diff --git a/asm/macros/battle_anim_script.inc b/asm/macros/battle_anim_script.inc
+index e9cf8fa0b..8cb1c4f5a 100644
+--- a/asm/macros/battle_anim_script.inc
++++ b/asm/macros/battle_anim_script.inc
+@@ -12,7 +12,7 @@
+ 
+ 	.macro createsprite template:req, anim_battler:req, subpriority_offset:req, argv:vararg
+ 	.byte 0x02
+-	.4byte \template
++	slotptr \template
+ 	.if \anim_battler == ANIM_TARGET
+ 	.byte ANIMSPRITE_IS_TARGET | (\subpriority_offset & 0x7F)
+ 	.else
+@@ -26,7 +26,7 @@
+ 
+ 	.macro createvisualtask addr:req, priority:req, argv:vararg
+ 	.byte 0x03
+-	.4byte \addr
++	slotptr \addr
+ 	.byte \priority
+ 	.byte (.Lcreatetask_\@_2 - .Lcreatetask_\@_1) / 2
+ .Lcreatetask_\@_1:
+@@ -81,7 +81,7 @@
+ 
+ 	.macro call ptr:req
+ 	.byte 0xe
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro return
+@@ -96,19 +96,19 @@
+ 
+ 	.macro choosetwoturnanim ptr1:req, ptr2:req
+ 	.byte 0x11
+-	.4byte \ptr1
+-	.4byte \ptr2
++	slotptr \ptr1
++	slotptr \ptr2
+ 	.endm
+ 
+ 	.macro jumpifmoveturn value:req, ptr:req
+ 	.byte 0x12
+ 	.byte \value
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro goto ptr:req
+ 	.byte 0x13
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro fadetobg bg:req
+@@ -175,7 +175,7 @@
+ 
+ 	.macro createsoundtask addr:req, argv:vararg
+ 	.byte 0x1F
+-	.4byte \addr
++	slotptr \addr
+ 	.byte (.Lcreatetask_1F_\@_2 - .Lcreatetask_1F_\@_1) / 2
+ .Lcreatetask_1F_\@_1:
+ 	.2byte \argv
+@@ -190,7 +190,7 @@
+ 	.byte 0x21
+ 	.byte \argId
+ 	.2byte \value
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro monbg_static battler:req
+@@ -205,7 +205,7 @@
+ 
+ 	.macro jumpifcontest ptr:req
+ 	.byte 0x24
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro fadetobgfromset bgOpponent:req, bgPlayer:req, bgContest:req
+diff --git a/asm/macros/battle_script.inc b/asm/macros/battle_script.inc
+index 5b82e7919..370c48de2 100644
+--- a/asm/macros/battle_script.inc
++++ b/asm/macros/battle_script.inc
+@@ -5,7 +5,7 @@
+ 
+ 	.macro accuracycheck failPtr:req, move:req
+ 	.byte B_SCR_OP_ACCURACYCHECK
+-	.4byte \failPtr
++	slotptr \failPtr
+ 	.2byte \move
+ 	.endm
+ 
+@@ -84,12 +84,12 @@
+ 
+ 	.macro printfromtable ptr:req
+ 	.byte B_SCR_OP_PRINTFROMTABLE
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro printselectionstringfromtable ptr:req
+ 	.byte B_SCR_OP_PRINTSELECTIONSTRINGFROMTABLE
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro seteffectwithchance
+@@ -113,14 +113,14 @@
+ 	.byte B_SCR_OP_TRYFAINTMON
+ 	.byte \battler
+ 	.byte FALSE
+-	.4byte NULL
++	slotptr NULL
+ 	.endm
+ 
+ 	.macro tryfaintmon_spikes battler:req, ptr:req
+ 	.byte B_SCR_OP_TRYFAINTMON
+ 	.byte \battler
+ 	.byte TRUE
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro dofaintanimation battler:req
+@@ -137,28 +137,28 @@
+ 	.byte B_SCR_OP_JUMPIFSTATUS
+ 	.byte \battler
+ 	.4byte \status1
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro jumpifstatus2 battler:req, status2:req, ptr:req
+ 	.byte B_SCR_OP_JUMPIFSTATUS2
+ 	.byte \battler
+ 	.4byte \status2
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro jumpifability battler:req, ability:req, ptr:req
+ 	.byte B_SCR_OP_JUMPIFABILITY
+ 	.byte \battler
+ 	.byte \ability
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro jumpifsideaffecting battler:req, sidestatus:req, ptr:req
+ 	.byte B_SCR_OP_JUMPIFSIDEAFFECTING
+ 	.byte \battler
+ 	.2byte \sidestatus
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro jumpifstat battler:req, ifflag:req, stat:req, value:req, ptr
+@@ -167,7 +167,7 @@
+ 	.byte \ifflag
+ 	.byte \stat
+ 	.byte \value
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro jumpifstatus3condition battler:req, status3:req, condition:req, ptr:req
+@@ -175,14 +175,14 @@
+ 	.byte \battler
+ 	.4byte \status3
+ 	.byte \condition
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro jumpiftype battler:req, type:req, ptr:req
+ 	.byte B_SCR_OP_JUMPIFTYPE
+ 	.byte \battler
+ 	.byte \type
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro getexp battler:req
+@@ -192,7 +192,7 @@
+ 
+ 	.macro checkteamslost ptr:req
+ 	.byte B_SCR_OP_CHECKTEAMSLOST
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro movevaluescleanup
+@@ -206,120 +206,120 @@
+ 
+ 	.macro decrementmultihit value:req
+ 	.byte B_SCR_OP_DECREMENTMULTIHIT
+-	.4byte \value
++	slotptr \value
+ 	.endm
+ 
+ 	.macro goto ptr:req
+ 	.byte B_SCR_OP_GOTO
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro jumpifbyte ifflag:req, val:req, byte:req, ptr:req
+ 	.byte B_SCR_OP_JUMPIFBYTE
+ 	.byte \ifflag
+-	.4byte \val
++	slotptr \val
+ 	.byte \byte
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro jumpifhalfword ifflag:req, val:req, hword:req, ptr:req
+ 	.byte B_SCR_OP_JUMPIFHALFWORD
+ 	.byte \ifflag
+-	.4byte \val
++	slotptr \val
+ 	.2byte \hword
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro jumpifword ifflag:req, val:req, word:req, ptr:req
+ 	.byte B_SCR_OP_JUMPIFWORD
+ 	.byte \ifflag
+-	.4byte \val
++	slotptr \val
+ 	.4byte \word
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro jumpifarrayequal val1:req, val2:req, size:req, ptr:req
+ 	.byte B_SCR_OP_JUMPIFARRAYEQUAL
+-	.4byte \val1
+-	.4byte \val2
++	slotptr \val1
++	slotptr \val2
+ 	.byte \size
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro jumpifarraynotequal val1:req, val2:req, size:req, ptr:req
+ 	.byte B_SCR_OP_JUMPIFARRAYNOTEQUAL
+-	.4byte \val1
+-	.4byte \val2
++	slotptr \val1
++	slotptr \val2
+ 	.byte \size
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro setbyte ptr:req, byte:req
+ 	.byte B_SCR_OP_SETBYTE
+-	.4byte \ptr
++	slotptr \ptr
+ 	.byte \byte
+ 	.endm
+ 
+ 	.macro addbyte ptr:req, byte:req
+ 	.byte B_SCR_OP_ADDBYTE
+-	.4byte \ptr
++	slotptr \ptr
+ 	.byte \byte
+ 	.endm
+ 
+ 	.macro subbyte ptr:req, byte:req
+ 	.byte B_SCR_OP_SUBBYTE
+-	.4byte \ptr
++	slotptr \ptr
+ 	.byte \byte
+ 	.endm
+ 
+ 	.macro copyarray dest:req, src:req, size:req
+ 	.byte B_SCR_OP_COPYARRAY
+-	.4byte \dest
+-	.4byte \src
++	slotptr \dest
++	slotptr \src
+ 	.byte \size
+ 	.endm
+ 
+ 	.macro copyarraywithindex dest:req, src:req, index:req, size:req
+ 	.byte B_SCR_OP_COPYARRAYWITHINDEX
+-	.4byte \dest
+-	.4byte \src
+-	.4byte \index
++	slotptr \dest
++	slotptr \src
++	slotptr \index
+ 	.byte \size
+ 	.endm
+ 
+ 	.macro orbyte ptr:req, byte:req
+ 	.byte B_SCR_OP_ORBYTE
+-	.4byte \ptr
++	slotptr \ptr
+ 	.byte \byte
+ 	.endm
+ 
+ 	.macro orhalfword ptr:req, hword:req
+ 	.byte B_SCR_OP_ORHALFWORD
+-	.4byte \ptr
++	slotptr \ptr
+ 	.2byte \hword
+ 	.endm
+ 
+ 	.macro orword ptr:req, word:req
+ 	.byte B_SCR_OP_ORWORD
+-	.4byte \ptr
++	slotptr \ptr
+ 	.4byte \word
+ 	.endm
+ 
+ 	.macro bicbyte ptr:req, byte:req
+ 	.byte B_SCR_OP_BICBYTE
+-	.4byte \ptr
++	slotptr \ptr
+ 	.byte \byte
+ 	.endm
+ 
+ 	.macro bichalfword ptr:req, hword:req
+ 	.byte B_SCR_OP_BICHALFWORD
+-	.4byte \ptr
++	slotptr \ptr
+ 	.2byte \hword
+ 	.endm
+ 
+ 	.macro bicword ptr:req, word:req
+ 	.byte B_SCR_OP_BICWORD
+-	.4byte \ptr
++	slotptr \ptr
+ 	.4byte \word
+ 	.endm
+ 
+@@ -355,25 +355,25 @@
+ 
+ 	.macro jumpifaffectedbyprotect ptr:req
+ 	.byte B_SCR_OP_JUMPIFAFFECTEDBYPROTECT
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro call ptr:req
+ 	.byte B_SCR_OP_CALL
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro jumpiftype2 battler:req, type:req, ptr:req
+ 	.byte B_SCR_OP_JUMPIFTYPE2
+ 	.byte \battler
+ 	.byte \type
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro jumpifabilitypresent ability:req, ptr:req
+ 	.byte B_SCR_OP_JUMPIFABILITYPRESENT
+ 	.byte \ability
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro endselectionscript
+@@ -384,14 +384,14 @@
+ 	.byte B_SCR_OP_PLAYANIMATION
+ 	.byte \battler
+ 	.byte \animType
+-	.4byte \arg
++	slotptr \arg
+ 	.endm
+ 
+ 	.macro playanimation_var battler:req, animType:req, arg=NULL
+ 	.byte B_SCR_OP_PLAYANIMATION_VAR
+ 	.byte \battler
+-	.4byte \animType
+-	.4byte \arg
++	slotptr \animType
++	slotptr \arg
+ 	.endm
+ 
+ 	.macro setgraphicalstatchangevalues
+@@ -470,13 +470,13 @@
+ 	.macro jumpifcantswitch battler:req, ptr:req
+ 	.byte B_SCR_OP_JUMPIFCANTSWITCH
+ 	.byte \battler
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro openpartyscreen battler:req, ptr:req
+ 	.byte B_SCR_OP_OPENPARTYSCREEN
+ 	.byte \battler
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro switchhandleorder battler:req, state:req
+@@ -521,19 +521,19 @@
+ 
+ 	.macro handlelearnnewmove learnedMovePtr:req, nothingToLearnPtr:req, isFirstMove:req
+ 	.byte B_SCR_OP_HANDLELEARNNEWMOVE
+-	.4byte \learnedMovePtr
+-	.4byte \nothingToLearnPtr
++	slotptr \learnedMovePtr
++	slotptr \nothingToLearnPtr
+ 	.byte \isFirstMove
+ 	.endm
+ 
+ 	.macro yesnoboxlearnmove forgotMovePtr:req
+ 	.byte B_SCR_OP_YESNOBOXLEARNMOVE
+-	.4byte \forgotMovePtr
++	slotptr \forgotMovePtr
+ 	.endm
+ 
+ 	.macro yesnoboxstoplearningmove noPtr:req
+ 	.byte B_SCR_OP_YESNOBOXSTOPLEARNINGMOVE
+-	.4byte \noPtr
++	slotptr \noPtr
+ 	.endm
+ 
+ 	.macro hitanimation battler:req
+@@ -641,7 +641,7 @@
+ 
+ 	.macro jumpifplayerran ptr:req
+ 	.byte B_SCR_OP_JUMPIFPLAYERRAN
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro hpthresholds battler:req
+@@ -678,12 +678,12 @@
+ 
+ 	.macro jumpifnexttargetvalid ptr:req
+ 	.byte B_SCR_OP_JUMPIFNEXTTARGETVALID
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro tryhealhalfhealth ptr:req, battler:req
+ 	.byte B_SCR_OP_TRYHEALHALFHEALTH
+-	.4byte \ptr
++	slotptr \ptr
+ 	.byte \battler
+ 	.endm
+ 
+@@ -710,12 +710,12 @@
+ 
+ 	.macro trysetrest ptr:req
+ 	.byte B_SCR_OP_TRYSETREST
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro jumpifnotfirstturn ptr:req
+ 	.byte B_SCR_OP_JUMPIFNOTFIRSTTURN
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro nop
+@@ -724,7 +724,7 @@
+ 
+ 	.macro jumpifcantmakeasleep ptr:req
+ 	.byte B_SCR_OP_JUMPIFCANTMAKEASLEEP
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro stockpile
+@@ -733,12 +733,12 @@
+ 
+ 	.macro stockpiletobasedamage ptr:req
+ 	.byte B_SCR_OP_STOCKPILETOBASEDAMAGE
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro stockpiletohpheal ptr:req
+ 	.byte B_SCR_OP_STOCKPILETOHPHEAL
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro negativedamage
+@@ -748,7 +748,7 @@
+ 	.macro statbuffchange flags:req, jumpptr:req
+ 	.byte B_SCR_OP_STATBUFFCHANGE
+ 	.byte \flags
+-	.4byte \jumpptr
++	slotptr \jumpptr
+ 	.endm
+ 
+ 	.macro normalisebuffs
+@@ -774,12 +774,12 @@
+ 
+ 	.macro forcerandomswitch ptr:req
+ 	.byte B_SCR_OP_FORCERANDOMSWITCH
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro tryconversiontypechange ptr:req
+ 	.byte B_SCR_OP_TRYCONVERSIONTYPECHANGE
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro givepaydaymoney
+@@ -792,7 +792,7 @@
+ 
+ 	.macro tryKO ptr:req
+ 	.byte B_SCR_OP_TRYKO
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro damagetohalftargethp
+@@ -809,7 +809,7 @@
+ 
+ 	.macro tryinfatuating ptr:req
+ 	.byte B_SCR_OP_TRYINFATUATING
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro updatestatusicon battler:req
+@@ -835,7 +835,7 @@
+ 
+ 	.macro mimicattackcopy ptr:req
+ 	.byte B_SCR_OP_MIMICATTACKCOPY
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro metronome
+@@ -852,32 +852,32 @@
+ 
+ 	.macro counterdamagecalculator ptr:req
+ 	.byte B_SCR_OP_COUNTERDAMAGECALCULATOR
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro mirrorcoatdamagecalculator ptr:req
+ 	.byte B_SCR_OP_MIRRORCOATDAMAGECALCULATOR
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro disablelastusedattack ptr:req
+ 	.byte B_SCR_OP_DISABLELASTUSEDATTACK
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro trysetencore ptr:req
+ 	.byte B_SCR_OP_TRYSETENCORE
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro painsplitdmgcalc ptr:req
+ 	.byte B_SCR_OP_PAINSPLITDMGCALC
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro settypetorandomresistance ptr:req
+ 	.byte B_SCR_OP_SETTYPETORANDOMRESISTANCE
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro setalwayshitflag
+@@ -886,12 +886,12 @@
+ 
+ 	.macro copymovepermanently ptr:req
+ 	.byte B_SCR_OP_COPYMOVEPERMANENTLY
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro trychoosesleeptalkmove ptr:req
+ 	.byte B_SCR_OP_TRYCHOOSESLEEPTALKMOVE
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro setdestinybond
+@@ -908,7 +908,7 @@
+ 
+ 	.macro tryspiteppreduce ptr:req
+ 	.byte B_SCR_OP_TRYSPITEPPREDUCE
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro healpartystatus
+@@ -917,12 +917,12 @@
+ 
+ 	.macro cursetarget ptr:req
+ 	.byte B_SCR_OP_CURSETARGET
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro trysetspikes ptr:req
+ 	.byte B_SCR_OP_TRYSETSPIKES
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro setforesight
+@@ -931,7 +931,7 @@
+ 
+ 	.macro trysetperishsong ptr:req
+ 	.byte B_SCR_OP_TRYSETPERISHSONG
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro rolloutdamagecalculation
+@@ -941,7 +941,7 @@
+ 	.macro jumpifconfusedandstatmaxed stat:req, ptr:req
+ 	.byte B_SCR_OP_JUMPIFCONFUSEDANDSTATMAXED
+ 	.byte \stat
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro furycuttercalc
+@@ -966,7 +966,7 @@
+ 
+ 	.macro jumpifnopursuitswitchdmg ptr:req
+ 	.byte B_SCR_OP_JUMPIFNOPURSUITSWITCHDMG
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro setsunny
+@@ -975,12 +975,12 @@
+ 
+ 	.macro maxattackhalvehp ptr:req
+ 	.byte B_SCR_OP_MAXATTACKHALVEHP
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro copyfoestats ptr:req
+ 	.byte B_SCR_OP_COPYFOESTATS
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro rapidspinfree
+@@ -993,7 +993,7 @@
+ 
+ 	.macro recoverbasedonsunlight ptr:req
+ 	.byte B_SCR_OP_RECOVERBASEDONSUNLIGHT
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro hiddenpowercalc
+@@ -1006,13 +1006,13 @@
+ 
+ 	.macro trysetfutureattack ptr:req
+ 	.byte B_SCR_OP_TRYSETFUTUREATTACK
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro trydobeatup endPtr:req, failPtr:req
+ 	.byte B_SCR_OP_TRYDOBEATUP
+-	.4byte \endPtr
+-	.4byte \failPtr
++	slotptr \endPtr
++	slotptr \failPtr
+ 	.endm
+ 
+ 	.macro setsemiinvulnerablebit
+@@ -1033,7 +1033,7 @@
+ 
+ 	.macro trymemento ptr:req
+ 	.byte B_SCR_OP_TRYMEMENTO
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro setforcedtarget
+@@ -1050,48 +1050,48 @@
+ 
+ 	.macro cureifburnedparalyzedorpoisoned ptr:req
+ 	.byte B_SCR_OP_CUREIFBURNEDPARALYZEDORPOISONED
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro settorment ptr:req
+ 	.byte B_SCR_OP_SETTORMENT
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro jumpifnodamage ptr:req
+ 	.byte B_SCR_OP_JUMPIFNODAMAGE
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro settaunt ptr:req
+ 	.byte B_SCR_OP_SETTAUNT
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro trysethelpinghand ptr:req
+ 	.byte B_SCR_OP_TRYSETHELPINGHAND
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro tryswapitems ptr:req
+ 	.byte B_SCR_OP_TRYSWAPITEMS
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro trycopyability ptr:req
+ 	.byte B_SCR_OP_TRYCOPYABILITY
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro trywish turnNumber:req, ptr:req
+ 	.byte B_SCR_OP_TRYWISH
+ 	.byte \turnNumber
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro trysetroots ptr:req
+ 	.byte B_SCR_OP_TRYSETROOTS
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro doubledamagedealtifdamaged
+@@ -1100,12 +1100,12 @@
+ 
+ 	.macro setyawn ptr:req
+ 	.byte B_SCR_OP_SETYAWN
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro setdamagetohealthdifference ptr:req
+ 	.byte B_SCR_OP_SETDAMAGETOHEALTHDIFFERENCE
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro scaledamagebyhealthratio
+@@ -1114,17 +1114,17 @@
+ 
+ 	.macro tryswapabilities ptr:req
+ 	.byte B_SCR_OP_TRYSWAPABILITIES
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro tryimprison ptr:req
+ 	.byte B_SCR_OP_TRYIMPRISON
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro trysetgrudge ptr:req
+ 	.byte B_SCR_OP_TRYSETGRUDGE
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro weightdamagecalculation
+@@ -1133,22 +1133,22 @@
+ 
+ 	.macro assistattackselect ptr:req
+ 	.byte B_SCR_OP_ASSISTATTACKSELECT
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro trysetmagiccoat ptr:req
+ 	.byte B_SCR_OP_TRYSETMAGICCOAT
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro trysetsnatch ptr:req
+ 	.byte B_SCR_OP_TRYSETSNATCH
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro trygetintimidatetarget ptr:req
+ 	.byte B_SCR_OP_TRYGETINTIMIDATETARGET
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro switchoutabilities battler:req
+@@ -1159,7 +1159,7 @@
+ 	.macro jumpifhasnohp battler:req, ptr:req
+ 	.byte B_SCR_OP_JUMPIFHASNOHP
+ 	.byte \battler
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro getsecretpowereffect
+@@ -1180,7 +1180,7 @@
+ 
+ 	.macro settypebasedhalvers ptr:req
+ 	.byte B_SCR_OP_SETTYPEBASEDHALVERS
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro setweatherballtype
+@@ -1189,17 +1189,17 @@
+ 
+ 	.macro tryrecycleitem ptr:req
+ 	.byte B_SCR_OP_TRYRECYCLEITEM
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro settypetoenvironment ptr:req
+ 	.byte B_SCR_OP_SETTYPETOENVIRONMENT
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro pursuitdoubles ptr:req
+ 	.byte B_SCR_OP_PURSUITDOUBLES
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro snatchsetbattlers
+@@ -1220,7 +1220,7 @@
+ 
+ 	.macro trysetcaughtmondexflags ptr:req
+ 	.byte B_SCR_OP_TRYSETCAUGHTMONDEXFLAGS
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro displaydexinfo
+@@ -1229,7 +1229,7 @@
+ 
+ 	.macro trygivecaughtmonnick ptr:req
+ 	.byte B_SCR_OP_TRYGIVECAUGHTMONNICK
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	.macro subattackerhpbydmg
+diff --git a/asm/macros/contest_ai_script.inc b/asm/macros/contest_ai_script.inc
+index d66d9a8ff..82e0aff19 100644
+--- a/asm/macros/contest_ai_script.inc
++++ b/asm/macros/contest_ai_script.inc
+@@ -14,25 +14,25 @@
+ 	.macro if_appeal_num_less_than num:req, destination:req
+ 	.byte 0x02
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_appeal_num_more_than num:req, destination:req
+ 	.byte 0x03
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_appeal_num_eq num:req, destination:req
+ 	.byte 0x04
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_appeal_num_not_eq num:req, destination:req
+ 	.byte 0x05
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_last_appeal destination:req
+@@ -52,25 +52,25 @@
+ 	.macro if_excitement_less_than num:req, destination:req
+ 	.byte 0x07
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_excitement_more_than num:req, destination:req
+ 	.byte 0x08
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_excitement_eq num:req, destination:req
+ 	.byte 0x09
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_excitement_not_eq num:req, destination:req
+ 	.byte 0x0A
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ the order that the user goes in the current appeal
+@@ -82,25 +82,25 @@
+ 	.macro if_user_order_less_than num:req, destination:req
+ 	.byte 0x0C
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_user_order_more_than num:req, destination:req
+ 	.byte 0x0D
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_user_order_eq num:req, destination:req
+ 	.byte 0x0E
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_user_order_not_eq num:req, destination:req
+ 	.byte 0x0F
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ user condition
+@@ -112,25 +112,25 @@
+ 	.macro if_user_condition_less_than num:req, destination:req
+ 	.byte 0x11
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_user_condition_more_than num:req, destination:req
+ 	.byte 0x12
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_user_condition_eq num:req, destination:req
+ 	.byte 0x13
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_user_condition_not_eq num:req, destination:req
+ 	.byte 0x14
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ appeal points
+@@ -142,25 +142,25 @@
+ 	.macro if_points_less_than num:req, destination:req
+ 	.byte 0x16
+ 	.2byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_points_more_than num:req, destination:req
+ 	.byte 0x17
+ 	.2byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_points_eq num:req, destination:req
+ 	.byte 0x18
+ 	.2byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_points_not_eq num:req, destination:req
+ 	.byte 0x19
+ 	.2byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ preliminary (pre-appeal) judging points
+@@ -172,25 +172,25 @@
+ 	.macro if_preliminary_points_less_than num:req, destination:req
+ 	.byte 0x1B
+ 	.2byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_preliminary_points_more_than num:req, destination:req
+ 	.byte 0x1C
+ 	.2byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_preliminary_points_eq num:req, destination:req
+ 	.byte 0x1D
+ 	.2byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_preliminary_points_not_eq num:req, destination:req
+ 	.byte 0x1E
+ 	.2byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ contest type
+@@ -202,13 +202,13 @@
+ 	.macro if_contest_type_eq type:req, destination:req
+ 	.byte 0x20
+ 	.byte \type
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_contest_type_not_eq type:req, destination:req
+ 	.byte 0x21
+ 	.byte \type
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ move excitement (change in excitement due to move)
+@@ -220,25 +220,25 @@
+ 	.macro if_move_excitement_less_than num:req, destination:req
+ 	.byte 0x23
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_move_excitement_more_than num:req, destination:req
+ 	.byte 0x24
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_move_excitement_eq num:req, destination:req
+ 	.byte 0x25
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_move_excitement_not_eq num:req, destination:req
+ 	.byte 0x26
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ move effect
+@@ -250,13 +250,13 @@
+ 	.macro if_effect_eq effect:req, destination:req
+ 	.byte 0x28
+ 	.byte \effect
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_effect_not_eq effect:req, destination:req
+ 	.byte 0x29
+ 	.byte \effect
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ move effect type
+@@ -268,13 +268,13 @@
+ 	.macro if_effect_type_eq type:req, destination:req
+ 	.byte 0x2B
+ 	.byte \type
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_effect_type_not_eq type:req, destination:req
+ 	.byte 0x2C
+ 	.byte \type
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ whether the current move is the most appealing in the user's moveset
+@@ -285,7 +285,7 @@
+ 
+ 	.macro if_most_appealing_move destination:req
+ 	.byte 0x2E
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ whether the current move is the most jamming in the user's moveset
+@@ -308,25 +308,25 @@
+ 	.macro if_num_move_hearts_less_than num:req, destination:req
+ 	.byte 0x32
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_num_move_hearts_more_than num:req, destination:req
+ 	.byte 0x33
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_num_move_hearts_eq num:req, destination:req
+ 	.byte 0x34
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_num_move_hearts_not_eq num:req, destination:req
+ 	.byte 0x35
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ number of hearts the current move's jam would remove
+@@ -338,25 +338,25 @@
+ 	.macro if_num_move_jam_hearts_less_than num:req, destination:req
+ 	.byte 0x37
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_num_move_jam_hearts_more_than num:req, destination:req
+ 	.byte 0x38
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_num_move_jam_hearts_eq num:req, destination:req
+ 	.byte 0x39
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_num_move_jam_hearts_not_eq num:req, destination:req
+ 	.byte 0x3A
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ number of times current move has been used
+@@ -368,25 +368,25 @@
+ 	.macro if_move_used_count_less_than num:req, destination:req
+ 	.byte 0x3C
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_move_used_count_more_than num:req, destination:req
+ 	.byte 0x3D
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_move_used_count_eq num:req, destination:req
+ 	.byte 0x3E
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_move_used_count_not_eq num:req, destination:req
+ 	.byte 0x3F
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ whether the current move is a combo starter (with another move in the moveset)
+@@ -397,12 +397,12 @@
+ 
+ 	.macro if_combo_starter destination:req
+ 	.byte 0x41
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_not_combo_starter destination:req
+ 	.byte 0x42
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ whether the current move is a combo finisher (with another move in the moveset)
+@@ -413,12 +413,12 @@
+ 
+ 	.macro if_combo_finisher destination:req
+ 	.byte 0x44
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_not_combo_finisher destination:req
+ 	.byte 0x45
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ whether the current move would finish a combo
+@@ -429,12 +429,12 @@
+ 
+ 	.macro if_would_finish_combo destination:req
+ 	.byte 0x47
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_would_not_finish_combo destination:req
+ 	.byte 0x48
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ condition of mon (indexed by order)
+@@ -448,28 +448,28 @@
+ 	.byte 0x4A
+ 	.byte \mon
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_condition_more_than mon:req, num:req, destination:req
+ 	.byte 0x4B
+ 	.byte \mon
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_condition_eq mon:req, num:req, destination:req
+ 	.byte 0x4C
+ 	.byte \mon
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_condition_not_eq mon:req, num:req, destination:req
+ 	.byte 0x4D
+ 	.byte \mon
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ whether the mon used a combo starter move
+@@ -485,14 +485,14 @@
+ 	.byte 0x4F
+ 	.byte \mon
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_used_combo_starter_more_than mon:req, num:req, destination:req
+ 	.byte 0x50
+ 	.byte \mon
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 
+@@ -500,14 +500,14 @@
+ 	.byte 0x51
+ 	.byte \mon
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_used_combo_starter_not_eq mon:req, num:req, destination:req
+ 	.byte 0x52
+ 	.byte \mon
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_used_combo_starter mon:req, destination:req
+@@ -528,13 +528,13 @@
+ 	.macro if_can_participate mon:req, destination:req
+ 	.byte 0x54
+ 	.byte \mon
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_cannot_participate mon:req, destination:req
+ 	.byte 0x55
+ 	.byte \mon
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ whether the mon just completed a combo
+@@ -542,19 +542,19 @@
+ 	.macro get_completed_combo mon:req
+ 	.byte 0x56
+ 	.byte \mon
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_completed_combo mon:req, destination:req
+ 	.byte 0x57
+ 	.byte \mon
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_not_completed_combo mon:req destination:req
+ 	.byte 0x58
+ 	.byte \mon
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ comparing appeal points to another mon
+@@ -567,25 +567,25 @@
+ 	.macro if_points_more_than_mon mon:req, destination:req
+ 	.byte 0x5A
+ 	.byte \mon
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_points_less_than_mon mon:req, destination:req
+ 	.byte 0x5B
+ 	.byte \mon
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_points_eq_mon mon:req, destination:req
+ 	.byte 0x5C
+ 	.byte \mon
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_points_not_eq_mon mon:req, destination:req
+ 	.byte 0x5D
+ 	.byte \mon
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ comparing preliminary judging points to another mon
+@@ -598,25 +598,25 @@
+ 	.macro if_preliminary_points_more_than_mon mon:req, destination:req
+ 	.byte 0x5F
+ 	.byte \mon
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_preliminary_points_less_than_mon mon:req, destination:req
+ 	.byte 0x60
+ 	.byte \mon
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_preliminary_points_eq_mon mon:req, destination:req
+ 	.byte 0x61
+ 	.byte \mon
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_preliminary_points_not_eq_mon mon:req, destination:req
+ 	.byte 0x62
+ 	.byte \mon
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ checking move history for move effect
+@@ -632,7 +632,7 @@
+ 	.byte \mon
+ 	.byte \round
+ 	.byte \effect
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_used_moves_effect_more_than mon:req, round:req, effect:req, destination:req
+@@ -640,7 +640,7 @@
+ 	.byte \mon
+ 	.byte \round
+ 	.byte \effect
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_used_moves_effect_eq mon:req, round:req, effect:req, destination:req
+@@ -648,7 +648,7 @@
+ 	.byte \mon
+ 	.byte \round
+ 	.byte \effect
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_used_moves_effect_not_eq mon:req, round:req, effect:req, destination:req
+@@ -656,7 +656,7 @@
+ 	.byte \mon
+ 	.byte \round
+ 	.byte \effect
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ checking move history for excitement
+@@ -672,7 +672,7 @@
+ 	.byte \mon
+ 	.byte \round
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_used_moves_excitement_more_than mon:req, round:req, num:req, destination:req
+@@ -680,7 +680,7 @@
+ 	.byte \mon
+ 	.byte \round
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_used_moves_excitement_eq mon:req, round:req, num:req, destination:req
+@@ -688,7 +688,7 @@
+ 	.byte \mon
+ 	.byte \round
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_used_moves_excitement_not_eq mon:req, round:req, num:req, destination:req
+@@ -696,7 +696,7 @@
+ 	.byte \mon
+ 	.byte \round
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ checking move history for effect type
+@@ -712,7 +712,7 @@
+ 	.byte \mon
+ 	.byte \round
+ 	.byte \type
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_used_moves_effect_type_not_eq mon:req, round:req, type:req, destination:req
+@@ -720,7 +720,7 @@
+ 	.byte \mon
+ 	.byte \round
+ 	.byte \type
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ @ generic commands
+@@ -759,79 +759,79 @@
+ 	.byte 0x75
+ 	.byte \varId
+ 	.2byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_greater_than varId:req, num:req, destination:req
+ 	.byte 0x76
+ 	.byte \varId
+ 	.2byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_eq varId:req, num:req, destination:req
+ 	.byte 0x77
+ 	.byte \varId
+ 	.2byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_not_eq varId:req, num:req, destination:req
+ 	.byte 0x78
+ 	.byte \varId
+ 	.2byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_less_than_var varId1:req, varId2:req, destination:req
+ 	.byte 0x79
+ 	.byte \varId1
+ 	.byte \varId2
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_greater_than_var varId1:req, varId2:req, destination:req
+ 	.byte 0x7A
+ 	.byte \varId1
+ 	.byte \varId2
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_eq_var varId1:req, varId2:req, destination:req
+ 	.byte 0x7B
+ 	.byte \varId1
+ 	.byte \varId2
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_not_eq_var varId1:req, varId2:req, destination:req
+ 	.byte 0x7C
+ 	.byte \varId1
+ 	.byte \varId2
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	@ NOTE: The random commands are broken (see ContestAICmd_if_random_less_than)
+ 	.macro if_random_less_than num:req, destination:req
+ 	.byte 0x7D
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_random_greater_than num:req, destination:req
+ 	.byte 0x7E
+ 	.byte \num
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro goto destination:req
+ 	.byte 0x7F
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro call destination:req
+ 	.byte 0x80
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro end
+@@ -844,12 +844,12 @@
+ 
+ 	.macro if_user_has_exciting_move destination:req
+ 	.byte 0x83
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_user_doesnt_have_exciting_move destination:req
+ 	.byte 0x84
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	@ This is used incorrectly to check for an effect; see ContestAICmd_check_user_has_move
+@@ -861,11 +861,11 @@
+ 	.macro if_user_has_move move:req, destination:req
+ 	.byte 0x86
+ 	.2byte \move
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	.macro if_user_doesnt_have_move move:req, destination:req
+ 	.byte 0x87
+ 	.2byte \move
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+diff --git a/asm/macros/event.inc b/asm/macros/event.inc
+index 3204d1781..2bd265c87 100644
+--- a/asm/macros/event.inc
++++ b/asm/macros/event.inc
+@@ -29,27 +29,27 @@
+ 	@ Jumps to destination and continues script execution from there. The location of the calling script is remembered and can be returned to later.
+ 	.macro call destination:req
+ 	.byte SCR_OP_CALL
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	@ Jumps to destination and continues script execution from there.
+ 	.macro goto destination:req
+ 	.byte SCR_OP_GOTO
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	@ If the result of the last comparison matches condition (see Comparison operators), jumps to destination and continues script execution from there.
+ 	.macro goto_if condition:req, destination:req
+ 	.byte SCR_OP_GOTO_IF
+ 	.byte \condition
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	@ If the result of the last comparison matches condition (see Comparison operators), calls destination.
+ 	.macro call_if condition:req, destination:req
+ 	.byte SCR_OP_CALL_IF
+ 	.byte \condition
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	@ Jumps to the script in gStdScripts at index function.
+@@ -104,7 +104,7 @@
+ 	.macro loadword destIndex:req, value:req
+ 	.byte SCR_OP_LOAD_WORD
+ 	.byte \destIndex
+-	.4byte \value
++	slotptr \value
+ 	.endm
+ 
+ 	@ Sets the value at the specified script data index to a fixed byte value.
+@@ -118,21 +118,21 @@
+ 	.macro setptr value:req, ptr:req
+ 	.byte SCR_OP_SETPTR
+ 	.byte \value
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	@ Sets the value at the specified script data index to the value at pointer 'source'.
+ 	.macro loadbytefromptr destIndex:req, source:req
+ 	.byte SCR_OP_LOADBYTEFROMPTR
+ 	.byte \destIndex
+-	.4byte \source
++	slotptr \source
+ 	.endm
+ 
+ 	@ Sets the value at pointer 'destination' to the contents of the script data at 'srcIndex'.
+ 	.macro setptrbyte srcIndex:req, destination:req
+ 	.byte SCR_OP_SETPTRBYTE
+ 	.byte \srcIndex
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	@ Copies the contents of the script data from one index to another.
+@@ -145,8 +145,8 @@
+ 	@ Copies the byte at source to destination, replacing whatever byte was previously there.
+ 	.macro copybyte destination:req, source:req
+ 	.byte SCR_OP_COPYBYTE
+-	.4byte \destination
+-	.4byte \source
++	slotptr \destination
++	slotptr \source
+ 	.endm
+ 
+ 	@ Changes the value of destination to value.
+@@ -211,14 +211,14 @@
+ 	.macro compare_local_to_ptr local:req, ptr:req
+ 	.byte SCR_OP_COMPARE_LOCAL_TO_PTR
+ 	.byte \local
+-	.4byte \ptr
++	slotptr \ptr
+ 	.endm
+ 
+ 	@ Compares the value at 'ptr' to the value of the script data at index 'local'.
+ 	@ The result is stored in comparisonResult to be acted on by goto_if / call_if
+ 	.macro compare_ptr_to_local ptr:req, local:req
+ 	.byte SCR_OP_COMPARE_PTR_TO_LOCAL
+-	.4byte \ptr
++	slotptr \ptr
+ 	.byte \local
+ 	.endm
+ 
+@@ -226,7 +226,7 @@
+ 	@ The result is stored in comparisonResult to be acted on by goto_if / call_if
+ 	.macro compare_ptr_to_value ptr:req, value:req
+ 	.byte SCR_OP_COMPARE_PTR_TO_VALUE
+-	.4byte \ptr
++	slotptr \ptr
+ 	.byte \value
+ 	.endm
+ 
+@@ -234,8 +234,8 @@
+ 	@ The result is stored in comparisonResult to be acted on by goto_if / call_if
+ 	.macro compare_ptr_to_ptr ptr1:req, ptr2:req
+ 	.byte SCR_OP_COMPARE_PTR_TO_PTR
+-	.4byte \ptr1
+-	.4byte \ptr2
++	slotptr \ptr1
++	slotptr \ptr2
+ 	.endm
+ 
+ 	@ Compares the value of 'var' to a fixed value.
+@@ -267,13 +267,13 @@
+ 	@ Calls the native C function stored at func.
+ 	.macro callnative func:req
+ 	.byte SCR_OP_CALLNATIVE
+-	.4byte \func
++	slotptr \func
+ 	.endm
+ 
+ 	@ Replaces the script with the function stored at func. Execution returns to the bytecode script when func returns TRUE.
+ 	.macro gotonative func:req
+ 	.byte SCR_OP_GOTONATIVE
+-	.4byte \func
++	slotptr \func
+ 	.endm
+ 
+ 	@ Calls a function listed in the table in data/specials.inc.
+@@ -623,12 +623,12 @@
+ 		.ifb \map
+ 			.byte SCR_OP_APPLYMOVEMENT
+ 			.2byte \localId
+-			.4byte \movements
++			slotptr \movements
+ 		.else
+ 			@ Really only useful if the object has followed from one map to another (e.g. Wally during the catching event).
+ 			.byte SCR_OP_APPLYMOVEMENTAT
+ 			.2byte \localId
+-			.4byte \movements
++			slotptr \movements
+ 			map \map
+ 		.endif
+ 	.endm
+@@ -733,51 +733,51 @@
+ 	.2byte \trainer
+ 	.2byte \local_id
+ 	.if \type == TRAINER_BATTLE_SINGLE
+-		.4byte \pointer1 @ text
+-		.4byte \pointer2 @ text
++		slotptr \pointer1 @ text
++		slotptr \pointer2 @ text
+ 	.elseif \type == TRAINER_BATTLE_CONTINUE_SCRIPT_NO_MUSIC
+-		.4byte \pointer1 @ text
+-		.4byte \pointer2 @ text
+-		.4byte \pointer3 @ event script
++		slotptr \pointer1 @ text
++		slotptr \pointer2 @ text
++		slotptr \pointer3 @ event script
+ 	.elseif \type == TRAINER_BATTLE_CONTINUE_SCRIPT
+-		.4byte \pointer1 @ text
+-		.4byte \pointer2 @ text
+-		.4byte \pointer3 @ event script
++		slotptr \pointer1 @ text
++		slotptr \pointer2 @ text
++		slotptr \pointer3 @ event script
+ 	.elseif \type == TRAINER_BATTLE_SINGLE_NO_INTRO_TEXT
+-		.4byte \pointer1 @ text
++		slotptr \pointer1 @ text
+ 	.elseif \type == TRAINER_BATTLE_DOUBLE
+-		.4byte \pointer1 @ text
+-		.4byte \pointer2 @ text
+-		.4byte \pointer3 @ text
++		slotptr \pointer1 @ text
++		slotptr \pointer2 @ text
++		slotptr \pointer3 @ text
+ 	.elseif \type == TRAINER_BATTLE_REMATCH
+-		.4byte \pointer1 @ text
+-		.4byte \pointer2 @ text
++		slotptr \pointer1 @ text
++		slotptr \pointer2 @ text
+ 	.elseif \type == TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE
+-		.4byte \pointer1 @ text
+-		.4byte \pointer2 @ text
+-		.4byte \pointer3 @ text
+-		.4byte \pointer4 @ event script
++		slotptr \pointer1 @ text
++		slotptr \pointer2 @ text
++		slotptr \pointer3 @ text
++		slotptr \pointer4 @ event script
+ 	.elseif \type == TRAINER_BATTLE_REMATCH_DOUBLE
+-		.4byte \pointer1 @ text
+-		.4byte \pointer2 @ text
+-		.4byte \pointer3 @ text
++		slotptr \pointer1 @ text
++		slotptr \pointer2 @ text
++		slotptr \pointer3 @ text
+ 	.elseif \type == TRAINER_BATTLE_CONTINUE_SCRIPT_DOUBLE_NO_MUSIC
+-		.4byte \pointer1 @ text
+-		.4byte \pointer2 @ text
+-		.4byte \pointer3 @ text
+-		.4byte \pointer4 @ event script
++		slotptr \pointer1 @ text
++		slotptr \pointer2 @ text
++		slotptr \pointer3 @ text
++		slotptr \pointer4 @ event script
+ 	.elseif \type == TRAINER_BATTLE_PYRAMID
+-		.4byte \pointer1 @ text
+-		.4byte \pointer2 @ text
++		slotptr \pointer1 @ text
++		slotptr \pointer2 @ text
+ 	.elseif \type == TRAINER_BATTLE_SET_TRAINER_A
+-		.4byte \pointer1 @ text
+-		.4byte \pointer2 @ text
++		slotptr \pointer1 @ text
++		slotptr \pointer2 @ text
+ 	.elseif \type == TRAINER_BATTLE_SET_TRAINER_B
+-		.4byte \pointer1 @ text
+-		.4byte \pointer2 @ text
++		slotptr \pointer1 @ text
++		slotptr \pointer2 @ text
+ 	.elseif \type == TRAINER_BATTLE_HILL
+-		.4byte \pointer1 @ text
+-		.4byte \pointer2 @ text
++		slotptr \pointer1 @ text
++		slotptr \pointer2 @ text
+ 	.endif
+ 	.endm
+ 
+@@ -891,7 +891,7 @@
+ 	@ a pointer to the text. The 'loadword 0' in msgbox sets this value, for instance.
+ 	.macro message text:req
+ 	.byte SCR_OP_MESSAGE
+-	.4byte \text
++	slotptr \text
+ 	.endm
+ 
+ 	@ Closes the current message box.
+@@ -1016,7 +1016,7 @@
+ 	@ bytes determined the box's size and position, but in Emerald these are calculated automatically).
+ 	.macro braillemessage text:req
+ 	.byte SCR_OP_BRAILLEMESSAGE
+-	.4byte \text
++	slotptr \text
+ 	.endm
+ 
+ 	@ Formatting for the braille window, to be put at the start of a pointer used by braillemessage.
+@@ -1144,14 +1144,14 @@
+ 	.macro bufferstring stringVarId:req, text:req
+ 	.byte SCR_OP_BUFFERSTRING
+ 	stringvar \stringVarId
+-	.4byte \text
++	slotptr \text
+ 	.endm
+ 
+ 	@ Opens the Pokemart system, offering the specified products for sale.
+ 	@ Products should be a list of .2byte item values preceded by an .align 2
+ 	.macro pokemart products:req
+ 	.byte SCR_OP_POKEMART
+-	.4byte \products
++	slotptr \products
+ 	.endm
+ 
+ 	@ Used as the endpoint for a Pokemart item list
+@@ -1165,13 +1165,13 @@
+ 	@ Products should be a list of .2byte decoration values preceded by an .align 2
+ 	.macro pokemartdecoration products:req
+ 	.byte SCR_OP_POKEMARTDECORATION
+-	.4byte \products
++	slotptr \products
+ 	.endm
+ 
+ 	@ Identical to pokemartdecoration, but with slight changes to the clerk dialogue. See uses of MART_TYPE_DECOR2.
+ 	.macro pokemartdecoration2 products:req
+ 	.byte SCR_OP_POKEMARTDECORATION2
+-	.4byte \products
++	slotptr \products
+ 	.endm
+ 
+ 	@ Starts up the slot machine minigame. id is a SLOT_MACHINE_* value that influences probabilities of certain reel outcomes.
+@@ -1300,7 +1300,7 @@
+ 	@ Automatically scrolls through the message without player input and at a fixed speed.
+ 	.macro messageautoscroll text:req
+ 	.byte SCR_OP_MESSAGEAUTOSCROLL
+-	.4byte \text
++	slotptr \text
+ 	.endm
+ 
+ 	@ Executes the specified field effect animation (FLDEFF_*).
+@@ -1500,52 +1500,52 @@
+ 	@ Sets a relative address to be used by the other vcommands as part of a Mystery Gift script.
+ 	.macro setvaddress pointer:req
+ 	.byte SCR_OP_SETVADDRESS
+-	.4byte \pointer
++	slotptr \pointer
+ 	.endm
+ 
+ 	@ Equivalent to goto using the relative address set by setvaddress.
+ 	.macro vgoto destination:req
+ 	.byte SCR_OP_VGOTO
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	@ Equivalent to call using the relative address set by setvaddress.
+ 	.macro vcall destination:req
+ 	.byte SCR_OP_VCALL
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	@ Equivalent to goto_if using the relative address set by setvaddress.
+ 	.macro vgoto_if condition:req, destination:req
+ 	.byte SCR_OP_VGOTO_IF
+ 	.byte \condition
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	@ Equivalent to call_if using the relative address set by setvaddress.
+ 	.macro vcall_if condition:req, destination:req
+ 	.byte SCR_OP_VCALL_IF
+ 	.byte \condition
+-	.4byte \destination
++	slotptr \destination
+ 	.endm
+ 
+ 	@ Equivalent to message using the relative address set by setvaddress.
+ 	.macro vmessage text:req
+ 	.byte SCR_OP_VMESSAGE
+-	.4byte \text
++	slotptr \text
+ 	.endm
+ 
+ 	@ Expands the given text at the pointer (- the relative address set by setvaddress) into gStringVar4
+ 	.macro vbuffermessage text:req
+ 	.byte SCR_OP_VBUFFERMESSAGE
+-	.4byte \text
++	slotptr \text
+ 	.endm
+ 
+ 	@ Equivalent to bufferstring using the relative address set by setvaddress.
+ 	.macro vbufferstring stringVarIndex:req, text:req
+ 	.byte SCR_OP_VBUFFERSTRING
+ 	stringvar \stringVarIndex
+-	.4byte \text
++	slotptr \text
+ 	.endm
+ 
+ 	@ Create a window showing how many Coins the player has.
+@@ -1604,7 +1604,7 @@
+ 	@ Used only in FireRed/LeafGreen, does nothing in Emerald.
+ 	.macro loadhelp text:req
+ 	.byte SCR_OP_LOADHELP
+-	.4byte \text
++	slotptr \text
+ 	.endm
+ 
+ 	@ Used only in FireRed/LeafGreen, does nothing in Emerald.
+@@ -1724,7 +1724,7 @@
+ 	@ Does not wait for player input to continue.
+ 	.macro messageinstant text:req
+ 	.byte SCR_OP_MESSAGEINSTANT
+-	.4byte \text
++	slotptr \text
+ 	.endm
+ 
+ 	@ Equivalent to fadescreen but copies gPlttBufferUnfaded to gPaletteDecompressionBuffer on the fade out
+@@ -1753,7 +1753,7 @@
+ 	@ Starts a Pokenav call with the given text.
+ 	.macro pokenavcall text:req
+ 	.byte SCR_OP_POKENAVCALL
+-	.4byte \text
++	slotptr \text
+ 	.endm
+ 
+ 	@ Warp with a fade to white. Used during the Sootopolis legendary fight.
+diff --git a/asm/macros/field_effect_script.inc b/asm/macros/field_effect_script.inc
+index 38f7e3175..acaed17b8 100644
+--- a/asm/macros/field_effect_script.inc
++++ b/asm/macros/field_effect_script.inc
+@@ -2,22 +2,22 @@
+ 
+ 	.macro field_eff_loadtiles address:req
+ 	.byte 0
+-	.4byte \address
++	slotptr \address
+ 	.endm
+ 
+ 	.macro field_eff_loadfadedpal address:req
+ 	.byte 1
+-	.4byte \address
++	slotptr \address
+ 	.endm
+ 
+ 	.macro field_eff_loadpal address:req
+ 	.byte 2
+-	.4byte \address
++	slotptr \address
+ 	.endm
+ 
+ 	.macro field_eff_callnative address:req
+ 	.byte 3
+-	.4byte \address
++	slotptr \address
+ 	.endm
+ 
+ 	.macro field_eff_end
+@@ -26,19 +26,19 @@
+ 
+ 	.macro field_eff_loadgfx_callnative tiles_address:req, palette_address:req, function_address:req
+ 	.byte 5
+-	.4byte \tiles_address
+-	.4byte \palette_address
+-	.4byte \function_address
++	slotptr \tiles_address
++	slotptr \palette_address
++	slotptr \function_address
+ 	.endm
+ 
+ 	.macro field_eff_loadtiles_callnative tiles_address:req, function_address:req
+ 	.byte 6
+-	.4byte \tiles_address
+-	.4byte \function_address
++	slotptr \tiles_address
++	slotptr \function_address
+ 	.endm
+ 
+ 	.macro field_eff_loadfadedpal_callnative palette_address:req, function_address:req
+ 	.byte 7
+-	.4byte \palette_address
+-	.4byte \function_address
++	slotptr \palette_address
++	slotptr \function_address
+ 	.endm
+diff --git a/asm/macros/m4a.inc b/asm/macros/m4a.inc
+index 0169a3c03..9ef661608 100644
+--- a/asm/macros/m4a.inc
++++ b/asm/macros/m4a.inc
+@@ -1,15 +1,31 @@
+ 	.macro song label:req, music_player:req, unknown:req
++	.ifdef PLATFORM_NATIVE
++	.8byte \label
++	.2byte \music_player
++	.2byte \unknown
++	.space 4  @ Padding
++	.else
+ 	.4byte \label
+ 	.2byte \music_player
+ 	.2byte \unknown
++	.endif
+ 	.endm
+ 
+ 	.macro music_player info_struct:req, track_struct:req, num_tracks:req, unknown:req
++	.ifdef PLATFORM_NATIVE
++	.8byte \info_struct
++	.8byte \track_struct
++	.byte \num_tracks
++	.space 1  @ Padding
++	.2byte \unknown
++	.space 4  @ Padding
++	.else
+ 	.4byte \info_struct
+ 	.4byte \track_struct
+ 	.byte \num_tracks
+ 	.space 1  @ Padding
+ 	.2byte \unknown
++	.endif
+ 	.endm
+ 
+ 	.macro voice_group label:req, starting_note
+diff --git a/asm/macros/map.inc b/asm/macros/map.inc
+index 884ecba5f..2e70581e4 100644
+--- a/asm/macros/map.inc
++++ b/asm/macros/map.inc
+@@ -13,14 +13,14 @@
+ 	@ Defines a map script. 'type' is any MAP_SCRIPT_* constant (see include/constants/map_scripts.h)
+ 	.macro map_script type:req, script:req
+ 	.byte \type
+-	.4byte \script
++	slotptr \script
+ 	.endm
+ 
+ 	@ Defines an entry in a map script table (for either ON_WARP_INTO_MAP_TABLE or ON_FRAME_TABLE)
+ 	.macro map_script_2 var:req, compare:req, script:req
+ 	.2byte \var
+ 	.2byte \compare
+-	.4byte \script
++	slotptr \script
+ 	.endm
+ 
+ 	@ Defines an object event template for map data, to be used by a normal object. Mirrors the struct layout of ObjectEventTemplate in include/global.fieldmap.h
+@@ -36,9 +36,15 @@
+ 	.space 1  @ Padding
+ 	.2byte \trainer_type
+ 	.2byte \sight_radius_tree_etc
++	.ifdef PLATFORM_NATIVE
++	.8byte \script
++	.2byte \event_flag
++	.space 6  @ Padding
++	.else
+ 	.4byte \script
+ 	.2byte \event_flag
+ 	.space 2  @ Padding
++	.endif
+ 	inc _num_npcs
+ 	.endm
+ 
+@@ -54,7 +60,11 @@
+ 	.space 3  @ Padding
+ 	.2byte \target_map_id & 0xFF  @ map num
+ 	.2byte \target_map_id >> 8    @ map group
++	.ifdef PLATFORM_NATIVE
++	.space 16  @ Padding
++	.else
+ 	.space 8  @ Padding
++	.endif
+ 	inc _num_npcs
+ 	.endm
+ 
+@@ -75,8 +85,13 @@
+ 	.space 1  @ Padding
+ 	.2byte \var
+ 	.2byte \varValue
++	.ifdef PLATFORM_NATIVE
++	.space 6  @ Padding
++	.8byte \script
++	.else
+ 	.space 2  @ Padding
+ 	.4byte \script
++	.endif
+ 	inc _num_traps
+ 	.endm
+ 
+@@ -93,12 +108,27 @@
+ 	.byte \elevation
+ 	.byte \kind
+ 	.space 2  @ Padding
++	.ifdef PLATFORM_NATIVE
++	@ the union is pointer-sized: a script, or the secret base id or the
++	@ hidden item in its low bytes
++	.if \kind == BG_EVENT_HIDDEN_ITEM
++		.2byte \arg6
++		.2byte \arg7
++		.space 4
++	.elseif \kind == BG_EVENT_SECRET_BASE
++		.4byte \arg6
++		.space 4
++	.else
++		.8byte \arg6
++	.endif
++	.else
+ 	.if \kind != BG_EVENT_HIDDEN_ITEM
+ 		.4byte \arg6
+ 	.else
+ 		.2byte \arg6
+ 		.2byte \arg7
+ 	.endif
++	.endif
+ 	inc _num_signs
+ 	.endm
+ 
+@@ -123,7 +153,12 @@
+ 	@ Defines the table of event data for a map. Mirrors the struct layout of MapEvents in include/global.fieldmap.h
+ 	.macro map_events npcs:req, warps:req, traps:req, signs:req
+ 	.byte _num_npcs, _num_warps, _num_traps, _num_signs
++	.ifdef PLATFORM_NATIVE
++	.space 4  @ Padding
++	.8byte \npcs, \warps, \traps, \signs
++	.else
+ 	.4byte \npcs, \warps, \traps, \signs
++	.endif
+ 	reset_map_events
+ 	.endm
+ 
+diff --git a/asm/macros/music_voice.inc b/asm/macros/music_voice.inc
+index ff87c56d6..16d281b1f 100644
+--- a/asm/macros/music_voice.inc
++++ b/asm/macros/music_voice.inc
+@@ -1,3 +1,26 @@
++	@ struct ToneData natively (esmeralda-nx): type, key, length, pan_sweep,
++	@ 4 bytes of padding, the 8-byte wav, attack..release, 4 bytes of
++	@ padding: 24 bytes, 8-aligned. These helpers put in the native parts.
++	.macro _tone_pad
++	.ifdef PLATFORM_NATIVE
++	.space 4
++	.endif
++	.endm
++
++	.macro _tone_ptr pointer:req
++	.ifdef PLATFORM_NATIVE
++	.8byte \pointer
++	.else
++	.4byte \pointer
++	.endif
++	.endm
++
++	.ifdef PLATFORM_NATIVE
++	.set _TONE_DATA_SIZE, 24
++	.else
++	.set _TONE_DATA_SIZE, 0xC
++	.endif
++
+ 	.macro voice_directsound base_midi_key:req, pan:req, sample_data_pointer:req, attack:req, decay:req, sustain:req, release:req
+ 	.byte 0
+ 	_voice_directsound \base_midi_key, \pan, \sample_data_pointer, \attack, \decay, \sustain, \release
+@@ -21,11 +44,13 @@
+ 	.else
+ 	.byte 0
+ 	.endif
+-	.4byte \sample_data_pointer
++	_tone_pad
++	_tone_ptr \sample_data_pointer
+ 	.byte \attack
+ 	.byte \decay
+ 	.byte \sustain
+ 	.byte \release
++	_tone_pad
+ 	.endm
+ 
+ 	.macro voice_square_1 base_midi_key:req, pan:req, sweep:req, duty_cycle:req, attack:req, decay:req, sustain:req, release:req
+@@ -45,12 +70,15 @@
+ 	.byte 0
+ 	.endif
+ 	.byte \sweep
++	_tone_pad
+ 	.byte (\duty_cycle & 0x3)
+ 	.byte 0, 0, 0
++	_tone_pad
+ 	.byte (\attack  & 0x7)
+ 	.byte (\decay   & 0x7)
+ 	.byte (\sustain & 0xF)
+ 	.byte (\release & 0x7)
++	_tone_pad
+ 	.endm
+ 
+ 	.macro voice_square_2 base_midi_key:req, pan:req, duty_cycle:req, attack:req, decay:req, sustain:req, release:req
+@@ -70,12 +98,15 @@
+ 	.byte 0
+ 	.endif
+ 	.byte 0
++	_tone_pad
+ 	.byte (\duty_cycle & 0x3)
+ 	.byte 0, 0, 0
++	_tone_pad
+ 	.byte (\attack  & 0x7)
+ 	.byte (\decay   & 0x7)
+ 	.byte (\sustain & 0xF)
+ 	.byte (\release & 0x7)
++	_tone_pad
+ 	.endm
+ 
+ 	.macro voice_programmable_wave base_midi_key:req, pan:req, wave_samples_pointer:req, attack:req, decay:req, sustain:req, release:req
+@@ -95,11 +126,13 @@
+ 	.byte 0
+ 	.endif
+ 	.byte 0
+-	.4byte \wave_samples_pointer
++	_tone_pad
++	_tone_ptr \wave_samples_pointer
+ 	.byte (\attack  & 0x7)
+ 	.byte (\decay   & 0x7)
+ 	.byte (\sustain & 0xF)
+ 	.byte (\release & 0x7)
++	_tone_pad
+ 	.endm
+ 
+ 	.macro voice_noise base_midi_key:req, pan:req, period:req, attack:req, decay:req, sustain:req, release:req
+@@ -119,34 +152,43 @@
+ 	.byte 0
+ 	.endif
+ 	.byte 0
++	_tone_pad
+ 	.byte (\period & 0x1)
+ 	.byte 0, 0, 0
++	_tone_pad
+ 	.byte (\attack  & 0x7)
+ 	.byte (\decay   & 0x7)
+ 	.byte (\sustain & 0xF)
+ 	.byte (\release & 0x7)
++	_tone_pad
+ 	.endm
+ 
+ 	.macro voice_keysplit voice_group_pointer:req, keysplit_table_pointer:req
+ 	.byte 0x40, 0, 0, 0
+-	.4byte \voice_group_pointer
+-	.4byte \keysplit_table_pointer
++	_tone_pad
++	_tone_ptr \voice_group_pointer
++	_tone_ptr \keysplit_table_pointer  @ in attack..release
+ 	.endm
+ 
+ 	.macro voice_keysplit_all voice_group_pointer:req
+ 	.byte 0x80, 0, 0, 0
+-	.4byte \voice_group_pointer
+-	.4byte 0
++	_tone_pad
++	_tone_ptr \voice_group_pointer
++	_tone_ptr 0
+ 	.endm
+ 
+ 	.macro cry sample:req
+ 	.byte 0x20, 60, 0, 0
+-	.4byte \sample
++	_tone_pad
++	_tone_ptr \sample
+ 	.byte 0xff, 0, 0xff, 0
++	_tone_pad
+ 	.endm
+ 
+ 	.macro cry_reverse sample:req
+ 	.byte 0x30, 60, 0, 0
+-	.4byte \sample
++	_tone_pad
++	_tone_ptr \sample
+ 	.byte 0xff, 0, 0xff, 0
++	_tone_pad
+ 	.endm
+diff --git a/data/script_cmd_table.inc b/data/script_cmd_table.inc
+index 805655197..7cbe7b686 100644
+--- a/data/script_cmd_table.inc
++++ b/data/script_cmd_table.inc
+@@ -2,7 +2,11 @@
+ 	.set SCRIPT_CMD_TABLE_ENTRY_MACRO, 1
+ 	.macro script_cmd_table_entry constant:req, value:req
+ 	.if ALLOCATE_SCRIPT_CMD_TABLE
++	.ifdef PLATFORM_NATIVE
++	.8byte \value
++	.else
+ 	.4byte \value
++	.endif
+ 	.else
+ 	enum \constant
+ 	.endif
+@@ -12,7 +16,11 @@
+ 
+ 	enum_start
+ 	.if ALLOCATE_SCRIPT_CMD_TABLE
++	.ifdef PLATFORM_NATIVE
++	.balign 8
++	.else
+ 	.align 2
++	.endif
+ gScriptCmdTable::
+ 	.endif
+ 	script_cmd_table_entry SCR_OP_NOP                           ScrCmd_nop                            @ 0x00
+@@ -245,5 +253,9 @@ gScriptCmdTable::
+ 
+ 	.if ALLOCATE_SCRIPT_CMD_TABLE
+ gScriptCmdTableEnd::
++	.ifdef PLATFORM_NATIVE
++	.8byte ScrCmd_nop
++	.else
+ 	.4byte ScrCmd_nop
+ 	.endif
++	.endif
+diff --git a/data/specials.inc b/data/specials.inc
+index 34f27bfcf..cd9b5e1e3 100644
+--- a/data/specials.inc
++++ b/data/specials.inc
+@@ -1,16 +1,31 @@
+ 	.macro def_special ptr:req, waitstate=0
++	.ifdef PLATFORM_NATIVE
++	@ A local constant in every file that includes this one: a position-
++	@ independent executable cannot take a 16-bit word from another object.
++	.set SPECIAL_\ptr, __special__
++	.endif
+ 	.if ALLOCATE_SPECIAL_TABLE
++	.ifndef PLATFORM_NATIVE
+ 	.global SPECIAL_\ptr
+ 	.set SPECIAL_\ptr, __special__
++	.endif
++	.ifdef PLATFORM_NATIVE
++	.8byte \ptr
++	.else
+ 	.4byte \ptr
+ 	.endif
++	.endif
+ 	.set SPECIAL_WAITSTATE_\ptr, \waitstate
+ 	.set __special__, __special__ + 1
+ 	.endm
+ 
+ .set __special__, 0
+ .if ALLOCATE_SPECIAL_TABLE
++	.ifdef PLATFORM_NATIVE
++		.balign 8
++	.else
+ 		.align 2
++	.endif
+ gSpecials::
+ .endif
+ 	def_special HealPlayerParty
+diff --git a/sound/cry_tables.inc b/sound/cry_tables.inc
+index 22e743363..ffad48f5b 100644
+--- a/sound/cry_tables.inc
++++ b/sound/cry_tables.inc
+@@ -1,4 +1,8 @@
++	.ifdef PLATFORM_NATIVE
++	.balign 8
++	.else
+ 	.align 2
++	.endif
+ gCryTable::
+ 	cry Cry_Bulbasaur
+ 	cry Cry_Ivysaur
+@@ -389,7 +393,11 @@ gCryTable::
+ 	cry Cry_Deoxys
+ 	cry Cry_Chimecho
+ 
++	.ifdef PLATFORM_NATIVE
++	.balign 8
++	.else
+ 	.align 2
++	.endif
+ gCryTable_Reverse::
+ 	cry_reverse Cry_Bulbasaur
+ 	cry_reverse Cry_Ivysaur
+diff --git a/sound/music_player_table.inc b/sound/music_player_table.inc
+index 955d4d556..4838a5c4d 100644
+--- a/sound/music_player_table.inc
++++ b/sound/music_player_table.inc
+@@ -1,11 +1,19 @@
++	.ifdef PLATFORM_NATIVE
++	.equiv TRACK_SIZE, 112  @ sizeof(struct MusicPlayerTrack) with 8-byte pointers
++	.else
+ 	.equiv TRACK_SIZE, 0x50
++	.endif
+ 	.equiv NUM_TRACKS_BGM, 10
+ 	.equiv NUM_TRACKS_SE1, 3
+ 	.equiv NUM_TRACKS_SE2, 9
+ 	.equiv NUM_TRACKS_SE3, 1
+ 
+     .bss
++	.ifdef PLATFORM_NATIVE
++	.balign 8
++	.else
+     .align 2
++	.endif
+ 
+ gMPlayTrack_BGM::
+     .space TRACK_SIZE * NUM_TRACKS_BGM
+@@ -25,7 +33,11 @@ gMPlayTrack_SE3::
+ 
+ 	.section .rodata
+ 
++	.ifdef PLATFORM_NATIVE
++	.balign 8
++	.else
+ 	.align 2
++	.endif
+ gMPlayTable::
+ 	music_player gMPlayInfo_BGM, gMPlayTrack_BGM, NUM_TRACKS_BGM, 0
+ 	music_player gMPlayInfo_SE1, gMPlayTrack_SE1, NUM_TRACKS_SE1, 1
+diff --git a/sound/song_table.inc b/sound/song_table.inc
+index 6e4237b99..9b14b40bb 100644
+--- a/sound/song_table.inc
++++ b/sound/song_table.inc
+@@ -3,8 +3,11 @@
+ 	.equiv MUSIC_PLAYER_SE2,2
+ 	.equiv MUSIC_PLAYER_SE3,3
+ 
++	.ifdef PLATFORM_NATIVE
++	.balign 8
++	.else
+ 	.align 2
+-
++	.endif
+ gSongTable::
+ 	song mus_dummy, MUSIC_PLAYER_BGM, 0
+ 	song se_use_item, MUSIC_PLAYER_SE1, 1

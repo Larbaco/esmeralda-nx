@@ -73,4 +73,90 @@ target_compile_options(pret_game PRIVATE
   ${GAME_POINTER_ERRORS}
   -Wno-trigraphs)
 set_target_properties(pret_game PROPERTIES
+  POSITION_INDEPENDENT_CODE ON
   C_COMPILER_LAUNCHER "${CMAKE_SOURCE_DIR}/tools/pretcc;${PRET_DIR}")
+
+# ---------------------------------------------------------------------------
+# Game data: pret's data/*.s and mid2agb songs, assembled for the host with
+# the native layout (D1: struct pointers 8 bytes, bytecode pointers
+# slot-relative; tools/asm/asm_filter.py and patch 0006's macros).
+# ---------------------------------------------------------------------------
+set(PRETAS "${CMAKE_SOURCE_DIR}/tools/asm/pretas")
+set(ASM_FILTER_FILES
+  "${CMAKE_SOURCE_DIR}/tools/asm/asm_filter.py"
+  "${CMAKE_SOURCE_DIR}/tools/asm/asm_syntax.py"
+  "${CMAKE_SOURCE_DIR}/tools/asm/check_support.py"
+  "${PRETAS}")
+set(DATA_DIR "${CMAKE_BINARY_DIR}/data")
+
+# Everything a data file can .include, so an edit reassembles it.
+file(GLOB_RECURSE PRET_ASM_INCLUDES CONFIGURE_DEPENDS
+  "${PRET_DIR}/asm/*.inc" "${PRET_DIR}/data/*.inc" "${PRET_DIR}/sound/*.inc"
+  "${PRET_DIR}/constants/*.inc")
+
+file(GLOB PRET_DATA_SOURCES RELATIVE "${PRET_DIR}" "${PRET_DIR}/data/*.s")
+set(PRET_DATA_OBJECTS)
+foreach(src IN LISTS PRET_DATA_SOURCES)
+  get_filename_component(name "${src}" NAME_WE)
+  set(obj "${DATA_DIR}/${name}.o")
+  add_custom_command(OUTPUT "${obj}"
+    COMMAND "${PRETAS}" data "${PRET_DIR}" "${src}" "${obj}"
+    DEPENDS "${PRET_DIR}/${src}" ${PRET_ASM_INCLUDES} ${ASM_FILTER_FILES}
+    COMMENT "Assembling ${src}")
+  list(APPEND PRET_DATA_OBJECTS "${obj}")
+endforeach()
+
+# The songs .include MPlayDef.s, which needs the filter too.
+set(MPLAYDEF_DIR "${DATA_DIR}/mplaydef")
+add_custom_command(OUTPUT "${MPLAYDEF_DIR}/MPlayDef.s"
+  COMMAND ${CMAKE_COMMAND} -E make_directory "${MPLAYDEF_DIR}"
+  COMMAND "${PRETAS}" plain "${PRET_DIR}/sound/MPlayDef.s" "${MPLAYDEF_DIR}/MPlayDef.s"
+  DEPENDS "${PRET_DIR}/sound/MPlayDef.s" ${ASM_FILTER_FILES})
+file(GLOB PRET_SONG_MIDIS RELATIVE "${PRET_DIR}" "${PRET_DIR}/sound/songs/midi/*.mid")
+foreach(mid IN LISTS PRET_SONG_MIDIS)
+  string(REGEX REPLACE "\\.mid$" ".s" src "${mid}")
+  get_filename_component(name "${mid}" NAME_WE)
+  set(obj "${DATA_DIR}/songs/${name}.o")
+  add_custom_command(OUTPUT "${obj}"
+    COMMAND "${PRETAS}" song "${PRET_DIR}" "${src}" "${obj}" "${MPLAYDEF_DIR}"
+    DEPENDS "${PRET_DIR}/${mid}" "${MPLAYDEF_DIR}/MPlayDef.s" ${ASM_FILTER_FILES})
+  list(APPEND PRET_DATA_OBJECTS "${obj}")
+endforeach()
+
+# ---------------------------------------------------------------------------
+# Platform layer and the executable
+# ---------------------------------------------------------------------------
+find_package(SDL2 CONFIG QUIET)
+find_package(ZLIB REQUIRED)
+
+file(GLOB PLATFORM_SOURCES "${CMAKE_SOURCE_DIR}/platform/*.c" "${CMAKE_SOURCE_DIR}/platform/m4a/*.c")
+list(FILTER PLATFORM_SOURCES EXCLUDE REGEX "/video_(sdl|none)\\.c$")
+if(SDL2_FOUND)
+  list(APPEND PLATFORM_SOURCES "${CMAKE_SOURCE_DIR}/platform/video_sdl.c")
+else()
+  message(STATUS "SDL2 not found: windowless build (--headless only)")
+  list(APPEND PLATFORM_SOURCES "${CMAKE_SOURCE_DIR}/platform/video_none.c")
+endif()
+
+# pret's flash driver and RTC talk to cartridge hardware; platform/flash.c
+# and platform/rtc_siirtc.c replace them at link time.
+set(PRET_REPLACED_REGEX "/src/(agb_flash|agb_flash_1m|agb_flash_mx|agb_flash_le|siirtc)\\.c\\.o$")
+
+add_executable(esmeralda
+  ${PLATFORM_SOURCES}
+  "$<FILTER:$<TARGET_OBJECTS:pret_game>,EXCLUDE,${PRET_REPLACED_REGEX}>"
+  ${PRET_DATA_OBJECTS})
+add_dependencies(esmeralda pret_assets)
+target_include_directories(esmeralda PRIVATE "${CMAKE_SOURCE_DIR}/platform")
+# Platform files that read the game's structs include pret's headers.
+target_compile_options(esmeralda PRIVATE -iquote "${PRET_DIR}/include")
+target_compile_definitions(esmeralda PRIVATE ${GAME_DEFINES})
+target_compile_options(esmeralda PRIVATE ${GAME_CHAR_FLAGS} -std=gnu17 -fno-strict-aliasing -fwrapv)
+target_link_libraries(esmeralda PRIVATE ZLIB::ZLIB)
+if(SDL2_FOUND)
+  target_link_libraries(esmeralda PRIVATE SDL2::SDL2)
+endif()
+set_target_properties(esmeralda PROPERTIES
+  POSITION_INDEPENDENT_CODE ON
+  RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
+target_link_options(esmeralda PRIVATE -pie -Wl,-z,noexecstack)

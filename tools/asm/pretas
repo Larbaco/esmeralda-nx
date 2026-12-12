@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Assembles pret data for the host with the native data layout (D1).
+#
+#   pretas data   <pret> <data/X.s> <out.o> [cpp flags]  preproc | cpp | preproc | filter | as
+#   pretas song   <pret> <song.s>   <out.o> <MPlayDef dir>  filter | as
+#   pretas plain  <in.s> <out.s>                           filter only (MPlayDef.s)
+#
+# asm_filter.py turns ARM syntax into the host's and lays out pointers:
+# struct pointers 8 bytes, bytecode pointers slot-relative. The kind of
+# data/maps.s and data/map_events.s is mapjson's output.
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+AS="${PRET_AS:-as}"
+mode=$1; shift
+filter() { python3 -I "$here/asm_filter.py" "$@"; }
+
+case $mode in
+  data)
+    pret=$1 src=$2 out=$(realpath -m "$3"); shift 3
+    kind=data
+    case $src in data/maps.s|data/map_events.s) kind=mapjson ;; esac
+    cd "$pret"
+    tools/preproc/preproc "$src" charmap.txt \
+      | cc -E -I include "$@" - \
+      | tools/preproc/preproc -ie "$src" charmap.txt \
+      | filter --pointer-size 8 --input "$kind" --source "$src" \
+      | "$AS" --noexecstack --defsym PLATFORM_NATIVE=1 -o "$out"
+    ;;
+  song)
+    pret=$1 src=$2 out=$(realpath -m "$3") inc=$(realpath -m "$4")
+    cd "$pret"
+    filter --pointer-size 8 --input song --source "$src" < "$src" \
+      | "$AS" --noexecstack --defsym PLATFORM_NATIVE=1 -I "$inc" -o "$out"
+    ;;
+  plain)
+    filter < "$1" > "$2"
+    ;;
+  *) echo "usage: see $0" >&2; exit 2 ;;
+esac
