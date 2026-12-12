@@ -26,8 +26,8 @@ take it from `PRET_PREPROC`, and the data is assembled with
 | `sdmc:/switch/esmeralda-nx/esmeralda-nx.nro` | the game |
 | `sdmc:/switch/esmeralda-nx/rom.gba` | the owner's ROM, checked by SHA-1 only; a missing or wrong file opens the system error applet |
 | `sdmc:/switch/esmeralda-nx/emerald.sav`, `.rtc` | the 128 KiB flash save (GBA layout) and the clock offset |
-| `sdmc:/switch/esmeralda-nx/args.txt` | optional: the host build's options (`--press`, `--frames`, `--shot`, `--save`), plus `--ff-mult N` and `--filter nearest\|sharp` |
-| `sdmc:/switch/esmeralda-nx/logs/<run>/` | `boot.log`, `frames.csv`, `stderr.log`, `crash.txt` |
+| `sdmc:/switch/esmeralda-nx/args.txt` | optional: the host build's options (`--press`, `--frames`, `--shot`, `--save`, `--headless`, `--replay`, `--narrow`), plus `--ff-mult N` and `--filter nearest\|sharp` |
+| `sdmc:/switch/esmeralda-nx/logs/<run>/` | `boot.log`, `frames.csv`, `stdout.log`, `stderr.log`, `crash.txt`; `replay/` for a replay (run log, screenshots, save) |
 
 Pad: A, B, L, R, Plus = Start, Minus = Select, D-pad or left stick. ZR held
 fast-forwards at 3× (`--ff-mult`). While fast-forwarding the host draws at
@@ -36,6 +36,27 @@ the PPU (`frame_skip_next_picture`).
 
 Audio: the 65536 Hz mix is resampled linearly to audren's 48 kHz
 (`platform/switch/nx_sound.c`).
+
+## Replays
+
+`--headless --replay sdmc:/switch/esmeralda-nx/<script>` in `args.txt` plays
+an input replay (`platform/replay.h`) as on Linux: no pacing, no sound
+output, and the PPU draws only the frames a screenshot reads. Scripts name
+pret's static functions and variables (`task:main_menu.c:Task_...`); the NRO
+keeps no symbol table, so `tools/pretcc` gives each a global alias and
+`tools/replay/symbols.py` links a table of them into both builds
+(`platform/replay_symbols.h`). Without `--headless` the replay plays in the
+window at 1x, with the pad still read.
+
+`tests/route/run-nx.sh [--evidence]` plays `tests/route/first-gym.replay`
+this way in Ryujinx (`$RYU_ROOT`, the ROM at `rom.gba`) and fails unless the
+run log equals `docs/evidence/g1/run.log` and the screenshots equal those of
+a Linux run of the same tree (`tests/route/run.sh`, `build/route/run1`). On
+2026-12-12 they were equal: 390 lines, 12 screenshots, PASS at frame 191029
+with `FLAG_BADGE01_GET` (`docs/evidence/g1-nx/`), at 284 wide. The guest
+took 1418 s (135 frames/s, 83011 of 191029 frames drawn) with another
+Ryujinx running beside it; the same route at 240 wide, before widescreen,
+took 802 s (238 frames/s) with Ryujinx alone on the host.
 
 ## Evidence (Ryujinx)
 
