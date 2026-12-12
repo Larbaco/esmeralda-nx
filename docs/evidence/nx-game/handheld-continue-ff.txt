@@ -1,0 +1,22 @@
+# tools/nx-game-evidence.sh: handheld, CONTINUE, walk with the pad, ZR held 20 s
+label: nx-handheld-continue  mode: handheld  flags: none
+nro: ~/Jogos/esmeralda-nx-wt/switch/build/nx-game/esmeralda-nx.nro (28befd00ccd7)
+guest run: 20261212-213927 (before: 20261212-213427)
+host cpu: mean 32% busy, 0.0 s at >=95%, cpu pressure avg10 max 5.0% (16 cpus)
+[    45.848] ff: on (x3) at frame 2150
+[    65.867] ff: off at frame 5737
+[    70.275] exit: begin at frame 6000; 63.589 s, mean 94.356 fps, 6 resync(s); audio 13 underrun(s), 1927465 frame(s) dropped, 2889917 played (45446.7 Hz)
+~/.cache/esmeralda-nx/ryu-evidence/nx-handheld-continue/guest-logs/frames.csv: rows 120..5999 (warmup 120 skipped)
+GBA frame 16.7427 ms = 59.7275 fps
+1x: 2293 frames over 38.43 s, 59.661 fps
+  dt ms   p50 16.742  p95 17.086  p99 21.532  max 48.439
+  work ms p50 9.000  p95 13.489  p99 20.782  max 48.438
+  draw ms p50 0.847  p95 2.214  p99 5.436  max 18.879  (2293 drawn)
+  frames over 16.74 ms: 1197  over 17.5 ms: 68  over 33 ms: 6
+fast-forward (ff_mult 3): 3587 frames over 20.02 s, 179.182 fps
+  dt ms   p50 5.567  p95 10.421  p99 14.812  max 39.357
+  work ms p50 0.642  p95 10.415  p99 14.811  max 39.357
+  draw ms p50 0.864  p95 2.351  p99 4.693  max 31.620  (879 drawn)
+  frames over 16.74 ms: 17  over 17.5 ms: 14  over 33 ms: 1
+  3.00x GBA speed; drawn 879 of 3587 frames
+audio: 5 underrun(s), 1926020 frame(s) dropped, consumed 47889 frames/s, queue now 2107

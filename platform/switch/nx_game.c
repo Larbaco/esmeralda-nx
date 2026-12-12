@@ -30,6 +30,7 @@ _Static_assert(NX_KEY_A == INPUT_A && NX_KEY_B == INPUT_B && NX_KEY_SELECT == IN
                "nx_host's key bits are KEYINPUT's");
 
 static bool s_started;
+static bool s_skipped; /* this frame's picture was not drawn (fast-forward) */
 
 int video_init(void)
 {
@@ -52,7 +53,9 @@ void video_shutdown(void)
 
 bool video_present(const uint16_t *pixels, uint16_t *held)
 {
-    nx_host_present(pixels, FRAME_WIDTH, FRAME_HEIGHT);
+    nx_host_present(s_skipped ? NULL : pixels, FRAME_WIDTH, FRAME_HEIGHT);
+    s_skipped = !nx_host_picture_wanted();
+    frame_skip_next_picture(s_skipped);
     *held = nx_host_poll_input().keys;
     return !nx_host_should_quit();
 }

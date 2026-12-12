@@ -55,9 +55,15 @@ void nx_host_shutdown(void);
 bool nx_host_should_quit(void);
 
 /* Frame boundary. `gba555` is the GBA colour layout (red bits 0-4, green
- * 5-9, blue 10-14, bit 15 ignored), w x h pixels, rows packed. While fast-
- * forwarding, frames are drawn at most once per 60 Hz display refresh. */
+ * 5-9, blue 10-14, bit 15 ignored), w x h pixels, rows packed, or NULL when
+ * the frame has no new picture. While fast-forwarding, frames are drawn at
+ * most once per 60 Hz display refresh. */
 void nx_host_present(const uint16_t *gba555, int w, int h);
+
+/* Whether the next nx_host_present will draw its picture: always at 1x;
+ * while fast-forwarding, only when a display refresh has gone by. A caller
+ * that skips rendering the frames this refuses passes NULL for them. */
+bool nx_host_picture_wanted(void);
 
 /* Interleaved stereo s16 at NX_HOST_AUDIO_RATE. Returns the frames accepted;
  * the rest are dropped (counted) when the queue is full, e.g. under FF. */

@@ -1,0 +1,16 @@
+# tools/nx-game-evidence.sh: handheld, new game to Littleroot and a save, 1x
+label: nx-handheld-new  mode: handheld  flags: none
+nro: ~/Jogos/esmeralda-nx-wt/switch/build/nx-game/esmeralda-nx.nro (28befd00ccd7)
+guest run: 20261212-213427 (before: 20261212-213029)
+host cpu: mean 32% busy, 0.0 s at >=95%, cpu pressure avg10 max 5.6% (16 cpus)
+pace resyncs: 5
+save: counter=1 name=AAAAAAA time=0:01:16 badges=0 map=1.0 LittlerootTown_BrendansHouse_1F pos=[8, 7] clock=0d00:00:00
+~/.cache/esmeralda-nx/ryu-evidence/nx-handheld-new/guest-logs/frames.csv: rows 120..10699 (warmup 120 skipped)
+GBA frame 16.7427 ms = 59.7275 fps
+1x: 10580 frames over 177.27 s, 59.683 fps
+  dt ms   p50 16.742  p95 16.850  p99 18.554  max 129.544
+  work ms p50 8.688  p95 12.049  p99 15.647  max 129.405
+  draw ms p50 0.843  p95 2.070  p99 4.447  max 21.816  (10580 drawn)
+  frames over 16.74 ms: 5582  over 17.5 ms: 210  over 33 ms: 8
+FAIL: 1x p99 18.554 ms > 17.5
+audio: 4 underrun(s), 4667 frame(s) dropped, consumed 47937 frames/s, queue now 1675

@@ -39,6 +39,13 @@ void frame_shutdown(void);
  * V-Blank, no keys held. */
 void frame_power_on(void);
 
+/* Fast-forward: the next frame runs without drawing its picture (the host
+ * shows at most one frame per display refresh). Interrupts, DMA, timers
+ * and sound run as usual, and the PPU keeps no state from line to line that
+ * V-Blank does not latch again, so the frame after draws correctly. The
+ * host hook then gets the last drawn picture. */
+void frame_skip_next_picture(bool skip);
+
 /* One frame (bios_control.c's frame hook). */
 void frame_run(void);
 

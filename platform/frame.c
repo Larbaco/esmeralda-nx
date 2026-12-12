@@ -29,6 +29,7 @@ static struct {
     frame_host_hook host;
     uint32_t frames;
     bool reported_render_error;
+    bool skip_picture;
     bool recording;
     uint32_t audio_frames_queued;
     struct sound_grid grid;
@@ -135,11 +136,17 @@ static void draw_line(uint16_t line)
     }
 }
 
+void frame_skip_next_picture(bool skip)
+{
+    frame.skip_picture = skip;
+}
+
 void frame_run(void)
 {
     for (uint16_t line = 0; line < LCD_VISIBLE_LINES; line++) {
         raise_and_dispatch(lcd_status_begin_line(line));
-        draw_line(line);
+        if (!frame.skip_picture)
+            draw_line(line);
         unsigned hblank = lcd_status_begin_hblank();
         (void)dma_run_timing(DMA_TIMING_HBLANK);
         raise_and_dispatch(hblank);

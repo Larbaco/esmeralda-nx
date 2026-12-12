@@ -246,6 +246,19 @@ static void pace(int mult, uint64_t now) {
     }
 }
 
+/* One frame's period at this pacing; 0 when uncapped. */
+static uint64_t paced_ns(int mult) {
+    return mult == 0 ? 0 : (uint64_t)(NX_HOST_FRAME_NS / mult);
+}
+
+bool nx_host_picture_wanted(void) {
+    int mult = s_input.fast_forward ? s_ff_mult : (s_uncapped ? 0 : 1);
+
+    /* nx_host_present's draw test with the time it is called now; the
+     * next present comes later, so a wanted picture is always drawn. */
+    return mult == 1 || now_ns() - s_last_draw_ns + paced_ns(mult) >= DRAW_MIN_NS;
+}
+
 void nx_host_present(const uint16_t *gba555, int w, int h) {
     bool ff = s_input.fast_forward;
     int mult = ff ? s_ff_mult : (s_uncapped ? 0 : 1);
@@ -256,7 +269,7 @@ void nx_host_present(const uint16_t *gba555, int w, int h) {
     int n;
 
     t = now_ns();
-    if (s_video_ok && (mult == 1 || t - s_last_draw_ns >= DRAW_MIN_NS)) {
+    if (s_video_ok && gba555 != NULL && (mult == 1 || t - s_last_draw_ns + paced_ns(mult) >= DRAW_MIN_NS)) {
         draw_frame(gba555, w, h);
         s_last_draw_ns = t;
         drawn = true;
