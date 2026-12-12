@@ -178,7 +178,8 @@ list(FILTER PLATFORM_SOURCES EXCLUDE REGEX "/(video_sdl|video_none|audio|audio_n
 if(NINTENDO_SWITCH)
   # video.h and audio.h on nx_host.h (cmake/switch.cmake's nx_host target).
   list(APPEND PLATFORM_SOURCES "${CMAKE_SOURCE_DIR}/platform/switch/nx_game.c"
-    "${CMAKE_SOURCE_DIR}/platform/switch/nx_sound.c")
+    "${CMAKE_SOURCE_DIR}/platform/switch/nx_sound.c" "${CMAKE_SOURCE_DIR}/platform/switch/nx_lines.c")
+  list(FILTER PLATFORM_SOURCES EXCLUDE REGEX "/platform/line_workers\\.c$")
 else()
   find_package(SDL2 CONFIG QUIET)
   if(SDL2_FOUND)

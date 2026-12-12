@@ -3,6 +3,7 @@
  */
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "audio.h"
 #include "audio_dump.h"
@@ -14,6 +15,7 @@
 #include "input.h"
 #include "interrupt.h"
 #include "lcd_status.h"
+#include "line_workers.h"
 #include "m4a_output.h"
 #include "ppu.h"
 #include "psg.h"
@@ -31,10 +33,13 @@ static struct {
     bool reported_render_error;
     bool skip_picture;
     bool recording;
+    bool check_lines; /* ESMERALDA_PPU_CHECK: deferred lines vs drawn at their moment */
+    uint32_t check_failures;
     uint32_t audio_frames_queued;
     struct sound_grid grid;
     struct sound_mix_state mix;
     uint16_t pixels[PPU_VIEW_WIDTH * FRAME_HEIGHT];
+    uint16_t check_pixels[PPU_VIEW_WIDTH * FRAME_HEIGHT];
     int8_t fifo_a[SOUND_GRID_MAX_SAMPLES_PER_FRAME];
     int8_t fifo_b[SOUND_GRID_MAX_SAMPLES_PER_FRAME];
     int16_t psg[SOUND_GRID_MAX_SAMPLES_PER_FRAME * 2];
@@ -46,6 +51,7 @@ int frame_init(frame_host_hook host, bool audio_to_device, const char *audio_dum
     frame.host = host;
     frame.frames = 0;
     frame.audio_frames_queued = 0;
+    frame.check_lines = getenv("ESMERALDA_PPU_CHECK") != NULL;
     if (psg_init(FRAME_AUDIO_RATE_HZ) != PSG_OK) {
         (void)fprintf(stderr, "frame: psg_init failed\n");
         return -1;
@@ -64,6 +70,10 @@ int frame_init(frame_host_hook host, bool audio_to_device, const char *audio_dum
 
 void frame_shutdown(void)
 {
+    line_workers_shutdown();
+    if (frame.check_lines)
+        (void)fprintf(stderr, "frame: ESMERALDA_PPU_CHECK: %u frame(s) where a deferred line differed\n",
+                      frame.check_failures);
     if (frame.recording)
         (void)audio_dump_finish();
     frame.recording = false;
@@ -128,13 +138,45 @@ static void raise_and_dispatch(unsigned requested)
     (void)interrupt_dispatch();
 }
 
-static void draw_line(uint16_t line)
+static void report_render_error(const char *what, unsigned line, int result)
 {
-    int result = ppu_render_line(line, &frame.pixels[(size_t)line * ppu_line_width()]);
-
     if (result != PPU_OK && !frame.reported_render_error) {
-        (void)fprintf(stderr, "frame: ppu_render_line(%u) failed with %d (reported once)\n", line, result);
+        (void)fprintf(stderr, "frame: %s(%u) failed with %d (reported once)\n", what, line, result);
         frame.reported_render_error = true;
+    }
+}
+
+/* A line's registers are captured at its moment in the frame and the line
+ * is drawn after the last one (draw_lines). The pixels are the same: between
+ * the lines only H-Blank DMA and the H-Blank and V-Count handlers run, and
+ * in pret they write I/O registers only (the scanline effects, the battle
+ * transitions), which the capture holds. VRAM, palette RAM and OAM change
+ * at V-Blank and in game code, after the frame's lines are drawn.
+ * ESMERALDA_PPU_CHECK=1 also draws each line at its moment and reports a
+ * frame where the two differ. */
+static void capture_line(uint16_t line)
+{
+    uint16_t *row = &frame.check_pixels[(size_t)line * ppu_line_width()];
+
+    if (frame.check_lines)
+        report_render_error("ppu_render_line", line, ppu_render_line(line, row));
+    else
+        report_render_error("ppu_capture_line", line, ppu_capture_line(line));
+}
+
+static void draw_captured(unsigned line)
+{
+    report_render_error("ppu_draw_captured_line", line,
+                        ppu_draw_captured_line((uint16_t)line, &frame.pixels[(size_t)line * ppu_line_width()]));
+}
+
+static void draw_lines(void)
+{
+    line_workers_run(draw_captured, LCD_VISIBLE_LINES);
+    if (frame.check_lines
+        && memcmp(frame.pixels, frame.check_pixels, sizeof frame.pixels[0] * ppu_line_width() * LCD_VISIBLE_LINES)) {
+        if (frame.check_failures++ == 0)
+            (void)fprintf(stderr, "frame: ESMERALDA_PPU_CHECK: frame %u differs\n", frame.frames + 1);
     }
 }
 
@@ -148,11 +190,13 @@ void frame_run(void)
     for (uint16_t line = 0; line < LCD_VISIBLE_LINES; line++) {
         raise_and_dispatch(lcd_status_begin_line(line));
         if (!frame.skip_picture)
-            draw_line(line);
+            capture_line(line);
         unsigned hblank = lcd_status_begin_hblank();
         (void)dma_run_timing(DMA_TIMING_HBLANK);
         raise_and_dispatch(hblank);
     }
+    if (!frame.skip_picture)
+        draw_lines();
     timer_advance(GBA_CYCLES_PER_FRAME);
     raise_and_dispatch(0);
 
