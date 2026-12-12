@@ -16,13 +16,12 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define FRAME_WIDTH 240
 #define FRAME_HEIGHT 160
 
 /* Called after each frame, with the frame's number (1 = the first frame)
- * and its picture (BGR555, FRAME_WIDTH x FRAME_HEIGHT). It returns false to
- * end the run. */
-typedef bool (*frame_host_hook)(uint32_t frame, const uint16_t *pixels);
+ * and its picture (BGR555, width x FRAME_HEIGHT: ppu_line_width(), 240, or
+ * the wide view's 284). It returns false to end the run. */
+typedef bool (*frame_host_hook)(uint32_t frame, const uint16_t *pixels, unsigned width);
 
 /* GBATEK SOUNDBIAS mode 1: the sound unit samples at 65536 Hz. */
 #define FRAME_AUDIO_RATE_HZ 65536u

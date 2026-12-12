@@ -33,7 +33,7 @@
 #include "gba_memmap.h"
 #include "ppu.h"
 
-#define PPU_BG_COUNT 4        /* GBATEK "LCD I/O BG Control": BG0-BG3 */
+#define PPU_BG_COUNT PPU_BG_LAYERS /* GBATEK "LCD I/O BG Control": BG0-BG3 */
 #define PPU_AFFINE_BG_FIRST 2 /* GBATEK "LCD I/O BG Rotation/Scaling": BG2 and BG3 */
 #define PPU_AFFINE_BG_COUNT 2
 #define PPU_WINDOW_COUNT 2 /* GBATEK "LCD I/O Window Feature": WIN0 and WIN1 */
@@ -145,6 +145,43 @@ struct ppu_regs {
     uint16_t bldalpha;
     uint16_t bldy;
 };
+
+/* ---- the dots of a line ---- */
+
+/* The longest line: a wide frame's (ppu.h). */
+#define PPU_LINE_MAX PPU_VIEW_WIDTH
+
+/* GBATEK "LCD OBJ - OAM Attributes": OBJ X is 9 bits, 256-511 are -256..-1.
+ * A wide frame reads 256 up to the end of its right margin as positive: on
+ * the GBA's 240 dots an OBJ there draws nothing either way, since an OBJ is
+ * at most 128 dots wide. */
+#define PPU_OBJ_X_FIRST_NEGATIVE 256
+#define PPU_OBJ_X_FIRST_NEGATIVE_WIDE (PPU_SCREEN_WIDTH + PPU_VIEW_MARGIN)
+
+/* Which dots a line draws, and what the wide view adds (ppu.h). Index i of
+ * every line buffer is screen x = x0 + i. A GBA line (narrow frames, and
+ * every frame with widescreen off) is x0 = 0, count = 240, no wide maps and
+ * OAM X read as the GBA reads it. */
+struct ppu_view {
+    int32_t x0;                          /* 0, or -PPU_VIEW_MARGIN in a wide frame */
+    uint32_t count;                      /* PPU_SCREEN_WIDTH or PPU_VIEW_WIDTH */
+    int32_t obj_x_first_negative;        /* OAM X from here on is X - 512 */
+    const uint16_t *wide_map[PPU_BG_COUNT]; /* a text BG's margin map, or NULL: transparent there */
+    uint16_t wide_hofs_bias;
+    bool wide_debug;                     /* undrawn wide cells are PPU_WIDE_DEBUG_COLOUR */
+};
+
+/* x mod m for a positive m, in [0, m) also for negative x (C's % truncates). */
+static inline int32_t ppu_floor_mod(int32_t x, int32_t m)
+{
+    const int32_t r = x % m;
+    return r < 0 ? r + m : r;
+}
+
+static inline bool ppu_on_gba_screen(int32_t x)
+{
+    return x >= 0 && x < PPU_SCREEN_WIDTH;
+}
 
 /* ---- bounds-checked reads of the GBA regions ---- */
 
@@ -277,31 +314,36 @@ void ppu_affine_reference_pick_up_writes(struct ppu_affine_reference *ref, const
  * hardware does after each line, wrapping at 28 bits. */
 void ppu_affine_reference_step(struct ppu_affine_reference *ref, const struct ppu_affine_regs *regs);
 
-/* Draws text BG bg (0-3) for line into out: a colour per dot, or PPU_TRANSPARENT. */
-void ppu_bg_render_text(const struct ppu_regs *regs, unsigned bg, uint16_t line, uint16_t out[PPU_SCREEN_WIDTH]);
+/* Draws text BG bg (0-3) for line into out: a colour per dot of the view,
+ * or PPU_TRANSPARENT. A dot outside the GBA screen reads the BG's wide map,
+ * or is transparent without one. */
+void ppu_bg_render_text(const struct ppu_regs *regs, const struct ppu_view *view, unsigned bg, uint16_t line,
+                        uint16_t out[PPU_LINE_MAX]);
 
 /* Draws rotation/scaling BG bg (2 or 3) for line from its internal reference
- * point into out, as ppu_bg_render_text. */
-void ppu_bg_render_affine(const struct ppu_regs *regs, unsigned bg, const struct ppu_affine_reference *ref,
-                          uint16_t line, uint16_t out[PPU_SCREEN_WIDTH]);
+ * point into out, as ppu_bg_render_text; transparent outside the GBA screen. */
+void ppu_bg_render_affine(const struct ppu_regs *regs, const struct ppu_view *view, unsigned bg,
+                          const struct ppu_affine_reference *ref, uint16_t line, uint16_t out[PPU_LINE_MAX]);
 
 /* ---- ppu_obj.c ---- */
 
 /* The OBJ layer of one line: for each dot, the top-most OBJ pixel (GBATEK
  * "LCD I/O Color Special Effects", The OBJ Layer) and the OBJ window mask. */
 struct ppu_obj_line {
-    uint16_t colour[PPU_SCREEN_WIDTH];  /* PPU_TRANSPARENT where no OBJ is drawn */
-    uint8_t priority[PPU_SCREEN_WIDTH]; /* the drawn OBJ's priority relative to BG, 0-3 */
-    bool semi_transparent[PPU_SCREEN_WIDTH];
-    bool in_obj_window[PPU_SCREEN_WIDTH]; /* an OBJ window OBJ has a non-zero dot here */
+    uint16_t colour[PPU_LINE_MAX];  /* PPU_TRANSPARENT where no OBJ is drawn */
+    uint8_t priority[PPU_LINE_MAX]; /* the drawn OBJ's priority relative to BG, 0-3 */
+    bool semi_transparent[PPU_LINE_MAX];
+    bool in_obj_window[PPU_LINE_MAX]; /* an OBJ window OBJ has a non-zero dot here */
 };
 
 /* Empties the line: no OBJ pixel, no OBJ window. */
 void ppu_obj_clear_line(struct ppu_obj_line *out);
 
-/* Draws the OBJs that cover line into out, within the line's OBJ rendering
- * cycle budget. Does not look at DISPCNT's OBJ enable bit: the caller does. */
-void ppu_obj_render_line(const struct ppu_regs *regs, uint16_t line, struct ppu_obj_line *out);
+/* Draws the OBJs that cover line in the view into out, within the line's
+ * OBJ rendering cycle budget. Does not look at DISPCNT's OBJ enable bit: the
+ * caller does. */
+void ppu_obj_render_line(const struct ppu_regs *regs, const struct ppu_view *view, uint16_t line,
+                         struct ppu_obj_line *out);
 
 /* ---- ppu_window.c ---- */
 
@@ -309,11 +351,12 @@ void ppu_obj_render_line(const struct ppu_regs *regs, uint16_t line, struct ppu_
  * byte the first coordinate, low byte one past the last). */
 bool ppu_window_span_contains(uint16_t span, uint16_t coordinate);
 
-/* For each dot of line, the WININ/WINOUT control byte of the region the dot is
- * in (bits 0-4 layers, bit 5 effects), or PPU_WINDOW_ALL_ENABLED when no
- * window is enabled in DISPCNT. */
-void ppu_window_render_line(const struct ppu_regs *regs, uint16_t line, const struct ppu_obj_line *obj,
-                            uint8_t control[PPU_SCREEN_WIDTH]);
+/* For each dot of the view on line, the WININ/WINOUT control byte of the
+ * region the dot is in (bits 0-4 layers, bit 5 effects), or
+ * PPU_WINDOW_ALL_ENABLED when no window is enabled in DISPCNT. A dot outside
+ * the GBA screen is in WIN0 or WIN1 if the nearest screen edge dot is. */
+void ppu_window_render_line(const struct ppu_regs *regs, const struct ppu_view *view, uint16_t line,
+                            const struct ppu_obj_line *obj, uint8_t control[PPU_LINE_MAX]);
 
 /* ---- ppu_blend.c ---- */
 

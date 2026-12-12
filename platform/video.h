@@ -10,11 +10,13 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-int video_init(void);
+/* A window for width x 160 frames (240, or the wide view's 284). */
+int video_init(unsigned width);
 void video_shutdown(void);
 
-/* Shows a 240x160 BGR555 frame and reads the keyboard: held gets the GBA
- * keys down (input.h bits). False when the user closed the window. */
+/* Shows a BGR555 frame of video_init's size and reads the keyboard: held
+ * gets the GBA keys down (input.h bits). False when the user closed the
+ * window. */
 bool video_present(const uint16_t *pixels, uint16_t *held);
 
 /* Waits out the rest of the frame period, GBATEK's 59.7275 Hz. */

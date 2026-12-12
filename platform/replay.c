@@ -615,6 +615,9 @@ static int write_file_name(char *out, size_t size, const char *name, const char 
     return n < 0 || (size_t)n >= size ? -1 : 0;
 }
 
+/* The width of the frame being played: 284 wide, 240 for --narrow. */
+static unsigned frame_width;
+
 static enum outcome run(const struct command *c, uint32_t frame, const uint16_t *pixels, struct step *s)
 {
     uint32_t elapsed = frame - r.start;
@@ -690,7 +693,7 @@ static enum outcome run(const struct command *c, uint32_t frame, const uint16_t 
         return CONTINUE;
     case V_SCREENSHOT:
         if (write_file_name(path, sizeof path, c->text, "png") != 0
-            || png_write_bgr555(path, pixels, FRAME_WIDTH, FRAME_HEIGHT) != 0)
+            || png_write_bgr555(path, pixels, frame_width, FRAME_HEIGHT) != 0)
             return fail(s, "cannot write %s", path);
         return DONE;
     case V_DUMP_MAP:
@@ -765,7 +768,7 @@ static void on_failure(uint32_t frame, const struct command *c, const char *mess
     where(place, sizeof place);
     log_line(frame, "FAIL line %u: %s: %s  at %s", c->line, c->words, message, place);
     if (write_file_name(path, sizeof path, "fail", "png") == 0)
-        (void)png_write_bgr555(path, pixels, FRAME_WIDTH, FRAME_HEIGHT);
+        (void)png_write_bgr555(path, pixels, frame_width, FRAME_HEIGHT);
     if (rg_player_pos(&(int){0}, &(int){0}) && write_file_name(path, sizeof path, "fail-map", "txt") == 0)
         (void)rg_dump_map(path);
 }
@@ -785,8 +788,9 @@ static size_t next_command(const struct command *c)
     }
 }
 
-enum replay_status replay_frame(uint32_t frame, const uint16_t *pixels, uint16_t *keys)
+enum replay_status replay_frame(uint32_t frame, const uint16_t *pixels, unsigned width, uint16_t *keys)
 {
+    frame_width = width;
     *keys = 0;
     watch(frame);
     for (int guard = 0; guard < MAX_INSTANT_COMMANDS; guard++) {

@@ -78,10 +78,10 @@ enum obj_mode { MODE_NORMAL = 0, MODE_SEMI_TRANSPARENT = 1, MODE_OBJ_WINDOW = 2,
 #define ATTR2_PRIORITY_SHIFT 10u
 #define ATTR2_PALETTE_SHIFT 12u
 
-/* Y is 8 bits, wrapping at 256; X is 9 bits, 256-511 being negative. */
+/* Y is 8 bits, wrapping at 256; X is 9 bits, 256-511 being negative
+ * (PPU_OBJ_X_FIRST_NEGATIVE; the wide view moves that line, ppu_view). */
 #define Y_RANGE 256
 #define X_RANGE 512
-#define X_FIRST_NEGATIVE 256
 
 /* GBATEK "LCD OBJ - OAM Rotation/Scaling Parameters": group n's PA at OAM
  * 6 + 32n, PB, PC, PD 8 bytes apart. */
@@ -138,7 +138,7 @@ struct line_obj {
 
 void ppu_obj_clear_line(struct ppu_obj_line *out)
 {
-    for (unsigned x = 0; x < PPU_SCREEN_WIDTH; x++) {
+    for (unsigned x = 0; x < PPU_LINE_MAX; x++) {
         out->colour[x] = PPU_TRANSPARENT;
         out->priority[x] = 0;
         out->semi_transparent[x] = false;
@@ -162,8 +162,9 @@ static void read_affine_group(struct obj *obj)
     obj->pd = ppu_signed_halfword(ppu_oam_halfword(base + GROUP_PD_OFFSET));
 }
 
-/* Reads OBJ index from OAM; false if it is not displayed at all. */
-static bool read_obj(uint32_t index, struct obj *obj)
+/* Reads OBJ index from OAM; false if it is not displayed at all. X values
+ * from x_first_negative on are negative (ppu_view). */
+static bool read_obj(uint32_t index, int32_t x_first_negative, struct obj *obj)
 {
     const uint32_t base = index * OAM_OBJ_BYTES;
     obj->attr0 = ppu_oam_halfword(base);
@@ -184,7 +185,7 @@ static bool read_obj(uint32_t index, struct obj *obj)
     if (obj->y + obj->area_height > Y_RANGE)
         obj->y -= Y_RANGE;
     obj->x = (int32_t)(obj->attr1 & ATTR1_X_MASK);
-    if (obj->x >= X_FIRST_NEGATIVE)
+    if (obj->x >= x_first_negative)
         obj->x -= X_RANGE;
     if (obj->affine)
         read_affine_group(obj);
@@ -198,22 +199,34 @@ static int32_t cycle_cost(const struct obj *obj)
     return obj->affine ? AFFINE_SETUP_CYCLES + AFFINE_CYCLES_PER_DOT * obj->area_width : obj->area_width;
 }
 
-/* The OBJs on line, in OAM order, cut by the cycle budget. Returns how many. */
-static unsigned collect_line_objs(uint16_t dispcnt, uint16_t line, struct line_obj list[OAM_OBJ_COUNT])
+/* Whether any of the dots [first, end) is on the GBA's 240-dot line. */
+static bool covers_gba_screen(int32_t first, int32_t end)
+{
+    return first < PPU_SCREEN_WIDTH && end > 0;
+}
+
+/* The OBJs on line, in OAM order, cut by the cycle budget. Returns how many.
+ * esmeralda-nx wide view: the list takes every OBJ on the view's dots, but
+ * only OBJs on the GBA's 240 dots cost cycles, so the budget runs out at the
+ * same OBJ as on a GBA line and the screen's OBJs are the GBA's. */
+static unsigned collect_line_objs(uint16_t dispcnt, const struct ppu_view *view, uint16_t line,
+                                  struct line_obj list[OAM_OBJ_COUNT])
 {
     int32_t cycles = (dispcnt & PPU_DISPCNT_HBLANK_FREE) ? CYCLES_PER_LINE_HBLANK_FREE : CYCLES_PER_LINE;
+    const int32_t view_end = view->x0 + (int32_t)view->count;
     unsigned count = 0;
     for (uint32_t index = 0; index < OAM_OBJ_COUNT && cycles > 0; index++) {
         struct obj obj;
-        if (!read_obj(index, &obj) || line < obj.y || line >= obj.y + obj.area_height)
+        if (!read_obj(index, view->obj_x_first_negative, &obj) || line < obj.y || line >= obj.y + obj.area_height)
             continue;
         /* esmeralda-nx: as mGBA (see the file header). */
-        if (obj.x >= PPU_SCREEN_WIDTH || obj.x + obj.area_width <= 0)
+        if (obj.x >= view_end || obj.x + obj.area_width <= view->x0)
             continue;
         list[count].obj = obj;
         list[count].columns = obj.area_width;
         count++;
-        cycles -= cycle_cost(&obj);
+        if (covers_gba_screen(obj.x, obj.x + obj.area_width))
+            cycles -= cycle_cost(&obj);
     }
     return count;
 }
@@ -276,7 +289,8 @@ static int32_t mosaic_size(const struct obj *obj, uint16_t mosaic, unsigned shif
     return (obj->attr0 & ATTR0_MOSAIC) ? (int32_t)ppu_mosaic_block(mosaic, shift) : 1;
 }
 
-/* Writes one dot of obj at screen x, if it wins against what is there. */
+/* Writes one dot of obj at line buffer index x, if it wins against what is
+ * there. */
 static void put_dot(const struct obj *obj, uint32_t index, int32_t x, struct ppu_obj_line *out)
 {
     const enum obj_mode mode = mode_of(obj->attr0);
@@ -292,8 +306,10 @@ static void put_dot(const struct obj *obj, uint32_t index, int32_t x, struct ppu
     out->semi_transparent[x] = mode == MODE_SEMI_TRANSPARENT;
 }
 
-static void draw_obj(const struct ppu_regs *regs, const struct line_obj *entry, uint16_t line, struct ppu_obj_line *out)
+static void draw_obj(const struct ppu_regs *regs, const struct ppu_view *view, const struct line_obj *entry,
+                     uint16_t line, struct ppu_obj_line *out)
 {
+    const int32_t view_end = view->x0 + (int32_t)view->count;
     const struct obj *obj = &entry->obj;
     const enum obj_mapping mapping = (regs->dispcnt & PPU_DISPCNT_OBJ_1D) ? OBJ_MAPPING_1D : OBJ_MAPPING_2D;
     const int32_t mosaic_w = mosaic_size(obj, regs->mosaic, PPU_MOSAIC_OBJ_H_SHIFT);
@@ -304,11 +320,11 @@ static void draw_obj(const struct ppu_regs *regs, const struct line_obj *entry, 
     const int32_t row = sample_line - obj->y;
     for (int32_t col = 0; col < entry->columns; col++) {
         const int32_t x = obj->x + col;
-        if (x < 0)
+        if (x < view->x0)
             continue;
-        if (x >= PPU_SCREEN_WIDTH)
+        if (x >= view_end)
             break;
-        int32_t sample_x = x - x % mosaic_w;
+        int32_t sample_x = x - ppu_floor_mod(x, mosaic_w);
         if (sample_x < obj->x)
             sample_x = obj->x;
         int32_t tx, ty;
@@ -316,15 +332,16 @@ static void draw_obj(const struct ppu_regs *regs, const struct line_obj *entry, 
             continue;
         const uint32_t index = colour_index(obj, mapping, (uint32_t)tx, (uint32_t)ty);
         if (index != 0)
-            put_dot(obj, index, x, out);
+            put_dot(obj, index, x - view->x0, out);
     }
 }
 
-void ppu_obj_render_line(const struct ppu_regs *regs, uint16_t line, struct ppu_obj_line *out)
+void ppu_obj_render_line(const struct ppu_regs *regs, const struct ppu_view *view, uint16_t line,
+                         struct ppu_obj_line *out)
 {
     struct line_obj list[OAM_OBJ_COUNT];
     ppu_obj_clear_line(out);
-    const unsigned count = collect_line_objs(regs->dispcnt, line, list);
+    const unsigned count = collect_line_objs(regs->dispcnt, view, line, list);
     for (unsigned i = 0; i < count; i++)
-        draw_obj(regs, &list[i], line, out);
+        draw_obj(regs, view, &list[i], line, out);
 }
