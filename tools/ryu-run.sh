@@ -1,0 +1,163 @@
+#!/usr/bin/env bash
+# Run an NRO in Ryujinx (Ryubing build) on a private Xvfb display, with an
+# isolated Ryujinx root, drive it with scripted keys, and collect the run's
+# log folder from the emulated SD card.
+#
+# usage: tools/ryu-run.sh [--docked] [--nro FILE] [--flags "TOKENS"] \
+#                         [--out DIR] <label> <seconds> "<actions>"
+#
+#   --docked     docked mode (1920x1080); default handheld (1280x720)
+#   --nro FILE   default build/nx-skeleton/esmeralda-nx-skeleton.nro
+#   --flags S    written to sdmc:/switch/esmeralda-nx/skeleton-flags.txt
+#                (removed when not given)
+#   --out DIR    evidence dir; default ~/.cache/esmeralda-nx/ryu-evidence/<label>
+#   <seconds>    wall-clock limit counted from launch; the run also ends when
+#                the guest logs "exit: done" or "CRASH:"
+#   actions      space-separated, run in order after the window appears:
+#                  sleep:N    wait N seconds
+#                  key:K      tap X key K          down:K / up:K  hold / release
+#                  shot:NAME  Ryujinx screenshot (F8, guest resolution) plus an
+#                             X root grab, saved as NAME.png / NAME-x11.png
+#                Keys are X keysyms; see "Keyboard" below for what they press.
+#
+# Keyboard (the isolated root's Config.json, player 1, Pro Controller):
+#   Z=A  X=B  C=X  V=Y  E=L  U=R  Q=ZL  O=ZR  equal=Plus  minus=Minus
+#   arrows=D-pad  W/A/S/D=left stick  I/J/K/L=right stick
+#   Ryujinx hotkeys: F4 hide UI (sent once at start), F8 screenshot.
+#
+# The display is Xvfb, never the user's screen. Audio is Ryujinx's Dummy
+# backend: its audio renderer still runs on a real-time clock, so the guest
+# consumes samples at 48 kHz and underruns are real, but nothing is audible.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+RYU="${RYU_BIN:-<games-dir>/emuladores/Ryubing/build/Ryujinx}"
+R="${RYU_ROOT:-/tmp/esmeralda-ryu}"
+SEED=/tmp/emerald-ryu
+export DOTNET_ROOT="${DOTNET_ROOT:-$HOME/.dotnet}"
+
+docked=0
+nro="$ROOT/build/nx-skeleton/esmeralda-nx-skeleton.nro"
+flags=""
+have_flags=0
+out=""
+while [[ $# -gt 0 && "$1" == --* ]]; do
+  case "$1" in
+    --docked) docked=1; shift ;;
+    --nro) nro="$2"; shift 2 ;;
+    --flags) flags="$2"; have_flags=1; shift 2 ;;
+    --out) out="$2"; shift 2 ;;
+    *) echo "unknown option $1" >&2; exit 2 ;;
+  esac
+done
+[[ $# -eq 3 ]] || { sed -n '2,30p' "$0" >&2; exit 2; }
+label=$1; secs=$2; actions=$3
+out="${out:-$HOME/.cache/esmeralda-nx/ryu-evidence/$label}"
+[[ -f "$nro" ]] || { echo "no NRO at $nro" >&2; exit 1; }
+
+# One-time: the isolated root takes keys, firmware and config from the seed,
+# but none of its SD card (that holds another project's ROM and BIOS).
+if [[ ! -d "$R" ]]; then
+  rsync -a --exclude '/sdcard/switch/*' --exclude '/screenshots/*' "$SEED/" "$R/"
+  echo "created isolated Ryujinx root $R from $SEED" >&2
+fi
+
+SD="$R/sdcard/switch/esmeralda-nx"
+mkdir -p "$SD" "$out"
+find "$out" -mindepth 1 -delete
+python3 - "$R/Config.json" "$docked" <<'EOF'
+import json, sys
+path, docked = sys.argv[1], sys.argv[2] == "1"
+c = json.load(open(path))
+c.update(docked_mode=docked, audio_backend="Dummy", enable_vsync=False,
+         show_confirm_exit=False, check_updates_on_start=False)
+# Every log class but Kernel: Ryujinx warns "Unknown ThreadType struct
+# version" on each context switch of a libnx thread (~12 lines per frame),
+# which costs host time inside the measured frames. Guest
+# svcOutputDebugString lines are class KernelSvc and stay.
+classes = """Application Audio AudioRenderer Configuration Cpu Emulation FFmpeg GdbStub
+Font Gpu Hid Host1x KernelIpc KernelScheduler KernelSvc Loader ModLoader Nvdec Ptc
+Service ServiceAcc ServiceAm ServiceApm ServiceAudio ServiceBcat ServiceBsd ServiceBtm
+ServiceCaps ServiceEctx ServiceFatal ServiceFriend ServiceFs ServiceHid ServiceIrs
+ServiceLdn ServiceLdr ServiceLm ServiceMii ServiceMm ServiceMnpp ServiceNfc ServiceNfp
+ServiceNgct ServiceNifm ServiceNim ServiceNotification ServiceNs ServiceNsd ServiceNtc
+ServiceNv ServiceOlsc ServicePctl ServicePcv ServicePl ServicePrepo ServicePsm
+ServicePtm ServiceSet ServiceSfdnsres ServiceSm ServiceSsl ServiceSss ServiceTime
+ServiceVi SurfaceFlinger TamperMachine UI Vic""".split()
+c["logging_filtered_classes"] = classes
+json.dump(c, open(path, "w"), indent=2)
+EOF
+
+cp -f "$nro" "$SD/"
+nro_guest="$SD/$(basename "$nro")"
+if [[ $have_flags -eq 1 ]]; then
+  printf '%s\n' "$flags" > "$SD/skeleton-flags.txt"
+else
+  rm -f "$SD/skeleton-flags.txt"
+fi
+before=$(cat "$SD/logs/latest.txt" 2>/dev/null || true)
+shots="$R/screenshots"
+mkdir -p "$shots"
+find "$shots" -mindepth 1 -delete
+logs_dir="$R/Logs"
+mkdir -p "$logs_dir"
+log_mark="$out/.start"
+touch "$log_mark"
+
+inner="$out/.inner.sh"
+cat > "$inner" <<EOT
+#!/usr/bin/env bash
+export XDG_RUNTIME_DIR="$out/.xdg"; mkdir -p "\$XDG_RUNTIME_DIR"; chmod 700 "\$XDG_RUNTIME_DIR"
+nice -n 10 "$RYU" -r "$R" --use-main-config "$nro_guest" > "$out/ryujinx.out" 2>&1 &
+pid=\$!
+t0=\$(date +%s)
+W=""
+for _ in \$(seq 60); do
+  W=\$(xdotool search --name "Ryujinx" 2>/dev/null | head -1 || true)
+  [[ -n "\$W" ]] && break
+  sleep 1
+done
+[[ -n "\$W" ]] || { echo "no Ryujinx window" >&2; kill \$pid; exit 1; }
+sleep 12
+xdotool windowmove \$W 0 0 windowsize \$W 1280 720; sleep 1
+xdotool windowfocus --sync \$W; xdotool key F4
+guest_log() { find "$logs_dir" -newer "$log_mark" -name '*.log' -print0 2>/dev/null | xargs -0r cat 2>/dev/null; }
+for a in $actions; do
+  case \$a in
+    sleep:*) sleep \${a#sleep:} ;;
+    key:*) xdotool windowfocus --sync \$W; xdotool key \${a#key:} ;;
+    down:*) xdotool windowfocus --sync \$W; xdotool keydown \${a#down:} ;;
+    up:*) xdotool keyup \${a#up:} ;;
+    shot:*) n=\${a#shot:}
+            xdotool windowfocus --sync \$W; xdotool key F8; sleep 1
+            f=\$(ls -t "$shots" 2>/dev/null | head -1 || true)
+            [[ -n "\$f" ]] && mv "$shots/\$f" "$out/\$n.png"
+            import -display \$DISPLAY -window root "$out/\$n-x11.png" ;;
+  esac
+done
+while [[ \$((\$(date +%s) - t0)) -lt $secs ]] && kill -0 \$pid 2>/dev/null; do
+  guest_log | grep -q -e 'exit: done' -e 'CRASH:' && { sleep 2; break; }
+  sleep 1
+done
+import -display \$DISPLAY -window root "$out/end-x11.png"
+kill \$pid 2>/dev/null; sleep 3; kill -9 \$pid 2>/dev/null || true
+EOT
+chmod +x "$inner"
+xvfb-run -a -s "-screen 0 1280x720x24" "$inner" || true
+rm -rf "$out/.xdg"
+
+after=$(cat "$SD/logs/latest.txt" 2>/dev/null || true)
+{
+  echo "label: $label  mode: $([[ $docked -eq 1 ]] && echo docked || echo handheld)  flags: ${flags:-none}"
+  echo "nro: $nro ($(sha1sum < "$nro" | cut -c1-12))"
+  echo "guest run: ${after:-none} (before: ${before:-none})"
+} > "$out/summary.txt"
+if [[ -n "$after" && "$after" != "$before" ]]; then
+  cp -a "$SD/logs/$after" "$out/guest-logs"
+fi
+find "$logs_dir" -newer "$log_mark" -name '*.log' -exec cp {} "$out/ryujinx.log" \; 2>/dev/null || true
+rm -f "$log_mark" "$inner"
+if [[ -f "$out/guest-logs/boot.log" ]]; then
+  grep -E 'video:|audio:|exit:|ff:|pace:|crash:|heap probe|applet:|skeleton:' "$out/guest-logs/boot.log" >> "$out/summary.txt" || true
+fi
+cat "$out/summary.txt"
