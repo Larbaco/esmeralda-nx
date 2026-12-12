@@ -29,7 +29,6 @@
 #include "gba_memmap.h"
 #include "input.h"
 #include "interrupt.h"
-#include "elf_symbols.h"
 #include "png.h"
 #include "ppu.h"
 #include "replay.h"
@@ -333,7 +332,7 @@ static int start_replay(void)
 {
     if (options.replay_out == NULL)
         options.replay_out = "replay-out";
-    if (elf_symbols_load() != 0 || replay_open(options.replay_path, options.replay_out) != 0)
+    if (replay_open(options.replay_path, options.replay_out) != 0)
         return -1;
     (void)snprintf(replay_save_path, sizeof replay_save_path, "%s/%s", options.replay_out, REPLAY_SAVE_NAME);
     if (remove(replay_save_path) != 0 && errno != ENOENT) {
