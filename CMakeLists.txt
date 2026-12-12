@@ -94,6 +94,19 @@ file(GLOB_RECURSE PRET_ASM_INCLUDES CONFIGURE_DEPENDS
   "${PRET_DIR}/asm/*.inc" "${PRET_DIR}/data/*.inc" "${PRET_DIR}/sound/*.inc"
   "${PRET_DIR}/constants/*.inc")
 
+# Every 4-byte operand of the battle, battle AI and contest AI scripts must be
+# emitted as its C interpreter reads it (slotptr or a value).
+set(OPERANDS_CHECKED "${DATA_DIR}/bytecode_operands.checked")
+add_custom_command(OUTPUT "${OPERANDS_CHECKED}"
+  COMMAND python3 -I "${CMAKE_SOURCE_DIR}/tools/asm/check_bytecode_operands.py" --self-test
+  COMMAND python3 -I "${CMAKE_SOURCE_DIR}/tools/asm/check_bytecode_operands.py" "${PRET_DIR}"
+  COMMAND ${CMAKE_COMMAND} -E touch "${OPERANDS_CHECKED}"
+  DEPENDS "${CMAKE_SOURCE_DIR}/tools/asm/check_bytecode_operands.py"
+          "${PRET_DIR}/asm/macros/battle_script.inc" "${PRET_DIR}/asm/macros/battle_ai_script.inc"
+          "${PRET_DIR}/asm/macros/contest_ai_script.inc" "${PRET_DIR}/src/battle_script_commands.c"
+          "${PRET_DIR}/src/battle_ai_script_commands.c" "${PRET_DIR}/src/contest_ai.c"
+  COMMENT "Checking bytecode operand kinds against their C readers")
+
 file(GLOB PRET_DATA_SOURCES RELATIVE "${PRET_DIR}" "${PRET_DIR}/data/*.s")
 set(PRET_DATA_OBJECTS)
 foreach(src IN LISTS PRET_DATA_SOURCES)
@@ -101,7 +114,7 @@ foreach(src IN LISTS PRET_DATA_SOURCES)
   set(obj "${DATA_DIR}/${name}.o")
   add_custom_command(OUTPUT "${obj}"
     COMMAND "${PRETAS}" data "${PRET_DIR}" "${src}" "${obj}"
-    DEPENDS "${PRET_DIR}/${src}" ${PRET_ASM_INCLUDES} ${ASM_FILTER_FILES}
+    DEPENDS "${PRET_DIR}/${src}" ${PRET_ASM_INCLUDES} ${ASM_FILTER_FILES} "${OPERANDS_CHECKED}"
     COMMENT "Assembling ${src}")
   list(APPEND PRET_DATA_OBJECTS "${obj}")
 endforeach()

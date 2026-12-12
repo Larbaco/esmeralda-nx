@@ -8,3 +8,43 @@ Decision: build a normal relocatable NRO.
 - Game files compile with `-Werror=pointer-to-int-cast -Werror=int-to-pointer-cast -Werror=int-conversion`.
 
 Rejected: a low-address layout that keeps 32-bit absolute pointers. In dw3's OLED crash reports, hbl placed the NRO above 4 GiB in 3 of 4 launches (0x366a60000, 0xb01b21ad0, 0xb697c2000; one EU launch got 0x743f5000). Ryujinx always loads low, so it cannot validate that layout. Borrowed low memory that isn't returned crashes hbl after exit (0xD401). Evidence: `docs/DW3_LESSONS.md` §1.
+
+## D2. How the data gets the D1 layout (2026-12-12)
+
+Decision: pret's data is assembled from its own sources with patched macros
+(patch 0006) and uehlbran's text filter (`tools/asm/asm_filter.py`, MIT),
+not converted by a separate tool.
+- A bytecode pointer operand is `slotptr X`: `.4byte (X) - .` natively, 0 for
+  `NULL`/`0`. Which operands are pointers follows the C reader of each
+  command (`T*_READ_PTR`/`ScriptReadPtr` vs `T*_READ_32`/`ScriptReadWord`);
+  `tools/asm/check_bytecode_operands.py` checks the battle, battle AI and
+  contest AI macros against their interpreters on every build.
+- Structs that C reads (map events, songs, music players, voices, the
+  special and command tables, mapjson's headers and layouts, the hand-written
+  pointer tables) get the native layout: 8-byte pointers, padding, 8-byte
+  alignment, and `.data.rel.ro` instead of `.rodata`.
+- The link enforces the split: the executable is a PIE, which refuses a
+  4-byte absolute relocation (a struct pointer left at 4 bytes), and a
+  numeric "pointer" in bytecode overflows its PC-relative relocation.
+
+## D3. Pointers the game keeps in 32 bits (2026-12-12)
+
+Decision: a pointer stored in two task or sprite data halfwords, or in a u32
+(`SetWordTaskArg`, `StoreWordInTwoHalfwords`, the field moves' hi/lo pairs),
+is packed as its offset from an anchor in the executable (`PackPtr32`,
+`include/platform/native.h` in patch 0001). Every object the game points at
+(code, data, `gHeap`, the GBA regions) lives in the image, within 2 GiB of
+the anchor; a pointer that is not aborts with a message. The -Werror cast
+flags find every site that converts with a cast; `(u32 *)&ptr`,
+`(intptr_t)` and mask sites were found by grep.
+
+## D4. The native frame has no lag (2026-12-12)
+
+Game code takes no emulated time: a frame runs only inside
+`VBlankIntrWait`. Consequences, all deliberate:
+- Loops that wait for the V-Blank interrupt's work wait in `VBlankIntrWait`
+  (`SPIN_WAIT_FOR_VBLANK`, patch 0008); a frame watchdog reports any other
+  busy wait with a backtrace.
+- The native build skips the GBA's lag frames during loads, so native frame
+  N matches mGBA frame N+k with k growing at each load, and the RNG (advanced
+  once per V-Blank) makes different random choices (`tools/oracle/README.md`).
