@@ -4,12 +4,14 @@
 # log folder from the emulated SD card.
 #
 # usage: tools/ryu-run.sh [--docked] [--nro FILE] [--flags "TOKENS"] \
-#                         [--out DIR] <label> <seconds> "<actions>"
+#                         [--args "OPTIONS"] [--out DIR] <label> <seconds> "<actions>"
 #
 #   --docked     docked mode (1920x1080); default handheld (1280x720)
 #   --nro FILE   default build/nx-skeleton/esmeralda-nx-skeleton.nro
 #   --flags S    written to sdmc:/switch/esmeralda-nx/skeleton-flags.txt
 #                (removed when not given)
+#   --args S     the game's options (esmeralda-nx.nro), written to
+#                sdmc:/switch/esmeralda-nx/args.txt (removed when not given)
 #   --out DIR    evidence dir; default ~/.cache/esmeralda-nx/ryu-evidence/<label>
 #   <seconds>    wall-clock limit counted from launch; the run also ends when
 #                the guest logs "exit: done" or "CRASH:"
@@ -42,12 +44,15 @@ docked=0
 nro="$ROOT/build/nx-skeleton/esmeralda-nx-skeleton.nro"
 flags=""
 have_flags=0
+game_args=""
+have_args=0
 out=""
 while [[ $# -gt 0 && "$1" == --* ]]; do
   case "$1" in
     --docked) docked=1; shift ;;
     --nro) nro="$2"; shift 2 ;;
     --flags) flags="$2"; have_flags=1; shift 2 ;;
+    --args) game_args="$2"; have_args=1; shift 2 ;;
     --out) out="$2"; shift 2 ;;
     *) echo "unknown option $1" >&2; exit 2 ;;
   esac
@@ -96,6 +101,11 @@ if [[ $have_flags -eq 1 ]]; then
   printf '%s\n' "$flags" > "$SD/skeleton-flags.txt"
 else
   rm -f "$SD/skeleton-flags.txt"
+fi
+if [[ $have_args -eq 1 ]]; then
+  printf '%s\n' "$game_args" > "$SD/args.txt"
+else
+  rm -f "$SD/args.txt"
 fi
 before=$(cat "$SD/logs/latest.txt" 2>/dev/null || true)
 shots="$R/screenshots"
@@ -166,7 +176,7 @@ rm -rf "$out/.xdg"
 
 after=$(cat "$SD/logs/latest.txt" 2>/dev/null || true)
 {
-  echo "label: $label  mode: $([[ $docked -eq 1 ]] && echo docked || echo handheld)  flags: ${flags:-none}"
+  echo "label: $label  mode: $([[ $docked -eq 1 ]] && echo docked || echo handheld)  flags: ${flags:-none}  args: ${game_args:-none}"
   echo "nro: $nro ($(sha1sum < "$nro" | cut -c1-12))"
   echo "guest run: ${after:-none} (before: ${before:-none})"
 } > "$out/summary.txt"
@@ -179,6 +189,6 @@ LC_ALL=C awk '{ n++; s += $2; if ($2 >= 95) hot++; if ($3 > p) p = $3 }
      END { if (n) printf "host cpu: mean %.0f%% busy, %.1f s at >=95%%, cpu pressure avg10 max %.1f%% (%d cpus)\n",
            s / n, hot * 0.25, p, '"$(nproc)"' }' "$out/host-cpu.log" >> "$out/summary.txt"
 if [[ -f "$out/guest-logs/boot.log" ]]; then
-  grep -E 'video:|audio:|exit:|ff:|pace:|crash:|heap probe|applet:|skeleton:' "$out/guest-logs/boot.log" >> "$out/summary.txt" || true
+  grep -E 'video:|audio:|exit:|ff:|pace:|crash:|heap probe|applet:|skeleton:|game:' "$out/guest-logs/boot.log" >> "$out/summary.txt" || true
 fi
 cat "$out/summary.txt"

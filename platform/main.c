@@ -36,6 +36,14 @@
 #include "timer.h"
 #include "transfer_bounds.h"
 #include "video.h"
+#if defined(__SWITCH__)
+#include "switch/nx_game.h"
+#define DEFAULT_ROM NX_GAME_ROM
+#define DEFAULT_SAVE NX_GAME_SAVE
+#else
+#define DEFAULT_ROM "emerald.gba"
+#define DEFAULT_SAVE "emerald.sav"
+#endif
 
 /* pret's rom.sha1: Pokemon - Emerald Version (USA), BPEE revision 0. */
 static const char kRomSha1[] = "f3ae088181bf583e55daf962a92bb46f4f1d07b7";
@@ -196,8 +204,8 @@ static int parse_options(int argc, char **argv)
 {
     options.rom_path = getenv("ESMERALDA_ROM");
     if (options.rom_path == NULL)
-        options.rom_path = "emerald.gba";
-    options.save_path = "emerald.sav";
+        options.rom_path = DEFAULT_ROM;
+    options.save_path = DEFAULT_SAVE;
     for (int i = 1; i < argc; i++) {
         const char *arg = argv[i];
         char *value = i + 1 < argc ? argv[i + 1] : NULL;
@@ -338,6 +346,11 @@ static bool host_frame(uint32_t frame, const uint16_t *pixels)
  * If no frame finishes for WATCHDOG_SECONDS, say so with a backtrace. */
 #define WATCHDOG_SECONDS 5u
 
+#if defined(__SWITCH__)
+static void watchdog_kick(void)
+{
+}
+#else
 static void watchdog_fired(int signal_number)
 {
     static const char message[] = "esmeralda: no frame for 5 s: game code is waiting on hardware state that "
@@ -357,6 +370,7 @@ static void watchdog_kick(void)
 {
     (void)alarm(WATCHDOG_SECONDS);
 }
+#endif
 
 static int64_t host_clock(void)
 {
@@ -386,17 +400,36 @@ static int start_machine(void)
     return 0;
 }
 
+/* A start-up failure; on the Switch, also on screen (stderr is a log file). */
+static int fail(int status, const char *reason)
+{
+#if defined(__SWITCH__)
+    nx_game_fail(reason);
+#else
+    (void)reason;
+#endif
+    return status;
+}
+
 int main(int argc, char **argv)
 {
+#if defined(__SWITCH__)
+    /* The window and the run's log folder open first: options come from a
+     * file there, and stderr is a log file in it. */
+    if (nx_game_start(&argc, &argv) != 0)
+        return 1;
+#endif
     if (parse_options(argc, argv) != 0)
-        return 2;
+        return fail(2, "Bad option in args.txt.");
     if (check_rom(options.rom_path) != 0)
-        return 2;
+        return fail(2, "No Pokemon Emerald (USA) ROM at " DEFAULT_ROM ".");
     if (!options.headless && video_init() != 0)
         return 1;
     if (start_machine() != 0)
-        return 1;
+        return fail(1, "A hardware module failed to start.");
+#if !defined(__SWITCH__)
     (void)signal(SIGALRM, watchdog_fired);
+#endif
     watchdog_kick();
     if (setjmp(exit_target) != 0) {
         (void)flash_flush();

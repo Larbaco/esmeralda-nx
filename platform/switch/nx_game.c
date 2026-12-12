@@ -1,0 +1,141 @@
+/* The game's host on the Switch: video.h on nx_host.h, the options file
+ * and the start-up error screen (nx_game.h).
+ *
+ * nx_host_present is the frame boundary: it draws, paces to 59.7275 Hz
+ * (or the fast-forward multiple while ZR is held), logs the frame row and
+ * reads the pad. So video_present does all of a frame's host work and
+ * video_pace has none left to do.
+ */
+#include "nx_game.h"
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include <switch.h>
+
+#include "frame.h"
+#include "input.h"
+#include "nx_host.h"
+#include "video.h"
+
+#define ARGS_PATH NX_GAME_DIR "/args.txt"
+#define MAX_ARGS 600
+#define ARGS_TEXT_SIZE (32 * 1024)
+
+_Static_assert(NX_KEY_A == INPUT_A && NX_KEY_B == INPUT_B && NX_KEY_SELECT == INPUT_SELECT
+                   && NX_KEY_START == INPUT_START && NX_KEY_RIGHT == INPUT_RIGHT && NX_KEY_LEFT == INPUT_LEFT
+                   && NX_KEY_UP == INPUT_UP && NX_KEY_DOWN == INPUT_DOWN && NX_KEY_R == INPUT_R
+                   && NX_KEY_L == INPUT_L,
+               "nx_host's key bits are KEYINPUT's");
+
+static bool s_started;
+
+int video_init(void)
+{
+    if (s_started)
+        return 0;
+    if (!nx_host_init("esmeralda-nx")) {
+        nx_host_shutdown();
+        return -1;
+    }
+    s_started = true;
+    return 0;
+}
+
+void video_shutdown(void)
+{
+    if (s_started)
+        nx_host_shutdown();
+    s_started = false;
+}
+
+bool video_present(const uint16_t *pixels, uint16_t *held)
+{
+    nx_host_present(pixels, FRAME_WIDTH, FRAME_HEIGHT);
+    *held = nx_host_poll_input().keys;
+    return !nx_host_should_quit();
+}
+
+void video_pace(void)
+{
+}
+
+/* Takes the host's options out of args, keeps the game's. */
+static int host_option(char **args, int i, int count)
+{
+    const char *value = i + 1 < count ? args[i + 1] : NULL;
+
+    if (strcmp(args[i], "--ff-mult") == 0 && value != NULL) {
+        nx_host_set_ff_multiplier(atoi(value));
+        return 2;
+    }
+    if (strcmp(args[i], "--filter") == 0 && value != NULL) {
+        nx_host_set_filter(strcmp(value, "nearest") == 0 ? NX_FILTER_NEAREST : NX_FILTER_SHARP);
+        return 2;
+    }
+    if (strcmp(args[i], "--uncapped") == 0)
+        nx_host_set_uncapped(true);
+    return 0;
+}
+
+static void read_args(int *argc, char ***argv)
+{
+    static char text[ARGS_TEXT_SIZE];
+    static char *args[MAX_ARGS + 1];
+    int count = 0, kept = 1;
+    size_t size;
+    FILE *f = fopen(ARGS_PATH, "r");
+
+    if (f == NULL)
+        return;
+    size = fread(text, 1, sizeof text - 1, f);
+    fclose(f);
+    text[size] = '\0';
+    args[count++] = *argc > 0 ? (*argv)[0] : "esmeralda-nx";
+    for (int i = 1; i < *argc && count < MAX_ARGS; i++)
+        args[count++] = (*argv)[i];
+    for (char *tok = strtok(text, " \t\r\n"); tok != NULL && count < MAX_ARGS; tok = strtok(NULL, " \t\r\n"))
+        args[count++] = tok;
+    for (int i = 1; i < count;) {
+        int taken = host_option(args, i, count);
+        if (taken == 0)
+            args[kept++] = args[i++];
+        else
+            i += taken;
+    }
+    args[kept] = NULL;
+    nx_host_log("game: %d option(s) from %s", kept - 1, ARGS_PATH);
+    for (int i = 1; i < kept; i++)
+        nx_host_log("game: option %s", args[i]);
+    *argc = kept;
+    *argv = args;
+}
+
+int nx_game_start(int *argc, char ***argv)
+{
+    if (video_init() != 0)
+        return -1;
+    nx_host_log("game: rev %s", NX_GIT_REV);
+    read_args(argc, argv);
+    return 0;
+}
+
+void nx_game_fail(const char *reason)
+{
+    ErrorApplicationConfig error;
+    char details[512];
+    Result rc;
+
+    nx_host_log("game: cannot run: %s", reason);
+    (void)snprintf(details, sizeof details,
+                   "%s\n\nesmeralda-nx runs only beside your own Pokemon Emerald (USA) cartridge dump, "
+                   "copied to %s.\nDetails: %s/stderr.log",
+                   reason, NX_GAME_ROM, nx_host_run_dir());
+    rc = errorApplicationCreate(&error, reason, details);
+    if (R_SUCCEEDED(rc))
+        rc = errorApplicationShow(&error);
+    if (R_FAILED(rc))
+        nx_host_log("game: the error applet failed rc=0x%x", (unsigned)rc);
+    video_shutdown();
+}

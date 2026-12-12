@@ -12,7 +12,10 @@
 #   pretcc <pret build copy> <cc> <flags...> -o obj -c src.c
 # The text goes through a file because ccache cannot cache stdin. `-x c`
 # (not cpp-output) keeps gcc's diagnostics as pret's own build shows them.
+# PRET_PREPROC names another preproc binary: the Switch build runs one built
+# in the devkitA64 image, since the host's needs a newer glibc.
 set -euo pipefail
+preproc="${PRET_PREPROC:-tools/preproc/preproc}"
 pret=$1; cc=$2; shift 2
 flags=(); deps=(); src=; out=
 while (($#)); do
@@ -28,7 +31,7 @@ done
 out=$(realpath -m "$out")
 i="$out.i"; raw="$out.cpp.i"  # preproc wants a .c or .i name
 "$cc" "${flags[@]}" "${deps[@]}" -E "$src" -o "$raw"
-(cd "$pret" && tools/preproc/preproc -g build/assets "$raw" charmap.txt) > "$i"
+(cd "$pret" && "$preproc" -g build/assets "$raw" charmap.txt) > "$i"
 rm -f "$raw"
 launcher=()
 command -v ccache >/dev/null 2>&1 && launcher=(ccache)

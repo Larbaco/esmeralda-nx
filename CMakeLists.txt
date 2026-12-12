@@ -1,6 +1,15 @@
 cmake_minimum_required(VERSION 3.20)
 project(esmeralda-nx C)
 
+# The Switch NRO: configured with devkitA64's toolchain file in the pinned
+# image (tools/build-nx.sh). Only the game and the platform are cross-
+# compiled; pret's tools and assets come from a host build of the same
+# PRET_DIR, done before this configure. libEGL needs CXX for the final link.
+if(NINTENDO_SWITCH)
+  enable_language(CXX)
+  include("${CMAKE_SOURCE_DIR}/cmake/switch.cmake")
+endif()
+
 # pret's config.h defines NDEBUG itself; the build types must not.
 foreach(config RELEASE RELWITHDEBINFO MINSIZEREL)
   string(REPLACE "-DNDEBUG" "" CMAKE_C_FLAGS_${config} "${CMAKE_C_FLAGS_${config}}")
@@ -38,11 +47,31 @@ endif()
 # cheap when nothing changed.
 include(ProcessorCount)
 ProcessorCount(NPROC)
-add_custom_target(pret_assets
-  COMMAND make -f "${CMAKE_SOURCE_DIR}/tools/pret_assets.mk" -j${NPROC} native-assets
-  WORKING_DIRECTORY "${PRET_DIR}"
-  COMMENT "pret: tools, generated headers and assets"
-  USES_TERMINAL)
+if(NINTENDO_SWITCH)
+  # The image's glibc is older than the host's, so the host-built preproc
+  # does not run here; build pret's preproc again for the image.
+  find_program(HOST_CXX NAMES g++ c++ REQUIRED NO_CMAKE_FIND_ROOT_PATH)
+  set(PRET_PREPROC "${CMAKE_BINARY_DIR}/host-tools/preproc")
+  file(GLOB PREPROC_SOURCES "${PRET_DIR}/tools/preproc/*.cpp")
+  file(GLOB PREPROC_HEADERS "${PRET_DIR}/tools/preproc/*.h")
+  add_custom_command(OUTPUT "${PRET_PREPROC}"
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_BINARY_DIR}/host-tools"
+    COMMAND "${HOST_CXX}" -std=c++11 -O2 -o "${PRET_PREPROC}" ${PREPROC_SOURCES}
+    DEPENDS ${PREPROC_SOURCES} ${PREPROC_HEADERS}
+    COMMENT "Building pret's preproc for the build image")
+  add_custom_target(pret_assets DEPENDS "${PRET_PREPROC}"
+    COMMAND ${CMAKE_COMMAND} -E echo "pret assets: from the host build, tools/build-nx.sh"
+    VERBATIM)
+  string(REGEX REPLACE "gcc$" "as" PRET_AS "${CMAKE_C_COMPILER}")
+  set(PRET_TOOL_ENV ${CMAKE_COMMAND} -E env PRET_PREPROC=${PRET_PREPROC} PRET_AS=${PRET_AS})
+else()
+  add_custom_target(pret_assets
+    COMMAND make -f "${CMAKE_SOURCE_DIR}/tools/pret_assets.mk" -j${NPROC} native-assets
+    WORKING_DIRECTORY "${PRET_DIR}"
+    COMMENT "pret: tools, generated headers and assets"
+    USES_TERMINAL)
+  set(PRET_TOOL_ENV)
+endif()
 
 # ---------------------------------------------------------------------------
 # Game code: pret's src/*.c, compiled for the host
@@ -74,7 +103,7 @@ target_compile_options(pret_game PRIVATE
   -Wno-trigraphs)
 set_target_properties(pret_game PROPERTIES
   POSITION_INDEPENDENT_CODE ON
-  C_COMPILER_LAUNCHER "${CMAKE_SOURCE_DIR}/tools/pretcc;${PRET_DIR}")
+  C_COMPILER_LAUNCHER "${PRET_TOOL_ENV};${CMAKE_SOURCE_DIR}/tools/pretcc;${PRET_DIR}")
 
 # ---------------------------------------------------------------------------
 # Game data: pret's data/*.s and mid2agb songs, assembled for the host with
@@ -113,8 +142,8 @@ foreach(src IN LISTS PRET_DATA_SOURCES)
   get_filename_component(name "${src}" NAME_WE)
   set(obj "${DATA_DIR}/${name}.o")
   add_custom_command(OUTPUT "${obj}"
-    COMMAND "${PRETAS}" data "${PRET_DIR}" "${src}" "${obj}"
-    DEPENDS "${PRET_DIR}/${src}" ${PRET_ASM_INCLUDES} ${ASM_FILTER_FILES} "${OPERANDS_CHECKED}"
+    COMMAND ${PRET_TOOL_ENV} "${PRETAS}" data "${PRET_DIR}" "${src}" "${obj}"
+    DEPENDS "${PRET_DIR}/${src}" ${PRET_ASM_INCLUDES} ${ASM_FILTER_FILES} "${OPERANDS_CHECKED}" ${PRET_PREPROC}
     COMMENT "Assembling ${src}")
   list(APPEND PRET_DATA_OBJECTS "${obj}")
 endforeach()
@@ -123,7 +152,7 @@ endforeach()
 set(MPLAYDEF_DIR "${DATA_DIR}/mplaydef")
 add_custom_command(OUTPUT "${MPLAYDEF_DIR}/MPlayDef.s"
   COMMAND ${CMAKE_COMMAND} -E make_directory "${MPLAYDEF_DIR}"
-  COMMAND "${PRETAS}" plain "${PRET_DIR}/sound/MPlayDef.s" "${MPLAYDEF_DIR}/MPlayDef.s"
+  COMMAND ${PRET_TOOL_ENV} "${PRETAS}" plain "${PRET_DIR}/sound/MPlayDef.s" "${MPLAYDEF_DIR}/MPlayDef.s"
   DEPENDS "${PRET_DIR}/sound/MPlayDef.s" ${ASM_FILTER_FILES})
 file(GLOB PRET_SONG_MIDIS RELATIVE "${PRET_DIR}" "${PRET_DIR}/sound/songs/midi/*.mid")
 foreach(mid IN LISTS PRET_SONG_MIDIS)
@@ -131,7 +160,7 @@ foreach(mid IN LISTS PRET_SONG_MIDIS)
   get_filename_component(name "${mid}" NAME_WE)
   set(obj "${DATA_DIR}/songs/${name}.o")
   add_custom_command(OUTPUT "${obj}"
-    COMMAND "${PRETAS}" song "${PRET_DIR}" "${src}" "${obj}" "${MPLAYDEF_DIR}"
+    COMMAND ${PRET_TOOL_ENV} "${PRETAS}" song "${PRET_DIR}" "${src}" "${obj}" "${MPLAYDEF_DIR}"
     DEPENDS "${PRET_DIR}/${mid}" "${MPLAYDEF_DIR}/MPlayDef.s" ${ASM_FILTER_FILES})
   list(APPEND PRET_DATA_OBJECTS "${obj}")
 endforeach()
@@ -139,21 +168,27 @@ endforeach()
 # ---------------------------------------------------------------------------
 # Platform layer and the executable
 # ---------------------------------------------------------------------------
-find_package(SDL2 CONFIG QUIET)
 find_package(ZLIB REQUIRED)
 
 file(GLOB PLATFORM_SOURCES "${CMAKE_SOURCE_DIR}/platform/*.c" "${CMAKE_SOURCE_DIR}/platform/m4a/*.c")
 list(FILTER PLATFORM_SOURCES EXCLUDE REGEX "/(video_sdl|video_none|audio|audio_none)\\.c$")
-if(SDL2_FOUND)
-  list(APPEND PLATFORM_SOURCES "${CMAKE_SOURCE_DIR}/platform/video_sdl.c" "${CMAKE_SOURCE_DIR}/platform/audio.c")
+if(NINTENDO_SWITCH)
+  # video.h and audio.h on nx_host.h (cmake/switch.cmake's nx_host target).
+  list(APPEND PLATFORM_SOURCES "${CMAKE_SOURCE_DIR}/platform/switch/nx_game.c"
+    "${CMAKE_SOURCE_DIR}/platform/switch/nx_sound.c")
 else()
-  message(STATUS "SDL2 not found: windowless, silent build (--headless only)")
-  list(APPEND PLATFORM_SOURCES "${CMAKE_SOURCE_DIR}/platform/video_none.c" "${CMAKE_SOURCE_DIR}/platform/audio_none.c")
+  find_package(SDL2 CONFIG QUIET)
+  if(SDL2_FOUND)
+    list(APPEND PLATFORM_SOURCES "${CMAKE_SOURCE_DIR}/platform/video_sdl.c" "${CMAKE_SOURCE_DIR}/platform/audio.c")
+  else()
+    message(STATUS "SDL2 not found: windowless, silent build (--headless only)")
+    list(APPEND PLATFORM_SOURCES "${CMAKE_SOURCE_DIR}/platform/video_none.c" "${CMAKE_SOURCE_DIR}/platform/audio_none.c")
+  endif()
 endif()
 
 # pret's flash driver and RTC talk to cartridge hardware; platform/flash.c
 # and platform/rtc_siirtc.c replace them at link time.
-set(PRET_REPLACED_REGEX "/src/(agb_flash|agb_flash_1m|agb_flash_mx|agb_flash_le|siirtc)\\.c\\.o$")
+set(PRET_REPLACED_REGEX "/src/(agb_flash|agb_flash_1m|agb_flash_mx|agb_flash_le|siirtc)(\\.c)?\\.o$")
 
 add_executable(esmeralda
   ${PLATFORM_SOURCES}
@@ -172,4 +207,21 @@ endif()
 set_target_properties(esmeralda PROPERTIES
   POSITION_INDEPENDENT_CODE ON
   RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
-target_link_options(esmeralda PRIVATE -pie -Wl,-z,noexecstack -rdynamic)
+
+if(NINTENDO_SWITCH)
+  # libnx's specs link a PIE NRO (D1: no fixed addresses).
+  set(NX_GIT_REV "unknown" CACHE STRING "Source revision shown in boot.log")
+  target_compile_definitions(esmeralda PRIVATE "NX_GIT_REV=\"${NX_GIT_REV}\"")
+  target_link_libraries(esmeralda PRIVATE nx_host)
+  set_target_properties(esmeralda PROPERTIES SUFFIX ".elf")
+  nx_generate_nacp(
+    OUTPUT "${CMAKE_BINARY_DIR}/esmeralda-nx.nacp"
+    NAME "Pokemon Emerald (esmeralda-nx)"
+    AUTHOR "esmeralda-nx"
+    VERSION "0.1.0")
+  nx_create_nro(esmeralda
+    OUTPUT "${CMAKE_BINARY_DIR}/esmeralda-nx.nro"
+    NACP "${CMAKE_BINARY_DIR}/esmeralda-nx.nacp")
+else()
+  target_link_options(esmeralda PRIVATE -pie -Wl,-z,noexecstack -rdynamic)
+endif()

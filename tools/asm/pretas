@@ -11,6 +11,7 @@
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 AS="${PRET_AS:-as}"
+PREPROC="${PRET_PREPROC:-tools/preproc/preproc}"
 mode=$1; shift
 filter() { python3 -I "$here/asm_filter.py" "$@"; }
 
@@ -20,9 +21,9 @@ case $mode in
     kind=data
     case $src in data/maps.s|data/map_events.s) kind=mapjson ;; esac
     cd "$pret"
-    tools/preproc/preproc "$src" charmap.txt \
+    "$PREPROC" "$src" charmap.txt \
       | cc -E -I include "$@" - \
-      | tools/preproc/preproc -ie "$src" charmap.txt \
+      | "$PREPROC" -ie "$src" charmap.txt \
       | filter --pointer-size 8 --input "$kind" --source "$src" \
       | "$AS" --noexecstack --defsym PLATFORM_NATIVE=1 -o "$out"
     ;;
