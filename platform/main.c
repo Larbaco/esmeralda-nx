@@ -47,7 +47,7 @@ extern void (*gIntrTable[])(void);
 #define INTR_COUNT 14
 
 #define MAX_SHOTS 64
-#define MAX_PRESSES 256
+#define MAX_PRESSES 4096
 #define DEFAULT_HOLD 6
 
 struct shot {
@@ -77,6 +77,8 @@ static struct {
     uint32_t frames;
     bool headless;
     bool uncapped;
+    bool narrow;
+    bool wide_debug;
     struct shot shots[MAX_SHOTS];
     unsigned shot_count;
     struct dump dumps[MAX_SHOTS];
@@ -106,7 +108,10 @@ static void usage(FILE *out)
                   "  --audio-dump PATH   record the sound as a 65536 Hz stereo WAV\n"
                   "  --mute              no sound output\n"
                   "  --headless          no window, no pacing, no sound output\n"
-                  "  --uncapped          no frame pacing in a window\n",
+                  "  --uncapped          no frame pacing in a window\n"
+                  "  --narrow            240x160 frames, as the GBA (default: 284x160, the field\n"
+                  "                      widescreen and the other screens pillarboxed)\n"
+                  "  --wide-debug        undrawn cells of the field's wide margins show magenta\n",
                   DEFAULT_HOLD);
 }
 
@@ -215,6 +220,14 @@ static int parse_options(int argc, char **argv)
             options.uncapped = true;
             continue;
         }
+        if (strcmp(arg, "--narrow") == 0) {
+            options.narrow = true;
+            continue;
+        }
+        if (strcmp(arg, "--wide-debug") == 0) {
+            options.wide_debug = true;
+            continue;
+        }
         if (strcmp(arg, "--help") == 0) {
             usage(stdout);
             exit(0);
@@ -299,14 +312,14 @@ static void stop(int status)
 
 /* After each frame (frame.h). The keys written now are what the game's
  * next ReadKeys sees, so a press listed for frame N is read in frame N+1. */
-static bool host_frame(uint32_t frame, const uint16_t *pixels)
+static bool host_frame(uint32_t frame, const uint16_t *pixels, unsigned width)
 {
     uint16_t keys = scripted_keys(frame);
 
     watchdog_kick();
     for (unsigned i = 0; i < options.shot_count; i++) {
         if (options.shots[i].frame == frame
-            && png_write_bgr555(options.shots[i].path, pixels, FRAME_WIDTH, FRAME_HEIGHT) != 0)
+            && png_write_bgr555(options.shots[i].path, pixels, width, FRAME_HEIGHT) != 0)
             stop(1);
     }
     for (unsigned i = 0; i < options.dump_count; i++) {
@@ -326,7 +339,7 @@ static bool host_frame(uint32_t frame, const uint16_t *pixels)
         stop(1);
     if (options.frames != 0 && frame >= options.frames) {
         if (options.screenshot_path != NULL
-            && png_write_bgr555(options.screenshot_path, pixels, FRAME_WIDTH, FRAME_HEIGHT) != 0)
+            && png_write_bgr555(options.screenshot_path, pixels, width, FRAME_HEIGHT) != 0)
             stop(1);
         stop(0);
     }
@@ -392,7 +405,9 @@ int main(int argc, char **argv)
         return 2;
     if (check_rom(options.rom_path) != 0)
         return 2;
-    if (!options.headless && video_init() != 0)
+    ppu_set_widescreen(!options.narrow);
+    ppu_set_wide_debug(options.wide_debug);
+    if (!options.headless && video_init(ppu_line_width()) != 0)
         return 1;
     if (start_machine() != 0)
         return 1;

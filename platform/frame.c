@@ -33,7 +33,7 @@ static struct {
     uint32_t audio_frames_queued;
     struct sound_grid grid;
     struct sound_mix_state mix;
-    uint16_t pixels[FRAME_WIDTH * FRAME_HEIGHT];
+    uint16_t pixels[PPU_VIEW_WIDTH * FRAME_HEIGHT];
     int8_t fifo_a[SOUND_GRID_MAX_SAMPLES_PER_FRAME];
     int8_t fifo_b[SOUND_GRID_MAX_SAMPLES_PER_FRAME];
     int16_t psg[SOUND_GRID_MAX_SAMPLES_PER_FRAME * 2];
@@ -103,6 +103,8 @@ static void mix_sound(void)
 
 void frame_power_on(void)
 {
+    /* The wide view is the game's to show again (power-on and SoftReset). */
+    ppu_wide_hide();
     (void)lcd_status_begin_line(LCD_LINE_GAME_LOGIC);
     /* KEYINPUT reads "no key": a zeroed register would be every key held,
      * and the first ReadKeys would see A+B+Start+Select (soft reset). */
@@ -127,7 +129,7 @@ static void raise_and_dispatch(unsigned requested)
 
 static void draw_line(uint16_t line)
 {
-    int result = ppu_render_line(line, &frame.pixels[(size_t)line * FRAME_WIDTH]);
+    int result = ppu_render_line(line, &frame.pixels[(size_t)line * ppu_line_width()]);
 
     if (result != PPU_OK && !frame.reported_render_error) {
         (void)fprintf(stderr, "frame: ppu_render_line(%u) failed with %d (reported once)\n", line, result);
@@ -159,6 +161,6 @@ void frame_run(void)
         (void)fprintf(stderr, "frame: the interrupt controller halted on a Game Pak interrupt, as the GBA hangs\n");
         exit(1);
     }
-    if (frame.host != NULL && !frame.host(frame.frames, frame.pixels))
+    if (frame.host != NULL && !frame.host(frame.frames, frame.pixels, ppu_line_width()))
         frame.host = NULL;
 }

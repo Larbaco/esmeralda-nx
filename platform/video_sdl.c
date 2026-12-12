@@ -11,36 +11,37 @@
 #include "input.h"
 #include "video.h"
 
-#define WIDTH 240
 #define HEIGHT 160
 #define SCALE 3
 
 static struct {
+    int width;
     SDL_Window *window;
     SDL_Renderer *renderer;
     SDL_Texture *texture;
     uint64_t next_frame;
 } video;
 
-int video_init(void)
+int video_init(unsigned width)
 {
+    video.width = (int)width;
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS) != 0) {
         (void)fprintf(stderr, "video: SDL_Init: %s\n", SDL_GetError());
         return -1;
     }
-    video.window = SDL_CreateWindow("esmeralda-nx", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, WIDTH * SCALE,
+    video.window = SDL_CreateWindow("esmeralda-nx", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, video.width * SCALE,
                                     HEIGHT * SCALE, SDL_WINDOW_RESIZABLE);
     if (video.window != NULL)
         video.renderer = SDL_CreateRenderer(video.window, -1, 0);
     if (video.renderer != NULL)
         video.texture = SDL_CreateTexture(video.renderer, SDL_PIXELFORMAT_XBGR1555, SDL_TEXTUREACCESS_STREAMING,
-                                          WIDTH, HEIGHT);
+                                          video.width, HEIGHT);
     if (video.texture == NULL) {
         (void)fprintf(stderr, "video: %s\n", SDL_GetError());
         video_shutdown();
         return -1;
     }
-    (void)SDL_RenderSetLogicalSize(video.renderer, WIDTH, HEIGHT);
+    (void)SDL_RenderSetLogicalSize(video.renderer, video.width, HEIGHT);
     video.next_frame = SDL_GetPerformanceCounter();
     return 0;
 }
@@ -88,7 +89,7 @@ bool video_present(const uint16_t *pixels, uint16_t *held)
         if (event.type == SDL_QUIT)
             return false;
     }
-    (void)SDL_UpdateTexture(video.texture, NULL, pixels, WIDTH * (int)sizeof pixels[0]);
+    (void)SDL_UpdateTexture(video.texture, NULL, pixels, video.width * (int)sizeof pixels[0]);
     (void)SDL_RenderClear(video.renderer);
     (void)SDL_RenderCopy(video.renderer, video.texture, NULL, NULL);
     SDL_RenderPresent(video.renderer);

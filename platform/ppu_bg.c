@@ -158,14 +158,10 @@ static struct text_layout text_layout(uint16_t bgcnt)
     };
 }
 
-/* The colour at map dot (mx, my), or PPU_TRANSPARENT. */
-static uint16_t text_dot(const struct text_layout *bg, uint32_t mx, uint32_t my)
+/* The colour of map entry `entry` at map dot (mx, my) (only the dot's
+ * position within its tile counts), or PPU_TRANSPARENT. */
+static uint16_t entry_dot(const struct text_layout *bg, uint16_t entry, uint32_t mx, uint32_t my)
 {
-    const uint32_t block = mx / SCREEN_BLOCK_DOTS + (my / SCREEN_BLOCK_DOTS) * bg->blocks_across;
-    const uint32_t entry_index = ((my % SCREEN_BLOCK_DOTS) / PPU_TILE_SIZE) * SCREEN_BLOCK_ENTRIES_ACROSS
-                                 + (mx % SCREEN_BLOCK_DOTS) / PPU_TILE_SIZE;
-    const uint16_t entry = ppu_bg_vram_halfword(bg->screens + block * SCREEN_BLOCK_BYTES
-                                                + entry_index * TEXT_ENTRY_BYTES);
     const uint32_t tile = entry & MAP_TILE_MASK;
     uint32_t col = mx % PPU_TILE_SIZE, row = my % PPU_TILE_SIZE;
     if (entry & MAP_HFLIP)
@@ -182,18 +178,54 @@ static uint16_t text_dot(const struct text_layout *bg, uint32_t mx, uint32_t my)
     return ppu_palette_colour_4bpp(PPU_BACKDROP_COLOUR_INDEX, (uint32_t)(entry >> MAP_PALETTE_SHIFT), index);
 }
 
-void ppu_bg_render_text(const struct ppu_regs *regs, unsigned bg, uint16_t line, uint16_t out[PPU_SCREEN_WIDTH])
+/* The colour at map dot (mx, my), or PPU_TRANSPARENT. */
+static uint16_t text_dot(const struct text_layout *bg, uint32_t mx, uint32_t my)
+{
+    const uint32_t block = mx / SCREEN_BLOCK_DOTS + (my / SCREEN_BLOCK_DOTS) * bg->blocks_across;
+    const uint32_t entry_index = ((my % SCREEN_BLOCK_DOTS) / PPU_TILE_SIZE) * SCREEN_BLOCK_ENTRIES_ACROSS
+                                 + (mx % SCREEN_BLOCK_DOTS) / PPU_TILE_SIZE;
+    const uint16_t entry = ppu_bg_vram_halfword(bg->screens + block * SCREEN_BLOCK_BYTES
+                                                + entry_index * TEXT_ENTRY_BYTES);
+    return entry_dot(bg, entry, mx, my);
+}
+
+/* esmeralda-nx wide view (ppu.h): the colour of a margin dot at wide map
+ * dot (wx, my), the BG's tiles and colours as in its VRAM map. */
+#define WIDE_MAP_WIDTH_MASK (PPU_WIDE_MAP_COLUMNS * PPU_TILE_SIZE - 1u)
+#define WIDE_MAP_HEIGHT_MASK (PPU_WIDE_MAP_ROWS * PPU_TILE_SIZE - 1u)
+
+static uint16_t wide_dot(const struct text_layout *bg, const struct ppu_view *view, const uint16_t *map, uint32_t wx,
+                         uint32_t my)
+{
+    wx &= WIDE_MAP_WIDTH_MASK;
+    my &= WIDE_MAP_HEIGHT_MASK;
+    const uint16_t entry = map[(my / PPU_TILE_SIZE) * PPU_WIDE_MAP_COLUMNS + wx / PPU_TILE_SIZE];
+    if (entry == PPU_WIDE_MAP_UNDRAWN)
+        return view->wide_debug ? PPU_WIDE_DEBUG_COLOUR : PPU_TRANSPARENT;
+    return entry_dot(bg, entry, wx, my);
+}
+
+void ppu_bg_render_text(const struct ppu_regs *regs, const struct ppu_view *view, unsigned bg, uint16_t line,
+                        uint16_t out[PPU_LINE_MAX])
 {
     const uint16_t bgcnt = regs->bgcnt[bg];
     const struct text_layout layout = text_layout(bgcnt);
-    const uint32_t mosaic_w = mosaic_size(bgcnt, regs->mosaic, PPU_MOSAIC_BG_H_SHIFT);
+    const int32_t mosaic_w = (int32_t)mosaic_size(bgcnt, regs->mosaic, PPU_MOSAIC_BG_H_SHIFT);
     const uint32_t mosaic_h = mosaic_size(bgcnt, regs->mosaic, PPU_MOSAIC_BG_V_SHIFT);
     const uint32_t hofs = regs->hofs[bg] & SCROLL_MASK, vofs = regs->vofs[bg] & SCROLL_MASK;
     const uint32_t screen_y = line - line % mosaic_h;
     const uint32_t my = (screen_y + vofs) & layout.height_mask;
-    for (uint32_t x = 0; x < PPU_SCREEN_WIDTH; x++) {
-        const uint32_t screen_x = x - x % mosaic_w;
-        out[x] = text_dot(&layout, (screen_x + hofs) & layout.width_mask, my);
+    const uint16_t *wide = view->wide_map[bg];
+    for (uint32_t i = 0; i < view->count; i++) {
+        const int32_t x = view->x0 + (int32_t)i;
+        const int32_t screen_x = x - ppu_floor_mod(x, mosaic_w);
+        if (ppu_on_gba_screen(screen_x))
+            out[i] = text_dot(&layout, ((uint32_t)screen_x + hofs) & layout.width_mask, my);
+        else if (wide != NULL)
+            out[i] = wide_dot(&layout, view, wide, (uint32_t)screen_x + hofs + view->wide_hofs_bias,
+                              screen_y + vofs);
+        else
+            out[i] = PPU_TRANSPARENT;
     }
 }
 
@@ -227,8 +259,8 @@ static uint16_t affine_dot(const struct affine_layout *bg, int32_t tx, int32_t t
     return dot_8bpp(bg->chars, tile, mx % PPU_TILE_SIZE, my % PPU_TILE_SIZE);
 }
 
-void ppu_bg_render_affine(const struct ppu_regs *regs, unsigned bg, const struct ppu_affine_reference *ref,
-                          uint16_t line, uint16_t out[PPU_SCREEN_WIDTH])
+void ppu_bg_render_affine(const struct ppu_regs *regs, const struct ppu_view *view, unsigned bg,
+                          const struct ppu_affine_reference *ref, uint16_t line, uint16_t out[PPU_LINE_MAX])
 {
     const uint16_t bgcnt = regs->bgcnt[bg];
     const struct ppu_affine_regs *params = &regs->affine[bg - PPU_AFFINE_BG_FIRST];
@@ -245,8 +277,13 @@ void ppu_bg_render_affine(const struct ppu_regs *regs, unsigned bg, const struct
     const int32_t lines_back = (int32_t)(line % mosaic_h);
     const int32_t origin_x = ref->x - lines_back * params->pb;
     const int32_t origin_y = ref->y - lines_back * params->pd;
-    for (uint32_t x = 0; x < PPU_SCREEN_WIDTH; x++) {
-        const int32_t screen_x = (int32_t)(x - x % mosaic_w);
-        out[x] = affine_dot(&layout, origin_x + params->pa * screen_x, origin_y + params->pc * screen_x);
+    for (uint32_t i = 0; i < view->count; i++) {
+        const int32_t x = view->x0 + (int32_t)i;
+        if (!ppu_on_gba_screen(x)) {
+            out[i] = PPU_TRANSPARENT; /* the wide view has no affine margins */
+            continue;
+        }
+        const int32_t screen_x = (int32_t)((uint32_t)x - (uint32_t)x % mosaic_w);
+        out[i] = affine_dot(&layout, origin_x + params->pa * screen_x, origin_y + params->pc * screen_x);
     }
 }

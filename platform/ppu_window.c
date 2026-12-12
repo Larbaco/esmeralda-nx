@@ -54,37 +54,50 @@ static uint8_t high_control_byte(uint16_t reg)
 
 enum window_number { WINDOW_0 = 0, WINDOW_1 = 1 };
 
+/* esmeralda-nx wide view (ppu.h): a margin dot takes the window region of
+ * the nearest screen edge dot. A window that reaches the edge (the field's
+ * WIN0 is 0-255, full screen; a battle transition's bars close in from the
+ * edges) goes on into the margin; one that stops short does not. */
+static uint16_t nearest_screen_dot(int32_t x)
+{
+    if (x < 0)
+        return 0;
+    if (x >= PPU_SCREEN_WIDTH)
+        return PPU_SCREEN_WIDTH - 1;
+    return (uint16_t)x;
+}
+
 /* Marks the dots of window (0 or 1) on line with its WININ byte, if the
  * window covers the line. */
-static void apply_rectangle(const struct ppu_regs *regs, enum window_number window, uint16_t line,
-                            uint8_t control[PPU_SCREEN_WIDTH])
+static void apply_rectangle(const struct ppu_regs *regs, const struct ppu_view *view, enum window_number window,
+                            uint16_t line, uint8_t control[PPU_LINE_MAX])
 {
     if (!ppu_window_span_contains(regs->winv[window], line))
         return;
     const uint8_t inside = window == WINDOW_1 ? high_control_byte(regs->winin) : low_control_byte(regs->winin);
-    for (uint16_t x = 0; x < PPU_SCREEN_WIDTH; x++)
-        if (ppu_window_span_contains(regs->winh[window], x))
-            control[x] = inside;
+    for (uint32_t i = 0; i < view->count; i++)
+        if (ppu_window_span_contains(regs->winh[window], nearest_screen_dot(view->x0 + (int32_t)i)))
+            control[i] = inside;
 }
 
-void ppu_window_render_line(const struct ppu_regs *regs, uint16_t line, const struct ppu_obj_line *obj,
-                            uint8_t control[PPU_SCREEN_WIDTH])
+void ppu_window_render_line(const struct ppu_regs *regs, const struct ppu_view *view, uint16_t line,
+                            const struct ppu_obj_line *obj, uint8_t control[PPU_LINE_MAX])
 {
     const uint16_t enabled = regs->dispcnt & (PPU_DISPCNT_WIN0_ON | PPU_DISPCNT_WIN1_ON | PPU_DISPCNT_OBJWIN_ON);
     if (enabled == 0) {
-        memset(control, PPU_WINDOW_ALL_ENABLED, PPU_SCREEN_WIDTH);
+        memset(control, PPU_WINDOW_ALL_ENABLED, view->count);
         return;
     }
     /* From the lowest priority region up, so a higher one overwrites. */
-    memset(control, low_control_byte(regs->winout), PPU_SCREEN_WIDTH);
+    memset(control, low_control_byte(regs->winout), view->count);
     if (enabled & PPU_DISPCNT_OBJWIN_ON) {
         const uint8_t obj_window = high_control_byte(regs->winout);
-        for (unsigned x = 0; x < PPU_SCREEN_WIDTH; x++)
-            if (obj->in_obj_window[x])
-                control[x] = obj_window;
+        for (uint32_t i = 0; i < view->count; i++)
+            if (obj->in_obj_window[i])
+                control[i] = obj_window;
     }
     if (enabled & PPU_DISPCNT_WIN1_ON)
-        apply_rectangle(regs, WINDOW_1, line, control);
+        apply_rectangle(regs, view, WINDOW_1, line, control);
     if (enabled & PPU_DISPCNT_WIN0_ON)
-        apply_rectangle(regs, WINDOW_0, line, control);
+        apply_rectangle(regs, view, WINDOW_0, line, control);
 }
