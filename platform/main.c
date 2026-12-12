@@ -29,8 +29,10 @@
 #include "gba_memmap.h"
 #include "input.h"
 #include "interrupt.h"
+#include "elf_symbols.h"
 #include "png.h"
 #include "ppu.h"
+#include "replay.h"
 #include "rtc.h"
 #include "sha1.h"
 #include "timer.h"
@@ -81,6 +83,8 @@ static struct {
     int64_t rtc_fixed_epoch;
     const char *screenshot_path;
     const char *audio_dump_path;
+    const char *replay_path;
+    const char *replay_out;
     bool mute;
     uint32_t frames;
     bool headless;
@@ -115,6 +119,10 @@ static void usage(FILE *out)
                   "  --dump N:PATH       after frame N, write palette RAM, VRAM, OAM and I/O raw (repeatable)\n"
                   "  --press KEYS@N[:H]  hold KEYS (e.g. START, A+B) from frame N for H frames (default %d)\n"
                   "  --audio-dump PATH   record the sound as a 65536 Hz stereo WAV\n"
+                  "  --replay PATH       play an input replay from a clean start (platform/replay.h);\n"
+                  "                      exit status 0 when it passes, 3 when it fails\n"
+                  "  --replay-out DIR    the replay's log, screenshots and save (default: replay-out)\n"
+                  "  --replay-facts      list the game facts a replay can wait on\n"
                   "  --mute              no sound output\n"
                   "  --headless          no window, no pacing, no sound output\n"
                   "  --uncapped          no frame pacing in a window\n",
@@ -234,6 +242,10 @@ static int parse_options(int argc, char **argv)
             usage(stdout);
             exit(0);
         }
+        if (strcmp(arg, "--replay-facts") == 0) {
+            replay_print_facts();
+            exit(0);
+        }
         if (value == NULL) {
             usage(stderr);
             return -1;
@@ -253,7 +265,11 @@ static int parse_options(int argc, char **argv)
             options.rtc_fixed_epoch = strtoll(value, &end, 10);
             options.rtc_fixed = true;
             ok = errno == 0 && end != value && *end == '\0';
-        } else if (strcmp(arg, "--frames") == 0)
+        } else if (strcmp(arg, "--replay") == 0)
+            options.replay_path = value;
+        else if (strcmp(arg, "--replay-out") == 0)
+            options.replay_out = value;
+        else if (strcmp(arg, "--frames") == 0)
             ok = parse_u32(value, &options.frames);
         else if (strcmp(arg, "--shot") == 0)
             ok = parse_shot(value);
@@ -300,6 +316,34 @@ static int check_rom(const char *path)
     return 0;
 }
 
+/* A replay runs from a clean start: no save, and a clock that starts at a
+ * fixed time and advances with the frames, so the run does not depend on
+ * the host's clock or time zone. */
+#define REPLAY_EPOCH INT64_C(1767268800) /* 2026-01-01 12:00:00 UTC */
+#define REPLAY_SAVE_NAME "replay.sav"
+
+static int64_t replay_clock(void)
+{
+    return REPLAY_EPOCH + frame_count() / 60;
+}
+
+static char replay_save_path[4096];
+
+static int start_replay(void)
+{
+    if (options.replay_out == NULL)
+        options.replay_out = "replay-out";
+    if (elf_symbols_load() != 0 || replay_open(options.replay_path, options.replay_out) != 0)
+        return -1;
+    (void)snprintf(replay_save_path, sizeof replay_save_path, "%s/%s", options.replay_out, REPLAY_SAVE_NAME);
+    if (remove(replay_save_path) != 0 && errno != ENOENT) {
+        (void)fprintf(stderr, "esmeralda: cannot remove %s: %s\n", replay_save_path, strerror(errno));
+        return -1;
+    }
+    options.save_path = replay_save_path;
+    return 0;
+}
+
 static uint16_t scripted_keys(uint32_t frame)
 {
     uint16_t keys = 0;
@@ -341,6 +385,20 @@ static bool host_frame(uint32_t frame, const uint16_t *pixels)
         keys |= held;
         if (!options.uncapped)
             video_pace();
+    }
+    if (options.replay_path != NULL) {
+        uint16_t replay_keys;
+        switch (replay_frame(frame, pixels, &replay_keys)) {
+        case REPLAY_RUNNING:
+            keys |= replay_keys;
+            break;
+        case REPLAY_PASSED:
+            stop(0);
+            break;
+        case REPLAY_FAILED:
+            stop(3);
+            break;
+        }
     }
     input_write_keyinput(keys);
     if (flash_flush() != 0)
@@ -385,6 +443,18 @@ static void watchdog_kick(void)
 }
 #endif
 
+static struct timespec run_started;
+
+/* Host speed, on stderr only: the run log stays the same on every host. */
+static void report_replay_speed(void)
+{
+    struct timespec now;
+    (void)clock_gettime(CLOCK_MONOTONIC, &now);
+    double seconds = (double)(now.tv_sec - run_started.tv_sec) + (double)(now.tv_nsec - run_started.tv_nsec) / 1e9;
+    (void)fprintf(stderr, "replay: %u frames in %.1f s of wall time (%.0f frames/s)\n", frame_count(), seconds,
+                  seconds > 0 ? frame_count() / seconds : 0.0);
+}
+
 static int64_t host_clock(void)
 {
     return (int64_t)time(NULL);
@@ -410,7 +480,10 @@ static int start_machine(void)
     if (flash_init(options.save_path) != 0)
         return -1;
     (void)snprintf(rtc_path, sizeof rtc_path, "%s.rtc", options.save_path);
-    if ((options.rtc_fixed ? rtc_init_utc(fixed_clock, NULL) : rtc_init(host_clock, rtc_path)) != 0) {
+    int rtc_status = options.replay_path != NULL ? rtc_init_utc(replay_clock, NULL)
+                     : options.rtc_fixed         ? rtc_init_utc(fixed_clock, NULL)
+                                                 : rtc_init(host_clock, rtc_path);
+    if (rtc_status != 0) {
         (void)fprintf(stderr, "esmeralda: the real-time clock failed to start\n");
         return -1;
     }
@@ -443,16 +516,23 @@ int main(int argc, char **argv)
         return fail(2, "Bad option in args.txt.");
     if (check_rom(options.rom_path) != 0)
         return fail(2, "No Pokemon Emerald (USA) ROM at " DEFAULT_ROM ".");
+    if (options.replay_path != NULL && start_replay() != 0)
+        return fail(2, "The replay script failed to load.");
     if (!options.headless && video_init() != 0)
         return 1;
     if (start_machine() != 0)
         return fail(1, "A hardware module failed to start.");
+    (void)clock_gettime(CLOCK_MONOTONIC, &run_started);
 #if !defined(__SWITCH__)
     (void)signal(SIGALRM, watchdog_fired);
 #endif
     watchdog_kick();
     if (setjmp(exit_target) != 0) {
         (void)flash_flush();
+        if (options.replay_path != NULL) {
+            report_replay_speed();
+            replay_close();
+        }
         frame_shutdown();
         video_shutdown();
         return exit_status;

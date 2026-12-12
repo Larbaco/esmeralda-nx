@@ -1,0 +1,51 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 19:01:56 -0300
+Subject: [PATCH] native: battle animations played without an argument
+
+---
+ src/battle_script_commands.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/src/battle_script_commands.c b/src/battle_script_commands.c
+index 7208b3bd8..1d0c9275b 100644
+--- a/src/battle_script_commands.c
++++ b/src/battle_script_commands.c
+@@ -4001,12 +4001,23 @@ static void Cmd_endselectionscript(void)
+     *(gBattlerAttacker + gBattleStruct->selectionScriptFinished) = TRUE;
+ }
+ 
++#ifdef PLATFORM_NATIVE
++static const u16 sNoAnimationArgument = 0;
++#endif
++
+ static void Cmd_playanimation(void)
+ {
+     const u16 *argumentPtr;
+ 
+     gActiveBattler = GetBattlerForBattleScript(gBattlescriptCurrInstr[1]);
+     argumentPtr = T2_READ_PTR(gBattlescriptCurrInstr + 3);
++#ifdef PLATFORM_NATIVE
++    // Scripts leave the argument out for animations that don't read it
++    // (the macro's arg=NULL), and the GBA reads its BIOS through the NULL
++    // pointer here. Natively that crashes: read a zero instead.
++    if (argumentPtr == NULL)
++        argumentPtr = &sNoAnimationArgument;
++#endif
+ 
+     if (gBattlescriptCurrInstr[2] == B_ANIM_STATS_CHANGE
+      || gBattlescriptCurrInstr[2] == B_ANIM_SNATCH_MOVE
+@@ -4051,6 +4062,13 @@ static void Cmd_playanimation_var(void)
+     gActiveBattler = GetBattlerForBattleScript(gBattlescriptCurrInstr[1]);
+     animationIdPtr = T2_READ_PTR(gBattlescriptCurrInstr + 2);
+     argumentPtr = T2_READ_PTR(gBattlescriptCurrInstr + 6);
++#ifdef PLATFORM_NATIVE
++    // Scripts leave the argument out for animations that don't read it
++    // (the macro's arg=NULL), and the GBA reads its BIOS through the NULL
++    // pointer here. Natively that crashes: read a zero instead.
++    if (argumentPtr == NULL)
++        argumentPtr = &sNoAnimationArgument;
++#endif
+ 
+     if (*animationIdPtr == B_ANIM_STATS_CHANGE
+      || *animationIdPtr == B_ANIM_SNATCH_MOVE

@@ -1,0 +1,95 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 18:50:06 -0300
+Subject: [PATCH] native: menu setup loops that wait on the DMA3 queue
+
+---
+ src/battle_pyramid_bag.c     | 11 ++++++++++-
+ src/item_menu.c              | 10 +++++++++-
+ src/mail.c                   |  7 +++++++
+ src/pokemon_summary_screen.c | 11 ++++++++++-
+ 4 files changed, 36 insertions(+), 3 deletions(-)
+
+diff --git a/src/battle_pyramid_bag.c b/src/battle_pyramid_bag.c
+index 805b4df90..c0cc702e7 100644
+--- a/src/battle_pyramid_bag.c
++++ b/src/battle_pyramid_bag.c
+@@ -453,7 +453,16 @@ static void CB2_LoadPyramidBagMenu(void)
+ {
+     while (MenuHelpers_ShouldWaitForLinkRecv() != TRUE
+         && LoadPyramidBagMenu() != TRUE
+-        && MenuHelpers_IsLinkActive() != TRUE);
++        && MenuHelpers_IsLinkActive() != TRUE)
++    {
++#ifdef PLATFORM_NATIVE
++        // A step waits for the DMA3 queue (LoadPyramidBagGfx), which the V-Blank
++        // interrupt drains while this loop runs on the GBA. Natively frames
++        // pass only in VBlankIntrWait: wait there while a copy is queued.
++        if (IsDma3ManagerBusyWithBgCopy())
++            SPIN_WAIT_FOR_VBLANK();
++#endif
++    }
+ }
+ 
+ static bool8 LoadPyramidBagMenu(void)
+diff --git a/src/item_menu.c b/src/item_menu.c
+index 3fd931c32..626c8514f 100755
+--- a/src/item_menu.c
++++ b/src/item_menu.c
+@@ -669,7 +669,15 @@ void VBlankCB_BagMenuRun(void)
+ static void CB2_Bag(void)
+ {
+     while(MenuHelpers_ShouldWaitForLinkRecv() != TRUE && SetupBagMenu() != TRUE && MenuHelpers_IsLinkActive() != TRUE)
+-        {};
++    {
++#ifdef PLATFORM_NATIVE
++        // A step waits for the DMA3 queue (LoadBagMenu_Graphics), which the V-Blank
++        // interrupt drains while this loop runs on the GBA. Natively frames
++        // pass only in VBlankIntrWait: wait there while a copy is queued.
++        if (IsDma3ManagerBusyWithBgCopy())
++            SPIN_WAIT_FOR_VBLANK();
++#endif
++    };
+ }
+ 
+ static bool8 SetupBagMenu(void)
+diff --git a/src/mail.c b/src/mail.c
+index a2f1c4406..9593a4c46 100644
+--- a/src/mail.c
++++ b/src/mail.c
+@@ -633,6 +633,13 @@ static void CB2_InitMailRead(void)
+             SetMainCallback2(CB2_MailRead);
+             break;
+         }
++#ifdef PLATFORM_NATIVE
++        // A step waits for the DMA3 queue (MailReadBuildGraphics), which the V-Blank
++        // interrupt drains while this loop runs on the GBA. Natively frames
++        // pass only in VBlankIntrWait: wait there while a copy is queued.
++        if (IsDma3ManagerBusyWithBgCopy())
++            SPIN_WAIT_FOR_VBLANK();
++#endif
+     } while (MenuHelpers_IsLinkActive() != TRUE);
+ }
+ 
+diff --git a/src/pokemon_summary_screen.c b/src/pokemon_summary_screen.c
+index 2952814c7..c4d827b89 100644
+--- a/src/pokemon_summary_screen.c
++++ b/src/pokemon_summary_screen.c
+@@ -1169,7 +1169,16 @@ static void VBlank(void)
+ 
+ static void CB2_InitSummaryScreen(void)
+ {
+-    while (MenuHelpers_ShouldWaitForLinkRecv() != TRUE && LoadGraphics() != TRUE && MenuHelpers_IsLinkActive() != TRUE);
++    while (MenuHelpers_ShouldWaitForLinkRecv() != TRUE && LoadGraphics() != TRUE && MenuHelpers_IsLinkActive() != TRUE)
++    {
++#ifdef PLATFORM_NATIVE
++        // A step waits for the DMA3 queue (DecompressGraphics), which the V-Blank
++        // interrupt drains while this loop runs on the GBA. Natively frames
++        // pass only in VBlankIntrWait: wait there while a copy is queued.
++        if (IsDma3ManagerBusyWithBgCopy())
++            SPIN_WAIT_FOR_VBLANK();
++#endif
++    }
+ }
+ 
+ static bool8 LoadGraphics(void)

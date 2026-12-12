@@ -1,0 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 18:42:41 -0300
+Subject: [PATCH] native: a trainer's next Pokemon, chosen with no party order
+
+---
+ src/battle_controllers.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/src/battle_controllers.c b/src/battle_controllers.c
+index 4419e8d2e..2e766bab4 100644
+--- a/src/battle_controllers.c
++++ b/src/battle_controllers.c
+@@ -1383,6 +1383,19 @@ void BtlController_EmitChosenMonReturnValue(u8 bufferId, u8 partyId, u8 *battleP
+ 
+     sBattleBuffersTransferData[0] = CONTROLLER_CHOSENMONRETURNVALUE;
+     sBattleBuffersTransferData[1] = partyId;
++#ifdef PLATFORM_NATIVE
++    // Six callers (the AI's switch among them) pass NULL: the GBA copies
++    // three bytes of its BIOS, which only link multi battles read back
++    // (UpdateBattlerPartyOrdersOnSwitch, Cmd_switchhandleorder), and those
++    // pass a real order. Natively the read crashes; send zeros.
++    if (battlePartyOrder == NULL)
++    {
++        for (i = 0; i < (int)ARRAY_COUNT(gBattlePartyCurrentOrder); i++)
++            sBattleBuffersTransferData[2 + i] = 0;
++        PrepareBufferDataTransfer(bufferId, sBattleBuffersTransferData, 5);
++        return;
++    }
++#endif
+     for (i = 0; i < (int)ARRAY_COUNT(gBattlePartyCurrentOrder); i++)
+         sBattleBuffersTransferData[2 + i] = battlePartyOrder[i];
+     PrepareBufferDataTransfer(bufferId, sBattleBuffersTransferData, 5);
