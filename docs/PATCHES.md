@@ -1,0 +1,30 @@
+# pret patches
+
+`third_party/pokeemerald` is pinned (`patches/PRET_PIN`) and never edited.
+`tools/apply_patches.sh` copies it to the build copy (`build/<dir>/pret`) and
+applies `patches/*.patch` in order; CMake runs it on every configure (a no-op
+when the pin and the patches are unchanged). The approach and the script come
+from the owner's dw3-switch (MIT).
+
+Every change is guarded by `PLATFORM_NATIVE` (assembly: `.ifdef
+PLATFORM_NATIVE`) where it differs from the GBA build, or is a plain type fix
+that means the same on both (`uintptr_t` for a pointer-sized integer).
+
+## Editing patches
+
+```bash
+tools/patch-workspace.sh              # work/pret: pin + patches as commits
+cmake -S . -B build/dev -G Ninja -DPRET_DIR=$PWD/work/pret -DPRET_APPLY_PATCHES=OFF
+# edit and commit in work/pret, build build/dev, then:
+tools/patch-workspace.sh --export     # work/pret commits -> patches/*.patch
+```
+
+## Series
+
+| Patch | What and why |
+|---|---|
+| 0001 GBA memory, registers and DMA as host objects | The GBA regions are host arrays and the address macros are `u8 *`, so integer use of an address does not compile; `DmaSet` passes host pointers to the platform DMA (DMASAD is 32 bits); `include/platform/native.h` is the game's whole view of the platform |
+| 0002 read bytecode pointers slot-relative | D1: every reader of a 4-byte pointer inside a script (event, battle, AI, anim, field effect, `trainerbattle`) goes through `ReadSlotPtr` |
+| 0003 64-bit clean game code | Every site the `-Werror` cast flags report, plus the masked and `(u32 *)&` sites they cannot see: split pointers in task/sprite data use `PackPtr32`, window tile data is pointer-sized, `struct Task` has room for the structs laid over `data[]` |
+| 0004 hardware-only code paths | m4a without ARM code or sound DMA, librfu without an adapter (its timer polls cannot end natively), no multiboot delay loop |
+| 0005 save seam | The flash keeps the GBA layout; save.c reads and writes it through GBA-layout images that the save converter fills (`include/platform/save_seam.h`) |

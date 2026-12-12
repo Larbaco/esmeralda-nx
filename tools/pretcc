@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# C compiler launcher for pret's sources (CMake C_COMPILER_LAUNCHER).
+#
+# pret's C goes through tools/preproc between the C preprocessor and the
+# compiler, as pret's Makefile does: preproc turns _("...") strings into the
+# game's charset and INCBIN/INCGFX into byte arrays.
+#
+#   cc <flags> -E src.c | preproc -i -g build/assets src.c charmap.txt > obj.i
+#   [ccache] cc <flags> -c -x c obj.i -o obj
+#
+# Usage (CMake adds everything after the pret dir):
+#   pretcc <pret build copy> <cc> <flags...> -o obj -c src.c
+# The text goes through a file because ccache cannot cache stdin. `-x c`
+# (not cpp-output) keeps gcc's diagnostics as pret's own build shows them.
+set -euo pipefail
+pret=$1; cc=$2; shift 2
+flags=(); deps=(); src=; out=
+while (($#)); do
+  case $1 in
+    -c) src=$2; shift 2 ;;
+    -o) out=$2; shift 2 ;;
+    -MD|-MMD) deps+=("$1"); shift ;;
+    -MT|-MF|-MQ) deps+=("$1" "$2"); shift 2 ;;
+    *) flags+=("$1"); shift ;;
+  esac
+done
+[[ -n $src && -n $out ]] || { echo "pretcc: need -c SRC and -o OBJ" >&2; exit 2; }
+out=$(realpath -m "$out")
+i="$out.i"; raw="$out.cpp.i"  # preproc wants a .c or .i name
+"$cc" "${flags[@]}" "${deps[@]}" -E "$src" -o "$raw"
+(cd "$pret" && tools/preproc/preproc -g build/assets "$raw" charmap.txt) > "$i"
+rm -f "$raw"
+launcher=()
+command -v ccache >/dev/null 2>&1 && launcher=(ccache)
+exec "${launcher[@]}" "$cc" "${flags[@]}" -c -x c "$i" -o "$out"

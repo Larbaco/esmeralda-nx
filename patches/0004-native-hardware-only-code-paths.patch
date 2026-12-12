@@ -1,0 +1,417 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 16:51:38 -0300
+Subject: [PATCH] native: hardware-only code paths
+
+m4a: the mixer is C (platform/m4a), the sound FIFOs read the PCM buffer
+directly, CGB voices keep numbers in the wave pointer field, and the cry
+song's GOTO and the xwave operand are slot-relative. librfu: no wireless
+adapter natively (the timer polls cannot end), structs carved from the API
+buffer by their native sizes, fastCopy runs in place. multiboot: no delay
+loop. agb_flash: pointer casts only; the native build links platform/flash.c
+instead.
+---
+ include/librfu.h     |  7 +++++++
+ src/agb_flash.c      | 28 ++++++++++++++--------------
+ src/librfu_intr.c    | 19 +++++++++++++++++++
+ src/librfu_rfu.c     | 24 ++++++++++++++++++++++--
+ src/librfu_sio32id.c |  4 ++++
+ src/librfu_stwi.c    |  6 ++++++
+ src/m4a.c            | 28 ++++++++++++++++++++++++----
+ src/multiboot.c      |  8 ++++++++
+ 8 files changed, 104 insertions(+), 20 deletions(-)
+
+diff --git a/include/librfu.h b/include/librfu.h
+index 8125d6404..40b2da645 100644
+--- a/include/librfu.h
++++ b/include/librfu.h
+@@ -90,8 +90,15 @@
+ 
+ #define RFU_MBOOT_DOWNLOADER_SERIAL_NO  0x0000             // The game serial number of the multi-boot downloader (programs that boot without a Game Pak)
+ 
++#ifdef PLATFORM_NATIVE
++// rfu_initializeAPI carves structs with pointers out of this buffer; they are
++// larger with 8-byte pointers.
++#define RFU_API_BUFF_SIZE_RAM           0x2000
++#define RFU_API_BUFF_SIZE_ROM           0x2000
++#else
+ #define RFU_API_BUFF_SIZE_RAM           0x0e64             // Necessary size for buffer specified by rfu_initializeAPI (fast communication version that operates the library SIO interrupt routines in RAM)
+ #define RFU_API_BUFF_SIZE_ROM           0x0504             // Necessary size for buffer specified by rfu_initializeAPI (fast communication version that operates the library SIO interrupt routines in ROM)
++#endif
+ 
+ #define RFU_CHILD_MAX                   4                  // Maximum number of slaves that can be connected to one parent device
+ 
+diff --git a/src/agb_flash.c b/src/agb_flash.c
+index ffec206fe..46dad2cfd 100644
+--- a/src/agb_flash.c
++++ b/src/agb_flash.c
+@@ -41,7 +41,7 @@ u16 ReadFlashId(void)
+     u8 (*readFlash1)(u8 *);
+ 
+     SetReadFlash1(readFlash1Buffer);
+-    readFlash1 = (u8 (*)(u8 *))((s32)readFlash1Buffer + 1);
++    readFlash1 = (u8 (*)(u8 *))((intptr_t)readFlash1Buffer + 1);
+ 
+     // Enter ID mode.
+     FLASH_WRITE(0x5555, 0xAA);
+@@ -113,12 +113,12 @@ void SetReadFlash1(u16 *dest)
+     u16 *src;
+     u16 i;
+ 
+-    PollFlashStatus = (u8 (*)(u8 *))((s32)dest + 1);
++    PollFlashStatus = (u8 (*)(u8 *))((intptr_t)dest + 1);
+ 
+     src = (u16 *)ReadFlash1;
+-    src = (u16 *)((s32)src ^ 1);
++    src = (u16 *)((intptr_t)src ^ 1);
+ 
+-    i = ((s32)SetReadFlash1 - (s32)ReadFlash1) >> 1;
++    i = ((intptr_t)SetReadFlash1 - (intptr_t)ReadFlash1) >> 1;
+ 
+     while (i != 0)
+     {
+@@ -154,10 +154,10 @@ void ReadFlash(u16 sectorNum, u32 offset, u8 *dest, u32 size)
+     }
+ 
+     funcSrc = (vu16 *)ReadFlash_Core;
+-    funcSrc = (vu16 *)((s32)funcSrc ^ 1);
++    funcSrc = (vu16 *)((intptr_t)funcSrc ^ 1);
+     funcDest = readFlash_Core_Buffer;
+ 
+-    i = ((s32)ReadFlash - (s32)ReadFlash_Core) >> 1;
++    i = ((intptr_t)ReadFlash - (intptr_t)ReadFlash_Core) >> 1;
+ 
+     while (i != 0)
+     {
+@@ -165,7 +165,7 @@ void ReadFlash(u16 sectorNum, u32 offset, u8 *dest, u32 size)
+         i--;
+     }
+ 
+-    readFlash_Core = (void (*)(vu8 *, u8 *, u32))((s32)readFlash_Core_Buffer + 1);
++    readFlash_Core = (void (*)(vu8 *, u8 *, u32))((intptr_t)readFlash_Core_Buffer + 1);
+ 
+     src = FLASH_BASE + (sectorNum << gFlash->sector.shift) + offset;
+ 
+@@ -177,7 +177,7 @@ u32 VerifyFlashSector_Core(u8 *src, u8 *tgt, u32 size)
+     while (size-- != 0)
+     {
+         if (*tgt++ != *src++)
+-            return (u32)(tgt - 1);
++            return (u32)(uintptr_t)(tgt - 1);
+     }
+ 
+     return 0;
+@@ -202,10 +202,10 @@ u32 VerifyFlashSector(u16 sectorNum, u8 *src)
+     }
+ 
+     funcSrc = (vu16 *)VerifyFlashSector_Core;
+-    funcSrc = (vu16 *)((s32)funcSrc ^ 1);
++    funcSrc = (vu16 *)((intptr_t)funcSrc ^ 1);
+     funcDest = verifyFlashSector_Core_Buffer;
+ 
+-    i = ((s32)VerifyFlashSector - (s32)VerifyFlashSector_Core) >> 1;
++    i = ((intptr_t)VerifyFlashSector - (intptr_t)VerifyFlashSector_Core) >> 1;
+ 
+     while (i != 0)
+     {
+@@ -213,7 +213,7 @@ u32 VerifyFlashSector(u16 sectorNum, u8 *src)
+         i--;
+     }
+ 
+-    verifyFlashSector_Core = (u32 (*)(u8 *, u8 *, u32))((s32)verifyFlashSector_Core_Buffer + 1);
++    verifyFlashSector_Core = (u32 (*)(u8 *, u8 *, u32))((intptr_t)verifyFlashSector_Core_Buffer + 1);
+ 
+     tgt = FLASH_BASE + (sectorNum << gFlash->sector.shift);
+     size = gFlash->sector.size;
+@@ -239,10 +239,10 @@ u32 VerifyFlashSectorNBytes(u16 sectorNum, u8 *src, u32 n)
+     REG_WAITCNT = (REG_WAITCNT & ~WAITCNT_SRAM_MASK) | WAITCNT_SRAM_8;
+ 
+     funcSrc = (vu16 *)VerifyFlashSector_Core;
+-    funcSrc = (vu16 *)((s32)funcSrc ^ 1);
++    funcSrc = (vu16 *)((intptr_t)funcSrc ^ 1);
+     funcDest = verifyFlashSector_Core_Buffer;
+ 
+-    i = ((s32)VerifyFlashSector - (s32)VerifyFlashSector_Core) >> 1;
++    i = ((intptr_t)VerifyFlashSector - (intptr_t)VerifyFlashSector_Core) >> 1;
+ 
+     while (i != 0)
+     {
+@@ -250,7 +250,7 @@ u32 VerifyFlashSectorNBytes(u16 sectorNum, u8 *src, u32 n)
+         i--;
+     }
+ 
+-    verifyFlashSector_Core = (u32 (*)(u8 *, u8 *, u32))((s32)verifyFlashSector_Core_Buffer + 1);
++    verifyFlashSector_Core = (u32 (*)(u8 *, u8 *, u32))((intptr_t)verifyFlashSector_Core_Buffer + 1);
+ 
+     tgt = FLASH_BASE + (sectorNum << gFlash->sector.shift);
+ 
+diff --git a/src/librfu_intr.c b/src/librfu_intr.c
+index 5ae53ab4e..c1b93cc0d 100644
+--- a/src/librfu_intr.c
++++ b/src/librfu_intr.c
+@@ -395,6 +395,24 @@ static void STWI_init_slave(void)
+     REG_SIOCNT = SIO_INTR_ENABLE | SIO_32BIT_MODE | SIO_57600_BPS | SIO_ENABLE;
+ }
+ 
++#ifdef PLATFORM_NATIVE
++// The naked trampolines below jump to their last argument with the other
++// arguments still in place: a call.
++static void Callback_Dummy_M(int reqCommandId, int error, void (*callbackM)())
++{
++    callbackM(reqCommandId, error);
++}
++
++static void Callback_Dummy_S(u16 reqCommandId, void (*callbackS)(u16))
++{
++    callbackS(reqCommandId);
++}
++
++static void Callback_Dummy_ID(void (*callbackId)(void))
++{
++    callbackId();
++}
++#else
+ NAKED
+ #if __STDC_VERSION__ < 202311L
+ static void Callback_Dummy_M(int reqCommandId, int error, void (*callbackM)())
+@@ -416,3 +434,4 @@ static void Callback_Dummy_ID(void (*callbackId)(void))
+ {
+     asm("bx r0");
+ }
++#endif
+diff --git a/src/librfu_rfu.c b/src/librfu_rfu.c
+index ee5dbe6af..4f2510e49 100644
+--- a/src/librfu_rfu.c
++++ b/src/librfu_rfu.c
+@@ -138,11 +138,13 @@ u16 rfu_initializeAPI(u32 *APIBuffer, u16 buffByteSize, IntrFunc *sioIntrTable_p
+     const u16 *src;
+     u16 buffByteSizeMax;
+ 
++#ifndef PLATFORM_NATIVE
+     // is in EWRAM?
+     if (((uintptr_t)APIBuffer & 0xF000000) == EWRAM_START && copyInterruptToRam)
+         return ERR_RFU_API_BUFF_ADR;
++#endif
+     // is not 4-byte aligned?
+-    if ((u32)APIBuffer & 3)
++    if ((uintptr_t)APIBuffer & 3)
+         return ERR_RFU_API_BUFF_ADR;
+     if (copyInterruptToRam)
+     {
+@@ -159,11 +161,24 @@ u16 rfu_initializeAPI(u32 *APIBuffer, u16 buffByteSize, IntrFunc *sioIntrTable_p
+         if (buffByteSize < buffByteSizeMax)
+             return ERR_RFU_API_BUFF_SIZE;
+     }
++#ifdef PLATFORM_NATIVE
++    // The GBA offsets below are the 32-bit structs' sizes.
++#define RFU_CARVE_END(ptr) ((void *)(((uintptr_t)((ptr) + 1) + 7) & ~(uintptr_t)7))
++    gRfuLinkStatus = (void *)APIBuffer + 0;
++    gRfuStatic = RFU_CARVE_END(gRfuLinkStatus);
++    gRfuFixed = RFU_CARVE_END(gRfuStatic);
++    gRfuSlotStatusNI[0] = RFU_CARVE_END(gRfuFixed);
++    gRfuSlotStatusUNI[0] = RFU_CARVE_END(gRfuSlotStatusNI[0] + RFU_CHILD_MAX - 1);
++    if ((u8 *)RFU_CARVE_END((struct RfuIntrStruct *)&gRfuSlotStatusUNI[0][RFU_CHILD_MAX]) > (u8 *)APIBuffer + buffByteSize)
++        return ERR_RFU_API_BUFF_SIZE;
++#undef RFU_CARVE_END
++#else
+     gRfuLinkStatus = (void *)APIBuffer + 0;
+     gRfuStatic = (void *)APIBuffer + 0xb4; // + sizeof(*gRfuLinkStatus)
+     gRfuFixed = (void *)APIBuffer + 0xdc; // + sizeof(*gRfuStatic)
+     gRfuSlotStatusNI[0] = (void *)APIBuffer + 0x1bc; // + sizeof(*gRfuFixed)
+     gRfuSlotStatusUNI[0] = (void *)APIBuffer + 0x37c; // + sizeof(*gRfuSlotStatusNI[0]) * RFU_CHILD_MAX
++#endif
+     for (i = 1; i < RFU_CHILD_MAX; ++i)
+     {
+         gRfuSlotStatusNI[i] = &gRfuSlotStatusNI[i - 1][1];
+@@ -180,6 +195,11 @@ u16 rfu_initializeAPI(u32 *APIBuffer, u16 buffByteSize, IntrFunc *sioIntrTable_p
+         gRfuSlotStatusUNI[i]->recvBuffer = NULL;
+         gRfuSlotStatusUNI[i]->recvBufferSize = 0;
+     }
++#ifdef PLATFORM_NATIVE
++    // The GBA runs a copy of rfu_STC_fastCopy from RAM; natively it runs in place.
++    gRfuFixed->fastCopyPtr = rfu_STC_fastCopy;
++    return 0;
++#endif
+     // rfu_REQ_changeMasterSlave is the function next to rfu_STC_fastCopy
+ #if LIBRFU_VERSION < 1026
+     src = (const u16 *)((uintptr_t)&rfu_STC_fastCopy & ~1);
+@@ -1772,7 +1792,7 @@ static void rfu_constructSendLLFrame(void)
+         }
+         if (pakcketSize != 0)
+         {
+-            while ((u32)llf_p & 3)
++            while ((uintptr_t)llf_p & 3)
+                 *llf_p++ = 0;
+             gRfuFixed->LLFBuffer[0] = pakcketSize;
+             if (gRfuLinkStatus->parentChild == MODE_CHILD)
+diff --git a/src/librfu_sio32id.c b/src/librfu_sio32id.c
+index c40bb825b..ce4d53c7c 100644
+--- a/src/librfu_sio32id.c
++++ b/src/librfu_sio32id.c
+@@ -29,6 +29,10 @@ s32 AgbRFU_checkID(u8 maxTries)
+     // Interrupts must be enabled
+     if (REG_IME == 0)
+         return -1;
++#ifdef PLATFORM_NATIVE
++    // No wireless adapter natively (and the timer poll below cannot end).
++    return 0;
++#endif
+     ieBak = REG_IE;
+     gSTWIStatus->state = 10;
+     STWI_set_Callback_ID(Sio32IDIntr);
+diff --git a/src/librfu_stwi.c b/src/librfu_stwi.c
+index 13a7e3408..814e456e6 100644
+--- a/src/librfu_stwi.c
++++ b/src/librfu_stwi.c
+@@ -66,8 +66,14 @@ void AgbRFU_SoftReset(void)
+     *timerH = 0;
+     *timerL = 0;
+     *timerH = TIMER_ENABLE | TIMER_1024CLK;
++#ifdef PLATFORM_NATIVE
++    // Timers do not run during game code natively, so the wait cannot end.
++    // No wireless adapter is attached.
++    REG_RCNT = 0x80A2;
++#else
+     while (*timerL <= 0x11)
+         REG_RCNT = 0x80A2;
++#endif
+     *timerH = 3;
+     REG_RCNT = 0x80A0;
+     REG_SIOCNT = SIO_INTR_ENABLE | SIO_32BIT_MODE | SIO_115200_BPS;
+diff --git a/src/m4a.c b/src/m4a.c
+index 1a2d54188..d2b3eb002 100644
+--- a/src/m4a.c
++++ b/src/m4a.c
+@@ -71,7 +71,10 @@ void m4aSoundInit(void)
+ {
+     s32 i;
+ 
++#ifndef PLATFORM_NATIVE
++    // Natively the mixer is C (platform/m4a/), not ARM code run from IWRAM.
+     CpuCopy32((void *)((s32)SoundMainRAM & ~1), SoundMainRAM_Buffer, sizeof(SoundMainRAM_Buffer));
++#endif
+ 
+     SoundInit(&gSoundInfo);
+     MPlayExtender(gCgbChans);
+@@ -325,10 +328,12 @@ void MPlayExtender(struct CgbChannel *cgbChans)
+     soundInfo->ident = ident;
+ }
+ 
++#ifndef PLATFORM_NATIVE
+ static void UNUSED MusicPlayerJumpTableCopy(void)
+ {
+     asm("swi 0x2A");
+ }
++#endif
+ 
+ void ClearChain(void *x)
+ {
+@@ -372,10 +377,14 @@ void SoundInit(struct SoundInfo *soundInfo)
+                    | SOUND_ALL_MIX_FULL;
+     REG_SOUNDBIAS_H = (REG_SOUNDBIAS_H & 0x3F) | 0x40;
+ 
++#ifndef PLATFORM_NATIVE
++    // Natively the sound FIFOs read soundInfo->pcmBuffer directly
++    // (platform/m4a_output.c); DMASAD cannot hold a host pointer.
+     REG_DMA1SAD = (s32)soundInfo->pcmBuffer;
+     REG_DMA1DAD = (s32)&REG_FIFO_A;
+     REG_DMA2SAD = (s32)soundInfo->pcmBuffer + PCM_DMA_BUF_SIZE;
+     REG_DMA2DAD = (s32)&REG_FIFO_B;
++#endif
+ 
+     SOUND_INFO_PTR = soundInfo;
+     CpuFill32(0, soundInfo, sizeof(struct SoundInfo));
+@@ -505,7 +514,7 @@ void SoundClear(void)
+     {
+         ((struct SoundChannel *)chan)->statusFlags = 0;
+         i--;
+-        chan = (void *)((s32)chan + sizeof(struct SoundChannel));
++        chan = (void *)((u8 *)chan + sizeof(struct SoundChannel));
+     }
+ 
+     chan = soundInfo->cgbChans;
+@@ -519,7 +528,7 @@ void SoundClear(void)
+             soundInfo->CgbOscOff(i);
+             ((struct CgbChannel *)chan)->statusFlags = 0;
+             i++;
+-            chan = (void *)((s32)chan + sizeof(struct CgbChannel));
++            chan = (void *)((u8 *)chan + sizeof(struct CgbChannel));
+         }
+     }
+ 
+@@ -998,7 +1007,7 @@ void CgbSound(void)
+                     *nrx0ptr = channels->sweep;
+                     // fallthrough
+                 case 2:
+-                    *nrx1ptr = ((u32)channels->wavePointer << 6) + channels->length;
++                    *nrx1ptr = ((u32)(uintptr_t)channels->wavePointer << 6) + channels->length;
+                     goto init_env_step_time_dir;
+                 case 3:
+                     if (channels->wavePointer != channels->currentPointer)
+@@ -1019,7 +1028,7 @@ void CgbSound(void)
+                     break;
+                 default:
+                     *nrx1ptr = channels->length;
+-                    *nrx3ptr = (u32)channels->wavePointer << 3;
++                    *nrx3ptr = (u32)(uintptr_t)channels->wavePointer << 3;
+                 init_env_step_time_dir:
+                     envelopeStepTimeAndDir = channels->attack + CGB_NRx2_ENV_DIR_INC;
+                     if (channels->length)
+@@ -1549,12 +1558,18 @@ void ply_xwave(struct MusicPlayerInfo *mplayInfo, struct MusicPlayerTrack *track
+     wav = 0;
+ #endif
+ 
++#ifdef PLATFORM_NATIVE
++    // The wave is a pointer operand in the song: slot-relative (D1).
++    (void)wav;
++    track->tone.wav = ReadSlotPtr(track->cmdPtr);
++#else
+     READ_XCMD_BYTE(wav, 0) // UB: uninitialized variable
+     READ_XCMD_BYTE(wav, 1)
+     READ_XCMD_BYTE(wav, 2)
+     READ_XCMD_BYTE(wav, 3)
+ 
+     track->tone.wav = (struct WaveData *)wav;
++#endif
+     track->cmdPtr += 4;
+ }
+ 
+@@ -1689,7 +1704,12 @@ start_song:
+     gPokemonCrySongs[i].tone = tone;
+     gPokemonCrySongs[i].part[0] = &gPokemonCrySongs[i].part0;
+     gPokemonCrySongs[i].part[1] = &gPokemonCrySongs[i].part1;
++#ifdef PLATFORM_NATIVE
++    // The GOTO operand is slot-relative (D1).
++    gPokemonCrySongs[i].gotoTarget = (u32)((u8 *)&gPokemonCrySongs[i].cont - (u8 *)&gPokemonCrySongs[i].gotoTarget);
++#else
+     gPokemonCrySongs[i].gotoTarget = (u32)&gPokemonCrySongs[i].cont;
++#endif
+ 
+     mplayInfo->ident = ID_NUMBER;
+ 
+diff --git a/src/multiboot.c b/src/multiboot.c
+index 15b062ed6..17145518d 100644
+--- a/src/multiboot.c
++++ b/src/multiboot.c
+@@ -436,6 +436,13 @@ static int MultiBootHandShake(struct MultiBootParam *mp)
+ #undef must_data
+ }
+ 
++#ifdef PLATFORM_NATIVE
++// A delay loop for the link cable's timing; natively game code takes no
++// emulated time.
++static void MultiBootWaitCycles(u32 cycles)
++{
++}
++#else
+ NAKED
+ static void MultiBootWaitCycles(u32 cycles)
+ {
+@@ -454,6 +461,7 @@ MultiBootWaitCyclesLoop:\n\
+     bgt  MultiBootWaitCyclesLoop\n\
+     bx   lr\n");
+ }
++#endif
+ 
+ static void MultiBootWaitSendDone(void)
+ {

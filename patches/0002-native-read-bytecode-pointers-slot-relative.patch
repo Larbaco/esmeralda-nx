@@ -1,0 +1,611 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 16:51:38 -0300
+Subject: [PATCH] native: read bytecode pointers slot-relative
+
+Event, battle, anim and field effect scripts keep 4-byte pointers that hold
+the offset of their target from their own slot (D1). Every reader goes
+through ReadSlotPtr: ScriptReadPtr, T1/T2_READ_PTR, the trainerbattle
+arguments, the anim script commands and the field effect scripts.
+ScriptContext.data is pointer-sized because loadword puts a text there.
+---
+ include/script.h           |  3 +-
+ src/battle_anim.c          |  6 +--
+ src/battle_setup.c         |  9 ++++
+ src/field_effect.c         | 26 +++++++----
+ src/mystery_event_script.c |  6 +--
+ src/scrcmd.c               | 94 +++++++++++++++++++++-----------------
+ src/script.c               | 12 +++++
+ 7 files changed, 96 insertions(+), 60 deletions(-)
+
+diff --git a/include/script.h b/include/script.h
+index 7c180e961..8c42bbaea 100644
+--- a/include/script.h
++++ b/include/script.h
+@@ -16,7 +16,7 @@ struct ScriptContext
+     const u8 *stack[20];
+     ScrCmdFunc *cmdTable;
+     ScrCmdFunc *cmdTableEnd;
+-    u32 data[4];
++    uintptr_t data[4]; // loadword puts a text pointer here
+ };
+ 
+ #define ScriptReadByte(ctx) (*(ctx->scriptPtr++))
+@@ -31,6 +31,7 @@ void ScriptCall(struct ScriptContext *ctx, const u8 *ptr);
+ void ScriptReturn(struct ScriptContext *ctx);
+ u16 ScriptReadHalfword(struct ScriptContext *ctx);
+ u32 ScriptReadWord(struct ScriptContext *ctx);
++const void *ScriptReadPtr(struct ScriptContext *ctx);
+ void LockPlayerFieldControls(void);
+ void UnlockPlayerFieldControls(void);
+ bool8 ArePlayerFieldControlsLocked(void);
+diff --git a/src/battle_anim.c b/src/battle_anim.c
+index fb2817af9..c34b2d55e 100644
+--- a/src/battle_anim.c
++++ b/src/battle_anim.c
+@@ -366,7 +366,7 @@ static void Cmd_createsprite(void)
+     s16 subpriority;
+ 
+     sBattleAnimScriptPtr++;
+-    template = (const struct SpriteTemplate *)(T2_READ_32(sBattleAnimScriptPtr));
++    template = (const struct SpriteTemplate *)T2_READ_PTR(sBattleAnimScriptPtr);
+     sBattleAnimScriptPtr += 4;
+ 
+     argVar = sBattleAnimScriptPtr[0];
+@@ -421,7 +421,7 @@ static void Cmd_createvisualtask(void)
+ 
+     sBattleAnimScriptPtr++;
+ 
+-    taskFunc = (TaskFunc)T2_READ_32(sBattleAnimScriptPtr);
++    taskFunc = (TaskFunc)T2_READ_PTR(sBattleAnimScriptPtr);
+     sBattleAnimScriptPtr += 4;
+ 
+     taskPriority = sBattleAnimScriptPtr[0];
+@@ -1618,7 +1618,7 @@ static void Cmd_createsoundtask(void)
+     s32 i;
+ 
+     sBattleAnimScriptPtr++;
+-    func = (TaskFunc)T2_READ_32(sBattleAnimScriptPtr);
++    func = (TaskFunc)T2_READ_PTR(sBattleAnimScriptPtr);
+     sBattleAnimScriptPtr += 4;
+     numArgs = sBattleAnimScriptPtr[0];
+     sBattleAnimScriptPtr++;
+diff --git a/src/battle_setup.c b/src/battle_setup.c
+index 41026de72..02b4e6a91 100644
+--- a/src/battle_setup.c
++++ b/src/battle_setup.c
+@@ -1071,7 +1071,12 @@ static void TrainerBattleLoadArgs(const struct TrainerBattleParameter *specs, co
+             data += 2;
+             break;
+         case TRAINER_PARAM_LOAD_VAL_32BIT:
++#ifdef PLATFORM_NATIVE
++            // Every 32-bit parameter is a text or script pointer (D1: slot-relative).
++            SetPtr(specs->varPtr, ReadSlotPtr(data));
++#else
+             SetU32(specs->varPtr, TrainerBattleLoadArg32(data));
++#endif
+             data += 4;
+             break;
+         case TRAINER_PARAM_CLEAR_VAL_8BIT:
+@@ -1081,7 +1086,11 @@ static void TrainerBattleLoadArgs(const struct TrainerBattleParameter *specs, co
+             SetU16(specs->varPtr, 0);
+             break;
+         case TRAINER_PARAM_CLEAR_VAL_32BIT:
++#ifdef PLATFORM_NATIVE
++            SetPtr(specs->varPtr, NULL);
++#else
+             SetU32(specs->varPtr, 0);
++#endif
+             break;
+         case TRAINER_PARAM_LOAD_SCRIPT_RET_ADDR:
+             SetPtr(specs->varPtr, data);
+diff --git a/src/field_effect.c b/src/field_effect.c
+index 3cbfadaa0..205a07f8e 100644
+--- a/src/field_effect.c
++++ b/src/field_effect.c
+@@ -762,6 +762,12 @@ bool8 FieldEffectCmd_loadfadedpal_callnative(u8 **script, u32 *val)
+     return TRUE;
+ }
+ 
++// A pointer operand: slot-relative (D1).
++static const void *FieldEffectScript_ReadPtr(u8 **script)
++{
++    return ReadSlotPtr(*script);
++}
++
+ u32 FieldEffectScript_ReadWord(u8 **script)
+ {
+     return (*script)[0]
+@@ -772,7 +778,7 @@ u32 FieldEffectScript_ReadWord(u8 **script)
+ 
+ void FieldEffectScript_LoadTiles(u8 **script)
+ {
+-    struct SpriteSheet *sheet = (struct SpriteSheet *)FieldEffectScript_ReadWord(script);
++    struct SpriteSheet *sheet = (struct SpriteSheet *)FieldEffectScript_ReadPtr(script);
+     if (GetSpriteTileStartByTag(sheet->tag) == 0xFFFF)
+         LoadSpriteSheet(sheet);
+     (*script) += 4;
+@@ -780,7 +786,7 @@ void FieldEffectScript_LoadTiles(u8 **script)
+ 
+ void FieldEffectScript_LoadFadedPalette(u8 **script)
+ {
+-    struct SpritePalette *palette = (struct SpritePalette *)FieldEffectScript_ReadWord(script);
++    struct SpritePalette *palette = (struct SpritePalette *)FieldEffectScript_ReadPtr(script);
+     LoadSpritePalette(palette);
+     UpdateSpritePaletteWithWeather(IndexOfSpritePaletteTag(palette->tag));
+     (*script) += 4;
+@@ -788,14 +794,14 @@ void FieldEffectScript_LoadFadedPalette(u8 **script)
+ 
+ void FieldEffectScript_LoadPalette(u8 **script)
+ {
+-    struct SpritePalette *palette = (struct SpritePalette *)FieldEffectScript_ReadWord(script);
++    struct SpritePalette *palette = (struct SpritePalette *)FieldEffectScript_ReadPtr(script);
+     LoadSpritePalette(palette);
+     (*script) += 4;
+ }
+ 
+ void FieldEffectScript_CallNative(u8 **script, u32 *val)
+ {
+-    u32 (*func)(void) = (u32 (*)(void))FieldEffectScript_ReadWord(script);
++    u32 (*func)(void) = (u32 (*)(void))FieldEffectScript_ReadPtr(script);
+     *val = func();
+     (*script) += 4;
+ }
+@@ -2614,7 +2620,7 @@ static void FieldMoveShowMonOutdoorsEffect_Init(struct Task *task)
+ {
+     task->data[11] = REG_WININ;
+     task->data[12] = REG_WINOUT;
+-    StoreWordInTwoHalfwords((u16*) &task->data[13], (u32)gMain.vblankCallback);
++    StorePtrInTwoHalfwords((u16*) &task->data[13], gMain.vblankCallback);
+     task->tWinHoriz = WIN_RANGE(DISPLAY_WIDTH, DISPLAY_WIDTH + 1);
+     task->tWinVert = WIN_RANGE(DISPLAY_HEIGHT / 2, DISPLAY_HEIGHT / 2 + 1);
+     task->tWinIn = WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR;
+@@ -2713,7 +2719,7 @@ static void FieldMoveShowMonOutdoorsEffect_RestoreBg(struct Task *task)
+ static void FieldMoveShowMonOutdoorsEffect_End(struct Task *task)
+ {
+     IntrCallback callback;
+-    LoadWordFromTwoHalfwords((u16 *)&task->data[13], (u32 *)&callback);
++    callback = LoadPtrFromTwoHalfwords((u16 *)&task->data[13]);
+     SetVBlankCallback(callback);
+     InitTextBoxGfxAndPrinters();
+     FreeResourcesAndDestroySprite(&gSprites[task->tMonSpriteId], task->tMonSpriteId);
+@@ -2725,7 +2731,7 @@ static void VBlankCB_FieldMoveShowMonOutdoors(void)
+ {
+     IntrCallback callback;
+     struct Task *task = &gTasks[FindTaskIdByFunc(Task_FieldMoveShowMonOutdoors)];
+-    LoadWordFromTwoHalfwords((u16 *)&task->data[13], (u32 *)&callback);
++    callback = LoadPtrFromTwoHalfwords((u16 *)&task->data[13]);
+     callback();
+     SetGpuReg(REG_OFFSET_WIN0H, task->tWinHoriz);
+     SetGpuReg(REG_OFFSET_WIN0V, task->tWinVert);
+@@ -2782,7 +2788,7 @@ static void FieldMoveShowMonIndoorsEffect_Init(struct Task *task)
+ {
+     SetGpuReg(REG_OFFSET_BG0HOFS, task->tBgHoriz);
+     SetGpuReg(REG_OFFSET_BG0VOFS, task->tBgVert);
+-    StoreWordInTwoHalfwords((u16 *)&task->data[13], (u32)gMain.vblankCallback);
++    StorePtrInTwoHalfwords((u16 *)&task->data[13], gMain.vblankCallback);
+     SetVBlankCallback(VBlankCB_FieldMoveShowMonIndoors);
+     task->tState++;
+ }
+@@ -2842,7 +2848,7 @@ static void FieldMoveShowMonIndoorsEffect_End(struct Task *task)
+     u16 bg0cnt;
+     bg0cnt = (REG_BG0CNT >> 8) << 11;
+     CpuFill32(0, (void *)VRAM + bg0cnt, 0x800);
+-    LoadWordFromTwoHalfwords((u16 *)&task->data[13], (u32 *)&intrCallback);
++    intrCallback = LoadPtrFromTwoHalfwords((u16 *)&task->data[13]);
+     SetVBlankCallback(intrCallback);
+     InitTextBoxGfxAndPrinters();
+     FreeResourcesAndDestroySprite(&gSprites[task->tMonSpriteId], task->tMonSpriteId);
+@@ -2855,7 +2861,7 @@ static void VBlankCB_FieldMoveShowMonIndoors(void)
+     IntrCallback intrCallback;
+     struct Task *task;
+     task = &gTasks[FindTaskIdByFunc(Task_FieldMoveShowMonIndoors)];
+-    LoadWordFromTwoHalfwords((u16 *)&task->data[13], (u32 *)&intrCallback);
++    intrCallback = LoadPtrFromTwoHalfwords((u16 *)&task->data[13]);
+     intrCallback();
+     SetGpuReg(REG_OFFSET_BG0HOFS, task->tBgHoriz);
+     SetGpuReg(REG_OFFSET_BG0VOFS, task->tBgVert);
+diff --git a/src/mystery_event_script.c b/src/mystery_event_script.c
+index a98bdb3ec..8b10ea20f 100644
+--- a/src/mystery_event_script.c
++++ b/src/mystery_event_script.c
+@@ -59,7 +59,7 @@ static void InitMysteryEventScript(struct ScriptContext *ctx, u8 *script)
+ {
+     InitScriptContext(ctx, gMysteryEventScriptCmdTable, gMysteryEventScriptCmdTableEnd);
+     SetupBytecodeScript(ctx, script);
+-    ctx->mScriptBase = (u32)script;
++    ctx->mScriptBase = (uintptr_t)script;
+     ctx->mOffset = 0;
+     ctx->mStatus = MEVENT_STATUS_LOAD_OK;
+     ctx->mValid = FALSE;
+@@ -314,7 +314,7 @@ bool8 MEScrCmd_givepokemon(struct ScriptContext *ctx)
+     struct Pokemon pokemon;
+     u16 species;
+     u16 heldItem;
+-    u32 data = ScriptReadWord(ctx) - ctx->mOffset + ctx->mScriptBase;
++    uintptr_t data = ScriptReadWord(ctx) - ctx->mOffset + ctx->mScriptBase;
+     void *pokemonPtr = (void *)data;
+     void *mailPtr = (void *)(data + sizeof(struct Pokemon));
+ 
+@@ -357,7 +357,7 @@ bool8 MEScrCmd_givepokemon(struct ScriptContext *ctx)
+ 
+ bool8 MEScrCmd_addtrainer(struct ScriptContext *ctx)
+ {
+-    u32 data = ScriptReadWord(ctx) - ctx->mOffset + ctx->mScriptBase;
++    uintptr_t data = ScriptReadWord(ctx) - ctx->mOffset + ctx->mScriptBase;
+     memcpy(&gSaveBlock2Ptr->frontier.ereaderTrainer, (void *)data, sizeof(gSaveBlock2Ptr->frontier.ereaderTrainer));
+     ValidateEReaderTrainer();
+     StringExpandPlaceholders(gStringVar4, gText_MysteryEventNewTrainer);
+diff --git a/src/scrcmd.c b/src/scrcmd.c
+index 9c7dd864e..df423d01e 100644
+--- a/src/scrcmd.c
++++ b/src/scrcmd.c
+@@ -55,6 +55,18 @@ typedef void (*NativeFunc)(void);
+ 
+ EWRAM_DATA const u8 *gRamScriptRetAddr = NULL;
+ static EWRAM_DATA u32 sAddressOffset = 0; // For relative addressing in vgoto etc., used by saved scripts (e.g. Mystery Event)
++
++// A pointer operand of a v-command (vgoto etc.). Natively the operand is
++// slot-relative like every script pointer (D1), which stays valid when the
++// script is copied to RAM as a whole, so sAddressOffset is not needed.
++static const u8 *ScriptReadVPtr(struct ScriptContext *ctx)
++{
++#ifdef PLATFORM_NATIVE
++    return ScriptReadPtr(ctx);
++#else
++    return ScriptReadVPtr(ctx);
++#endif
++}
+ static EWRAM_DATA u16 sPauseCounter = 0;
+ static EWRAM_DATA u16 sMovingNpcId = 0;
+ static EWRAM_DATA u16 sMovingNpcMapGroup = 0;
+@@ -109,7 +121,7 @@ bool8 ScrCmd_end(struct ScriptContext *ctx)
+ 
+ bool8 ScrCmd_gotonative(struct ScriptContext *ctx)
+ {
+-    bool8 (*addr)(void) = (bool8 (*)(void))ScriptReadWord(ctx);
++    bool8 (*addr)(void) = (bool8 (*)(void))ScriptReadPtr(ctx);
+ 
+     SetupNativeScript(ctx, addr);
+     return TRUE;
+@@ -133,7 +145,7 @@ bool8 ScrCmd_specialvar(struct ScriptContext *ctx)
+ 
+ bool8 ScrCmd_callnative(struct ScriptContext *ctx)
+ {
+-    NativeFunc func = (NativeFunc)ScriptReadWord(ctx);
++    NativeFunc func = (NativeFunc)ScriptReadPtr(ctx);
+ 
+     func();
+     return FALSE;
+@@ -147,7 +159,7 @@ bool8 ScrCmd_waitstate(struct ScriptContext *ctx)
+ 
+ bool8 ScrCmd_goto(struct ScriptContext *ctx)
+ {
+-    const u8 *ptr = (const u8 *)ScriptReadWord(ctx);
++    const u8 *ptr = (const u8 *)ScriptReadPtr(ctx);
+ 
+     ScriptJump(ctx, ptr);
+     return FALSE;
+@@ -161,7 +173,7 @@ bool8 ScrCmd_return(struct ScriptContext *ctx)
+ 
+ bool8 ScrCmd_call(struct ScriptContext *ctx)
+ {
+-    const u8 *ptr = (const u8 *)ScriptReadWord(ctx);
++    const u8 *ptr = (const u8 *)ScriptReadPtr(ctx);
+ 
+     ScriptCall(ctx, ptr);
+     return FALSE;
+@@ -170,7 +182,7 @@ bool8 ScrCmd_call(struct ScriptContext *ctx)
+ bool8 ScrCmd_goto_if(struct ScriptContext *ctx)
+ {
+     u8 condition = ScriptReadByte(ctx);
+-    const u8 *ptr = (const u8 *)ScriptReadWord(ctx);
++    const u8 *ptr = (const u8 *)ScriptReadPtr(ctx);
+ 
+     if (sScriptConditionTable[condition][ctx->comparisonResult] == 1)
+         ScriptJump(ctx, ptr);
+@@ -180,7 +192,7 @@ bool8 ScrCmd_goto_if(struct ScriptContext *ctx)
+ bool8 ScrCmd_call_if(struct ScriptContext *ctx)
+ {
+     u8 condition = ScriptReadByte(ctx);
+-    const u8 *ptr = (const u8 *)ScriptReadWord(ctx);
++    const u8 *ptr = (const u8 *)ScriptReadPtr(ctx);
+ 
+     if (sScriptConditionTable[condition][ctx->comparisonResult] == 1)
+         ScriptCall(ctx, ptr);
+@@ -189,33 +201,33 @@ bool8 ScrCmd_call_if(struct ScriptContext *ctx)
+ 
+ bool8 ScrCmd_setvaddress(struct ScriptContext *ctx)
+ {
++#ifdef PLATFORM_NATIVE
++    ScriptReadWord(ctx);
++#else
+     u32 addr1 = (u32)ctx->scriptPtr - 1;
+     u32 addr2 = ScriptReadWord(ctx);
+ 
+     sAddressOffset = addr2 - addr1;
++#endif
+     return FALSE;
+ }
+ 
+ bool8 ScrCmd_vgoto(struct ScriptContext *ctx)
+ {
+-    u32 addr = ScriptReadWord(ctx);
+-
+-    ScriptJump(ctx, (u8 *)(addr - sAddressOffset));
++    ScriptJump(ctx, ScriptReadVPtr(ctx));
+     return FALSE;
+ }
+ 
+ bool8 ScrCmd_vcall(struct ScriptContext *ctx)
+ {
+-    u32 addr = ScriptReadWord(ctx);
+-
+-    ScriptCall(ctx, (u8 *)(addr - sAddressOffset));
++    ScriptCall(ctx, ScriptReadVPtr(ctx));
+     return FALSE;
+ }
+ 
+ bool8 ScrCmd_vgoto_if(struct ScriptContext *ctx)
+ {
+     u8 condition = ScriptReadByte(ctx);
+-    const u8 *ptr = (const u8 *)(ScriptReadWord(ctx) - sAddressOffset);
++    const u8 *ptr = ScriptReadVPtr(ctx);
+ 
+     if (sScriptConditionTable[condition][ctx->comparisonResult] == 1)
+         ScriptJump(ctx, ptr);
+@@ -225,7 +237,7 @@ bool8 ScrCmd_vgoto_if(struct ScriptContext *ctx)
+ bool8 ScrCmd_vcall_if(struct ScriptContext *ctx)
+ {
+     u8 condition = ScriptReadByte(ctx);
+-    const u8 *ptr = (const u8 *)(ScriptReadWord(ctx) - sAddressOffset);
++    const u8 *ptr = ScriptReadVPtr(ctx);
+ 
+     if (sScriptConditionTable[condition][ctx->comparisonResult] == 1)
+         ScriptCall(ctx, ptr);
+@@ -305,7 +317,7 @@ bool8 ScrCmd_loadword(struct ScriptContext *ctx)
+ {
+     u8 index = ScriptReadByte(ctx);
+ 
+-    ctx->data[index] = ScriptReadWord(ctx);
++    ctx->data[index] = (uintptr_t)ScriptReadPtr(ctx); // only msgbox uses it, with a text
+     return FALSE;
+ }
+ 
+@@ -313,7 +325,7 @@ bool8 ScrCmd_loadbytefromptr(struct ScriptContext *ctx)
+ {
+     u8 index = ScriptReadByte(ctx);
+ 
+-    ctx->data[index] = *(const u8 *)ScriptReadWord(ctx);
++    ctx->data[index] = *(const u8 *)ScriptReadPtr(ctx);
+     return FALSE;
+ }
+ 
+@@ -321,7 +333,7 @@ bool8 ScrCmd_setptr(struct ScriptContext *ctx)
+ {
+     u8 value = ScriptReadByte(ctx);
+ 
+-    *(u8 *)ScriptReadWord(ctx) = value;
++    *(u8 *)ScriptReadPtr(ctx) = value;
+     return FALSE;
+ }
+ 
+@@ -337,7 +349,7 @@ bool8 ScrCmd_setptrbyte(struct ScriptContext *ctx)
+ {
+     u8 index = ScriptReadByte(ctx);
+ 
+-    *(u8 *)ScriptReadWord(ctx) = ctx->data[index];
++    *(u8 *)ScriptReadPtr(ctx) = ctx->data[index];
+     return FALSE;
+ }
+ 
+@@ -352,8 +364,8 @@ bool8 ScrCmd_copylocal(struct ScriptContext *ctx)
+ 
+ bool8 ScrCmd_copybyte(struct ScriptContext *ctx)
+ {
+-    u8 *ptr = (u8 *)ScriptReadWord(ctx);
+-    *ptr = *(const u8 *)ScriptReadWord(ctx);
++    u8 *ptr = (u8 *)ScriptReadPtr(ctx);
++    *ptr = *(const u8 *)ScriptReadPtr(ctx);
+     return FALSE;
+ }
+ 
+@@ -408,7 +420,7 @@ bool8 ScrCmd_compare_local_to_value(struct ScriptContext *ctx)
+ bool8 ScrCmd_compare_local_to_ptr(struct ScriptContext *ctx)
+ {
+     const u8 value1 = ctx->data[ScriptReadByte(ctx)];
+-    const u8 value2 = *(const u8 *)ScriptReadWord(ctx);
++    const u8 value2 = *(const u8 *)ScriptReadPtr(ctx);
+ 
+     ctx->comparisonResult = Compare(value1, value2);
+     return FALSE;
+@@ -416,7 +428,7 @@ bool8 ScrCmd_compare_local_to_ptr(struct ScriptContext *ctx)
+ 
+ bool8 ScrCmd_compare_ptr_to_local(struct ScriptContext *ctx)
+ {
+-    const u8 value1 = *(const u8 *)ScriptReadWord(ctx);
++    const u8 value1 = *(const u8 *)ScriptReadPtr(ctx);
+     const u8 value2 = ctx->data[ScriptReadByte(ctx)];
+ 
+     ctx->comparisonResult = Compare(value1, value2);
+@@ -425,7 +437,7 @@ bool8 ScrCmd_compare_ptr_to_local(struct ScriptContext *ctx)
+ 
+ bool8 ScrCmd_compare_ptr_to_value(struct ScriptContext *ctx)
+ {
+-    const u8 value1 = *(const u8 *)ScriptReadWord(ctx);
++    const u8 value1 = *(const u8 *)ScriptReadPtr(ctx);
+     const u8 value2 = ScriptReadByte(ctx);
+ 
+     ctx->comparisonResult = Compare(value1, value2);
+@@ -434,8 +446,8 @@ bool8 ScrCmd_compare_ptr_to_value(struct ScriptContext *ctx)
+ 
+ bool8 ScrCmd_compare_ptr_to_ptr(struct ScriptContext *ctx)
+ {
+-    const u8 value1 = *(const u8 *)ScriptReadWord(ctx);
+-    const u8 value2 = *(const u8 *)ScriptReadWord(ctx);
++    const u8 value1 = *(const u8 *)ScriptReadPtr(ctx);
++    const u8 value2 = *(const u8 *)ScriptReadPtr(ctx);
+ 
+     ctx->comparisonResult = Compare(value1, value2);
+     return FALSE;
+@@ -992,7 +1004,7 @@ bool8 ScrCmd_fadeinbgm(struct ScriptContext *ctx)
+ bool8 ScrCmd_applymovement(struct ScriptContext *ctx)
+ {
+     u16 localId = VarGet(ScriptReadHalfword(ctx));
+-    const void *movementScript = (const void *)ScriptReadWord(ctx);
++    const void *movementScript = (const void *)ScriptReadPtr(ctx);
+ 
+     ScriptMovement_StartObjectMovementScript(localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, movementScript);
+     sMovingNpcId = localId;
+@@ -1002,7 +1014,7 @@ bool8 ScrCmd_applymovement(struct ScriptContext *ctx)
+ bool8 ScrCmd_applymovementat(struct ScriptContext *ctx)
+ {
+     u16 localId = VarGet(ScriptReadHalfword(ctx));
+-    const void *movementScript = (const void *)ScriptReadWord(ctx);
++    const void *movementScript = (const void *)ScriptReadPtr(ctx);
+     u8 mapGroup = ScriptReadByte(ctx);
+     u8 mapNum = ScriptReadByte(ctx);
+ 
+@@ -1264,7 +1276,7 @@ bool8 ScrCmd_release(struct ScriptContext *ctx)
+ 
+ bool8 ScrCmd_message(struct ScriptContext *ctx)
+ {
+-    const u8 *msg = (const u8 *)ScriptReadWord(ctx);
++    const u8 *msg = (const u8 *)ScriptReadPtr(ctx);
+ 
+     if (msg == NULL)
+         msg = (const u8 *)ctx->data[0];
+@@ -1274,7 +1286,7 @@ bool8 ScrCmd_message(struct ScriptContext *ctx)
+ 
+ bool8 ScrCmd_pokenavcall(struct ScriptContext *ctx)
+ {
+-    const u8 *msg = (const u8 *)ScriptReadWord(ctx);
++    const u8 *msg = (const u8 *)ScriptReadPtr(ctx);
+ 
+     if (msg == NULL)
+         msg = (const u8 *)ctx->data[0];
+@@ -1284,7 +1296,7 @@ bool8 ScrCmd_pokenavcall(struct ScriptContext *ctx)
+ 
+ bool8 ScrCmd_messageautoscroll(struct ScriptContext *ctx)
+ {
+-    const u8 *msg = (const u8 *)ScriptReadWord(ctx);
++    const u8 *msg = (const u8 *)ScriptReadPtr(ctx);
+ 
+     if (msg == NULL)
+         msg = (const u8 *)ctx->data[0];
+@@ -1297,7 +1309,7 @@ bool8 ScrCmd_messageautoscroll(struct ScriptContext *ctx)
+ // Prints all at once. Skips waiting for player input. Only used by link contests
+ bool8 ScrCmd_messageinstant(struct ScriptContext *ctx)
+ {
+-    const u8 *msg = (const u8 *)ScriptReadWord(ctx);
++    const u8 *msg = (const u8 *)ScriptReadPtr(ctx);
+ 
+     if (msg == NULL)
+         msg = (const u8 *)ctx->data[0];
+@@ -1480,7 +1492,7 @@ bool8 ScrCmd_showcontestpainting(struct ScriptContext *ctx)
+ 
+ bool8 ScrCmd_braillemessage(struct ScriptContext *ctx)
+ {
+-    u8 *ptr = (u8 *)ScriptReadWord(ctx);
++    u8 *ptr = (u8 *)ScriptReadPtr(ctx);
+     struct WindowTemplate winTemplate;
+     s32 i;
+     u8 width, height;
+@@ -1540,9 +1552,7 @@ bool8 ScrCmd_closebraillemessage(struct ScriptContext *ctx)
+ 
+ bool8 ScrCmd_vmessage(struct ScriptContext *ctx)
+ {
+-    u32 msg = ScriptReadWord(ctx);
+-
+-    ShowFieldMessage((u8 *)(msg - sAddressOffset));
++    ShowFieldMessage(ScriptReadVPtr(ctx));
+     return FALSE;
+ }
+ 
+@@ -1644,7 +1654,7 @@ bool8 ScrCmd_buffercontestname(struct ScriptContext *ctx)
+ bool8 ScrCmd_bufferstring(struct ScriptContext *ctx)
+ {
+     u8 stringVarIndex = ScriptReadByte(ctx);
+-    const u8 *text = (u8 *)ScriptReadWord(ctx);
++    const u8 *text = (u8 *)ScriptReadPtr(ctx);
+ 
+     StringCopy(sScriptStringVars[stringVarIndex], text);
+     return FALSE;
+@@ -1652,7 +1662,7 @@ bool8 ScrCmd_bufferstring(struct ScriptContext *ctx)
+ 
+ bool8 ScrCmd_vbuffermessage(struct ScriptContext *ctx)
+ {
+-    const u8 *ptr = (u8 *)(ScriptReadWord(ctx) - sAddressOffset);
++    const u8 *ptr = ScriptReadVPtr(ctx);
+ 
+     StringExpandPlaceholders(gStringVar4, ptr);
+     return FALSE;
+@@ -1661,9 +1671,7 @@ bool8 ScrCmd_vbuffermessage(struct ScriptContext *ctx)
+ bool8 ScrCmd_vbufferstring(struct ScriptContext *ctx)
+ {
+     u8 stringVarIndex = ScriptReadByte(ctx);
+-    u32 addr = ScriptReadWord(ctx);
+-
+-    const u8 *src = (u8 *)(addr - sAddressOffset);
++    const u8 *src = ScriptReadVPtr(ctx);
+     u8 *dest = sScriptStringVars[stringVarIndex];
+     StringCopy(dest, src);
+     return FALSE;
+@@ -1885,7 +1893,7 @@ bool8 ScrCmd_dowildbattle(struct ScriptContext *ctx)
+ 
+ bool8 ScrCmd_pokemart(struct ScriptContext *ctx)
+ {
+-    const void *ptr = (void *)ScriptReadWord(ctx);
++    const void *ptr = (void *)ScriptReadPtr(ctx);
+ 
+     CreatePokemartMenu(ptr);
+     ScriptContext_Stop();
+@@ -1894,7 +1902,7 @@ bool8 ScrCmd_pokemart(struct ScriptContext *ctx)
+ 
+ bool8 ScrCmd_pokemartdecoration(struct ScriptContext *ctx)
+ {
+-    const void *ptr = (void *)ScriptReadWord(ctx);
++    const void *ptr = (void *)ScriptReadPtr(ctx);
+ 
+     CreateDecorationShop1Menu(ptr);
+     ScriptContext_Stop();
+@@ -1904,7 +1912,7 @@ bool8 ScrCmd_pokemartdecoration(struct ScriptContext *ctx)
+ // Changes clerk dialogue slightly from above. See MART_TYPE_DECOR2
+ bool8 ScrCmd_pokemartdecoration2(struct ScriptContext *ctx)
+ {
+-    const void *ptr = (void *)ScriptReadWord(ctx);
++    const void *ptr = (void *)ScriptReadPtr(ctx);
+ 
+     CreateDecorationShop2Menu(ptr);
+     ScriptContext_Stop();
+diff --git a/src/script.c b/src/script.c
+index a953ff1e7..2b44ec388 100644
+--- a/src/script.c
++++ b/src/script.c
+@@ -103,7 +103,11 @@ bool8 RunScriptCommand(struct ScriptContext *ctx)
+             if (ctx->scriptPtr == gNullScriptPtr)
+             {
+                 while (1)
++#ifdef PLATFORM_NATIVE
++                    VBlankIntrWait(); // HALT, frozen as on hardware; frames still pass
++#else
+                     asm("svc 2"); // HALT
++#endif
+             }
+ 
+             cmdCode = *(ctx->scriptPtr);
+@@ -179,6 +183,14 @@ u32 ScriptReadWord(struct ScriptContext *ctx)
+     return (((((value3 << 8) + value2) << 8) + value1) << 8) + value0;
+ }
+ 
++// A pointer operand: 4 bytes, read with ReadSlotPtr (D1).
++const void *ScriptReadPtr(struct ScriptContext *ctx)
++{
++    const void *ptr = ReadSlotPtr(ctx->scriptPtr);
++    ctx->scriptPtr += 4;
++    return ptr;
++}
++
+ void LockPlayerFieldControls(void)
+ {
+     sLockFieldControls = TRUE;

@@ -1,0 +1,269 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 16:51:38 -0300
+Subject: [PATCH] native: GBA memory, registers and DMA as host objects
+
+Under PLATFORM_NATIVE the GBA regions (EWRAM, IWRAM, I/O, palette, VRAM,
+OAM) are host arrays and every address macro is a u8 pointer, so integer
+arithmetic on an address is a compile error. DmaSet hands host pointers to
+the platform's DMA unit. include/platform/native.h is everything the game
+needs from the platform layer, including the slot-relative pointer reader
+(D1) and the 32-bit pointer packing for task data.
+---
+ include/gba/defines.h      | 33 ++++++++++++++++++++
+ include/gba/io_reg.h       |  5 +++
+ include/gba/m4a_internal.h |  6 ++++
+ include/gba/macro.h        |  8 +++++
+ include/global.h           | 15 +++++++++
+ include/platform/native.h  | 64 ++++++++++++++++++++++++++++++++++++++
+ 6 files changed, 131 insertions(+)
+ create mode 100644 include/platform/native.h
+
+diff --git a/include/gba/defines.h b/include/gba/defines.h
+index a549bab7e..25c067ba1 100644
+--- a/include/gba/defines.h
++++ b/include/gba/defines.h
+@@ -6,9 +6,17 @@
+ #define TRUE  1
+ #define FALSE 0
+ 
++#ifdef PLATFORM_NATIVE
++// Native: plain host globals. The GBA's RAM layout (which variable sits in
++// EWRAM or IWRAM, sym_*.txt) has no meaning in a host process.
++#define IWRAM_DATA
++#define EWRAM_DATA
++#define COMMON_DATA
++#else
+ #define IWRAM_DATA __attribute__((section("iwram_data")))
+ #define EWRAM_DATA __attribute__((section("ewram_data")))
+ #define COMMON_DATA __attribute__((section("common_data")))
++#endif
+ #define UNUSED __attribute__((unused))
+ 
+ #if MODERN
+@@ -19,6 +27,22 @@
+ 
+ #define ALIGNED(n) __attribute__((aligned(n)))
+ 
++#ifdef PLATFORM_NATIVE
++// Native: the GBA's memory regions are host arrays (platform/memory.c), and
++// the BIOS's fixed IWRAM words are host variables. Every address macro below
++// is a u8 pointer, so integer arithmetic on an address is a compile error.
++#include "platform/native.h"
++#define SOUND_INFO_PTR gPlatformSoundInfoPtr
++#define INTR_CHECK     gPlatformIntrCheck
++#define INTR_VECTOR    gPlatformIntrVector
++
++#define EWRAM_START gPlatformEwram
++#define EWRAM_END   (EWRAM_START + 0x40000)
++#define IWRAM_START gPlatformIwram
++#define IWRAM_END   (IWRAM_START + 0x8000)
++
++#define PLTT          gPlatformPltt
++#else
+ #define SOUND_INFO_PTR (*(struct SoundInfo **)0x3007FF0)
+ #define INTR_CHECK     (*(u16 *)0x3007FF8)
+ #define INTR_VECTOR    (*(void **)0x3007FFC)
+@@ -29,13 +53,18 @@
+ #define IWRAM_END   (IWRAM_START + 0x8000)
+ 
+ #define PLTT          0x5000000
++#endif
+ #define BG_PLTT       PLTT
+ #define BG_PLTT_SIZE  0x200
+ #define OBJ_PLTT      (PLTT + BG_PLTT_SIZE)
+ #define OBJ_PLTT_SIZE 0x200
+ #define PLTT_SIZE     (BG_PLTT_SIZE + OBJ_PLTT_SIZE)
+ 
++#ifdef PLATFORM_NATIVE
++#define VRAM      gPlatformVram
++#else
+ #define VRAM      0x6000000
++#endif
+ #define VRAM_SIZE 0x18000
+ 
+ #define BG_VRAM           VRAM
+@@ -58,7 +87,11 @@
+ #define OBJ_VRAM1      (VRAM + 0x14000)
+ #define OBJ_VRAM1_SIZE 0x4000
+ 
++#ifdef PLATFORM_NATIVE
++#define OAM      gPlatformOam
++#else
+ #define OAM      0x7000000
++#endif
+ #define OAM_SIZE 0x400
+ 
+ #define ROM_HEADER_SIZE   0xC0
+diff --git a/include/gba/io_reg.h b/include/gba/io_reg.h
+index 53021185e..a01be9a72 100644
+--- a/include/gba/io_reg.h
++++ b/include/gba/io_reg.h
+@@ -1,7 +1,12 @@
+ #ifndef GUARD_GBA_IO_REG_H
+ #define GUARD_GBA_IO_REG_H
+ 
++#ifdef PLATFORM_NATIVE
++#include "platform/native.h"
++#define REG_BASE gPlatformIo // I/O registers: a host array (platform/memory.c)
++#else
+ #define REG_BASE 0x4000000 // I/O register base address
++#endif
+ 
+ // I/O register offsets
+ 
+diff --git a/include/gba/m4a_internal.h b/include/gba/m4a_internal.h
+index 90e5e421a..f6094ada8 100644
+--- a/include/gba/m4a_internal.h
++++ b/include/gba/m4a_internal.h
+@@ -406,8 +406,14 @@ extern const struct ToneData voicegroup_dummy;
+ extern char gNumMusicPlayers[];
+ extern char gMaxLines[];
+ 
++#ifdef PLATFORM_NATIVE
++// On the GBA these are linker-script symbols (ld_script*.ld).
++#define NUM_MUSIC_PLAYERS 4
++#define MAX_LINES 0
++#else
+ #define NUM_MUSIC_PLAYERS ((u16)gNumMusicPlayers)
+ #define MAX_LINES ((u32)gMaxLines)
++#endif
+ 
+ u32 umul3232H32(u32 multiplier, u32 multiplicand);
+ void SoundMain(void);
+diff --git a/include/gba/macro.h b/include/gba/macro.h
+index 8566762fe..1c9586dea 100644
+--- a/include/gba/macro.h
++++ b/include/gba/macro.h
+@@ -54,6 +54,13 @@
+ 
+ #define CpuFastCopy(src, dest, size) CpuFastSet(src, dest, ((size)/(32/8) & 0x1FFFFF))
+ 
++#ifdef PLATFORM_NATIVE
++// Native: DMASAD/DMADAD are 32 bits and cannot hold a host pointer, so the
++// platform's DMA unit takes the pointers (platform/dma.c) and mirrors the
++// control word into DMAxCNT.
++#define DmaSetUnchecked(dmaNum, src, dest, control) \
++    PlatformDmaSet(dmaNum, (const void *)(src), (void *)(dest), (u32)(control))
++#else
+ #define DmaSetUnchecked(dmaNum, src, dest, control) \
+ {                                                 \
+     vu32 *dmaRegs = (vu32 *)REG_ADDR_DMA##dmaNum; \
+@@ -62,6 +69,7 @@
+     dmaRegs[2] = (vu32)(control);                 \
+     dmaRegs[2];                                   \
+ }
++#endif
+ 
+ #if MODERN
+ // NOTE: Assumes 16-bit DMAs.
+diff --git a/include/global.h b/include/global.h
+index bdfc426fb..e6d822928 100644
+--- a/include/global.h
++++ b/include/global.h
+@@ -28,6 +28,13 @@
+ #define asm __asm__
+ #endif
+ 
++#ifndef PLATFORM_NATIVE
++// See include/platform/native.h for the native versions.
++#define ReadSlotPtr(slot) ((void *)T2_READ_32((const u8 *)(slot)))
++#define PackPtr32(ptr) ((u32)(ptr))
++#define UnpackPtr32(value) ((void *)(value))
++#endif
++
+ /// IDE support
+ #if defined(__APPLE__) || defined(__CYGWIN__) || defined(__INTELLISENSE__)
+ // We define these when using certain IDEs to fool preproc
+@@ -112,13 +119,21 @@
+ #define T1_READ_8(ptr)  ((ptr)[0])
+ #define T1_READ_16(ptr) ((ptr)[0] | ((ptr)[1] << 8))
+ #define T1_READ_32(ptr) ((ptr)[0] | ((ptr)[1] << 8) | ((ptr)[2] << 16) | ((ptr)[3] << 24))
++#ifdef PLATFORM_NATIVE
++#define T1_READ_PTR(ptr) ((u8 *)ReadSlotPtr(ptr))
++#else
+ #define T1_READ_PTR(ptr) (u8 *) T1_READ_32(ptr)
++#endif
+ 
+ // T2_READ_8 is a duplicate to remain consistent with each group.
+ #define T2_READ_8(ptr)  ((ptr)[0])
+ #define T2_READ_16(ptr) ((ptr)[0] + ((ptr)[1] << 8))
+ #define T2_READ_32(ptr) ((ptr)[0] + ((ptr)[1] << 8) + ((ptr)[2] << 16) + ((ptr)[3] << 24))
++#ifdef PLATFORM_NATIVE
++#define T2_READ_PTR(ptr) ReadSlotPtr(ptr)
++#else
+ #define T2_READ_PTR(ptr) (void *) T2_READ_32(ptr)
++#endif
+ 
+ #define PACK(data, shift, mask)   ( ((data) << (shift)) & (mask) )
+ #define UNPACK(data, shift, mask) ( ((data) & (mask)) >> (shift) )
+diff --git a/include/platform/native.h b/include/platform/native.h
+new file mode 100644
+index 000000000..a9b3b1d3d
+--- /dev/null
++++ b/include/platform/native.h
+@@ -0,0 +1,64 @@
++#ifndef GUARD_PLATFORM_NATIVE_H
++#define GUARD_PLATFORM_NATIVE_H
++
++// What pret's code needs from the native platform layer (esmeralda-nx
++// platform/), included by pret's headers under PLATFORM_NATIVE.
++//
++// The GBA memory regions and BIOS words the game addresses directly are host
++// objects. Sizes are GBATEK's "GBA Memory Map".
++
++struct SoundInfo;
++
++// Aligned as the game's DMA and CpuSet checks expect (gba/macro.h).
++#define PLATFORM_REGION __attribute__((aligned(16)))
++extern unsigned char gPlatformEwram[0x40000] PLATFORM_REGION;
++extern unsigned char gPlatformIwram[0x8000] PLATFORM_REGION;
++extern unsigned char gPlatformIo[0x400] PLATFORM_REGION;
++extern unsigned char gPlatformPltt[0x400] PLATFORM_REGION;
++extern unsigned char gPlatformVram[0x18000] PLATFORM_REGION;
++extern unsigned char gPlatformOam[0x400] PLATFORM_REGION;
++
++// The BIOS's fixed IWRAM words (0x3007FF0, 0x3007FF8, 0x3007FFC).
++extern struct SoundInfo *gPlatformSoundInfoPtr;
++extern unsigned short gPlatformIntrCheck;
++extern void *gPlatformIntrVector;
++
++// DMA channel start: the game's DmaSet (gba/macro.h).
++void PlatformDmaSet(int channel, const void *src, void *dest, unsigned int control);
++
++// D1 (esmeralda-nx docs/DECISIONS.md): a pointer inside bytecode (event,
++// battle, AI, anim and song scripts) is stored in 4 bytes as the offset of
++// its target from the slot that holds it (`.4byte target - .` in the data).
++// 0 means NULL: no pointer targets its own slot.
++static inline void *ReadSlotPtr(const void *slot)
++{
++    const unsigned char *p = slot;
++    int offset = (int)(p[0] | (p[1] << 8) | (p[2] << 16) | ((unsigned)p[3] << 24));
++    return offset ? (void *)(p + offset) : (void *)0;
++}
++
++// The game stores some pointers in 32 bits: split across two s16 task or
++// sprite data slots, or in a u32 field. Natively such a pointer is stored as
++// its offset from an anchor in the executable. Every object the game points
++// at (code, data, its heap gHeap, the GBA regions) lives in the executable
++// image, well within 2 GiB of the anchor. 0 stays NULL.
++extern const char gPlatformPtrAnchor[];
++void PlatformPackPtrFailed(const void *ptr) __attribute__((noreturn));
++
++static inline unsigned int PackPtr32(const void *ptr)
++{
++    long offset;
++    if (!ptr)
++        return 0;
++    offset = (long)((const char *)ptr - gPlatformPtrAnchor);
++    if (offset != (int)offset)
++        PlatformPackPtrFailed(ptr);
++    return (unsigned int)offset;
++}
++
++static inline void *UnpackPtr32(unsigned int value)
++{
++    return value ? (void *)(gPlatformPtrAnchor + (int)value) : (void *)0;
++}
++
++#endif // GUARD_PLATFORM_NATIVE_H
