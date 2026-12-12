@@ -26,7 +26,7 @@ docker info --format '{{.SecurityOptions}}' 2>/dev/null | grep -q rootless || us
 tty_args=()
 [[ -t 1 ]] && tty_args=(-t)
 exec docker run --rm "${tty_args[@]}" "${user_args[@]}" \
-  -e DEVKITPRO=/opt/devkitpro \
+  -e DEVKITPRO=/opt/devkitpro -e PYTHONDONTWRITEBYTECODE=1 \
   -e PATH="/opt/devkitpro/tools/bin:/opt/devkitpro/devkitA64/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
   -v "$ROOT:/src" -w /src \
   "$IMAGE" "$@"
