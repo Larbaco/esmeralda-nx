@@ -1,0 +1,382 @@
+/* The Switch host behind nx_host.h: SDL2 video from the switch portlibs,
+ * libnx audren audio (nx_audio.c) and pad input, frame pacing on the system
+ * tick, and the per-frame log.
+ *
+ * Pacing: absolute deadlines every NX_HOST_FRAME_NS / multiplier, slept to
+ * with svcSleepThread. The renderer runs without vsync, so the GBA's
+ * 59.7275 Hz, not the panel's 60 Hz, sets the game speed (on a 60 Hz panel
+ * one refresh in ~224 repeats a frame). Falling more than 4 frames behind
+ * (HOME, sleep) resyncs instead of running the backlog at full speed.
+ */
+#include "nx_host.h"
+#include "nx_internal.h"
+
+#include <math.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <string.h>
+
+#include <SDL.h>
+#include <switch.h>
+
+#define DRAW_MIN_NS 16600000ull /* under FF, draw at most once per refresh */
+#define STICK_DEADZONE 8192
+
+static SDL_Window *s_win;
+static SDL_Renderer *s_ren;
+static SDL_Texture *s_tex;   /* game frame, nearest */
+static SDL_Texture *s_sharp; /* integer-upscaled frame, bilinear */
+static int s_tex_w, s_tex_h, s_sharp_w, s_sharp_h;
+static int s_out_w, s_out_h;
+static uint32_t s_lut[32768]; /* GBA 555 -> SDL ABGR8888 (R,G,B,A bytes) */
+
+static AppletOperationMode s_mode;
+static NxFilter s_filter = NX_FILTER_SHARP;
+static int s_ff_mult = 3;
+static bool s_uncapped;
+static bool s_quit;
+static bool s_video_ok;
+
+static PadState s_pad;
+static NxInput s_input;
+
+static uint64_t s_frame;
+static double s_deadline_ns;
+static uint64_t s_boundary_ns; /* last frame boundary */
+static uint64_t s_first_boundary_ns;
+static uint64_t s_last_draw_ns;
+static uint64_t s_resyncs;
+
+static uint64_t now_ns(void) {
+    return armTicksToNs(armGetSystemTick());
+}
+
+void nx_host_log(const char *fmt, ...) {
+    char line[512];
+    va_list ap;
+    int n = snprintf(line, sizeof(line), "[%10.3f] ", (double)now_ns() / 1e9);
+
+    va_start(ap, fmt);
+    vsnprintf(line + n, sizeof(line) - (size_t)n - 1, fmt, ap);
+    va_end(ap);
+    n = (int)strlen(line);
+    line[n++] = '\n';
+    nx_log_write(NX_LOG_BOOT, line, (size_t)n);
+}
+
+const char *nx_host_run_dir(void) {
+    return nx_log_run_dir();
+}
+
+static void panel_size(AppletOperationMode m, int *w, int *h) {
+    *w = m == AppletOperationMode_Console ? 1920 : 1280;
+    *h = m == AppletOperationMode_Console ? 1080 : 720;
+}
+
+static const char *mode_name(AppletOperationMode m) {
+    return m == AppletOperationMode_Console ? "docked" : "handheld";
+}
+
+static const char *filter_name(NxFilter f) {
+    return f == NX_FILTER_SHARP ? "sharp" : "nearest";
+}
+
+static void build_lut(void) {
+    for (uint32_t c = 0; c < 32768; c++) {
+        uint32_t r = c & 31, g = (c >> 5) & 31, b = (c >> 10) & 31;
+        r = (r << 3) | (r >> 2);
+        g = (g << 3) | (g >> 2);
+        b = (b << 3) | (b >> 2);
+        s_lut[c] = 0xFF000000u | (b << 16) | (g << 8) | r;
+    }
+}
+
+static SDL_Texture *make_texture(int access, int w, int h, SDL_ScaleMode mode) {
+    SDL_Texture *t = SDL_CreateTexture(s_ren, SDL_PIXELFORMAT_ABGR8888, access, w, h);
+
+    if (t == NULL) {
+        nx_host_log("video: SDL_CreateTexture %dx%d failed: %s", w, h, SDL_GetError());
+        return NULL;
+    }
+    SDL_SetTextureScaleMode(t, mode);
+    return t;
+}
+
+static void draw_frame(const uint16_t *px, int w, int h) {
+    void *pixels;
+    int pitch, ow, oh, dw, dh;
+    float scale;
+    SDL_Rect dst;
+
+    if (s_tex == NULL || s_tex_w != w || s_tex_h != h) {
+        if (s_tex != NULL) {
+            SDL_DestroyTexture(s_tex);
+        }
+        s_tex = make_texture(SDL_TEXTUREACCESS_STREAMING, w, h, SDL_ScaleModeNearest);
+        s_tex_w = w;
+        s_tex_h = h;
+        nx_host_log("video: game frame %dx%d", w, h);
+        if (s_tex == NULL) {
+            return;
+        }
+    }
+    if (SDL_LockTexture(s_tex, NULL, &pixels, &pitch) == 0) {
+        for (int y = 0; y < h; y++) {
+            uint32_t *row = (uint32_t *)((uint8_t *)pixels + (size_t)y * (size_t)pitch);
+            const uint16_t *src = px + (size_t)y * (size_t)w;
+            for (int x = 0; x < w; x++) {
+                row[x] = s_lut[src[x] & 0x7FFF];
+            }
+        }
+        SDL_UnlockTexture(s_tex);
+    }
+
+    SDL_GetRendererOutputSize(s_ren, &ow, &oh);
+    if (ow != s_out_w || oh != s_out_h) {
+        s_out_w = ow;
+        s_out_h = oh;
+        nx_host_log("video: output %dx%d, scale %.3f, filter %s", ow, oh,
+                    fminf((float)ow / (float)w, (float)oh / (float)h), filter_name(s_filter));
+    }
+    scale = fminf((float)ow / (float)w, (float)oh / (float)h);
+    dw = (int)lroundf((float)w * scale);
+    dh = (int)lroundf((float)h * scale);
+    dst = (SDL_Rect){(ow - dw) / 2, (oh - dh) / 2, dw, dh};
+
+    if (s_filter == NX_FILTER_SHARP && scale != floorf(scale)) {
+        int k = (int)ceilf(scale);
+        if (s_sharp == NULL || s_sharp_w != w * k || s_sharp_h != h * k) {
+            if (s_sharp != NULL) {
+                SDL_DestroyTexture(s_sharp);
+            }
+            s_sharp_w = w * k;
+            s_sharp_h = h * k;
+            s_sharp = make_texture(SDL_TEXTUREACCESS_TARGET, s_sharp_w, s_sharp_h, SDL_ScaleModeLinear);
+        }
+        if (s_sharp != NULL) {
+            SDL_SetRenderTarget(s_ren, s_sharp);
+            SDL_RenderCopy(s_ren, s_tex, NULL, NULL);
+        }
+    }
+    SDL_SetRenderTarget(s_ren, NULL);
+    SDL_SetRenderDrawColor(s_ren, 0, 0, 0, 255);
+    SDL_RenderClear(s_ren);
+    if (s_filter == NX_FILTER_SHARP && scale != floorf(scale) && s_sharp != NULL) {
+        SDL_RenderCopy(s_ren, s_sharp, NULL, &dst);
+    } else {
+        SDL_RenderCopy(s_ren, s_tex, NULL, &dst);
+    }
+    SDL_RenderPresent(s_ren);
+}
+
+static void follow_operation_mode(void) {
+    AppletOperationMode m = appletGetOperationMode();
+    int w, h;
+
+    if (m == s_mode && s_win != NULL) {
+        return;
+    }
+    s_mode = m;
+    panel_size(m, &w, &h);
+    if (s_win != NULL) {
+        SDL_SetWindowSize(s_win, w, h);
+    }
+    nx_host_log("video: operation mode %s, window %dx%d", mode_name(m), w, h);
+}
+
+static uint16_t gba_keys(u64 b, HidAnalogStickState st) {
+    uint16_t k = 0;
+
+    if (b & HidNpadButton_A) k |= NX_KEY_A;
+    if (b & HidNpadButton_B) k |= NX_KEY_B;
+    if (b & HidNpadButton_Minus) k |= NX_KEY_SELECT;
+    if (b & HidNpadButton_Plus) k |= NX_KEY_START;
+    if ((b & HidNpadButton_Right) || st.x > STICK_DEADZONE) k |= NX_KEY_RIGHT;
+    if ((b & HidNpadButton_Left) || st.x < -STICK_DEADZONE) k |= NX_KEY_LEFT;
+    if ((b & HidNpadButton_Up) || st.y > STICK_DEADZONE) k |= NX_KEY_UP;
+    if ((b & HidNpadButton_Down) || st.y < -STICK_DEADZONE) k |= NX_KEY_DOWN;
+    if (b & HidNpadButton_R) k |= NX_KEY_R;
+    if (b & HidNpadButton_L) k |= NX_KEY_L;
+    return k;
+}
+
+/* Applet messages (SDL_PumpEvents runs appletMainLoop), dock state, pad. */
+static void pump(void) {
+    SDL_Event ev;
+    u64 b;
+    bool ff;
+
+    while (SDL_PollEvent(&ev)) {
+        if (ev.type == SDL_QUIT && !s_quit) {
+            s_quit = true;
+            nx_host_log("applet: exit requested at frame %llu", (unsigned long long)s_frame);
+        }
+    }
+    follow_operation_mode();
+    padUpdate(&s_pad);
+    b = padGetButtons(&s_pad);
+    ff = (b & HidNpadButton_ZR) != 0;
+    if (ff != s_input.fast_forward) {
+        if (ff && s_ff_mult == 0) {
+            nx_host_log("ff: on (uncapped) at frame %llu", (unsigned long long)s_frame);
+        } else if (ff) {
+            nx_host_log("ff: on (x%d) at frame %llu", s_ff_mult, (unsigned long long)s_frame);
+        } else {
+            nx_host_log("ff: off at frame %llu", (unsigned long long)s_frame);
+        }
+    }
+    s_input.buttons = b;
+    s_input.fast_forward = ff;
+    s_input.keys = gba_keys(b, padGetStickPos(&s_pad, 0));
+}
+
+static void pace(int mult, uint64_t now) {
+    if (mult == 0) {
+        s_deadline_ns = (double)now;
+        return;
+    }
+    s_deadline_ns += NX_HOST_FRAME_NS / mult;
+    if ((double)now > s_deadline_ns + 4 * NX_HOST_FRAME_NS) {
+        s_resyncs++;
+        nx_host_log("pace: %.1f ms behind at frame %llu, resync",
+                    ((double)now - s_deadline_ns) / 1e6, (unsigned long long)s_frame);
+        s_deadline_ns = (double)now;
+    } else if (s_deadline_ns > (double)now) {
+        svcSleepThread((s64)(s_deadline_ns - (double)now));
+    }
+}
+
+void nx_host_present(const uint16_t *gba555, int w, int h) {
+    bool ff = s_input.fast_forward;
+    int mult = ff ? s_ff_mult : (s_uncapped ? 0 : 1);
+    bool drawn = false;
+    uint64_t t, work_end, boundary;
+    NxAudioStats a;
+    char row[160];
+    int n;
+
+    t = now_ns();
+    if (s_video_ok && (mult == 1 || t - s_last_draw_ns >= DRAW_MIN_NS)) {
+        draw_frame(gba555, w, h);
+        s_last_draw_ns = t;
+        drawn = true;
+    }
+    work_end = now_ns();
+    pace(mult, work_end);
+    boundary = now_ns();
+
+    a = nx_audio_stats();
+    n = snprintf(row, sizeof(row), "%llu,%.3f,%.3f,%d,%d,%d,%.3f,%u,%u,%llu,%llu,%u\n",
+                 (unsigned long long)s_frame, (double)(boundary - s_boundary_ns) / 1e6,
+                 (double)(work_end - s_boundary_ns) / 1e6, ff ? 1 : 0, mult, drawn ? 1 : 0,
+                 (double)(work_end - t) / 1e6,
+                 a.queued, a.underruns, (unsigned long long)a.dropped,
+                 (unsigned long long)a.played, (unsigned)s_input.keys);
+    nx_log_write(NX_LOG_FRAMES, row, (size_t)n);
+
+    s_boundary_ns = boundary;
+    s_frame++;
+    pump();
+}
+
+int nx_host_queue_audio(const int16_t *stereo, int frames) {
+    return nx_audio_queue(stereo, frames);
+}
+
+NxInput nx_host_poll_input(void) {
+    return s_input;
+}
+
+bool nx_host_should_quit(void) {
+    return s_quit;
+}
+
+void nx_host_set_ff_multiplier(int mult) {
+    s_ff_mult = mult < 0 ? 0 : mult;
+    nx_host_log("ff: multiplier %d%s", s_ff_mult, s_ff_mult == 0 ? " (uncapped)" : "");
+}
+
+void nx_host_set_uncapped(bool uncapped) {
+    s_uncapped = uncapped;
+    nx_host_log("pace: %s", uncapped ? "uncapped" : "59.7275 Hz");
+}
+
+void nx_host_set_filter(NxFilter filter) {
+    if (filter != s_filter) {
+        s_filter = filter;
+        nx_host_log("video: filter %s", filter_name(filter));
+    }
+}
+
+bool nx_host_init(const char *app_name) {
+    int w, h;
+    u64 heap = 0;
+
+    nx_log_init();
+    svcGetInfo(&heap, InfoType_TotalMemorySize, CUR_PROCESS_HANDLE, 0);
+    nx_host_log("boot: %s, applet type %d, %s, loader '%s', memory %llu MiB",
+                app_name, (int)appletGetAppletType(), mode_name(appletGetOperationMode()),
+                envHasNextLoad() || envGetLoaderInfoSize() > 0 ? envGetLoaderInfo() : "none",
+                (unsigned long long)(heap >> 20));
+    nx_crash_init();
+
+    padConfigureInput(1, HidNpadStyleSet_NpadStandard);
+    padInitializeDefault(&s_pad);
+
+    SDL_SetHint(SDL_HINT_RENDER_VSYNC, "0");
+    if (SDL_Init(SDL_INIT_VIDEO) != 0) {
+        nx_host_log("boot: SDL_Init failed: %s", SDL_GetError());
+        return false;
+    }
+    s_mode = appletGetOperationMode();
+    panel_size(s_mode, &w, &h);
+    s_win = SDL_CreateWindow(app_name, 0, 0, w, h, 0);
+    s_ren = s_win ? SDL_CreateRenderer(s_win, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_TARGETTEXTURE) : NULL;
+    if (s_ren == NULL) {
+        nx_host_log("boot: window/renderer failed: %s", SDL_GetError());
+        return false;
+    }
+    {
+        SDL_RendererInfo ri;
+        SDL_GetRendererInfo(s_ren, &ri);
+        nx_host_log("video: %s, window %dx%d, renderer %s, vsync off, filter %s", mode_name(s_mode),
+                    w, h, ri.name, filter_name(s_filter));
+    }
+    build_lut();
+    s_video_ok = true;
+    if (nx_audio_init() != 0) {
+        return false;
+    }
+    {
+        static const char header[] =
+            "frame,dt_ms,work_ms,ff,ff_mult,drawn,draw_ms,audio_queued,underruns,audio_dropped,audio_played,keys\n";
+        nx_log_write(NX_LOG_FRAMES, header, sizeof(header) - 1);
+    }
+    s_boundary_ns = s_first_boundary_ns = now_ns();
+    s_deadline_ns = (double)s_boundary_ns;
+    pump();
+    return true;
+}
+
+void nx_host_shutdown(void) {
+    uint64_t t0 = now_ns();
+    double secs = (double)(s_boundary_ns - s_first_boundary_ns) / 1e9;
+    NxAudioStats a = nx_audio_stats();
+
+    nx_host_log("exit: begin at frame %llu; %.3f s, mean %.3f fps, %llu resync(s); audio "
+                "%u underrun(s), %llu frame(s) dropped, %llu played (%.1f Hz)",
+                (unsigned long long)s_frame, secs, secs > 0 ? (double)s_frame / secs : 0.0,
+                (unsigned long long)s_resyncs, a.underruns, (unsigned long long)a.dropped,
+                (unsigned long long)a.played, secs > 0 ? (double)a.played / secs : 0.0);
+    nx_heap_probe("before cleanup");
+    nx_audio_shutdown();
+    if (s_sharp != NULL) SDL_DestroyTexture(s_sharp);
+    if (s_tex != NULL) SDL_DestroyTexture(s_tex);
+    if (s_ren != NULL) SDL_DestroyRenderer(s_ren);
+    if (s_win != NULL) SDL_DestroyWindow(s_win);
+    SDL_Quit();
+    nx_host_log("exit: SDL video closed");
+    nx_log_shutdown();
+    nx_heap_probe("final");
+    nx_host_log("exit: done in %.1f ms, returning to the loader", (double)(now_ns() - t0) / 1e6);
+}
