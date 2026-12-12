@@ -24,3 +24,4 @@ the item says otherwise.
 | 1 | P1 native host build (patches 0001–0008, uehlbran platform modules); boots to title and plays New Game → Littleroot house with sound | G1 started | `docs/evidence/p1/`; 118/118 intro + 33/33 title frames pixel-identical to mGBA |
 | 2 | GBA↔native save layout converter generated from DWARF (merged from `save-layout`) | G4 tool ready, not wired | `tools/save-layout/test.sh`: 174,587 field checks; two retail saves round-trip |
 | 3 | mGBA 0.10.5 headless scripted runner, real saves collected (outside the repo, `~/.cache/esmeralda-nx/`) | oracle for G4 | `~/.cache/esmeralda-nx/verify/` |
+| 4 | Switch skeleton NRO (nx_host.h, audren audio, logs, crash base, clean exit) + Ryujinx runner + frame-stats (merged from `nx-skeleton`) | G2/G5 tooling ready | `docs/evidence/nx-skeleton/`: 59.728 fps handheld/docked, p99 17.35/17.55 ms; FF 179 fps (3.00×) |
