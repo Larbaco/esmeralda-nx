@@ -34,7 +34,7 @@ index e6d822928..ee834fbe5 100644
  #define PackPtr32(ptr) ((u32)(ptr))
  #define UnpackPtr32(value) ((void *)(value))
 diff --git a/include/platform/native.h b/include/platform/native.h
-index 3c47a5008..9b520c67b 100644
+index 71420ebb2..370cee42d 100644
 --- a/include/platform/native.h
 +++ b/include/platform/native.h
 @@ -27,6 +27,12 @@ extern void *gPlatformIntrVector;

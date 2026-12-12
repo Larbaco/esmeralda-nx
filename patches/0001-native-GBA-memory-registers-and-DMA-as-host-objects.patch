@@ -219,7 +219,7 @@ index bdfc426fb..e6d822928 100644
  #define UNPACK(data, shift, mask) ( ((data) & (mask)) >> (shift) )
 diff --git a/include/platform/native.h b/include/platform/native.h
 new file mode 100644
-index 000000000..3c47a5008
+index 000000000..71420ebb2
 --- /dev/null
 +++ b/include/platform/native.h
 @@ -0,0 +1,65 @@
@@ -273,10 +273,10 @@ index 000000000..3c47a5008
 +
 +static inline unsigned int PackPtr32(const void *ptr)
 +{
-+    long offset;
++    __PTRDIFF_TYPE__ offset;
 +    if (!ptr)
 +        return 0;
-+    offset = (long)((const char *)ptr - gPlatformPtrAnchor);
++    offset = (const char *)ptr - gPlatformPtrAnchor;
 +    if (offset != (int)offset)
 +        PlatformPackPtrFailed(ptr);
 +    return (unsigned int)offset;
