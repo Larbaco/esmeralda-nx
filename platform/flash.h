@@ -12,11 +12,16 @@
 #include <stdbool.h>
 
 /* Loads the save file at path (128 KiB) or, if there is none, starts with
- * an erased chip. 0, or -1 for a file of another size or a read error. */
+ * an erased chip. First recovers from a flush that a crash interrupted
+ * (path.tmp left behind). 0, or -1 for a file of another size or an error. */
 int flash_init(const char *path);
 
-/* Writes the image to the save file if the game changed it, atomically
- * (temporary file, fsync, rename). 0, or -1 on failure. */
+/* Writes the image to the save file if the game changed it, atomically even
+ * on FAT (temporary file, fsync, remove, rename). 0, or -1 on failure. */
 int flash_flush(void);
+
+/* The save file when none is given: $ESMERALDA_SAVE, else emerald.sav beside
+ * the executable (argv0 where the host cannot say where that is). */
+const char *flash_default_path(const char *argv0);
 
 #endif /* FLASH_H */

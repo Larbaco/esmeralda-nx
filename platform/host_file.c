@@ -4,6 +4,7 @@
 #include <errno.h>
 #include <stdio.h>
 #include <string.h>
+#include <sys/stat.h>
 
 #include "host_file.h"
 
@@ -52,6 +53,26 @@ int host_file_sync(int descriptor)
 int host_file_replace(const char *from, const char *path)
 {
     return rename(from, path) == 0 ? 0 : -1;
+}
+
+int host_file_remove(const char *path)
+{
+    return unlink(path) == 0 || errno == ENOENT ? 0 : -1;
+}
+
+int host_file_rename(const char *from, const char *path)
+{
+    return rename(from, path) == 0 ? 0 : -1;
+}
+
+int host_file_size(const char *path, uint64_t *size)
+{
+    struct stat st;
+
+    if (stat(path, &st) != 0)
+        return -1;
+    *size = (uint64_t)st.st_size;
+    return 0;
 }
 
 int host_file_sync_directory_of(const char *path)
