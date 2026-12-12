@@ -28,15 +28,15 @@ int host_file_seek(int descriptor, uint64_t offset);
 int host_file_close(int descriptor);
 /* fsync(2); 0 or -1. */
 int host_file_sync(int descriptor);
-/* rename(2) over path; 0 or -1. */
-int host_file_replace(const char *from, const char *path);
 /* unlink(2); a missing file is success. 0 or -1. */
 int host_file_remove(const char *path);
 /* rename(2) to a path that does not exist (all a FAT volume allows); 0 or -1. */
 int host_file_rename(const char *from, const char *path);
 /* *size of the file at path; 0, or -1 (errno ENOENT when it is missing). */
 int host_file_size(const char *path, uint64_t *size);
-/* Syncs the directory holding path, so a rename is durable; 0 or -1. */
+/* Syncs the directory holding path, so a rename is durable; 0 or -1.
+ * On the Switch, where a directory cannot be opened, it does nothing: the
+ * SD card's FAT entries are written when the file is closed. */
 int host_file_sync_directory_of(const char *path);
 /* localtime_r of seconds since the epoch; 0 or -1. */
 int host_file_local_time(int64_t seconds, struct tm *out);

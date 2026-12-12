@@ -50,10 +50,6 @@ int host_file_sync(int descriptor)
     return fsync(descriptor) == 0 ? 0 : -1;
 }
 
-int host_file_replace(const char *from, const char *path)
-{
-    return rename(from, path) == 0 ? 0 : -1;
-}
 
 int host_file_remove(const char *path)
 {
@@ -77,6 +73,10 @@ int host_file_size(const char *path, uint64_t *size)
 
 int host_file_sync_directory_of(const char *path)
 {
+#if defined(__SWITCH__)
+    (void)path;
+    return 0;
+#else
     char dir[HOST_FILE_PATH_SIZE];
     const char *slash = strrchr(path, '/');
     int fd, result;
@@ -98,6 +98,7 @@ int host_file_sync_directory_of(const char *path)
     result = fsync(fd) == 0 ? 0 : -1;
     (void)close(fd);
     return result;
+#endif
 }
 
 int host_file_local_time(int64_t seconds, struct tm *out)

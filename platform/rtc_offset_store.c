@@ -157,7 +157,15 @@ int rtc_offset_store_save(const char *path, int64_t offset)
         discard_temp(temp_path);
         return -1;
     }
-    if (host_file_replace(temp_path, path) != 0) {
+    /* FAT (the Switch's SD card) cannot rename over a file, so the old
+     * one goes first, as flash.c does with the save. A crash between the
+     * two loses the offset, and the clock reads the host's time again. */
+    if (host_file_remove(path) != 0) {
+        rtc_report_call_failure("remove (offset file)");
+        discard_temp(temp_path);
+        return -1;
+    }
+    if (host_file_rename(temp_path, path) != 0) {
         rtc_report_call_failure("rename (offset file)");
         discard_temp(temp_path);
         return -1;
