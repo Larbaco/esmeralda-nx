@@ -1,7 +1,9 @@
-build/
-*.gba
-*.sav
 *.bin
-*.nro
+build/
 *.elf
+*.gba
+*.nro
+*.pyc
+__pycache__/
+*.sav
 work/
