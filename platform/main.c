@@ -24,6 +24,7 @@
 
 #include "bios.h"
 #include "dma.h"
+#include "field_view_host.h"
 #include "flash.h"
 #include "frame.h"
 #include "gba_memmap.h"
@@ -34,6 +35,7 @@
 #include "rtc.h"
 #include "sha1.h"
 #include "timer.h"
+#include "trace.h"
 #include "transfer_bounds.h"
 #include "video.h"
 
@@ -46,7 +48,7 @@ extern void AgbMain(void);
 extern void (*gIntrTable[])(void);
 #define INTR_COUNT 14
 
-#define MAX_SHOTS 64
+#define MAX_SHOTS 8192
 #define MAX_PRESSES 4096
 #define DEFAULT_HOLD 6
 
@@ -73,12 +75,14 @@ static struct {
     const char *save_path;
     const char *screenshot_path;
     const char *audio_dump_path;
+    const char *trace_path;
     bool mute;
     uint32_t frames;
     bool headless;
     bool uncapped;
     bool narrow;
     bool wide_debug;
+    bool wide_check;
     struct shot shots[MAX_SHOTS];
     unsigned shot_count;
     struct dump dumps[MAX_SHOTS];
@@ -106,12 +110,15 @@ static void usage(FILE *out)
                   "  --dump N:PATH       after frame N, write palette RAM, VRAM, OAM and I/O raw (repeatable)\n"
                   "  --press KEYS@N[:H]  hold KEYS (e.g. START, A+B) from frame N for H frames (default %d)\n"
                   "  --audio-dump PATH   record the sound as a 65536 Hz stereo WAV\n"
+                  "  --trace PATH        a line per frame in which the screen, map, position or width changed\n"
                   "  --mute              no sound output\n"
                   "  --headless          no window, no pacing, no sound output\n"
                   "  --uncapped          no frame pacing in a window\n"
                   "  --narrow            240x160 frames, as the GBA (default: 284x160, the field\n"
                   "                      widescreen and the other screens pillarboxed)\n"
-                  "  --wide-debug        undrawn cells of the field's wide margins show magenta\n",
+                  "  --wide-debug        undrawn cells of the field's wide margins show magenta\n"
+                  "  --wide-check        the field redraws its whole wide view every frame (the\n"
+                  "                      reference for tools/check-margins.py)\n",
                   DEFAULT_HOLD);
 }
 
@@ -228,6 +235,10 @@ static int parse_options(int argc, char **argv)
             options.wide_debug = true;
             continue;
         }
+        if (strcmp(arg, "--wide-check") == 0) {
+            options.wide_check = true;
+            continue;
+        }
         if (strcmp(arg, "--help") == 0) {
             usage(stdout);
             exit(0);
@@ -245,6 +256,8 @@ static int parse_options(int argc, char **argv)
             options.screenshot_path = value;
         else if (strcmp(arg, "--audio-dump") == 0)
             options.audio_dump_path = value;
+        else if (strcmp(arg, "--trace") == 0)
+            options.trace_path = value;
         else if (strcmp(arg, "--frames") == 0)
             ok = parse_u32(value, &options.frames);
         else if (strcmp(arg, "--shot") == 0)
@@ -317,6 +330,7 @@ static bool host_frame(uint32_t frame, const uint16_t *pixels, unsigned width)
     uint16_t keys = scripted_keys(frame);
 
     watchdog_kick();
+    trace_frame(frame);
     for (unsigned i = 0; i < options.shot_count; i++) {
         if (options.shots[i].frame == frame
             && png_write_bgr555(options.shots[i].path, pixels, width, FRAME_HEIGHT) != 0)
@@ -395,6 +409,8 @@ static int start_machine(void)
     }
     if (frame_init(host_frame, !options.headless && !options.mute, options.audio_dump_path) != 0)
         return -1;
+    if (options.trace_path != NULL && trace_open(options.trace_path) != 0)
+        return -1;
     frame_power_on();
     return 0;
 }
@@ -407,6 +423,7 @@ int main(int argc, char **argv)
         return 2;
     ppu_set_widescreen(!options.narrow);
     ppu_set_wide_debug(options.wide_debug);
+    field_view_set_check(options.wide_check);
     if (!options.headless && video_init(ppu_line_width()) != 0)
         return 1;
     if (start_machine() != 0)
@@ -414,6 +431,7 @@ int main(int argc, char **argv)
     (void)signal(SIGALRM, watchdog_fired);
     watchdog_kick();
     if (setjmp(exit_target) != 0) {
+        trace_close();
         (void)flash_flush();
         frame_shutdown();
         video_shutdown();

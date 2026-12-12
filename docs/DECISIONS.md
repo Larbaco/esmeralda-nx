@@ -56,3 +56,22 @@ Decision: flash always holds the GBA layout. `tools/save-layout/gen.sh` compiles
 Why: native SaveBlock1 is 15952 bytes, which overflows its four 3968-byte sectors (15872), and SaveBlock2 is 3848 instead of 3884. Writing native structs would break both G4 directions and save.c's own size asserts.
 
 Pointer policy: the 64 `ObjectEventTemplate.script` pointers are exported as 0, because Continue refills them from map data. A Trainer Hill floor is the exception, since its refill is dummied. The two Enigma Berry descriptions are carried as raw 32-bit words, which keeps their byte-sum checksum valid in both layouts. `RamScriptData`'s CRC covers `sizeof`, which differs (1000 vs 999) and needs a one-line patch. Evidence: `docs/SAVE_LAYOUT.md`.
+
+## D6. Widescreen is presentation only (2026-12-12)
+
+Decision: frames are 284 x 160. In the field the PPU draws 22 extra dots on
+each side from a second, wider BG ring the field camera keeps (patch 0020)
+and the sprites the culling now keeps (patch 0021); every other screen is
+the GBA's 240 x 160 between black bars. The RNG, object events and timing
+do not depend on the width: object events spawn over the GBA's map range,
+the OBJ cycle budget counts only the GBA's 240 dots, and the ring is never
+read back. Two field effects follow sprite visibility (`docs/WIDESCREEN.md`,
+Gaps).
+
+Why: the same inputs then play the same game at either width, so one input
+replay serves G1 and G3, and the GBA's 240 columns of every wide frame can be
+checked against the `--narrow` frame (2396 of 2396 identical on the G3
+route). Rejected: widening the spawn range, which would let NPCs walk the
+margins without the left-edge despawn gap (`docs/WIDESCREEN.md`, Gaps) but
+runs their movement code, which uses the RNG. Evidence: `tools/evidence/g3.sh`,
+`docs/evidence/g3/`.

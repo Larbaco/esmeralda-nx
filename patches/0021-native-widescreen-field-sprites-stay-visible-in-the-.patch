@@ -1,0 +1,74 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 18:28:36 -0300
+Subject: [PATCH] native: widescreen field sprites stay visible in the margins
+
+The culling of object events, their field effects and the rotating gates
+keeps sprites up to FIELD_VIEW_MARGIN dots (PlatformFieldViewMargin, 22 in
+a wide build, 0 with --narrow and on the GBA) beyond each side of the GBA
+screen, so NPCs walk on into the wide view's margins instead of vanishing
+at the GBA screen's edge. Object events spawn and despawn over the same map
+range. Two field effects follow visibility: an NPC's splash in flowing water
+plays its sound while it is in a margin, and underwater bubbles last until
+they leave one; neither touches the RNG or object state.
+---
+ include/event_object_movement.h | 9 +++++++++
+ src/event_object_movement.c     | 4 ++--
+ src/rotating_gate.c             | 2 +-
+ 3 files changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/include/event_object_movement.h b/include/event_object_movement.h
+index ebc6a6d0e..952a18836 100644
+--- a/include/event_object_movement.h
++++ b/include/event_object_movement.h
+@@ -1,6 +1,15 @@
+ #ifndef GUARD_EVENT_OBJECT_MOVEMENT_H
+ #define GUARD_EVENT_OBJECT_MOVEMENT_H
+ 
++// esmeralda-nx widescreen (docs/WIDESCREEN.md): field sprites stay visible
++// across the dots the wide view draws beside the GBA screen.
++#ifdef PLATFORM_NATIVE
++#include "platform/field_view.h"
++#define FIELD_VIEW_MARGIN PlatformFieldViewMargin()
++#else
++#define FIELD_VIEW_MARGIN 0
++#endif
++
+ #include "constants/event_object_movement.h"
+ 
+ // Palette slots for overworld NPCs.
+diff --git a/src/event_object_movement.c b/src/event_object_movement.c
+index 682d2addd..b2ece79dd 100644
+--- a/src/event_object_movement.c
++++ b/src/event_object_movement.c
+@@ -7372,7 +7372,7 @@ static void UpdateObjectEventOffscreen(struct ObjectEvent *objectEvent, struct S
+     y2 = y;
+     y2 += graphicsInfo->height;
+ 
+-    if ((s16)x >= DISPLAY_WIDTH + 16 || (s16)x2 < -16)
++    if ((s16)x >= DISPLAY_WIDTH + 16 + FIELD_VIEW_MARGIN || (s16)x2 < -16 - FIELD_VIEW_MARGIN)
+         objectEvent->offScreen = TRUE;
+ 
+     if ((s16)y >= DISPLAY_HEIGHT + 16 || (s16)y2 < -16)
+@@ -8578,7 +8578,7 @@ void UpdateObjectEventSpriteInvisibility(struct Sprite *sprite, bool8 invisible)
+     x2 = x - (sprite->centerToCornerVecX >> 1);
+     y2 = y - (sprite->centerToCornerVecY >> 1);
+ 
+-    if ((s16)x >= DISPLAY_WIDTH + 16 || x2 < -16)
++    if ((s16)x >= DISPLAY_WIDTH + 16 + FIELD_VIEW_MARGIN || x2 < -16 - FIELD_VIEW_MARGIN)
+         sprite->invisible = TRUE;
+     if ((s16)y >= DISPLAY_HEIGHT + 16 || y2 < -16)
+         sprite->invisible = TRUE;
+diff --git a/src/rotating_gate.c b/src/rotating_gate.c
+index 947906276..9ab8de2cb 100644
+--- a/src/rotating_gate.c
++++ b/src/rotating_gate.c
+@@ -803,7 +803,7 @@ static void RotatingGate_HideGatesOutsideViewport(struct Sprite *sprite)
+     x2 = x + 64; // Dimensions of the rotating gate
+     y2 = y + 64;
+ 
+-    if ((s16)x > DISPLAY_WIDTH + 16 - 1 || x2 < -16)
++    if ((s16)x > DISPLAY_WIDTH + 16 - 1 + FIELD_VIEW_MARGIN || x2 < -16 - FIELD_VIEW_MARGIN)
+     {
+         sprite->invisible = TRUE;
+     }

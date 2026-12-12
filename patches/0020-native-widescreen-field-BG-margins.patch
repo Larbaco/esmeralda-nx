@@ -1,0 +1,519 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 18:27:57 -0300
+Subject: [PATCH] native: widescreen field BG margins
+
+esmeralda-nx draws the field 284 dots wide (docs/WIDESCREEN.md). The
+field camera keeps a second ring of BG1-BG3 map entries, laid out as the
+32x32 tilemap buffers but 64 tiles across, holding the metatile columns
+the wide view shows beside the GBA screen. It is drawn at the same moments
+as the buffers (the whole view, a camera step's slices, a changed
+metatile, a door frame) and handed to the platform from the field's
+V-Blank handler with the scroll registers (PlatformFieldViewShow). The
+columns beyond the backup layout's MAP_OFFSET border come from the
+connected map that covers them (FieldViewMetatileIdAt), as a wider border
+copy would have. Setting the field BGs up or tearing them down hides the
+wide view until the next whole view is drawn. A reference run
+(PlatformFieldViewCheck, --wide-check) redraws the whole ring every frame.
+
+Nothing the game reads depends on the ring, so game state, timing and the
+GBA screen's 240 columns are the same at either width; with --narrow
+(PlatformFieldViewMargin 0) the field draws no wide view.
+---
+ include/field_camera.h        |   3 +
+ include/fieldmap.h            |   3 +
+ include/platform/field_view.h |  35 +++++
+ src/field_camera.c            | 250 ++++++++++++++++++++++++++++++++++
+ src/fieldmap.c                |  55 ++++++++
+ src/overworld.c               |   6 +
+ 6 files changed, 352 insertions(+)
+ create mode 100644 include/platform/field_view.h
+
+diff --git a/include/field_camera.h b/include/field_camera.h
+index edbd2c09f..24a28a317 100644
+--- a/include/field_camera.h
++++ b/include/field_camera.h
+@@ -28,5 +28,8 @@ void SetCameraPanning(s16 horizontal, s16 vertical);
+ void InstallCameraPanAheadCallback(void);
+ void UpdateCameraPanning(void);
+ void FieldUpdateBgTilemapScroll(void);
++#ifdef PLATFORM_NATIVE
++void HideFieldWideView(void);
++#endif
+ 
+ #endif //GUARD_FIELD_CAMERA_H
+diff --git a/include/fieldmap.h b/include/fieldmap.h
+index f6d9aeacc..809d788ea 100644
+--- a/include/fieldmap.h
++++ b/include/fieldmap.h
+@@ -24,6 +24,9 @@
+ extern struct BackupMapLayout gBackupMapLayout;
+ 
+ s32 MapGridGetMetatileIdAt(s32 x, s32 y);
++#ifdef PLATFORM_NATIVE
++u32 FieldViewMetatileIdAt(s32 x, s32 y);
++#endif
+ s32 MapGridGetMetatileBehaviorAt(s32 x, s32 y);
+ void MapGridSetMetatileIdAt(s32 x, s32 y, u16 metatile);
+ void MapGridSetMetatileEntryAt(s32 x, s32 y, u16 metatile);
+diff --git a/include/platform/field_view.h b/include/platform/field_view.h
+new file mode 100644
+index 000000000..e71214dfd
+--- /dev/null
++++ b/include/platform/field_view.h
+@@ -0,0 +1,35 @@
++#ifndef GUARD_PLATFORM_FIELD_VIEW_H
++#define GUARD_PLATFORM_FIELD_VIEW_H
++
++// esmeralda-nx widescreen (docs/WIDESCREEN.md): the field draws the map
++// columns beside the GBA screen into wide BG maps, and the platform draws
++// them in the margins of a wide frame. Nothing the game logic reads depends
++// on them.
++
++// Dots the platform draws left of screen x 0 and right of x 239 in the
++// field: 0 when frames are the GBA's 240 dots (--narrow).
++int PlatformFieldViewMargin(void);
++
++// A wide map: BG map entries, FIELD_VIEW_MAP_COLUMNS tiles across and
++// FIELD_VIEW_MAP_ROWS down. FIELD_VIEW_UNDRAWN marks a cell the field has not
++// drawn (no tileset palette is 15, so no metatile has that entry).
++#define FIELD_VIEW_MAP_COLUMNS 64
++#define FIELD_VIEW_MAP_ROWS 32
++#define FIELD_VIEW_UNDRAWN 0xFFFF
++
++// From the field's V-Blank handler, with the BG scroll registers: the wide
++// maps of BG1, BG2 and BG3, and how far their horizontal scroll is ahead of
++// BGxHOFS (0 or 256). The platform copies them.
++void PlatformFieldViewShow(const unsigned short *bg1, const unsigned short *bg2, const unsigned short *bg3,
++                           unsigned short hofsBias);
++
++// The field's BGs are gone or not drawn yet: frames are the GBA's until the
++// next PlatformFieldViewShow.
++void PlatformFieldViewHide(void);
++
++// Nonzero in a reference run (--wide-check): the field draws its whole wide
++// view from the map grid before every PlatformFieldViewShow, which
++// tools/check-margins.py compares a normal run's margins with.
++int PlatformFieldViewCheck(void);
++
++#endif // GUARD_PLATFORM_FIELD_VIEW_H
+diff --git a/src/field_camera.c b/src/field_camera.c
+index e76ba3d85..0a2ee91f8 100644
+--- a/src/field_camera.c
++++ b/src/field_camera.c
+@@ -11,6 +11,9 @@
+ #include "rotating_gate.h"
+ #include "sprite.h"
+ #include "text.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/field_view.h"
++#endif
+ 
+ EWRAM_DATA bool8 gUnusedBikeCameraAheadPanback = FALSE;
+ 
+@@ -34,6 +37,15 @@ static void DrawMetatile(s32, const u16 *, u16);
+ static void CameraPanningCB_PanAhead(void);
+ 
+ static struct FieldCameraOffset sFieldCameraOffset;
++#ifdef PLATFORM_NATIVE
++static void WideRingReset(void);
++static void WideRingMove(u32 xTiles, u32 xPixels);
++static void WideRingDrawWhole(void);
++static void WideRingRedrawSlices(int x, int y);
++static void WideRingDrawMetatileAt(int x, int y);
++static void WideRingDrawDoorAt(int x, int y, const u16 *tiles);
++static void WideRingShow(void);
++#endif
+ static s16 sHorizontalCameraPan;
+ static s16 sVerticalCameraPan;
+ static bool8 sBikeCameraPanFlag;
+@@ -50,6 +62,9 @@ static void ResetCameraOffset(struct FieldCameraOffset *cameraOffset)
+     cameraOffset->xPixelOffset = 0;
+     cameraOffset->yPixelOffset = 0;
+     cameraOffset->copyBGToVRAM = TRUE;
++#ifdef PLATFORM_NATIVE
++    WideRingReset();
++#endif
+ }
+ 
+ static void AddCameraTileOffset(struct FieldCameraOffset *cameraOffset, u32 xOffset, u32 yOffset)
+@@ -58,12 +73,18 @@ static void AddCameraTileOffset(struct FieldCameraOffset *cameraOffset, u32 xOff
+     cameraOffset->xTileOffset %= 32;
+     cameraOffset->yTileOffset += yOffset;
+     cameraOffset->yTileOffset %= 32;
++#ifdef PLATFORM_NATIVE
++    WideRingMove(xOffset, 0);
++#endif
+ }
+ 
+ static void AddCameraPixelOffset(struct FieldCameraOffset *cameraOffset, u32 xOffset, u32 yOffset)
+ {
+     cameraOffset->xPixelOffset += xOffset;
+     cameraOffset->yPixelOffset += yOffset;
++#ifdef PLATFORM_NATIVE
++    WideRingMove(0, xOffset);
++#endif
+ }
+ 
+ void ResetFieldCamera(void)
+@@ -83,6 +104,9 @@ void FieldUpdateBgTilemapScroll(void)
+     SetGpuReg(REG_OFFSET_BG2VOFS, r4);
+     SetGpuReg(REG_OFFSET_BG3HOFS, r5);
+     SetGpuReg(REG_OFFSET_BG3VOFS, r4);
++#ifdef PLATFORM_NATIVE
++    WideRingShow();
++#endif
+ }
+ 
+ void GetCameraOffsetWithPan(s16 *x, s16 *y)
+@@ -95,6 +119,9 @@ void DrawWholeMapView(void)
+ {
+     DrawWholeMapViewInternal(gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y, gMapHeader.mapLayout);
+     sFieldCameraOffset.copyBGToVRAM = TRUE;
++#ifdef PLATFORM_NATIVE
++    WideRingDrawWhole();
++#endif
+ }
+ 
+ static void DrawWholeMapViewInternal(int x, int y, const struct MapLayout *mapLayout)
+@@ -133,6 +160,9 @@ static void RedrawMapSlicesForCameraUpdate(struct FieldCameraOffset *cameraOffse
+     if (y < 0)
+         RedrawMapSliceSouth(cameraOffset, mapLayout);
+     cameraOffset->copyBGToVRAM = TRUE;
++#ifdef PLATFORM_NATIVE
++    WideRingRedrawSlices(x, y);
++#endif
+ }
+ 
+ static void RedrawMapSliceNorth(struct FieldCameraOffset *cameraOffset, const struct MapLayout *mapLayout)
+@@ -205,6 +235,10 @@ void CurrentMapDrawMetatileAt(int x, int y)
+ {
+     int offset = MapPosToBgTilemapOffset(&sFieldCameraOffset, x, y);
+ 
++#ifdef PLATFORM_NATIVE
++    WideRingDrawMetatileAt(x, y);
++#endif
++
+     if (offset >= 0)
+     {
+         DrawMetatileAt(gMapHeader.mapLayout, offset, x, y);
+@@ -216,6 +250,10 @@ void DrawDoorMetatileAt(int x, int y, u16 *tiles)
+ {
+     int offset = MapPosToBgTilemapOffset(&sFieldCameraOffset, x, y);
+ 
++#ifdef PLATFORM_NATIVE
++    WideRingDrawDoorAt(x, y, tiles);
++#endif
++
+     if (offset >= 0)
+     {
+         DrawMetatile(METATILE_LAYER_TYPE_COVERED, tiles, offset);
+@@ -329,6 +367,218 @@ static s32 MapPosToBgTilemapOffset(struct FieldCameraOffset *cameraOffset, s32 x
+     return y * 32 + x;
+ }
+ 
++#ifdef PLATFORM_NATIVE
++// esmeralda-nx widescreen (docs/WIDESCREEN.md): the wide ring. It holds the
++// BG1-BG3 map entries of the metatile columns the wide view shows beside the
++// GBA screen, laid out as the 32x32 tilemap buffers are but
++// FIELD_VIEW_MAP_COLUMNS tiles across: map column pos.x + j sits at tile
++// column (sWideTileOffsetX + 2 * j) % 64 for j in [-sWideColumns,
++// 16 + sWideColumns), in the buffers' rows. Every other column is
++// FIELD_VIEW_UNDRAWN. sWideTileOffsetX and sWideXPixelOffset take the same
++// steps as xTileOffset and xPixelOffset, modulo 64 tiles and 512 dots
++// instead of 32 and 256, so the ring scrolls with BGxHOFS plus a bias of 0
++// or 256 (WideRingShow). The ring is drawn from the map grid at the same
++// moments as the buffers (a whole view, the slices after a camera step, a
++// changed metatile, a door frame) and handed to the platform in the V-Blank
++// handler that writes the scroll registers, as the buffers reach VRAM then.
++// It is a picture only: the game reads none of it.
++
++#define WIDE_ROW_STRIDE FIELD_VIEW_MAP_COLUMNS
++#define WIDE_RING_TILES (FIELD_VIEW_MAP_ROWS * FIELD_VIEW_MAP_COLUMNS)
++
++static u16 sWideRing[3][WIDE_RING_TILES]; // BG1, BG2, BG3
++static u8 sWideTileOffsetX;
++static u16 sWideXPixelOffset;
++static s32 sWideColumns; // metatile columns beyond each side of the 16; 0: no wide view
++static bool8 sWideRingDrawn;
++
++// The ring entry of map position pos + (j, i), or -1 outside the ring's view.
++static s32 WideRingOffset(s32 j, s32 i)
++{
++    if (i < 0 || i >= 16 || j < -sWideColumns || j >= 16 + sWideColumns)
++        return -1;
++    return ((sFieldCameraOffset.yTileOffset + i * 2) % 32) * WIDE_ROW_STRIDE
++         + ((sWideTileOffsetX + j * 2) & (FIELD_VIEW_MAP_COLUMNS - 1));
++}
++
++static void WideRingPut(u16 *ring, u32 offset, u16 topLeft, u16 topRight, u16 bottomLeft, u16 bottomRight)
++{
++    ring[offset] = topLeft;
++    ring[offset + 1] = topRight;
++    ring[offset + WIDE_ROW_STRIDE] = bottomLeft;
++    ring[offset + WIDE_ROW_STRIDE + 1] = bottomRight;
++}
++
++// DrawMetatile's three layer arrangements, into the ring.
++static void WideRingDrawMetatile(s32 metatileLayerType, const u16 *tiles, u32 offset)
++{
++    switch (metatileLayerType)
++    {
++    case METATILE_LAYER_TYPE_SPLIT:
++        WideRingPut(sWideRing[2], offset, tiles[0], tiles[1], tiles[2], tiles[3]);
++        WideRingPut(sWideRing[1], offset, 0, 0, 0, 0);
++        WideRingPut(sWideRing[0], offset, tiles[4], tiles[5], tiles[6], tiles[7]);
++        break;
++    case METATILE_LAYER_TYPE_COVERED:
++        WideRingPut(sWideRing[2], offset, tiles[0], tiles[1], tiles[2], tiles[3]);
++        WideRingPut(sWideRing[1], offset, tiles[4], tiles[5], tiles[6], tiles[7]);
++        WideRingPut(sWideRing[0], offset, 0, 0, 0, 0);
++        break;
++    case METATILE_LAYER_TYPE_NORMAL:
++        WideRingPut(sWideRing[2], offset, 0x3014, 0x3014, 0x3014, 0x3014);
++        WideRingPut(sWideRing[1], offset, tiles[0], tiles[1], tiles[2], tiles[3]);
++        WideRingPut(sWideRing[0], offset, tiles[4], tiles[5], tiles[6], tiles[7]);
++        break;
++    }
++}
++
++// DrawMetatileAt for the ring: the metatile at map position (x, y), which may
++// lie beyond the backup layout's border (FieldViewMetatileIdAt).
++static void WideRingDrawCell(s32 j, s32 i)
++{
++    const struct MapLayout *mapLayout = gMapHeader.mapLayout;
++    s32 offset = WideRingOffset(j, i);
++    u32 metatileId;
++    u32 layerType;
++    const u16 *metatiles;
++
++    if (offset < 0)
++        return;
++    metatileId = FieldViewMetatileIdAt(gSaveBlock1Ptr->pos.x + j, gSaveBlock1Ptr->pos.y + i);
++    layerType = UNPACK_LAYER_TYPE(GetMetatileAttributesById(metatileId));
++    if (metatileId > NUM_METATILES_TOTAL)
++        metatileId = 0;
++    if (metatileId < NUM_METATILES_IN_PRIMARY)
++    {
++        metatiles = mapLayout->primaryTileset->metatiles;
++    }
++    else
++    {
++        metatiles = mapLayout->secondaryTileset->metatiles;
++        metatileId -= NUM_METATILES_IN_PRIMARY;
++    }
++    WideRingDrawMetatile(layerType, metatiles + metatileId * NUM_TILES_PER_METATILE, offset);
++}
++
++static void WideRingDrawColumns(s32 jFirst, s32 jEnd)
++{
++    s32 i, j;
++
++    for (j = jFirst; j < jEnd; j++)
++        for (i = 0; i < 16; i++)
++            WideRingDrawCell(j, i);
++}
++
++// Marks tile columns of map column pos.x + j undrawn, in every row.
++static void WideRingForgetColumn(s32 j)
++{
++    u32 column = (sWideTileOffsetX + j * 2) & (FIELD_VIEW_MAP_COLUMNS - 1);
++    u32 bg, row;
++
++    for (bg = 0; bg < ARRAY_COUNT(sWideRing); bg++)
++    {
++        for (row = 0; row < FIELD_VIEW_MAP_ROWS; row++)
++        {
++            sWideRing[bg][row * WIDE_ROW_STRIDE + column] = FIELD_VIEW_UNDRAWN;
++            sWideRing[bg][row * WIDE_ROW_STRIDE + column + 1] = FIELD_VIEW_UNDRAWN;
++        }
++    }
++}
++
++// The field's BGs are torn down or set up again: the platform shows no wide
++// view until the next whole view is drawn.
++void HideFieldWideView(void)
++{
++    sWideRingDrawn = FALSE;
++    PlatformFieldViewHide();
++}
++
++static void WideRingReset(void)
++{
++    sWideTileOffsetX = 0;
++    sWideXPixelOffset = 0;
++    HideFieldWideView();
++}
++
++static void WideRingMove(u32 xTiles, u32 xPixels)
++{
++    sWideTileOffsetX = (sWideTileOffsetX + xTiles) % FIELD_VIEW_MAP_COLUMNS;
++    sWideXPixelOffset = (sWideXPixelOffset + xPixels) % (FIELD_VIEW_MAP_COLUMNS * 8);
++}
++
++static void WideRingDrawWhole(void)
++{
++    u32 bg, i;
++    s32 margin = PlatformFieldViewMargin();
++
++    // The columns a step's scroll can bring into a margin of `margin` dots:
++    // one more than the margin covers, for the step's 16 dots.
++    sWideColumns = margin > 0 ? (margin + 15) / 16 + 1 : 0;
++    sWideRingDrawn = FALSE;
++    if (sWideColumns == 0)
++        return;
++    for (bg = 0; bg < ARRAY_COUNT(sWideRing); bg++)
++        for (i = 0; i < WIDE_RING_TILES; i++)
++            sWideRing[bg][i] = FIELD_VIEW_UNDRAWN;
++    WideRingDrawColumns(-sWideColumns, 16 + sWideColumns);
++    sWideRingDrawn = TRUE;
++}
++
++// After a camera step of (x, y) tiles (CameraUpdate; pos already moved):
++// the column or row that came into the ring's view, and on a horizontal step
++// the columns the step's scroll shows in a margin, drawn again as the
++// buffers' slice is. The column that left is forgotten.
++static void WideRingRedrawSlices(int x, int y)
++{
++    s32 j;
++
++    if (!sWideRingDrawn)
++        return;
++    if (x > 0)
++    {
++        WideRingForgetColumn(-sWideColumns - 1);
++        WideRingDrawColumns(14, 16 + sWideColumns);
++    }
++    if (x < 0)
++    {
++        WideRingForgetColumn(16 + sWideColumns);
++        WideRingDrawColumns(-sWideColumns, 1);
++    }
++    if (y != 0)
++    {
++        for (j = -sWideColumns; j < 16 + sWideColumns; j++)
++            WideRingDrawCell(j, y > 0 ? 14 : 0);
++    }
++}
++
++static void WideRingDrawMetatileAt(int x, int y)
++{
++    if (sWideRingDrawn)
++        WideRingDrawCell(x - gSaveBlock1Ptr->pos.x, y - gSaveBlock1Ptr->pos.y);
++}
++
++static void WideRingDrawDoorAt(int x, int y, const u16 *tiles)
++{
++    s32 offset;
++
++    if (!sWideRingDrawn)
++        return;
++    offset = WideRingOffset(x - gSaveBlock1Ptr->pos.x, y - gSaveBlock1Ptr->pos.y);
++    if (offset >= 0)
++        WideRingDrawMetatile(METATILE_LAYER_TYPE_COVERED, tiles, offset);
++}
++
++static void WideRingShow(void)
++{
++    if (!sWideRingDrawn)
++        return;
++    if (PlatformFieldViewCheck())
++        WideRingDrawColumns(-sWideColumns, 16 + sWideColumns);
++    PlatformFieldViewShow(sWideRing[0], sWideRing[1], sWideRing[2],
++                          (sWideXPixelOffset - sFieldCameraOffset.xPixelOffset) & (FIELD_VIEW_MAP_COLUMNS * 8 - 1));
++}
++#endif // PLATFORM_NATIVE
++
+ static void CameraUpdateCallback(struct CameraObject *fieldCamera)
+ {
+     if (fieldCamera->spriteId != 0)
+diff --git a/src/fieldmap.c b/src/fieldmap.c
+index 258947a03..002891c75 100644
+--- a/src/fieldmap.c
++++ b/src/fieldmap.c
+@@ -344,6 +344,61 @@ s32 MapGridGetMetatileIdAt(s32 x, s32 y)
+     return UNPACK_METATILE(block);
+ }
+ 
++#ifdef PLATFORM_NATIVE
++// esmeralda-nx widescreen (docs/WIDESCREEN.md): the metatile the wide view
++// shows at (x, y), up to a few columns beyond the MAP_OFFSET border the
++// backup layout keeps. Inside the layout it is MapGridGetMetatileIdAt's.
++// Beyond it, a connected map that covers (x, y) gives its metatile, as
++// FillConnection would have copied it into a wider border (read with the
++// current map's tilesets, as the copied border is); else the border block.
++u32 FieldViewMetatileIdAt(s32 x, s32 y)
++{
++    const struct MapConnections *connections = gMapHeader.connections;
++    const struct MapConnection *connection;
++    s32 i, mapX, mapY;
++
++    if (AreCoordsWithinMapGridBounds(x, y) || connections == NULL)
++        return MapGridGetMetatileIdAt(x, y);
++    mapX = x - MAP_OFFSET;
++    mapY = y - MAP_OFFSET;
++    connection = connections->connections;
++    for (i = 0; i < connections->count; i++, connection++)
++    {
++        const struct MapHeader *cMap = GetMapHeaderFromConnection(connection);
++        const struct MapLayout *cLayout;
++        s32 cx, cy;
++
++        if (cMap == NULL)
++            continue;
++        cLayout = cMap->mapLayout;
++        switch (connection->direction)
++        {
++        case CONNECTION_WEST:
++            cx = mapX + cLayout->width;
++            cy = mapY - connection->offset;
++            break;
++        case CONNECTION_EAST:
++            cx = mapX - gMapHeader.mapLayout->width;
++            cy = mapY - connection->offset;
++            break;
++        case CONNECTION_NORTH:
++            cx = mapX - connection->offset;
++            cy = mapY + cLayout->height;
++            break;
++        case CONNECTION_SOUTH:
++            cx = mapX - connection->offset;
++            cy = mapY - gMapHeader.mapLayout->height;
++            break;
++        default:
++            continue;
++        }
++        if (cx >= 0 && cx < cLayout->width && cy >= 0 && cy < cLayout->height)
++            return UNPACK_METATILE(cLayout->map[cx + cLayout->width * cy]);
++    }
++    return MapGridGetMetatileIdAt(x, y);
++}
++#endif
++
+ s32 MapGridGetMetatileBehaviorAt(s32 x, s32 y)
+ {
+     return UNPACK_BEHAVIOR(GetMetatileAttributesById(MapGridGetMetatileIdAt(x, y)));
+diff --git a/src/overworld.c b/src/overworld.c
+index 7cec7df8a..b54c3e8c1 100644
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -1400,6 +1400,9 @@ u8 GetCurrentMapBattleScene(void)
+ 
+ static void InitOverworldBgs(void)
+ {
++#ifdef PLATFORM_NATIVE
++    HideFieldWideView();
++#endif
+     InitBgsFromTemplates(0, sOverworldBgTemplates, ARRAY_COUNT(sOverworldBgTemplates));
+     SetBgAttribute(1, BG_ATTR_MOSAIC, 1);
+     SetBgAttribute(2, BG_ATTR_MOSAIC, 1);
+@@ -1415,6 +1418,9 @@ static void InitOverworldBgs(void)
+ 
+ void CleanupOverworldWindowsAndTilemaps(void)
+ {
++#ifdef PLATFORM_NATIVE
++    HideFieldWideView();
++#endif
+     ClearMirageTowerPulseBlendEffect();
+     FreeAllOverworldWindowBuffers();
+     TRY_FREE_AND_SET_NULL(gOverworldTilemapBuffer_Bg3);

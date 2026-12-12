@@ -45,9 +45,12 @@ KEYS@N[:H]` holds keys (`START`, `A+B`) from frame N for H frames, `--dump
 N:PATH` writes palette RAM, VRAM, OAM and I/O after frame N, `--save PATH`
 names the 128 KiB flash save (raw GBA layout, as mGBA writes it),
 `--audio-dump PATH` records the sound as a 65536 Hz WAV, `--mute` silences
-it.
+it, `--trace PATH` logs every frame in which the screen, map, position or
+width changed.
 
-`tools/evidence/p1.sh` regenerates `docs/evidence/p1/`. `tools/oracle/`
+`tools/evidence/p1.sh` regenerates `docs/evidence/p1/`, and
+`tools/evidence/g3.sh` regenerates `docs/evidence/g3/` and checks the
+widescreen frames (`tools/check-margins.py`). `tools/oracle/`
 builds an mGBA frame dumper with the same options; `tools/oracle/README.md`
 says how to compare.
 

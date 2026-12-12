@@ -21,3 +21,4 @@ the item says otherwise.
 
 | # | Change | Predicate moved? | Evidence |
 |---|---|---|---|
+| w2-widescreen | 284x160 frames: field margins from a 64-tile BG ring (patch 0020), field sprites culled 22 dots further out (0021), every other screen pillarboxed; the Slice battle transition's crash fixed (0022) | G3 on the host: 2396/2396 frames' center 240 columns equal `--narrow`, margins equal a full redraw from the map grid with no undrawn cell, 29/29 width changes on a black frame, NPCs in both margins. Not yet checked in Ryujinx (needs the NRO). Cost 0.23 ms per wide frame on the host (PPU +18%) | `tools/evidence/g3.sh`, `docs/evidence/g3/`, `docs/WIDESCREEN.md` |

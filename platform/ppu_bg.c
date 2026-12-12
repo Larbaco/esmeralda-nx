@@ -16,6 +16,11 @@
  * transparent (BGxCNT bit 13). Mosaic repeats the first dot of each block of
  * the screen. Clean room from GBATEK.
  *
+ * esmeralda-nx wide view (ppu.h): a text BG's dot outside the GBA screen
+ * reads the BG's wide map, scrolled by the same BGxHOFS/BGxVOFS plus the
+ * map's bias; without one, and on a rotation/scaling BG, it is transparent.
+ * A mosaic block's first dot decides which map it reads.
+ *
  * VRAM reads go through ppu_bg_vram_byte()/ppu_bg_vram_halfword(), which read
  * 0 beyond the 64 KiB BG area (ppu_internal.h). Arithmetic on the signed
  * reference point stays within int32_t (|X| < 2^27, |PA * 239| < 2^23) and
