@@ -21,3 +21,4 @@ the item says otherwise.
 
 | # | Change | Predicate moved? | Evidence |
 |---|---|---|---|
+| 1 | Saves through the generated converter (patch 0005, `platform/save_seam.c`), RamScript CRC (0010), FAT-safe atomic save file with crash recovery, `--rtc-fixed` | G4 on the Linux host: both real emulator saves continue natively with the CONTINUE box pixel-identical to mGBA; a native in-game save and a native new game continue in mGBA; continue-and-save changes the same bytes as mGBA, also with time-based events at 2027-01-01; a kill mid-flush keeps a whole save. Not yet on the Switch NRO in Ryujinx | `tools/check-saves.sh` (29 checks), `docs/evidence/g4/` |

@@ -38,9 +38,12 @@ build/dev/esmeralda --headless --frames 1200 --press START@600 --screenshot titl
 `--help` lists the options: `--shot N:PATH` writes frame N as PNG, `--press
 KEYS@N[:H]` holds keys (`START`, `A+B`) from frame N for H frames, `--dump
 N:PATH` writes palette RAM, VRAM, OAM and I/O after frame N, `--save PATH`
-names the 128 KiB flash save (raw GBA layout, as mGBA writes it),
-`--audio-dump PATH` records the sound as a 65536 Hz WAV, `--mute` silences
-it.
+names the 128 KiB flash save (raw GBA layout, as mGBA writes it; default
+`$ESMERALDA_SAVE`, else `emerald.sav` beside the executable), `--rtc-fixed
+SECS` starts the cartridge clock at a fixed Unix time that runs with emulated
+time, `--audio-dump PATH` records the sound as a 65536 Hz WAV, `--mute`
+silences it. The clock otherwise follows the host's, plus an offset kept in
+`<save>.rtc`.
 
 `tools/evidence/p1.sh` regenerates `docs/evidence/p1/`. `tools/oracle/`
 builds an mGBA frame dumper with the same options; `tools/oracle/README.md`
@@ -54,5 +57,8 @@ the checked frames (`tools/oracle/README.md`), and plays a new game through
 the naming screen and the truck to Littleroot Town and the player's house
 (`docs/evidence/p1/`). Sound plays through SDL2 (the m4a
 engine and the PSG, uehlbran's C translation and modules); it has not been
-compared with mGBA's yet. Saving is disabled until the save converter lands
-(`patches/0005`, `platform/save_seam.c`).
+compared with mGBA's yet. Saves are the cartridge's flash image: an mGBA
+save continues here and a save written here continues in mGBA
+(`tools/check-saves.sh`, `docs/evidence/g4/`). The file is replaced
+atomically, also on FAT (temporary file, fsync, remove, rename), and a save
+interrupted by a crash is recovered at the next start.
