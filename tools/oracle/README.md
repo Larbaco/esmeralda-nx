@@ -3,7 +3,9 @@
 mGBA running the owner's ROM is the expected output (CLAUDE.md rule 3).
 `build.sh` builds libmgba (static, no frontends) with `COLOR_16_BIT` and
 `mgba_frames`, which takes the native binary's options (`--rom --frames
---shot N:PATH --press KEYS@N[:H]`) and uses mGBA's HLE BIOS.
+--shot N:PATH --press KEYS@N[:H]`) and uses mGBA's HLE BIOS. Run the native
+binary with `--narrow` for these comparisons: its default frames are 284
+wide (`docs/WIDESCREEN.md`).
 
 `match_frames.py NATIVE_DIR MGBA_DIR` finds, for each native frame, the mGBA
 frame that matches it best and how many pixels differ.

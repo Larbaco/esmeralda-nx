@@ -77,11 +77,11 @@ enum replay_status {
  * -1 with the first error (line and reason) on stderr. */
 int replay_open(const char *script_path, const char *out_dir);
 
-/* Call after every frame with its number and picture, or NULL when the
- * frame was run without drawing it (frame_skip_next_picture). Sets *keys to
- * what the game reads in the next frame. A screenshot on a frame without a
- * picture fails the run. */
-enum replay_status replay_frame(uint32_t frame, const uint16_t *pixels, uint16_t *keys);
+/* Call after every frame with its number, its picture and the picture's
+ * width, or NULL when the frame was run without drawing it
+ * (frame_skip_next_picture). Sets *keys to what the game reads in the next
+ * frame. A screenshot on a frame without a picture fails the run. */
+enum replay_status replay_frame(uint32_t frame, const uint16_t *pixels, unsigned width, uint16_t *keys);
 
 /* After replay_frame: whether the next frame's picture may be needed, for a
  * screenshot. A headless run draws only those frames. */

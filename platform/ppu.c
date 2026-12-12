@@ -30,8 +30,14 @@
  * latches anew every VBlank, so this can differ only within a frame in which
  * BG2 is switched on or forced blank ends mid-frame.
  *
+ * THE WIDE VIEW (ppu.h; an esmeralda-nx extension). Line 0 decides whether
+ * the frame is wide, from the wide maps the game showed and the registers
+ * then; a wide frame draws PPU_VIEW_WIDTH dots through the same layer,
+ * window and blend steps, a narrow one the GBA's 240 between black bars.
+ *
  * State: the module's only state is `ppu` below (whether it is initialised,
- * and the two reference points). Every line buffer is on the stack.
+ * the two reference points, and the wide view). Every line buffer is on the
+ * stack.
  */
 #include "ppu.h"
 #include "ppu_internal.h"
@@ -69,9 +75,23 @@ enum bg_mode { MODE_0 = 0, MODE_1 = 1 }; /* the modes drawn; 2-7 are not */
 #define FORCED_BLANK_COLOUR PPU_COLOUR_MASK
 #define UNSUPPORTED_MODE_COLOUR 0x0000u
 
+/* BGxCNT bits 8-12 (screen base) and 14-15 (size): which map a BG shows. */
+#define BGCNT_MAP_BITS 0xDF00u
+/* The bars beside a narrow frame's 240 dots. */
+#define PILLARBOX_COLOUR 0x0000u
+
 static struct {
     bool initialized;
     struct ppu_affine_reference reference[PPU_AFFINE_BG_COUNT]; /* BG2, BG3 */
+    /* The wide view. */
+    bool widescreen;
+    bool debug;
+    bool shown;                         /* wide maps shown and not hidden since */
+    bool has_map[PPU_BG_COUNT];
+    uint16_t map_bgcnt[PPU_BG_COUNT];   /* BGxCNT & BGCNT_MAP_BITS when shown */
+    uint16_t hofs_bias;
+    uint16_t maps[PPU_BG_COUNT][PPU_WIDE_MAP_ROWS * PPU_WIDE_MAP_COLUMNS];
+    struct ppu_view frame_view;         /* this frame's, latched at line 0 */
 } ppu;
 
 /* ---- the registers ---- */
@@ -114,12 +134,12 @@ static void read_regs(struct ppu_regs *regs)
 /* ---- the layers of a line ---- */
 
 struct line_layers {
-    uint16_t bg_dots[PPU_BG_COUNT][PPU_SCREEN_WIDTH];
+    uint16_t bg_dots[PPU_BG_COUNT][PPU_LINE_MAX];
     unsigned bg_priority[PPU_BG_COUNT];
     unsigned order[PPU_BG_COUNT]; /* the drawn BGs, front to back */
     unsigned bg_count;
     struct ppu_obj_line obj;
-    uint8_t window[PPU_SCREEN_WIDTH];
+    uint8_t window[PPU_LINE_MAX];
 };
 
 /* GBATEK "LCD I/O Display Control", the mode table: mode 0 has four text
@@ -131,24 +151,25 @@ static bool bg_in_mode(unsigned bg, enum bg_mode mode)
     return mode == MODE_0 || bg < MODE_1_BG_COUNT;
 }
 
-static void draw_bg(const struct ppu_regs *regs, enum bg_mode mode, unsigned bg, uint16_t line,
-                    uint16_t dots[PPU_SCREEN_WIDTH])
+static void draw_bg(const struct ppu_regs *regs, const struct ppu_view *view, enum bg_mode mode, unsigned bg,
+                    uint16_t line, uint16_t dots[PPU_LINE_MAX])
 {
     if (mode == MODE_1 && bg >= PPU_AFFINE_BG_FIRST)
-        ppu_bg_render_affine(regs, bg, &ppu.reference[bg - PPU_AFFINE_BG_FIRST], line, dots);
+        ppu_bg_render_affine(regs, view, bg, &ppu.reference[bg - PPU_AFFINE_BG_FIRST], line, dots);
     else
-        ppu_bg_render_text(regs, bg, line, dots);
+        ppu_bg_render_text(regs, view, bg, line, dots);
 }
 
 /* Draws the enabled BGs and lists them front to back: by priority, then by
  * BG number (the insertion keeps equal priorities in BG order). */
-static void draw_bgs(const struct ppu_regs *regs, enum bg_mode mode, uint16_t line, struct line_layers *layers)
+static void draw_bgs(const struct ppu_regs *regs, const struct ppu_view *view, enum bg_mode mode, uint16_t line,
+                     struct line_layers *layers)
 {
     layers->bg_count = 0;
     for (unsigned bg = 0; bg < PPU_BG_COUNT; bg++) {
         if (!(regs->dispcnt & (PPU_DISPCNT_BG0_ON << bg)) || !bg_in_mode(bg, mode))
             continue;
-        draw_bg(regs, mode, bg, line, layers->bg_dots[bg]);
+        draw_bg(regs, view, mode, bg, line, layers->bg_dots[bg]);
         const unsigned priority = regs->bgcnt[bg] & PPU_PRIORITY_MASK;
         layers->bg_priority[bg] = priority;
         unsigned slot = layers->bg_count++;
@@ -203,36 +224,84 @@ static struct ppu_pixel_targets dot_targets(const struct line_layers *layers, un
     };
 }
 
-static void fill(uint16_t out[PPU_SCREEN_WIDTH], uint16_t colour)
+static void fill(uint16_t *out, unsigned count, uint16_t colour)
 {
-    for (unsigned x = 0; x < PPU_SCREEN_WIDTH; x++)
+    for (unsigned x = 0; x < count; x++)
         out[x] = colour;
 }
 
-static int draw_line(const struct ppu_regs *regs, uint16_t line, uint16_t out[PPU_SCREEN_WIDTH])
+static int draw_line(const struct ppu_regs *regs, const struct ppu_view *view, uint16_t line,
+                     uint16_t out[PPU_LINE_MAX])
 {
     if (regs->dispcnt & PPU_DISPCNT_FORCED_BLANK) {
-        fill(out, FORCED_BLANK_COLOUR);
+        fill(out, view->count, FORCED_BLANK_COLOUR);
         return PPU_OK;
     }
     const unsigned mode = regs->dispcnt & PPU_DISPCNT_MODE_MASK;
     if (mode != MODE_0 && mode != MODE_1) {
-        fill(out, UNSUPPORTED_MODE_COLOUR);
+        fill(out, view->count, UNSUPPORTED_MODE_COLOUR);
         return PPU_ERR_UNSUPPORTED_MODE;
     }
     struct line_layers layers;
-    draw_bgs(regs, (enum bg_mode)mode, line, &layers);
+    draw_bgs(regs, view, (enum bg_mode)mode, line, &layers);
     if (regs->dispcnt & PPU_DISPCNT_OBJ_ON)
-        ppu_obj_render_line(regs, line, &layers.obj);
+        ppu_obj_render_line(regs, view, line, &layers.obj);
     else
         ppu_obj_clear_line(&layers.obj);
-    ppu_window_render_line(regs, line, &layers.obj, layers.window);
+    ppu_window_render_line(regs, view, line, &layers.obj, layers.window);
     const uint16_t backdrop = ppu_palette_colour(PPU_BACKDROP_COLOUR_INDEX);
-    for (unsigned x = 0; x < PPU_SCREEN_WIDTH; x++) {
+    for (unsigned x = 0; x < view->count; x++) {
         const struct ppu_pixel_targets targets = dot_targets(&layers, x, backdrop);
         out[x] = ppu_blend_pixel(regs, &targets, (layers.window[x] & PPU_WINDOW_EFFECTS_ENABLE) != 0);
     }
     return PPU_OK;
+}
+
+/* ---- the wide view ---- */
+
+static const struct ppu_view gba_view = {
+    .x0 = 0,
+    .count = PPU_SCREEN_WIDTH,
+    .obj_x_first_negative = PPU_OBJ_X_FIRST_NEGATIVE,
+};
+
+/* The view of the frame line 0 starts: wide if the game's wide maps are
+ * shown, the BG mode is 0 (the field's) and a mapped BG still shows the map
+ * it showed then. */
+static struct ppu_view frame_view(const struct ppu_regs *regs)
+{
+    struct ppu_view view = gba_view;
+    if (!ppu.widescreen || !ppu.shown || (regs->dispcnt & PPU_DISPCNT_MODE_MASK) != MODE_0)
+        return view;
+    bool any = false;
+    for (unsigned bg = 0; bg < PPU_BG_COUNT; bg++) {
+        if (ppu.has_map[bg] && (regs->bgcnt[bg] & BGCNT_MAP_BITS) == ppu.map_bgcnt[bg]) {
+            view.wide_map[bg] = ppu.maps[bg];
+            any = true;
+        }
+    }
+    if (!any)
+        return gba_view;
+    view.x0 = -PPU_VIEW_MARGIN;
+    view.count = PPU_VIEW_WIDTH;
+    view.obj_x_first_negative = PPU_OBJ_X_FIRST_NEGATIVE_WIDE;
+    view.wide_hofs_bias = ppu.hofs_bias;
+    view.wide_debug = ppu.debug;
+    return view;
+}
+
+/* A line of the frame's view, into out[ppu_line_width()]: a narrow view
+ * between the pillarbox bars when the line is wider. */
+static int render_view_line(const struct ppu_regs *regs, uint16_t line, uint16_t *out)
+{
+    const struct ppu_view *view = &ppu.frame_view;
+    const unsigned width = ppu_line_width();
+    if (view->count == width)
+        return draw_line(regs, view, line, out);
+    const unsigned bar = (width - view->count) / 2;
+    fill(out, bar, PILLARBOX_COLOUR);
+    fill(out + bar + view->count, width - bar - view->count, PILLARBOX_COLOUR);
+    return draw_line(regs, view, line, out + bar);
 }
 
 /* ---- the interface ---- */
@@ -240,6 +309,8 @@ static int draw_line(const struct ppu_regs *regs, uint16_t line, uint16_t out[PP
 int ppu_init(void)
 {
     ppu.initialized = true;
+    ppu.frame_view = gba_view;
+    ppu_wide_hide();
     ppu_latch_vblank();
     return PPU_OK;
 }
@@ -269,10 +340,50 @@ int ppu_render_line(uint16_t line, uint16_t *out)
     read_regs(&regs);
     for (unsigned i = 0; i < PPU_AFFINE_BG_COUNT; i++)
         ppu_affine_reference_pick_up_writes(&ppu.reference[i], &regs.affine[i]);
-    const int status = draw_line(&regs, line, out);
+    if (line == 0)
+        ppu.frame_view = frame_view(&regs);
+    const int status = render_view_line(&regs, line, out);
     /* GBATEK: the internal registers "are then incremented by dmx and dmy
      * after each scanline". */
     for (unsigned i = 0; i < PPU_AFFINE_BG_COUNT; i++)
         ppu_affine_reference_step(&ppu.reference[i], &regs.affine[i]);
     return status;
+}
+
+void ppu_set_widescreen(bool on)
+{
+    ppu.widescreen = on;
+}
+
+unsigned ppu_line_width(void)
+{
+    return ppu.widescreen ? PPU_VIEW_WIDTH : PPU_SCREEN_WIDTH;
+}
+
+void ppu_wide_show(const uint16_t *const maps[PPU_BG_LAYERS], uint16_t hofs_bias)
+{
+    for (unsigned bg = 0; bg < PPU_BG_COUNT; bg++) {
+        ppu.has_map[bg] = maps[bg] != NULL;
+        if (!ppu.has_map[bg])
+            continue;
+        memcpy(ppu.maps[bg], maps[bg], sizeof ppu.maps[bg]);
+        ppu.map_bgcnt[bg] = ppu_io_halfword(REG_BG0CNT + bg * REG_BGCNT_STRIDE) & BGCNT_MAP_BITS;
+    }
+    ppu.hofs_bias = hofs_bias;
+    ppu.shown = true;
+}
+
+void ppu_wide_hide(void)
+{
+    ppu.shown = false;
+}
+
+bool ppu_frame_is_wide(void)
+{
+    return ppu.frame_view.count == PPU_VIEW_WIDTH;
+}
+
+void ppu_set_wide_debug(bool on)
+{
+    ppu.debug = on;
 }

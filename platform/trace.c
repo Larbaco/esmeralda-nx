@@ -1,0 +1,65 @@
+/*
+ * trace.c: --trace PATH, a line for every frame in which what the game is
+ * doing changed: the main callback (by name, replay_symbols.h), the map, the player's map position, whether field controls
+ * are locked, and whether the frame was wide (ppu.h). For writing scripted
+ * runs (tools/evidence/g3.sh) and checking them, without screenshots.
+ */
+#include <stdio.h>
+#include <string.h>
+
+#include "global.h"
+#include "main.h"
+#include "script.h"
+
+#include "ppu.h"
+#include "replay_symbols.h"
+#include "trace.h"
+
+static struct {
+    FILE *out;
+    char last[160];
+} trace;
+
+int trace_open(const char *path)
+{
+    trace.out = fopen(path, "w");
+    if (trace.out == NULL) {
+        (void)fprintf(stderr, "esmeralda: cannot write the trace %s\n", path);
+        return -1;
+    }
+    /* A line at a time, so a run the watchdog or a crash ends keeps it. */
+    (void)setvbuf(trace.out, NULL, _IOLBF, 0);
+    (void)fputs("# frame callback2 map(group.num) x y locked wide\n", trace.out);
+    return 0;
+}
+
+void trace_close(void)
+{
+    if (trace.out != NULL)
+        (void)fclose(trace.out);
+    trace.out = NULL;
+}
+
+void trace_frame(uint32_t frame)
+{
+    char line[sizeof trace.last];
+
+    if (trace.out == NULL)
+        return;
+    const char *callback = "-";
+    if (gMain.callback2 != NULL) {
+        callback = replay_symbol_name((const void *)gMain.callback2);
+        if (callback == NULL)
+            callback = "?";
+    }
+    if (gSaveBlock1Ptr == NULL) /* before the save blocks are placed */
+        (void)snprintf(line, sizeof line, "%s - - - - %d", callback, ppu_frame_is_wide());
+    else
+        (void)snprintf(line, sizeof line, "%s %u.%u %d %d %d %d", callback, gSaveBlock1Ptr->location.mapGroup,
+                       gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y,
+                       ArePlayerFieldControlsLocked(), ppu_frame_is_wide());
+    if (strcmp(line, trace.last) == 0)
+        return;
+    (void)strcpy(trace.last, line);
+    (void)fprintf(trace.out, "%u %s\n", frame, line);
+}

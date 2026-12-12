@@ -62,7 +62,8 @@ check() { # check NAME CONDITION-COMMAND...
   if "$@"; then pass "$name"; else fail "$name"; fi
 }
 
-native() { "$BUILD/esmeralda" --headless --rtc-fixed "${RTC:-$EPOCH}" "$@" >/dev/null; }
+# --narrow: the comparisons are pixel for pixel against mGBA's 240x160.
+native() { "$BUILD/esmeralda" --headless --narrow --rtc-fixed "${RTC:-$EPOCH}" "$@" >/dev/null; }
 facts() { python3 -I "$FACTS" "$1"; }
 fact() { python3 -I "$FACTS" "$1" --json | python3 -Ic "import json,sys; print(json.load(sys.stdin)['$2'])"; }
 
@@ -265,7 +266,7 @@ check "e: ESMERALDA_SAVE names the save ($box px differ from --save)" test "$box
 mkdir "$WORK/beside"
 cp "$BUILD/esmeralda" "$WORK/beside/"
 cp "$src" "$WORK/beside/emerald.sav"
-(cd "$ROOT" && "$WORK/beside/esmeralda" --headless --rtc-fixed "$EPOCH" --frames 1250 "${CONTINUE[@]}" \
+(cd "$ROOT" && "$WORK/beside/esmeralda" --headless --narrow --rtc-fixed "$EPOCH" --frames 1250 "${CONTINUE[@]}" \
   --shot "1250:$WORK/e-beside.png" >/dev/null)
 box=$(diff_px "$WORK/e-beside.png" "$WORK/teros-n-cont.png" "${CONTINUE_BOX[@]}")
 check "e: emerald.sav beside the executable is the default ($box px differ)" test "$box" -eq 0

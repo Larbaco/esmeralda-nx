@@ -5,8 +5,9 @@
 
 #include "video.h"
 
-int video_init(void)
+int video_init(unsigned width)
 {
+    (void)width;
     (void)fprintf(stderr, "video: built without SDL2; run with --headless\n");
     return -1;
 }

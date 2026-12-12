@@ -42,31 +42,6 @@ static bool warp_at(int x, int y);
 extern bool8 (*const gOppositeDirectionBlockedMetatileFuncs[])(u8);
 extern bool8 (*const gDirectionBlockedMetatileFuncs[])(u8);
 
-/* The address of a function or variable by name: "Func" when one source
- * defines it, "file.c:Func" otherwise (replay_symbols.h). NULL when no row
- * or more than one matches. */
-static const void *symbol_find(const char *name)
-{
-    const char *colon = strchr(name, ':');
-    const void *found = NULL;
-    unsigned matches = 0;
-
-    for (unsigned i = 0; i < replay_symbol_count; i++) {
-        const struct replay_symbol *s = &replay_symbols[i];
-        if (colon != NULL) {
-            if (strcmp(s->name, colon + 1) != 0 || strncmp(s->file, name, (size_t)(colon - name)) != 0
-                || s->file[colon - name] != '\0')
-                continue;
-        } else if (strcmp(s->name, name) != 0) {
-            continue;
-        }
-        if (found != s->address)
-            matches++;
-        found = s->address;
-    }
-    return matches == 1 ? found : NULL;
-}
-
 /* Static functions rg_auto tells states apart by. */
 static struct {
     const void *choose_action;  /* battle_controller_player.c */
@@ -85,13 +60,13 @@ static struct {
 
 int rg_init(void)
 {
-    code.choose_action = symbol_find("battle_controller_player.c:HandleInputChooseAction");
-    code.choose_move = symbol_find("battle_controller_player.c:HandleInputChooseMove");
-    code.evolution_cb2 = symbol_find("evolution_scene.c:CB2_EvolutionSceneUpdate");
-    code.evolution_task = symbol_find("evolution_scene.c:Task_EvolutionScene");
+    code.choose_action = replay_symbol_find("battle_controller_player.c:HandleInputChooseAction");
+    code.choose_move = replay_symbol_find("battle_controller_player.c:HandleInputChooseMove");
+    code.evolution_cb2 = replay_symbol_find("evolution_scene.c:CB2_EvolutionSceneUpdate");
+    code.evolution_task = replay_symbol_find("evolution_scene.c:Task_EvolutionScene");
     if (code.choose_action == NULL || code.choose_move == NULL || code.evolution_cb2 == NULL
         || code.evolution_task == NULL) {
-        (void)fprintf(stderr, "replay: the battle and evolution functions are not in the symbol table (replay_symbols.h)\n");
+        (void)fprintf(stderr, "replay: the battle and evolution functions are not in the symbol table\n");
         return -1;
     }
     return 0;
@@ -355,7 +330,7 @@ int rg_parse_value(const char *text, enum rg_kind kind, long *out)
     char *end;
 
     if (kind == RG_CODE) {
-        const void *address = symbol_find(text);
+        const void *address = replay_symbol_find(text);
         *out = (long)(uintptr_t)address;
         return address != NULL ? 0 : -1;
     }

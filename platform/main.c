@@ -24,6 +24,7 @@
 
 #include "bios.h"
 #include "dma.h"
+#include "field_view_host.h"
 #include "flash.h"
 #include "frame.h"
 #include "gba_memmap.h"
@@ -35,6 +36,7 @@
 #include "rtc.h"
 #include "sha1.h"
 #include "timer.h"
+#include "trace.h"
 #include "transfer_bounds.h"
 #include "video.h"
 #if defined(__SWITCH__)
@@ -55,8 +57,8 @@ extern void AgbMain(void);
 extern void (*gIntrTable[])(void);
 #define INTR_COUNT 14
 
-#define MAX_SHOTS 64
-#define MAX_PRESSES 256
+#define MAX_SHOTS 8192
+#define MAX_PRESSES 4096
 #define DEFAULT_HOLD 6
 
 struct shot {
@@ -86,10 +88,14 @@ static struct {
     const char *audio_dump_path;
     const char *replay_path;
     const char *replay_out;
+    const char *trace_path;
     bool mute;
     uint32_t frames;
     bool headless;
     bool uncapped;
+    bool narrow;
+    bool wide_debug;
+    bool wide_check;
     struct shot shots[MAX_SHOTS];
     unsigned shot_count;
     struct dump dumps[MAX_SHOTS];
@@ -125,10 +131,16 @@ static void usage(FILE *out)
                   "  --replay-out DIR    the replay's log, screenshots and save (default: replay-out; on the\n"
                   "                      Switch, replay/ in the run's log folder)\n"
                   "  --replay-facts      list the game facts a replay can wait on\n"
+                  "  --trace PATH        a line per frame in which the screen, map, position or width changed\n"
                   "  --mute              no sound output\n"
                   "  --headless          no window, no pacing, no sound output; the PPU draws only the\n"
                   "                      frames a screenshot reads\n"
-                  "  --uncapped          no frame pacing in a window\n",
+                  "  --uncapped          no frame pacing in a window\n"
+                  "  --narrow            240x160 frames, as the GBA (default: 284x160, the field\n"
+                  "                      widescreen and the other screens pillarboxed)\n"
+                  "  --wide-debug        undrawn cells of the field's wide margins show magenta\n"
+                  "  --wide-check        the field redraws its whole wide view every frame (the\n"
+                  "                      reference for tools/check-margins.py)\n",
                   DEFAULT_HOLD);
 }
 
@@ -241,6 +253,18 @@ static int parse_options(int argc, char **argv)
             options.uncapped = true;
             continue;
         }
+        if (strcmp(arg, "--narrow") == 0) {
+            options.narrow = true;
+            continue;
+        }
+        if (strcmp(arg, "--wide-debug") == 0) {
+            options.wide_debug = true;
+            continue;
+        }
+        if (strcmp(arg, "--wide-check") == 0) {
+            options.wide_check = true;
+            continue;
+        }
         if (strcmp(arg, "--help") == 0) {
             usage(stdout);
             exit(0);
@@ -272,6 +296,8 @@ static int parse_options(int argc, char **argv)
             options.replay_path = value;
         else if (strcmp(arg, "--replay-out") == 0)
             options.replay_out = value;
+        else if (strcmp(arg, "--trace") == 0)
+            options.trace_path = value;
         else if (strcmp(arg, "--frames") == 0)
             ok = parse_u32(value, &options.frames);
         else if (strcmp(arg, "--shot") == 0)
@@ -359,10 +385,9 @@ static uint16_t scripted_keys(uint32_t frame)
     return keys;
 }
 
-/* Headless runs draw only the pictures something reads: a --shot, the
- * --screenshot at --frames, a replay's screenshot. The other frames run
+/* The pictures something reads: a --shot, the --screenshot at --frames, a
+ * replay's screenshot. Headless runs draw only those; the other frames run
  * without the PPU drawing (frame_skip_next_picture). */
-static bool picture_skipped; /* this frame's */
 static uint32_t pictures_drawn;
 
 static bool picture_wanted(uint32_t next)
@@ -384,15 +409,16 @@ static void stop(int status)
 
 /* After each frame (frame.h). The keys written now are what the game's
  * next ReadKeys sees, so a press listed for frame N is read in frame N+1. */
-static bool host_frame(uint32_t frame, const uint16_t *pixels)
+static bool host_frame(uint32_t frame, const uint16_t *pixels, unsigned width)
 {
     uint16_t keys = scripted_keys(frame);
 
     watchdog_kick();
-    pictures_drawn += !picture_skipped;
+    pictures_drawn += pixels != NULL;
+    trace_frame(frame);
     for (unsigned i = 0; i < options.shot_count; i++) {
         if (options.shots[i].frame == frame
-            && png_write_bgr555(options.shots[i].path, pixels, FRAME_WIDTH, FRAME_HEIGHT) != 0)
+            && png_write_bgr555(options.shots[i].path, pixels, width, FRAME_HEIGHT) != 0)
             stop(1);
     }
     for (unsigned i = 0; i < options.dump_count; i++) {
@@ -409,7 +435,7 @@ static bool host_frame(uint32_t frame, const uint16_t *pixels)
     }
     if (options.replay_path != NULL) {
         uint16_t replay_keys;
-        switch (replay_frame(frame, picture_skipped ? NULL : pixels, &replay_keys)) {
+        switch (replay_frame(frame, pixels, width, &replay_keys)) {
         case REPLAY_RUNNING:
             keys |= replay_keys;
             break;
@@ -422,15 +448,16 @@ static bool host_frame(uint32_t frame, const uint16_t *pixels)
         }
     }
     input_write_keyinput(keys);
-    if (options.headless) {
-        picture_skipped = !picture_wanted(frame + 1);
-        frame_skip_next_picture(picture_skipped);
-    }
+    /* A window's host may skip pictures too (fast-forward); one that is read
+     * is drawn. */
+    bool wanted = picture_wanted(frame + 1);
+    if (options.headless || wanted)
+        frame_skip_next_picture(!wanted);
     if (flash_flush() != 0)
         stop(1);
     if (options.frames != 0 && frame >= options.frames) {
         if (options.screenshot_path != NULL
-            && png_write_bgr555(options.screenshot_path, pixels, FRAME_WIDTH, FRAME_HEIGHT) != 0)
+            && png_write_bgr555(options.screenshot_path, pixels, width, FRAME_HEIGHT) != 0)
             stop(1);
         stop(0);
     }
@@ -514,6 +541,8 @@ static int start_machine(void)
     }
     if (frame_init(host_frame, !options.headless && !options.mute, options.audio_dump_path) != 0)
         return -1;
+    if (options.trace_path != NULL && trace_open(options.trace_path) != 0)
+        return -1;
     frame_power_on();
     return 0;
 }
@@ -543,7 +572,10 @@ int main(int argc, char **argv)
         return fail(2, "No Pokemon Emerald (USA) ROM at " DEFAULT_ROM ".");
     if (options.replay_path != NULL && start_replay() != 0)
         return fail(2, "The replay script failed to load.");
-    if (!options.headless && video_init() != 0)
+    ppu_set_widescreen(!options.narrow);
+    ppu_set_wide_debug(options.wide_debug);
+    field_view_set_check(options.wide_check);
+    if (!options.headless && video_init(ppu_line_width()) != 0)
         return 1;
     if (start_machine() != 0)
         return fail(1, "A hardware module failed to start.");
@@ -553,6 +585,7 @@ int main(int argc, char **argv)
 #endif
     watchdog_kick();
     if (setjmp(exit_target) != 0) {
+        trace_close();
         (void)flash_flush();
         if (options.replay_path != NULL) {
             report_replay_speed();
