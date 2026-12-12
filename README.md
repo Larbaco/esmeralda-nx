@@ -38,7 +38,9 @@ build/dev/esmeralda --headless --frames 1200 --press START@600 --screenshot titl
 `--help` lists the options: `--shot N:PATH` writes frame N as PNG, `--press
 KEYS@N[:H]` holds keys (`START`, `A+B`) from frame N for H frames, `--dump
 N:PATH` writes palette RAM, VRAM, OAM and I/O after frame N, `--save PATH`
-names the 128 KiB flash save (raw GBA layout, as mGBA writes it).
+names the 128 KiB flash save (raw GBA layout, as mGBA writes it),
+`--audio-dump PATH` records the sound as a 65536 Hz WAV, `--mute` silences
+it.
 
 `tools/evidence/p1.sh` regenerates `docs/evidence/p1/`. `tools/oracle/`
 builds an mGBA frame dumper with the same options; `tools/oracle/README.md`
@@ -50,6 +52,7 @@ Boots through the copyright screen, the intro and the title screen to the
 main menu and Professor Birch's new-game speech, pixel-identical to mGBA on
 the checked frames (`tools/oracle/README.md`), and plays a new game through
 the naming screen and the truck to Littleroot Town and the player's house
-(`docs/evidence/p1/`). Saving is disabled until the
-save converter lands (`patches/0005`, `platform/save_seam.c`); there is no
-sound output yet.
+(`docs/evidence/p1/`). Sound plays through SDL2 (the m4a
+engine and the PSG, uehlbran's C translation and modules); it has not been
+compared with mGBA's yet. Saving is disabled until the save converter lands
+(`patches/0005`, `platform/save_seam.c`).

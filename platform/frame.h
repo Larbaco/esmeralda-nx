@@ -24,7 +24,16 @@
  * end the run. */
 typedef bool (*frame_host_hook)(uint32_t frame, const uint16_t *pixels);
 
-void frame_init(frame_host_hook host);
+/* GBATEK SOUNDBIAS mode 1: the sound unit samples at 65536 Hz. */
+#define FRAME_AUDIO_RATE_HZ 65536u
+
+/* Starts the frame loop. audio_to_device: play the sound (else it is mixed
+ * and dropped, or only recorded); audio_dump_path: also write it as a WAV
+ * file, or NULL. 0, or -1 if the sound could not start. */
+int frame_init(frame_host_hook host, bool audio_to_device, const char *audio_dump_path);
+
+/* Ends the WAV recording and the audio output. */
+void frame_shutdown(void);
 
 /* What the hardware shows before the game's first instruction: VCOUNT in
  * V-Blank, no keys held. */

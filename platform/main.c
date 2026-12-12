@@ -72,6 +72,8 @@ static struct {
     const char *rom_path;
     const char *save_path;
     const char *screenshot_path;
+    const char *audio_dump_path;
+    bool mute;
     uint32_t frames;
     bool headless;
     bool uncapped;
@@ -101,7 +103,9 @@ static void usage(FILE *out)
                   "  --shot N:PATH       write frame N as PNG (repeatable)\n"
                   "  --dump N:PATH       after frame N, write palette RAM, VRAM, OAM and I/O raw (repeatable)\n"
                   "  --press KEYS@N[:H]  hold KEYS (e.g. START, A+B) from frame N for H frames (default %d)\n"
-                  "  --headless          no window, no pacing\n"
+                  "  --audio-dump PATH   record the sound as a 65536 Hz stereo WAV\n"
+                  "  --mute              no sound output\n"
+                  "  --headless          no window, no pacing, no sound output\n"
                   "  --uncapped          no frame pacing in a window\n",
                   DEFAULT_HOLD);
 }
@@ -203,6 +207,10 @@ static int parse_options(int argc, char **argv)
             options.headless = true;
             continue;
         }
+        if (strcmp(arg, "--mute") == 0) {
+            options.mute = true;
+            continue;
+        }
         if (strcmp(arg, "--uncapped") == 0) {
             options.uncapped = true;
             continue;
@@ -222,6 +230,8 @@ static int parse_options(int argc, char **argv)
             options.save_path = value;
         else if (strcmp(arg, "--screenshot") == 0)
             options.screenshot_path = value;
+        else if (strcmp(arg, "--audio-dump") == 0)
+            options.audio_dump_path = value;
         else if (strcmp(arg, "--frames") == 0)
             ok = parse_u32(value, &options.frames);
         else if (strcmp(arg, "--shot") == 0)
@@ -370,7 +380,8 @@ static int start_machine(void)
         (void)fprintf(stderr, "esmeralda: the real-time clock failed to start\n");
         return -1;
     }
-    frame_init(host_frame);
+    if (frame_init(host_frame, !options.headless && !options.mute, options.audio_dump_path) != 0)
+        return -1;
     frame_power_on();
     return 0;
 }
@@ -389,6 +400,7 @@ int main(int argc, char **argv)
     watchdog_kick();
     if (setjmp(exit_target) != 0) {
         (void)flash_flush();
+        frame_shutdown();
         video_shutdown();
         return exit_status;
     }

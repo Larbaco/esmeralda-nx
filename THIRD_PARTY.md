@@ -20,6 +20,10 @@ Copied unchanged (`platform/`): `bios.h`, `bios_internal.h`,
 `ppu_blend.c`, `transfer_bounds.h`, `rtc.c`, `rtc.h`, `rtc_calendar.c`,
 `rtc_calendar.h`, `rtc_offset_store.c`, `rtc_offset_store.h`,
 `gcn_multiboot.c`, `game_hooks.h` (unused header kept with the set),
+`m4a_output.c` (one include changed to quotes), `m4a_output.h`, `psg.c`,
+`psg.h`, `psg_internal.h`, `psg_channel.c`, `psg_square.c`, `psg_wave.c`,
+`psg_noise.c`, `sound_grid.c`, `sound_grid.h`, `sound_mix.c`, `sound_mix.h`,
+`audio.c`, `audio.h`, `audio_dump.c`, `audio_dump.h`,
 `m4a/m4a_clear64.c`, `m4a/m4a_engine.h`, `m4a/m4a_layout.h`,
 `m4a/m4a_mixer.c`, `m4a/m4a_render.c`, `m4a/m4a_render.h`,
 `m4a/m4a_sequencer.c`, `m4a/README.md`.
@@ -31,7 +35,7 @@ Copied and adapted (the file header says what changed): `bios_control.c`,
 `tools/asm/check_support.py`.
 
 Written for esmeralda-nx to the interface of an uehlbran module:
-`transfer_bounds.c`, `host_file.h`, `host_file.c`.
+`transfer_bounds.c`, `host_file.h`, `host_file.c`, `audio_none.c`.
 
 `m4a/` translates pret's `src/m4a_1.s` (game code); uehlbran's grant covers
 only their expression of it.

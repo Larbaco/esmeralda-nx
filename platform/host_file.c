@@ -85,3 +85,13 @@ int host_file_local_time(int64_t seconds, struct tm *out)
 
     return localtime_r(&t, out) != NULL ? 0 : -1;
 }
+
+int host_file_seek(int descriptor, uint64_t offset)
+{
+    return lseek(descriptor, (off_t)offset, SEEK_SET) == (off_t)offset ? 0 : -1;
+}
+
+int host_file_close(int descriptor)
+{
+    return close(descriptor) == 0 ? 0 : -1;
+}

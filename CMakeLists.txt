@@ -130,12 +130,12 @@ find_package(SDL2 CONFIG QUIET)
 find_package(ZLIB REQUIRED)
 
 file(GLOB PLATFORM_SOURCES "${CMAKE_SOURCE_DIR}/platform/*.c" "${CMAKE_SOURCE_DIR}/platform/m4a/*.c")
-list(FILTER PLATFORM_SOURCES EXCLUDE REGEX "/video_(sdl|none)\\.c$")
+list(FILTER PLATFORM_SOURCES EXCLUDE REGEX "/(video_sdl|video_none|audio|audio_none)\\.c$")
 if(SDL2_FOUND)
-  list(APPEND PLATFORM_SOURCES "${CMAKE_SOURCE_DIR}/platform/video_sdl.c")
+  list(APPEND PLATFORM_SOURCES "${CMAKE_SOURCE_DIR}/platform/video_sdl.c" "${CMAKE_SOURCE_DIR}/platform/audio.c")
 else()
-  message(STATUS "SDL2 not found: windowless build (--headless only)")
-  list(APPEND PLATFORM_SOURCES "${CMAKE_SOURCE_DIR}/platform/video_none.c")
+  message(STATUS "SDL2 not found: windowless, silent build (--headless only)")
+  list(APPEND PLATFORM_SOURCES "${CMAKE_SOURCE_DIR}/platform/video_none.c" "${CMAKE_SOURCE_DIR}/platform/audio_none.c")
 endif()
 
 # pret's flash driver and RTC talk to cartridge hardware; platform/flash.c

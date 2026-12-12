@@ -3,7 +3,7 @@
  *
  * esmeralda-nx's POSIX version of the interface of uehlbran's
  * platform/host_file.h (MIT; THIRD_PARTY.md), cut to what rtc.c and
- * rtc_offset_store.c call. Also used by the save file (save_file.c).
+ * rtc_offset_store.c and audio_dump.c call. Also used by flash.c.
  */
 #ifndef HOST_FILE_H
 #define HOST_FILE_H
@@ -22,6 +22,10 @@ int host_file_open(const char *path, int flags);
 ptrdiff_t host_file_read(int descriptor, void *buffer, size_t size);
 /* Writes all of bytes; 0, or -1 on failure. */
 int host_file_write_all(int descriptor, const void *bytes, size_t size);
+/* lseek(2) to offset from the start; 0 or -1. */
+int host_file_seek(int descriptor, uint64_t offset);
+/* close(2); 0 or -1. */
+int host_file_close(int descriptor);
 /* fsync(2); 0 or -1. */
 int host_file_sync(int descriptor);
 /* rename(2) over path; 0 or -1. */
