@@ -1,6 +1,6 @@
-/* The Switch host behind nx_host.h: SDL2 video and audio from the switch
- * portlibs, libnx pad input, frame pacing on the system tick, and the
- * per-frame log.
+/* The Switch host behind nx_host.h: SDL2 video from the switch portlibs,
+ * libnx audren audio (nx_audio.c) and pad input, frame pacing on the system
+ * tick, and the per-frame log.
  *
  * Pacing: absolute deadlines every NX_HOST_FRAME_NS / multiplier, slept to
  * with svcSleepThread. The renderer runs without vsync, so the GBA's
@@ -323,7 +323,7 @@ bool nx_host_init(const char *app_name) {
     padInitializeDefault(&s_pad);
 
     SDL_SetHint(SDL_HINT_RENDER_VSYNC, "0");
-    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) != 0) {
+    if (SDL_Init(SDL_INIT_VIDEO) != 0) {
         nx_host_log("boot: SDL_Init failed: %s", SDL_GetError());
         return false;
     }
@@ -369,7 +369,6 @@ void nx_host_shutdown(void) {
                 (unsigned long long)a.played, secs > 0 ? (double)a.played / secs : 0.0);
     nx_heap_probe("before cleanup");
     nx_audio_shutdown();
-    nx_host_log("exit: SDL audio device closed (its thread joined)");
     if (s_sharp != NULL) SDL_DestroyTexture(s_sharp);
     if (s_tex != NULL) SDL_DestroyTexture(s_tex);
     if (s_ren != NULL) SDL_DestroyRenderer(s_ren);
