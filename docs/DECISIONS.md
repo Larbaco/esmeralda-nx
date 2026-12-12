@@ -48,3 +48,11 @@ Game code takes no emulated time: a frame runs only inside
 - The native build skips the GBA's lag frames during loads, so native frame
   N matches mGBA frame N+k with k growing at each load, and the RNG (advanced
   once per V-Blank) makes different random choices (`tools/oracle/README.md`).
+
+## D5. Saves: generated GBA-layout converter behind a shadow buffer (2026-12-12)
+
+Decision: flash always holds the GBA layout. `tools/save-layout/gen.sh` compiles a probe of pret's save structs for the GBA (pret's modern flags, devkitARM) and natively (x86-64, devkitA64). It then generates per-type copy plans from the DWARF into `platform/save_layout/`. save.c's sector table points at GBA-layout shadow buffers. These are filled by ToGba in `CopyPartyAndObjectsToSave` and unpacked by FromGba in `LoadGameSave`.
+
+Why: native SaveBlock1 is 15952 bytes, which overflows its four 3968-byte sectors (15872), and SaveBlock2 is 3848 instead of 3884. Writing native structs would break both G4 directions and save.c's own size asserts.
+
+Pointer policy: the 64 `ObjectEventTemplate.script` pointers are exported as 0, because Continue refills them from map data. A Trainer Hill floor is the exception, since its refill is dummied. The two Enigma Berry descriptions are carried as raw 32-bit words, which keeps their byte-sum checksum valid in both layouts. `RamScriptData`'s CRC covers `sizeof`, which differs (1000 vs 999) and needs a one-line patch. Evidence: `docs/SAVE_LAYOUT.md`.
