@@ -13,6 +13,8 @@
 #   --out DIR    evidence dir; default ~/.cache/esmeralda-nx/ryu-evidence/<label>
 #   <seconds>    wall-clock limit counted from launch; the run also ends when
 #                the guest logs "exit: done" or "CRASH:"
+#   Output: summary.txt (with host CPU load), guest-logs/, host-cpu.log
+#   (epoch, busy %, CPU PSI avg10 every 0.25 s), ryujinx.out, screenshots.
 #   actions      space-separated, run in order after the window appears:
 #                  sleep:N    wait N seconds
 #                  key:K      tap X key K          down:K / up:K  hold / release
@@ -143,7 +145,23 @@ import -display \$DISPLAY -window root "$out/end-x11.png"
 kill \$pid 2>/dev/null; sleep 3; kill -9 \$pid 2>/dev/null || true
 EOT
 chmod +x "$inner"
+# Host CPU during the run, every 0.25 s: whole-host busy % and CPU pressure
+# (PSI some avg10). Frame-time bursts in this harness line up with the host's
+# cores saturated by other work, so each run reports it next to its numbers.
+(
+  prev=($(head -1 /proc/stat))
+  while true; do
+    sleep 0.25
+    cur=($(head -1 /proc/stat))
+    idle=$(( cur[4] + cur[5] - prev[4] - prev[5] ))
+    tot=0; for i in 1 2 3 4 5 6 7 8; do tot=$(( tot + cur[i] - prev[i] )); done
+    echo "$(date +%s.%N | cut -c1-14) $(( tot > 0 ? 100 * (tot - idle) / tot : 0 )) $(awk '/some/ {sub("avg10=","",$2); print $2}' /proc/pressure/cpu)"
+    prev=("${cur[@]}")
+  done
+) > "$out/host-cpu.log" 2>/dev/null &
+sampler=$!
 xvfb-run -a -s "-screen 0 1280x720x24" "$inner" || true
+kill "$sampler" 2>/dev/null || true
 rm -rf "$out/.xdg"
 
 after=$(cat "$SD/logs/latest.txt" 2>/dev/null || true)
@@ -157,6 +175,9 @@ if [[ -n "$after" && "$after" != "$before" ]]; then
 fi
 find "$logs_dir" -newer "$log_mark" -name '*.log' -exec cp {} "$out/ryujinx.log" \; 2>/dev/null || true
 rm -f "$log_mark" "$inner"
+LC_ALL=C awk '{ n++; s += $2; if ($2 >= 95) hot++; if ($3 > p) p = $3 }
+     END { if (n) printf "host cpu: mean %.0f%% busy, %.1f s at >=95%%, cpu pressure avg10 max %.1f%% (%d cpus)\n",
+           s / n, hot * 0.25, p, '"$(nproc)"' }' "$out/host-cpu.log" >> "$out/summary.txt"
 if [[ -f "$out/guest-logs/boot.log" ]]; then
   grep -E 'video:|audio:|exit:|ff:|pace:|crash:|heap probe|applet:|skeleton:' "$out/guest-logs/boot.log" >> "$out/summary.txt" || true
 fi

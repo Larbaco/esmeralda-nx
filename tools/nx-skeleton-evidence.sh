@@ -24,6 +24,7 @@ run() { # label stats-file ryu-run args...
     echo "# tools/ryu-run.sh $*"
     echo "# host load average before the run: $load"
     head -3 "$EV/$label/summary.txt"
+    grep '^host cpu:' "$EV/$label/summary.txt"
     "$ROOT/tools/frame-stats.py" --min-fps 59.5 --max-p99 17.5 "$EV/$label/guest-logs/frames.csv" || true
   } > "$OUT/$stats"
   cat "$OUT/$stats"
