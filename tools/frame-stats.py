@@ -5,7 +5,8 @@ usage: tools/frame-stats.py [--warmup N] [--min-fps F] [--max-p99 MS] frames.csv
 
 The CSV comes from nx_host_present (platform/switch/nx_host.c): one row per
 game frame with frame, dt_ms (boundary to boundary), work_ms (boundary to the
-start of the pacing sleep), ff, ff_mult, drawn, audio columns, keys.
+start of the pacing sleep), ff, ff_mult, drawn, draw_ms (upload + render +
+present, included in work_ms), audio columns, keys.
 
 Rows split by pacing: 1x rows (ff=0, ff_mult=1) give the G2 numbers, ff=1 rows
 the G5 fast-forward rate. The first --warmup rows (default 120, 2 s) are left
@@ -38,6 +39,13 @@ def describe(name, rows):
         f"{name}: {len(dts)} frames over {total / 1000:.2f} s, {fps:.3f} fps",
         f"  dt ms   p50 {pct(dts, 50):.3f}  p95 {pct(dts, 95):.3f}  p99 {pct(dts, 99):.3f}  max {dts[-1]:.3f}",
         f"  work ms p50 {pct(works, 50):.3f}  p95 {pct(works, 95):.3f}  p99 {pct(works, 99):.3f}  max {works[-1]:.3f}",
+    ]
+    if "draw_ms" in rows[0]:
+        draws = sorted(float(r["draw_ms"]) for r in rows if r["drawn"] == "1")
+        if draws:
+            out.append(f"  draw ms p50 {pct(draws, 50):.3f}  p95 {pct(draws, 95):.3f}  p99 {pct(draws, 99):.3f}"
+                       f"  max {draws[-1]:.3f}  ({len(draws)} drawn)")
+    out += [
         f"  frames over 16.74 ms: {sum(d > 16.74 for d in dts)}  over 17.5 ms: {sum(d > 17.5 for d in dts)}"
         f"  over 33 ms: {sum(d > 33.0 for d in dts)}",
     ]

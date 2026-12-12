@@ -266,9 +266,10 @@ void nx_host_present(const uint16_t *gba555, int w, int h) {
     boundary = now_ns();
 
     a = nx_audio_stats();
-    n = snprintf(row, sizeof(row), "%llu,%.3f,%.3f,%d,%d,%d,%u,%u,%llu,%llu,%u\n",
+    n = snprintf(row, sizeof(row), "%llu,%.3f,%.3f,%d,%d,%d,%.3f,%u,%u,%llu,%llu,%u\n",
                  (unsigned long long)s_frame, (double)(boundary - s_boundary_ns) / 1e6,
                  (double)(work_end - s_boundary_ns) / 1e6, ff ? 1 : 0, mult, drawn ? 1 : 0,
+                 (double)(work_end - t) / 1e6,
                  a.queued, a.underruns, (unsigned long long)a.dropped,
                  (unsigned long long)a.played, (unsigned)s_input.keys);
     nx_log_write(NX_LOG_FRAMES, row, (size_t)n);
@@ -348,7 +349,7 @@ bool nx_host_init(const char *app_name) {
     }
     {
         static const char header[] =
-            "frame,dt_ms,work_ms,ff,ff_mult,drawn,audio_queued,underruns,audio_dropped,audio_played,keys\n";
+            "frame,dt_ms,work_ms,ff,ff_mult,drawn,draw_ms,audio_queued,underruns,audio_dropped,audio_played,keys\n";
         nx_log_write(NX_LOG_FRAMES, header, sizeof(header) - 1);
     }
     s_boundary_ns = s_first_boundary_ns = now_ns();
