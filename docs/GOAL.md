@@ -21,3 +21,4 @@ the item says otherwise.
 
 | # | Change | Predicate moved? | Evidence |
 |---|---|---|---|
+| 1 | G1 on the native Linux x86-64 build: input replay driver (`--replay`, `platform/replay.h`), route `tests/route/first-gym.replay`, pret patches 0030-0034 for the native crashes and hang the route hit | G1 passes on the host build: New Game to `FLAG_BADGE01_GET` and the Stone Badge message, 191029 frames, two runs from a clean start log the same lines and draw the same screenshots (`tests/route/run.sh --twice`, 240 s of wall time each). Not yet run on the NRO in Ryujinx. | `docs/evidence/g1/` (run log with every map change and battle, 12 checkpoint screenshots) |

@@ -111,6 +111,7 @@ static void usage(FILE *out)
                   "  --replay PATH       play an input replay from a clean start (platform/replay.h);\n"
                   "                      exit status 0 when it passes, 3 when it fails\n"
                   "  --replay-out DIR    the replay's log, screenshots and save (default: replay-out)\n"
+                  "  --replay-facts      list the game facts a replay can wait on\n"
                   "  --mute              no sound output\n"
                   "  --headless          no window, no pacing, no sound output\n"
                   "  --uncapped          no frame pacing in a window\n",
@@ -224,6 +225,10 @@ static int parse_options(int argc, char **argv)
         }
         if (strcmp(arg, "--help") == 0) {
             usage(stdout);
+            exit(0);
+        }
+        if (strcmp(arg, "--replay-facts") == 0) {
+            replay_print_facts();
             exit(0);
         }
         if (value == NULL) {

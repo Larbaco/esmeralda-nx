@@ -254,6 +254,22 @@ static long fact_task(long func)
     return 0;
 }
 
+static long fact_u8(long address)
+{
+    return *(const u8 *)(uintptr_t)address;
+}
+
+static long fact_fn(long address)
+{
+    return (long)(uintptr_t)*(void (*const *)(void))(uintptr_t)address;
+}
+
+static long fact_fade(long arg)
+{
+    (void)arg;
+    return gPaletteFade.active;
+}
+
 static long fact_foe_species(long arg)
 {
     (void)arg;
@@ -287,6 +303,10 @@ const struct rg_fact rg_facts[] = {
     {"var", RG_NUMBER, RG_NUMBER, "var:VAR_*", fact_var},
     {"cb2", RG_NONE, RG_CODE, "gMain.callback2, compared with a function name", fact_cb2},
     {"task", RG_CODE, RG_NUMBER, "task:FUNCTION, 1 while a task runs it", fact_task},
+    {"u8", RG_CODE, RG_NUMBER, "u8:VARIABLE, a byte variable of the game by symbol (file.c:name if static)",
+     fact_u8},
+    {"fn", RG_CODE, RG_CODE, "fn:VARIABLE, a function pointer variable, compared with a function name", fact_fn},
+    {"fade", RG_NONE, RG_NUMBER, "1 while a palette fade runs", fact_fade},
     {"foe_species", RG_NONE, RG_NUMBER, "the opposing Pokemon in a battle", fact_foe_species},
     {"foe_hp", RG_NONE, RG_NUMBER, "its HP", fact_foe_hp},
     {NULL, RG_NONE, RG_NONE, NULL, NULL},

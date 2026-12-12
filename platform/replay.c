@@ -133,15 +133,19 @@ static void log_line(uint32_t frame, const char *format, ...)
     (void)fflush(stdout);
     if (r.log != NULL)
         (void)fprintf(r.log, "%8u  %s\n", frame, text);
+    if (r.log != NULL)
+        (void)fflush(r.log); /* a crash keeps the log up to it */
 }
 
 static void where(char *out, size_t size)
 {
     const char *map = rg_name_of("MAP_", rg_map());
-    int x = -1, y = -1;
+    int x, y;
 
-    (void)rg_player_pos(&x, &y);
-    (void)snprintf(out, size, "%s (%d,%d)", map != NULL ? map : "-", x, y);
+    if (!rg_player_pos(&x, &y))
+        (void)snprintf(out, size, "-");
+    else
+        (void)snprintf(out, size, "%s (%d,%d)", map != NULL ? map : "?", x, y);
 }
 
 /* --- parsing ------------------------------------------------------------------ */
