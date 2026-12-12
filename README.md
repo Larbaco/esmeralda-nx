@@ -42,6 +42,14 @@ names the 128 KiB flash save (raw GBA layout, as mGBA writes it),
 `--audio-dump PATH` records the sound as a 65536 Hz WAV, `--mute` silences
 it.
 
+`--replay SCRIPT` plays an input replay from a clean start: a script that
+waits on the game's state (the map, a flag, a battle's end) instead of
+counting frames, walks to tiles with a path planner and fights battles on its
+own (`platform/replay.h` has the language). `tests/route/run.sh [--twice]`
+plays `tests/route/first-gym.replay`, New Game to the Stone Badge, headless;
+`--twice` checks that two runs log the same lines and draw the same
+screenshots. `--replay-out DIR` gets the run log and the screenshots.
+
 `tools/evidence/p1.sh` regenerates `docs/evidence/p1/`. `tools/oracle/`
 builds an mGBA frame dumper with the same options; `tools/oracle/README.md`
 says how to compare.
