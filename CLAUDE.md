@@ -16,7 +16,7 @@ Those projects, and the ports in `docs/PRIOR_ART.md`, are reference only.
 3. **mGBA is the oracle.** pret builds a byte-identical ROM, so for the same
    inputs mGBA running the ROM is the expected output: frames, audio, saves.
    A difference is a port bug unless a hardware test says otherwise.
-4. **Copy only permissive code, with attribution.** Allowed: MIT/BSD/zlib,
+4. **Copy only permissive code, with attribution.** Allowed: the owner's dw3-switch, and MIT/BSD/zlib code,
    for example uehlbran's `platform/`. Not allowed: unlicensed, GPL or
    CC BY-NC-SA ports. See `docs/PRIOR_ART.md` §6.
 5. **Saves stay in the GBA layout**, so they round-trip with mGBA and a cart.
@@ -28,4 +28,6 @@ Those projects, and the ports in `docs/PRIOR_ART.md`, are reference only.
 
 - `PLAN.md`: phases, PRs, and the evidence each one needs.
 - `docs/PRIOR_ART.md`: existing ports, per-subsystem approaches, licenses.
+- `docs/DW3_LESSONS.md`: what to copy or learn from the owner's dw3-switch (MIT, same owner, copying allowed).
+- `docs/DECISIONS.md`: settled decisions with their evidence.
 - `tools/port-inventory.sh <pret>`: counts what must change for 64-bit.
