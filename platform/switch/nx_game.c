@@ -105,9 +105,7 @@ static void read_args(int *argc, char ***argv)
             i += taken;
     }
     args[kept] = NULL;
-    nx_host_log("game: %d option(s) from %s", kept - 1, ARGS_PATH);
-    for (int i = 1; i < kept; i++)
-        nx_host_log("game: option %s", args[i]);
+    nx_host_log("game: %d option(s) from %s, first: %s", kept - 1, ARGS_PATH, kept > 1 ? args[1] : "none");
     *argc = kept;
     *argv = args;
 }
