@@ -1,54 +1,64 @@
 /*
- * save_seam.c: the save seam's stand-in until the save converter lands.
+ * save_seam.c: the save seam's platform half (pret include/platform/save_seam.h).
  *
- * pret's save.c (patch 0005) writes and reads save slots through the
- * GBA-layout images below, and calls SaveSeam_StructsToImages and
- * SaveSeam_ImagesToStructs around it (pret include/platform/save_seam.h).
- * Translating the game's native save blocks to and from the GBA layout is
- * the save converter's job, separate work that replaces this file. Until
- * then: no images are filled, flash.c refuses every write
- * (SaveSeam_Ready), and loading a real save stops the game with a message
- * rather than running it on unconverted data.
+ * pret's save.c (patch 0005) writes and reads a save slot's sectors through
+ * the GBA-layout images below, never through the game's native structs. The
+ * generated converter (platform/save_layout/, docs/SAVE_LAYOUT.md) translates
+ * between the two: ToGba before every slot write and before a slot read (so a
+ * sector the read rejects keeps the game's values, as on the GBA), FromGba
+ * after a read. The flash file therefore holds the cartridge's own layout.
  */
-#include <stdbool.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include <stddef.h>
 
 #include "global.h"
+#include "ereader_helpers.h"
+#include "pokemon_storage_system.h"
+#include "trainer_hill.h"
 #include "platform/save_seam.h"
 
-unsigned char gSaveSeamSaveBlock2[GBA_SAVEBLOCK2_SIZE];
-unsigned char gSaveSeamSaveBlock1[GBA_SAVEBLOCK1_SIZE];
-unsigned char gSaveSeamPokemonStorage[GBA_POKEMON_STORAGE_SIZE];
+#include "save_layout/save_layout_gen.h"
 
-bool SaveSeam_Ready(void)
-{
-    return false;
-}
+/* The images have the GBA sizes from the ROM's sSaveSlotLayout table, and the
+ * generator found the same sizes in the GBA build's DWARF. */
+_Static_assert(SAVE_LAYOUT_GBA_SIZE_SaveBlock2 == GBA_SAVEBLOCK2_SIZE, "SaveBlock2 GBA size");
+_Static_assert(SAVE_LAYOUT_GBA_SIZE_SaveBlock1 == GBA_SAVEBLOCK1_SIZE, "SaveBlock1 GBA size");
+_Static_assert(SAVE_LAYOUT_GBA_SIZE_PokemonStorage == GBA_POKEMON_STORAGE_SIZE, "PokemonStorage GBA size");
+
+/* The plans were generated from these native structs: a pret bump that
+ * changes one stops the build until tools/save-layout/gen.sh is rerun. */
+_Static_assert(SAVE_LAYOUT_NATIVE_SIZE_SaveBlock2 == sizeof(struct SaveBlock2), "rerun tools/save-layout/gen.sh");
+_Static_assert(SAVE_LAYOUT_NATIVE_SIZE_SaveBlock1 == sizeof(struct SaveBlock1), "rerun tools/save-layout/gen.sh");
+_Static_assert(SAVE_LAYOUT_NATIVE_SIZE_PokemonStorage == sizeof(struct PokemonStorage),
+               "rerun tools/save-layout/gen.sh");
+
+/* GetSaveBlocksPointersBaseOffset reads playerTrainerId from a raw sector at
+ * the native offset. */
+_Static_assert(offsetof(struct SaveBlock2, playerTrainerId) == 0x0A, "playerTrainerId moved");
+
+/* The Hall of Fame (sectors 28-29), Trainer Hill (30) and recorded battle (31)
+ * sectors are read and written straight from the native structs, which is
+ * right only while their layouts are the GBA's. */
+_Static_assert(sizeof(struct TrainerHillChallenge) == SAVE_LAYOUT_GBA_SIZE_TrainerHillChallenge, "Trainer Hill");
+_Static_assert(sizeof(struct TrainerHillFloor) == SAVE_LAYOUT_GBA_SIZE_TrainerHillFloor, "Trainer Hill floor");
+_Static_assert(sizeof(struct EReaderTrainerHillSet) == SAVE_LAYOUT_GBA_SIZE_EReaderTrainerHillSet, "e-Reader set");
+_Static_assert(SAVE_LAYOUT_NATIVE_SIZE_HallofFameTeam == SAVE_LAYOUT_GBA_SIZE_HallofFameTeam, "Hall of Fame");
+_Static_assert(SAVE_LAYOUT_NATIVE_SIZE_RecordedBattleSave == SAVE_LAYOUT_GBA_SIZE_RecordedBattleSave,
+               "recorded battle");
+
+unsigned char gSaveSeamSaveBlock2[GBA_SAVEBLOCK2_SIZE] __attribute__((aligned(4)));
+unsigned char gSaveSeamSaveBlock1[GBA_SAVEBLOCK1_SIZE] __attribute__((aligned(4)));
+unsigned char gSaveSeamPokemonStorage[GBA_POKEMON_STORAGE_SIZE] __attribute__((aligned(4)));
 
 void SaveSeam_StructsToImages(void)
 {
-    memset(gSaveSeamSaveBlock2, 0, sizeof gSaveSeamSaveBlock2);
-    memset(gSaveSeamSaveBlock1, 0, sizeof gSaveSeamSaveBlock1);
-    memset(gSaveSeamPokemonStorage, 0, sizeof gSaveSeamPokemonStorage);
-}
-
-static bool all_zero(const unsigned char *bytes, size_t size)
-{
-    for (size_t i = 0; i < size; i++) {
-        if (bytes[i] != 0)
-            return false;
-    }
-    return true;
+    SaveLayout_SaveBlock2_ToGba(gSaveBlock2Ptr, gSaveSeamSaveBlock2);
+    SaveLayout_SaveBlock1_ToGba(gSaveBlock1Ptr, gSaveSeamSaveBlock1);
+    SaveLayout_PokemonStorage_ToGba(gPokemonStoragePtr, gSaveSeamPokemonStorage);
 }
 
 void SaveSeam_ImagesToStructs(void)
 {
-    if (all_zero(gSaveSeamSaveBlock2, sizeof gSaveSeamSaveBlock2) && all_zero(gSaveSeamSaveBlock1, sizeof gSaveSeamSaveBlock1)
-        && all_zero(gSaveSeamPokemonStorage, sizeof gSaveSeamPokemonStorage))
-        return; /* no save was read */
-    (void)fprintf(stderr, "save: the save file holds a game, but the save converter is not linked yet "
-                          "(pret include/platform/save_seam.h); stopping rather than loading it unconverted\n");
-    exit(3);
+    SaveLayout_SaveBlock2_FromGba(gSaveSeamSaveBlock2, gSaveBlock2Ptr);
+    SaveLayout_SaveBlock1_FromGba(gSaveSeamSaveBlock1, gSaveBlock1Ptr);
+    SaveLayout_PokemonStorage_FromGba(gSaveSeamPokemonStorage, gPokemonStoragePtr);
 }

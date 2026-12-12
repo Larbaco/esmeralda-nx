@@ -71,6 +71,8 @@ struct press {
 static struct {
     const char *rom_path;
     const char *save_path;
+    bool rtc_fixed;
+    int64_t rtc_fixed_epoch;
     const char *screenshot_path;
     const char *audio_dump_path;
     bool mute;
@@ -97,7 +99,10 @@ static void usage(FILE *out)
                   "usage: esmeralda [options]\n"
                   "  --rom PATH          the owner's Pokemon Emerald (USA) ROM, checked by SHA-1\n"
                   "                      (default: $ESMERALDA_ROM, else ./emerald.gba)\n"
-                  "  --save PATH         the 128 KiB flash save (default: ./emerald.sav)\n"
+                  "  --save PATH         the 128 KiB flash save, raw GBA layout as mGBA writes it\n"
+                  "                      (default: $ESMERALDA_SAVE, else emerald.sav beside the executable)\n"
+                  "  --rtc-fixed SECS    the cartridge clock starts at SECS (Unix time, UTC) and runs with\n"
+                  "                      emulated time, not the host clock (deterministic runs)\n"
                   "  --frames N          stop after N frames\n"
                   "  --screenshot PATH   write the last frame as PNG when the run stops\n"
                   "  --shot N:PATH       write frame N as PNG (repeatable)\n"
@@ -197,7 +202,7 @@ static int parse_options(int argc, char **argv)
     options.rom_path = getenv("ESMERALDA_ROM");
     if (options.rom_path == NULL)
         options.rom_path = "emerald.gba";
-    options.save_path = "emerald.sav";
+    options.save_path = flash_default_path(argv[0]);
     for (int i = 1; i < argc; i++) {
         const char *arg = argv[i];
         char *value = i + 1 < argc ? argv[i + 1] : NULL;
@@ -232,7 +237,13 @@ static int parse_options(int argc, char **argv)
             options.screenshot_path = value;
         else if (strcmp(arg, "--audio-dump") == 0)
             options.audio_dump_path = value;
-        else if (strcmp(arg, "--frames") == 0)
+        else if (strcmp(arg, "--rtc-fixed") == 0) {
+            char *end;
+            errno = 0;
+            options.rtc_fixed_epoch = strtoll(value, &end, 10);
+            options.rtc_fixed = true;
+            ok = errno == 0 && end != value && *end == '\0';
+        } else if (strcmp(arg, "--frames") == 0)
             ok = parse_u32(value, &options.frames);
         else if (strcmp(arg, "--shot") == 0)
             ok = parse_shot(value);
@@ -363,6 +374,13 @@ static int64_t host_clock(void)
     return (int64_t)time(NULL);
 }
 
+/* --rtc-fixed: the epoch plus the emulated time so far (280896 cycles per
+ * frame at 16.78 MHz), like mGBA's fake RTC. */
+static int64_t fixed_clock(void)
+{
+    return options.rtc_fixed_epoch + (int64_t)frame_count() * 280896 / 16777216;
+}
+
 static int start_machine(void)
 {
     char rtc_path[4096];
@@ -376,7 +394,7 @@ static int start_machine(void)
     if (flash_init(options.save_path) != 0)
         return -1;
     (void)snprintf(rtc_path, sizeof rtc_path, "%s.rtc", options.save_path);
-    if (rtc_init(host_clock, rtc_path) != 0) {
+    if ((options.rtc_fixed ? rtc_init_utc(fixed_clock, NULL) : rtc_init(host_clock, rtc_path)) != 0) {
         (void)fprintf(stderr, "esmeralda: the real-time clock failed to start\n");
         return -1;
     }
