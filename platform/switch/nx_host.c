@@ -52,6 +52,7 @@ static uint64_t s_boundary_ns; /* last frame boundary */
 static uint64_t s_first_boundary_ns;
 static uint64_t s_last_draw_ns;
 static uint64_t s_resyncs;
+static uint64_t s_stage_ns[NX_HOST_STAGES];
 
 static uint64_t now_ns(void) {
     return armTicksToNs(armGetSystemTick());
@@ -275,7 +276,7 @@ void nx_host_present(const uint16_t *gba555, int w, int h) {
     bool drawn = false;
     uint64_t t, work_end, boundary;
     NxAudioStats a;
-    char row[160];
+    char row[256];
     int n;
 
     t = now_ns();
@@ -289,18 +290,25 @@ void nx_host_present(const uint16_t *gba555, int w, int h) {
     boundary = now_ns();
 
     a = nx_audio_stats();
-    n = snprintf(row, sizeof(row), "%llu,%.3f,%.3f,%d,%d,%d,%.3f,%u,%u,%llu,%llu,%u,%.3f\n",
+    n = snprintf(row, sizeof(row), "%llu,%.3f,%.3f,%d,%d,%d,%.3f,%u,%u,%llu,%llu,%u,%.3f",
                  (unsigned long long)s_frame, (double)(boundary - s_boundary_ns) / 1e6,
                  (double)(work_end - s_boundary_ns) / 1e6, ff ? 1 : 0, mult, drawn ? 1 : 0,
                  (double)(work_end - t) / 1e6,
                  a.queued, a.underruns, (unsigned long long)a.dropped,
                  (unsigned long long)a.played, (unsigned)s_input.keys,
                  ((double)boundary - s_deadline_ns) / 1e6);
+    for (int i = 0; i < NX_HOST_STAGES; i++)
+        n += snprintf(row + n, sizeof(row) - (size_t)n, ",%.3f", (double)s_stage_ns[i] / 1e6);
+    n += snprintf(row + n, sizeof(row) - (size_t)n, "\n");
     nx_log_write(NX_LOG_FRAMES, row, (size_t)n);
 
     s_boundary_ns = boundary;
     s_frame++;
     pump();
+}
+
+void nx_host_set_stages(const uint64_t ns[NX_HOST_STAGES]) {
+    memcpy(s_stage_ns, ns, sizeof(s_stage_ns));
 }
 
 int nx_host_queue_audio(const int16_t *stereo, int frames) {
@@ -379,7 +387,7 @@ bool nx_host_init(const char *app_name) {
     {
         static const char header[] =
             "frame,dt_ms,work_ms,ff,ff_mult,drawn,draw_ms,audio_queued,underruns,audio_dropped,audio_played,keys,"
-            "late_ms\n";
+            "late_ms,game_ms,lines_ms,ppu_ms,vblank_ms,m4a_ms,mix_ms\n";
         nx_log_write(NX_LOG_FRAMES, header, sizeof(header) - 1);
     }
     s_boundary_ns = s_first_boundary_ns = now_ns();

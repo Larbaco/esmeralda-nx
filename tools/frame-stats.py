@@ -7,7 +7,10 @@ The CSV comes from nx_host_present (platform/switch/nx_host.c): one row per
 game frame with frame, dt_ms (boundary to boundary), work_ms (boundary to the
 start of the pacing sleep), ff, ff_mult, drawn, draw_ms (upload + render +
 present, included in work_ms), audio columns, keys, late_ms (the boundary
-minus its pacing deadline; absent in older logs).
+minus its pacing deadline; absent in older logs), and the game's stage times
+(game_ms, lines_ms, ppu_ms, vblank_ms, m4a_ms, mix_ms; absent in older logs:
+platform/frame.h). work_ms minus the stages and draw_ms is "other": the host
+hook, the frame log and the pad.
 
 Rows split by pacing: 1x rows (ff=0, ff_mult=1) give the G2 numbers, ff=1 rows
 the G5 fast-forward rate. The first --warmup rows (default 120, 2 s) are left
@@ -39,13 +42,25 @@ def describe(name, rows):
     out = [
         f"{name}: {len(dts)} frames over {total / 1000:.2f} s, {fps:.3f} fps",
         f"  dt ms   p50 {pct(dts, 50):.3f}  p95 {pct(dts, 95):.3f}  p99 {pct(dts, 99):.3f}  max {dts[-1]:.3f}",
-        f"  work ms p50 {pct(works, 50):.3f}  p95 {pct(works, 95):.3f}  p99 {pct(works, 99):.3f}  max {works[-1]:.3f}",
+        f"  work ms p50 {pct(works, 50):.3f}  p95 {pct(works, 95):.3f}  p99 {pct(works, 99):.3f}  max {works[-1]:.3f}"
+        f"  mean {sum(works) / len(works):.3f}",
     ]
     if "draw_ms" in rows[0]:
         draws = sorted(float(r["draw_ms"]) for r in rows if r["drawn"] == "1")
         if draws:
             out.append(f"  draw ms p50 {pct(draws, 50):.3f}  p95 {pct(draws, 95):.3f}  p99 {pct(draws, 99):.3f}"
                        f"  max {draws[-1]:.3f}  ({len(draws)} drawn)")
+    if "mix_ms" in rows[0]:
+        # m4a_ms runs inside vblank_ms; the rest of work_ms is the host hook,
+        # the frame log and the pad (other).
+        cols = ["game_ms", "lines_ms", "ppu_ms", "vblank_ms", "m4a_ms", "mix_ms", "draw_ms"]
+        other = sorted(float(r["work_ms"]) - sum(float(r[c]) for c in cols if c != "m4a_ms") for r in rows)
+        parts = []
+        for c in cols:
+            v = sorted(float(r[c]) for r in rows)
+            parts.append(f"{c[:-3]} {sum(v) / len(v):.3f}/{pct(v, 50):.3f}")
+        parts.append(f"other {sum(other) / len(other):.3f}/{pct(other, 50):.3f}")
+        out.append("  stages ms mean/p50: " + "  ".join(parts))
     out += [
         f"  frames over 16.74 ms: {sum(d > 16.74 for d in dts)}  over 17.5 ms: {sum(d > 17.5 for d in dts)}"
         f"  over 33 ms: {sum(d > 33.0 for d in dts)}",

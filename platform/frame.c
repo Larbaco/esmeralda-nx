@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 #include "audio.h"
 #include "audio_dump.h"
@@ -36,6 +37,8 @@ static struct {
     bool check_lines; /* ESMERALDA_PPU_CHECK: deferred lines vs drawn at their moment */
     uint32_t check_failures;
     uint32_t audio_frames_queued;
+    uint64_t stage_ns[FRAME_STAGE_COUNT];
+    uint64_t hook_returned_ns; /* 0 before the first frame */
     struct sound_grid grid;
     struct sound_mix_state mix;
     uint16_t pixels[PPU_VIEW_WIDTH * FRAME_HEIGHT];
@@ -185,8 +188,25 @@ void frame_skip_next_picture(bool skip)
     frame.skip_picture = skip;
 }
 
+static uint64_t now_ns(void)
+{
+    struct timespec ts;
+
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (uint64_t)ts.tv_sec * 1000000000u + (uint64_t)ts.tv_nsec;
+}
+
+const uint64_t *frame_stage_ns(void)
+{
+    return frame.stage_ns;
+}
+
 void frame_run(void)
 {
+    const uint64_t start = now_ns();
+    uint64_t t = start;
+
+    frame.stage_ns[FRAME_STAGE_GAME] = frame.hook_returned_ns != 0 ? start - frame.hook_returned_ns : 0;
     for (uint16_t line = 0; line < LCD_VISIBLE_LINES; line++) {
         raise_and_dispatch(lcd_status_begin_line(line));
         if (!frame.skip_picture)
@@ -195,8 +215,12 @@ void frame_run(void)
         (void)dma_run_timing(DMA_TIMING_HBLANK);
         raise_and_dispatch(hblank);
     }
+    frame.stage_ns[FRAME_STAGE_LINES] = now_ns() - t;
+    t += frame.stage_ns[FRAME_STAGE_LINES];
     if (!frame.skip_picture)
         draw_lines();
+    frame.stage_ns[FRAME_STAGE_PPU] = now_ns() - t;
+    t += frame.stage_ns[FRAME_STAGE_PPU];
     timer_advance(GBA_CYCLES_PER_FRAME);
     raise_and_dispatch(0);
 
@@ -205,7 +229,10 @@ void frame_run(void)
     (void)dma_run_timing(DMA_TIMING_VBLANK);
     raise_and_dispatch(vblank);
     raise_and_dispatch(lcd_status_begin_line(LCD_LINE_GAME_LOGIC));
+    frame.stage_ns[FRAME_STAGE_VBLANK] = now_ns() - t;
+    t += frame.stage_ns[FRAME_STAGE_VBLANK];
     mix_sound();
+    frame.stage_ns[FRAME_STAGE_MIX] = now_ns() - t;
 
     frame.frames++;
     if (interrupt_halted()) {
@@ -215,4 +242,5 @@ void frame_run(void)
     if (frame.host != NULL
         && !frame.host(frame.frames, frame.skip_picture ? NULL : frame.pixels, ppu_line_width()))
         frame.host = NULL;
+    frame.hook_returned_ns = now_ns();
 }

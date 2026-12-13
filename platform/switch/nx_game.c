@@ -55,8 +55,29 @@ void video_shutdown(void)
     s_started = false;
 }
 
+/* m4a's SoundMain (platform/m4a), run by the game's V-Blank handler, timed
+ * for frames.csv: the link wraps it (-Wl,--wrap=SoundMain). */
+void __real_SoundMain(void);
+void __wrap_SoundMain(void);
+static uint64_t s_sound_main_ns;
+
+void __wrap_SoundMain(void)
+{
+    const uint64_t t = armGetSystemTick();
+
+    __real_SoundMain();
+    s_sound_main_ns = armTicksToNs(armGetSystemTick() - t);
+}
+
 bool video_present(const uint16_t *pixels, uint16_t *held)
 {
+    const uint64_t *stage = frame_stage_ns();
+    const uint64_t ns[NX_HOST_STAGES] = {
+        stage[FRAME_STAGE_GAME], stage[FRAME_STAGE_LINES], stage[FRAME_STAGE_PPU],
+        stage[FRAME_STAGE_VBLANK], s_sound_main_ns, stage[FRAME_STAGE_MIX],
+    };
+
+    nx_host_set_stages(ns);
     nx_host_present(pixels, (int)s_width, FRAME_HEIGHT);
     frame_skip_next_picture(!nx_host_picture_wanted());
     *held = nx_host_poll_input().keys;

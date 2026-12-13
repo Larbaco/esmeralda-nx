@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+# Interleaved A/B of NROs on the G2 segment in Ryujinx (tools/nx-g2.sh):
+# rounds of A, B, ... so host drift and warm-up favour no side, one line per
+# run appended to OUT/runs.txt, then the medians of the runs whose host was
+# not saturated (under 5 s at >= 95% busy).
+#
+# usage: tools/nx-g2-ab.sh [--docked] [--rounds N] [--out DIR] NAME=NRO [NAME=NRO...]
+#   --rounds  default 2
+#   --out     default ~/.cache/esmeralda-nx/ryu-evidence/ab
+#   RYU_ROOT, G2_SAVE as for tools/nx-g2.sh
+set -uo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+mode=handheld
+docked=()
+rounds=2
+out="$HOME/.cache/esmeralda-nx/ryu-evidence/ab"
+while [[ $# -gt 0 && "$1" == --* ]]; do
+  case "$1" in
+    --docked) mode=docked; docked=(--docked); shift ;;
+    --rounds) rounds="$2"; shift 2 ;;
+    --out) out="$2"; shift 2 ;;
+    *) echo "unknown option $1" >&2; exit 2 ;;
+  esac
+done
+[[ $# -ge 1 ]] || { sed -n '2,11p' "$0" >&2; exit 2; }
+mkdir -p "$out"
+runs="$out/runs.txt"
+
+line() { # name dir
+  local g="$2/g2.txt" seg="$2/segment.csv"
+  python3 - "$1" "$g" "$seg" <<'EOF'
+import csv, re, statistics as st, sys
+name, g2, seg = sys.argv[1:]
+text = open(g2).read()
+def grab(pat, default="?"):
+    m = re.search(pat, text)
+    return m.group(1) if m else default
+rows = list(csv.DictReader(open(seg)))
+work = [float(r["work_ms"]) for r in rows]
+stages = ""
+if rows and "mix_ms" in rows[0]:
+    stages = " | " + " ".join(f"{c[:-3]} {st.mean(float(r[c]) for r in rows):.3f}"
+                             for c in ["game_ms", "lines_ms", "ppu_ms", "vblank_ms", "m4a_ms", "mix_ms", "draw_ms"])
+else:
+    stages = f" | draw {st.mean(float(r['draw_ms']) for r in rows):.3f}"
+hot = float(grab(r"busy, ([0-9.]+) s at >=95%", "999"))
+trace = grab(r"trace: (\S+)")
+verdict = "PASS" if re.search(r"^PASS$", text, re.M) else "FAIL"
+print(f"{name:<22} trace: {trace} | {grab(r'1x: .* ([0-9.]+) fps')} fps | p99 {grab(r'dt ms .*p99 ([0-9.]+)')}"
+      f" | work mean {st.mean(work):.3f} p50 {st.median(work):.3f}{stages}"
+      f" | host {grab(r'host cpu: mean ([0-9]+%) busy')} busy, {hot:.1f} s at >=95%"
+      f" | {verdict}")
+EOF
+}
+
+for ((r = 1; r <= rounds; r++)); do
+  for spec in "$@"; do
+    name=${spec%%=*}
+    nro=${spec#*=}
+    label="$name-$mode-$r"
+    dir="$out/$label"
+    "$ROOT/tools/nx-g2.sh" "${docked[@]}" --nro "$nro" --out "$dir" "$label" > /dev/null 2>&1
+    line "$label" "$dir" | tee -a "$runs"
+  done
+done
+
+# Medians over the clean runs (host under 5 s at >= 95% busy), per NRO.
+python3 - "$runs" "$mode" "$@" <<'EOF'
+import re, statistics as st, sys
+runs, mode, specs = sys.argv[1], sys.argv[2], sys.argv[3:]
+lines = open(runs).read().splitlines()
+for spec in specs:
+    name = spec.split("=", 1)[0]
+    mine = [l for l in lines if re.match(rf"{re.escape(name)}-{mode}-\d+ ", l)]
+    clean = [l for l in mine if float(re.search(r"([0-9.]+) s at >=95%", l).group(1)) < 5]
+    if not clean:
+        print(f"{name} {mode}: no clean run of {len(mine)}")
+        continue
+    mean = st.median(float(re.search(r"work mean ([0-9.]+)", l).group(1)) for l in clean)
+    p50 = st.median(float(re.search(r"p50 ([0-9.]+)", l).group(1)) for l in clean)
+    print(f"{name} {mode}: {len(clean)} clean of {len(mine)} runs, median work mean {mean:.3f} ms, p50 {p50:.3f} ms")
+EOF

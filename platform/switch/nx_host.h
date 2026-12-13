@@ -60,6 +60,12 @@ bool nx_host_should_quit(void);
  * most once per 60 Hz display refresh. */
 void nx_host_present(const uint16_t *gba555, int w, int h);
 
+/* The frame's own stage times, logged in frames.csv after late_ms by the
+ * next nx_host_present (0 when never set). The game's: game code, lines,
+ * PPU, V-Blank, m4a's SoundMain (inside V-Blank), sound mix. */
+#define NX_HOST_STAGES 6
+void nx_host_set_stages(const uint64_t ns[NX_HOST_STAGES]);
+
 /* Whether the next nx_host_present will draw its picture: always at 1x;
  * while fast-forwarding, only when a display refresh has gone by. A caller
  * that skips rendering the frames this refuses passes NULL for them. */

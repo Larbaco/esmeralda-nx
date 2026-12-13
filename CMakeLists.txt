@@ -242,6 +242,8 @@ if(NINTENDO_SWITCH)
   set(NX_GIT_REV "unknown" CACHE STRING "Source revision shown in boot.log")
   target_compile_definitions(esmeralda PRIVATE "NX_GIT_REV=\"${NX_GIT_REV}\"")
   target_link_libraries(esmeralda PRIVATE nx_host)
+  # nx_game.c times m4a's SoundMain for frames.csv.
+  target_link_options(esmeralda PRIVATE -Wl,--wrap=SoundMain)
   set_target_properties(esmeralda PROPERTIES SUFFIX ".elf")
   nx_generate_nacp(
     OUTPUT "${CMAKE_BINARY_DIR}/esmeralda-nx.nacp"
