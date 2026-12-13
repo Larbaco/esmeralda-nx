@@ -1,0 +1,763 @@
+# Every screen a player reaches before the first gym, opened and closed,
+# from a clean start. Language: platform/replay.h. Run: tests/route/run.sh --menus
+
+goto start
+
+# --- Subroutines -------------------------------------------------------------
+# A screen that has just opened: its fade-in done and its windows drawn.
+label settle
+wait 30
+wait-until !fade max 600
+return
+
+# The start menu, open at its first entry.
+label start-menu
+press START until task:Task_ShowStartMenu max 300
+press UP until u8:start_menu.c:sStartMenuCursorPos=0 max 300
+return
+
+# From a screen the start menu opened: B until the field is back with the
+# start menu on it.
+label close-to-start-menu
+press B until cb2=CB2_Overworld & task:Task_ShowStartMenu & !fade max 1200
+return
+
+# The bag's pockets, from ITEMS: each one to the right, and back.
+label bag-pockets
+press RIGHT
+wait-until !task:item_menu.c:Task_SwitchBagPocket max 300
+wait 10
+screenshot bag-balls
+press RIGHT
+wait-until !task:item_menu.c:Task_SwitchBagPocket max 300
+wait 10
+screenshot bag-tms
+press RIGHT
+wait-until !task:item_menu.c:Task_SwitchBagPocket max 300
+wait 10
+screenshot bag-berries
+press RIGHT
+wait-until !task:item_menu.c:Task_SwitchBagPocket max 300
+wait 10
+screenshot bag-key-items
+call items-pocket
+return
+
+# The bag on its POKe BALLS or ITEMS pocket. A pocket switch takes the next
+# press while it slides, so one press at a time.
+label balls-pocket
+goto balls-pocket-done if bag_pocket=1
+press RIGHT
+wait-until !task:item_menu.c:Task_SwitchBagPocket max 300
+goto balls-pocket
+label balls-pocket-done
+return
+
+label berries-pocket
+goto berries-pocket-done if bag_pocket=3
+press RIGHT
+wait-until !task:item_menu.c:Task_SwitchBagPocket max 300
+goto berries-pocket
+label berries-pocket-done
+return
+
+label items-pocket
+goto items-pocket-done if bag_pocket=0
+press LEFT
+wait-until !task:item_menu.c:Task_SwitchBagPocket max 300
+goto items-pocket
+label berries-pocket
+goto berries-pocket-done if bag_pocket=3
+press RIGHT
+wait-until !task:item_menu.c:Task_SwitchBagPocket max 300
+goto berries-pocket
+label berries-pocket-done
+return
+
+label items-pocket-done
+return
+
+# The trainer card (the cursor on it): the front, A to the back, A to the
+# front, B to close.
+label trainer-card
+press A until task:trainer_card.c:Task_TrainerCard max 300
+wait 60
+wait-until !fade max 300
+screenshot card-front
+press A
+wait 60
+screenshot card-back
+press A
+wait 60
+call close-to-start-menu
+return
+
+# Walk back and forth in Route 101's grass until a wild battle starts.
+label find-wild
+hold LEFT until in_battle | x<=12 max 300
+goto found-wild if in_battle
+hold RIGHT until in_battle | x>=17 max 300
+goto find-wild if !in_battle
+label found-wild
+return
+
+# OPTION (the cursor on it): every setting one step to the right, then back.
+label option-menu
+press A until task:option_menu.c:Task_OptionMenuProcessInput max 600
+call settle
+screenshot option
+press RIGHT
+press DOWN
+press RIGHT
+press DOWN
+press RIGHT
+press DOWN
+press RIGHT
+press DOWN
+press RIGHT
+press DOWN
+press RIGHT
+screenshot option-changed
+press LEFT
+press UP
+press LEFT
+press UP
+press LEFT
+press UP
+press LEFT
+press UP
+press LEFT
+press UP
+press LEFT
+call close-to-start-menu
+return
+
+# SAVE (the cursor on it): YES, and YES to overwrite a save.
+label save-game
+press A until fn:start_menu.c:sSaveDialogCallback=start_menu.c:SaveYesNoCallback max 300
+wait 10
+screenshot save
+press A until field max 3000
+expect cb2=CB2_Overworld
+return
+
+# A Pokemon Center's 1F (every one has the same layout): from the door mat,
+# talk to the nurse (YES heals), and leave by the mat.
+label pc-heal
+walk-to 7 4
+face UP
+press A until locked max 300
+press A until field max 3000
+walk-to 7 8
+hold DOWN until !locked & field & map!=MAP_OLDALE_TOWN_POKEMON_CENTER_1F & map!=MAP_PETALBURG_CITY_POKEMON_CENTER_1F & map!=MAP_RUSTBORO_CITY_POKEMON_CENTER_1F max 600
+return
+
+label oldale-heal
+walk-to 6 16
+call pc-heal
+return
+
+label petalburg-heal
+walk-to 20 16
+call pc-heal
+return
+
+label rustboro-heal
+walk-to 16 38
+call pc-heal
+return
+
+label start
+# --- Title and the new-game speech -----------------------------------------
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+screenshot title
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until task:main_menu.c:Task_NewGameBirchSpeech_WaitToShowBirch max 600
+wait-until task:main_menu.c:Task_NewGameBirchSpeech_ThisIsAPokemon max 1200
+screenshot intro
+# Birch's speech, BOY, the name AAAAAAA (A types the letter under the
+# cursor; a full name moves the cursor to OK), YES, and the truck.
+press A until map=MAP_INSIDE_OF_TRUCK max 20000
+wait-until field max 1200
+dump-map truck
+
+# --- The truck, the house and the clock ------------------------------------
+# The door opens when the truck stops; the game walks the player off it and
+# into the house (LittlerootTown StepOffTruckMale), where Mom sends the
+# player upstairs (VAR_LITTLEROOT_INTRO_STATE 4).
+walk-to 3 2
+hold RIGHT until map=MAP_LITTLEROOT_TOWN max 3000
+auto until map=MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F & field max 3000
+walk-to 8 2
+expect map=MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F
+# The wall clock: A takes the time shown, the question starts on NO.
+walk-to 5 2
+face UP
+press A until task:wallclock.c:Task_SetClock_HandleInput max 600
+press A until task:wallclock.c:Task_SetClock_HandleConfirmInput max 600
+press UP
+press A until !task:wallclock.c:Task_SetClock_HandleConfirmInput max 600
+auto until flag:FLAG_SET_WALL_CLOCK & field max 3000
+expect var:VAR_LITTLEROOT_INTRO_STATE=6
+walk-to 7 1
+auto until var:VAR_LITTLEROOT_INTRO_STATE=7 & field max 6000
+
+# --- The bedroom: the wall clock, the wall map, the PC ----------------------------
+walk-to 8 2
+expect map=MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F
+walk-to 5 2
+face UP
+press A until task:wallclock.c:Task_ViewClock_HandleInput max 600
+call settle
+screenshot wall-clock
+press A until field max 600
+expect cb2=CB2_Overworld
+walk-to 2 2
+face UP
+press A until cb2=field_region_map.c:MCB2_FieldUpdateRegionMap max 600
+call settle
+screenshot wall-map
+press B until field max 600
+walk-to 0 2
+face UP
+press A until task:player_pc.c:PlayerPCProcessMenuInput max 600
+call settle
+screenshot player-pc
+# ITEM STORAGE, WITHDRAW ITEM: the Potion the PC starts with.
+press A until task:player_pc.c:ItemStorageMenuProcessInput max 300
+press A until task:player_pc.c:ItemStorage_ProcessInput max 300
+call settle
+screenshot pc-withdraw
+expect !bag:ITEM_POTION
+press A until task:player_pc.c:ItemStorage_HandleRemoveItem max 300
+expect bag:ITEM_POTION=1
+press A until task:player_pc.c:ItemStorageMenuProcessInput max 600
+# DEPOSIT ITEM: the bag, opened by the PC; B back.
+press DOWN
+press A until cb2=CB2_BagMenuRun max 600
+call settle
+screenshot pc-deposit
+press B until task:player_pc.c:ItemStorageMenuProcessInput max 600
+press B until task:player_pc.c:PlayerPCProcessMenuInput max 300
+# DECORATION: its categories; B back. TURN OFF.
+press DOWN 2
+press A until task:decoration.c:HandleDecorationActionsMenuInput max 300
+call settle
+screenshot pc-decoration
+press B until task:player_pc.c:PlayerPCProcessMenuInput max 300
+press B until field max 600
+expect cb2=CB2_Overworld
+
+# --- The start menu without a Pokemon: BAG, card, OPTION, SAVE, EXIT ----------------
+call start-menu
+press A until cb2=CB2_BagMenuRun max 600
+call settle
+screenshot bag-items
+call close-to-start-menu
+
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=1 max 300
+call trainer-card
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=3 max 300
+call option-menu
+press UP until u8:start_menu.c:sStartMenuCursorPos=2 max 300
+call save-game
+press START until task:Task_ShowStartMenu max 300
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=4 max 300
+press A until field max 300
+expect cb2=CB2_Overworld
+walk-to 7 1
+expect map=MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F
+
+# --- May's house: meeting her opens the way north ---------------------------
+walk-to 8 8
+hold DOWN until map=MAP_LITTLEROOT_TOWN & field max 600
+screenshot littleroot
+walk-to 14 8
+auto until map=MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F & field max 3000
+walk-to 2 2
+expect map=MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F
+walk-to 5 5
+face UP
+press A until locked max 300
+auto until var:VAR_LITTLEROOT_RIVAL_STATE=3 & field max 6000
+expect var:VAR_LITTLEROOT_TOWN_STATE=1
+walk-to 1 1
+walk-to 1 8
+hold DOWN until map=MAP_LITTLEROOT_TOWN & field max 600
+
+# --- Route 101: Birch, the bag, Mudkip --------------------------------------
+walk-to 11 1
+walk-to 11 0
+hold UP until map=MAP_ROUTE101 max 600
+auto until var:VAR_ROUTE101_STATE=2 & field max 3000
+dump-map route101
+walk-to 8 14
+face LEFT
+press A until task:starter_choose.c:Task_HandleStarterChooseInput max 1200
+press RIGHT
+press A until task:starter_choose.c:Task_HandleConfirmStarterInput max 300
+press A until in_battle max 600
+auto until choosing max 3000
+wait 30
+screenshot first-battle
+battle-auto
+expect species:0=SPECIES_MUDKIP
+expect var:VAR_BIRCH_LAB_STATE=2
+
+# --- The lab: no nickname, YES to seeing May ----------------------------------
+press B until task:script_menu.c:Task_HandleYesNoInput max 3000
+press B until !task:script_menu.c:Task_HandleYesNoInput max 300
+press B until task:script_menu.c:Task_HandleYesNoInput max 3000
+press A until var:VAR_BIRCH_LAB_STATE=3 max 600
+auto until field max 3000
+
+# --- The party with Mudkip: summary pages, an item given and taken, a Potion --------
+expect bag:ITEM_POTION=1
+call start-menu
+press A until cb2=CB2_UpdatePartyMenu max 600
+call settle
+screenshot party
+press A until task:party_menu.c:Task_HandleSelectionMenuInput max 300
+call settle
+screenshot party-mon-menu
+press A until task:pokemon_summary_screen.c:Task_HandleInput max 600
+call settle
+screenshot summary-info
+press RIGHT
+wait 30
+screenshot summary-skills
+press RIGHT
+wait 30
+screenshot summary-moves
+press A
+wait 30
+screenshot summary-move-detail
+press B
+wait 30
+press RIGHT
+wait 30
+screenshot summary-contest
+press B until task:Task_HandleChooseMonInput & !fade max 600
+# ITEM, GIVE: the bag; A on the Potion gives it.
+press A until task:party_menu.c:Task_HandleSelectionMenuInput max 300
+press DOWN
+press A
+press A until cb2=CB2_BagMenuRun max 600
+call settle
+screenshot party-give
+press A until !bag:ITEM_POTION max 600
+call settle
+screenshot party-gave
+press A until task:Task_HandleChooseMonInput max 600
+# ITEM, TAKE.
+press A until task:party_menu.c:Task_HandleSelectionMenuInput max 300
+press DOWN
+press A
+press DOWN
+press A until bag:ITEM_POTION=1 max 300
+call settle
+screenshot party-took
+press A until task:Task_HandleChooseMonInput max 600
+call close-to-start-menu
+press B until field max 300
+expect cb2=CB2_Overworld
+
+# --- Train on Route 101 before May's Treecko L5 ------------------------------
+walk-to 6 12
+hold DOWN until map=MAP_LITTLEROOT_TOWN & field max 600
+walk-to 11 0
+hold UP until map=MAP_ROUTE101 & field max 600
+label grind101
+grind 12 4 17 4 until level:0>=8 | hp_pct:0<50
+goto trained101 if level:0>=8
+walk-to 10 0
+hold UP until map=MAP_OLDALE_TOWN & field max 600
+call oldale-heal
+walk-to 10 19
+hold DOWN until map=MAP_ROUTE101 & field max 600
+goto grind101
+label trained101
+walk-to 10 0
+hold UP until map=MAP_OLDALE_TOWN & field max 600
+screenshot oldale
+call oldale-heal
+
+# --- May on Route 103 --------------------------------------------------------
+walk-to 10 0
+hold UP until map=MAP_ROUTE103 & field max 600
+walk-to 10 4
+face UP
+press A until in_battle max 1200
+battle-auto
+expect flag:FLAG_DEFEATED_RIVAL_ROUTE103
+expect var:VAR_BIRCH_LAB_STATE=4
+
+# --- Back to the lab: the Pokedex, the Poke Balls, the Running Shoes ----------
+# May waits in Oldale; the way south crosses her scene (8-10,19).
+walk-to 10 21
+hold DOWN until map=MAP_OLDALE_TOWN & field max 600
+walk-to 10 19
+hold DOWN until map=MAP_ROUTE101 & field max 600
+walk-to 10 19
+hold DOWN until map=MAP_LITTLEROOT_TOWN & field max 600
+walk-to 7 16
+auto until var:VAR_BIRCH_LAB_STATE=5 & field max 12000
+expect flag:FLAG_SYS_POKEDEX_GET
+walk-to 6 12
+hold DOWN until map=MAP_LITTLEROOT_TOWN & field max 600
+# Mom gives the Running Shoes on the way north.
+walk-to 11 0
+expect flag:FLAG_RECEIVED_RUNNING_SHOES
+hold UP until map=MAP_ROUTE101 & field max 600
+
+walk-to 10 0
+hold UP until map=MAP_OLDALE_TOWN & field max 600
+
+# --- The Oldale Mart: BUY ten Poke Balls and a Potion, SELL the Potion ----------------
+expect bag:ITEM_POKE_BALL=5
+expect bag:ITEM_POTION=1
+walk-to 14 6
+expect map=MAP_OLDALE_TOWN_MART
+walk-to 3 3
+face LEFT
+# "Welcome!" waits for A; then the menu.
+press A
+wait 60
+press A
+wait-until task:shop.c:Task_ShopMenu max 600
+call settle
+screenshot mart
+press A until task:shop.c:Task_BuyMenu max 600
+call settle
+screenshot mart-buy
+press A until task:shop.c:Task_BuyHowManyDialogueHandleInput max 300
+press UP 9
+screenshot mart-buy-ten
+press A until bag:ITEM_PREMIER_BALL=1 max 600
+expect bag:ITEM_POKE_BALL=15
+press A until task:shop.c:Task_BuyMenu max 600
+press DOWN
+press A until task:shop.c:Task_BuyHowManyDialogueHandleInput max 300
+press A until bag:ITEM_POTION=2 max 600
+press A until task:shop.c:Task_BuyMenu max 600
+press B
+wait-until task:shop.c:Task_ShopMenu & !fade max 600
+press DOWN
+press A until cb2=CB2_BagMenuRun max 600
+call settle
+screenshot mart-sell
+press A until task:item_menu.c:Task_ChooseHowManyToSell max 600
+press A until bag:ITEM_POTION=1 max 600
+press A until task:item_menu.c:Task_BagMenu_HandleInput max 600
+press B
+wait-until task:shop.c:Task_ShopMenu & !fade max 600
+press DOWN 2
+press A until field max 600
+expect cb2=CB2_Overworld
+walk-to 4 7
+hold DOWN until map=MAP_OLDALE_TOWN & field max 600
+
+# --- Route 101's grass, south of Oldale ------------------------------------------------
+walk-to 10 19
+hold DOWN until map=MAP_ROUTE101 & field max 600
+# --- A wild battle: BAG, a Poke Ball; another: POKEMON, a switch, RUN -------------
+walk-to 12 4
+call find-wild
+auto until choosing max 3000
+wait 30
+screenshot wild-battle
+label throw
+expect bag:ITEM_POKE_BALL>0
+press UP
+press RIGHT
+press A until cb2=CB2_BagMenuRun max 300
+call settle
+call balls-pocket
+call settle
+screenshot battle-bag
+press A until cb2!=CB2_BagMenuRun max 300
+auto until choosing | task:pokedex.c:Task_HandleCaughtMonPageInput max 3000
+goto throw if choosing
+# The Pokedex page of the new species, then YES to a nickname: the naming
+# screen, one letter changed, OK.
+call settle
+screenshot caught-dex-page
+press B
+wait-until !task:pokedex.c:Task_HandleCaughtMonPageInput max 600
+press A until cb2=naming_screen.c:CB2_NamingScreen max 900
+call settle
+screenshot nickname
+press B
+press A
+press START
+press A until cb2=BattleMainCB2 max 600
+auto until !in_battle & field max 3000
+expect party_count=2
+walk-to 12 4
+call find-wild
+auto until choosing max 3000
+press DOWN
+press LEFT
+press A until cb2=CB2_UpdatePartyMenu max 300
+call settle
+screenshot battle-party
+press DOWN
+press A until task:party_menu.c:Task_HandleSelectionMenuInput max 300
+press A until cb2!=CB2_UpdatePartyMenu max 300
+auto until choosing max 3000
+label run
+press RIGHT
+press DOWN
+press A
+auto until choosing | !in_battle max 3000
+goto run if in_battle
+wait-until field max 3000
+expect outcome=B_OUTCOME_RAN
+
+# --- BAG: the Potion, USE, on Mudkip -------------------------------------------
+grind 12 4 17 4 until hp_pct:0<80 max 30000
+expect bag:ITEM_POTION=1
+call start-menu
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=2 max 300
+press A until cb2=CB2_BagMenuRun max 600
+call settle
+call items-pocket
+press A
+call settle
+screenshot bag-potion-menu
+press A until cb2=CB2_UpdatePartyMenu & !fade max 600
+# LEFT: Mudkip's slot from either column.
+press LEFT
+press A until !bag:ITEM_POTION max 300
+wait-until hp_pct:0=100 max 600
+wait 60
+screenshot potion-used
+call close-to-start-menu
+press B until field max 300
+expect cb2=CB2_Overworld
+
+walk-to 10 0
+hold UP until map=MAP_OLDALE_TOWN & field max 600
+
+# --- The Oldale Pokemon Center: SOMEONE'S PC, DEPOSIT the Wurmple; the nurse -------
+# (One Pokemon on Route 102: with two, a trainer's next Pokemon asks to
+# switch, which the automatic player does not answer.)
+walk-to 6 16
+expect map=MAP_OLDALE_TOWN_POKEMON_CENTER_1F
+walk-to 10 2
+face UP
+press A until task:script_menu.c:Task_HandleMultichoiceInput max 600
+call settle
+screenshot pc-boot
+press A until task:pokemon_storage_system.c:Task_PCMainMenu max 600
+call settle
+screenshot storage-menu
+press DOWN
+press A until task:pokemon_storage_system.c:Task_PokeStorageMain & !fade max 600
+call settle
+screenshot storage-deposit
+press DOWN
+press A until task:pokemon_storage_system.c:Task_OnSelectedMon max 300
+press A until task:pokemon_storage_system.c:Task_DepositMenu max 300
+call settle
+screenshot storage-which-box
+press A
+wait-until !species:1 & task:pokemon_storage_system.c:Task_PokeStorageMain max 600
+screenshot storage-deposited
+press B until task:pokemon_storage_system.c:Task_PCMainMenu & !fade max 600
+call settle
+press B until field max 900
+expect cb2=CB2_Overworld
+expect party_count=1
+call pc-heal
+
+# --- Route 102 to Petalburg ----------------------------------------------------
+walk-to 0 10
+hold LEFT until map=MAP_ROUTE102 & field max 600
+# --- Route 102's Oran Berry tree: pick its berries -----------------------------------
+walk-to 24 3
+face UP
+press A until locked max 300
+wait 60
+screenshot berry-tree
+press A until bag:ITEM_ORAN_BERRY>0 max 1200
+press B until field & !locked max 1200
+walk-to 0 7
+hold LEFT until map=MAP_PETALBURG_CITY & field max 600
+
+# --- The Petalburg Pokemon Center: WITHDRAW with a summary, the item PC, the profile
+walk-to 20 16
+expect map=MAP_PETALBURG_CITY_POKEMON_CENTER_1F
+walk-to 10 2
+face UP
+press A until task:script_menu.c:Task_HandleMultichoiceInput max 600
+press A until task:pokemon_storage_system.c:Task_PCMainMenu max 600
+call settle
+press A until task:pokemon_storage_system.c:Task_PokeStorageMain & !fade max 600
+call settle
+screenshot storage-withdraw
+# The box's first Pokemon: SUMMARY (the summary screen and back), then WITHDRAW.
+press A until task:pokemon_storage_system.c:Task_OnSelectedMon max 300
+call settle
+press DOWN
+press A until task:pokemon_summary_screen.c:Task_HandleInput max 600
+call settle
+screenshot storage-summary
+press B
+wait-until task:pokemon_storage_system.c:Task_PokeStorageMain & !fade max 900
+call settle
+press A until task:pokemon_storage_system.c:Task_OnSelectedMon max 300
+wait 10
+press A
+wait-until !task:pokemon_storage_system.c:Task_OnSelectedMon & task:pokemon_storage_system.c:Task_PokeStorageMain max 600
+call settle
+screenshot storage-withdrawn
+press B until task:pokemon_storage_system.c:Task_PCMainMenu & !fade max 600
+call settle
+press B
+wait-until task:script_menu.c:Task_HandleMultichoiceInput max 900
+call settle
+expect party_count=2
+# The player's PC: DEPOSIT ITEM the Premier Ball, WITHDRAW ITEM it back.
+press DOWN
+press A until task:player_pc.c:PlayerPCProcessMenuInput max 600
+press A until task:player_pc.c:ItemStorageMenuProcessInput max 300
+press DOWN
+press A until cb2=CB2_BagMenuRun max 600
+call settle
+call balls-pocket
+press DOWN
+call settle
+screenshot pc-deposit-ball
+press A until !bag:ITEM_PREMIER_BALL max 600
+press A until task:player_pc.c:ItemStorageMenuProcessInput & !fade max 900
+press UP
+press A until task:player_pc.c:ItemStorage_ProcessInput max 300
+call settle
+screenshot pc-withdraw-ball
+press A until bag:ITEM_PREMIER_BALL=1 max 300
+press A until task:player_pc.c:ItemStorageMenuProcessInput max 600
+press B until task:player_pc.c:PlayerPCProcessMenuInput max 300
+press B until field max 900
+expect cb2=CB2_Overworld
+# The profile man: YES, the easy chat screen, B and YES to quit editing.
+walk-to 11 3
+face UP
+press A until task:script_menu.c:Task_HandleMultichoiceInput max 900
+press A until cb2=CB2_EasyChatScreen max 600
+call settle
+screenshot easy-chat
+press B
+wait 30
+screenshot easy-chat-quit
+press UP
+press A until cb2=CB2_Overworld max 600
+press A until field max 1200
+expect cb2=CB2_Overworld
+call pc-heal
+
+# --- The city sign ---------------------------------------------------------------------
+walk-to 17 17
+face UP
+press A until locked max 300
+wait 60
+screenshot sign
+press B until field & !locked max 600
+
+# --- The start menu with everything: POKeDEX, POKeMON, BAG, card, SAVE, EXIT ----------
+call start-menu
+press A until task:pokedex.c:Task_HandlePokedexInput max 600
+call settle
+screenshot pokedex
+# MUDKIP (No. 7): its entry, then AREA, CRY and SIZE. The list scrolls a
+# row per press.
+press DOWN
+wait 10
+press DOWN
+wait 10
+press DOWN
+wait 10
+press DOWN
+wait 10
+press DOWN
+wait 10
+press DOWN
+wait 10
+press A until task:pokedex.c:Task_HandleInfoScreenInput max 600
+call settle
+screenshot dex-entry
+# The bar over the entry starts on AREA; RIGHT moves it, A opens the page,
+# B comes back.
+press A
+wait-until task:pokedex_area_screen.c:Task_HandlePokedexAreaScreenInput max 600
+call settle
+screenshot dex-area
+press B
+wait-until task:pokedex.c:Task_HandleInfoScreenInput & !fade max 900
+press RIGHT
+press A
+wait-until task:pokedex.c:Task_HandleCryScreenInput max 600
+call settle
+screenshot dex-cry
+press B
+wait-until task:pokedex.c:Task_HandleInfoScreenInput & !fade max 900
+press RIGHT
+press A
+wait-until task:pokedex.c:Task_HandleSizeScreenInput max 600
+call settle
+screenshot dex-size
+press B
+wait-until task:pokedex.c:Task_HandleInfoScreenInput & !fade max 900
+press B
+wait-until task:pokedex.c:Task_HandlePokedexInput & !fade max 900
+call close-to-start-menu
+# POKeMON: SWITCH Mudkip with the second Pokemon, and back.
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=1 max 300
+press A until cb2=CB2_UpdatePartyMenu max 600
+call settle
+press A until task:party_menu.c:Task_HandleSelectionMenuInput max 300
+press DOWN
+press A
+wait 10
+press DOWN
+press A
+wait-until species:0!=SPECIES_MUDKIP & task:Task_HandleChooseMonInput max 600
+call settle
+screenshot party-switched
+# The cursor stays on Mudkip, now second: SWITCH it with the first.
+press A until task:party_menu.c:Task_HandleSelectionMenuInput max 300
+press DOWN
+press A
+wait 10
+press LEFT
+press A
+wait-until species:0=SPECIES_MUDKIP & task:Task_HandleChooseMonInput max 600
+call close-to-start-menu
+# BAG: every pocket with something in it; the Oran Berry's tag.
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=2 max 300
+press A until cb2=CB2_BagMenuRun max 600
+call settle
+call items-pocket
+wait 10
+screenshot bag-full-items
+call bag-pockets
+call berries-pocket
+press A
+wait 10
+screenshot berry-menu
+press A until cb2=berry_tag_screen.c:CB2_BerryTagScreen max 600
+call settle
+screenshot berry-tag
+press B
+wait-until cb2=CB2_BagMenuRun & !fade max 900
+call close-to-start-menu
+# The trainer card with the Pokedex, then SAVE over the first save.
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=3 max 300
+call trainer-card
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=4 max 300
+call save-game
+press START until task:Task_ShowStartMenu max 300
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=6 max 300
+press A until field max 300
+expect cb2=CB2_Overworld
+log end

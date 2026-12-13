@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 20:52:17 -0300
+Subject: [PATCH] native: the naming screen's sprites go with its data
+
+MainState_Exit frees sNamingScreen, and its sprites' callbacks (cursor,
+input arrow, underscore, page swap) read it. Returning to the field or the
+PC resets the sprites, but naming a caught Pokemon returns to BattleMainCB2,
+which animates them until the battle ends: the GBA reads its BIOS through
+NULL there on a black screen; natively it crashes. The exit resets the
+sprites with the data. Found by tests/route/menus.replay nicknaming the
+first Pokemon it catches.
+---
+ src/naming_screen.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/src/naming_screen.c b/src/naming_screen.c
+index 100ba1930..aaadd6393 100644
+--- a/src/naming_screen.c
++++ b/src/naming_screen.c
+@@ -703,6 +703,14 @@ static bool8 MainState_Exit(void)
+         DestroyTask(FindTaskIdByFunc(Task_NamingScreen));
+         FreeAllWindowBuffers();
+         FREE_AND_SET_NULL(sNamingScreen);
++#ifdef PLATFORM_NATIVE
++        // The sprites (all the naming screen's own: its set-up reset the
++        // rest) have callbacks that read sNamingScreen. A battle naming a
++        // caught Pokemon returns to BattleMainCB2, which animates them until
++        // the battle ends; the GBA reads its BIOS through NULL there on a
++        // black screen. Natively the sprites go with the data.
++        ResetSpriteData();
++#endif
+     }
+     return FALSE;
+ }
