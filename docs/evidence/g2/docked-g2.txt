@@ -1,0 +1,17 @@
+label: m1-spin-docked-1  mode: docked  flags: none
+nro: <scratch> (22ca7e0658bd)
+guest run: 20261213-012627 (before: 20261213-012337)
+host cpu: mean 30% busy, 0.0 s at >=95%, cpu pressure avg10 max 5.1% (16 cpus)
+pace resyncs (whole run): 3
+trace: same as tests/g2/host-trace.txt
+~/.cache/esmeralda-nx/ryu-evidence/m1-spin-docked-1/segment.csv: rows 0..7499 (warmup 0 skipped)
+GBA frame 16.7427 ms = 59.7275 fps
+1x: 7500 frames over 125.57 s, 59.727 fps
+  dt ms   p50 16.743  p95 16.743  p99 16.747  max 22.565
+  work ms p50 2.950  p95 4.640  p99 6.916  max 20.612
+  draw ms p50 0.877  p95 1.288  p99 2.712  max 15.620  (7500 drawn)
+  frames over 16.74 ms: 7404  over 17.5 ms: 21  over 33 ms: 0
+  late ms p50 0.000  p95 0.001  p99 0.005  max 5.823
+  over 17.5 ms: 4 with work over a frame, 17 with work under
+audio: 0 underrun(s), 0 frame(s) dropped, consumed 48001 frames/s, queue now 1530
+PASS

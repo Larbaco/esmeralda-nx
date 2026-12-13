@@ -1,0 +1,24 @@
+log: run dir sdmc:/switch/esmeralda-nx/logs/20261213-012627 (ok), writer thread rc=0x0
+[     3.106] boot: esmeralda-nx, applet type 0, docked, loader 'none', memory 3285 MiB
+[     3.143] crash: handler installed, module_base=0x8500000 text_size=0x76c000 report=/switch/esmeralda-nx/logs/20261213-012627/crash.txt
+[     4.439] video: docked, window 1920x1080, renderer opengles2, vsync off, filter sharp
+[     4.563] audio: audren 48000 Hz stereo, 4 wavebufs x 512 frames, queue cap 3072, prime 1024
+[     4.584] game: rev 64f7e38760
+[     4.591] game: 306 option(s) from sdmc:/switch/esmeralda-nx/args.txt, first: --rtc-fixed
+[     4.966] lines: 2 worker thread(s) on cores 1-2, with the game's on core 0
+[     5.388] video: game frame 284x160
+[     5.402] video: output 1920x1080, scale 6.750, filter sharp
+[     5.731] pace: 1151.4 ms behind at frame 0, resync
+[     6.208] pace: 426.4 ms behind at frame 3, resync
+[   156.843] exit: line worker 0 ran 465689 jobs, joined (rc=0x0) and closed (rc=0x0)
+[   156.843] exit: line worker 1 ran 477571 jobs, joined (rc=0x0) and closed (rc=0x0)
+[   156.844] exit: begin at frame 9000; 152.262 s, mean 59.109 fps, 2 resync(s); audio 0 underrun(s), 0 frame(s) dropped, 7229952 played (47483.6 Hz)
+[   156.844] heap probe (before cleanup): borrowed 0x20001c000 +0x9000 perm=0 attr=0x1
+[   156.844] heap probe (before cleanup): borrowed 0x2082ab000 +0x6000 perm=3 attr=0x1
+[   156.844] heap probe (before cleanup): borrowed 0x2082b8000 +0x9000 perm=0 attr=0x1
+[   156.844] heap probe (before cleanup): 59 region(s) in 0x200000000 +3236 MiB, 3 borrowed (a thread stack not threadClosed; hbl fails 0xD401 on it)
+[   156.846] exit: thread audio joined (rc=0x0) and closed (rc=0x0); voice restarts 0
+[   156.953] exit: SDL video closed
+exit: thread log-writer joined (rc=0x0) and closed (rc=0x0)
+[   156.954] heap probe (final): 1 region(s) in 0x200000000 +3236 MiB, 0 borrowed (a thread stack not threadClosed; hbl fails 0xD401 on it)
+[   156.955] exit: done in 111.1 ms, returning to the loader

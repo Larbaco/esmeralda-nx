@@ -69,12 +69,59 @@ and docked, into `docs/evidence/nx-game/`.
 | G2, 1×, 10580 frames (176 s) | 59.683 fps, p99 18.55 ms (fail) | 59.641 fps, p99 18.73 ms (fail) |
 | G5, ZR held 20 s | 179.18 fps (3.00×) | 179.18 fps (3.00×) |
 
-Why G2's p99 fails in Ryujinx: a 1× frame's work is p50 8.7 ms and p99
-15.6 ms, of which the PPU is about 7 ms (measured by wrapping
-`ppu_render_line`; the game's own code is under 0.2 ms). The same build's
-native x86-64 frame is about 1 ms, so the cost is Ryujinx's JIT on the
-per-dot PPU code. Of the 210 frames over 17.5 ms, 61 had work over a frame;
-the other 144 finished early and woke late from the sleep, which is the
-host jitter the skeleton showed alone (p99 17.35–17.55 ms). Spinning the
-last 2 ms of each wait made p95 exact but p99 worse (20.3 ms): the spinning
-thread slowed the frame work. The OLED is not measured.
+The G2 row above is a build before widescreen and before the PPU work
+below, on another segment; G2 now passes (Performance).
+
+## Performance (G2)
+
+`tools/nx-g2.sh [--docked] <label>` measures G2 in Ryujinx. It continues
+the owner's Route 101 save with the keys in `tests/g2/presses.txt`: three
+wild battles in the grass and the walks between them. It judges frames
+1400-8899 (7500 frames, 125.6 s) with `tools/frame-stats.py`, and fails a
+run whose `--trace` differs from `tests/g2/host-trace.txt`. frames.csv has
+`late_ms`, the frame boundary minus its pacing deadline, so frame-stats
+splits the frames over 17.5 ms into those whose work took over a frame and
+those that woke late.
+
+| G2 segment, Ryujinx | handheld | docked |
+|---|---|---|
+| fbea368 (before) | 58.551 fps, p99 25.80 ms, work p50 16.0 ms (fail) | not run |
+| now | 59.727 fps, p99 16.746 ms in 3 of 3 runs, work p50 2.93 ms (pass) | 59.727 fps, p99 16.747-16.750 ms in 3 of 3 runs, work p50 2.95 ms (pass) |
+
+`docs/evidence/g2/` has every run (`runs.txt`, host load included) and the
+report, boot.log and trace of one handheld and one docked run. With the
+whole wait slept (`--pace-spin-us 0`) docked runs gave p99 17.12, 18.33
+and 17.30 ms. The NRO's screenshots at 10 frames of the segment equal the
+host build's pixel for pixel, and G5 still holds: 179.18 fps (3.00x) with
+ZR held.
+
+What changed, in the order measured (`docs/GOAL.md`, iteration 11):
+
+- **Lines drawn after the frame, on three cores.** `frame.c` captures each
+  line's registers at its moment (`ppu_capture_line`) and draws all 160
+  lines after line 159 (`ppu_draw_captured_line`). H-Blank code in pret
+  writes I/O registers only, which the capture holds;
+  `ESMERALDA_PPU_CHECK=1` draws every line both ways and counts the frames
+  that differ (0 on the G2 segment). On the Switch the game's thread and
+  workers on cores 1 and 2 share the lines (`platform/switch/nx_lines.c`).
+  Work p50 17.5 to 6.1 ms.
+- **Cheaper dots.** Text BGs decode a tile row at a time; a dot whose
+  window turns effects off takes the top pixel alone; windows mark spans;
+  OAM is read once a frame. Work p50 6.1 to 3.0 ms.
+- **Pacing that spins the last 1.5 ms.** With the work at 3 ms, most
+  frames over 17.5 ms were late wakes from the sleep: `late_ms` p50
+  0.06 ms but p99 0.7-1.5 ms, 51-83 frames a run against a budget of 75.
+  The wait now sleeps to 1.5 ms before the deadline and spins on the tick
+  (`--pace-spin-us N` in args.txt; 0 sleeps the whole wait).
+
+Discarded: composing the top-only dots back to front, layer by layer, gave
+no measurable gain on the host profile.
+
+`tools/ppu-gates.sh` is the pixel gate for PPU and frame-loop changes: p1
+and g3 reproduce their evidence, the first-gym route logs
+`docs/evidence/g1/run.log` with screenshots whose center 240 columns equal
+`docs/evidence/g1`, and the G2 segment passes `ESMERALDA_PPU_CHECK`.
+
+Host load decides Ryujinx runs. A run during which other jobs held the
+host at 95% busy for tens of seconds fails either way (41-57 fps); runs on
+an idle host are the ones compared. The OLED is not measured.

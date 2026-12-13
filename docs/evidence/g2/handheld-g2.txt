@@ -1,0 +1,17 @@
+label: m1-spin-handheld-1  mode: handheld  flags: none
+nro: <scratch> (22ca7e0658bd)
+guest run: 20261213-012337 (before: 20261213-012008)
+host cpu: mean 28% busy, 0.0 s at >=95%, cpu pressure avg10 max 20.8% (16 cpus)
+pace resyncs (whole run): 8
+trace: same as tests/g2/host-trace.txt
+~/.cache/esmeralda-nx/ryu-evidence/m1-spin-handheld-1/segment.csv: rows 0..7499 (warmup 0 skipped)
+GBA frame 16.7427 ms = 59.7275 fps
+1x: 7500 frames over 125.57 s, 59.727 fps
+  dt ms   p50 16.743  p95 16.743  p99 16.746  max 21.684
+  work ms p50 2.933  p95 4.485  p99 6.741  max 21.683
+  draw ms p50 0.871  p95 1.264  p99 2.689  max 19.004  (7500 drawn)
+  frames over 16.74 ms: 7421  over 17.5 ms: 16  over 33 ms: 0
+  late ms p50 0.000  p95 0.001  p99 0.003  max 4.942
+  over 17.5 ms: 3 with work over a frame, 13 with work under
+audio: 0 underrun(s), 71 frame(s) dropped, consumed 48001 frames/s, queue now 1702
+PASS
