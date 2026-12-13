@@ -12,7 +12,8 @@
 # and compares it with tests/g2/host-trace.txt, the host build's trace of the
 # same keys, so a run that played a different game fails.
 #
-# usage: tools/nx-g2.sh [--docked] [--nro FILE] [--out DIR] <label>
+# usage: tools/nx-g2.sh [--docked] [--nro FILE] [--out DIR] [--args "OPTIONS"] <label>
+#   --args    more options for args.txt (the host's, e.g. --pace-spin-us N)
 #   RYU_ROOT  the isolated Ryujinx root (default /tmp/esmeralda-ryu);
 #             its SD must hold sdmc:/switch/esmeralda-nx/rom.gba
 #   G2_SAVE   the Route 101 save (default the owner's
@@ -30,15 +31,17 @@ RTC=1798761600 # 2027-01-01 00:00 UTC
 
 run_args=()
 out=""
+extra=""
 while [[ $# -gt 0 && "$1" == --* ]]; do
   case "$1" in
     --docked) run_args+=(--docked); shift ;;
     --nro) run_args+=(--nro "$2"); shift 2 ;;
     --out) out="$2"; shift 2 ;;
+    --args) extra="$2"; shift 2 ;;
     *) echo "unknown option $1" >&2; exit 2 ;;
   esac
 done
-[[ $# -eq 1 ]] || { sed -n '2,21p' "$0" >&2; exit 2; }
+[[ $# -eq 1 ]] || { sed -n '2,22p' "$0" >&2; exit 2; }
 label=$1
 out="${out:-$HOME/.cache/esmeralda-nx/ryu-evidence/$label}"
 [[ " ${run_args[*]} " == *" --nro "* ]] || run_args+=(--nro "$ROOT/build/nx-game/esmeralda-nx.nro")
@@ -47,7 +50,7 @@ out="${out:-$HOME/.cache/esmeralda-nx/ryu-evidence/$label}"
 rm -f "$SD"/emerald.sav* "$SD/g2-trace.txt"
 cp "$SAVE" "$SD/emerald.sav"
 chmod u+w "$SD/emerald.sav"
-args="--rtc-fixed $RTC --frames $FRAMES $(cat "$ROOT/tests/g2/presses.txt") --trace $GUEST/g2-trace.txt"
+args="--rtc-fixed $RTC --frames $FRAMES $(cat "$ROOT/tests/g2/presses.txt") --trace $GUEST/g2-trace.txt $extra"
 "$ROOT/tools/ryu-run.sh" "${run_args[@]}" --out "$out" --args "$args" "$label" 300 "sleep:1" > /dev/null
 cp "$SD/g2-trace.txt" "$out/g2-trace.txt" 2>/dev/null || true
 

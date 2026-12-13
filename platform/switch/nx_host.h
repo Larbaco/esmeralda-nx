@@ -77,6 +77,9 @@ void nx_host_set_ff_multiplier(int mult);
 /* Pacing without ZR: true = uncapped (PERF runs), false = 59.7275 Hz. */
 void nx_host_set_uncapped(bool uncapped);
 void nx_host_set_filter(NxFilter filter);
+/* The pacing wait sleeps to ns before the deadline, then spins on the system
+ * tick to it; 0 sleeps the whole wait. Default 1.5 ms. */
+void nx_host_set_pace_spin(uint64_t ns);
 
 /* One line to boot.log and svcOutputDebugString (live in Ryujinx's log). */
 void nx_host_log(const char *fmt, ...) __attribute__((format(printf, 1, 2)));

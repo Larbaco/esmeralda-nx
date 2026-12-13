@@ -42,7 +42,9 @@ Pad mapping: A=A, B=B, L=L, R=R, Plus=Start, Minus=Select, D-pad or left stick
 (dead zone 8192) = D-pad, ZR = fast-forward.
 
 Pacing runs on the system tick, with the renderer's vsync off. Each frame
-sleeps to an absolute deadline every 16.7427 ms (GBA 59.7275 Hz), so the GBA
+waits for an absolute deadline every 16.7427 ms (GBA 59.7275 Hz): it sleeps
+to 1.5 ms before it and spins on the tick for the rest
+(`nx_host_set_pace_spin`, `docs/NX_GAME.md` "Performance"), so the GBA
 rate sets the game speed, not the panel's 60 Hz. More than 4 frames behind
 (HOME, sleep, a host stall in the emulator) resyncs and logs `pace: … resync`.
 Under fast-forward the deadline step is divided by the multiplier, and frames
