@@ -4,6 +4,12 @@
 # contact sheets in docs/evidence/g4/. Exits 1 if any check fails.
 #
 #   tools/check-saves.sh [BUILD_DIR]       (default build/dev)
+#   tools/check-saves.sh --nro             the Switch NRO under Ryujinx
+#
+# --nro runs every native side in build/nx-game/esmeralda-nx.nro under
+# Ryujinx (tools/nx-esmeralda.sh, the ROM in the isolated root's SD) and
+# writes docs/evidence/g4-nx/. It skips d and e, which kill and move the
+# Linux process.
 #
 # Inputs (defaults in ~/.cache/esmeralda-nx, never committed):
 #   ESMERALDA_ROM  the owner's ROM            (emerald.gba)
@@ -40,12 +46,18 @@
 #     save ~3200 lag frames, 54 s, later).
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+NRO=0
+if [[ "${1:-}" == --nro ]]; then
+  NRO=1
+  shift
+fi
 BUILD="$(realpath "${1:-$ROOT/build/dev}")"
 CACHE="$HOME/.cache/esmeralda-nx"
 export ESMERALDA_ROM="${ESMERALDA_ROM:-$CACHE/emerald.gba}"
 MGBA_RUN="${MGBA_RUN:-$CACHE/tools/mgba-run.sh}"
 SAVES_DIR="${SAVES_DIR:-$CACHE/saves}"
 OUT="$ROOT/docs/evidence/g4"
+((NRO)) && OUT="$ROOT/docs/evidence/g4-nx"
 FACTS="$ROOT/tools/save-facts.py"
 EPOCH=1767225600
 WORK="$(mktemp -d)"
@@ -63,8 +75,11 @@ check() { # check NAME CONDITION-COMMAND...
 }
 
 # --narrow: the comparisons are pixel for pixel against mGBA's 240x160.
-native() { "$BUILD/esmeralda" --headless --narrow --rtc-fixed "${RTC:-$EPOCH}" "$@" >/dev/null; }
+ESMERALDA=("$BUILD/esmeralda")
+((NRO)) && ESMERALDA=("$ROOT/tools/nx-esmeralda.sh")
+native() { "${ESMERALDA[@]}" --headless --narrow --rtc-fixed "${RTC:-$EPOCH}" "$@" >/dev/null; }
 facts() { python3 -I "$FACTS" "$1"; }
+same_changes() { python3 -I "$FACTS" --changes "$@" >/dev/null; }
 fact() { python3 -I "$FACTS" "$1" --json | python3 -Ic "import json,sys; print(json.load(sys.stdin)['$2'])"; }
 
 # Native keys: START skips the intro, START on the title, A on CONTINUE; the
@@ -149,8 +164,7 @@ check_idle_save() {
   echo "  native: $(facts "$n")"
   echo "  mGBA:   $(facts "$m")"
   { python3 -I "$FACTS" --changes "$src" "$n" "$m" || true; } | sed 's/^/    /'
-  check "$2: continue and save changes the same bytes natively (A) as in mGBA (B)" \
-    python3 -I "$FACTS" --changes "$src" "$n" "$m" >/dev/null
+  check "$2: continue and save changes the same bytes natively (A) as in mGBA (B)" same_changes "$src" "$n" "$m"
 }
 
 same_overworld() { # same_overworld A B: the player's spot and the map agree
@@ -231,6 +245,9 @@ check "c: mGBA continues in the house, where native does" same_overworld "$WORK/
 sheet "$OUT/c-new-game-in-mgba.png" "native Littleroot:$WORK/c-n-littleroot.png" \
   "native saved:$WORK/c-n-saved.png" "mGBA continue:$WORK/c-m-cont.png" "mGBA overworld:$WORK/c-m-ow.png"
 
+if ((NRO)); then
+  echo "== d, e: skipped (--nro)"
+else
 echo "== d. killed mid-save, a whole save survives"
 # The b save sequence, killed inside its flush.
 for fault in temp-written old-removed; do
@@ -270,6 +287,8 @@ cp "$src" "$WORK/beside/emerald.sav"
   --shot "1250:$WORK/e-beside.png" >/dev/null)
 box=$(diff_px "$WORK/e-beside.png" "$WORK/teros-n-cont.png" "${CONTINUE_BOX[@]}")
 check "e: emerald.sav beside the executable is the default ($box px differ)" test "$box" -eq 0
+
+fi
 
 echo "== f. the cartridge clock drives the time-based events as in mGBA"
 seconds() { # seconds 20d10:25:43

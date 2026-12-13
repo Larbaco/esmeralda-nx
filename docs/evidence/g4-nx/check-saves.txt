@@ -1,0 +1,57 @@
+# tools/check-saves.sh --nro: build/nx-game/esmeralda-nx.nro 1bd0d9996e44 under Ryujinx, p1-build ac01c17
+== a. real saves continue natively as in mGBA
+  teros: counter=1 name=Teros time=0:05:13 badges=0 map=0.9 LittlerootTown pos=[7, 17] clock=0d12:09:00
+PASS a teros: CONTINUE box identical to mGBA (0 px differ)
+    overworld: 1024 px differ, 0 in the player's box
+PASS a teros: same map and spot as mGBA
+PASS a teros: continuing leaves the file as it was
+  baco: counter=2 name=Baco time=0:25:45 badges=0 map=0.16 Route101 pos=[3, 16] clock=1d00:04:50
+PASS a baco: CONTINUE box identical to mGBA (0 px differ)
+    overworld: 360 px differ, 0 in the player's box
+PASS a baco: same map and spot as mGBA
+PASS a baco: continuing leaves the file as it was
+== b. a native save continues in mGBA
+  before: counter=1 name=Teros time=0:05:13 badges=0 map=0.9 LittlerootTown pos=[7, 17] clock=0d12:09:00
+  native: counter=2 name=Teros time=0:05:26 badges=0 map=0.9 LittlerootTown pos=[7, 17] clock=0d12:09:00
+  mGBA:   counter=2 name=Teros time=0:05:24 badges=0 map=0.9 LittlerootTown pos=[7, 17] clock=0d12:09:00
+    SaveBlock2: A changed 10 bytes, B 10, left out 0; only A 0, only B 0
+    SaveBlock1: A changed 682 bytes, B 767, left out 141; only A 0, only B 0
+    PokemonStorage: A changed 0 bytes, B 0, left out 0; only A 0, only B 0
+PASS b: continue and save changes the same bytes natively (A) as in mGBA (B)
+  before: counter=1 name=Teros time=0:05:13 badges=0 map=0.9 LittlerootTown pos=[7, 17] clock=0d12:09:00
+  after:  counter=2 name=Teros time=0:06:11 badges=0 map=0.9 LittlerootTown pos=[10, 17] clock=0d12:09:00
+PASS b: counter 1 -> 2
+PASS b: position [7, 17] -> [10, 17], 3 tiles right
+PASS b: play time 0:05:13 -> 0:06:11, past a minute
+    overworld: 1224 px differ, 0 in the player's box
+PASS b: mGBA continues the native save on the new spot
+PASS b: mGBA's overworld moved from the old save's (22364 px differ)
+PASS b: mGBA's CONTINUE time changed (13 px differ)
+== c. a new game saved natively continues in mGBA
+  native save: counter=1 name=AAAAAAA time=0:01:16 badges=0 map=1.0 LittlerootTown_BrendansHouse_1F pos=[8, 7] clock=0d00:00:00
+PASS c: the native new game saved in Littleroot
+PASS c: the player's name
+PASS c: mGBA's CONTINUE box identical to native (0 px differ)
+    overworld: 1205 px differ, 0 in the player's box
+PASS c: mGBA continues in the house, where native does
+== d, e: skipped (--nro)
+== f. the cartridge clock drives the time-based events as in mGBA
+  before: counter=1 name=Teros time=0:05:13 badges=0 map=0.9 LittlerootTown pos=[7, 17] clock=0d12:09:00
+  native: counter=2 name=Teros time=0:05:26 badges=0 map=0.9 LittlerootTown pos=[7, 17] clock=20d10:25:43
+  mGBA:   counter=2 name=Teros time=0:05:24 badges=0 map=0.9 LittlerootTown pos=[7, 17] clock=20d10:26:38
+    SaveBlock2: A changed 14 bytes, B 14, left out 0; only A 0, only B 0
+    SaveBlock1: A changed 729 bytes, B 811, left out 141; only A 0, only B 0
+    PokemonStorage: A changed 0 bytes, B 0, left out 0; only A 0, only B 0
+PASS f teros: continue and save changes the same bytes natively (A) as in mGBA (B)
+PASS f teros: time-based events ran natively (clock 0d12:09:00 -> 20d10:25:43)
+PASS f teros: native clock 20d10:25:43, mGBA 20d10:26:38: 55 s apart
+  before: counter=2 name=Baco time=0:25:45 badges=0 map=0.16 Route101 pos=[3, 16] clock=1d00:04:50
+  native: counter=3 name=Baco time=0:25:58 badges=0 map=0.16 Route101 pos=[3, 16] clock=21d00:02:21
+  mGBA:   counter=3 name=Baco time=0:25:56 badges=0 map=0.16 Route101 pos=[3, 16] clock=21d00:03:16
+    SaveBlock2: A changed 13 bytes, B 13, left out 0; only A 0, only B 0
+    SaveBlock1: A changed 691 bytes, B 743, left out 89; only A 0, only B 0
+    PokemonStorage: A changed 0 bytes, B 0, left out 0; only A 0, only B 0
+PASS f baco: continue and save changes the same bytes natively (A) as in mGBA (B)
+PASS f baco: time-based events ran natively (clock 1d00:04:50 -> 21d00:02:21)
+PASS f baco: native clock 21d00:02:21, mGBA 21d00:03:16: 55 s apart
+== 0 failed
