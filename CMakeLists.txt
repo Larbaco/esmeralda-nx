@@ -229,6 +229,9 @@ target_include_directories(esmeralda PRIVATE "${CMAKE_SOURCE_DIR}/platform")
 target_compile_options(esmeralda PRIVATE -iquote "${PRET_DIR}/include")
 target_compile_definitions(esmeralda PRIVATE ${GAME_DEFINES})
 target_compile_options(esmeralda PRIVATE ${GAME_CHAR_FLAGS} -std=gnu17 -fno-strict-aliasing -fwrapv)
+# The platform's loops (the PPU's lines, the sound mix) gain from -O3's
+# vectorizing and unrolling; pret's game code keeps the build type's level.
+target_compile_options(esmeralda PRIVATE -O3)
 target_link_libraries(esmeralda PRIVATE ZLIB::ZLIB)
 if(SDL2_FOUND)
   target_link_libraries(esmeralda PRIVATE SDL2::SDL2)
