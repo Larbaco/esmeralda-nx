@@ -30,6 +30,9 @@ static SDL_Texture *s_sharp; /* integer-upscaled frame, bilinear */
 static int s_tex_w, s_tex_h, s_sharp_w, s_sharp_h;
 static int s_out_w, s_out_h;
 static uint32_t s_lut[32768]; /* GBA 555 -> SDL ABGR8888 (R,G,B,A bytes) */
+#define PICTURE_MAX_W 512
+#define PICTURE_MAX_H 256
+static uint32_t s_rgba[PICTURE_MAX_W * PICTURE_MAX_H]; /* the picture as uploaded, rows packed */
 
 static AppletOperationMode s_mode;
 static NxFilter s_filter = NX_FILTER_SHARP;
@@ -109,9 +112,20 @@ static SDL_Texture *make_texture(int access, int w, int h, SDL_ScaleMode mode) {
     return t;
 }
 
-static void draw_frame(const uint16_t *px, int w, int h) {
-    void *pixels;
-    int pitch, ow, oh, dw, dh;
+void nx_host_convert_row(int y, const uint16_t *gba555, int w) {
+    uint32_t *row = &s_rgba[(size_t)y * (size_t)w];
+
+    if (y < 0 || y >= PICTURE_MAX_H || w <= 0 || w > PICTURE_MAX_W) {
+        return;
+    }
+    for (int x = 0; x < w; x++) {
+        row[x] = s_lut[gba555[x] & 0x7FFF];
+    }
+}
+
+/* Draws s_rgba, w x h. */
+static void draw_frame(int w, int h) {
+    int ow, oh, dw, dh;
     float scale;
     SDL_Rect dst;
 
@@ -127,16 +141,7 @@ static void draw_frame(const uint16_t *px, int w, int h) {
             return;
         }
     }
-    if (SDL_LockTexture(s_tex, NULL, &pixels, &pitch) == 0) {
-        for (int y = 0; y < h; y++) {
-            uint32_t *row = (uint32_t *)((uint8_t *)pixels + (size_t)y * (size_t)pitch);
-            const uint16_t *src = px + (size_t)y * (size_t)w;
-            for (int x = 0; x < w; x++) {
-                row[x] = s_lut[src[x] & 0x7FFF];
-            }
-        }
-        SDL_UnlockTexture(s_tex);
-    }
+    SDL_UpdateTexture(s_tex, NULL, s_rgba, w * (int)sizeof(s_rgba[0]));
 
     SDL_GetRendererOutputSize(s_ren, &ow, &oh);
     if (ow != s_out_w || oh != s_out_h) {
@@ -270,7 +275,18 @@ bool nx_host_picture_wanted(void) {
     return mult == 1 || now_ns() - s_last_draw_ns + paced_ns(mult) >= DRAW_MIN_NS;
 }
 
+static void present(bool picture, const uint16_t *gba555, int w, int h);
+
 void nx_host_present(const uint16_t *gba555, int w, int h) {
+    present(gba555 != NULL, gba555, w, h);
+}
+
+void nx_host_present_converted(int w, int h) {
+    present(true, NULL, w, h);
+}
+
+/* gba555 NULL with picture: the rows are converted already. */
+static void present(bool picture, const uint16_t *gba555, int w, int h) {
     bool ff = s_input.fast_forward;
     int mult = ff ? s_ff_mult : (s_uncapped ? 0 : 1);
     bool drawn = false;
@@ -280,8 +296,12 @@ void nx_host_present(const uint16_t *gba555, int w, int h) {
     int n;
 
     t = now_ns();
-    if (s_video_ok && gba555 != NULL && (mult == 1 || t - s_last_draw_ns + paced_ns(mult) >= DRAW_MIN_NS)) {
-        draw_frame(gba555, w, h);
+    if (s_video_ok && picture && w <= PICTURE_MAX_W && h <= PICTURE_MAX_H
+        && (mult == 1 || t - s_last_draw_ns + paced_ns(mult) >= DRAW_MIN_NS)) {
+        for (int y = 0; gba555 != NULL && y < h; y++) {
+            nx_host_convert_row(y, gba555 + (size_t)y * (size_t)w, w);
+        }
+        draw_frame(w, h);
         s_last_draw_ns = t;
         drawn = true;
     }

@@ -19,6 +19,12 @@ void video_shutdown(void);
  * window. */
 bool video_present(const uint16_t *pixels, uint16_t *held);
 
+/* Line `line` (width dots, BGR555) of the picture the next video_present
+ * shows has been drawn. The line workers call it, on any thread and for
+ * distinct lines at once, so a host can convert the picture for its texture
+ * while it is drawn. */
+void video_line_drawn(unsigned line, const uint16_t *row, unsigned width);
+
 /* Waits out the rest of the frame period, GBATEK's 59.7275 Hz. */
 void video_pace(void);
 

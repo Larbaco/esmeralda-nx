@@ -8,6 +8,7 @@
  */
 #include "nx_game.h"
 
+#include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -69,6 +70,15 @@ void __wrap_SoundMain(void)
     s_sound_main_ns = armTicksToNs(armGetSystemTick() - t);
 }
 
+/* Rows of the next picture converted by the line workers. */
+static atomic_uint s_rows_converted;
+
+void video_line_drawn(unsigned line, const uint16_t *row, unsigned width)
+{
+    nx_host_convert_row((int)line, row, (int)width);
+    atomic_fetch_add_explicit(&s_rows_converted, 1, memory_order_relaxed);
+}
+
 bool video_present(const uint16_t *pixels, uint16_t *held)
 {
     const uint64_t *stage = frame_stage_ns();
@@ -78,7 +88,10 @@ bool video_present(const uint16_t *pixels, uint16_t *held)
     };
 
     nx_host_set_stages(ns);
-    nx_host_present(pixels, (int)s_width, FRAME_HEIGHT);
+    if (pixels != NULL && atomic_exchange(&s_rows_converted, 0) == FRAME_HEIGHT)
+        nx_host_present_converted((int)s_width, FRAME_HEIGHT);
+    else
+        nx_host_present(pixels, (int)s_width, FRAME_HEIGHT);
     frame_skip_next_picture(!nx_host_picture_wanted());
     *held = nx_host_poll_input().keys;
     return !nx_host_should_quit();

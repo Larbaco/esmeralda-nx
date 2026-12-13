@@ -23,6 +23,7 @@
 #include "sound_grid.h"
 #include "sound_mix.h"
 #include "timer.h"
+#include "video.h"
 
 /* Frames of sound queued before playback starts, so the device does not
  * starve on the first frames (uehlbran's frame.c). */
@@ -169,8 +170,10 @@ static void capture_line(uint16_t line)
 
 static void draw_captured(unsigned line)
 {
-    report_render_error("ppu_draw_captured_line", line,
-                        ppu_draw_captured_line((uint16_t)line, &frame.pixels[(size_t)line * ppu_line_width()]));
+    uint16_t *row = &frame.pixels[(size_t)line * ppu_line_width()];
+
+    report_render_error("ppu_draw_captured_line", line, ppu_draw_captured_line((uint16_t)line, row));
+    video_line_drawn(line, row, ppu_line_width());
 }
 
 static void draw_lines(void)
