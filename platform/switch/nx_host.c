@@ -417,6 +417,41 @@ bool nx_host_picture_wanted(void) {
     return mult == 1 || now_ns() - s_last_draw_ns + paced_ns(mult) >= DRAW_MIN_NS;
 }
 
+/* frames.csv's fields, each followed by a comma, without printf: the row is
+ * written on the game thread every frame. */
+static char *put_u64(char *p, uint64_t v) {
+    char digits[20];
+    int n = 0;
+
+    do {
+        digits[n++] = (char)('0' + v % 10);
+        v /= 10;
+    } while (v != 0);
+    while (n > 0) {
+        *p++ = digits[--n];
+    }
+    *p++ = ',';
+    return p;
+}
+
+/* ns as milliseconds with three decimals, rounded to the nearest microsecond. */
+static char *put_ms(char *p, int64_t ns) {
+    uint64_t us;
+
+    if (ns < 0) {
+        *p++ = '-';
+        ns = -ns;
+    }
+    us = ((uint64_t)ns + 500) / 1000;
+    p = put_u64(p, us / 1000);
+    p[-1] = '.';
+    *p++ = (char)('0' + us % 1000 / 100);
+    *p++ = (char)('0' + us % 100 / 10);
+    *p++ = (char)('0' + us % 10);
+    *p++ = ',';
+    return p;
+}
+
 static void present(bool picture, const uint16_t *gba555, int w, int h);
 
 void nx_host_present(const uint16_t *gba555, int w, int h) {
@@ -434,7 +469,7 @@ static void present(bool picture, const uint16_t *gba555, int w, int h) {
     bool drawn = false;
     uint64_t t, work_end, boundary, render_ns = 0;
     NxAudioStats a;
-    char row[288];
+    char row[512]; /* every field at its widest fits */
     int n;
 
     t = now_ns();
@@ -452,16 +487,28 @@ static void present(bool picture, const uint16_t *gba555, int w, int h) {
     boundary = now_ns();
 
     a = nx_audio_stats();
-    n = snprintf(row, sizeof(row), "%llu,%.3f,%.3f,%d,%d,%d,%.3f,%u,%u,%llu,%llu,%u,%.3f",
-                 (unsigned long long)s_frame, (double)(boundary - s_boundary_ns) / 1e6,
-                 (double)(work_end - s_boundary_ns) / 1e6, ff ? 1 : 0, mult, drawn ? 1 : 0,
-                 (double)(work_end - t) / 1e6,
-                 a.queued, a.underruns, (unsigned long long)a.dropped,
-                 (unsigned long long)a.played, (unsigned)s_input.keys,
-                 ((double)boundary - s_deadline_ns) / 1e6);
-    for (int i = 0; i < NX_HOST_STAGES; i++)
-        n += snprintf(row + n, sizeof(row) - (size_t)n, ",%.3f", (double)s_stage_ns[i] / 1e6);
-    n += snprintf(row + n, sizeof(row) - (size_t)n, ",%.3f\n", (double)render_ns / 1e6);
+    {
+        char *p = row;
+        p = put_u64(p, s_frame);
+        p = put_ms(p, (int64_t)(boundary - s_boundary_ns));
+        p = put_ms(p, (int64_t)(work_end - s_boundary_ns));
+        p = put_u64(p, ff ? 1 : 0);
+        p = put_u64(p, (uint64_t)mult);
+        p = put_u64(p, drawn ? 1 : 0);
+        p = put_ms(p, (int64_t)(work_end - t));
+        p = put_u64(p, a.queued);
+        p = put_u64(p, a.underruns);
+        p = put_u64(p, a.dropped);
+        p = put_u64(p, a.played);
+        p = put_u64(p, s_input.keys);
+        p = put_ms(p, llround((double)boundary - s_deadline_ns));
+        for (int i = 0; i < NX_HOST_STAGES; i++) {
+            p = put_ms(p, (int64_t)s_stage_ns[i]);
+        }
+        p = put_ms(p, (int64_t)render_ns);
+        p[-1] = '\n';
+        n = (int)(p - row);
+    }
     nx_log_write(NX_LOG_FRAMES, row, (size_t)n);
 
     s_boundary_ns = boundary;
