@@ -200,6 +200,11 @@ static inline uint16_t ppu_read_halfword_in(const unsigned char *region, uint32_
     return value;
 }
 
+/* The VRAM and palette RAM the PPU reads: the live memory, or between
+ * ppu_draw_begin and ppu_draw_end the copy ppu_draw_begin took (ppu.c). */
+extern const unsigned char *ppu_vram;
+extern const unsigned char *ppu_pltt;
+
 /* A byte of BG map or tile data. GBATEK does not say what a BG fetch beyond
  * the 64 KiB BG area returns (a large tile number with character base 3 can
  * reach it); it reads as 0 here, a transparent dot or tile 0, which is what
@@ -208,7 +213,7 @@ static inline uint8_t ppu_bg_vram_byte(uint32_t offset)
 {
     if (offset >= PPU_BG_VRAM_SIZE)
         return 0;
-    return ppu_read_byte_in(gPlatformVram, offset);
+    return ppu_read_byte_in(ppu_vram, offset);
 }
 
 /* A halfword of BG map data, 0 beyond the BG area as above. */
@@ -216,7 +221,7 @@ static inline uint16_t ppu_bg_vram_halfword(uint32_t offset)
 {
     if (offset > PPU_BG_VRAM_SIZE - sizeof(uint16_t))
         return 0;
-    return ppu_read_halfword_in(gPlatformVram, offset);
+    return ppu_read_halfword_in(ppu_vram, offset);
 }
 
 /* A byte of OBJ tile data at an offset into the OBJ area. The OBJ unit
@@ -227,7 +232,7 @@ static inline uint16_t ppu_bg_vram_halfword(uint32_t offset)
 static inline uint8_t ppu_obj_vram_byte(uint32_t offset)
 {
     const uint32_t wrapped = offset & (PPU_OBJ_VRAM_SIZE - 1);
-    return ppu_read_byte_in(gPlatformVram, PPU_OBJ_VRAM_BASE + wrapped);
+    return ppu_read_byte_in(ppu_vram, PPU_OBJ_VRAM_BASE + wrapped);
 }
 
 /* Palette colour index (0-255 BG, 256-511 OBJ) as BGR555, bit 15 cleared.
@@ -236,7 +241,7 @@ static inline uint16_t ppu_palette_colour(uint32_t index)
 {
     if (index >= PPU_PALETTE_COLOURS)
         return 0;
-    const uint16_t colour = ppu_read_halfword_in(gPlatformPltt, index * PPU_COLOUR_BYTES);
+    const uint16_t colour = ppu_read_halfword_in(ppu_pltt, index * PPU_COLOUR_BYTES);
     return (uint16_t)(colour & PPU_COLOUR_MASK);
 }
 

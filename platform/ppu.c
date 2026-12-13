@@ -38,8 +38,9 @@
  * DEFERRED LINES (ppu.h). ppu_capture_line keeps what a line reads from the
  * registers (the register snapshot and the reference points it starts from)
  * and ppu_draw_captured_line draws it later from that copy. Drawing reads
- * only the copy, the frame's view and VRAM, palette RAM and OAM, and writes
- * only its output line, so lines can be drawn on several threads at once.
+ * only the copy, the frame's view, VRAM and palette RAM (the copy that
+ * ppu_draw_begin takes) and the OAM table read at line 0, and writes only
+ * its output line, so lines can be drawn on several threads at once.
  *
  * State: the module's only state is `ppu` below (whether it is initialised,
  * the two reference points, the captured lines, and the wide view). Every
@@ -96,7 +97,12 @@ static struct {
     bool has_map[PPU_BG_COUNT];
     uint16_t map_bgcnt[PPU_BG_COUNT];   /* BGxCNT & BGCNT_MAP_BITS when shown */
     uint16_t hofs_bias;
-    uint16_t maps[PPU_BG_COUNT][PPU_WIDE_MAP_ROWS * PPU_WIDE_MAP_COLUMNS];
+    /* Two sets: line 0 latches set `shown_set` into the frame's view, and
+     * ppu_wide_show writes the other one, so a draw of the latched set can
+     * run while the game shows the next maps. */
+    uint16_t maps[2][PPU_BG_COUNT][PPU_WIDE_MAP_ROWS * PPU_WIDE_MAP_COLUMNS];
+    unsigned shown_set;   /* the set ppu_wide_show wrote last */
+    unsigned latched_set; /* the set the frame's view reads */
     struct ppu_view frame_view;         /* this frame's, latched at line 0 */
     struct captured_line {
         struct ppu_regs regs;
@@ -104,6 +110,25 @@ static struct {
     } lines[PPU_SCREEN_HEIGHT];
     struct ppu_obj_table objs; /* OAM at this frame's line 0, for the deferred lines */
 } ppu;
+
+const unsigned char *ppu_vram = gPlatformVram;
+const unsigned char *ppu_pltt = gPlatformPltt;
+static unsigned char vram_copy[GBA_VRAM_SIZE];
+static unsigned char pltt_copy[GBA_PALETTE_RAM_SIZE];
+
+void ppu_draw_begin(void)
+{
+    memcpy(vram_copy, gPlatformVram, sizeof vram_copy);
+    memcpy(pltt_copy, gPlatformPltt, sizeof pltt_copy);
+    ppu_vram = vram_copy;
+    ppu_pltt = pltt_copy;
+}
+
+void ppu_draw_end(void)
+{
+    ppu_vram = gPlatformVram;
+    ppu_pltt = gPlatformPltt;
+}
 
 /* ---- the registers ---- */
 
@@ -393,7 +418,7 @@ static struct ppu_view frame_view(const struct ppu_regs *regs)
     bool any = false;
     for (unsigned bg = 0; bg < PPU_BG_COUNT; bg++) {
         if (ppu.has_map[bg] && (regs->bgcnt[bg] & BGCNT_MAP_BITS) == ppu.map_bgcnt[bg]) {
-            view.wide_map[bg] = ppu.maps[bg];
+            view.wide_map[bg] = ppu.maps[ppu.shown_set][bg];
             any = true;
         }
     }
@@ -404,6 +429,7 @@ static struct ppu_view frame_view(const struct ppu_regs *regs)
     view.obj_x_first_negative = PPU_OBJ_X_FIRST_NEGATIVE_WIDE;
     view.wide_hofs_bias = ppu.hofs_bias;
     view.wide_debug = ppu.debug;
+    ppu.latched_set = ppu.shown_set;
     return view;
 }
 
@@ -505,10 +531,11 @@ void ppu_wide_show(const uint16_t *const maps[PPU_BG_LAYERS], uint16_t hofs_bias
         ppu.has_map[bg] = maps[bg] != NULL;
         if (!ppu.has_map[bg])
             continue;
-        memcpy(ppu.maps[bg], maps[bg], sizeof ppu.maps[bg]);
+        memcpy(ppu.maps[ppu.latched_set ^ 1u][bg], maps[bg], sizeof ppu.maps[0][bg]);
         ppu.map_bgcnt[bg] = ppu_io_halfword(REG_BG0CNT + bg * REG_BGCNT_STRIDE) & BGCNT_MAP_BITS;
     }
     ppu.hofs_bias = hofs_bias;
+    ppu.shown_set = ppu.latched_set ^ 1u;
     ppu.shown = true;
 }
 

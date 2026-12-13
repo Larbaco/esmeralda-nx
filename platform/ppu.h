@@ -92,6 +92,15 @@ int ppu_render_line(uint16_t line, uint16_t *out);
 int ppu_capture_line(uint16_t line);
 int ppu_draw_captured_line(uint16_t line, uint16_t *out);
 
+/* Between ppu_draw_begin and ppu_draw_end, drawing reads a copy of VRAM and
+ * palette RAM taken by ppu_draw_begin, and the wide maps shown before it
+ * (ppu_wide_show writes another set meanwhile). So the captured lines can
+ * be drawn after line 159 while V-Blank, on the game's thread, changes VRAM,
+ * palette RAM and OAM (the lines read OAM from the copy taken at line 0).
+ * Call both from the game's thread; nothing else of the PPU runs between. */
+void ppu_draw_begin(void);
+void ppu_draw_end(void);
+
 /*
  * ---- The wide view: an esmeralda-nx extension, not GBA hardware ----
  *

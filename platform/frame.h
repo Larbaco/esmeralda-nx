@@ -54,7 +54,9 @@ void frame_run(void);
 enum frame_stage {
     FRAME_STAGE_GAME,   /* game code since the previous frame's host hook returned */
     FRAME_STAGE_LINES,  /* lines 0-159: V-Count and H-Blank handlers, H-Blank DMA, line capture */
-    FRAME_STAGE_PPU,    /* the captured lines drawn (line_workers); 0 when skipped */
+    FRAME_STAGE_PPU,    /* this thread's part of drawing the captured lines: the copy of VRAM
+                         * and palette RAM, starting the workers, and after the sound mix the
+                         * lines still left and the wait for the workers; 0 when skipped */
     FRAME_STAGE_VBLANK, /* timers, V-Blank DMA and handlers (the game's VBlankIntr) */
     FRAME_STAGE_MIX,    /* the frame's sound on the 65536 Hz grid, queued to the host */
     FRAME_STAGE_COUNT

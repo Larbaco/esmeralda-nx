@@ -151,11 +151,14 @@ static void report_render_error(const char *what, unsigned line, int result)
 }
 
 /* A line's registers are captured at its moment in the frame and the line
- * is drawn after the last one (draw_lines). The pixels are the same: between
- * the lines only H-Blank DMA and the H-Blank and V-Count handlers run, and
- * in pret they write I/O registers only (the scanline effects, the battle
- * transitions), which the capture holds. VRAM, palette RAM and OAM change
- * at V-Blank and in game code, after the frame's lines are drawn.
+ * is drawn after the last one (draw_lines_start). The pixels are the same:
+ * between the lines only H-Blank DMA and the H-Blank and V-Count handlers
+ * run, and in pret they write I/O registers only (the scanline effects, the
+ * battle transitions), which the capture holds. VRAM, palette RAM and OAM
+ * change at V-Blank and in game code; the lines are drawn from a copy of
+ * VRAM and palette RAM taken after line 159 (ppu_draw_begin) and the OAM
+ * read at line 0, so the workers draw them while V-Blank and the sound mix
+ * run on this thread (draw_lines_finish joins them).
  * ESMERALDA_PPU_CHECK=1 also draws each line at its moment and reports a
  * frame where the two differ. */
 static void capture_line(uint16_t line)
@@ -176,9 +179,16 @@ static void draw_captured(unsigned line)
     video_line_drawn(line, row, ppu_line_width());
 }
 
-static void draw_lines(void)
+static void draw_lines_start(void)
 {
-    line_workers_run(draw_captured, LCD_VISIBLE_LINES);
+    ppu_draw_begin();
+    line_workers_start(draw_captured, LCD_VISIBLE_LINES);
+}
+
+static void draw_lines_finish(void)
+{
+    line_workers_finish();
+    ppu_draw_end();
     if (frame.check_lines
         && memcmp(frame.pixels, frame.check_pixels, sizeof frame.pixels[0] * ppu_line_width() * LCD_VISIBLE_LINES)) {
         if (frame.check_failures++ == 0)
@@ -221,9 +231,9 @@ void frame_run(void)
     frame.stage_ns[FRAME_STAGE_LINES] = now_ns() - t;
     t += frame.stage_ns[FRAME_STAGE_LINES];
     if (!frame.skip_picture)
-        draw_lines();
-    frame.stage_ns[FRAME_STAGE_PPU] = now_ns() - t;
-    t += frame.stage_ns[FRAME_STAGE_PPU];
+        draw_lines_start();
+    const uint64_t draw_start_ns = now_ns() - t;
+    t += draw_start_ns;
     timer_advance(GBA_CYCLES_PER_FRAME);
     raise_and_dispatch(0);
 
@@ -236,6 +246,10 @@ void frame_run(void)
     t += frame.stage_ns[FRAME_STAGE_VBLANK];
     mix_sound();
     frame.stage_ns[FRAME_STAGE_MIX] = now_ns() - t;
+    t += frame.stage_ns[FRAME_STAGE_MIX];
+    if (!frame.skip_picture)
+        draw_lines_finish();
+    frame.stage_ns[FRAME_STAGE_PPU] = draw_start_ns + (now_ns() - t);
 
     frame.frames++;
     if (interrupt_halted()) {

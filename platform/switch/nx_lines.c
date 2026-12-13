@@ -2,10 +2,11 @@
  * game's, core 0) and on two worker threads, one on each of the other
  * application cores (1 and 2).
  *
- * Each thread takes the next job from a shared counter until none is left,
- * so a worker that wakes late only takes fewer jobs; the caller then waits
- * for the jobs the workers are still running (spinning: a job is a PPU line,
- * tens of microseconds). The workers sleep on a condition variable between
+ * line_workers_start wakes the workers and returns; line_workers_finish
+ * takes the jobs still left on the calling thread, then waits for the jobs
+ * the workers are still running (spinning: a job is a PPU line, tens of
+ * microseconds). Each thread takes the next job from a shared counter until
+ * none is left, so a worker that wakes late only takes fewer jobs. The workers sleep on a condition variable between
  * calls, woken by a call number that changes.
  * They run at the game's priority, below the audio thread on core 1 (0x2A)
  * and above the log writer on core 2 (0x30).
@@ -33,7 +34,7 @@ static struct {
     Thread thread[WORKERS];
     Mutex lock;
     CondVar wake;
-    uint64_t call; /* under lock: line_workers_run calls so far */
+    uint64_t call; /* under lock: line_workers_start calls so far */
     bool quit;     /* under lock */
     int started;   /* workers running; -1: they failed to start */
     atomic_uint taken[WORKERS]; /* jobs each worker ran, for the exit log */
@@ -100,7 +101,7 @@ static void start_workers(void)
     nx_host_log("lines: %d worker thread(s) on cores 1-%d, with the game's on core 0", n, n);
 }
 
-void line_workers_run(void (*job)(unsigned i), unsigned count)
+void line_workers_start(void (*job)(unsigned i), unsigned count)
 {
     if (s.started == 0)
         start_workers();
@@ -113,6 +114,10 @@ void line_workers_run(void (*job)(unsigned i), unsigned count)
         condvarWakeAll(&s.wake);
         mutexUnlock(&s.lock);
     }
+}
+
+void line_workers_finish(void)
+{
     take_jobs();
     while (atomic_load(&s.busy) != 0) {
     }

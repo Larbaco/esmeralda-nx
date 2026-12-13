@@ -224,8 +224,8 @@ static void tile_row_4bpp(uint32_t dots, uint32_t bank, bool hflip, uint16_t out
     const u32x8 nibbles = (((u32x8){0} + dots) >> (hflip ? mirrored : shifts)) & PPU_NIBBLE_MASK;
     const u16x8 index = __builtin_convertvector(nibbles, u16x8);
     u16x8 low, high; /* colours 0-7 and 8-15 of the bank */
-    memcpy(&low, gPlatformPltt + bank * PPU_PALETTE_BANK_COLOURS * PPU_COLOUR_BYTES, sizeof low);
-    memcpy(&high, gPlatformPltt + (bank * PPU_PALETTE_BANK_COLOURS + 8u) * PPU_COLOUR_BYTES, sizeof high);
+    memcpy(&low, ppu_pltt + bank * PPU_PALETTE_BANK_COLOURS * PPU_COLOUR_BYTES, sizeof low);
+    memcpy(&high, ppu_pltt + (bank * PPU_PALETTE_BANK_COLOURS + 8u) * PPU_COLOUR_BYTES, sizeof high);
     const u16x8 colours = __builtin_shuffle(low, high, index) & PPU_COLOUR_MASK;
     const u16x8 transparent = (u16x8)(index == 0);
     const u16x8 dot = (colours & ~transparent) | (PPU_TRANSPARENT & transparent);
