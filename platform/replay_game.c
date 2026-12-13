@@ -19,6 +19,8 @@
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
+#include "item.h"
+#include "item_menu.h"
 #include "main.h"
 #include "metatile_behavior.h"
 #include "overworld.h"
@@ -239,6 +241,19 @@ static long fact_var(long id)
     return VarGet((u16)id);
 }
 
+static long fact_bag(long item)
+{
+    if (!save_blocks_ready() || item <= ITEM_NONE || item >= ITEMS_COUNT)
+        return 0;
+    return CountTotalItemQuantityInBag((u16)item);
+}
+
+static long fact_bag_pocket(long arg)
+{
+    (void)arg;
+    return gBagPosition.pocket;
+}
+
 static long fact_cb2(long arg)
 {
     (void)arg;
@@ -301,6 +316,8 @@ const struct rg_fact rg_facts[] = {
     {"species", RG_NUMBER, RG_NUMBER, "species:SLOT, a SPECIES_* constant", fact_species},
     {"flag", RG_NUMBER, RG_NUMBER, "flag:FLAG_*, 0 or 1", fact_flag},
     {"var", RG_NUMBER, RG_NUMBER, "var:VAR_*", fact_var},
+    {"bag", RG_NUMBER, RG_NUMBER, "bag:ITEM_*, how many the bag holds", fact_bag},
+    {"bag_pocket", RG_NONE, RG_NUMBER, "the bag's open pocket: 0 items, 1 balls, 2 TMs, 3 berries, 4 key items", fact_bag_pocket},
     {"cb2", RG_NONE, RG_CODE, "gMain.callback2, compared with a function name", fact_cb2},
     {"task", RG_CODE, RG_NUMBER, "task:FUNCTION, 1 while a task runs it", fact_task},
     {"u8", RG_CODE, RG_NUMBER, "u8:VARIABLE, a byte variable of the game by symbol (file.c:name if static)",

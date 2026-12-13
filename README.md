@@ -56,7 +56,11 @@ counting frames, walks to tiles with a path planner and fights battles on its
 own (`platform/replay.h` has the language). `tests/route/run.sh [--twice]`
 plays `tests/route/first-gym.replay`, New Game to the Stone Badge, headless;
 `--twice` checks that two runs log the same lines and draw the same
-screenshots. `--replay-out DIR` gets the run log and the screenshots.
+screenshots. `tests/route/run.sh --menus` plays `tests/route/menus.replay`
+instead: from a clean start it opens and closes every screen a player
+reaches before the first gym (start menu, PCs, mart, battles with the bag
+and a switch, nickname, signs, wall map and clock). `--replay-out DIR` gets
+the run log and the screenshots.
 names the 128 KiB flash save (raw GBA layout, as mGBA writes it),
 `--audio-dump PATH` records the sound as a 65536 Hz WAV, `--mute` silences
 it, `--trace PATH` logs every frame in which the screen, map, position or
