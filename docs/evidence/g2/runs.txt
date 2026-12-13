@@ -1,0 +1,37 @@
+# G2 segment runs in Ryujinx (tools/nx-g2.sh), in the order run. One line per run:
+# trace check | fps | dt p99 | work p50, p99 (ms) | late_ms p99 | frames over 17.5 ms by cause | host load.
+# NROs: base = fbea368 plus the NRO build fix and late_ms (26605bc); lines = 6dc56e1 (deferred lines, 3 cores);
+# u3 = 87aaac7 (cheaper dots); spin/sleep = pacing with the 1.5 ms spin or --pace-spin-us 0;
+# m* = the merge with p1-build 2822749 (64f7e38) plus the docs, default pacing (spin).
+# Runs with tens of seconds at >= 95% host busy measured the host, not the game.
+base-handheld-0        trace: same (compared after the run; the reference did not exist yet) | 55.911 fps | dt p99 36.534 | work p50 16.595 p99 36.534 | late p99  |  | mean 41% busy, 5.2 s at >=95%
+u2b-base-handheld-1    trace: same | 49.798 fps | dt p99 71.836 | work p50 17.489 p99 71.835 | late p99 65.680 | 3733 with work over a frame, 3 with work under | mean 51% busy, 17.0 s at >=95%
+u2b-lines-handheld-1   trace: same | 58.479 fps | dt p99 32.244 | work p50 6.121 p99 32.243 | late p99 34.047 | 185 with work over a frame, 55 with work under | mean 27% busy, 5.0 s at >=95%
+u2b-base-handheld-2    trace: same | 58.551 fps | dt p99 25.798 | work p50 16.008 p99 25.798 | late p99 64.038 | 1197 with work over a frame, 35 with work under | mean 31% busy, 0.5 s at >=95%
+u2b-lines-handheld-2   trace: same | 59.727 fps | dt p99 17.537 | work p50 6.143 p99 13.098 | late p99 1.203 | 18 with work over a frame, 61 with work under | mean 27% busy, 0.0 s at >=95%
+u3-lines-handheld-1    trace: same | 57.822 fps | dt p99 18.418 | work p50 6.110 p99 14.666 | late p99 3.593 | 56 with work over a frame, 55 with work under | mean 24% busy, 0.0 s at >=95%
+u3-u3-handheld-1       trace: same | 59.728 fps | dt p99 17.341 | work p50 3.024 p99 8.362 | late p99 0.777 | 11 with work over a frame, 51 with work under | mean 22% busy, 0.0 s at >=95%
+u3-u3spin-handheld-1   trace: same | 59.003 fps | dt p99 17.494 | work p50 3.077 p99 12.535 | late p99 3.009 | 50 with work over a frame, 25 with work under | mean 27% busy, 0.0 s at >=95%
+u3-lines-handheld-2    trace: same | 59.728 fps | dt p99 17.551 | work p50 6.148 p99 12.755 | late p99 1.211 | 14 with work over a frame, 66 with work under | mean 25% busy, 0.0 s at >=95%
+u3-u3-handheld-2       trace: same | 59.727 fps | dt p99 17.438 | work p50 3.007 p99 9.148 | late p99 1.013 | 13 with work over a frame, 56 with work under | mean 23% busy, 0.0 s at >=95%
+p1-sleep-handheld-1    trace: same | 59.727 fps | dt p99 17.814 | work p50 3.166 p99 9.409 | late p99 1.473 | 14 with work over a frame, 83 with work under | mean 33% busy, 10.5 s at >=95%
+p1-spin-handheld-1     trace: same | 59.727 fps | dt p99 16.751 | work p50 2.986 p99 8.179 | late p99 0.021 | 8 with work over a frame, 28 with work under | mean 25% busy, 0.0 s at >=95%
+p1-sleep-handheld-2    trace: same | 57.167 fps | dt p99 45.269 | work p50 4.703 p99 45.268 | late p99 46.700 | 367 with work over a frame, 259 with work under | mean 68% busy, 21.8 s at >=95%
+p1-spin-handheld-2     trace: same | 41.213 fps | dt p99 142.565 | work p50 3.644 p99 142.508 | late p99 62.242 | 1681 with work over a frame, 93 with work under | mean 51% busy, 93.5 s at >=95%
+p1-sleep-handheld-3    trace: same | 59.728 fps | dt p99 17.312 | work p50 3.079 p99 6.863 | late p99 0.673 | 2 with work over a frame, 54 with work under | mean 27% busy, 0.0 s at >=95%
+p1-spin-handheld-3     trace: same | 59.727 fps | dt p99 16.746 | work p50 3.010 p99 7.044 | late p99 0.005 | 5 with work over a frame, 16 with work under | mean 25% busy, 0.0 s at >=95%
+f1-spin-handheld-1     trace: same | 59.727 fps | dt p99 16.760 | work p50 3.034 p99 7.609 | late p99 0.020 | 4 with work over a frame, 32 with work under | mean 28% busy, 12.0 s at >=95%
+f1-spin-docked-1       trace: same | 59.727 fps | dt p99 16.748 | work p50 2.979 p99 7.575 | late p99 0.007 | 4 with work over a frame, 21 with work under | mean 23% busy, 0.0 s at >=95%
+m1-spin-handheld-1     trace: same | 59.727 fps | dt p99 16.746 | work p50 2.933 p99 6.741 | late p99 0.003 | 3 with work over a frame, 13 with work under | mean 28% busy, 0.0 s at >=95%
+m1-spin-docked-1       trace: same | 59.727 fps | dt p99 16.747 | work p50 2.950 p99 6.916 | late p99 0.005 | 4 with work over a frame, 17 with work under | mean 30% busy, 0.0 s at >=95%
+m1-sleep-docked-1      trace: same | 59.727 fps | dt p99 17.117 | work p50 2.945 p99 6.859 | late p99 0.486 | 3 with work over a frame, 38 with work under | mean 28% busy, 0.0 s at >=95%
+m2-spin-handheld-1     trace: same | 59.727 fps | dt p99 16.746 | work p50 2.943 p99 7.017 | late p99 0.004 | 1 with work over a frame, 16 with work under | mean 23% busy, 0.0 s at >=95%
+m2-spin-docked-1       trace: same | 59.727 fps | dt p99 16.750 | work p50 2.942 p99 7.182 | late p99 0.010 | 2 with work over a frame, 26 with work under | mean 29% busy, 0.0 s at >=95%
+m2-sleep-docked-1      trace: same | 59.728 fps | dt p99 18.334 | work p50 3.043 p99 11.906 | late p99 2.774 | 42 with work over a frame, 79 with work under | mean 34% busy, 0.0 s at >=95%
+m3-spin-handheld-1     trace: same | 59.727 fps | dt p99 16.746 | work p50 2.928 p99 6.511 | late p99 0.004 | 0 with work over a frame, 17 with work under | mean 23% busy, 0.0 s at >=95%
+m3-spin-docked-1       trace: same | 59.727 fps | dt p99 16.749 | work p50 2.983 p99 7.357 | late p99 0.007 | 3 with work over a frame, 23 with work under | mean 31% busy, 0.0 s at >=95%
+m3-sleep-docked-1      trace: same | 59.727 fps | dt p99 17.295 | work p50 2.950 p99 6.732 | late p99 0.656 | 5 with work over a frame, 51 with work under | mean 28% busy, 0.0 s at >=95%
+
+# m-shots: the merged NRO with --shot at frames 1500 2040 2100 2600 3550 4000 6200 6400 6890 7500:
+# all 10 PNGs equal the host build (87aaac7, same keys) pixel for pixel.
+# m-ff (tools/ryu-run.sh, title screen, ZR held 20 s): 3584 frames over 20.00 s, 179.181 fps, 3.00x GBA speed

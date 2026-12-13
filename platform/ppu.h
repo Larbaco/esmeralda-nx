@@ -28,7 +28,8 @@
  * internal affine reference points advance once per rendered line, as on
  * hardware.
  *
- * Single-threaded: call from the thread that runs the game.
+ * Single-threaded, except ppu_draw_captured_line (below): call from the
+ * thread that runs the game.
  */
 #ifndef PPU_H
 #define PPU_H
@@ -76,6 +77,20 @@ void ppu_latch_vblank(void);
  * is white. Returns PPU_OK, or a ppu_error. Does not touch VCOUNT or
  * DISPSTAT: those belong to the frame loop. */
 int ppu_render_line(uint16_t line, uint16_t *out);
+
+/*
+ * Deferred lines. ppu_render_line(line, out) is ppu_capture_line(line) then
+ * ppu_draw_captured_line(line, out). The capture is what has to happen at the
+ * line's moment: it copies the registers and steps the reference points, in
+ * the same order and with the same rules as ppu_render_line. The drawing can
+ * come later, from that copy, on any thread and in any order, as long as
+ * VRAM, palette RAM and OAM still hold what they held at the capture and the
+ * line is not captured again meanwhile. Drawing two lines at once is safe:
+ * it writes only out. Errors as ppu_render_line (the capture never fails on
+ * a missing out).
+ */
+int ppu_capture_line(uint16_t line);
+int ppu_draw_captured_line(uint16_t line, uint16_t *out);
 
 /*
  * ---- The wide view: an esmeralda-nx extension, not GBA hardware ----

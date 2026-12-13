@@ -27,8 +27,14 @@ int trace_open(const char *path)
         (void)fprintf(stderr, "esmeralda: cannot write the trace %s\n", path);
         return -1;
     }
+#ifdef __SWITCH__
+    /* Written at the end: a write to sdmc: is a file-system call that would
+     * stall the frame it lands in (tools/nx-g2.sh measures those frames). */
+    (void)setvbuf(trace.out, NULL, _IOFBF, 64 * 1024);
+#else
     /* A line at a time, so a run the watchdog or a crash ends keeps it. */
     (void)setvbuf(trace.out, NULL, _IOLBF, 0);
+#endif
     (void)fputs("# frame callback2 map(group.num) x y locked wide\n", trace.out);
     return 0;
 }

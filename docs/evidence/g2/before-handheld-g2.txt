@@ -1,0 +1,18 @@
+label: u2b-base-handheld-2  mode: handheld  flags: none
+nro: <scratch> (5b49dc74cf5e)
+guest run: 20261212-235515 (before: 20261212-235013)
+host cpu: mean 31% busy, 0.5 s at >=95%, cpu pressure avg10 max 7.4% (16 cpus)
+pace resyncs (whole run): 41
+trace: same as tests/g2/host-trace.txt
+~/.cache/esmeralda-nx/ryu-evidence/u2b-base-handheld-2/segment.csv: rows 0..7499 (warmup 0 skipped)
+GBA frame 16.7427 ms = 59.7275 fps
+1x: 7500 frames over 128.09 s, 58.551 fps
+  dt ms   p50 16.735  p95 20.022  p99 25.798  max 77.262
+  work ms p50 16.008  p95 20.017  p99 25.798  max 77.261
+  draw ms p50 0.869  p95 1.529  p99 3.441  max 25.225  (7500 drawn)
+  frames over 16.74 ms: 3648  over 17.5 ms: 1232  over 33 ms: 14
+  late ms p50 4.078  p95 54.846  p99 64.038  max 66.923
+  over 17.5 ms: 1197 with work over a frame, 35 with work under
+FAIL: 1x 58.551 fps < 59.5
+FAIL: 1x p99 25.798 ms > 17.5
+audio: 124 underrun(s), 6035 frame(s) dropped, consumed 47012 frames/s, queue now 869

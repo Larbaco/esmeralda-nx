@@ -80,6 +80,10 @@ static int host_option(char **args, int i, int count)
         nx_host_set_filter(strcmp(value, "nearest") == 0 ? NX_FILTER_NEAREST : NX_FILTER_SHARP);
         return 2;
     }
+    if (strcmp(args[i], "--pace-spin-us") == 0 && value != NULL) {
+        nx_host_set_pace_spin((uint64_t)strtoul(value, NULL, 10) * 1000u);
+        return 2;
+    }
     if (strcmp(args[i], "--uncapped") == 0)
         nx_host_set_uncapped(true);
     return 0;

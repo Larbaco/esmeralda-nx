@@ -67,17 +67,40 @@ static uint16_t nearest_screen_dot(int32_t x)
     return (uint16_t)x;
 }
 
+/* Sets control[i] for the view's dots whose screen x is in [first, end). */
+static void mark_dots(const struct ppu_view *view, int32_t first, int32_t end, uint8_t value,
+                      uint8_t control[PPU_LINE_MAX])
+{
+    const int32_t from = first - view->x0 > 0 ? first - view->x0 : 0;
+    const int32_t to = end - view->x0 < (int32_t)view->count ? end - view->x0 : (int32_t)view->count;
+    if (to > from)
+        memset(control + from, value, (size_t)(to - from));
+}
+
 /* Marks the dots of window (0 or 1) on line with its WININ byte, if the
- * window covers the line. */
+ * window covers the line: the screen dots ppu_window_span_contains puts in
+ * WINxH, and the margin dots whose nearest screen edge dot is one of them
+ * (nearest_screen_dot). */
 static void apply_rectangle(const struct ppu_regs *regs, const struct ppu_view *view, enum window_number window,
                             uint16_t line, uint8_t control[PPU_LINE_MAX])
 {
     if (!ppu_window_span_contains(regs->winv[window], line))
         return;
     const uint8_t inside = window == WINDOW_1 ? high_control_byte(regs->winin) : low_control_byte(regs->winin);
-    for (uint32_t i = 0; i < view->count; i++)
-        if (ppu_window_span_contains(regs->winh[window], nearest_screen_dot(view->x0 + (int32_t)i)))
-            control[i] = inside;
+    const uint16_t span = regs->winh[window];
+    const int32_t first = (int32_t)((span >> SPAN_FIRST_SHIFT) & SPAN_BYTE_MASK);
+    const int32_t end = (int32_t)(span & SPAN_BYTE_MASK);
+    const int32_t screen_end = end < PPU_SCREEN_WIDTH ? end : PPU_SCREEN_WIDTH;
+    if (first <= end) {
+        mark_dots(view, first, screen_end, inside, control);
+    } else { /* wraps around */
+        mark_dots(view, first, PPU_SCREEN_WIDTH, inside, control);
+        mark_dots(view, 0, screen_end, inside, control);
+    }
+    if (ppu_window_span_contains(span, nearest_screen_dot(-1)))
+        mark_dots(view, view->x0, 0, inside, control);
+    if (ppu_window_span_contains(span, nearest_screen_dot(PPU_SCREEN_WIDTH)))
+        mark_dots(view, PPU_SCREEN_WIDTH, view->x0 + (int32_t)view->count, inside, control);
 }
 
 void ppu_window_render_line(const struct ppu_regs *regs, const struct ppu_view *view, uint16_t line,

@@ -3,7 +3,8 @@
  * tick, and the per-frame log.
  *
  * Pacing: absolute deadlines every NX_HOST_FRAME_NS / multiplier, slept to
- * with svcSleepThread. The renderer runs without vsync, so the GBA's
+ * with svcSleepThread up to the last 1.5 ms, which spin on the system tick
+ * (nx_host_set_pace_spin). The renderer runs without vsync, so the GBA's
  * 59.7275 Hz, not the panel's 60 Hz, sets the game speed (on a 60 Hz panel
  * one refresh in ~224 repeats a frame). Falling more than 4 frames behind
  * (HOME, sleep) resyncs instead of running the backlog at full speed.
@@ -34,6 +35,11 @@ static AppletOperationMode s_mode;
 static NxFilter s_filter = NX_FILTER_SHARP;
 static int s_ff_mult = 3;
 static bool s_uncapped;
+/* The end of each pacing wait spins this long instead of sleeping: in
+ * Ryujinx a sleep wakes up to 1-3 ms late in about 1 frame in 100, which is
+ * G2's p99 budget (docs/NX_GAME.md, "Performance"). */
+#define DEFAULT_SPIN_NS 1500000ull
+static uint64_t s_spin_ns = DEFAULT_SPIN_NS;
 static bool s_quit;
 static bool s_video_ok;
 
@@ -242,7 +248,11 @@ static void pace(int mult, uint64_t now) {
                     ((double)now - s_deadline_ns) / 1e6, (unsigned long long)s_frame);
         s_deadline_ns = (double)now;
     } else if (s_deadline_ns > (double)now) {
-        svcSleepThread((s64)(s_deadline_ns - (double)now));
+        const double wake = s_deadline_ns - (double)s_spin_ns;
+        if (wake > (double)now)
+            svcSleepThread((s64)(wake - (double)now));
+        while ((double)now_ns() < s_deadline_ns) {
+        }
     }
 }
 
@@ -279,12 +289,13 @@ void nx_host_present(const uint16_t *gba555, int w, int h) {
     boundary = now_ns();
 
     a = nx_audio_stats();
-    n = snprintf(row, sizeof(row), "%llu,%.3f,%.3f,%d,%d,%d,%.3f,%u,%u,%llu,%llu,%u\n",
+    n = snprintf(row, sizeof(row), "%llu,%.3f,%.3f,%d,%d,%d,%.3f,%u,%u,%llu,%llu,%u,%.3f\n",
                  (unsigned long long)s_frame, (double)(boundary - s_boundary_ns) / 1e6,
                  (double)(work_end - s_boundary_ns) / 1e6, ff ? 1 : 0, mult, drawn ? 1 : 0,
                  (double)(work_end - t) / 1e6,
                  a.queued, a.underruns, (unsigned long long)a.dropped,
-                 (unsigned long long)a.played, (unsigned)s_input.keys);
+                 (unsigned long long)a.played, (unsigned)s_input.keys,
+                 ((double)boundary - s_deadline_ns) / 1e6);
     nx_log_write(NX_LOG_FRAMES, row, (size_t)n);
 
     s_boundary_ns = boundary;
@@ -312,6 +323,11 @@ void nx_host_set_ff_multiplier(int mult) {
 void nx_host_set_uncapped(bool uncapped) {
     s_uncapped = uncapped;
     nx_host_log("pace: %s", uncapped ? "uncapped" : "59.7275 Hz");
+}
+
+void nx_host_set_pace_spin(uint64_t ns) {
+    s_spin_ns = ns;
+    nx_host_log("pace: the last %.3f ms of each wait spin", (double)ns / 1e6);
 }
 
 void nx_host_set_filter(NxFilter filter) {
@@ -362,7 +378,8 @@ bool nx_host_init(const char *app_name) {
     }
     {
         static const char header[] =
-            "frame,dt_ms,work_ms,ff,ff_mult,drawn,draw_ms,audio_queued,underruns,audio_dropped,audio_played,keys\n";
+            "frame,dt_ms,work_ms,ff,ff_mult,drawn,draw_ms,audio_queued,underruns,audio_dropped,audio_played,keys,"
+            "late_ms\n";
         nx_log_write(NX_LOG_FRAMES, header, sizeof(header) - 1);
     }
     s_boundary_ns = s_first_boundary_ns = now_ns();
