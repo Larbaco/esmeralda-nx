@@ -386,12 +386,15 @@ static uint16_t scripted_keys(uint32_t frame)
 }
 
 /* The pictures something reads: a --shot, the --screenshot at --frames, a
- * replay's screenshot. Headless runs draw only those; the other frames run
- * without the PPU drawing (frame_skip_next_picture). */
+ * replay's screenshot, and every frame of a --trace (its width column is
+ * the drawn frame's, ppu_frame_is_wide). Headless runs draw only those; the
+ * other frames run without the PPU drawing (frame_skip_next_picture). */
 static uint32_t pictures_drawn;
 
 static bool picture_wanted(uint32_t next)
 {
+    if (options.trace_path != NULL)
+        return true;
     for (unsigned i = 0; i < options.shot_count; i++) {
         if (options.shots[i].frame == next)
             return true;
