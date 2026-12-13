@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Interleaved A/B of NROs on the G2 segment in Ryujinx (tools/nx-g2.sh):
 # rounds of A, B, ... so host drift and warm-up favour no side, one line per
-# run appended to OUT/runs.txt, then the medians of the runs whose host was
-# not saturated (under 5 s at >= 95% busy).
+# run appended to OUT/runs.txt, then the medians of the clean runs: a host
+# under 5 s at >= 95% busy, and no frame over 100 ms (a Ryujinx pause).
 #
 # usage: tools/nx-g2-ab.sh [--docked] [--rounds N] [--out DIR] NAME=NRO [NAME=NRO...]
 #   --rounds  default 2
@@ -45,11 +45,16 @@ if rows and "mix_ms" in rows[0]:
 else:
     stages = f" | draw {st.mean(float(r['draw_ms']) for r in rows):.3f}"
 hot = float(grab(r"busy, ([0-9.]+) s at >=95%", "999"))
+mem = grab(r"memory pressure full avg10 max ([0-9.]+)%", "?")
+# A Ryujinx pause stops every guest thread for 100 ms or more (seen with
+# the host swapping); frames over 100 ms count them.
+pauses = sum(float(r["dt_ms"]) > 100 for r in rows)
 trace = grab(r"trace: (\S+)")
 verdict = "PASS" if re.search(r"^PASS$", text, re.M) else "FAIL"
 print(f"{name:<22} trace: {trace} | {grab(r'1x: .* ([0-9.]+) fps')} fps | p99 {grab(r'dt ms .*p99 ([0-9.]+)')}"
       f" | work mean {st.mean(work):.3f} p50 {st.median(work):.3f}{stages}"
-      f" | host {grab(r'host cpu: mean ([0-9]+%) busy')} busy, {hot:.1f} s at >=95%"
+      f" | host {grab(r'host cpu: mean ([0-9]+%) busy')} busy, {hot:.1f} s at >=95%, mem pressure {mem}%,"
+      f" {pauses} pauses"
       f" | {verdict}")
 EOF
 }
@@ -65,7 +70,7 @@ for ((r = 1; r <= rounds; r++)); do
   done
 done
 
-# Medians over the clean runs (host under 5 s at >= 95% busy), per NRO.
+# Medians over the clean runs, per NRO.
 python3 - "$runs" "$mode" "$@" <<'EOF'
 import re, statistics as st, sys
 runs, mode, specs = sys.argv[1], sys.argv[2], sys.argv[3:]
@@ -73,7 +78,8 @@ lines = open(runs).read().splitlines()
 for spec in specs:
     name = spec.split("=", 1)[0]
     mine = [l for l in lines if re.match(rf"{re.escape(name)}-{mode}-\d+ ", l)]
-    clean = [l for l in mine if float(re.search(r"([0-9.]+) s at >=95%", l).group(1)) < 5]
+    clean = [l for l in mine if float(re.search(r"([0-9.]+) s at >=95%", l).group(1)) < 5
+             and re.search(r" 0 pauses", l)]
     if not clean:
         print(f"{name} {mode}: no clean run of {len(mine)}")
         continue
