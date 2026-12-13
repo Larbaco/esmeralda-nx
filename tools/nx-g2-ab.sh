@@ -40,7 +40,8 @@ work = [float(r["work_ms"]) for r in rows]
 stages = ""
 if rows and "mix_ms" in rows[0]:
     stages = " | " + " ".join(f"{c[:-3]} {st.mean(float(r[c]) for r in rows):.3f}"
-                             for c in ["game_ms", "lines_ms", "ppu_ms", "vblank_ms", "m4a_ms", "mix_ms", "draw_ms"])
+                             for c in ["game_ms", "lines_ms", "ppu_ms", "vblank_ms", "m4a_ms", "mix_ms", "draw_ms",
+                                       "render_ms"] if c in rows[0])
 else:
     stages = f" | draw {st.mean(float(r['draw_ms']) for r in rows):.3f}"
 hot = float(grab(r"busy, ([0-9.]+) s at >=95%", "999"))

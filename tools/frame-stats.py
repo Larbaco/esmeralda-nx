@@ -5,12 +5,15 @@ usage: tools/frame-stats.py [--warmup N] [--min-fps F] [--max-p99 MS] frames.csv
 
 The CSV comes from nx_host_present (platform/switch/nx_host.c): one row per
 game frame with frame, dt_ms (boundary to boundary), work_ms (boundary to the
-start of the pacing sleep), ff, ff_mult, drawn, draw_ms (upload + render +
-present, included in work_ms), audio columns, keys, late_ms (the boundary
-minus its pacing deadline; absent in older logs), and the game's stage times
-(game_ms, lines_ms, ppu_ms, vblank_ms, m4a_ms, mix_ms; absent in older logs:
-platform/frame.h). work_ms minus the stages and draw_ms is "other": the host
-hook, the frame log and the pad.
+start of the pacing sleep), ff, ff_mult, drawn, draw_ms (the game thread's
+part of drawing, included in work_ms: upload + render + present in older
+logs, the hand-over to the render thread since it has one), audio columns,
+keys, late_ms (the boundary minus its pacing deadline; absent in older
+logs), the game's stage times (game_ms, lines_ms, ppu_ms, vblank_ms, m4a_ms,
+mix_ms; absent in older logs: platform/frame.h), and render_ms, the render
+thread's upload + render + present of the last picture it finished (absent
+in older logs; not part of work_ms). work_ms minus the stages and draw_ms
+is "other": the host hook, the frame log and the pad.
 
 Rows split by pacing: 1x rows (ff=0, ff_mult=1) give the G2 numbers, ff=1 rows
 the G5 fast-forward rate. The first --warmup rows (default 120, 2 s) are left
@@ -56,7 +59,7 @@ def describe(name, rows):
         cols = ["game_ms", "lines_ms", "ppu_ms", "vblank_ms", "m4a_ms", "mix_ms", "draw_ms"]
         other = sorted(float(r["work_ms"]) - sum(float(r[c]) for c in cols if c != "m4a_ms") for r in rows)
         parts = []
-        for c in cols:
+        for c in cols + (["render_ms"] if "render_ms" in rows[0] else []):
             v = sorted(float(r[c]) for r in rows)
             parts.append(f"{c[:-3]} {sum(v) / len(v):.3f}/{pct(v, 50):.3f}")
         parts.append(f"other {sum(other) / len(other):.3f}/{pct(other, 50):.3f}")
