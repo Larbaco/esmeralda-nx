@@ -254,12 +254,12 @@ static bool image_dot(const struct ppu_obj *obj, int32_t col, int32_t row, int32
 /* How the game numbers OBJ tiles in VRAM: DISPCNT bit 6 (GBATEK "LCD OBJ - VRAM Character (Tile) Mapping"). */
 enum obj_mapping { OBJ_MAPPING_2D, OBJ_MAPPING_1D };
 
-/* The colour index (0 = transparent) of image dot (tx, ty). */
-static uint32_t colour_index(const struct ppu_obj *obj, enum obj_mapping mapping, uint32_t tx, uint32_t ty)
+/* The offset in the OBJ area of the first byte of row ty of the image's
+ * tile column tile_col: 4 bytes of 4bpp dots or 8 of 8bpp. */
+static uint32_t tile_row_offset(const struct ppu_obj *obj, enum obj_mapping mapping, uint32_t tile_col, uint32_t ty)
 {
     const uint32_t tile = obj->attr2 & ATTR2_TILE_MASK;
-    const uint32_t tile_col = tx / PPU_TILE_SIZE, tile_row = ty / PPU_TILE_SIZE;
-    const uint32_t dot_x = tx % PPU_TILE_SIZE, dot_y = ty % PPU_TILE_SIZE;
+    const uint32_t tile_row = ty / PPU_TILE_SIZE, dot_y = ty % PPU_TILE_SIZE;
     const uint32_t tiles_across = (uint32_t)obj->width / PPU_TILE_SIZE;
     if (obj->attr0 & ATTR0_8BPP) {
         const uint32_t first = mapping == OBJ_MAPPING_1D
@@ -267,12 +267,25 @@ static uint32_t colour_index(const struct ppu_obj *obj, enum obj_mapping mapping
                                          + (tile_row * tiles_across + tile_col) * PPU_TILE_BYTES_8BPP
                                    : (tile & TILE_8BPP_EVEN_MASK) * TILE_NUMBER_BYTES + tile_row * MATRIX_ROW_BYTES
                                          + tile_col * PPU_TILE_BYTES_8BPP;
-        return ppu_obj_vram_byte(first + dot_y * PPU_TILE_ROW_BYTES_8BPP + dot_x);
+        return first + dot_y * PPU_TILE_ROW_BYTES_8BPP;
     }
     const uint32_t row_stride = mapping == OBJ_MAPPING_1D ? tiles_across * TILE_NUMBER_BYTES : MATRIX_ROW_BYTES;
     const uint32_t first = tile * TILE_NUMBER_BYTES + tile_row * row_stride + tile_col * PPU_TILE_BYTES_4BPP;
-    const uint8_t pair = ppu_obj_vram_byte(first + dot_y * PPU_TILE_ROW_BYTES_4BPP + dot_x / PPU_DOTS_PER_BYTE_4BPP);
-    return ppu_4bpp_index(pair, dot_x);
+    return first + dot_y * PPU_TILE_ROW_BYTES_4BPP;
+}
+
+/* The colour index (0 = transparent) of dot dot_x (0-7) of a tile row. */
+static uint32_t row_index(const struct ppu_obj *obj, uint32_t row_offset, uint32_t dot_x)
+{
+    if (obj->attr0 & ATTR0_8BPP)
+        return ppu_obj_vram_byte(row_offset + dot_x);
+    return ppu_4bpp_index(ppu_obj_vram_byte(row_offset + dot_x / PPU_DOTS_PER_BYTE_4BPP), dot_x);
+}
+
+/* The colour index (0 = transparent) of image dot (tx, ty). */
+static uint32_t colour_index(const struct ppu_obj *obj, enum obj_mapping mapping, uint32_t tx, uint32_t ty)
+{
+    return row_index(obj, tile_row_offset(obj, mapping, tx / PPU_TILE_SIZE, ty), tx % PPU_TILE_SIZE);
 }
 
 static uint16_t obj_colour(const struct ppu_obj *obj, uint32_t index)
@@ -307,6 +320,79 @@ static void put_dot(const struct ppu_obj *obj, uint32_t index, int32_t x, struct
     out->semi_transparent[x] = mode == MODE_SEMI_TRANSPARENT;
 }
 
+/* draw_obj for an OBJ without rotation/scaling or horizontal mosaic: image
+ * row `row` read a tile row at a time, then put eight dots at a time where
+ * the line has room for them (put_dot's rule, as GCC vector types: NEON on
+ * the Switch). */
+typedef uint8_t obj_bytes8 __attribute__((vector_size(8)));
+typedef uint16_t obj_dots8 __attribute__((vector_size(16)));
+#define OBJ_DOTS8 8
+
+static obj_dots8 load_bytes8(const void *p)
+{
+    obj_bytes8 v;
+    memcpy(&v, p, sizeof v);
+    return __builtin_convertvector(v, obj_dots8);
+}
+
+static void store_bytes8(void *p, obj_dots8 v)
+{
+    const obj_bytes8 b = __builtin_convertvector(v, obj_bytes8);
+    memcpy(p, &b, sizeof b);
+}
+
+static void draw_plain_row(const struct ppu_view *view, const struct ppu_obj *obj, enum obj_mapping mapping,
+                           int32_t row, struct ppu_obj_line *out)
+{
+    const int32_t view_end = view->x0 + (int32_t)view->count;
+    const int32_t first = obj->x < view->x0 ? view->x0 - obj->x : 0;
+    const int32_t end = obj->x + obj->width > view_end ? view_end - obj->x : obj->width;
+    if (first >= end)
+        return;
+    const uint32_t ty = (uint32_t)((obj->attr1 & ATTR1_VFLIP) ? obj->height - 1 - row : row);
+    const bool hflip = (obj->attr1 & ATTR1_HFLIP) != 0;
+    uint8_t index[64]; /* by column of the OBJ on screen; the widest OBJ is 64 */
+    for (uint32_t tile_col = 0; tile_col < (uint32_t)obj->width / PPU_TILE_SIZE; tile_col++) {
+        const uint32_t offset = tile_row_offset(obj, mapping, tile_col, ty);
+        for (uint32_t dot_x = 0; dot_x < PPU_TILE_SIZE; dot_x++) {
+            const uint32_t tx = tile_col * PPU_TILE_SIZE + dot_x;
+            index[hflip ? (uint32_t)obj->width - 1 - tx : tx] = (uint8_t)row_index(obj, offset, dot_x);
+        }
+    }
+    const enum obj_mode mode = mode_of(obj->attr0);
+    const bool eight_bpp = (obj->attr0 & ATTR0_8BPP) != 0;
+    int32_t col = first;
+    if (mode != MODE_OBJ_WINDOW && !eight_bpp) {
+        const uint16_t priority = (uint16_t)((obj->attr2 >> ATTR2_PRIORITY_SHIFT) & PPU_PRIORITY_MASK);
+        const uint16_t semi = mode == MODE_SEMI_TRANSPARENT;
+        const uint32_t bank = PPU_OBJ_PALETTE_FIRST + (uint32_t)(obj->attr2 >> ATTR2_PALETTE_SHIFT) * PPU_PALETTE_BANK_COLOURS;
+        obj_dots8 low, high, put = {0};
+        memcpy(&low, ppu_pltt + bank * PPU_COLOUR_BYTES, sizeof low);
+        memcpy(&high, ppu_pltt + (bank + OBJ_DOTS8) * PPU_COLOUR_BYTES, sizeof high);
+        for (; col + OBJ_DOTS8 <= end; col += OBJ_DOTS8) {
+            const int32_t x = obj->x + col - view->x0;
+            const obj_dots8 i = load_bytes8(index + col);
+            obj_dots8 colour, held;
+            memcpy(&held, out->colour + x, sizeof held);
+            const obj_dots8 held_priority = load_bytes8(out->priority + x);
+            const obj_dots8 wins = (obj_dots8)(i != 0)
+                                   & ((obj_dots8)(held == PPU_TRANSPARENT) | (obj_dots8)(held_priority > priority));
+            colour = __builtin_shuffle(low, high, i) & PPU_COLOUR_MASK;
+            colour = (colour & wins) | (held & ~wins);
+            memcpy(out->colour + x, &colour, sizeof colour);
+            store_bytes8(out->priority + x, (priority & wins) | (held_priority & ~wins));
+            store_bytes8(out->semi_transparent + x, (semi & wins) | (load_bytes8(out->semi_transparent + x) & ~wins));
+            put |= wins;
+        }
+        for (unsigned k = 0; k < OBJ_DOTS8; k++)
+            if (put[k] != 0)
+                out->priorities |= (uint8_t)(1u << priority);
+    }
+    for (; col < end; col++)
+        if (index[col] != 0)
+            put_dot(obj, index[col], obj->x + col - view->x0, out);
+}
+
 static void draw_obj(const struct ppu_regs *regs, const struct ppu_view *view, const struct line_obj *entry,
                      uint16_t line, struct ppu_obj_line *out)
 {
@@ -319,6 +405,10 @@ static void draw_obj(const struct ppu_regs *regs, const struct ppu_view *view, c
     if (sample_line < obj->y)
         sample_line = obj->y;
     const int32_t row = sample_line - obj->y;
+    if (!obj->affine && mosaic_w == 1) {
+        draw_plain_row(view, obj, mapping, row, out);
+        return;
+    }
     for (int32_t col = 0; col < entry->columns; col++) {
         const int32_t x = obj->x + col;
         if (x < view->x0)
