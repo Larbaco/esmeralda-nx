@@ -331,9 +331,10 @@ void ppu_bg_render_affine(const struct ppu_regs *regs, const struct ppu_view *vi
  * "LCD I/O Color Special Effects", The OBJ Layer) and the OBJ window mask. */
 struct ppu_obj_line {
     uint16_t colour[PPU_LINE_MAX];  /* PPU_TRANSPARENT where no OBJ is drawn */
-    uint8_t priority[PPU_LINE_MAX]; /* the drawn OBJ's priority relative to BG, 0-3 */
-    bool semi_transparent[PPU_LINE_MAX];
+    uint8_t priority[PPU_LINE_MAX]; /* the drawn OBJ's priority relative to BG, 0-3; set where colour is */
+    bool semi_transparent[PPU_LINE_MAX]; /* set where colour is */
     bool in_obj_window[PPU_LINE_MAX]; /* an OBJ window OBJ has a non-zero dot here */
+    uint8_t priorities; /* bit p: some dot holds an OBJ of priority p */
 };
 
 /* One displayed OBJ as OAM gives it. */

@@ -127,14 +127,13 @@ struct line_obj {
     int32_t columns;
 };
 
+/* priority and semi_transparent are read only where colour holds a dot. */
 void ppu_obj_clear_line(struct ppu_obj_line *out)
 {
-    for (unsigned x = 0; x < PPU_LINE_MAX; x++) {
+    for (unsigned x = 0; x < PPU_LINE_MAX; x++)
         out->colour[x] = PPU_TRANSPARENT;
-        out->priority[x] = 0;
-        out->semi_transparent[x] = false;
-        out->in_obj_window[x] = false;
-    }
+    memset(out->in_obj_window, 0, sizeof out->in_obj_window);
+    out->priorities = 0;
 }
 
 static enum obj_mode mode_of(uint16_t attr0)
@@ -304,6 +303,7 @@ static void put_dot(const struct ppu_obj *obj, uint32_t index, int32_t x, struct
         return; /* drawn earlier (lower OAM index) at the same or a better priority */
     out->colour[x] = obj_colour(obj, index);
     out->priority[x] = priority;
+    out->priorities |= (uint8_t)(1u << priority);
     out->semi_transparent[x] = mode == MODE_SEMI_TRANSPARENT;
 }
 
