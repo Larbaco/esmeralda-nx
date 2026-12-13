@@ -210,6 +210,28 @@ static uint16_t wide_dot(const struct text_layout *bg, const struct ppu_view *vi
     return entry_dot(bg, entry, wx, my);
 }
 
+/* A whole 4bpp tile row, the eight dots of `dots` (dot c in bits 4c-4c+3,
+ * mirrored when hflip) in palette bank `bank`, at once: entry_row's colours,
+ * looked up as a shuffle of the bank's 16 palette entries. GCC vector types:
+ * NEON on the Switch, generic code on other hosts. */
+typedef uint16_t u16x8 __attribute__((vector_size(16)));
+typedef uint32_t u32x8 __attribute__((vector_size(32)));
+
+static void tile_row_4bpp(uint32_t dots, uint32_t bank, bool hflip, uint16_t out[PPU_TILE_SIZE])
+{
+    static const u32x8 shifts = {0, 4, 8, 12, 16, 20, 24, 28};
+    static const u32x8 mirrored = {28, 24, 20, 16, 12, 8, 4, 0};
+    const u32x8 nibbles = (((u32x8){0} + dots) >> (hflip ? mirrored : shifts)) & PPU_NIBBLE_MASK;
+    const u16x8 index = __builtin_convertvector(nibbles, u16x8);
+    u16x8 low, high; /* colours 0-7 and 8-15 of the bank */
+    memcpy(&low, gPlatformPltt + bank * PPU_PALETTE_BANK_COLOURS * PPU_COLOUR_BYTES, sizeof low);
+    memcpy(&high, gPlatformPltt + (bank * PPU_PALETTE_BANK_COLOURS + 8u) * PPU_COLOUR_BYTES, sizeof high);
+    const u16x8 colours = __builtin_shuffle(low, high, index) & PPU_COLOUR_MASK;
+    const u16x8 transparent = (u16x8)(index == 0);
+    const u16x8 dot = (colours & ~transparent) | (PPU_TRANSPARENT & transparent);
+    memcpy(out, &dot, sizeof dot);
+}
+
 /* Dots first..first+count-1 (count <= 8 - first) of the row of map entry
  * `entry` that map line my shows, into out: entry_dot for each, with the
  * tile row read once. */
@@ -236,6 +258,10 @@ static void entry_row(const struct text_layout *bg, uint16_t entry, uint32_t my,
     if (dots == 0) {
         for (uint32_t k = 0; k < count; k++)
             out[k] = PPU_TRANSPARENT;
+        return;
+    }
+    if (first == 0 && count == PPU_TILE_SIZE) {
+        tile_row_4bpp(dots, (uint32_t)(entry >> MAP_PALETTE_SHIFT), flip != 0, out);
         return;
     }
     const uint32_t palette = (uint32_t)(entry >> MAP_PALETTE_SHIFT) * PPU_PALETTE_BANK_COLOURS;
