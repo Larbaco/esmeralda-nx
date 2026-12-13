@@ -210,6 +210,86 @@ static uint16_t wide_dot(const struct text_layout *bg, const struct ppu_view *vi
     return entry_dot(bg, entry, wx, my);
 }
 
+/* Dots first..first+count-1 (count <= 8 - first) of the row of map entry
+ * `entry` that map line my shows, into out: entry_dot for each, with the
+ * tile row read once. */
+static void entry_row(const struct text_layout *bg, uint16_t entry, uint32_t my, uint32_t first, uint32_t count,
+                      uint16_t *out)
+{
+    const uint32_t tile = entry & MAP_TILE_MASK;
+    uint32_t row = my % PPU_TILE_SIZE;
+    if (entry & MAP_VFLIP)
+        row = TILE_LAST_DOT - row;
+    const uint32_t flip = (entry & MAP_HFLIP) ? TILE_LAST_DOT : 0;
+    if (bg->eight_bpp) {
+        const uint32_t base = bg->chars + tile * PPU_TILE_BYTES_8BPP + row * PPU_TILE_ROW_BYTES_8BPP;
+        for (uint32_t k = 0; k < count; k++) {
+            const uint8_t index = ppu_bg_vram_byte(base + ((first + k) ^ flip));
+            out[k] = index == 0 ? PPU_TRANSPARENT : ppu_palette_colour(index);
+        }
+        return;
+    }
+    const uint32_t base = bg->chars + tile * PPU_TILE_BYTES_4BPP + row * PPU_TILE_ROW_BYTES_4BPP;
+    /* The row's eight 4-bit dots, dot c in bits 4c-4c+3. */
+    const uint32_t dots = (uint32_t)ppu_bg_vram_byte(base) | (uint32_t)ppu_bg_vram_byte(base + 1) << 8
+                          | (uint32_t)ppu_bg_vram_byte(base + 2) << 16 | (uint32_t)ppu_bg_vram_byte(base + 3) << 24;
+    if (dots == 0) {
+        for (uint32_t k = 0; k < count; k++)
+            out[k] = PPU_TRANSPARENT;
+        return;
+    }
+    const uint32_t palette = (uint32_t)(entry >> MAP_PALETTE_SHIFT) * PPU_PALETTE_BANK_COLOURS;
+    for (uint32_t k = 0; k < count; k++) {
+        const uint32_t index = (dots >> (PPU_NIBBLE_BITS * ((first + k) ^ flip))) & PPU_NIBBLE_MASK;
+        out[k] = index == 0 ? PPU_TRANSPARENT : ppu_palette_colour(palette + index);
+    }
+}
+
+/* count dots of the screen from map dot (mx, my), mx wrapping: text_dot for
+ * each, a map entry and a tile row at a time. */
+static void text_run(const struct text_layout *bg, uint32_t mx, uint32_t my, uint32_t count, uint16_t *out)
+{
+    const uint32_t block_row = (my / SCREEN_BLOCK_DOTS) * bg->blocks_across;
+    const uint32_t entry_row_index = ((my % SCREEN_BLOCK_DOTS) / PPU_TILE_SIZE) * SCREEN_BLOCK_ENTRIES_ACROSS;
+    while (count > 0) {
+        mx &= bg->width_mask;
+        const uint32_t block = mx / SCREEN_BLOCK_DOTS + block_row;
+        const uint32_t entry_index = entry_row_index + (mx % SCREEN_BLOCK_DOTS) / PPU_TILE_SIZE;
+        const uint16_t entry = ppu_bg_vram_halfword(bg->screens + block * SCREEN_BLOCK_BYTES
+                                                    + entry_index * TEXT_ENTRY_BYTES);
+        const uint32_t first = mx % PPU_TILE_SIZE;
+        const uint32_t n = count < PPU_TILE_SIZE - first ? count : PPU_TILE_SIZE - first;
+        entry_row(bg, entry, my, first, n, out);
+        out += n;
+        mx += n;
+        count -= n;
+    }
+}
+
+/* count margin dots from wide map dot (wx, my): wide_dot for each, an entry
+ * at a time. */
+static void wide_run(const struct text_layout *bg, const struct ppu_view *view, const uint16_t *map, uint32_t wx,
+                     uint32_t my, uint32_t count, uint16_t *out)
+{
+    my &= WIDE_MAP_HEIGHT_MASK;
+    const uint16_t *map_row = &map[(my / PPU_TILE_SIZE) * PPU_WIDE_MAP_COLUMNS];
+    while (count > 0) {
+        wx &= WIDE_MAP_WIDTH_MASK;
+        const uint16_t entry = map_row[wx / PPU_TILE_SIZE];
+        const uint32_t first = wx % PPU_TILE_SIZE;
+        const uint32_t n = count < PPU_TILE_SIZE - first ? count : PPU_TILE_SIZE - first;
+        if (entry == PPU_WIDE_MAP_UNDRAWN) {
+            for (uint32_t k = 0; k < n; k++)
+                out[k] = view->wide_debug ? PPU_WIDE_DEBUG_COLOUR : PPU_TRANSPARENT;
+        } else {
+            entry_row(bg, entry, my, first, n, out);
+        }
+        out += n;
+        wx += n;
+        count -= n;
+    }
+}
+
 void ppu_bg_render_text(const struct ppu_regs *regs, const struct ppu_view *view, unsigned bg, uint16_t line,
                         uint16_t out[PPU_LINE_MAX])
 {
@@ -221,6 +301,30 @@ void ppu_bg_render_text(const struct ppu_regs *regs, const struct ppu_view *view
     const uint32_t screen_y = line - line % mosaic_h;
     const uint32_t my = (screen_y + vofs) & layout.height_mask;
     const uint16_t *wide = view->wide_map[bg];
+    if (mosaic_w == 1) {
+        /* No horizontal mosaic: the view is a left margin, the screen and a
+         * right margin, each drawn a tile at a time. */
+        const uint32_t left = view->x0 < 0 ? (uint32_t)-view->x0 : 0;
+        const uint32_t right = view->count - left - PPU_SCREEN_WIDTH;
+        if (left > 0) {
+            if (wide != NULL)
+                wide_run(&layout, view, wide, (uint32_t)view->x0 + hofs + view->wide_hofs_bias, screen_y + vofs,
+                         left, out);
+            else
+                for (uint32_t i = 0; i < left; i++)
+                    out[i] = PPU_TRANSPARENT;
+        }
+        text_run(&layout, hofs, my, PPU_SCREEN_WIDTH, out + left);
+        if (right > 0) {
+            if (wide != NULL)
+                wide_run(&layout, view, wide, PPU_SCREEN_WIDTH + hofs + view->wide_hofs_bias, screen_y + vofs, right,
+                         out + left + PPU_SCREEN_WIDTH);
+            else
+                for (uint32_t i = 0; i < right; i++)
+                    out[left + PPU_SCREEN_WIDTH + i] = PPU_TRANSPARENT;
+        }
+        return;
+    }
     for (uint32_t i = 0; i < view->count; i++) {
         const int32_t x = view->x0 + (int32_t)i;
         const int32_t screen_x = x - ppu_floor_mod(x, mosaic_w);

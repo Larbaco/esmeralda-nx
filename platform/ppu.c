@@ -102,6 +102,7 @@ static struct {
         struct ppu_regs regs;
         struct ppu_affine_reference reference[PPU_AFFINE_BG_COUNT];
     } lines[PPU_SCREEN_HEIGHT];
+    struct ppu_obj_table objs; /* OAM at this frame's line 0, for the deferred lines */
 } ppu;
 
 /* ---- the registers ---- */
@@ -236,6 +237,29 @@ static struct ppu_pixel_targets dot_targets(const struct line_layers *layers, un
     };
 }
 
+/* The top-most visible pixel of dot x alone: dot_targets(...).top. */
+static uint16_t dot_top(const struct line_layers *layers, unsigned x, uint16_t backdrop)
+{
+    const uint8_t window = layers->window[x];
+    const struct ppu_obj_line *obj = &layers->obj;
+    const bool obj_shown = (window & (1u << PPU_LAYER_OBJ)) && obj->colour[x] != PPU_TRANSPARENT;
+    for (unsigned i = 0; i < layers->bg_count; i++) {
+        const unsigned bg = layers->order[i];
+        if (obj_shown && obj->priority[x] <= layers->bg_priority[bg])
+            return obj->colour[x];
+        const uint16_t dot = layers->bg_dots[bg][x];
+        if ((window & (1u << bg)) && dot != PPU_TRANSPARENT)
+            return dot;
+    }
+    return obj_shown ? obj->colour[x] : backdrop;
+}
+
+/* BLDCNT bits 6-7, the effect, and 8-13, the 2nd targets. With no effect and
+ * no 2nd target, ppu_blend_pixel returns the top pixel's colour, whatever
+ * the dot (a semi-transparent OBJ blends only onto a 2nd target). */
+#define BLDCNT_EFFECT_BITS 0x00C0u
+#define BLDCNT_SECOND_TARGET_BITS 0x3F00u
+
 static void fill(uint16_t *out, unsigned count, uint16_t colour)
 {
     for (unsigned x = 0; x < count; x++)
@@ -243,7 +267,7 @@ static void fill(uint16_t *out, unsigned count, uint16_t colour)
 }
 
 static int draw_line(const struct captured_line *state, const struct ppu_view *view, uint16_t line,
-                     uint16_t out[PPU_LINE_MAX])
+                     const struct ppu_obj_table *objs, uint16_t out[PPU_LINE_MAX])
 {
     const struct ppu_regs *regs = &state->regs;
     if (regs->dispcnt & PPU_DISPCNT_FORCED_BLANK) {
@@ -258,14 +282,22 @@ static int draw_line(const struct captured_line *state, const struct ppu_view *v
     struct line_layers layers;
     draw_bgs(state, view, (enum bg_mode)mode, line, &layers);
     if (regs->dispcnt & PPU_DISPCNT_OBJ_ON)
-        ppu_obj_render_line(regs, view, line, &layers.obj);
+        ppu_obj_render_line(regs, view, line, objs, &layers.obj);
     else
         ppu_obj_clear_line(&layers.obj);
     ppu_window_render_line(regs, view, line, &layers.obj, layers.window);
     const uint16_t backdrop = ppu_palette_colour(PPU_BACKDROP_COLOUR_INDEX);
+    /* ppu_blend_pixel returns the top colour where the window turns effects
+     * off, and everywhere when BLDCNT can change nothing. */
+    const bool line_blends = (regs->bldcnt & (BLDCNT_EFFECT_BITS | BLDCNT_SECOND_TARGET_BITS)) != 0;
     for (unsigned x = 0; x < view->count; x++) {
+        const bool effects = (layers.window[x] & PPU_WINDOW_EFFECTS_ENABLE) != 0;
+        if (!effects || !line_blends) {
+            out[x] = dot_top(&layers, x, backdrop);
+            continue;
+        }
         const struct ppu_pixel_targets targets = dot_targets(&layers, x, backdrop);
-        out[x] = ppu_blend_pixel(regs, &targets, (layers.window[x] & PPU_WINDOW_EFFECTS_ENABLE) != 0);
+        out[x] = ppu_blend_pixel(regs, &targets, true);
     }
     return PPU_OK;
 }
@@ -305,16 +337,17 @@ static struct ppu_view frame_view(const struct ppu_regs *regs)
 
 /* A line of the frame's view, into out[ppu_line_width()]: a narrow view
  * between the pillarbox bars when the line is wider. */
-static int render_view_line(const struct captured_line *state, uint16_t line, uint16_t *out)
+static int render_view_line(const struct captured_line *state, uint16_t line, const struct ppu_obj_table *objs,
+                            uint16_t *out)
 {
     const struct ppu_view *view = &ppu.frame_view;
     const unsigned width = ppu_line_width();
     if (view->count == width)
-        return draw_line(state, view, line, out);
+        return draw_line(state, view, line, objs, out);
     const unsigned bar = (width - view->count) / 2;
     fill(out, bar, PILLARBOX_COLOUR);
     fill(out + bar + view->count, width - bar - view->count, PILLARBOX_COLOUR);
-    return draw_line(state, view, line, out + bar);
+    return draw_line(state, view, line, objs, out + bar);
 }
 
 /* ---- the interface ---- */
@@ -356,8 +389,10 @@ int ppu_capture_line(uint16_t line)
          * dmy after each scanline". */
         ppu_affine_reference_step(&ppu.reference[i], &state->regs.affine[i]);
     }
-    if (line == 0)
+    if (line == 0) {
         ppu.frame_view = frame_view(&state->regs);
+        ppu_obj_table_read(&ppu.frame_view, &ppu.objs);
+    }
     return PPU_OK;
 }
 
@@ -369,15 +404,17 @@ int ppu_draw_captured_line(uint16_t line, uint16_t *out)
         return PPU_ERR_NULL_OUTPUT;
     if (line >= PPU_SCREEN_HEIGHT)
         return PPU_ERR_BAD_LINE;
-    return render_view_line(&ppu.lines[line], line, out);
+    return render_view_line(&ppu.lines[line], line, &ppu.objs, out);
 }
 
+/* Reads OAM at the line's moment, not the frame's table: what
+ * ESMERALDA_PPU_CHECK compares the deferred lines with (frame.c). */
 int ppu_render_line(uint16_t line, uint16_t *out)
 {
     if (out == NULL && ppu.initialized && line < PPU_SCREEN_HEIGHT)
         return PPU_ERR_NULL_OUTPUT; /* nothing captured, as before */
     const int status = ppu_capture_line(line);
-    return status != PPU_OK ? status : ppu_draw_captured_line(line, out);
+    return status != PPU_OK ? status : render_view_line(&ppu.lines[line], line, NULL, out);
 }
 
 void ppu_set_widescreen(bool on)

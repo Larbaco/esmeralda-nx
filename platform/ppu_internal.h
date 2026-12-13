@@ -336,14 +336,35 @@ struct ppu_obj_line {
     bool in_obj_window[PPU_LINE_MAX]; /* an OBJ window OBJ has a non-zero dot here */
 };
 
+/* One displayed OBJ as OAM gives it. */
+struct ppu_obj {
+    uint16_t attr0, attr1, attr2;
+    int32_t x, y;                    /* top-left of its area on screen */
+    int32_t width, height;           /* the image, in dots */
+    int32_t area_width, area_height; /* doubled for double size */
+    bool affine;
+    int32_t pa, pb, pc, pd; /* its rotation/scaling group, if affine */
+};
+
+/* The displayed OBJs, in OAM order, read once for every line of a frame
+ * (OAM changes between frames, not between lines: ppu.c). */
+struct ppu_obj_table {
+    unsigned count;
+    struct ppu_obj objs[128];
+};
+
+/* Reads OAM into table, OAM X as the view reads it. */
+void ppu_obj_table_read(const struct ppu_view *view, struct ppu_obj_table *table);
+
 /* Empties the line: no OBJ pixel, no OBJ window. */
 void ppu_obj_clear_line(struct ppu_obj_line *out);
 
 /* Draws the OBJs that cover line in the view into out, within the line's
- * OBJ rendering cycle budget. Does not look at DISPCNT's OBJ enable bit: the
- * caller does. */
+ * OBJ rendering cycle budget, from table, or from OAM as it is now when
+ * table is NULL. Does not look at DISPCNT's OBJ enable bit: the caller
+ * does. */
 void ppu_obj_render_line(const struct ppu_regs *regs, const struct ppu_view *view, uint16_t line,
-                         struct ppu_obj_line *out);
+                         const struct ppu_obj_table *table, struct ppu_obj_line *out);
 
 /* ---- ppu_window.c ---- */
 
