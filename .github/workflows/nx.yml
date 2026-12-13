@@ -1,0 +1,59 @@
+# Builds the Switch NRO on every push to main (a merge) and on demand, and
+# keeps it as a workflow artifact. The artifact is the SD-card folder
+# (switch/esmeralda-nx/: the NRO and a README, no ROM) plus the unstripped
+# ELF for symbolizing a crash.txt.
+#
+# The NRO holds graphics and sound built from pret's files, so it stays a
+# private artifact of this private repo: no Release, nothing public
+# (CLAUDE.md rule 1, PLAN.md "Assets"). The build needs no ROM; the game
+# checks the owner's rom.gba on the SD card when it starts.
+name: nx
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: nx-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  nro:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Host packages for pret's asset tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libpng-dev
+
+      - name: Build the NRO (pinned devkitA64 image, tools/dk.sh)
+        run: tools/build-nx.sh
+
+      - name: Lay out the SD folder
+        run: |
+          set -euo pipefail
+          tools/nx-sd-folder.sh dist
+          cp build/nx-game/cmake/esmeralda.elf dist/esmeralda-nx.elf
+          # Never upload a ROM, BIOS or save (CLAUDE.md rule 1).
+          if find dist -type f \( -iname '*.gba' -o -iname '*.bin' -o -iname '*.sav' \) | grep .; then
+            echo "dist holds a ROM, BIOS or save; refusing" >&2
+            exit 1
+          fi
+          find dist -type f -printf '%P %s\n' | sort
+          sha1sum dist/switch/esmeralda-nx/esmeralda-nx.nro | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: esmeralda-nx-${{ github.sha }}
+          path: dist/
+          retention-days: 30
+          if-no-files-found: error
