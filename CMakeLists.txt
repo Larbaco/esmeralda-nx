@@ -63,14 +63,15 @@ if(NINTENDO_SWITCH)
     COMMAND ${CMAKE_COMMAND} -E echo "pret assets: from the host build, tools/build-nx.sh"
     VERBATIM)
   string(REGEX REPLACE "gcc$" "as" PRET_AS "${CMAKE_C_COMPILER}")
-  set(PRET_TOOL_ENV ${CMAKE_COMMAND} -E env PRET_PREPROC=${PRET_PREPROC} PRET_AS=${PRET_AS})
+  set(PRET_TOOL_ENV ${CMAKE_COMMAND} -E env PRET_PREPROC=${PRET_PREPROC} PRET_AS=${PRET_AS}
+    PRET_OBJCOPY=${CMAKE_OBJCOPY})
 else()
   add_custom_target(pret_assets
     COMMAND make -f "${CMAKE_SOURCE_DIR}/tools/pret_assets.mk" -j${NPROC} native-assets
     WORKING_DIRECTORY "${PRET_DIR}"
     COMMENT "pret: tools, generated headers and assets"
     USES_TERMINAL)
-  set(PRET_TOOL_ENV)
+  set(PRET_TOOL_ENV ${CMAKE_COMMAND} -E env PRET_OBJCOPY=${CMAKE_OBJCOPY})
 endif()
 
 # ---------------------------------------------------------------------------
@@ -206,10 +207,21 @@ list(APPEND PLATFORM_SOURCES "${REPLAY_NAMES}")
 # pret's flash driver and RTC talk to cartridge hardware; platform/flash.c
 # and platform/rtc_siirtc.c replace them at link time.
 set(PRET_REPLACED_REGEX "/src/(agb_flash|agb_flash_1m|agb_flash_mx|agb_flash_le|siirtc)(\\.c)?\\.o$")
+set(PRET_LINKED_OBJECTS "$<FILTER:$<TARGET_OBJECTS:pret_game>,EXCLUDE,${PRET_REPLACED_REGEX}>")
+
+# The replay driver's table of pret's functions and variables, static ones
+# included (tools/replay/symbols.py; tools/pretcc gave each a global alias).
+set(REPLAY_SYMBOLS "${CMAKE_BINARY_DIR}/replay_symbols.c")
+add_custom_command(OUTPUT "${REPLAY_SYMBOLS}"
+  COMMAND python3 -I "${CMAKE_SOURCE_DIR}/tools/replay/symbols.py" table "${REPLAY_SYMBOLS}" "${PRET_LINKED_OBJECTS}"
+  DEPENDS pret_game "${PRET_LINKED_OBJECTS}" "${CMAKE_SOURCE_DIR}/tools/replay/symbols.py"
+  COMMAND_EXPAND_LISTS
+  COMMENT "Generating the replay symbol table")
+list(APPEND PLATFORM_SOURCES "${REPLAY_SYMBOLS}")
 
 add_executable(esmeralda
   ${PLATFORM_SOURCES}
-  "$<FILTER:$<TARGET_OBJECTS:pret_game>,EXCLUDE,${PRET_REPLACED_REGEX}>"
+  "${PRET_LINKED_OBJECTS}"
   ${PRET_DATA_OBJECTS})
 add_dependencies(esmeralda pret_assets)
 target_include_directories(esmeralda PRIVATE "${CMAKE_SOURCE_DIR}/platform")

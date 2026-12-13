@@ -212,6 +212,7 @@ void frame_run(void)
         (void)fprintf(stderr, "frame: the interrupt controller halted on a Game Pak interrupt, as the GBA hangs\n");
         exit(1);
     }
-    if (frame.host != NULL && !frame.host(frame.frames, frame.pixels, ppu_line_width()))
+    if (frame.host != NULL
+        && !frame.host(frame.frames, frame.skip_picture ? NULL : frame.pixels, ppu_line_width()))
         frame.host = NULL;
 }

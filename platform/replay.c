@@ -692,6 +692,8 @@ static enum outcome run(const struct command *c, uint32_t frame, const uint16_t 
             s->keys = (struct rg_keys){c->keys, true};
         return CONTINUE;
     case V_SCREENSHOT:
+        if (pixels == NULL)
+            return fail(s, "this frame's picture was not drawn (replay_picture_wanted missed the screenshot)");
         if (write_file_name(path, sizeof path, c->text, "png") != 0
             || png_write_bgr555(path, pixels, frame_width, FRAME_HEIGHT) != 0)
             return fail(s, "cannot write %s", path);
@@ -767,7 +769,7 @@ static void on_failure(uint32_t frame, const struct command *c, const char *mess
 
     where(place, sizeof place);
     log_line(frame, "FAIL line %u: %s: %s  at %s", c->line, c->words, message, place);
-    if (write_file_name(path, sizeof path, "fail", "png") == 0)
+    if (pixels != NULL && write_file_name(path, sizeof path, "fail", "png") == 0)
         (void)png_write_bgr555(path, pixels, frame_width, FRAME_HEIGHT);
     if (rg_player_pos(&(int){0}, &(int){0}) && write_file_name(path, sizeof path, "fail-map", "txt") == 0)
         (void)rg_dump_map(path);
@@ -827,4 +829,60 @@ enum replay_status replay_frame(uint32_t frame, const uint16_t *pixels, unsigned
     }
     log_line(frame, "FAIL: more than %d commands ran without a frame (a goto loop?)", MAX_INSTANT_COMMANDS);
     return REPLAY_FAILED;
+}
+
+/* --- which pictures are needed -------------------------------------------- */
+
+/* A wait, press or hold of a fixed length takes a frame; any other command
+ * may end in the frame it starts in. */
+static bool takes_a_frame(const struct command *c)
+{
+    return (c->verb == V_WAIT || c->verb == V_PRESS || c->verb == V_HOLD) && c->n > 0;
+}
+
+/* Whether a screenshot can run from command pc on before a command that
+ * takes a frame. budget bounds the walk through gotos and calls. */
+static bool screenshot_ahead(size_t pc, const size_t *calls, unsigned depth, unsigned *budget)
+{
+    size_t stack[MAX_CALL_DEPTH];
+
+    memcpy(stack, calls, depth * sizeof *stack);
+    while (pc < r.count && *budget > 0) {
+        const struct command *c = &r.commands[pc];
+        --*budget;
+        switch (c->verb) {
+        case V_SCREENSHOT:
+            return true;
+        case V_GOTO:
+            if (c->has_cond && screenshot_ahead(pc + 1, stack, depth, budget))
+                return true;
+            pc = c->target;
+            break;
+        case V_CALL:
+            if (depth == MAX_CALL_DEPTH)
+                return false;
+            stack[depth++] = pc + 1;
+            pc = c->target;
+            break;
+        case V_RETURN:
+            if (depth == 0)
+                return false;
+            pc = stack[--depth];
+            break;
+        default:
+            if (takes_a_frame(c))
+                return false;
+            pc++;
+        }
+    }
+    return false;
+}
+
+bool replay_picture_wanted(void)
+{
+    unsigned budget = 256;
+
+    /* The running command can end in the next frame, and the commands after
+     * it run in that frame too, up to one that takes a frame. */
+    return screenshot_ahead(r.pc + 1, r.calls, r.call_depth, &budget);
 }

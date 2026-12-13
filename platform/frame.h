@@ -20,7 +20,8 @@
 
 /* Called after each frame, with the frame's number (1 = the first frame)
  * and its picture (BGR555, width x FRAME_HEIGHT: ppu_line_width(), 240, or
- * the wide view's 284). It returns false to end the run. */
+ * the wide view's 284), or NULL when the frame ran without drawing it
+ * (frame_skip_next_picture). It returns false to end the run. */
 typedef bool (*frame_host_hook)(uint32_t frame, const uint16_t *pixels, unsigned width);
 
 /* GBATEK SOUNDBIAS mode 1: the sound unit samples at 65536 Hz. */
@@ -42,7 +43,7 @@ void frame_power_on(void);
  * shows at most one frame per display refresh). Interrupts, DMA, timers
  * and sound run as usual, and the PPU keeps no state from line to line that
  * V-Blank does not latch again, so the frame after draws correctly. The
- * host hook then gets the last drawn picture. */
+ * host hook then gets no picture. */
 void frame_skip_next_picture(bool skip);
 
 /* One frame (bios_control.c's frame hook). */

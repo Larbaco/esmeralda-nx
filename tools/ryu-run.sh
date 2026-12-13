@@ -133,7 +133,13 @@ done
 sleep 12
 xdotool windowmove \$W 0 0 windowsize \$W 1280 720; sleep 1
 xdotool windowfocus --sync \$W; xdotool key F4
-guest_log() { find "$logs_dir" -newer "$log_mark" -name '*.log' -print0 2>/dev/null | xargs -0r cat 2>/dev/null; }
+# The guest's own boot.log on the SD: this Ryubing build writes its log to
+# ~/.config/Ryujinx/Logs whatever the root, where another run's lines mix in.
+guest_log() {
+  local run
+  run=\$(cat "$SD/logs/latest.txt" 2>/dev/null || true)
+  [[ -n "\$run" && "\$run" != "$before" ]] && cat "$SD/logs/\$run/boot.log" 2>/dev/null || true
+}
 for a in $actions; do
   case \$a in
     sleep:*) sleep \${a#sleep:} ;;
@@ -183,7 +189,7 @@ after=$(cat "$SD/logs/latest.txt" 2>/dev/null || true)
 if [[ -n "$after" && "$after" != "$before" ]]; then
   cp -a "$SD/logs/$after" "$out/guest-logs"
 fi
-find "$logs_dir" -newer "$log_mark" -name '*.log' -exec cp {} "$out/ryujinx.log" \; 2>/dev/null || true
+find "$logs_dir" "$HOME/.config/Ryujinx/Logs" -newer "$log_mark" -name '*.log' -exec cp {} "$out/ryujinx.log" \; 2>/dev/null || true
 rm -f "$log_mark" "$inner"
 LC_ALL=C awk '{ n++; s += $2; if ($2 >= 95) hot++; if ($3 > p) p = $3 }
      END { if (n) printf "host cpu: mean %.0f%% busy, %.1f s at >=95%%, cpu pressure avg10 max %.1f%% (%d cpus)\n",

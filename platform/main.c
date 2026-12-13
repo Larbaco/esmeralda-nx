@@ -30,7 +30,6 @@
 #include "gba_memmap.h"
 #include "input.h"
 #include "interrupt.h"
-#include "elf_symbols.h"
 #include "png.h"
 #include "ppu.h"
 #include "replay.h"
@@ -43,8 +42,10 @@
 #if defined(__SWITCH__)
 #include "switch/nx_game.h"
 #define DEFAULT_ROM NX_GAME_ROM
+#define DEFAULT_REPLAY_OUT nx_game_replay_dir()
 #else
 #define DEFAULT_ROM "emerald.gba"
+#define DEFAULT_REPLAY_OUT "replay-out"
 #endif
 
 /* pret's rom.sha1: Pokemon - Emerald Version (USA), BPEE revision 0. */
@@ -127,11 +128,13 @@ static void usage(FILE *out)
                   "  --audio-dump PATH   record the sound as a 65536 Hz stereo WAV\n"
                   "  --replay PATH       play an input replay from a clean start (platform/replay.h);\n"
                   "                      exit status 0 when it passes, 3 when it fails\n"
-                  "  --replay-out DIR    the replay's log, screenshots and save (default: replay-out)\n"
+                  "  --replay-out DIR    the replay's log, screenshots and save (default: replay-out; on the\n"
+                  "                      Switch, replay/ in the run's log folder)\n"
                   "  --replay-facts      list the game facts a replay can wait on\n"
                   "  --trace PATH        a line per frame in which the screen, map, position or width changed\n"
                   "  --mute              no sound output\n"
-                  "  --headless          no window, no pacing, no sound output\n"
+                  "  --headless          no window, no pacing, no sound output; the PPU draws only the\n"
+                  "                      frames a screenshot reads\n"
                   "  --uncapped          no frame pacing in a window\n"
                   "  --narrow            240x160 frames, as the GBA (default: 284x160, the field\n"
                   "                      widescreen and the other screens pillarboxed)\n"
@@ -358,8 +361,8 @@ static char replay_save_path[4096];
 static int start_replay(void)
 {
     if (options.replay_out == NULL)
-        options.replay_out = "replay-out";
-    if (elf_symbols_load() != 0 || replay_open(options.replay_path, options.replay_out) != 0)
+        options.replay_out = DEFAULT_REPLAY_OUT;
+    if (replay_open(options.replay_path, options.replay_out) != 0)
         return -1;
     (void)snprintf(replay_save_path, sizeof replay_save_path, "%s/%s", options.replay_out, REPLAY_SAVE_NAME);
     if (remove(replay_save_path) != 0 && errno != ENOENT) {
@@ -382,6 +385,25 @@ static uint16_t scripted_keys(uint32_t frame)
     return keys;
 }
 
+/* The pictures something reads: a --shot, the --screenshot at --frames, a
+ * replay's screenshot, and every frame of a --trace (its width column is
+ * the drawn frame's, ppu_frame_is_wide). Headless runs draw only those; the
+ * other frames run without the PPU drawing (frame_skip_next_picture). */
+static uint32_t pictures_drawn;
+
+static bool picture_wanted(uint32_t next)
+{
+    if (options.trace_path != NULL)
+        return true;
+    for (unsigned i = 0; i < options.shot_count; i++) {
+        if (options.shots[i].frame == next)
+            return true;
+    }
+    if (options.screenshot_path != NULL && next >= options.frames)
+        return true;
+    return options.replay_path != NULL && replay_picture_wanted();
+}
+
 static void stop(int status)
 {
     exit_status = status;
@@ -395,6 +417,7 @@ static bool host_frame(uint32_t frame, const uint16_t *pixels, unsigned width)
     uint16_t keys = scripted_keys(frame);
 
     watchdog_kick();
+    pictures_drawn += pixels != NULL;
     trace_frame(frame);
     for (unsigned i = 0; i < options.shot_count; i++) {
         if (options.shots[i].frame == frame
@@ -428,6 +451,11 @@ static bool host_frame(uint32_t frame, const uint16_t *pixels, unsigned width)
         }
     }
     input_write_keyinput(keys);
+    /* A window's host may skip pictures too (fast-forward); one that is read
+     * is drawn. */
+    bool wanted = picture_wanted(frame + 1);
+    if (options.headless || wanted)
+        frame_skip_next_picture(!wanted);
     if (flash_flush() != 0)
         stop(1);
     if (options.frames != 0 && frame >= options.frames) {
@@ -478,8 +506,8 @@ static void report_replay_speed(void)
     struct timespec now;
     (void)clock_gettime(CLOCK_MONOTONIC, &now);
     double seconds = (double)(now.tv_sec - run_started.tv_sec) + (double)(now.tv_nsec - run_started.tv_nsec) / 1e9;
-    (void)fprintf(stderr, "replay: %u frames in %.1f s of wall time (%.0f frames/s)\n", frame_count(), seconds,
-                  seconds > 0 ? frame_count() / seconds : 0.0);
+    (void)fprintf(stderr, "replay: %u frames (%u drawn) in %.1f s of wall time (%.0f frames/s)\n", frame_count(),
+                  pictures_drawn, seconds, seconds > 0 ? frame_count() / seconds : 0.0);
 }
 
 static int64_t host_clock(void)

@@ -19,6 +19,8 @@
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
+#include "item.h"
+#include "item_menu.h"
 #include "main.h"
 #include "metatile_behavior.h"
 #include "overworld.h"
@@ -31,10 +33,10 @@
 #include "constants/event_object_movement.h"
 #include "constants/moves.h"
 
-#include "elf_symbols.h"
 #include "frame.h"
 #include "replay_game.h"
 #include "replay_names.h"
+#include "replay_symbols.h"
 
 static bool warp_at(int x, int y);
 
@@ -42,7 +44,7 @@ static bool warp_at(int x, int y);
 extern bool8 (*const gOppositeDirectionBlockedMetatileFuncs[])(u8);
 extern bool8 (*const gDirectionBlockedMetatileFuncs[])(u8);
 
-/* Static functions rg_auto tells states apart by (elf_symbols.h). */
+/* Static functions rg_auto tells states apart by. */
 static struct {
     const void *choose_action;  /* battle_controller_player.c */
     const void *choose_move;    /* battle_controller_player.c */
@@ -60,10 +62,10 @@ static struct {
 
 int rg_init(void)
 {
-    code.choose_action = elf_symbols_find("battle_controller_player.c:HandleInputChooseAction");
-    code.choose_move = elf_symbols_find("battle_controller_player.c:HandleInputChooseMove");
-    code.evolution_cb2 = elf_symbols_find("evolution_scene.c:CB2_EvolutionSceneUpdate");
-    code.evolution_task = elf_symbols_find("evolution_scene.c:Task_EvolutionScene");
+    code.choose_action = replay_symbol_find("battle_controller_player.c:HandleInputChooseAction");
+    code.choose_move = replay_symbol_find("battle_controller_player.c:HandleInputChooseMove");
+    code.evolution_cb2 = replay_symbol_find("evolution_scene.c:CB2_EvolutionSceneUpdate");
+    code.evolution_task = replay_symbol_find("evolution_scene.c:Task_EvolutionScene");
     if (code.choose_action == NULL || code.choose_move == NULL || code.evolution_cb2 == NULL
         || code.evolution_task == NULL) {
         (void)fprintf(stderr, "replay: the battle and evolution functions are not in the symbol table\n");
@@ -239,6 +241,19 @@ static long fact_var(long id)
     return VarGet((u16)id);
 }
 
+static long fact_bag(long item)
+{
+    if (!save_blocks_ready() || item <= ITEM_NONE || item >= ITEMS_COUNT)
+        return 0;
+    return CountTotalItemQuantityInBag((u16)item);
+}
+
+static long fact_bag_pocket(long arg)
+{
+    (void)arg;
+    return gBagPosition.pocket;
+}
+
 static long fact_cb2(long arg)
 {
     (void)arg;
@@ -301,6 +316,8 @@ const struct rg_fact rg_facts[] = {
     {"species", RG_NUMBER, RG_NUMBER, "species:SLOT, a SPECIES_* constant", fact_species},
     {"flag", RG_NUMBER, RG_NUMBER, "flag:FLAG_*, 0 or 1", fact_flag},
     {"var", RG_NUMBER, RG_NUMBER, "var:VAR_*", fact_var},
+    {"bag", RG_NUMBER, RG_NUMBER, "bag:ITEM_*, how many the bag holds", fact_bag},
+    {"bag_pocket", RG_NONE, RG_NUMBER, "the bag's open pocket: 0 items, 1 balls, 2 TMs, 3 berries, 4 key items", fact_bag_pocket},
     {"cb2", RG_NONE, RG_CODE, "gMain.callback2, compared with a function name", fact_cb2},
     {"task", RG_CODE, RG_NUMBER, "task:FUNCTION, 1 while a task runs it", fact_task},
     {"u8", RG_CODE, RG_NUMBER, "u8:VARIABLE, a byte variable of the game by symbol (file.c:name if static)",
@@ -330,7 +347,7 @@ int rg_parse_value(const char *text, enum rg_kind kind, long *out)
     char *end;
 
     if (kind == RG_CODE) {
-        const void *address = elf_symbols_find(text);
+        const void *address = replay_symbol_find(text);
         *out = (long)(uintptr_t)address;
         return address != NULL ? 0 : -1;
     }

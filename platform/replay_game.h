@@ -21,7 +21,7 @@
 enum rg_kind {
     RG_NONE,   /* no argument */
     RG_NUMBER, /* a number or a pret constant name (MAP_*, FLAG_*, ...) */
-    RG_CODE,   /* a function, by symbol name (elf_symbols.h) */
+    RG_CODE,   /* a function, by symbol name (replay_symbols.h) */
 };
 
 struct rg_fact {

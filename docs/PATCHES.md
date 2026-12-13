@@ -19,6 +19,24 @@ cmake -S . -B build/dev -G Ninja -DPRET_DIR=$PWD/work/pret -DPRET_APPLY_PATCHES=
 tools/patch-workspace.sh --export     # work/pret commits -> patches/*.patch
 ```
 
+## Scanners
+
+Two classes of pret code are harmless on the GBA and hang or crash natively,
+and two scripts list their sites in the patched copy (`build/dev/pret/src`):
+
+- `tools/scan-vblank-loops.py`: loops that wait, inside one call, for the
+  DMA3 queue that the V-Blank interrupt drains (natively frames pass only in
+  `VBlankIntrWait`). Exits 1 when a loop has no frame boundary.
+- `tools/scan-freed-screen-state.py`: screens that free their state while
+  their V-Blank callback, sprite callbacks or CB2 still read it (the GBA
+  reads its BIOS through NULL). A heuristic: each open site is reviewed once
+  and listed in the script with the reason it is left (all after the first
+  gym). Exits 1 on a new unreviewed site.
+
+A NULL access the scanners do not model (0062) shows up only when a replay
+reaches it: `tests/route/menus.replay` opens every screen before the first
+gym.
+
 ## Series
 
 | Patch | What and why |
@@ -39,3 +57,8 @@ tools/patch-workspace.sh --export     # work/pret commits -> patches/*.patch
 | 0034 V-Blank callbacks that outlive their screen's data | The trainer card, the cable car and the slot machine free their state while their V-Blank callback, which reads it, stays installed until the next screen replaces it; each clears the callback with the data (the screen has faded out; the GBA reads its BIOS through NULL there). Found by the G1 route closing the trainer card; the cable car and slot machine have the same shape (a scan of pret for this pattern) and are not run by the route. The berry blender has it too, plus a read of the freed data in its own CB2, and is left for a later patch |
 | 0020 widescreen field BG margins | The field camera keeps a 64-tile-wide ring of BG1-BG3 entries for the columns beside the GBA screen, drawn when its 32x32 buffers are and handed to the platform from the field's V-Blank handler; columns past the 7-column connection border come from the connected map; set-up and teardown hide the wide view (`docs/WIDESCREEN.md`) |
 | 0021 widescreen field sprites stay visible in the margins | Object events, their field effects and the rotating gates are culled 22 dots further out (`FIELD_VIEW_MARGIN`, 0 on the GBA and with `--narrow`); spawning is unchanged |
+| 0060 every screen set-up loop waits for the DMA3 queue | `SPIN_WAIT_FOR_DMA3` (`include/platform/native.h`) is the body of a set-up loop: it waits in `VBlankIntrWait` while a BG copy is queued. It replaces 0032's four inline copies and covers the loops `tools/scan-vblank-loops.py` finds besides them: the party menu (from the start menu; it hung there), the region map, the berry tag, the Pokeblock case and feed scene, the easy chat screen. The scanner exits 1 on an unguarded loop |
+| 0061 the naming screen's sprites go with its data | Its exit frees `sNamingScreen`, which its sprite callbacks read; nicknaming a caught Pokemon returns to `BattleMainCB2`, which animates them until the battle ends (the GBA reads its BIOS through NULL on a black screen). The exit resets the sprites. Found by `tests/route/menus.replay` |
+| 0062 the box cursor and a NULL held Pokemon | Every cursor move in the PC's box screen sets the held Pokemon's sprite priority through `movingMonSprite`, NULL when nothing is held (the GBA's write lands in its BIOS). Skipped when nothing is held. Found by `tests/route/menus.replay` |
+| 0063 the box screen's frame after its data is freed | `Task_ChangeScreen` frees `sStorage` inside `RunTasks`; the rest of `CB2_PokeStorage`'s frame, the sprite callbacks and `VBlankCB_PokeStorage` still read it. That frame skips them and clears the V-Blank callback, as 0008 does for the naming screen. Found by `tests/route/menus.replay` leaving the PC |
+| 0064 the union room's list tasks and 8-byte pointers | The search and listen tasks keep one or two list pointers at the start of `data[]` and the link group at `data[2]`/`data[4]`, inside the pointers when they are 8 bytes: the link group replaced the low bits of the child list's address and the search task, which `InitUnionRoom` starts in every Pokemon Center, wrote its player records wherever that pointed (depending on the load address; one run in six crashed in the sound engine, its jump table overwritten). The index follows the pointer size. Found by `tests/route/menus.replay` failing its second run |

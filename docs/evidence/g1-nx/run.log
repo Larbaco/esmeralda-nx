@@ -1,0 +1,390 @@
+     203  line 35: press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000  ok  -
+     203  line 36: screenshot title  ok  -
+     252  line 37: press START until task:main_menu.c:Task_HandleMainMenuInput max 600  ok  -
+     276  line 38: press A until task:main_menu.c:Task_NewGameBirchSpeech_WaitToShowBirch max 600  ok  -
+     750  line 39: wait-until task:main_menu.c:Task_NewGameBirchSpeech_ThisIsAPokemon max 1200  ok  -
+     750  line 40: screenshot intro  ok  -
+    3512  map MAP_INSIDE_OF_TRUCK (2,2)
+    3512  line 43: press A until map=MAP_INSIDE_OF_TRUCK max 20000  ok  MAP_INSIDE_OF_TRUCK (2,2)
+    4378  line 44: wait-until field max 1200  ok  MAP_INSIDE_OF_TRUCK (2,2)
+    4378  line 45: dump-map truck  ok  MAP_INSIDE_OF_TRUCK (2,2)
+    4405  line 51: walk-to 3 2  ok  MAP_INSIDE_OF_TRUCK (3,2)
+    4445  map MAP_LITTLEROOT_TOWN (4,2)
+    4445  line 52: hold RIGHT until map=MAP_LITTLEROOT_TOWN max 3000  ok  MAP_LITTLEROOT_TOWN (4,2)
+    5408  map MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F (5,8)
+    5436  line 53: auto until map=MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F & field max 3000  ok  MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F (8,8)
+    6140  map MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F (8,2)
+    6140  line 54: walk-to 8 2  ok  MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F (8,2)
+    6140  line 55: expect map=MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F  ok  MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F (8,2)
+    6227  line 57: walk-to 5 2  ok  MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F (5,2)
+    6228  line 58: face UP  ok  MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F (5,2)
+    6385  line 59: press A until task:wallclock.c:Task_SetClock_HandleInput max 600  ok  MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F (5,2)
+    6388  line 60: press A until task:wallclock.c:Task_SetClock_HandleConfirmInput max 600  ok  MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F (5,2)
+    6390  line 61: press UP  ok  MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F (5,2)
+    6391  line 62: press A until !task:wallclock.c:Task_SetClock_HandleConfirmInput max 600  ok  MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F (5,2)
+    7068  line 63: auto until flag:FLAG_SET_WALL_CLOCK & field max 3000  ok  MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F (5,2)
+    7068  line 64: expect var:VAR_LITTLEROOT_INTRO_STATE=6  ok  MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F (5,2)
+    7140  map MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F (7,1)
+    7140  line 65: walk-to 7 1  ok  MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F (7,1)
+    8238  line 66: auto until var:VAR_LITTLEROOT_INTRO_STATE=7 & field max 6000  ok  MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F (4,5)
+    8360  line 69: walk-to 8 8  ok  MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F (8,8)
+    8385  map MAP_LITTLEROOT_TOWN (8,8)
+    8450  line 70: hold DOWN until map=MAP_LITTLEROOT_TOWN & field max 600  ok  MAP_LITTLEROOT_TOWN (5,9)
+    8450  line 71: screenshot littleroot  ok  MAP_LITTLEROOT_TOWN (5,9)
+    8684  map MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F (14,8)
+    8684  line 72: walk-to 14 8  ok  MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F (14,8)
+    8712  line 73: auto until map=MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F & field max 3000  ok  MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F (2,8)
+    9491  map MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F (2,2)
+    9491  line 74: walk-to 2 2  ok  MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F (2,2)
+    9491  line 75: expect map=MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F  ok  MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F (2,2)
+    9650  line 76: walk-to 5 5  ok  MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F (5,5)
+    9651  line 77: face UP  ok  MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F (5,5)
+    9652  line 78: press A until locked max 300  ok  MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F (5,5)
+   11014  line 79: auto until var:VAR_LITTLEROOT_RIVAL_STATE=3 & field max 6000  ok  MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F (5,5)
+   11014  line 80: expect var:VAR_LITTLEROOT_TOWN_STATE=1  ok  MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F (5,5)
+   11174  map MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F (1,1)
+   11174  line 81: walk-to 1 1  ok  MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F (1,1)
+   11317  line 82: walk-to 1 8  ok  MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F (1,8)
+   11341  map MAP_LITTLEROOT_TOWN (1,8)
+   11406  line 83: hold DOWN until map=MAP_LITTLEROOT_TOWN & field max 600  ok  MAP_LITTLEROOT_TOWN (14,9)
+   11950  line 86: walk-to 11 1  ok  MAP_LITTLEROOT_TOWN (11,1)
+   11951  line 87: walk-to 11 0  ok  MAP_LITTLEROOT_TOWN (11,0)
+   11967  map MAP_ROUTE101 (11,19)
+   11967  line 88: hold UP until map=MAP_ROUTE101 max 600  ok  MAP_ROUTE101 (11,19)
+   12483  line 89: auto until var:VAR_ROUTE101_STATE=2 & field max 3000  ok  MAP_ROUTE101 (11,15)
+   12483  line 90: dump-map route101  ok  MAP_ROUTE101 (11,15)
+   12549  line 91: walk-to 8 14  ok  MAP_ROUTE101 (8,14)
+   12549  line 92: face LEFT  ok  MAP_ROUTE101 (8,14)
+   12583  line 93: press A until task:starter_choose.c:Task_HandleStarterChooseInput max 1200  ok  MAP_ROUTE101 (6,13)
+   12585  line 94: press RIGHT  ok  MAP_ROUTE101 (6,13)
+   12606  line 95: press A until task:starter_choose.c:Task_HandleConfirmStarterInput max 300  ok  MAP_ROUTE101 (6,13)
+   12732  line 96: press A until in_battle max 600  ok  MAP_ROUTE101 (6,13)
+   13201  battle: wild ZIGZAGOON L2 vs MUDKIP L5 hp 21/21
+   13201  line 97: auto until choosing max 3000  ok  MAP_ROUTE101 (6,13)
+   13231  line 98: wait 30  ok  MAP_ROUTE101 (6,13)
+   13231  line 99: screenshot first-battle  ok  MAP_ROUTE101 (6,13)
+   14865  battle over: WON; party MUDKIP L5 hp 15/21
+   15368  map MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB (6,13)
+   15396  line 100: battle-auto  ok  MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB (6,5)
+   15396  line 101: expect species:0=SPECIES_MUDKIP  ok  MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB (6,5)
+   15396  line 102: expect var:VAR_BIRCH_LAB_STATE=2  ok  MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB (6,5)
+   16457  line 105: press B until task:script_menu.c:Task_HandleYesNoInput max 3000  ok  MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB (6,5)
+   16463  line 106: press B until !task:script_menu.c:Task_HandleYesNoInput max 300  ok  MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB (6,5)
+   16929  line 107: press B until task:script_menu.c:Task_HandleYesNoInput max 3000  ok  MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB (6,5)
+   17133  line 108: press A until var:VAR_BIRCH_LAB_STATE=3 max 600  ok  MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB (6,5)
+   17133  line 109: auto until field max 3000  ok  MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB (6,5)
+   17255  line 112: walk-to 6 12  ok  MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB (6,12)
+   17322  map MAP_LITTLEROOT_TOWN (6,12)
+   17387  line 113: hold DOWN until map=MAP_LITTLEROOT_TOWN & field max 600  ok  MAP_LITTLEROOT_TOWN (7,17)
+   17733  line 114: walk-to 11 0  ok  MAP_LITTLEROOT_TOWN (11,0)
+   17742  map MAP_ROUTE101 (11,19)
+   17742  line 115: hold UP until map=MAP_ROUTE101 & field max 600  ok  MAP_ROUTE101 (11,19)
+   18979  battle: wild WURMPLE L3 vs MUDKIP L5 hp 21/21
+   20886  battle over: WON; party MUDKIP L5 hp 14/21
+   21662  battle: wild WURMPLE L3 vs MUDKIP L5 hp 14/21
+   24584  battle over: WON; party MUDKIP L6 hp 14/23
+   25478  battle: wild WURMPLE L2 vs MUDKIP L6 hp 14/23
+   26620  battle over: WON; party MUDKIP L6 hp 14/23
+   27396  battle: wild WURMPLE L2 vs MUDKIP L6 hp 14/23
+   28638  battle over: WON; party MUDKIP L6 hp 6/23
+   28667  line 117: grind 12 4 17 4 until level:0>=8 | hp_pct:0<50  ok  MAP_ROUTE101 (17,4)
+   28853  line 119: walk-to 10 0  ok  MAP_ROUTE101 (10,0)
+   28862  map MAP_OLDALE_TOWN (10,19)
+   28862  line 120: hold UP until map=MAP_OLDALE_TOWN & field max 600  ok  MAP_OLDALE_TOWN (10,19)
+   29066  map MAP_OLDALE_TOWN_POKEMON_CENTER_1F (6,16)
+   29066  line 19: walk-to 6 16  ok  MAP_OLDALE_TOWN_POKEMON_CENTER_1F (6,16)
+   29160  line 10: walk-to 7 4  ok  MAP_OLDALE_TOWN_POKEMON_CENTER_1F (7,4)
+   29160  line 11: face UP  ok  MAP_OLDALE_TOWN_POKEMON_CENTER_1F (7,4)
+   29161  line 12: press A until locked max 300  ok  MAP_OLDALE_TOWN_POKEMON_CENTER_1F (7,4)
+   29974  line 13: press A until field max 3000  ok  MAP_OLDALE_TOWN_POKEMON_CENTER_1F (7,4)
+   30048  line 14: walk-to 7 8  ok  MAP_OLDALE_TOWN_POKEMON_CENTER_1F (7,8)
+   30115  map MAP_OLDALE_TOWN (7,8)
+   30180  line 15: hold DOWN until !locked & field & map!=MAP_OLDALE_TOWN_POKEMON_CENTER_1F & map!=MAP_PETALBURG_CITY_POKEMON_CENTER_1F & map!=MAP_RUSTBORO_CITY_POKEMON_CENTER_1F  ok  MAP_OLDALE_TOWN (6,17)
+   30278  line 122: walk-to 10 19  ok  MAP_OLDALE_TOWN (10,19)
+   30287  map MAP_ROUTE101 (10,0)
+   30287  line 123: hold DOWN until map=MAP_ROUTE101 & field max 600  ok  MAP_ROUTE101 (10,0)
+   31009  battle: wild WURMPLE L3 vs MUDKIP L6 hp 23/23
+   33811  battle over: WON; party MUDKIP L7 hp 23/25
+   34814  battle: wild POOCHYENA L2 vs MUDKIP L7 hp 23/25
+   36024  battle over: WON; party MUDKIP L7 hp 21/25
+   36709  battle: wild WURMPLE L2 vs MUDKIP L7 hp 21/25
+   38285  battle over: WON; party MUDKIP L7 hp 17/25
+   38997  battle: wild ZIGZAGOON L3 vs MUDKIP L7 hp 17/25
+   40913  battle over: WON; party MUDKIP L7 hp 17/25
+   41675  battle: wild POOCHYENA L3 vs MUDKIP L7 hp 17/25
+   42970  battle over: WON; party MUDKIP L8 hp 15/27
+   42999  line 117: grind 12 4 17 4 until level:0>=8 | hp_pct:0<50  ok  MAP_ROUTE101 (17,4)
+   43679  battle: wild WURMPLE L2 vs MUDKIP L8 hp 15/27
+   44915  battle over: WON; party MUDKIP L8 hp 15/27
+   45026  line 126: walk-to 10 0  ok  MAP_ROUTE101 (10,0)
+   45035  map MAP_OLDALE_TOWN (10,19)
+   45035  line 127: hold UP until map=MAP_OLDALE_TOWN & field max 600  ok  MAP_OLDALE_TOWN (10,19)
+   45035  line 128: screenshot oldale  ok  MAP_OLDALE_TOWN (10,19)
+   45239  map MAP_OLDALE_TOWN_POKEMON_CENTER_1F (6,16)
+   45239  line 19: walk-to 6 16  ok  MAP_OLDALE_TOWN_POKEMON_CENTER_1F (6,16)
+   45333  line 10: walk-to 7 4  ok  MAP_OLDALE_TOWN_POKEMON_CENTER_1F (7,4)
+   45333  line 11: face UP  ok  MAP_OLDALE_TOWN_POKEMON_CENTER_1F (7,4)
+   45334  line 12: press A until locked max 300  ok  MAP_OLDALE_TOWN_POKEMON_CENTER_1F (7,4)
+   46147  line 13: press A until field max 3000  ok  MAP_OLDALE_TOWN_POKEMON_CENTER_1F (7,4)
+   46221  line 14: walk-to 7 8  ok  MAP_OLDALE_TOWN_POKEMON_CENTER_1F (7,8)
+   46288  map MAP_OLDALE_TOWN (7,8)
+   46353  line 15: hold DOWN until !locked & field & map!=MAP_OLDALE_TOWN_POKEMON_CENTER_1F & map!=MAP_PETALBURG_CITY_POKEMON_CENTER_1F & map!=MAP_RUSTBORO_CITY_POKEMON_CENTER_1F  ok  MAP_OLDALE_TOWN (6,17)
+   46699  line 132: walk-to 10 0  ok  MAP_OLDALE_TOWN (10,0)
+   46708  map MAP_ROUTE103 (10,21)
+   46708  line 133: hold UP until map=MAP_ROUTE103 & field max 600  ok  MAP_ROUTE103 (10,21)
+   47285  line 134: walk-to 10 4  ok  MAP_ROUTE103 (10,4)
+   47286  line 135: face UP  ok  MAP_ROUTE103 (10,4)
+   47950  line 136: press A until in_battle max 1200  ok  MAP_ROUTE103 (10,4)
+   48535  battle: trainer TREECKO L5 vs MUDKIP L8 hp 27/27
+   50367  battle over: WON; party MUDKIP L8 hp 19/27
+   50986  line 137: battle-auto  ok  MAP_ROUTE103 (10,4)
+   50986  line 138: expect flag:FLAG_DEFEATED_RIVAL_ROUTE103  ok  MAP_ROUTE103 (10,4)
+   50986  line 139: expect var:VAR_BIRCH_LAB_STATE=4  ok  MAP_ROUTE103 (10,4)
+   51260  line 143: walk-to 10 21  ok  MAP_ROUTE103 (10,21)
+   51261  map MAP_OLDALE_TOWN (10,0)
+   51261  line 144: hold DOWN until map=MAP_OLDALE_TOWN & field max 600  ok  MAP_OLDALE_TOWN (10,0)
+   51887  line 145: walk-to 10 19  ok  MAP_OLDALE_TOWN (10,19)
+   51888  map MAP_ROUTE101 (10,0)
+   51888  line 146: hold DOWN until map=MAP_ROUTE101 & field max 600  ok  MAP_ROUTE101 (10,0)
+   52209  line 147: walk-to 10 19  ok  MAP_ROUTE101 (10,19)
+   52210  map MAP_LITTLEROOT_TOWN (10,0)
+   52210  line 148: hold DOWN until map=MAP_LITTLEROOT_TOWN & field max 600  ok  MAP_LITTLEROOT_TOWN (10,0)
+   52638  map MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB (7,16)
+   52638  line 149: walk-to 7 16  ok  MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB (7,16)
+   55028  line 150: auto until var:VAR_BIRCH_LAB_STATE=5 & field max 12000  ok  MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB (6,5)
+   55028  line 151: expect flag:FLAG_SYS_POKEDEX_GET  ok  MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB (6,5)
+   55150  line 152: walk-to 6 12  ok  MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB (6,12)
+   55217  map MAP_LITTLEROOT_TOWN (6,12)
+   55282  line 153: hold DOWN until map=MAP_LITTLEROOT_TOWN & field max 600  ok  MAP_LITTLEROOT_TOWN (7,17)
+   57512  line 155: walk-to 11 0  ok  MAP_LITTLEROOT_TOWN (11,0)
+   57512  line 156: expect flag:FLAG_RECEIVED_RUNNING_SHOES  ok  MAP_LITTLEROOT_TOWN (11,0)
+   57521  map MAP_ROUTE101 (11,19)
+   57521  line 157: hold UP until map=MAP_ROUTE101 & field max 600  ok  MAP_ROUTE101 (11,19)
+   58386  battle: wild POOCHYENA L3 vs MUDKIP L8 hp 19/27
+   59349  battle over: WON; party MUDKIP L9 hp 20/30
+   60130  battle: wild WURMPLE L2 vs MUDKIP L9 hp 20/30
+   60937  battle over: WON; party MUDKIP L9 hp 18/30
+   61096  line 158: walk-to 10 0  ok  MAP_ROUTE101 (10,0)
+   61105  map MAP_OLDALE_TOWN (10,19)
+   61105  line 159: hold UP until map=MAP_OLDALE_TOWN & field max 600  ok  MAP_OLDALE_TOWN (10,19)
+   61426  line 162: walk-to 0 10  ok  MAP_OLDALE_TOWN (0,10)
+   61427  map MAP_ROUTE102 (49,10)
+   61427  line 163: hold LEFT until map=MAP_ROUTE102 & field max 600  ok  MAP_ROUTE102 (49,10)
+   61427  line 164: dump-map route102  ok  MAP_ROUTE102 (49,10)
+   62832  battle: trainer POOCHYENA L5 vs MUDKIP L9 hp 18/30
+   64874  battle over: WON; party MUDKIP L9 hp 18/30
+   66043  battle: trainer WURMPLE L4 vs MUDKIP L9 hp 18/30
+   69350  battle over: WON; party MUDKIP L10 hp 18/32
+   70530  battle: trainer ZIGZAGOON L4 vs MUDKIP L10 hp 18/32
+   72708  battle over: WON; party MUDKIP L10 hp 15/32
+   73606  battle: wild LOTAD L4 vs MUDKIP L10 hp 15/32
+   74446  battle over: WON; party MUDKIP L10 hp 13/32
+   74597  line 165: walk-to 0 7  ok  MAP_ROUTE102 (0,7)
+   74598  map MAP_PETALBURG_CITY (29,17)
+   74598  line 166: hold LEFT until map=MAP_PETALBURG_CITY & field max 600  ok  MAP_PETALBURG_CITY (29,17)
+   74850  map MAP_PETALBURG_CITY_POKEMON_CENTER_1F (20,16)
+   74850  line 24: walk-to 20 16  ok  MAP_PETALBURG_CITY_POKEMON_CENTER_1F (20,16)
+   74944  line 10: walk-to 7 4  ok  MAP_PETALBURG_CITY_POKEMON_CENTER_1F (7,4)
+   74944  line 11: face UP  ok  MAP_PETALBURG_CITY_POKEMON_CENTER_1F (7,4)
+   74945  line 12: press A until locked max 300  ok  MAP_PETALBURG_CITY_POKEMON_CENTER_1F (7,4)
+   75758  line 13: press A until field max 3000  ok  MAP_PETALBURG_CITY_POKEMON_CENTER_1F (7,4)
+   75832  line 14: walk-to 7 8  ok  MAP_PETALBURG_CITY_POKEMON_CENTER_1F (7,8)
+   75899  map MAP_PETALBURG_CITY (7,8)
+   75964  line 15: hold DOWN until !locked & field & map!=MAP_OLDALE_TOWN_POKEMON_CENTER_1F & map!=MAP_PETALBURG_CITY_POKEMON_CENTER_1F & map!=MAP_RUSTBORO_CITY_POKEMON_CENTER_1F  ok  MAP_PETALBURG_CITY (20,17)
+   75964  line 168: screenshot petalburg  ok  MAP_PETALBURG_CITY (20,17)
+   76273  map MAP_PETALBURG_CITY_GYM (15,8)
+   76273  line 171: walk-to 15 8  ok  MAP_PETALBURG_CITY_GYM (15,8)
+   76301  line 172: auto until map=MAP_PETALBURG_CITY_GYM & field max 1200  ok  MAP_PETALBURG_CITY_GYM (4,111)
+   76351  line 173: walk-to 4 108  ok  MAP_PETALBURG_CITY_GYM (4,108)
+   76351  line 174: face UP  ok  MAP_PETALBURG_CITY_GYM (4,108)
+   76352  line 175: press A until locked max 300  ok  MAP_PETALBURG_CITY_GYM (4,108)
+   78533  map MAP_PETALBURG_CITY (4,111)
+   78961  map MAP_ROUTE102 (0,7)
+   83280  battle over: CAUGHT; party ZIGZAGOON L7 hp 22/22
+   83522  map MAP_PETALBURG_CITY_GYM (5,5)
+   84994  line 176: auto until var:VAR_PETALBURG_GYM_STATE=2 & field max 20000  ok  MAP_PETALBURG_CITY_GYM (4,108)
+   84994  line 177: expect var:VAR_PETALBURG_CITY_STATE=3  ok  MAP_PETALBURG_CITY_GYM (4,108)
+   85052  line 178: walk-to 4 111  ok  MAP_PETALBURG_CITY_GYM (4,111)
+   85119  map MAP_PETALBURG_CITY (4,111)
+   85184  line 179: hold DOWN until map=MAP_PETALBURG_CITY & field max 600  ok  MAP_PETALBURG_CITY (15,9)
+   85485  map MAP_PETALBURG_CITY_POKEMON_CENTER_1F (20,16)
+   85485  line 24: walk-to 20 16  ok  MAP_PETALBURG_CITY_POKEMON_CENTER_1F (20,16)
+   85579  line 10: walk-to 7 4  ok  MAP_PETALBURG_CITY_POKEMON_CENTER_1F (7,4)
+   85579  line 11: face UP  ok  MAP_PETALBURG_CITY_POKEMON_CENTER_1F (7,4)
+   85580  line 12: press A until locked max 300  ok  MAP_PETALBURG_CITY_POKEMON_CENTER_1F (7,4)
+   86393  line 13: press A until field max 3000  ok  MAP_PETALBURG_CITY_POKEMON_CENTER_1F (7,4)
+   86467  line 14: walk-to 7 8  ok  MAP_PETALBURG_CITY_POKEMON_CENTER_1F (7,8)
+   86534  map MAP_PETALBURG_CITY (7,8)
+   86599  line 15: hold DOWN until !locked & field & map!=MAP_OLDALE_TOWN_POKEMON_CENTER_1F & map!=MAP_PETALBURG_CITY_POKEMON_CENTER_1F & map!=MAP_RUSTBORO_CITY_POKEMON_CENTER_1F  ok  MAP_PETALBURG_CITY (20,17)
+   88094  line 183: walk-to 0 12  ok  MAP_PETALBURG_CITY (0,12)
+   88095  map MAP_ROUTE104 (39,62)
+   88095  line 184: hold LEFT until map=MAP_ROUTE104 & field max 600  ok  MAP_ROUTE104 (39,62)
+   88958  battle: wild WURMPLE L4 vs MUDKIP L10 hp 32/32
+   90417  battle over: WON; party MUDKIP L11 hp 34/34
+   91904  battle: trainer ZIGZAGOON L7 vs MUDKIP L11 hp 34/34
+   93318  battle over: WON; party MUDKIP L11 hp 34/34
+   93490  map MAP_PETALBURG_WOODS (10,38)
+   93490  line 185: walk-to 10 38  ok  MAP_PETALBURG_WOODS (10,38)
+   93512  line 186: hold UP until map=MAP_PETALBURG_WOODS & field max 600  ok  MAP_PETALBURG_WOODS (16,38)
+   93512  line 187: screenshot petalburg-woods  ok  MAP_PETALBURG_WOODS (16,38)
+   94707  battle: trainer WURMPLE L3 vs MUDKIP L11 hp 34/34
+   98318  battle over: WON; party MUDKIP L12 hp 37/37
+   99042  battle: wild SHROOMISH L5 vs MUDKIP L12 hp 37/37
+  100971  battle over: WON; party MUDKIP L12 hp 28/37
+  101894  battle: wild SILCOON L5 vs MUDKIP L12 hp 28/37
+  103084  battle over: WON; party MUDKIP L12 hp 28/37
+  105407  battle: trainer POOCHYENA L9 vs MUDKIP L12 hp 28/37
+  106737  battle over: WON; party MUDKIP L12 hp 25/37
+  108987  line 189: walk-to 14 5  ok  MAP_PETALBURG_WOODS (14,5)
+  109054  map MAP_ROUTE104 (14,5)
+  109099  line 190: hold UP until map=MAP_ROUTE104 & field max 600  ok  MAP_ROUTE104 (10,29)
+  109099  line 191: expect var:VAR_PETALBURG_WOODS_STATE=1  ok  MAP_ROUTE104 (10,29)
+  110125  line 192: walk-to 15 0  ok  MAP_ROUTE104 (15,0)
+  110134  map MAP_RUSTBORO_CITY (15,59)
+  110134  line 193: hold UP until map=MAP_RUSTBORO_CITY & field max 600  ok  MAP_RUSTBORO_CITY (15,59)
+  110610  map MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (16,38)
+  110610  line 29: walk-to 16 38  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (16,38)
+  110704  line 10: walk-to 7 4  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (7,4)
+  110704  line 11: face UP  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (7,4)
+  110705  line 12: press A until locked max 300  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (7,4)
+  111518  line 13: press A until field max 3000  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (7,4)
+  111592  line 14: walk-to 7 8  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (7,8)
+  111659  map MAP_RUSTBORO_CITY (7,8)
+  111724  line 15: hold DOWN until !locked & field & map!=MAP_OLDALE_TOWN_POKEMON_CENTER_1F & map!=MAP_PETALBURG_CITY_POKEMON_CENTER_1F & map!=MAP_RUSTBORO_CITY_POKEMON_CENTER_1F  ok  MAP_RUSTBORO_CITY (16,39)
+  111724  line 195: screenshot rustboro  ok  MAP_RUSTBORO_CITY (16,39)
+  112566  line 198: walk-to 39 10  ok  MAP_RUSTBORO_CITY (39,10)
+  112567  map MAP_ROUTE116 (0,10)
+  112567  line 199: hold RIGHT until map=MAP_ROUTE116 & field max 600  ok  MAP_ROUTE116 (0,10)
+  113366  battle: wild TAILLOW L7 vs MUDKIP L12 hp 37/37
+  115271  battle over: WON; party MUDKIP L12 hp 37/37
+  116269  battle: wild POOCHYENA L8 vs MUDKIP L12 hp 37/37
+  117827  battle over: WON; party MUDKIP L13 hp 33/39
+  118539  battle: wild TAILLOW L8 vs MUDKIP L13 hp 33/39
+  119837  battle over: WON; party MUDKIP L13 hp 28/39
+  120816  battle: wild NINCADA L6 vs MUDKIP L13 hp 28/39
+  121500  battle over: WON; party MUDKIP L13 hp 28/39
+  122260  battle: wild WHISMUR L6 vs MUDKIP L13 hp 28/39
+  123245  battle over: WON; party MUDKIP L13 hp 23/39
+  124551  battle: wild WHISMUR L6 vs MUDKIP L13 hp 23/39
+  125834  battle over: WON; party MUDKIP L13 hp 18/39
+  126695  battle: wild NINCADA L6 vs MUDKIP L13 hp 18/39
+  127379  battle over: WON; party MUDKIP L13 hp 18/39
+  128267  battle: wild NINCADA L6 vs MUDKIP L13 hp 18/39
+  129094  battle over: WON; party MUDKIP L14 hp 20/41
+  129816  battle: wild NINCADA L6 vs MUDKIP L14 hp 20/41
+  130497  battle over: WON; party MUDKIP L14 hp 20/41
+  131268  battle: wild ABRA L7 vs MUDKIP L14 hp 20/41
+  131598  battle over: MON_TELEPORTED; party MUDKIP L14 hp 20/41
+  132326  battle: wild ABRA L7 vs MUDKIP L14 hp 20/41
+  132656  battle over: MON_TELEPORTED; party MUDKIP L14 hp 20/41
+  133453  battle: wild NINCADA L7 vs MUDKIP L14 hp 20/41
+  134135  battle over: WON; party MUDKIP L14 hp 20/41
+  134879  battle: wild WHISMUR L6 vs MUDKIP L14 hp 20/41
+  136162  battle over: WON; party MUDKIP L14 hp 14/41
+  136191  line 201: grind 11 9 16 9 until level:0>=16 | hp_pct:0<45  ok  MAP_ROUTE116 (12,9)
+  136897  battle: wild NINCADA L7 vs MUDKIP L14 hp 14/41
+  137579  battle over: WON; party MUDKIP L14 hp 14/41
+  137786  line 203: walk-to 0 10  ok  MAP_ROUTE116 (0,10)
+  137787  map MAP_RUSTBORO_CITY (39,10)
+  137787  line 204: hold LEFT until map=MAP_RUSTBORO_CITY & field max 600  ok  MAP_RUSTBORO_CITY (39,10)
+  138727  map MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (16,38)
+  138727  line 29: walk-to 16 38  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (16,38)
+  138821  line 10: walk-to 7 4  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (7,4)
+  138821  line 11: face UP  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (7,4)
+  138822  line 12: press A until locked max 300  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (7,4)
+  139635  line 13: press A until field max 3000  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (7,4)
+  139709  line 14: walk-to 7 8  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (7,8)
+  139776  map MAP_RUSTBORO_CITY (7,8)
+  139841  line 15: hold DOWN until !locked & field & map!=MAP_OLDALE_TOWN_POKEMON_CENTER_1F & map!=MAP_PETALBURG_CITY_POKEMON_CENTER_1F & map!=MAP_RUSTBORO_CITY_POKEMON_CENTER_1F  ok  MAP_RUSTBORO_CITY (16,39)
+  140683  line 206: walk-to 39 10  ok  MAP_RUSTBORO_CITY (39,10)
+  140684  map MAP_ROUTE116 (0,10)
+  140684  line 207: hold RIGHT until map=MAP_ROUTE116 & field max 600  ok  MAP_ROUTE116 (0,10)
+  141518  battle: wild TAILLOW L8 vs MUDKIP L14 hp 41/41
+  142834  battle over: WON; party MUDKIP L14 hp 36/41
+  143516  battle: wild POOCHYENA L6 vs MUDKIP L14 hp 36/41
+  144509  battle over: WON; party MUDKIP L14 hp 34/41
+  145173  battle: wild TAILLOW L8 vs MUDKIP L14 hp 34/41
+  146832  battle over: WON; party MUDKIP L15 hp 26/44
+  147578  battle: wild POOCHYENA L7 vs MUDKIP L15 hp 26/44
+  148775  battle over: WON; party MUDKIP L15 hp 26/44
+  149455  battle: wild TAILLOW L8 vs MUDKIP L15 hp 26/44
+  150613  battle over: WON; party MUDKIP L15 hp 15/44
+  150642  line 201: grind 11 9 16 9 until level:0>=16 | hp_pct:0<45  ok  MAP_ROUTE116 (15,9)
+  150972  line 203: walk-to 0 10  ok  MAP_ROUTE116 (0,10)
+  150973  map MAP_RUSTBORO_CITY (39,10)
+  150973  line 204: hold LEFT until map=MAP_RUSTBORO_CITY & field max 600  ok  MAP_RUSTBORO_CITY (39,10)
+  151913  map MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (16,38)
+  151913  line 29: walk-to 16 38  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (16,38)
+  152007  line 10: walk-to 7 4  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (7,4)
+  152007  line 11: face UP  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (7,4)
+  152008  line 12: press A until locked max 300  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (7,4)
+  152821  line 13: press A until field max 3000  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (7,4)
+  152895  line 14: walk-to 7 8  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (7,8)
+  152962  map MAP_RUSTBORO_CITY (7,8)
+  153027  line 15: hold DOWN until !locked & field & map!=MAP_OLDALE_TOWN_POKEMON_CENTER_1F & map!=MAP_PETALBURG_CITY_POKEMON_CENTER_1F & map!=MAP_RUSTBORO_CITY_POKEMON_CENTER_1F  ok  MAP_RUSTBORO_CITY (16,39)
+  153869  line 206: walk-to 39 10  ok  MAP_RUSTBORO_CITY (39,10)
+  153870  map MAP_ROUTE116 (0,10)
+  153870  line 207: hold RIGHT until map=MAP_ROUTE116 & field max 600  ok  MAP_ROUTE116 (0,10)
+  154939  battle: wild WHISMUR L6 vs MUDKIP L15 hp 44/44
+  155914  battle over: WON; party MUDKIP L15 hp 41/44
+  156685  battle: wild POOCHYENA L7 vs MUDKIP L15 hp 41/44
+  157266  battle over: WON; party MUDKIP L15 hp 41/44
+  157994  battle: wild TAILLOW L7 vs MUDKIP L15 hp 41/44
+  158570  battle over: WON; party MUDKIP L15 hp 41/44
+  159266  battle: wild ABRA L7 vs MUDKIP L15 hp 41/44
+  159857  battle over: MON_TELEPORTED; party MUDKIP L15 hp 41/44
+  160585  battle: wild WHISMUR L6 vs MUDKIP L15 hp 41/44
+  161560  battle over: WON; party MUDKIP L15 hp 38/44
+  162424  battle: wild POOCHYENA L8 vs MUDKIP L15 hp 38/44
+  163620  battle over: WON; party MUDKIP L15 hp 38/44
+  164409  battle: wild POOCHYENA L8 vs MUDKIP L15 hp 38/44
+  167890  battle over: WON; party MARSHTOMP L16 hp 43/52
+  167919  line 201: grind 11 9 16 9 until level:0>=16 | hp_pct:0<45  ok  MAP_ROUTE116 (12,9)
+  168201  line 210: walk-to 0 10  ok  MAP_ROUTE116 (0,10)
+  168202  map MAP_RUSTBORO_CITY (39,10)
+  168202  line 211: hold LEFT until map=MAP_RUSTBORO_CITY & field max 600  ok  MAP_RUSTBORO_CITY (39,10)
+  169142  map MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (16,38)
+  169142  line 29: walk-to 16 38  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (16,38)
+  169236  line 10: walk-to 7 4  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (7,4)
+  169236  line 11: face UP  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (7,4)
+  169237  line 12: press A until locked max 300  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (7,4)
+  170050  line 13: press A until field max 3000  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (7,4)
+  170124  line 14: walk-to 7 8  ok  MAP_RUSTBORO_CITY_POKEMON_CENTER_1F (7,8)
+  170191  map MAP_RUSTBORO_CITY (7,8)
+  170256  line 15: hold DOWN until !locked & field & map!=MAP_OLDALE_TOWN_POKEMON_CENTER_1F & map!=MAP_PETALBURG_CITY_POKEMON_CENTER_1F & map!=MAP_RUSTBORO_CITY_POKEMON_CENTER_1F  ok  MAP_RUSTBORO_CITY (16,39)
+  170837  map MAP_RUSTBORO_CITY_GYM (27,19)
+  170837  line 215: walk-to 27 19  ok  MAP_RUSTBORO_CITY_GYM (27,19)
+  170865  line 216: hold UP until map=MAP_RUSTBORO_CITY_GYM & field max 600  ok  MAP_RUSTBORO_CITY_GYM (5,19)
+  170865  line 217: screenshot gym  ok  MAP_RUSTBORO_CITY_GYM (5,19)
+  171935  battle: trainer GEODUDE L10 vs MARSHTOMP L16 hp 52/52
+  172943  battle over: WON; party MARSHTOMP L16 hp 52/52
+  174176  battle: trainer GEODUDE L8 vs MARSHTOMP L16 hp 52/52
+  176187  battle over: WON; party MARSHTOMP L16 hp 52/52
+  177259  battle: trainer GEODUDE L8 vs MARSHTOMP L16 hp 52/52
+  179435  battle over: WON; party MARSHTOMP L17 hp 55/55
+  179699  line 218: walk-to 5 3  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  179700  line 219: face UP  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  180321  line 220: press A until in_battle max 1200  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  180954  battle: trainer GEODUDE L12 vs MARSHTOMP L17 hp 55/55
+  180954  line 221: auto until choosing max 3000  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  180984  line 222: wait 30  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  180984  line 223: screenshot roxanne  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  189268  battle over: WON; party MARSHTOMP L18 hp 48/58
+  189392  line 225: auto until !in_battle & task:sound.c:Task_Fanfare max 40000  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  189392  line 226: expect outcome=B_OUTCOME_WON  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  189392  line 227: screenshot badge  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  190869  line 228: auto until flag:FLAG_BADGE01_GET & field max 6000  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  190869  line 229: expect flag:FLAG_DEFEATED_RUSTBORO_GYM  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  190869  line 230: expect flag:FLAG_BADGE01_GET  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  190869  line 231: expect flag:FLAG_RECEIVED_TM_ROCK_TOMB  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  190878  line 234: press START until task:Task_ShowStartMenu max 300  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  190885  line 235: press DOWN until u8:start_menu.c:sStartMenuCursorPos=3 max 300  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  190909  line 236: press A until task:trainer_card.c:Task_TrainerCard max 300  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  190969  line 237: wait 60  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  190969  line 238: wait-until !fade max 300  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  190969  line 239: screenshot trainer-card  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  190989  line 240: press B until !task:trainer_card.c:Task_TrainerCard max 600  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  191026  line 241: wait-until task:Task_ShowStartMenu & !fade max 600  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  191029  line 242: press B until !task:Task_ShowStartMenu & field max 600  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  191029  line 243: expect flag:FLAG_BADGE01_GET  ok  MAP_RUSTBORO_CITY_GYM (5,3)
+  191029  PASS

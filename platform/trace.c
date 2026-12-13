@@ -1,14 +1,9 @@
 /*
  * trace.c: --trace PATH, a line for every frame in which what the game is
- * doing changed: the main callback (by symbol name; the executable exports
- * its symbols), the map, the player's map position, whether field controls
+ * doing changed: the main callback (by name, replay_symbols.h), the map, the player's map position, whether field controls
  * are locked, and whether the frame was wide (ppu.h). For writing scripted
  * runs (tools/evidence/g3.sh) and checking them, without screenshots.
  */
-#define _GNU_SOURCE
-#ifndef __SWITCH__
-#include <dlfcn.h>
-#endif
 #include <stdio.h>
 #include <string.h>
 
@@ -17,6 +12,7 @@
 #include "script.h"
 
 #include "ppu.h"
+#include "replay_symbols.h"
 #include "trace.h"
 
 static struct {
@@ -58,12 +54,9 @@ void trace_frame(uint32_t frame)
         return;
     const char *callback = "-";
     if (gMain.callback2 != NULL) {
-#ifdef __SWITCH__
-        callback = "?"; /* no dladdr in libnx */
-#else
-        Dl_info info;
-        callback = dladdr((void *)gMain.callback2, &info) && info.dli_sname != NULL ? info.dli_sname : "?";
-#endif
+        callback = replay_symbol_name((const void *)gMain.callback2);
+        if (callback == NULL)
+            callback = "?";
     }
     if (gSaveBlock1Ptr == NULL) /* before the save blocks are placed */
         (void)snprintf(line, sizeof line, "%s - - - - %d", callback, ppu_frame_is_wide());

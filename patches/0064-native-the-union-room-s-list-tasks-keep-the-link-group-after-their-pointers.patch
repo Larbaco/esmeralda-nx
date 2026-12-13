@@ -1,0 +1,100 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 21:54:21 -0300
+Subject: [PATCH] native: the union room's list tasks keep the link group after
+ their pointers
+
+The search and listen tasks keep one or two list pointers at the start of
+data[] and the link group in the s16 after them, data[2] and data[4] with
+4-byte pointers. With 8-byte pointers those indexes fall inside the
+pointers: writing the link group replaced the low 16 bits of the child
+list's address, and the search task, which InitUnionRoom starts in every
+Pokemon Center, wrote its player records wherever that pointed. Where
+depends on the load address; one run in six of tests/route/menus.replay
+crashed in the sound engine entering Oldale's Pokemon Center
+(gMPlayJumpTable overwritten). The index now follows the pointer size,
+the same on the GBA.
+---
+ src/union_room.c | 24 ++++++++++++++++++------
+ 1 file changed, 18 insertions(+), 6 deletions(-)
+
+diff --git a/src/union_room.c b/src/union_room.c
+index cd94cf23b..fc37094d3 100644
+--- a/src/union_room.c
++++ b/src/union_room.c
+@@ -3462,6 +3462,15 @@ static u8 HandlePlayerListUpdate(void)
+     return retVal;
+ }
+ 
++// These tasks keep one or two list pointers at the start of data[] and the
++// link group in the s16 after them: data[2] and data[4] with the GBA's 4-byte
++// pointers. With 8-byte pointers those indexes fall inside the pointers, and
++// writing the link group replaced the low bits of the child list's address
++// (the search task runs in every Pokemon Center, InitUnionRoom), so its
++// writes landed on whatever lay there. The index follows the pointer size.
++#define tLinkGroupAfterOneList  data[sizeof(void *) / sizeof(s16)]
++#define tLinkGroupAfterTwoLists data[2 * sizeof(void *) / sizeof(s16)]
++
+ static void Task_SearchForChildOrParent(u8 taskId)
+ {
+     s32 i, j;
+@@ -3473,7 +3482,7 @@ static void Task_SearchForChildOrParent(u8 taskId)
+     {
+         isParent = Rfu_GetCompatiblePlayerData(&rfu.data, rfu.name, i);
+ 
+-        if (!IsPartnerActivityAcceptable(rfu.data.activity, gTasks[taskId].data[4]))
++        if (!IsPartnerActivityAcceptable(rfu.data.activity, gTasks[taskId].tLinkGroupAfterTwoLists))
+             rfu = sUnionRoomPlayer_DummyRfu;
+         if (rfu.data.compatibility.language == LANGUAGE_JAPANESE)
+             rfu = sUnionRoomPlayer_DummyRfu;
+@@ -3502,7 +3511,7 @@ static u8 CreateTask_SearchForChildOrParent(struct RfuIncomingPlayerList *parent
+     struct RfuIncomingPlayerList **data = (void *)gTasks[taskId].data;
+     data[0] = parentList;
+     data[1] = childList;
+-    gTasks[taskId].data[4] = linkGroup;
++    gTasks[taskId].tLinkGroupAfterTwoLists = linkGroup;
+     return taskId;
+ }
+ 
+@@ -3514,7 +3523,7 @@ static void Task_ListenForCompatiblePartners(u8 taskId)
+     for (i = 0; i < RFU_CHILD_MAX; i++)
+     {
+         Rfu_GetCompatiblePlayerData(&list[0]->players[i].rfu.data, list[0]->players[i].rfu.name, i);
+-        if (!IsPartnerActivityAcceptable(list[0]->players[i].rfu.data.activity, gTasks[taskId].data[2]))
++        if (!IsPartnerActivityAcceptable(list[0]->players[i].rfu.data.activity, gTasks[taskId].tLinkGroupAfterOneList))
+         {
+             list[0]->players[i].rfu = sUnionRoomPlayer_DummyRfu;
+         }
+@@ -3557,7 +3566,7 @@ static void Task_ListenForWonderDistributor(u8 taskId)
+     for (i = 0; i < RFU_CHILD_MAX; i++)
+     {
+         if (Rfu_GetWonderDistributorPlayerData(&list[0]->players[i].rfu.data, list[0]->players[i].rfu.name, i))
+-            HasWonderCardOrNewsByLinkGroup(&list[0]->players[i].rfu.data, gTasks[taskId].data[2]);
++            HasWonderCardOrNewsByLinkGroup(&list[0]->players[i].rfu.data, gTasks[taskId].tLinkGroupAfterOneList);
+ 
+         list[0]->players[i].active = ArePlayersDifferent(&list[0]->players[i].rfu, &sUnionRoomPlayer_DummyRfu);
+     }
+@@ -3568,7 +3577,7 @@ static u8 CreateTask_ListenForCompatiblePartners(struct RfuIncomingPlayerList *l
+     u8 taskId = CreateTask(Task_ListenForCompatiblePartners, 0);
+     struct RfuIncomingPlayerList **oldList = (void *) gTasks[taskId].data;
+     oldList[0] = list;
+-    gTasks[taskId].data[2] = linkGroup;
++    gTasks[taskId].tLinkGroupAfterOneList = linkGroup;
+     return taskId;
+ }
+ 
+@@ -3577,10 +3586,13 @@ static u8 CreateTask_ListenForWonderDistributor(struct RfuIncomingPlayerList *li
+     u8 taskId = CreateTask(Task_ListenForWonderDistributor, 0);
+     struct RfuIncomingPlayerList **oldList = (void *) gTasks[taskId].data;
+     oldList[0] = list;
+-    gTasks[taskId].data[2] = linkGroup;
++    gTasks[taskId].tLinkGroupAfterOneList = linkGroup;
+     return taskId;
+ }
+ 
++#undef tLinkGroupAfterOneList
++#undef tLinkGroupAfterTwoLists
++
+ static bool32 UR_PrintFieldMessage(const u8 *src)
+ {
+     LoadMessageBoxAndBorderGfx();
