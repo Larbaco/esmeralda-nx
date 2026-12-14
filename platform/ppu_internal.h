@@ -321,13 +321,13 @@ void ppu_affine_reference_step(struct ppu_affine_reference *ref, const struct pp
 
 /* Draws text BG bg (0-3) for line into out: a colour per dot of the view,
  * or PPU_TRANSPARENT. A dot outside the GBA screen reads the BG's wide map,
- * or is transparent without one. */
-void ppu_bg_render_text(const struct ppu_regs *regs, const struct ppu_view *view, unsigned bg, uint16_t line,
+ * or is transparent without one. False only when every dot is transparent. */
+bool ppu_bg_render_text(const struct ppu_regs *regs, const struct ppu_view *view, unsigned bg, uint16_t line,
                         uint16_t out[PPU_LINE_MAX]);
 
 /* Draws rotation/scaling BG bg (2 or 3) for line from its internal reference
  * point into out, as ppu_bg_render_text; transparent outside the GBA screen. */
-void ppu_bg_render_affine(const struct ppu_regs *regs, const struct ppu_view *view, unsigned bg,
+bool ppu_bg_render_affine(const struct ppu_regs *regs, const struct ppu_view *view, unsigned bg,
                           const struct ppu_affine_reference *ref, uint16_t line, uint16_t out[PPU_LINE_MAX]);
 
 /* ---- ppu_obj.c ---- */

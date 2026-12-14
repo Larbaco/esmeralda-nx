@@ -191,18 +191,19 @@ static bool bg_in_mode(unsigned bg, enum bg_mode mode)
     return mode == MODE_0 || bg < MODE_1_BG_COUNT;
 }
 
-static void draw_bg(const struct captured_line *state, const struct ppu_view *view, enum bg_mode mode, unsigned bg,
+/* False when every dot of the BG's line is transparent. */
+static bool draw_bg(const struct captured_line *state, const struct ppu_view *view, enum bg_mode mode, unsigned bg,
                     uint16_t line, uint16_t dots[PPU_LINE_MAX])
 {
     const struct ppu_regs *regs = &state->regs;
     if (mode == MODE_1 && bg >= PPU_AFFINE_BG_FIRST)
-        ppu_bg_render_affine(regs, view, bg, &state->reference[bg - PPU_AFFINE_BG_FIRST], line, dots);
-    else
-        ppu_bg_render_text(regs, view, bg, line, dots);
+        return ppu_bg_render_affine(regs, view, bg, &state->reference[bg - PPU_AFFINE_BG_FIRST], line, dots);
+    return ppu_bg_render_text(regs, view, bg, line, dots);
 }
 
 /* Draws the enabled BGs and lists them front to back: by priority, then by
- * BG number (the insertion keeps equal priorities in BG order). */
+ * BG number (the insertion keeps equal priorities in BG order). A BG line
+ * with no visible dot is left out: it covers nothing in any composition. */
 static void draw_bgs(const struct captured_line *state, const struct ppu_view *view, enum bg_mode mode,
                      uint16_t line, struct line_layers *layers)
 {
@@ -211,7 +212,8 @@ static void draw_bgs(const struct captured_line *state, const struct ppu_view *v
     for (unsigned bg = 0; bg < PPU_BG_COUNT; bg++) {
         if (!(regs->dispcnt & (PPU_DISPCNT_BG0_ON << bg)) || !bg_in_mode(bg, mode))
             continue;
-        draw_bg(state, view, mode, bg, line, layers->bg_dots[bg]);
+        if (!draw_bg(state, view, mode, bg, line, layers->bg_dots[bg]))
+            continue;
         const unsigned priority = regs->bgcnt[bg] & PPU_PRIORITY_MASK;
         layers->bg_priority[bg] = priority;
         unsigned slot = layers->bg_count++;
