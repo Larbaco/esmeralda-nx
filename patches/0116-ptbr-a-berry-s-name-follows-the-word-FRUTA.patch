@@ -1,0 +1,107 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 04:26:28 -0300
+Subject: [PATCH] ptbr: a berry's name follows the word FRUTA
+
+A bag line, a count and a link battle's ENIGMA BERRY write "<name> BERRY"
+("CHERI BERRIES"). With PORT_LANG_PTBR the word comes first, as in Portuguese
+("FRUTAS CHERI", "FRUTA ENIGMA"). GetBerryCountString and the three
+battle_message.c sites that appended sText_BerrySuffix go through the same
+order; the catalog writes sText_BerrySuffix as "FRUTA ".
+---
+ src/battle_message.c | 26 ++++++++++++++++++++------
+ src/item.c           |  9 +++++++++
+ 2 files changed, 29 insertions(+), 6 deletions(-)
+
+diff --git a/src/battle_message.c b/src/battle_message.c
+index 5cf6aeae7..cbb06dd8b 100644
+--- a/src/battle_message.c
++++ b/src/battle_message.c
+@@ -482,6 +482,7 @@ static const u8 sText_SandstormIsRaging[] = _("A sandstorm is raging.");
+ static const u8 sText_BoxIsFull[] = _("The BOX is full!\nYou can't catch any more!\p");
+ static const u8 sText_EnigmaBerry[] = _("ENIGMA BERRY");
+ static const u8 sText_BerrySuffix[] = _(" BERRY");
++static void CopyEnigmaBerryName(u8 *dst, const u8 *name);
+ static const u8 sText_PkmnsItemCuredParalysis[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_LAST_ITEM}\ncured paralysis!");
+ static const u8 sText_PkmnsItemCuredPoison[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_LAST_ITEM}\ncured poison!");
+ static const u8 sText_PkmnsItemHealedBurn[] = _("{B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_LAST_ITEM}\nhealed its burn!");
+@@ -2311,6 +2312,22 @@ static const u8 *TryGetStatusString(u8 *src)
+         StringAppend(text, toCpy);                                      \
+     toCpy = text;
+ 
++// "<name> BERRY" in English. The Portuguese catalog writes sText_BerrySuffix as "FRUTA " and the
++// noun goes first: "FRUTA <name>".
++static void CopyEnigmaBerryName(u8 *dst, const u8 *name)
++{
++    if (PORT_LANG_PTBR)
++    {
++        StringCopy(dst, sText_BerrySuffix);
++        StringAppend(dst, name);
++    }
++    else
++    {
++        StringCopy(dst, name);
++        StringAppend(dst, sText_BerrySuffix);
++    }
++}
++
+ // Ensure the defined length for an item name can contain the full defined length of a berry name.
+ // This ensures that custom Enigma Berry names will fit in the text buffer at the top of BattleStringExpandPlaceholders.
+ STATIC_ASSERT(BERRY_NAME_LENGTH + ARRAY_COUNT(sText_BerrySuffix) <= ITEM_NAME_LENGTH, BerryNameTooLong);
+@@ -2478,8 +2495,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst)
+                             if ((gBattleScripting.multiplayerId != 0 && (gPotentialItemEffectBattler & BIT_SIDE))
+                                 || (gBattleScripting.multiplayerId == 0 && !(gPotentialItemEffectBattler & BIT_SIDE)))
+                             {
+-                                StringCopy(text, gEnigmaBerries[gPotentialItemEffectBattler].name);
+-                                StringAppend(text, sText_BerrySuffix);
++                                CopyEnigmaBerryName(text, gEnigmaBerries[gPotentialItemEffectBattler].name);
+                                 toCpy = text;
+                             }
+                             else
+@@ -2491,8 +2507,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst)
+                         {
+                             if (gLinkPlayers[gBattleScripting.multiplayerId].id == gPotentialItemEffectBattler)
+                             {
+-                                StringCopy(text, gEnigmaBerries[gPotentialItemEffectBattler].name);
+-                                StringAppend(text, sText_BerrySuffix);
++                                CopyEnigmaBerryName(text, gEnigmaBerries[gPotentialItemEffectBattler].name);
+                                 toCpy = text;
+                             }
+                             else
+@@ -2874,8 +2889,7 @@ static void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
+                 {
+                     if (gLinkPlayers[gBattleScripting.multiplayerId].id == gPotentialItemEffectBattler)
+                     {
+-                        StringCopy(dst, gEnigmaBerries[gPotentialItemEffectBattler].name);
+-                        StringAppend(dst, sText_BerrySuffix);
++                        CopyEnigmaBerryName(dst, gEnigmaBerries[gPotentialItemEffectBattler].name);
+                     }
+                     else
+                     {
+diff --git a/src/item.c b/src/item.c
+index a3095c32d..ff82044c6 100644
+--- a/src/item.c
++++ b/src/item.c
+@@ -8,6 +8,7 @@
+ #include "secret_base.h"
+ #include "item_menu.h"
+ #include "strings.h"
++#include "platform/language.h"
+ #include "load_save.h"
+ #include "item_use.h"
+ #include "battle_pyramid.h"
+@@ -109,6 +110,14 @@ void GetBerryCountString(u8 *dst, const u8 *berryName, u32 quantity)
+     else
+         berryString = gText_Berries;
+ 
++    if (PORT_LANG_PTBR)
++    {
++        // "FRUTA CHERI", "FRUTAS CHERI": the noun comes first.
++        txtPtr = StringCopy(dst, berryString);
++        *txtPtr = CHAR_SPACE;
++        StringCopy(txtPtr + 1, berryName);
++        return;
++    }
+     txtPtr = StringCopy(dst, berryName);
+     *txtPtr = CHAR_SPACE;
+     StringCopy(txtPtr + 1, berryString);

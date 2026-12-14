@@ -17,6 +17,10 @@ keep 1 key gText_NamingScreenKeyboard_*
 keep 1 key gText_SelectorArrow*
 keep 1 key gText_ExpandedPlaceholder_*
 keep 1 key gText_DefaultName*
+keep 1 key src/naming_screen.c:sText_AlphabetUpperLower
+# Japanese grammar leftovers of the battle text: nothing in the English game prints them.
+keep 1 key src/battle_message.c:sText_SpaceIs
+keep 1 key src/battle_message.c:sText_ApostropheS
 1 file data/text/birch_speech.inc
 1 file data/text/save.inc
 1 file data/text/pkmn_center_nurse.inc
@@ -82,6 +86,8 @@ keep 3 file src/data/trainers.h
 2 file data/scripts/field_move_scripts.inc
 2 file data/scripts/berry_tree.inc
 2 file data/scripts/repel.inc
+# The PROFILE MAN's speech is printed by tests/route/menus.replay, in the first hours.
+2 file data/scripts/profile_man.inc
 2 file data/event_scripts.s
 2 file src/data/region_map/*
 

@@ -72,14 +72,18 @@ def parse_tr(path: Path) -> list[Record]:
     return recs
 
 
-def load(directory: Path) -> dict[str, Record]:
+def load(*paths: Path) -> dict[str, Record]:
+    """The records of a catalog directory (every *.tr in it) or of single .tr
+    files; several paths are merged. A key twice is an error."""
     out: dict[str, Record] = {}
-    for p in sorted(directory.glob('*.tr')):
-        for r in parse_tr(p):
-            if r.key in out:
-                o = out[r.key]
-                raise SystemExit(f'{p}:{r.line}: {r.key} is also at {o.file}:{o.line}')
-            out[r.key] = r
+    for path in paths:
+        files = sorted(path.glob('*.tr')) if path.is_dir() else [path]
+        for p in files:
+            for r in parse_tr(p):
+                if r.key in out:
+                    o = out[r.key]
+                    raise SystemExit(f'{p}:{r.line}: {r.key} is also at {o.file}:{o.line}')
+                out[r.key] = r
     return out
 
 

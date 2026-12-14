@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Coverage report: the share of the game's text a catalog translates, per wave.
 
-  coverage.py [--catalog DIR] [--pret DIR] [--markdown]
+  coverage.py [--catalog DIR|FILE]... [--pret DIR] [--markdown]
 
 A string counts once it has a `>` text in the catalog or is kept as pret has
 it (`keep` in translations/waves.txt). Words are counted without escapes and
@@ -26,7 +26,8 @@ ROOT = HERE.parent.parent
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--pret', default=str(ROOT / 'third_party' / 'pokeemerald'))
-    ap.add_argument('--catalog', default=str(ROOT / 'translations' / 'pt-BR'))
+    ap.add_argument('--catalog', action='append', default=None,
+                    help='a catalog directory or .tr file; repeat to add more (default: translations/pt-BR)')
     ap.add_argument('--waves', default=str(ROOT / 'translations' / 'waves.txt'))
     ap.add_argument('--profiles', default=str(fit.PROFILES))
     ap.add_argument('--markdown', action='store_true')
@@ -34,7 +35,7 @@ def main() -> int:
     waves = catalog.load_waves(Path(a.waves))
     tree = pretscan.scan(a.pret)
     pretscan.check_unique(tree)
-    recs = catalog.load(Path(a.catalog))
+    recs = catalog.load(*[Path(c) for c in (a.catalog or [ROOT / 'translations' / 'pt-BR'])])
     profiles, rules = fit.load_profiles(Path(a.profiles))
     rows: dict[str, list[int]] = {}      # label -> [strings, done, words, done words, profiled]
 

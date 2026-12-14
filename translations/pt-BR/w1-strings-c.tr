@@ -1,0 +1,2135 @@
+# Wave 1: the rest of src/strings.c (labels and messages of later screens). Written by a worker, checked by the lead.
+# strings.c part C (wave 1): the Battle Pyramid, the Pokenav and Match Call, the Wonder Cards and
+# Mystery Gift, the union room and link menus, the Easy Chat group names, the move relearner and
+# other late-game screens. The four DAYCARE texts of the key list were done in pt-BR/w1-ui3.tr.
+
+# --- Frontier facilities, apprentice, contest results ---------------------------------------
+@ gText_BattlePyramid
+< BATTLE PYRAMID
+> PIRÂMIDE DE BATALHA
+
+@ gText_FacilitySingle
+< {STR_VAR_1} SINGLE
+> {STR_VAR_1} SIMPLES
+
+@ gText_FacilityDouble
+< {STR_VAR_1} DOUBLE
+> {STR_VAR_1} DUPLA
+
+@ gText_FacilityMulti
+< {STR_VAR_1} MULTI
+> {STR_VAR_1} MÚLTIPLA
+
+@ gText_FacilityLink
+< {STR_VAR_1} LINK
+> {STR_VAR_1} LINK
+
+@ gText_Give
+< Give
+> Dar
+
+@ gText_NoNeed
+< No need
+> Não precisa
+
+@ gText_CDot
+< C.
+> C.
+
+@ gText_BDot
+< B.
+> B.
+
+@ gText_AnnouncingResults
+< Announcing the results!
+> Anunciando os resultados!
+
+@ gText_PreliminaryResults
+< The preliminary results!
+> Os resultados preliminares!
+
+@ gText_Round2Results
+< Round 2 results!
+> Resultados da Rodada 2!
+
+@ gText_ContestantsMonWon
+< {STR_VAR_1}'s {STR_VAR_2} won!
+> {STR_VAR_2} de {STR_VAR_1} venceu!
+
+@ gText_CommunicationStandby
+< Communication standby…
+> Aguardando comunicação…
+
+# --- Union room chat ----------------------------------------------------------------------------
+@ gText_Upper
+< UPPER
+> MAIÚSC.
+
+@ gText_Lower
+< lower
+> minúsc.
+
+@ gText_Others
+< OTHERS
+> OUTROS
+
+@ gText_Symbols
+< SYMBOLS
+> SÍMBOLOS
+
+@ gText_Register2
+< REGISTER
+> REGISTRO
+
+@ gText_Exit2
+< EXIT
+> SAIR
+
+@ gText_QuitChatting
+< Quit chatting?
+> Sair do bate-papo?
+
+@ gText_RegisterTextWhere
+< Register text where?
+> Onde registrar o texto?
+
+@ gText_RegisterTextHere
+< Register text here?
+> Registrar o texto aqui?
+
+@ gText_InputText
+< Input text.
+> Digite o texto.
+
+@ gText_F700JoinedChat
+< {DYNAMIC 0} joined the chat!
+> {DYNAMIC 0} entrou no bate-papo!
+
+@ gText_F700LeftChat
+< {DYNAMIC 0} left the chat.
+> {DYNAMIC 0} saiu do bate-papo.
+
+@ gText_ExitingChat
+< Exiting the chat…
+> Saindo do bate-papo…
+
+@ gText_LeaderLeftEndingChat
+< The LEADER, {DYNAMIC 0}, has\n
+< left, ending the chat.
+> O LÍDER {DYNAMIC 0} saiu.\n
+> O bate-papo foi encerrado.
+
+@ gText_RegisteredTextChangedOKToSave
+< The registered text has been changed.\n
+< Is it okay to save the game?
+> O texto registrado foi alterado.\n
+> Deseja salvar o jogo?
+
+@ gText_AlreadySavedFile_Chat
+< There is already a saved file.\n
+< Is it okay to overwrite it?
+> Já existe um jogo salvo.\n
+> Deseja substituí-lo?
+
+@ gText_SavingDontTurnOff_Chat
+< SAVING…\n
+< DON'T TURN OFF THE POWER.
+> SALVANDO…\n
+> NÃO DESLIGUE O APARELHO.
+
+@ gText_PlayerSavedGame_Chat
+< {DYNAMIC 0} saved the game.
+> {DYNAMIC 0} salvou o jogo.
+
+@ gText_IfLeaderLeavesChatEnds
+< If the LEADER leaves, the chat\n
+< will end. Is that okay?
+> Se o LÍDER sair, o bate-papo\n
+> será encerrado. Tudo bem?
+
+@ gText_Hello
+< HELLO
+> OLÁ
+
+@ gText_Pokemon2
+< POKéMON
+> POKéMON
+
+@ gText_Trade
+< TRADE
+> TROCA
+
+@ gText_Battle
+< BATTLE
+> BATALHA
+
+@ gText_Lets
+< LET'S
+> VAMOS
+
+@ gText_Ok
+< OK!
+> OK!
+
+@ gText_Sorry
+< SORRY
+> DESCULPE
+
+@ gText_YaySmileEmoji
+< YAY{EMOJI_BIGSMILE}
+> OBA{EMOJI_BIGSMILE}
+
+@ gText_ThankYou
+< THANK YOU
+> VALEU
+
+@ gText_ByeBye
+< BYE-BYE!
+> TCHAU!
+
+# --- Match Call: the check page of STEVEN, BRENDAN and MAY (narrow font, 124 dots) ----------------
+@ gText_MatchCallSteven_Strategy
+< Attack the weak points!
+> Ataque os pontos fracos!
+
+@ gText_MatchCallSteven_Pokemon
+< Ultimate STEEL POKéMON.
+> O supremo POKéMON de AÇO.
+
+@ gText_MatchCallSteven_Intro1_BeforeMeteorFallsBattle
+< I'd climb even waterfalls
+> Escalaria até cachoeiras
+
+@ gText_MatchCallSteven_Intro2_BeforeMeteorFallsBattle
+< to find a rare stone!
+> para achar uma pedra rara!
+
+@ gText_MatchCallSteven_Intro1_AfterMeteorFallsBattle
+< I'm the strongest and most
+> Afinal, sou o mais forte e
+
+@ gText_MatchCallSteven_Intro2_AfterMeteorFallsBattle
+< energetic after all!
+> o mais cheio de energia!
+
+@ gText_MatchCallBrendan_Strategy
+< Battle with knowledge!
+> Batalhe com conhecimento!
+
+@ gText_MatchCallBrendan_Pokemon
+< I will use various POKéMON.
+> Vou usar vários POKéMON.
+
+@ gText_MatchCallBrendan_Intro1
+< I'll be a better POKéMON
+> Vou ser um prof. POKéMON
+
+@ gText_MatchCallBrendan_Intro2
+< prof than my father is!
+> melhor que o meu pai!
+
+@ gText_MatchCallMay_Strategy
+< I'm not so good at battles.
+> Não sou boa nas batalhas.
+
+@ gText_MatchCallMay_Pokemon
+< I'll use any POKéMON!
+> Uso qualquer POKéMON!
+
+@ gText_MatchCallMay_Intro1
+< My POKéMON and I help
+> Eu e meus POKéMON ajudamos
+
+@ gText_MatchCallMay_Intro2
+< my father's research.
+> nas pesquisas do meu pai.
+
+# --- Egg hatching ------------------------------------------------------------------------------------
+@ gText_HatchedFromEgg
+< {STR_VAR_1} hatched from the EGG!
+> {STR_VAR_1} nasceu do OVO!
+
+@ gText_NicknameHatchPrompt
+< Would you like to nickname the newly\n
+< hatched {STR_VAR_1}?
+> Quer dar um apelido para {STR_VAR_1},\n
+> o POKéMON que acabou de nascer?
+
+# --- BERRY CRUSH (the name of the game stays a proper name: ESMAGA-FRUTAS) -------------------------------
+@ gText_ReadyPickBerry
+< Are you ready to BERRY-CRUSH?\n
+< Please pick a BERRY for use.\p
+> Vamos jogar ESMAGA-FRUTAS?\n
+> Escolha uma FRUTA para usar.\p
+
+@ gText_WaitForAllChooseBerry
+< Please wait while each member\n
+< chooses a BERRY.
+> Aguarde enquanto cada membro\n
+> escolhe uma FRUTA.
+
+@ gText_EndedWithXUnitsPowder
+< {PAUSE_MUSIC}{PLAY_BGM MUS_LEVEL_UP}You ended up with {STR_VAR_1} units of\n
+< silky-smooth BERRY POWDER.{RESUME_MUSIC}\p
+< Your total amount of BERRY POWDER\n
+< is {STR_VAR_2}.\p
+> {PAUSE_MUSIC}{PLAY_BGM MUS_LEVEL_UP}Você obteve {STR_VAR_1} unidades de\n
+> PÓ DE FRUTA sedoso.{RESUME_MUSIC}\p
+> Agora você tem {STR_VAR_2}\n
+> unidades de PÓ DE FRUTA no total.\p
+
+@ gText_RecordingGameResults
+< Recording your game results in the\n
+< save file.\l
+< Please wait.
+> Gravando o resultado do jogo no\n
+> arquivo de jogo.\l
+> Aguarde.
+
+@ gText_PlayBerryCrushAgain
+< Want to play BERRY CRUSH again?
+> Quer jogar ESMAGA-FRUTAS de novo?
+
+@ gText_YouHaveNoBerries
+< You have no BERRIES.\n
+< The game will be canceled.
+> Você não tem FRUTAS.\n
+> O jogo será cancelado.
+
+@ gText_MemberDroppedOut
+< A member dropped out.\n
+< The game will be canceled.
+> Um membro saiu.\n
+> O jogo será cancelado.
+
+@ gText_TimesUpNoGoodPowder
+< Time's up.\p
+< Good BERRY POWDER could not be\n
+< made…\p
+> O tempo acabou.\p
+> Não foi possível fazer um bom\n
+> PÓ DE FRUTA…\p
+
+@ gText_CommunicationStandby2
+< Communication standby…
+> Aguardando comunicação…
+
+@ gText_SpaceTimes2
+<  time(s)
+>  vez(es)
+
+@ gText_Var1Berry
+< {STR_VAR_1} BERRY
+> FRUTA {STR_VAR_1}
+
+@ gText_TimeColon
+< Time:
+> Tempo:
+
+@ gText_PressingSpeed
+< Pressing Speed:
+> Velocidade:
+
+@ gText_Silkiness
+< Silkiness:
+> Maciez:
+
+@ gText_SpaceMin
+<  min. 
+>  min. 
+
+@ gText_SpaceSec
+<  sec.
+>  seg.
+
+@ gText_TimesPerSec
+<  Times/sec.
+>  vezes/seg.
+
+@ gText_PressesRankings
+< No. of Presses Rankings
+> Ranking de Apertos
+
+@ gText_CrushingResults
+< Crushing Results
+> Resultado do Esmagamento
+
+@ gText_NeatnessRankings
+< Neatness Rankings
+> Ranking de Capricho
+
+@ gText_CoopRankings
+< Cooperative Rankings
+> Ranking de Cooperação
+
+@ gText_PressingPowerRankings
+< Pressing-Power Rankings
+> Ranking de Força
+
+@ gText_BerryCrush2
+< BERRY CRUSH
+> ESMAGA-FRUTAS
+
+@ gText_PressingSpeedRankings
+< Pressing-Speed Rankings
+> Ranking de Velocidade
+
+@ gText_Var1Players
+< {STR_VAR_1} PLAYERS
+> {STR_VAR_1} JOGADORES
+
+# --- Frontier pass (the pass's windows are 96 dots; the description line 238; the map list 76 narrow) ---
+@ gText_SymbolsEarned
+< Symbols Earned
+> Símbolos obtidos
+
+@ gText_BattleRecord
+< Battle Record
+> Batalha gravada
+
+@ gText_BattlePoints
+< Battle Points
+> Pontos de Batalha
+
+@ gText_UnusedCancel
+< CANCEL
+> CANCELAR
+
+@ gText_CheckFrontierMap
+< Check BATTLE FRONTIER MAP.
+> Ver o mapa da FRONTEIRA DE BATALHA.
+
+@ gText_CheckTrainerCard
+< Check TRAINER CARD.
+> Ver o CARTÃO DE TREINADOR.
+
+@ gText_ViewRecordedBattle
+< View recorded battle.
+> Rever a batalha gravada.
+
+@ gText_PutAwayFrontierPass
+< Put away the FRONTIER PASS.
+> Guardar o PASSE DA FRONTEIRA.
+
+@ gText_CurrentBattlePoints
+< Your current Battle Points.
+> Seus Pontos de Batalha atuais.
+
+@ gText_CollectedSymbols
+< Your collected Symbols.
+> Seus Símbolos conquistados.
+
+@ gText_BattleTowerAbilitySymbol
+< Battle Tower - Ability Symbol
+> Torre de Batalha: Símbolo de Habilidade
+
+@ gText_BattleDomeTacticsSymbol
+< Battle Dome - Tactics Symbol
+> Cúpula de Batalha: Símbolo de Tática
+
+@ gText_BattlePalaceSpiritsSymbol
+< Battle Palace - Spirits Symbol
+> Palácio de Batalha: Símbolo de Espírito
+
+@ gText_BattleArenaGutsSymbol
+< Battle Arena - Guts Symbol
+> Arena de Batalha: Símbolo de Garra
+
+@ gText_BattleFactoryKnowledgeSymbol
+< Battle Factory - Knowledge Symbol
+> Fábrica de Batalha: Símbolo de Conhecimento
+
+@ gText_BattlePikeLuckSymbol
+< Battle Pike - Luck Symbol
+> Pique de Batalha: Símbolo de Sorte
+
+@ gText_BattlePyramidBraveSymbol
+< Battle Pyramid - Brave Symbol
+> Pirâmide de Batalha: Símbolo de Bravura
+
+@ gText_ThereIsNoBattleRecord
+< There is no Battle Record.
+> Não há batalha gravada.
+
+@ gText_BattleTower3
+< BATTLE TOWER
+> TORRE
+
+@ gText_BattleDome2
+< BATTLE DOME
+> CÚPULA
+
+@ gText_BattlePalace2
+< BATTLE PALACE
+> PALÁCIO
+
+@ gText_BattleArena2
+< BATTLE ARENA
+> ARENA
+
+@ gText_BattleFactory2
+< BATTLE FACTORY
+> FÁBRICA
+
+@ gText_BattlePike2
+< BATTLE PIKE
+> PIQUE
+
+@ gText_BattlePyramid2
+< BATTLE PYRAMID
+> PIRÂMIDE
+
+@ gText_BattleTowerDesc
+< KO opponents and aim for the top!\n
+< Your ability will be tested.
+> Nocauteie oponentes e mire o topo!\n
+> Sua habilidade será testada.
+
+@ gText_BattleDomeDesc
+< Keep winning at the tournament!\n
+< Your tactics will be tested.
+> Continue vencendo no torneio!\n
+> Suas táticas serão testadas.
+
+@ gText_BattlePalaceDesc
+< Watch your POKéMON battle!\n
+< Your spirit will be tested.
+> Veja seus POKéMON batalharem!\n
+> Seu espírito será testado.
+
+@ gText_BattleArenaDesc
+< Win battles with teamed-up POKéMON!\n
+< Your guts will be tested.
+> Vença com POKéMON em equipe!\n
+> Sua garra será testada.
+
+@ gText_BattleFactoryDesc
+< Aim for victory using rental POKéMON!\n
+< Your knowledge will be tested.
+> Mire a vitória com POKéMON alugados!\n
+> Seu conhecimento será testado.
+
+@ gText_BattlePikeDesc
+< Select one of three paths to battle!\n
+< Your luck will be tested.
+> Escolha um de três caminhos!\n
+> Sua sorte será testada.
+
+@ gText_BattlePyramidDesc
+< Aim for the top with exploration!\n
+< Your bravery will be tested.
+> Explore e chegue ao topo!\n
+> Sua bravura será testada.
+
+# --- Berry powder, DODRIO berry-picking, POKéMON JUMP ------------------------------------------
+@ gText_Powder
+< POWDER
+> PÓ
+
+@ gText_BerryPickingRecords
+< DODRIO BERRY-PICKING RECORDS
+> RECORDES DA COLETA DO DODRIO
+
+@ gText_BerriesPicked
+< BERRIES picked:
+> FRUTAS colhidas:
+
+@ gText_BestScore
+< Best score:
+> Melhor pontuação:
+
+@ gText_BerriesInRowFivePlayers
+< BERRIES picked in a row with\n
+< five players:
+> FRUTAS colhidas em sequência\n
+> com cinco jogadores:
+
+@ gText_BerryPickingResults
+< Announcing BERRY-PICKING results!
+> Resultados da coleta de FRUTAS!
+
+@ gText_10P30P50P50P
+< {CLEAR_TO 3}10P{CLEAR_TO 43}30P{CLEAR_TO 83}50P{CLEAR_TO 119}{EMOJI_MINUS}50P
+> {CLEAR_TO 3}10P{CLEAR_TO 43}30P{CLEAR_TO 83}50P{CLEAR_TO 119}{EMOJI_MINUS}50P
+
+@ gText_AnnouncingRankings
+< Announcing rankings!
+> Anunciando a classificação!
+
+@ gText_AnnouncingPrizes
+< Announcing prizes!
+> Anunciando os prêmios!
+
+@ gText_FirstPlacePrize
+< The first-place winner gets\n
+< this {DYNAMIC 0}!
+> Quem ficar em primeiro lugar\n
+> ganha {DYNAMIC 0}!
+
+@ gText_CantHoldAnyMore
+< You can't hold any more!
+> Você não pode carregar mais!
+
+@ gText_FilledStorageSpace
+< It filled its storage space.
+> O espaço de armazenamento lotou.
+
+@ gText_WantToPlayAgain
+< Want to play again?
+> Quer jogar de novo?
+
+@ gText_SomeoneDroppedOut
+< Somebody dropped out.\n
+< The link will be canceled.
+> Alguém saiu do jogo.\n
+> A conexão será cancelada.
+
+@ gText_SpacePoints
+<  points
+>  pontos
+
+@ gText_CommunicationStandby3
+< Communication standby…
+> Aguardando comunicação…
+
+@ gText_SpacePoints2
+<  points
+>  pontos
+
+@ gText_SpaceTimes3
+<  time(s)
+>  vez(es)
+
+@ gText_PkmnJumpRecords
+< POKéMON JUMP RECORDS
+> RECORDES DO PULO POKéMON
+
+@ gText_JumpsInARow
+< Jumps in a row:
+> Pulos em sequência:
+
+@ gText_BestScore2
+< Best score:
+> Melhor pontuação:
+
+@ gText_ExcellentsInARow
+< EXCELLENTS in a row:
+> EXCELENTES em sequência:
+
+@ gText_AwesomeWonF701F700
+< Awesome score! You've\n
+< won {DYNAMIC 1} {DYNAMIC 0}!
+> Pontuação incrível! Você\n
+> ganhou {DYNAMIC 1}x {DYNAMIC 0}!
+
+@ gText_FilledStorageSpace2
+< It filled its storage space.
+> O espaço de armazenamento\n
+> ficou cheio.
+
+@ gText_CantHoldMore
+< You can't hold any more!
+> Você não pode carregar mais!
+
+@ gText_WantToPlayAgain2
+< Want to play again?
+> Quer jogar de novo?
+
+@ gText_SomeoneDroppedOut2
+< Somebody dropped out.\n
+< The link will be canceled.
+> Alguém saiu do jogo.\n
+> A conexão será cancelada.
+
+@ gText_CommunicationStandby4
+< Communication standby…
+> Aguardando comunicação…
+
+# --- Link contest and the Battle Frontier records (windows of 224 dots) --------------------------------
+@ gText_LinkContestResults
+< {PLAYER}'s Link Contest Results
+> Concurso Link de {PLAYER}
+
+@ gText_1st
+< 1st
+> 1º
+
+@ gText_2nd
+< 2nd
+> 2º
+
+@ gText_3rd
+< 3rd
+> 3º
+
+@ gText_4th
+< 4th
+> 4º
+
+@ gText_Friend
+< Friend
+> Amigo
+
+@ gText_Pokemon3
+< POKeMON
+> POKéMON
+
+@ gText_Red
+< RED
+> VERMELHO
+
+@ gText_Blue
+< BLUE
+> AZUL
+
+@ gText_SingleBattleRoomResults
+< {PLAYER}'s Single Battle Room Results
+> {PLAYER}: Sala de Batalha Simples
+
+@ gText_DoubleBattleRoomResults
+< {PLAYER}'s Double Battle Room Results
+> {PLAYER}: Sala de Batalha Dupla
+
+@ gText_MultiBattleRoomResults
+< {PLAYER}'s Multi Battle Room Results
+> {PLAYER}: Sala de Batalha Múltipla
+
+@ gText_LinkMultiBattleRoomResults
+< {PLAYER}'s Link Multi Battle Room Results
+> {PLAYER}: Sala de Batalha Múltipla Link
+
+@ gText_SingleBattleTourneyResults
+< {PLAYER}'s Single Battle Tourney Results
+> {PLAYER}: Torneio de Batalha Simples
+
+@ gText_DoubleBattleTourneyResults
+< {PLAYER}'s Double Battle Tourney Results
+> {PLAYER}: Torneio de Batalha Dupla
+
+@ gText_SingleBattleHallResults
+< {PLAYER}'s Single Battle Hall Results
+> {PLAYER}: Salão de Batalha Simples
+
+@ gText_DoubleBattleHallResults
+< {PLAYER}'s Double Battle Hall Results
+> {PLAYER}: Salão de Batalha Dupla
+
+@ gText_BattleChoiceResults
+< {PLAYER}'s Battle Choice Results
+> {PLAYER}: Escolha de Batalha
+
+@ gText_SetKOTourneyResults
+< {PLAYER}'s Set KO Tourney Results
+> {PLAYER}: Torneio de KO
+
+@ gText_BattleSwapSingleResults
+< {PLAYER}'s Battle Swap Single Results
+> {PLAYER}: Troca de Batalha Simples
+
+@ gText_BattleSwapDoubleResults
+< {PLAYER}'s Battle Swap Double Results
+> {PLAYER}: Troca de Batalha Dupla
+
+@ gText_BattleQuestResults
+< {PLAYER}'s Battle Quest Results
+> {PLAYER}: Missão de Batalha
+
+@ gText_Lv502
+< LV. 50
+> NV. 50
+
+@ gText_OpenLv
+< OPEN LV.
+> NV. LIVRE
+
+@ gText_WinStreak
+< Win streak: {STR_VAR_1}
+> Sequência: {STR_VAR_1}
+
+@ gText_Current
+< CURRENT
+> Atual
+
+@ gText_Record
+< RECORD
+> Recorde
+
+@ gText_Prev
+< PREV.
+> Ant.
+
+@ gText_RentalSwap
+< Rental/Swap
+> Alug./Troca
+
+@ gText_Total
+< Total
+> Total
+
+@ gText_ClearStreak
+< Clear streak: {STR_VAR_1}
+> Sequência: {STR_VAR_1}
+
+@ gText_Championships
+< Championships: {STR_VAR_1}
+> Campeonatos: {STR_VAR_1}
+
+@ gText_RoomsCleared
+< Rooms cleared: {STR_VAR_1}
+> Salas vencidas: {STR_VAR_1}
+
+@ gText_TimesCleared
+< Times cleared:{CLEAR 5}{STR_VAR_1}
+> Conclusões:{CLEAR 5}{STR_VAR_1}
+
+@ gText_KOsInARow
+< KOs in a row: {STR_VAR_1}
+> KOs na série: {STR_VAR_1}
+
+@ gText_TimesVar1
+< Times: {STR_VAR_1}
+> Vezes: {STR_VAR_1}
+
+@ gText_FloorsCleared
+< Floors cleared: {STR_VAR_1}
+> Andares feitos: {STR_VAR_1}
+
+@ gText_RecordsLv50
+< LV. 50
+> NV. 50
+
+@ gText_RecordsOpenLevel
+< OPEN LEVEL
+> NV. LIVRE
+
+@ gText_FrontierFacilityWinStreak
+< Win streak: {STR_VAR_2}
+> Sequência: {STR_VAR_2}
+
+@ gText_FrontierFacilityClearStreak
+< Clear streak: {STR_VAR_2}
+> Sequência: {STR_VAR_2}
+
+@ gText_FrontierFacilityRoomsCleared
+< Rooms cleared: {STR_VAR_2}
+> Salas vencidas: {STR_VAR_2}
+
+@ gText_FrontierFacilityKOsStreak
+< KOs in a row: {STR_VAR_2}
+> KOs na série: {STR_VAR_2}
+
+@ gText_FrontierFacilityFloorsCleared
+< Floors cleared: {STR_VAR_2}
+> Andares feitos: {STR_VAR_2}
+
+# --- Berry blender, link errors, cable club, clock, safari and pyramid windows ---------------------------
+@ gText_SavingDontTurnOff2
+< SAVING…\n
+< DON'T TURN OFF THE POWER.
+> SALVANDO…\n
+> NÃO DESLIGUE O APARELHO.
+
+@ gText_BlenderMaxSpeedRecord
+< BERRY BLENDER\n
+< MAXIMUM SPEED RECORD!
+> PROCESSADOR DE FRUTAS\n
+> RECORDE DE VELOCIDADE!
+
+@ gText_234Players
+< 2 PLAYERS\n
+< 3 PLAYERS\n
+< 4 PLAYERS
+> 2 JOGADORES\n
+> 3 JOGADORES\n
+> 4 JOGADORES
+
+@ gText_Peekaboo
+< PEEKABOO!
+> ACHOU!
+
+@ gText_CommErrorCheckConnections
+< Communication error…\n
+< Please check all connections,\n
+< then turn the power OFF and ON.
+> Erro de comunicação…\n
+> Verifique todas as conexões\n
+> e desligue e ligue o aparelho.
+
+@ gText_CommErrorEllipsis
+< Communication error…
+> Erro de comunicação…
+
+@ gText_MoveCloserToLinkPartner
+< Move closer to your link partner(s).\n
+< Avoid obstacles between partners.
+> Aproxime-se de seus parceiros de conexão.\n
+> Evite obstáculos entre os parceiros.
+
+@ gText_ABtnRegistrationCounter
+< A Button: Registration Counter
+> Botão A: Balcão de Registro
+
+@ gText_ABtnTitleScreen
+< A Button: Title Screen
+> Botão A: Tela de Título
+
+@ gText_NumPlayerLink
+< {STR_VAR_1}P LINK
+> {STR_VAR_1} JOGADORES
+
+@ gText_BronzeCard
+< BRONZE
+> BRONZE
+
+@ gText_CopperCard
+< COPPER
+> COBRE
+
+@ gText_SilverCard
+< SILVER
+> PRATA
+
+@ gText_GoldCard
+< GOLD
+> OURO
+
+@ gText_Day
+< DAY
+> DIA
+
+@ gText_Confirm2
+< CONFIRM
+> OK
+
+@ gText_Days
+< Days
+> Dias
+
+@ gText_TimeColon2
+< Time:
+> Hora:
+
+@ gText_GameTime
+< Game time
+> Hora do jogo
+
+@ gText_RTCTime
+< RTC time
+> Hora do RTC
+
+@ gText_UpdatedTime
+< Updated time
+> Hora atualizada
+
+@ gText_SafariBallStock
+< SAFARI BALLS\n
+< Stock: {STR_VAR_1}
+> BOLAS SAFÁRI\n
+> Estoque: {STR_VAR_1}
+
+@ gText_BattlePyramidFloor
+< Battle Pyramid\n
+< {STR_VAR_1}
+> Pirâmide\n
+> {STR_VAR_1}
+
+@ gText_Floor1
+< Floor 1
+> Andar 1
+
+@ gText_Floor2
+< Floor 2
+> Andar 2
+
+@ gText_Floor3
+< Floor 3
+> Andar 3
+
+@ gText_Floor4
+< Floor 4
+> Andar 4
+
+@ gText_Floor5
+< Floor 5
+> Andar 5
+
+@ gText_Floor6
+< Floor 6
+> Andar 6
+
+@ gText_Floor7
+< Floor 7
+> Andar 7
+
+@ gText_Peak
+< Peak
+> Topo
+
+# --- Mystery Event (the 176-dot box), diploma, region, fishing, trade -------------------------------------
+@ gText_LinkStandby2
+< Link standby…\n
+< … … B Button: Cancel
+> Aguardando conexão…\n
+> … … Botão B: Cancelar
+
+@ gText_PressAToLoadEvent
+< Press the A Button to load event.\n
+< … … B Button: Cancel
+> Botão A: carregar o evento.\n
+> … … Botão B: Cancelar
+
+@ gText_LoadingEvent
+< Loading event…
+> Carregando evento…
+
+@ gText_DontRemoveCableTurnOff
+< Don't remove the Game Link cable.\n
+< Don't turn off the power.
+> Não remova o cabo Game Link.\n
+> Não desligue o aparelho.
+
+@ gText_EventSafelyLoaded
+< The event was safely loaded.
+> O evento foi carregado\n
+> com sucesso.
+
+@ gText_LoadErrorEndingSession
+< Loading error.\n
+< Ending session.
+> Erro ao carregar.\n
+> Encerrando a sessão.
+
+@ gText_DexHoenn
+< HOENN
+> HOENN
+
+@ gText_DexNational
+< NATIONAL
+> NACIONAL
+
+@ gText_PokedexDiploma
+< PLAYER: {CLEAR 16}{COLOR RED}{SHADOW LIGHT_RED}{PLAYER}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}\n
+< \n
+< This document certifies\n
+< that you have successfully\n
+< completed your\n
+< {STR_VAR_1} POKéDEX.\n
+< \n
+< {CLEAR_TO 66}{COLOR RED}{SHADOW LIGHT_RED}GAME FREAK
+> JOGADOR: {CLEAR 16}{COLOR RED}{SHADOW LIGHT_RED}{PLAYER}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}\n
+> \n
+> Este documento certifica\n
+> que você completou com\n
+> sucesso a sua POKéDEX\n
+> {STR_VAR_1}.\n
+> \n
+> {CLEAR_TO 66}{COLOR RED}{SHADOW LIGHT_RED}GAME FREAK
+
+@ gText_Hoenn
+< HOENN
+> HOENN
+
+@ gText_OhABite
+< Oh! A bite!
+> Opa! Mordeu a isca!
+
+@ gText_PokemonOnHook
+< A POKéMON's on the hook!{PAUSE_UNTIL_PRESS}
+> Tem um POKéMON no anzol!{PAUSE_UNTIL_PRESS}
+
+@ gText_NotEvenANibble
+< Not even a nibble…{PAUSE_UNTIL_PRESS}
+> Nem uma mordiscada…{PAUSE_UNTIL_PRESS}
+
+@ gText_ItGotAway
+< It got away…{PAUSE_UNTIL_PRESS}
+> Escapou…{PAUSE_UNTIL_PRESS}
+
+@ gText_XWillBeSentToY
+< {STR_VAR_2} will be\n
+< sent to {STR_VAR_1}.
+> {STR_VAR_2} irá para\n
+> {STR_VAR_1}.
+
+@ gText_ByeByeVar1
+< Bye-bye, {STR_VAR_2}!
+> Tchau, {STR_VAR_2}!
+
+@ gText_XSentOverY
+< {STR_VAR_1} sent over {STR_VAR_3}.
+> {STR_VAR_1} enviou {STR_VAR_3}.
+
+@ gText_TakeGoodCareOfX
+< Take good care of {STR_VAR_3}!
+> Cuide bem de {STR_VAR_3}!
+
+# --- Easy Chat categories (tabs of the phrase screen, 9 characters at most) ---------------------------
+@ gEasyChatGroupName_Pokemon
+< POKéMON
+> POKéMON
+
+@ gEasyChatGroupName_Trainer
+< TRAINER
+> TREINADOR
+
+@ gEasyChatGroupName_Status
+< STATUS
+> STATUS
+
+@ gEasyChatGroupName_Battle
+< BATTLE
+> BATALHA
+
+@ gEasyChatGroupName_Greetings
+< GREETINGS
+> SAUDAÇÕES
+
+@ gEasyChatGroupName_People
+< PEOPLE
+> PESSOAS
+
+@ gEasyChatGroupName_Voices
+< VOICES
+> VOZES
+
+@ gEasyChatGroupName_Speech
+< SPEECH
+> FALAS
+
+@ gEasyChatGroupName_Endings
+< ENDINGS
+> FINAIS
+
+@ gEasyChatGroupName_Feelings
+< FEELINGS
+> EMOÇÕES
+
+@ gEasyChatGroupName_Conditions
+< CONDITIONS
+> CONDIÇÕES
+
+@ gEasyChatGroupName_Actions
+< ACTIONS
+> AÇÕES
+
+@ gEasyChatGroupName_Lifestyle
+< LIFESTYLE
+> COTIDIANO
+
+@ gEasyChatGroupName_Hobbies
+< HOBBIES
+> LAZER
+
+@ gEasyChatGroupName_Time
+< TIME
+> TEMPO
+
+@ gEasyChatGroupName_Misc
+< MISC.
+> DIVERSOS
+
+@ gEasyChatGroupName_Adjectives
+< ADJECTIVES
+> ADJETIVOS
+
+@ gEasyChatGroupName_Events
+< EVENTS
+> EVENTOS
+
+@ gEasyChatGroupName_Move1
+< MOVE 1
+> GOLPE 1
+
+@ gEasyChatGroupName_Move2
+< MOVE 2
+> GOLPE 2
+
+@ gEasyChatGroupName_TrendySaying
+< TRENDY SAYING
+> GÍRIAS
+
+@ gEasyChatGroupName_Pokemon2
+< POKéMON2
+> POKéMON2
+
+# --- Level-up window (labels end before the + at 56 dots), mail, record mixing, Lilycove ladies -------------
+@ gText_MaxHP
+< MAX. HP
+> PS MÁX.
+
+@ gText_Attack
+< ATTACK
+> ATAQUE
+
+@ gText_Defense
+< DEFENSE
+> DEFESA
+
+@ gText_Speed
+< SPEED
+> VELOCID.
+
+@ gText_SpAtk
+< SP. ATK
+> AT. ESP.
+
+@ gText_SpDef
+< SP. DEF
+> DEF. ESP.
+
+@ gText_FromSpace
+< From 
+> De 
+
+@ gText_MixingRecords
+< Mixing records…
+> Misturando registros…
+
+@ gText_RecordMixingComplete
+< Record mixing completed.\n
+< Thank you for waiting.
+> Mistura de registros concluída.\n
+> Agradecemos a espera.
+
+@ gText_CallCantBeMadeHere
+< A call can't be made from here.
+> Não é possível ligar daqui.
+
+@ gText_ContestLady_Handsome
+< HANDSOME
+> GALÃ
+
+@ gText_ContestLady_Vinny
+< VINNY
+> VINNY
+
+@ gText_ContestLady_Moreme
+< MOREME
+> ME AME
+
+@ gText_ContestLady_Ironhard
+< IRONHARD
+> DURÃO
+
+@ gText_ContestLady_Muscle
+< MUSCLE
+> MÚSCULO
+
+@ gText_ContestLady_Coolness
+< coolness
+> estilo
+
+@ gText_ContestLady_Beauty
+< beauty
+> beleza
+
+@ gText_ContestLady_Cuteness
+< cuteness
+> fofura
+
+@ gText_ContestLady_Smartness
+< smartness
+> esperteza
+
+@ gText_ContestLady_Toughness
+< toughness
+> dureza
+
+@ gText_QuizLady_Lady
+< Lady
+> Dama
+
+@ gText_FavorLady_Slippery
+< slippery
+> escorregadio
+
+@ gText_FavorLady_Roundish
+< roundish
+> arredondado
+
+@ gText_FavorLady_Whamish
+< wham-ish
+> bombástico
+
+@ gText_FavorLady_Shiny
+< shiny
+> brilhante
+
+@ gText_FavorLady_Sticky
+< sticky
+> pegajoso
+
+@ gText_FavorLady_Pointy
+< pointy
+> pontudo
+
+# --- Battle Factory screens (info line 156 dots, option lists 54 dots) -----------------------------------------
+@ gText_RentalPkmn2
+< RENTAL POKéMON
+> POKéMON ALUGADOS
+
+@ gText_SelectFirstPkmn
+< Select the first POKéMON.
+> Escolha o primeiro POKéMON.
+
+@ gText_SelectSecondPkmn
+< Select the second POKéMON.
+> Escolha o segundo POKéMON.
+
+@ gText_SelectThirdPkmn
+< Select the third POKéMON.
+> Escolha o terceiro POKéMON.
+
+@ gText_Rent
+< RENT
+> ALUGAR
+
+@ gText_Summary
+< SUMMARY
+> RESUMO
+
+@ gText_Others2
+< OTHERS
+> OUTROS
+
+@ gText_Deselect
+< DESELECT
+> DESMARCAR
+
+@ gText_TheseThreePkmnOkay
+< Are these three POKéMON OK?
+> Estes três POKéMON servem?
+
+@ gText_Yes2
+< YES
+> SIM
+
+@ gText_No2
+< NO
+> NÃO
+
+@ gText_CantSelectSamePkmn
+< Can't select same {PKMN}.
+> Não repita o mesmo {PKMN}.
+
+@ gText_PkmnSwap
+< POKéMON SWAP
+> TROCA POKéMON
+
+@ gText_SelectPkmnToSwap
+< Select POKéMON to swap.
+> Escolha o POKéMON a trocar.
+
+@ gText_SelectPkmnToAccept
+< Select POKéMON to accept.
+> Escolha o POKéMON a receber.
+
+@ gText_Swap
+< SWAP
+> TROCAR
+
+@ gText_Summary2
+< SUMMARY
+> RESUMO
+
+@ gText_Rechoose
+< RECHOOSE
+> REFAZER
+
+@ gText_QuitSwapping
+< Quit swapping?
+> Parar de trocar?
+
+@ gText_Yes3
+< YES
+> SIM
+
+@ gText_No3
+< NO
+> NÃO
+
+@ gText_PkmnForSwap
+< {PKMN} FOR SWAP
+> {PKMN} A TROCAR
+
+@ gText_Cancel3
+< CANCEL
+> CANCELAR
+
+@ gText_Swap2
+< SWAP
+> TROCAR
+
+@ gText_Accept
+< ACCEPT
+> ACEITAR
+
+@ gText_AcceptThisPkmn
+< Accept this POKéMON?
+> Aceitar este POKéMON?
+
+@ gText_SamePkmnInPartyAlready
+< Same {PKMN} in party already.
+> Já há este {PKMN} na equipe.
+
+# --- Wireless communication status (title 188, list 160) --------------------------------------------------------
+@ gText_WirelessCommStatus
+< Wireless Communication Status
+> Estado da Comunicação Sem Fio
+
+@ gText_PeopleTrading
+< People trading:
+> Pessoas trocando:
+
+@ gText_PeopleBattling
+< People battling:
+> Pessoas batalhando:
+
+@ gText_PeopleInUnionRoom
+< People in the UNION ROOM:
+> Pessoas na SALA DE UNIÃO:
+
+@ gText_PeopleCommunicating
+< People communicating:
+> Pessoas se comunicando:
+
+@ gText_F700Players
+< {DYNAMIC 0} players
+> {DYNAMIC 0} jogadores
+
+@ gText_F701Players
+< {DYNAMIC 1} players
+> {DYNAMIC 1} jogadores
+
+@ gText_F702Players
+< {DYNAMIC 2} players
+> {DYNAMIC 2} jogadores
+
+@ gText_F703Players
+< {DYNAMIC 3} players
+> {DYNAMIC 3} jogadores
+
+# --- WONDER CARDS, WONDER NEWS, MYSTERY GIFT (message box 220 dots; the boxes of the yes/no questions 160) ---
+@ gText_WonderCards
+< WONDER CARDS
+> CARTÕES MARAVILHA
+
+@ gText_WonderNews
+< WONDER NEWS
+> NOTÍCIAS MARAVILHA
+
+@ gText_WirelessCommunication
+< WIRELESS COMMUNICATION
+> COMUNICAÇÃO SEM FIO
+
+@ gText_Friend2
+< FRIEND
+> AMIGO
+
+@ gText_Exit3
+< EXIT
+> SAIR
+
+@ gText_Receive
+< RECEIVE
+> RECEBER
+
+@ gText_Send
+< SEND
+> ENVIAR
+
+@ gText_Toss
+< TOSS
+> EXCLUIR
+
+@ gText_VarietyOfEventsImportedWireless
+< A variety of events will be imported\n
+< over Wireless Communication.
+> Vários eventos serão importados\n
+> por COMUNICAÇÃO SEM FIO.
+
+@ gText_WonderCardsInPossession
+< Read the WONDER CARDS in your\n
+< possession.
+> Leia os CARTÕES MARAVILHA que\n
+> você possui.
+
+@ gText_ReadNewsThatArrived
+< Read the NEWS that arrived.
+> Leia as NOTÍCIAS que chegaram.
+
+@ gText_ReturnToTitle
+< Return to the title screen.
+> Voltar à tela de título.
+
+@ gText_DontHaveCardNewOneInput
+< You don't have a WONDER CARD,\n
+< so a new CARD will be input.
+> Você não tem um CARTÃO MARAVILHA.\n
+> Um novo CARTÃO será carregado.
+
+@ gText_DontHaveNewsNewOneInput
+< You don't have any WONDER NEWS,\n
+< so new NEWS will be input.
+> Você não tem NOTÍCIAS MARAVILHA.\n
+> Novas NOTÍCIAS serão carregadas.
+
+@ gText_WhereShouldCardBeAccessed
+< Where should the WONDER CARD\n
+< be accessed?
+> De onde o CARTÃO MARAVILHA\n
+> deve ser acessado?
+
+@ gText_WhereShouldNewsBeAccessed
+< Where should the WONDER NEWS\n
+< be accessed?
+> De onde as NOTÍCIAS MARAVILHA\n
+> devem ser acessadas?
+
+@ gText_CommunicationStandbyBButtonCancel
+< Communication standby…\n
+< B Button: Cancel
+> Aguardando comunicação…\n
+> Botão B: Cancelar
+
+@ gText_Communicating
+< Communicating…
+> Comunicando…
+
+@ gText_CommunicationCompleted
+< Communication completed.
+> Comunicação concluída.
+
+@ gText_CommunicationError
+< Communication error.
+> Erro de comunicação.
+
+@ gText_CommunicationCanceled
+< Communication has been canceled.
+> A comunicação foi cancelada.
+
+@ gText_ThrowAwayWonderCard
+< Throw away the WONDER CARD\n
+< and input a new CARD?
+> Excluir o CARTÃO MARAVILHA\n
+> e carregar um novo CARTÃO?
+
+@ gText_HaventReceivedCardsGift
+< You haven't received the CARD's gift\n
+< yet. Input a new CARD anyway?
+> Você ainda não recebeu o presente\n
+> do CARTÃO. Carregar outro assim mesmo?
+
+@ gText_WonderCardReceivedFrom
+< A WONDER CARD has been received\n
+< from {STR_VAR_1}.
+> Um CARTÃO MARAVILHA foi recebido\n
+> de {STR_VAR_1}.
+
+@ gText_WonderNewsReceivedFrom
+< A WONDER NEWS item has been\n
+< received from {STR_VAR_1}.
+> Uma NOTÍCIA MARAVILHA foi\n
+> recebida de {STR_VAR_1}.
+
+@ gText_WonderCardReceived
+< A new WONDER CARD has been\n
+< received.
+> Um novo CARTÃO MARAVILHA foi\n
+> recebido.
+
+@ gText_WonderNewsReceived
+< A new WONDER NEWS item has been\n
+< received.
+> Uma nova NOTÍCIA MARAVILHA foi\n
+> recebida.
+
+@ gText_NewStampReceived
+< A new STAMP has been received.
+> Um novo SELO foi recebido.
+
+@ gText_NewTrainerReceived
+< A new TRAINER has arrived.
+> Um novo TREINADOR chegou.
+
+@ gText_AlreadyHadCard
+< You already had that\n
+< WONDER CARD.
+> Você já tinha esse\n
+> CARTÃO MARAVILHA.
+
+@ gText_AlreadyHadNews
+< You already had that\n
+< WONDER NEWS item.
+> Você já tinha essa\n
+> NOTÍCIA MARAVILHA.
+
+@ gText_AlreadyHadStamp
+< You already had that\n
+< STAMP.
+> Você já tinha esse\n
+> SELO.
+
+@ gText_NoMoreRoomForStamps
+< There's no more room for adding\n
+< STAMPS.
+> Não há mais espaço para\n
+> adicionar SELOS.
+
+@ gText_RecordUploadedViaWireless
+< Your record has been uploaded via\n
+< WIRELESS COMMUNICATION.
+> Seu recorde foi enviado por\n
+> COMUNICAÇÃO SEM FIO.
+
+@ gText_CantAcceptCardFromTrainer
+< You can't accept a WONDER CARD\n
+< from this TRAINER.
+> Você não pode aceitar um\n
+> CARTÃO MARAVILHA deste TREINADOR.
+
+@ gText_CantAcceptNewsFromTrainer
+< You can't accept WONDER NEWS\n
+< from this TRAINER.
+> Você não pode aceitar uma\n
+> NOTÍCIA MARAVILHA deste TREINADOR.
+
+@ gText_NothingSentOver
+< Nothing was sent over…
+> Nada foi enviado…
+
+@ gText_WhatToDoWithCards
+< What would you like to do\n
+< with the WONDER CARDS?
+> O que fazer com os\n
+> CARTÕES MARAVILHA?
+
+@ gText_WhatToDoWithNews
+< What would you like to do\n
+< with the WONDER NEWS?
+> O que fazer com as\n
+> NOTÍCIAS MARAVILHA?
+
+@ gText_SendingWonderCard
+< Sending your WONDER CARD…
+> Enviando seu CARTÃO MARAVILHA…
+
+@ gText_SendingWonderNews
+< Sending your WONDER NEWS item…
+> Enviando sua NOTÍCIA MARAVILHA…
+
+@ gText_WonderCardSentTo
+< Your WONDER CARD has been sent\n
+< to {STR_VAR_1}.
+> Seu CARTÃO MARAVILHA foi enviado\n
+> para {STR_VAR_1}.
+
+@ gText_WonderNewsSentTo
+< Your WONDER NEWS item has been\n
+< sent to {STR_VAR_1}.
+> Sua NOTÍCIA MARAVILHA foi enviada\n
+> para {STR_VAR_1}.
+
+@ gText_StampSentTo
+< A STAMP has been sent to {STR_VAR_1}.
+> Um SELO foi enviado para {STR_VAR_1}.
+
+@ gText_GiftSentTo
+< A GIFT has been sent to {STR_VAR_1}.
+> Um PRESENTE foi enviado para {STR_VAR_1}.
+
+@ gText_OtherTrainerHasCard
+< The other TRAINER has the same\n
+< WONDER CARD already.
+> O outro TREINADOR já tem o\n
+> mesmo CARTÃO MARAVILHA.
+
+@ gText_OtherTrainerHasNews
+< The other TRAINER has the same\n
+< WONDER NEWS already.
+> O outro TREINADOR já tem a\n
+> mesma NOTÍCIA MARAVILHA.
+
+@ gText_OtherTrainerHasStamp
+< The other TRAINER has the same\n
+< STAMP already.
+> O outro TREINADOR já tem o\n
+> mesmo SELO.
+
+@ gText_OtherTrainerCanceled
+< The other TRAINER canceled\n
+< communication.
+> O outro TREINADOR cancelou\n
+> a comunicação.
+
+@ gText_CantSendGiftToTrainer
+< You can't send a MYSTERY GIFT to\n
+< this TRAINER.
+> Não é possível enviar um PRESENTE\n
+> MISTERIOSO para este TREINADOR.
+
+@ gText_IfThrowAwayCardEventWontHappen
+< If you throw away the CARD,\n
+< its event won't happen. Okay?
+> Excluir o CARTÃO cancela o\n
+> evento. Tudo bem?
+
+@ gText_OkayToDiscardNews
+< Is it okay to discard this\n
+< NEWS item?
+> Pode excluir esta\n
+> NOTÍCIA?
+
+@ gText_HaventReceivedGiftOkayToDiscard
+< You haven't received the\n
+< GIFT. Is it okay to discard?
+> Você ainda não recebeu o\n
+> PRESENTE. Pode excluir?
+
+@ gText_DataWillBeSaved
+< Data will be saved.\n
+< Please wait.
+> Os dados serão salvos.\n
+> Aguarde.
+
+@ gText_SaveCompletedPressA
+< Save completed.\n
+< Please press the A Button.
+> Salvamento concluído.\n
+> Pressione o Botão A.
+
+@ gText_WonderCardThrownAway
+< The WONDER CARD was thrown away.
+> O CARTÃO MARAVILHA foi excluído.
+
+@ gText_WonderNewsThrownAway
+< The WONDER NEWS was thrown away.
+> A NOTÍCIA MARAVILHA foi excluída.
+
+@ gText_MysteryGift
+< MYSTERY GIFT
+> PRESENTE MISTERIOSO
+
+@ gText_PickOKExit
+< {DPAD_UPDOWN}PICK {A_BUTTON}OK {B_BUTTON}EXIT
+> {DPAD_UPDOWN}ESC. {A_BUTTON}OK {B_BUTTON}SAIR
+
+@ gText_PickOKCancel
+< {DPAD_UPDOWN}PICK {A_BUTTON}OK {B_BUTTON}CANCEL
+> {DPAD_UPDOWN}ESC. {A_BUTTON}OK {B_BUTTON}CANC.
+
+# --- Link battle records (208 dots; the columns are fixed), slot machine, link standby -------------------------
+@ gText_PlayersBattleResults
+< {PLAYER}'s BATTLE RESULTS
+> RESULTADOS DE {PLAYER}
+
+@ gText_TotalRecordWLD
+< TOTAL RECORD W:{STR_VAR_1} L:{STR_VAR_2} D:{STR_VAR_3}
+> RECORDE TOTAL V:{STR_VAR_1} D:{STR_VAR_2} E:{STR_VAR_3}
+
+@ gText_WinLoseDraw
+< {CLEAR_TO 83}WIN{CLEAR_TO 128}LOSE{CLEAR_TO 176}DRAW
+> {CLEAR_TO 83}VIT.{CLEAR_TO 128}DER.{CLEAR_TO 176}EMP.
+
+@ gText_CommunicationStandby5
+< Communication standby…
+> Aguardando comunicação…
+
+@ gText_QuitTheGame
+< Quit the game?
+> Sair do jogo?
+
+@ gText_YouveGot9999Coins
+< You've got 9,999 COINS.
+> Você tem 9.999 MOEDAS.
+
+@ gText_YouveRunOutOfCoins
+< You've run out of COINS.\n
+< Game over!
+> Suas MOEDAS acabaram.\n
+> Fim de jogo!
+
+@ gText_YouDontHaveThreeCoins
+< You don't have three COINS.
+> Você não tem três MOEDAS.
+
+@ gText_ReelTimeHelp
+< REEL TIME\n
+< Here's your chance to take\n
+< aim and nail marks!\n
+< Reel Time continues for the\n
+< awarded number of spins.\n
+< It all ends on a Big Bonus.
+> TEMPO DOS ROLOS\n
+> Sua chance de mirar e\n
+> acertar os símbolos!\n
+> Dura o número de giros\n
+> concedidos e acaba num\n
+> Grande Bônus.
+
+@ gText_Exit4
+< EXIT
+> SAIR
+
+@ gText_TimeBoard
+< TIME BOARD
+> QUADRO DE TEMPOS
+
+@ gText_TimeCleared
+< TIME CLEARED 
+> TEMPO FINAL 
+
+@ gText_XMinYDotZSec
+< {STR_VAR_1} min. {STR_VAR_2}.{STR_VAR_3} sec.
+> {STR_VAR_1} min. {STR_VAR_2}.{STR_VAR_3} seg.
+
+@ gText_TrainerHill1F
+< 1F
+> AND. 1
+
+@ gText_TrainerHill2F
+< 2F
+> AND. 2
+
+@ gText_TrainerHill3F
+< 3F
+> AND. 3
+
+@ gText_TrainerHill4F
+< 4F
+> AND. 4
+
+# --- The move relearner (message box 176 dots, two lines; description windows 128) -------------------------
+@ gText_TeachWhichMoveToPkmn
+< Teach which move to {STR_VAR_1}?
+> Ensinar qual golpe\n
+> para {STR_VAR_1}?
+
+@ gText_MoveRelearnerTeachMoveConfirm
+< Teach {STR_VAR_2}?
+> Ensinar {STR_VAR_2}?
+
+@ gText_MoveRelearnerPkmnLearnedMove
+< {STR_VAR_1} learned\n
+< {STR_VAR_2}!
+> {STR_VAR_1} aprendeu\n
+> {STR_VAR_2}!
+
+@ gText_MoveRelearnerPkmnTryingToLearnMove
+< {STR_VAR_1} is trying to learn\n
+< {STR_VAR_2}.\p
+< But {STR_VAR_1} can't learn more\n
+< than four moves.\p
+< Delete an older move to make\n
+< room for {STR_VAR_2}?
+> {STR_VAR_1} quer aprender\n
+> {STR_VAR_2}.\p
+> Mas {STR_VAR_1} já conhece\n
+> quatro golpes.\p
+> Esquecer um golpe antigo\n
+> para aprender {STR_VAR_2}?
+
+@ gText_MoveRelearnerStopTryingToTeachMove
+< Stop trying to teach\n
+< {STR_VAR_2}?
+> Desistir de ensinar\n
+> {STR_VAR_2}?
+
+@ gText_MoveRelearnerAndPoof
+< {PAUSE 32}1, {PAUSE 15}2, and {PAUSE 15}… {PAUSE 15}… {PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}Poof!\p
+> {PAUSE 32}1, {PAUSE 15}2 e {PAUSE 15}… {PAUSE 15}… {PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}Puf!\p
+
+@ gText_MoveRelearnerPkmnForgotMoveAndLearnedNew
+< {STR_VAR_1} forgot {STR_VAR_3}.\p
+< And…\p
+< {STR_VAR_1} learned {STR_VAR_2}.
+> {STR_VAR_1} esqueceu\n
+> {STR_VAR_3}.\p
+> E…\p
+> {STR_VAR_1} aprendeu\n
+> {STR_VAR_2}.
+
+@ gText_MoveRelearnedPkmnDidNotLearnMove
+< {STR_VAR_1} did not learn the\n
+< move {STR_VAR_2}.
+> {STR_VAR_1} não aprendeu o\n
+> golpe {STR_VAR_2}.
+
+@ gText_MoveRelearnerGiveUp
+< Give up trying to teach a new\n
+< move to {STR_VAR_1}?
+> Desistir de ensinar um novo\n
+> golpe para {STR_VAR_1}?
+
+@ gText_MoveRelearnerWhichMoveToForget
+< Which move should be\n
+< forgotten?\p
+> Qual golpe deve ser\n
+> esquecido?\p
+
+@ gText_MoveRelearnerBattleMoves
+< BATTLE MOVES
+> GOLPES DE BATALHA
+
+@ gText_MoveRelearnerContestMovesTitle
+< CONTEST MOVES
+> GOLPES DE CONCURSO
+
+@ gText_MoveRelearnerType
+< TYPE/
+> TIPO/
+
+@ gText_MoveRelearnerPP
+< PP/
+> PP/
+
+@ gText_MoveRelearnerPower
+< POWER/
+> PODER/
+
+@ gText_MoveRelearnerAccuracy
+< ACCURACY/
+> PRECISÃO/
+
+@ gText_MoveRelearnerAppeal
+< APPEAL
+> APELO
+
+@ gText_MoveRelearnerJam
+< JAM
+> BLOQ.
+
+# --- Names (kept), clear save data, wall clock ------------------------------------------------------------------
+@ gText_Kira
+< KIRA
+> KIRA
+
+@ gText_Amy
+< AMY
+> AMY
+
+@ gText_John
+< JOHN
+> JOHN
+
+@ gText_Roy
+< ROY
+> ROY
+
+@ gText_Gabby
+< GABBY
+> GABBY
+
+@ gText_Anna
+< ANNA
+> ANNA
+
+@ gText_ClearAllSaveData
+< Clear all save data areas?
+> Apagar todos os dados salvos?
+
+@ gText_ClearingData
+< Clearing data…\n
+< Please wait.
+> Apagando dados…\n
+> Aguarde.
+
+@ gText_Cancel4
+< CANCEL
+> CANCELAR
+
+# --- Pokenav Match Call list: the title (class) is cleared to 69 dots and the name to 51, narrow font ------
+@ gText_MrStoneMatchCallDesc
+< DEVON PRES
+> PRES. DA DEVON
+
+@ gText_MrStoneMatchCallName
+< MR. STONE
+> SR. STONE
+
+@ gText_StevenMatchCallDesc
+< HARD AS ROCK
+> PEDRA DURA
+
+@ gText_StevenMatchCallName
+< STEVEN
+> STEVEN
+
+@ gText_MayBrendanMatchCallDesc
+< RAD NEIGHBOR
+> VIZINHO LEGAL
+
+@ gText_NormanMatchCallDesc
+< RELIABLE ONE
+> O CONFIÁVEL
+
+@ gText_MomMatchCallDesc
+< CALM & KIND
+> CALMA E GENTIL
+
+@ gText_WallyMatchCallDesc
+< {PKMN} LOVER
+> FÃ DE {PKMN}
+
+@ gText_NormanMatchCallName
+< DAD
+> PAI
+
+@ gText_MomMatchCallName
+< MOM
+> MÃE
+
+@ gText_ScottMatchCallDesc
+< ELUSIVE EYES
+> OLHOS ESQUIVOS
+
+@ gText_ScottMatchCallName
+< SCOTT
+> SCOTT
+
+@ gText_RoxanneMatchCallDesc
+< ROCKIN' WHIZ
+> ROCHA GENIAL
+
+@ gText_BrawlyMatchCallDesc
+< THE BIG HIT
+> O GRANDE GOLPE
+
+@ gText_WattsonMatchCallDesc
+< SWELL SHOCK
+> ELETRIZANTE
+
+@ gText_FlanneryMatchCallDesc
+< PASSION BURN
+> PAIXÃO ARDENTE
+
+@ gText_WinonaMatchCallDesc
+< SKY TAMER
+> SENHORA DO CÉU
+
+@ gText_TateLizaMatchCallDesc
+< MYSTIC DUO
+> DUPLA MÍSTICA
+
+@ gText_JuanMatchCallDesc
+< DANDY CHARM
+> ELEGANTE
+
+@ gText_EliteFourMatchCallDesc
+< ELITE FOUR
+> ELITE DOS 4
+
+@ gText_ChampionMatchCallDesc
+< CHAMPION
+> CAMPEÃO
+
+@ gText_ProfBirchMatchCallDesc
+< {PKMN} PROF.
+> PROF. {PKMN}
+
+@ gText_CommStandbyAwaitingOtherPlayer
+< Communication standby…\n
+< Awaiting another player to choose.
+> Aguardando comunicação…\n
+> Esperando outro jogador escolher.
+
+@ gText_BattleWasRefused
+< The battle was refused.{PAUSE 60}
+> A batalha foi recusada.{PAUSE 60}
+
+@ gText_RefusedBattle
+< Refused the battle.{PAUSE 60}
+> Você recusou a batalha.{PAUSE 60}
+
+# --- Unused weather names, Easy Chat footer, bag labels ------------------------------------------------------
+@ gText_NoWeather
+< NO WEATHER
+> SEM CLIMA
+
+@ gText_Sunny
+< SUNNY
+> ENSOLARADO
+
+@ gText_Sunny2
+< SUNNY2
+> ENSOLARADO2
+
+@ gText_Rain
+< RAIN
+> CHUVA
+
+@ gText_Snow
+< SNOW
+> NEVE
+
+@ gText_Lightning
+< LIGHTNING
+> RAIOS
+
+@ gText_Fog
+< FOG
+> NEBLINA
+
+@ gText_VolcanoAsh
+< VOLCANO ASH
+> CINZAS VULCÂNICAS
+
+@ gText_Sandstorm
+< SANDSTORM
+> TEMPESTADE DE AREIA
+
+@ gText_Fog2
+< FOG2
+> NEBLINA2
+
+@ gText_Seafloor
+< SEAFLOOR
+> FUNDO DO MAR
+
+@ gText_Cloudy
+< CLOUDY
+> NUBLADO
+
+@ gText_Sunny3
+< SUNNY3
+> ENSOLARADO3
+
+@ gText_HeavyRain
+< HEAVY RAIN
+> CHUVA FORTE
+
+@ gText_Seafloor2
+< SEAFLOOR2
+> FUNDO DO MAR2
+
+@ gText_DelAll
+< DEL. ALL
+> LIMPAR
+
+@ gText_Cancel5
+< CANCEL
+> CANCELAR
+
+@ gText_Ok2
+< OK
+> OK
+
+@ gText_Quiz
+< QUIZ
+> QUIZ
+
+@ gText_Answer
+< ANSWER
+> RESPOSTA
+
+@ gText_PokeBalls
+< POKé BALLS
+> POKé BOLAS
+
+@ gText_Berry
+< BERRY
+> FRUTA
+
+@ gText_Berries
+< BERRIES
+> FRUTAS

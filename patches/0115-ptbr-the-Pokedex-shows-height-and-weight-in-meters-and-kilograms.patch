@@ -1,0 +1,82 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 04:08:27 -0300
+Subject: [PATCH] ptbr: the Pokedex shows height and weight in meters and
+ kilograms
+
+The entry's height is stored in decimeters and its weight in hectograms; the
+English page converts them to feet, inches and pounds. With PORT_LANG_PTBR
+the page prints "1,7 m" and "6,9 kg" in the same columns. The unknown
+strings ("??'??"", "????.? lbs.") are the catalog's.
+---
+ src/pokedex.c | 43 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+
+diff --git a/src/pokedex.c b/src/pokedex.c
+index 49ab137bb..1ee286ef3 100644
+--- a/src/pokedex.c
++++ b/src/pokedex.c
+@@ -16,6 +16,7 @@
+ #include "pokedex.h"
+ #include "pokedex_area_screen.h"
+ #include "pokedex_cry_screen.h"
++#include "platform/language.h"
+ #include "scanline_effect.h"
+ #include "sound.h"
+ #include "sprite.h"
+@@ -4157,6 +4158,30 @@ static void PrintMonHeight(u16 height, u8 left, u8 top)
+     u32 inches, feet;
+     u8 i = 0;
+ 
++    if (PORT_LANG_PTBR)
++    {
++        // The height is in decimeters: 17 is "1,7 m".
++        buffer[i++] = EXT_CTRL_CODE_BEGIN;
++        buffer[i++] = EXT_CTRL_CODE_CLEAR_TO;
++        if (height / 100 == 0)
++        {
++            buffer[i++] = 18;
++        }
++        else
++        {
++            buffer[i++] = 12;
++            buffer[i++] = (height / 100) + CHAR_0;
++        }
++        buffer[i++] = ((height / 10) % 10) + CHAR_0;
++        buffer[i++] = CHAR_COMMA;
++        buffer[i++] = (height % 10) + CHAR_0;
++        buffer[i++] = CHAR_SPACE;
++        buffer[i++] = CHAR_m;
++        buffer[i++] = EOS;
++        PrintInfoScreenText(buffer, left, top);
++        return;
++    }
++
+     inches = (height * 10000) / 254;
+     if (inches % 10 >= 5)
+         inches += 10;
+@@ -4191,6 +4216,24 @@ static void PrintMonWeight(u16 weight, u8 left, u8 top)
+     u8 i;
+     u32 lbs = (weight * 100000) / 4536;
+ 
++    if (PORT_LANG_PTBR)
++    {
++        // The weight is in hectograms: 69 is "6,9 kg". Three digits before the
++        // comma, as many columns as the English lbs. value uses.
++        i = 0;
++        buffer[i++] = (weight / 1000) == 0 ? CHAR_SPACER : (weight / 1000) + CHAR_0;
++        buffer[i++] = (weight / 1000) == 0 && ((weight / 100) % 10) == 0 ? CHAR_SPACER : ((weight / 100) % 10) + CHAR_0;
++        buffer[i++] = ((weight / 10) % 10) + CHAR_0;
++        buffer[i++] = CHAR_COMMA;
++        buffer[i++] = (weight % 10) + CHAR_0;
++        buffer[i++] = CHAR_SPACE;
++        buffer[i++] = CHAR_k;
++        buffer[i++] = CHAR_g;
++        buffer[i++] = EOS;
++        PrintInfoScreenText(buffer, left, top);
++        return;
++    }
++
+     if (lbs % 10u >= 5)
+         lbs += 10;
+     i = 0;

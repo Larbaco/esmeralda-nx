@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 04:07:42 -0300
+Subject: [PATCH] ptbr: stat changes say the verb before the adverb
+
+A stat change buffers its adverb and then its verb ("sharply", "rose!"),
+English order. With PORT_LANG_PTBR the two strings are appended verb first,
+so the catalog can say "aumentou muito". The code that builds the buffers is
+unchanged; the predicate is 0 in the English build.
+---
+ src/battle_message.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/src/battle_message.c b/src/battle_message.c
+index 7c099b6e2..5cf6aeae7 100644
+--- a/src/battle_message.c
++++ b/src/battle_message.c
+@@ -2782,6 +2782,17 @@ static void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
+         {
+         case B_BUFF_STRING: // battle string
+             hword = T1_READ_16(&src[srcID + 1]);
++            if (PORT_LANG_PTBR
++             && (hword == STRINGID_STATSHARPLY || hword == STRINGID_STATHARSHLY)
++             && src[srcID + 3] == B_BUFF_STRING)
++            {
++                // Stat changes buffer the adverb and then the verb ("sharply",
++                // "rose!"). Portuguese says the verb first: "aumentou muito".
++                StringAppend(dst, gBattleStringsTable[T1_READ_16(&src[srcID + 4]) - BATTLESTRINGS_TABLE_START]);
++                StringAppend(dst, gBattleStringsTable[hword - BATTLESTRINGS_TABLE_START]);
++                srcID += 6;
++                break;
++            }
+             StringAppend(dst, gBattleStringsTable[hword - BATTLESTRINGS_TABLE_START]);
+             srcID += 3;
+             break;

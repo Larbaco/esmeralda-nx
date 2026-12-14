@@ -1,0 +1,1065 @@
+# Wave 2: the common scripts (event_scripts.s, field moves, berry trees, REPEL)
+# and the trainer speeches of ROUTES 102, 103 and 104 (data/text/trainers.inc).
+# Style: see glossary.md. Move names follow Bulbapedia's Brazilian Portuguese
+# until translations/wip/w3-moves.tr settles them (CORTAR, FORÇA, CACHOEIRA,
+# MERGULHO, SURFAR, PODER SECRETO, ROCK SMASH: see the report).
+
+# --- Common scripts ----------------------------------------------------------
+@ gText_PokemartSign
+< “Selected items for your convenience!”\n
+< POKéMON MART
+> “Tudo o que você precisa, à mão!”\n
+> POKé MART
+
+@ gText_PokemonCenterSign
+< “Rejuvenate your tired partners!”\n
+< POKéMON CENTER
+> “Revigore os seus parceiros cansados!”\n
+> CENTRO POKéMON
+
+@ gText_MomOrDadMightLikeThisProgram
+< {STR_VAR_1} might like this program.\n
+< … … … … … … … … … … … … … … … …\p
+< Better get going!
+> {STR_VAR_1} ia gostar deste programa.\n
+> … … … … … … … … … … … … … … … …\p
+> É melhor ir andando!
+
+@ gText_WhichFloorWouldYouLike
+< Welcome to LILYCOVE DEPARTMENT STORE.\p
+< Which floor would you like?
+> Boas-vindas à LOJA DE DEPARTAMENTOS\n
+> DE LILYCOVE.\p
+> Para qual andar você gostaria de ir?
+
+@ gText_SandstormIsVicious
+< The sandstorm is vicious.\n
+< It's impossible to keep going.
+> A tempestade de areia está violenta.\n
+> É impossível seguir em frente.
+
+@ gText_SelectWithoutRegisteredItem
+< An item in the BAG can be\n
+< registered to SELECT for easy use.
+> Um item da MOCHILA pode ser registrado\n
+> no SELECT para facilitar o uso.
+
+@ gText_PokemonTrainerSchoolEmail
+< There's an e-mail from POKéMON TRAINER\n
+< SCHOOL.\p
+< … … … … … …\p
+< A POKéMON may learn up to four moves.\p
+< A TRAINER's expertise is tested on the\n
+< move sets chosen for POKéMON.\p
+< … … … … … …
+> Há um e-mail da ESCOLA DE TREINADORES\n
+> POKéMON.\p
+> … … … … … …\p
+> Um POKéMON pode aprender até quatro\n
+> golpes.\p
+> A competência de um TREINADOR é posta\n
+> à prova pelos golpes que ele escolhe\l
+> para os POKéMON.\p
+> … … … … … …
+
+@ gText_PlayerHouseBootPC
+< {PLAYER} booted up the PC.
+> {PLAYER} ligou o PC.
+
+@ gText_PokeblockLinkCanceled
+< The link was canceled.
+> A conexão foi cancelada.
+
+@ gText_UnusedNicknameReceivedPokemon
+< Want to give a nickname to\n
+< the {STR_VAR_2} you received?
+> Quer dar um apelido a\n
+> {STR_VAR_2}, que você recebeu?
+
+@ gText_PlayerWhitedOut
+< {PLAYER} is out of usable\n
+< POKéMON!\p
+< {PLAYER} whited out!
+> {PLAYER} não tem mais POKéMON\n
+> em condições de lutar!\p
+> {PLAYER} desmaiou!
+
+@ gText_RegisteredTrainerinPokeNav
+< Registered {STR_VAR_1} {STR_VAR_2}\n
+< in the POKéNAV.
+> {STR_VAR_1} {STR_VAR_2}\n
+> agora está no POKéNAV.
+
+@ gText_ComeBackWithSecretPower
+< Do you know the TM SECRET POWER?\p
+< Our group, we love the TM SECRET\n
+< POWER.\p
+< One of our members will give it to you.\n
+< Come back and show me if you get it.\p
+< We'll accept you as a member and sell\n
+< you good stuff in secrecy.
+> Você conhece a MT PODER ARCANO?\p
+> O nosso grupo adora a MT PODER\n
+> ARCANO.\p
+> Um dos nossos membros vai entregá-la.\n
+> Volte para me mostrar quando tiver.\p
+> Aí aceitaremos você como membro e\n
+> venderemos coisas boas em segredo.
+
+@ gText_PokerusExplanation
+< Your POKéMON may be infected with\n
+< POKéRUS.\p
+< Little is known about the POKéRUS\n
+< except that they are microscopic life-\l
+< forms that attach to POKéMON.\p
+< While infected, POKéMON are said to\n
+< grow exceptionally well.
+> O seu POKéMON pode estar infectado\n
+> com POKéRUS.\p
+> Pouco se sabe sobre o POKéRUS, só\n
+> que são formas de vida microscópicas\l
+> que se prendem aos POKéMON.\p
+> Dizem que, infectados, os POKéMON\n
+> crescem excepcionalmente bem.
+
+@ gText_DoorOpenedFarAway
+< It sounded as if a door opened\n
+< somewhere far away.
+> Parece que uma porta se abriu em\n
+> algum lugar bem longe.
+
+@ gText_BigHoleInTheWall
+< There is a big hole in the wall.
+> Há um grande buraco na parede.
+
+@ gText_SorryWirelessClubAdjustments
+< I'm terribly sorry.\n
+< The POKéMON WIRELESS CLUB is\l
+< undergoing adjustments now.
+> Peço mil desculpas.\n
+> O CLUBE SEM FIO POKéMON está\l
+> passando por ajustes no momento.
+
+@ gText_UndergoingAdjustments
+< It appears to be undergoing\n
+< adjustments…
+> Parece estar passando por\n
+> ajustes…
+
+@ gText_SorryTradeCenterInspections
+< I'm terribly sorry. The TRADE CENTER\n
+< is undergoing inspections.
+> Peço mil desculpas. O CENTRO DE\n
+> TROCAS está passando por inspeções.
+
+@ gText_SorryRecordCornerPreparation
+< I'm terribly sorry. The RECORD CORNER\n
+< is under preparation.
+> Peço mil desculpas. O CANTO DOS\n
+> RECORDES está em preparação.
+
+@ gText_PlayerHandedOverTheItem
+< {PLAYER} handed over the\n
+< {STR_VAR_1}.
+> {PLAYER} entregou o item\n
+> {STR_VAR_1}.
+
+@ gText_ThankYouForAccessingMysteryGift
+< Thank you for accessing the\n
+< MYSTERY GIFT System.
+> Obrigado por acessar o sistema de\n
+> PRESENTE MISTERIOSO.
+
+@ gText_PlayerFoundOneTMHM
+< {PLAYER} found one {STR_VAR_1}\n
+< {STR_VAR_2}!
+> {PLAYER} encontrou uma {STR_VAR_1}:\n
+> {STR_VAR_2}!
+
+@ gText_Sudowoodo_Attacked
+< The weird tree doesn't like the\n
+< WAILMER PAIL!\p
+< The weird tree attacked!
+> A árvore esquisita não gostou do\n
+> REGADOR!\p
+> A árvore esquisita atacou!
+
+@ gText_LegendaryFlewAway
+< The {STR_VAR_1} flew away!
+> {STR_VAR_1} foi embora voando!
+
+# --- Field moves -------------------------------------------------------------
+@ Text_WantToCut
+< This tree looks like it can be\n
+< CUT down!\p
+< Would you like to CUT it?
+> Parece que dá para usar CORTAR\n
+> nesta árvore!\p
+> Quer usar CORTAR?
+
+@ Text_MonUsedFieldMove
+< {STR_VAR_1} used {STR_VAR_2}!
+> {STR_VAR_1} usou {STR_VAR_2}!
+
+@ Text_CantCut
+< This tree looks like it can be\n
+< CUT down!
+> Parece que dá para usar CORTAR\n
+> nesta árvore!
+
+@ Text_WantToSmash
+< This rock appears to be breakable.\n
+< Would you like to use ROCK SMASH?
+> Parece que dá para quebrar esta pedra.\n
+> Quer usar ESMAGA-PEDRA?
+
+@ Text_CantSmash
+< It's a rugged rock, but a POKéMON\n
+< may be able to smash it.
+> É uma pedra áspera, mas um POKéMON\n
+> talvez consiga quebrá-la.
+
+@ Text_WantToStrength
+< It's a big boulder, but a POKéMON\n
+< may be able to push it aside.\p
+< Would you like to use STRENGTH?
+> É uma rocha enorme, mas um POKéMON\n
+> talvez consiga empurrá-la.\p
+> Quer usar FORÇA?
+
+@ Text_MonUsedStrength
+< {STR_VAR_1} used STRENGTH!\p
+< {STR_VAR_1}'s STRENGTH made it\n
+< possible to move boulders around!
+> {STR_VAR_1} usou FORÇA!\p
+> A FORÇA de {STR_VAR_1} permite\n
+> mover as rochas!
+
+@ Text_CantStrength
+< It's a big boulder, but a POKéMON\n
+< may be able to push it aside.
+> É uma rocha enorme, mas um POKéMON\n
+> talvez consiga empurrá-la.
+
+@ Text_StrengthActivated
+< STRENGTH made it possible to move\n
+< boulders around.
+> FORÇA permite mover\n
+> as rochas.
+
+@ Text_CantWaterfall
+< A wall of water is crashing down with\n
+< a mighty roar.
+> Uma parede de água despenca com\n
+> um rugido poderoso.
+
+@ Text_WantToWaterfall
+< It's a large waterfall.\n
+< Would you like to use WATERFALL?
+> É uma grande cachoeira.\n
+> Quer usar CACHOEIRA?
+
+@ Text_MonUsedWaterfall
+< {STR_VAR_1} used WATERFALL.
+> {STR_VAR_1} usou CACHOEIRA.
+
+@ Text_CantDive
+< The sea is deep here. A POKéMON\n
+< may be able to go underwater.
+> O mar aqui é fundo. Um POKéMON\n
+> talvez consiga ir debaixo d'água.
+
+@ Text_WantToDive
+< The sea is deep here.\n
+< Would you like to use DIVE?
+> O mar aqui é fundo.\n
+> Quer usar MERGULHO?
+
+@ Text_MonUsedDive
+< {STR_VAR_1} used DIVE.
+> {STR_VAR_1} usou MERGULHO.
+
+@ Text_CantSurface
+< Light is filtering down from above.\n
+< A POKéMON may be able to surface.
+> A luz chega lá de cima.\n
+> Um POKéMON talvez consiga subir.
+
+@ Text_WantToSurface
+< Light is filtering down from above.\n
+< Would you like to use DIVE?
+> A luz chega lá de cima.\n
+> Quer usar MERGULHO?
+
+@ Text_FailSweetScent
+< Looks like there's nothing here…
+> Parece que não há nada aqui…
+
+# --- Berry trees -------------------------------------------------------------
+# {STR_VAR_1} in WantToPick, PickedTheBerry, PutAwayBerry and BerryPocketFull is
+# built in code from the berry's name and "BERRY"/"BERRIES" (GetBerryCountString),
+# in English order; the text below reads it as "FRUTA CHERI" / "FRUTAS CHERI".
+# GrowthStage2 to 4, WantToWater and WateredTheBerry get the bare name ("CHERI").
+@ BerryTree_Text_ItsSoftLoamySoil
+< It's soft, loamy soil.
+> É uma terra fofa e fértil.
+
+@ BerryTree_Text_WantToPlant
+< It's soft, loamy soil.\n
+< Want to plant a BERRY?
+> É uma terra fofa e fértil.\n
+> Quer plantar uma FRUTA?
+
+@ BerryTree_Text_PlantedOneBerry
+< {PLAYER} planted one {STR_VAR_1} in\n
+< the soft, loamy soil.
+> {PLAYER} plantou uma {STR_VAR_1}\n
+> na terra fofa e fértil.
+
+@ BerryTree_Text_BerryGrowthStage1
+< One {STR_VAR_1} was planted here.
+> Uma {STR_VAR_1} foi plantada aqui.
+
+@ BerryTree_Text_BerryGrowthStage2
+< {STR_VAR_1} has sprouted.
+> A FRUTA {STR_VAR_1} brotou.
+
+@ BerryTree_Text_BerryGrowthStage3
+< This {STR_VAR_1} plant is growing taller.
+> A planta da FRUTA {STR_VAR_1} está\n
+> crescendo.
+
+@ BerryTree_Text_BerryGrowthStage4
+< These {STR_VAR_1} flowers are blooming\n
+< {STR_VAR_2}.
+> As flores da FRUTA {STR_VAR_1} estão\n
+> desabrochando {STR_VAR_2}.
+
+@ BerryTree_Text_CareAdverbGreat
+< very beautifully
+> maravilhosamente
+
+@ BerryTree_Text_CareAdverbPoor
+< cutely
+> graciosamente
+
+@ BerryTree_Text_CareAdverbGood
+< prettily
+> lindamente
+
+@ BerryTree_Text_WantToPick
+< You found {STR_VAR_2} {STR_VAR_1}!\p
+< Do you want to pick the\n
+< {STR_VAR_1}?
+> Você achou {STR_VAR_2} {STR_VAR_1}!\p
+> Quer colher\n
+> {STR_VAR_1}?
+
+@ BerryTree_Text_PickedTheBerry
+< {PLAYER} picked the {STR_VAR_2} {STR_VAR_1}.
+> {PLAYER} colheu {STR_VAR_2} {STR_VAR_1}.
+
+@ BerryTree_Text_PutAwayBerry
+< {PLAYER} put away the {STR_VAR_1}\n
+< in the BAG's BERRIES POCKET.\p
+< The soil returned to its soft and\n
+< loamy state.
+> {PLAYER} guardou {STR_VAR_1}\n
+> no bolso FRUTAS da MOCHILA.\p
+> A terra voltou a ficar fofa e\n
+> fértil.
+
+@ BerryTree_Text_BerryPocketFull
+< The BAG's BERRIES POCKET is full.\p
+< The {STR_VAR_1} couldn't be taken.
+> O bolso FRUTAS da MOCHILA está cheio.\p
+> Não foi possível levar {STR_VAR_1}.
+
+@ BerryTree_Text_BerryLeftUnpicked
+< {PLAYER} left the {STR_VAR_1}\n
+< unpicked.
+> {PLAYER} deixou {STR_VAR_1}\n
+> sem colher.
+
+@ BerryTree_Text_WantToWater
+< Want to water the {STR_VAR_1} with the\n
+< WAILMER PAIL?
+> Quer regar a FRUTA {STR_VAR_1} com o\n
+> REGADOR?
+
+@ BerryTree_Text_WateredTheBerry
+< {PLAYER} watered the {STR_VAR_1}.
+> {PLAYER} regou a FRUTA {STR_VAR_1}.
+
+@ BerryTree_Text_PlantIsDelighted
+< The plant seems to be delighted.
+> A planta parece muito contente.
+
+# --- REPEL -------------------------------------------------------------------
+@ Text_RepelWoreOff
+< REPEL's effect wore off…
+> O efeito do REPELENTE acabou…
+
+# --- Trainers of ROUTE 102 ---------------------------------------------------
+@ Route102_Text_CalvinIntro
+< If you have POKéMON with you, then\n
+< you're an official POKéMON TRAINER!\l
+< You can't say no to my challenge!
+> Se você tem POKéMON, então é\n
+> TREINADOR POKéMON oficial!\l
+> Não pode recusar o meu desafio!
+
+@ Route102_Text_CalvinDefeated
+< Arrgh, I lost…\n
+< I should have trained mine more…
+> Argh, perdi…\n
+> Eu devia ter treinado mais os meus…
+
+@ Route102_Text_CalvinPostBattle
+< Listen, you. If you're strong,\n
+< you should have told me before!
+> Escute aqui. Se você era forte,\n
+> devia ter me avisado antes!
+
+@ Route102_Text_CalvinRegister
+< I've been working hard at this since\n
+< I saw you before.\p
+< I'd like to battle you again, so can\n
+< you register me in your POKéNAV?
+> Desde a última vez que vi você,\n
+> venho me esforçando muito.\p
+> Quero lutar com você de novo. Pode\n
+> me registrar no seu POKéNAV?
+
+@ Route102_Text_CalvinRegisterShort
+< I'd like to battle you again, so can\n
+< you register me in your POKéNAV?
+> Quero lutar com você de novo. Pode\n
+> me registrar no seu POKéNAV?
+
+@ Route102_Text_CalvinRematchIntro
+< Ever since I lost to you, I desperately\n
+< trained my POKéMON.\l
+< You can't say no to my challenge!
+> Desde que perdi para você, treinei\n
+> os meus POKéMON feito louco.\l
+> Não pode recusar o meu desafio!
+
+@ Route102_Text_CalvinRematchDefeated
+< Arrgh, I lost…\n
+< Is my training method not right?
+> Argh, perdi…\n
+> Será que o meu treino está errado?
+
+@ Route102_Text_CalvinRematchPostBattle
+< If you're going to get stronger,\n
+< I'll get stronger, too.
+> Se você vai ficar mais forte,\n
+> eu também vou.
+
+@ Route102_Text_AllenIntro
+< Did you just become a TRAINER?\n
+< We're both beginners!
+> Você acabou de virar TREINADOR?\n
+> Nós dois somos iniciantes!
+
+@ Route102_Text_AllenDefeated
+< I called you because I thought\n
+< I could beat you…
+> Eu chamei você porque achei\n
+> que conseguiria vencer…
+
+@ Route102_Text_AllenPostBattle
+< I haven't won once yet…\n
+< I wish I would win soon…
+> Ainda não ganhei nenhuma vez…\n
+> Queria ganhar logo…
+
+@ Route102_Text_RickIntro
+< Hahah! Our eyes met!\n
+< I'll take you on with my BUG POKéMON!
+> Haha! Os nossos olhos se cruzaram!\n
+> Vou enfrentar você com os meus\l
+> POKéMON INSETO!
+
+@ Route102_Text_RickDefeated
+< Ow! Down and out!
+> Ai! Fui nocauteado!
+
+@ Route102_Text_RickPostBattle
+< If you lock eyes with a TRAINER,\n
+< you have to challenge! It's a rule!
+> Se cruzar o olhar com um TREINADOR,\n
+> tem que desafiar! É a regra!
+
+@ Route102_Text_TianaIntro
+< I'm going to keep winning and aim\n
+< to be the best TRAINER.\p
+< Help me further my career!
+> Vou continuar vencendo até ser\n
+> a melhor TREINADORA.\p
+> Me ajude a subir na carreira!
+
+@ Route102_Text_TianaDefeated
+< I ended up furthering your career…
+> Acabei ajudando você a subir\n
+> na carreira…
+
+@ Route102_Text_TianaPostBattle
+< To keep winning my way up, I see that\n
+< I have to catch more POKéMON.
+> Para continuar subindo vencendo,\n
+> vejo que preciso capturar mais POKéMON.
+
+# --- Trainers of ROUTE 103 ---------------------------------------------------
+@ Route103_Text_DaisyIntro
+< Did you feel the tug of our\n
+< soul-soothing fragrance?
+> Sentiu a atração da nossa fragrância\n
+> que acalma a alma?
+
+@ Route103_Text_DaisyDefeated
+< You weren't led astray by our aroma…
+> O nosso aroma não desviou você\n
+> do caminho…
+
+@ Route103_Text_DaisyPostBattle
+< Aromatherapy is a form of mental\n
+< healing that works with fragrances.
+> A aromaterapia é uma forma de cura\n
+> mental que trabalha com fragrâncias.
+
+@ Route103_Text_AmyIntro
+< AMY: I'm AMY.\n
+< And this is my little sister LIV.\l
+< We battle together!
+> AMY: Eu sou a AMY.\n
+> E esta é a minha irmãzinha, LIV.\l
+> Nós lutamos juntas!
+
+@ Route103_Text_AmyDefeated
+< AMY: Uh-oh, we lost.
+> AMY: Ih, perdemos.
+
+@ Route103_Text_AmyPostBattle
+< AMY: You have to think about all\n
+< kinds of things when you're battling\l
+< against two TRAINERS.
+> AMY: Você tem que pensar em várias\n
+> coisas quando luta contra dois\l
+> TREINADORES.
+
+@ Route103_Text_AmyNotEnoughPokemon
+< AMY: Uh-oh, you have only one\n
+< POKéMON with you.\l
+< You can't battle us like that.
+> AMY: Ih, você só tem um POKéMON\n
+> com você.\l
+> Assim não dá para lutar com a gente.
+
+@ Route103_Text_LivIntro
+< LIV: We battle together as one\n
+< team.
+> LIV: Nós lutamos juntas, como\n
+> uma equipe só.
+
+@ Route103_Text_LivDefeated
+< LIV: Oh, we lost, big sister…
+> LIV: Ah, perdemos, maninha…
+
+@ Route103_Text_LivPostBattle
+< LIV: We work perfectly together,\n
+< me and my big sister…\p
+< But we still lost…
+> LIV: Nós duas nos damos muito bem,\n
+> eu e a minha irmã mais velha…\p
+> Mas mesmo assim perdemos…
+
+@ Route103_Text_AmyLivRegister
+< LIV: Really, we're a lot better…\n
+< It's true! We'll show you next time!
+> LIV: Sério, somos muito melhores…\n
+> É verdade! Da próxima vez, você vai ver!
+
+@ Route103_Text_LivNotEnoughPokemon
+< LIV: If you want to battle us,\n
+< you have to have two POKéMON!\l
+< It's not fair if you don't!
+> LIV: Se quer lutar com a gente,\n
+> precisa ter dois POKéMON!\l
+> Senão não é justo!
+
+@ Route103_Text_AmyRematchIntro
+< AMY: I'm AMY.\n
+< And this is my little sister LIV.\l
+< We battle together!
+> AMY: Eu sou a AMY.\n
+> E esta é a minha irmãzinha, LIV.\l
+> Nós lutamos juntas!
+
+@ Route103_Text_AmyRematchDefeated
+< AMY: Aww, boo!\n
+< We couldn't win again…
+> AMY: Aaah, que droga!\n
+> Não conseguimos vencer de novo…
+
+@ Route103_Text_AmyRematchPostBattle
+< AMY: You have to think about all\n
+< kinds of things when you're battling\l
+< against two TRAINERS.
+> AMY: Você tem que pensar em várias\n
+> coisas quando luta contra dois\l
+> TREINADORES.
+
+@ Route103_Text_AmyRematchNotEnoughPokemon
+< AMY: Uh-oh, you have only one\n
+< POKéMON with you.\l
+< You can't battle us like that.
+> AMY: Ih, você só tem um POKéMON\n
+> com você.\l
+> Assim não dá para lutar com a gente.
+
+@ Route103_Text_LivRematchIntro
+< LIV: We battle together as one\n
+< team.
+> LIV: Nós lutamos juntas, como\n
+> uma equipe só.
+
+@ Route103_Text_LivRematchDefeated
+< LIV: Awww, we lost again…\n
+< Big sister…
+> LIV: Aaah, perdemos de novo…\n
+> Maninha…
+
+@ Route103_Text_LivRematchPostBattle
+< LIV: We work perfectly together,\n
+< me and my big sister…\p
+< But why did we lose again?
+> LIV: Nós duas nos damos muito bem,\n
+> eu e a minha irmã mais velha…\p
+> Mas por que perdemos de novo?
+
+@ Route103_Text_LivRematchNotEnoughPokemon
+< LIV: If you want to battle us, you\n
+< have to have two POKéMON!\l
+< It's not fair if you don't!
+> LIV: Se quer lutar com a gente,\n
+> precisa ter dois POKéMON!\l
+> Senão não é justo!
+
+@ Route103_Text_AndrewIntro
+< Gah! My fishing line's all snarled up!\n
+< I'm getting frustrated and mean!\l
+< That's it! Battle me!
+> Argh! A minha linha de pesca embolou!\n
+> Estou ficando irritado e mal-humorado!\l
+> Pronto! Lute comigo!
+
+@ Route103_Text_AndrewDefeated
+< Gah! Lost it!\n
+< I'm even more annoyed now!
+> Argh! Perdi!\n
+> Agora estou ainda mais irritado!
+
+@ Route103_Text_AndrewPostBattle
+< Gah, I'm still boiling mad…\n
+< Grrrrr…
+> Argh, ainda estou fervendo de raiva…\n
+> Grrrrr…
+
+@ Route103_Text_MiguelIntro
+< My POKéMON is delightfully adorable!\n
+< Don't be shy--I'll show you!
+> O meu POKéMON é uma graça de fofo!\n
+> Não fique com vergonha, eu mostro!
+
+@ Route103_Text_MiguelDefeated
+< Oh, my gosh!\n
+< My darling POKéMON!
+> Ai, meu Deus!\n
+> O meu POKéMON queridinho!
+
+@ Route103_Text_MiguelPostBattle
+< My delightful POKéMON looks darling\n
+< even when it's fainted!
+> O meu POKéMON lindinho continua\n
+> uma gracinha mesmo desmaiado!
+
+@ Route103_Text_MiguelRegister
+< I'll get you to come out and look in\n
+< on my delightful POKéMON again!
+> Ainda vou fazer você vir ver o meu\n
+> POKéMON lindinho de novo!
+
+@ Route103_Text_MiguelRematchIntro
+< Hi, you! My delightfully adorable\n
+< POKéMON has become more darling!
+> Oi, você! O meu POKéMON fofo de dar\n
+> gosto ficou ainda mais lindinho!
+
+@ Route103_Text_MiguelRematchDefeated
+< Oh!\n
+< My darling POKéMON!
+> Ai!\n
+> O meu POKéMON queridinho!
+
+@ Route103_Text_MiguelRematchPostBattle
+< The more I spend time with it,\n
+< the more adorable my POKéMON becomes.
+> Quanto mais tempo passo com ele,\n
+> mais adorável o meu POKéMON fica.
+
+@ Route103_Text_PeteIntro
+< This sort of distance…\n
+< You should just swim it!
+> Uma distância dessas…\n
+> Dá para ir nadando!
+
+@ Route103_Text_PeteDefeated
+< Oh, that's good going!
+> Ah, mandou bem!
+
+@ Route103_Text_PetePostBattle
+< Oh, I understand where you're coming\n
+< from now.\p
+< If I had a POKéMON that trusty,\n
+< I'd want to SURF on it, too!
+> Ah, agora entendo o seu lado.\p
+> Se eu tivesse um POKéMON tão confiável,\n
+> também ia querer SURFAR nele!
+
+@ Route103_Text_IsabelleIntro
+< Watch where you're going!\n
+< We're going to crash!
+> Olhe por onde anda!\n
+> A gente vai bater!
+
+@ Route103_Text_IsabelleDefeated
+< Groan…
+> Ai, ai…
+
+@ Route103_Text_IsabellePostBattle
+< I'm a poor swimmer so I was practicing…\n
+< Sorry for almost crashing into you.
+> Eu nado mal, então estava treinando…\n
+> Desculpe por quase bater em você.
+
+@ Route103_Text_RhettIntro
+< Whoa!\n
+< How'd you get into a space this small?
+> Opa!\n
+> Como entrou num lugar tão apertado?
+
+@ Route103_Text_RhettDefeated
+< Whoa!\n
+< The kid can rock!
+> Opa!\n
+> Essa criança arrasa!
+
+@ Route103_Text_RhettPostBattle
+< Do you like cramped quarters\n
+< like this?
+> Você gosta de lugares apertados\n
+> como este?
+
+@ Route103_Text_MarcosIntro
+< Did my guitar's wailing draw you in?
+> Foi o lamento da minha guitarra que\n
+> atraiu você?
+
+@ Route103_Text_MarcosDefeated
+< My one-man show is ruined…
+> O meu show solo foi arruinado…
+
+@ Route103_Text_MarcosPostBattle
+< I was playing my guitar where few\n
+< people were around, but a lot of fans\l
+< have gathered.\p
+< Heh, maybe I should turn pro.
+> Eu tocava a minha guitarra onde quase\n
+> não tinha ninguém, mas muitos fãs\l
+> se juntaram.\p
+> Hehe, talvez eu deva virar profissional.
+
+# --- Trainers of ROUTE 104 ---------------------------------------------------
+@ Route104_Text_GinaIntro
+< GINA: Okay, let's battle with our\n
+< POKéMON!
+> GINA: Certo, vamos batalhar com os\n
+> nossos POKéMON!
+
+@ Route104_Text_GinaDefeat
+< GINA: Losing upsets me!
+> GINA: Perder me deixa chateada!
+
+@ Route104_Text_GinaPostBattle
+< GINA: You are strong!\n
+< We have to train lots more!
+> GINA: Você é forte!\n
+> Temos que treinar muito mais!
+
+@ Route104_Text_GinaNotEnoughMons
+< GINA: Oh? Only one POKéMON?\n
+< Then, we don't battle with you.\p
+< If there's only one POKéMON, it will\n
+< be lonesome. That's not nice.
+> GINA: Hã? Só um POKéMON?\n
+> Então não lutamos com você.\p
+> Se for só um POKéMON, ele vai se\n
+> sentir sozinho. Isso não é legal.
+
+@ Route104_Text_MiaIntro
+< MIA: We are twins, so we battle\n
+< POKéMON together.
+> MIA: Somos gêmeas, então lutamos\n
+> juntas com os POKéMON.
+
+@ Route104_Text_MiaDefeat
+< MIA: We battled together, but we\n
+< both lost…
+> MIA: Lutamos juntas, mas nós duas\n
+> perdemos…
+
+@ Route104_Text_MiaPostBattle
+< MIA: We will train our POKéMON more\n
+< and be strong like you.
+> MIA: Vamos treinar mais os nossos\n
+> POKéMON e ficar fortes como você.
+
+@ Route104_Text_MiaNotEnoughMons
+< MIA: You want to battle with us?\p
+< It's a big no-no if you don't have two\n
+< POKéMON with you.\l
+< We're too strong for you!
+> MIA: Quer lutar com a gente?\p
+> Nem pensar, se você não tiver dois\n
+> POKéMON com você.\l
+> Somos fortes demais para você!
+
+@ Route104_Text_IvanIntro
+< Why keep it a secret?\n
+< I'm the WATER POKéMON expert!\p
+< Huh?\n
+< You don't know me?
+> Para que fazer segredo?\n
+> Eu sou o especialista em POKéMON ÁGUA!\p
+> Hã?\n
+> Você não me conhece?
+
+@ Route104_Text_IvanDefeat
+< I thought I wasn't too bad, if I may\n
+< say so, but I guess not… Bleah…
+> Achei que eu não era tão ruim, se me\n
+> permite dizer, mas acho que não… Blé…
+
+@ Route104_Text_IvanPostBattle
+< I got too into fishing.\n
+< I forgot I had to raise my POKéMON…
+> Me empolguei demais com a pesca.\n
+> Esqueci de treinar os meus POKéMON…
+
+@ Route104_Text_BillyIntro
+< Leaving footprints in the sand is\n
+< so fun!
+> Deixar pegadas na areia é\n
+> muito divertido!
+
+@ Route104_Text_BillyDefeat
+< Waah! I got sand in my runners!\n
+< They're all gritty!
+> Buáá! Entrou areia no meu tênis!\n
+> Está tudo arranhando!
+
+@ Route104_Text_BillyPostBattle
+< I want to leave my footprints in\n
+< the sand everywhere, but they\l
+< disappear quickly…
+> Quero deixar pegadas na areia\n
+> por todo lado, mas elas somem\l
+> rapidinho…
+
+@ Route104_Text_HaleyIntro
+< Should I…\n
+< Or shouldn't I?\p
+< Okay, sure, I will battle!
+> Será que eu devo…\n
+> Ou será que não?\p
+> Tá bom, certo, eu vou batalhar!
+
+@ Route104_Text_HaleyDefeat
+< I shouldn't have battled…
+> Eu não devia ter batalhado…
+
+@ Route104_Text_HaleyPostBattle
+< If you're faced with a decision and\n
+< you let someone else choose for you,\l
+< you will regret it, however things\l
+< turn out.
+> Diante de uma decisão, se você deixa\n
+> outra pessoa escolher por você,\l
+> vai se arrepender, seja qual for\l
+> o resultado.
+
+@ Route104_Text_HaleyRegister1
+< You're strong, but should I register\n
+< you in my POKéNAV?\l
+< Maybe I shouldn't…\p
+< Okay, sure, I will register you!
+> Você é forte, mas será que devo\n
+> registrar você no meu POKéNAV?\l
+> Talvez não…\p
+> Tá bom, certo, vou registrar você!
+
+@ Route104_Text_HaleyRegister2
+< You're strong, but should I register\n
+< you in my POKéNAV?\l
+< Maybe I shouldn't…\p
+< Okay, sure, I will register you!
+> Você é forte, mas será que devo\n
+> registrar você no meu POKéNAV?\l
+> Talvez não…\p
+> Tá bom, certo, vou registrar você!
+
+@ Route104_Text_HaleyRematchIntro
+< Come on, battle with me!
+> Vamos, batalhe comigo!
+
+@ Route104_Text_HaleyRematchDefeat
+< Ohh…\n
+< I thought I could win…
+> Ohh…\n
+> Achei que eu podia vencer…
+
+@ Route104_Text_HaleyPostRematch
+< I made the decision to battle, so\n
+< I can accept this loss with grace.\p
+< I am still upset about losing!
+> Eu tomei a decisão de batalhar, então\n
+> aceito esta derrota com elegância.\p
+> Mas ainda estou chateada por perder!
+
+@ Route104_Text_WinstonIntro
+< Oh, sure, I'll accept your challenge.\n
+< I have a lot of money.
+> Ah, claro, aceito o seu desafio.\n
+> Eu tenho muito dinheiro.
+
+@ Route104_Text_WinstonDefeat
+< Why couldn't I win?
+> Por que eu não consegui vencer?
+
+@ Route104_Text_WinstonPostBattle
+< There are some things money can't buy.\n
+< That's POKéMON…
+> Há coisas que o dinheiro não compra.\n
+> Uma delas é POKéMON…
+
+@ Route104_Text_WinstonRegister1
+< Hm?\n
+< Ah, you've obtained a POKéNAV.\p
+< I will gladly register you.\n
+< After all, I have plenty of money.
+> Hum?\n
+> Ah, você tem um POKéNAV.\p
+> Vou registrar você com prazer.\n
+> Afinal, eu tenho dinheiro de sobra.
+
+@ Route104_Text_WinstonRegister2
+< Hm?\n
+< Ah, you've obtained a POKéNAV.\p
+< I will gladly register you.\n
+< After all, I have plenty of money.
+> Hum?\n
+> Ah, você tem um POKéNAV.\p
+> Vou registrar você com prazer.\n
+> Afinal, eu tenho dinheiro de sobra.
+
+@ Route104_Text_WinstonRematchIntro
+< After I lost to you, I learned a bunch\n
+< of things about POKéMON.
+> Depois que perdi para você, aprendi\n
+> um monte de coisas sobre POKéMON.
+
+@ Route104_Text_WinstonRematchDefeat
+< I lost again?\n
+< Why couldn't I win?
+> Perdi de novo?\n
+> Por que eu não consegui vencer?
+
+@ Route104_Text_WinstonPostRematch
+< I'm fabulously wealthy, but I can't\n
+< seem to win at POKéMON…\p
+< It's so deep, the world of POKéMON…
+> Sou podre de rico, mas parece que\n
+> não consigo vencer com POKéMON…\p
+> Como é profundo o mundo dos POKéMON…
+
+@ Route104_Text_CindyIntro
+< We must have been fated to meet.\n
+< May I ask you for a battle?
+> O destino deve ter nos unido.\n
+> Posso lhe pedir uma batalha?
+
+@ Route104_Text_CindyDefeat
+< Oh, my!
+> Ah, céus!
+
+@ Route104_Text_CindyPostBattle
+< “Hello” is the beginning of “good-bye.”\n
+< I hope we meet again.
+> Todo “olá” é o começo de um “adeus”.\n
+> Espero que nos vejamos de novo.
+
+@ Route104_Text_CindyRegister1
+< Hello, we meet again.\p
+< We seem to be drawn together. Let's\n
+< register each other in our POKéNAVS.
+> Olá, nos encontramos de novo.\p
+> Parece que algo nos aproxima. Vamos\n
+> nos registrar nos nossos POKéNAVS.
+
+@ Route104_Text_CindyRegister2
+< We should commemorate how we seem\n
+< to be drawn to each other.\p
+< Let's register each other in our\n
+< POKéNAVS.
+> Devíamos celebrar essa força que\n
+> parece nos aproximar.\p
+> Vamos nos registrar nos nossos\n
+> POKéNAVS.
+
+@ Route104_Text_CindyRematchIntro
+< Hello, we meet again.\n
+< May I ask you for a battle?
+> Olá, nos encontramos de novo.\n
+> Posso lhe pedir uma batalha?
+
+@ Route104_Text_CindyRematchDefeat
+< Oh, my…\n
+< I did the best that I could…
+> Ah, céus…\n
+> Eu fiz o melhor que pude…
+
+@ Route104_Text_CindyPostRematch
+< “Hello” is the beginning of “good-bye.”\n
+< I hope we meet again.
+> Todo “olá” é o começo de um “adeus”.\n
+> Espero que nos vejamos de novo.
+
+@ Route104_Text_DarianIntro
+< I fished up a tough-looking POKéMON!\p
+< It has this magical quality to it!\n
+< It surely looks tough, yes it does!
+> Pesquei um POKéMON com cara de forte!\p
+> Ele tem um quê de mágico!\n
+> Parece forte mesmo, ah, se parece!
+
+@ Route104_Text_DarianDefeat
+< What the…
+> Mas o quê…
+
+@ Route104_Text_DarianPostBattle
+< Hey, MAGIKARP, you sure don't live up\n
+< to your name, do you?
+> Ei, MAGIKARP, você não faz jus ao\n
+> seu nome, não é?

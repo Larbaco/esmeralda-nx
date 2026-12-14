@@ -1,0 +1,83 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 04:07:34 -0300
+Subject: [PATCH] ptbr: a foreign POKemon's adjective follows its name
+
+HANDLE_NICKNAME_STRING_CASE and B_BUFF_MON_NICK_WITH_PREFIX copy "Wild " or
+"Foe " in front of the nickname. Portuguese puts the adjective after the
+noun ("ZIGZAGOON selvagem usou INVESTIDA!"), so with PORT_LANG_PTBR the same
+string is appended after the nickname; the catalog writes it with its leading
+space. The English build's code is unchanged (the predicate is 0).
+---
+ src/battle_message.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
+
+diff --git a/src/battle_message.c b/src/battle_message.c
+index c89dd7bde..7c099b6e2 100644
+--- a/src/battle_message.c
++++ b/src/battle_message.c
+@@ -28,6 +28,7 @@
+ #include "constants/trainers.h"
+ #include "constants/trainer_hill.h"
+ #include "constants/weather.h"
++#include "platform/language.h"
+ 
+ struct BattleWindowText
+ {
+@@ -2283,6 +2284,9 @@ static const u8 *TryGetStatusString(u8 *src)
+     return NULL;
+ }
+ 
++// A foreign POKéMON's name carries "Wild " or "Foe " in front in English. The
++// Portuguese build puts the same adjective after the name ("ZIGZAGOON
++// selvagem"), so the catalog's `sText_WildPkmnPrefix` is the suffix there.
+ #define HANDLE_NICKNAME_STRING_CASE(battler, monIndex)                \
+     if (GetBattlerSide(battler) != B_SIDE_PLAYER)                     \
+     {                                                                   \
+@@ -2290,7 +2294,7 @@ static const u8 *TryGetStatusString(u8 *src)
+             toCpy = sText_FoePkmnPrefix;                                \
+         else                                                            \
+             toCpy = sText_WildPkmnPrefix;                               \
+-        while (*toCpy != EOS)                                           \
++        while (!PORT_LANG_PTBR && *toCpy != EOS)                        \
+         {                                                               \
+             dst[dstID] = *toCpy;                                        \
+             dstID++;                                                    \
+@@ -2303,6 +2307,8 @@ static const u8 *TryGetStatusString(u8 *src)
+         GetMonData(&gPlayerParty[monIndex], MON_DATA_NICKNAME, text);   \
+     }                                                                   \
+     StringGet_Nickname(text);                                           \
++    if (PORT_LANG_PTBR && GetBattlerSide(battler) != B_SIDE_PLAYER)     \
++        StringAppend(text, toCpy);                                      \
+     toCpy = text;
+ 
+ // Ensure the defined length for an item name can contain the full defined length of a berry name.
+@@ -2767,6 +2773,7 @@ static void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
+     u32 value = 0;
+     u8 nickname[POKEMON_NAME_LENGTH + 1];
+     u16 hword;
++    const u8 *affix = NULL;
+ 
+     *dst = EOS;
+     while (src[srcID] != B_BUFF_EOS)
+@@ -2810,14 +2817,18 @@ static void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
+             else
+             {
+                 if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+-                    StringAppend(dst, sText_FoePkmnPrefix);
++                    affix = sText_FoePkmnPrefix;
+                 else
+-                    StringAppend(dst, sText_WildPkmnPrefix);
++                    affix = sText_WildPkmnPrefix;
++                if (!PORT_LANG_PTBR)
++                    StringAppend(dst, affix);
+ 
+                 GetMonData(&gEnemyParty[src[srcID + 2]], MON_DATA_NICKNAME, nickname);
+             }
+             StringGet_Nickname(nickname);
+             StringAppend(dst, nickname);
++            if (PORT_LANG_PTBR && GetBattlerSide(src[srcID + 1]) != B_SIDE_PLAYER)
++                StringAppend(dst, affix); // "ZIGZAGOON selvagem", not "Wild ZIGZAGOON"
+             srcID += 3;
+             break;
+         case B_BUFF_STAT: // stats

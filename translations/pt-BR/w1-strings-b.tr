@@ -1,0 +1,2575 @@
+# Wave 1: the rest of src/strings.c (labels and messages of later screens). Written by a worker, checked by the lead.
+# Part B of src/strings.c: PC and item-storage menus, contest and Battle Frontier labels,
+# Pokenav and PC (Pokemon storage) texts, the Easy Chat prompts, save and clock messages, BP shops.
+# Terms: BATTLE POINTS is PONTOS DE BATALHA and BP is PB; a contest category noun is ESTILO,
+# BELEZA, FOFURA, ESPERTEZA, DUREZA; RANK is NÍVEL; a party is "equipe". Messages in the field's
+# message box use the third person ("Guarda itens no PC.") as the decoration menu does.
+
+# --- The player's PC and the item storage -----------------------------------------------------
+@ gText_TurnOff
+< TURN OFF
+> DESLIGAR
+
+@ gText_Decoration
+< DECORATION
+> DECORAÇÃO
+
+@ gText_ItemStorage
+< ITEM STORAGE
+> ITENS DO PC
+
+@ gText_Mailbox
+< MAILBOX
+> CORREIO
+
+@ gText_DepositItem
+< DEPOSIT ITEM
+> DEPOSITAR ITEM
+
+@ gText_WithdrawItem
+< WITHDRAW ITEM
+> RETIRAR ITEM
+
+@ gText_TossItem
+< TOSS ITEM
+> JOGAR ITEM
+
+@ gText_StoreItemsInPC
+< Store items in the PC.
+> Guarda itens no PC.
+
+@ gText_TakeOutItemsFromPC
+< Take out items from the PC.
+> Retira itens do PC.
+
+@ gText_ThrowAwayItemsInPC
+< Throw away items stored in the PC.
+> Joga fora itens guardados no PC.
+
+@ gText_NoItems
+< There are no items.{PAUSE_UNTIL_PRESS}
+> Não há itens.{PAUSE_UNTIL_PRESS}
+
+@ gText_NoRoomInBag
+< There is no more\n
+< room in the BAG.
+> Não há mais espaço\n
+> na MOCHILA.
+
+@ gText_WithdrawHowManyItems
+< Withdraw how many\n
+< {STR_VAR_1}(s)?
+> Retirar quantas unidades\n
+> de {STR_VAR_1}?
+
+@ gText_WithdrawXItems
+< Withdrew {STR_VAR_2}\n
+< {STR_VAR_1}(s).
+> Retirou {STR_VAR_2} unidade(s)\n
+> de {STR_VAR_1}.
+
+@ gText_Read
+< READ
+> LER
+
+@ gText_MoveToBag
+< MOVE TO BAG
+> PÔR NA MOCHILA
+
+@ gText_Give2
+< GIVE
+> DAR
+
+@ gText_NoMailHere
+< There's no MAIL here.{PAUSE_UNTIL_PRESS}
+> Não há CARTA aqui.{PAUSE_UNTIL_PRESS}
+
+@ gText_WhatToDoWithVar1sMail
+< What would you like to do with\n
+< {STR_VAR_1}'s MAIL?
+> O que fazer com a CARTA\n
+> de {STR_VAR_1}?
+
+@ gText_MessageWillBeLost
+< The message will be lost.\n
+< Is that okay?
+> A mensagem será perdida.\n
+> Tudo bem?
+
+@ gText_BagIsFull
+< The BAG is full.{PAUSE_UNTIL_PRESS}
+> A MOCHILA está cheia.{PAUSE_UNTIL_PRESS}
+
+@ gText_MailToBagMessageErased
+< The MAIL was returned to the BAG\n
+< with its message erased.{PAUSE_UNTIL_PRESS}
+> A CARTA voltou para a MOCHILA\n
+> com a mensagem apagada.{PAUSE_UNTIL_PRESS}
+
+# --- Names, boat destinations ---------------------------------------------------------------------
+@ gText_Dad
+< DAD
+> PAI
+
+@ gText_Mom
+< MOM
+> MÃE
+
+@ gText_Wallace
+< WALLACE
+> WALLACE
+
+@ gText_Steven
+< STEVEN
+> STEVEN
+
+@ gText_Brawly
+< BRAWLY
+> BRAWLY
+
+@ gText_Winona
+< WINONA
+> WINONA
+
+@ gText_Phoebe
+< PHOEBE
+> PHOEBE
+
+@ gText_Glacia
+< GLACIA
+> GLACIA
+
+@ gText_Petalburg
+< PETALBURG
+> PETALBURG
+
+@ gText_Slateport
+< SLATEPORT
+> SLATEPORT
+
+@ gText_Littleroot
+< LITTLEROOT
+> LITTLEROOT
+
+@ gText_Lilycove
+< LILYCOVE
+> LILYCOVE
+
+@ gText_Dewford
+< DEWFORD
+> DEWFORD
+
+# --- Contest hall and the secret base PC -------------------------------------------------------------
+@ gText_Enter2
+< ENTER
+> ENTRAR
+
+@ gText_Info2
+< INFO
+> INFO
+
+@ gText_WhatsAContest
+< What's a CONTEST?
+> O que é um CONCURSO?
+
+@ gText_TypesOfContests
+< Types of CONTESTS
+> Tipos de CONCURSO
+
+@ gText_Ranks
+< Ranks
+> Níveis
+
+@ gText_Judging
+< Judging
+> Julgamento
+
+@ gText_CoolnessContest
+< COOLNESS CONTEST
+> CONCURSO DE ESTILO
+
+@ gText_BeautyContest
+< BEAUTY CONTEST
+> CONCURSO DE BELEZA
+
+@ gText_CutenessContest
+< CUTENESS CONTEST
+> CONCURSO DE FOFURA
+
+@ gText_SmartnessContest
+< SMARTNESS CONTEST
+> CONCURSO DE ESPERTEZA
+
+@ gText_ToughnessContest
+< TOUGHNESS CONTEST
+> CONCURSO DE DUREZA
+
+@ gText_Decoration2
+< DECORATION
+> DECORAÇÃO
+
+@ gText_PackUp
+< PACK UP
+> DESMONTAR
+
+@ gText_Count
+< COUNT
+> CONTAGEM
+
+@ gText_Registry
+< REGISTRY
+> REGISTRO
+
+@ gText_Information
+< INFORMATION
+> INFORMAÇÕES
+
+@ gText_Mach
+< MACH
+> MACH
+
+@ gText_Acro
+< ACRO
+> ACRO
+
+@ gText_Psn
+< PSN
+> ENV
+
+@ gText_Par
+< PAR
+> PAR
+
+@ gText_Slp
+< SLP
+> SON
+
+@ gText_Brn
+< BRN
+> QUE
+
+@ gText_Frz
+< FRZ
+> CON
+
+@ gText_Toxic
+< TOXIC
+> TÓXICO
+
+@ gText_Ok3
+< OK
+> OK
+
+@ gText_Quit
+< QUIT
+> SAIR
+
+@ gText_SawIt
+< Saw it
+> Já vi
+
+@ gText_NotYet
+< Not yet
+> Ainda não
+
+@ gText_Info4
+< INFO
+> INFO
+
+@ gText_SingleBattle
+< SINGLE BATTLE
+> BATALHA SIMPLES
+
+@ gText_DoubleBattle
+< DOUBLE BATTLE
+> BATALHA DUPLA
+
+@ gText_MultiBattle
+< MULTI BATTLE
+> BATALHA MÚLTIPLA
+
+@ gText_MrBriney
+< MR. BRINEY
+> SR. BRINEY
+
+@ gText_Challenge
+< CHALLENGE
+> DESAFIAR
+
+@ gText_Info3
+< INFO
+> INFO
+
+@ gText_Lv50
+< LV. 50
+> NV. 50
+
+@ gText_OpenLevel
+< OPEN LEVEL
+> NÍVEL LIVRE
+
+@ gText_FreshWaterAndPrice
+< FRESH WATER{CLEAR_TO 72}¥200
+> ÁGUA FRESCA{CLEAR_TO 78}¥200
+
+@ gText_SodaPopAndPrice
+< SODA POP{CLEAR_TO 72}¥300
+> REFRIGERANTE{CLEAR_TO 78}¥300
+
+@ gText_LemonadeAndPrice
+< LEMONADE{CLEAR_TO 72}¥350
+> LIMONADA{CLEAR_TO 78}¥350
+
+@ gText_HowToRide
+< HOW TO RIDE
+> COMO PEDALAR
+
+@ gText_HowToTurn
+< HOW TO TURN
+> COMO VIRAR
+
+@ gText_SandySlopes
+< SANDY SLOPES
+> RAMPAS DE AREIA
+
+@ gText_Wheelies
+< WHEELIES
+> EMPINADAS
+
+@ gText_BunnyHops
+< BUNNY-HOPS
+> PULO COELHO
+
+@ gText_Jump
+< JUMP
+> SALTO
+
+@ gText_Satisfied
+< Satisfied
+> Gostei
+
+@ gText_Dissatisfied
+< Dissatisfied
+> Não gostei
+
+@ gText_DeepSeaTooth
+< DEEPSEATOOTH
+> DENTE DO MAR
+
+@ gText_DeepSeaScale
+< DEEPSEASCALE
+> ESCAMA DO MAR
+
+@ gText_BlueFlute2
+< BLUE FLUTE
+> PIFE AZUL
+
+@ gText_YellowFlute2
+< YELLOW FLUTE
+> PIFE AMARELO
+
+@ gText_RedFlute2
+< RED FLUTE
+> PIFE VERMELHO
+
+@ gText_WhiteFlute2
+< WHITE FLUTE
+> PIFE BRANCO
+
+@ gText_BlackFlute2
+< BLACK FLUTE
+> PIFE PRETO
+
+@ gText_GlassChair
+< GLASS CHAIR
+> CADEIRA DE VIDRO
+
+@ gText_GlassDesk
+< GLASS DESK
+> MESA DE VIDRO
+
+@ gText_TreeckoDollAndPrice
+< TREECKO DOLL 1,000 COINS
+> BONECO TREECKO 1.000 MOEDAS
+
+@ gText_TorchicDollAndPrice
+< TORCHIC DOLL 1,000 COINS
+> BONECO TORCHIC 1.000 MOEDAS
+
+@ gText_MudkipDollAndPrice
+< MUDKIP DOLL   1,000 COINS
+> BONECO MUDKIP   1.000 MOEDAS
+
+@ gText_50CoinsAndPrice
+<   50 COINS    ¥1,000
+>   50 MOEDAS    ¥1.000
+
+@ gText_500CoinsAndPrice
+< 500 COINS  ¥10,000
+> 500 MOEDAS  ¥10.000
+
+@ gText_Excellent2
+< Excellent
+> Excelente
+
+@ gText_NotSoGood
+< Not so good
+> Não muito bem
+
+@ gText_RedShard
+< RED SHARD
+> CACO VERMELHO
+
+@ gText_YellowShard
+< YELLOW SHARD
+> CACO AMARELO
+
+@ gText_BlueShard
+< BLUE SHARD
+> CACO AZUL
+
+@ gText_GreenShard
+< GREEN SHARD
+> CACO VERDE
+
+@ gText_BattleFrontier
+< BATTLE FRONTIER
+> FRONTEIRA DE BATALHA
+
+@ gText_Right
+< Right
+> Direita
+
+@ gText_Left
+< Left
+> Esquerda
+
+@ gText_TM32AndPrice
+< TM32{CLEAR_TO 72}1,500 COINS
+> MT32{CLEAR_TO 72}1.500 MOEDAS
+
+@ gText_TM29AndPrice
+< TM29{CLEAR_TO 72}3,500 COINS
+> MT29{CLEAR_TO 72}3.500 MOEDAS
+
+@ gText_TM35AndPrice
+< TM35{CLEAR_TO 72}4,000 COINS
+> MT35{CLEAR_TO 72}4.000 MOEDAS
+
+@ gText_TM24AndPrice
+< TM24{CLEAR_TO 72}4,000 COINS
+> MT24{CLEAR_TO 72}4.000 MOEDAS
+
+@ gText_TM13AndPrice
+< TM13{CLEAR_TO 72}4,000 COINS
+> MT13{CLEAR_TO 72}4.000 MOEDAS
+
+@ gText_Cool
+< COOL
+> ESTILO
+
+@ gText_Beauty
+< BEAUTY
+> BELEZA
+
+@ gText_Cute
+< CUTE
+> FOFURA
+
+@ gText_Smart
+< SMART
+> ESPERTEZA
+
+@ gText_Tough
+< TOUGH
+> DUREZA
+
+@ gText_Normal
+< NORMAL
+> NORMAL
+
+@ gText_Super
+< SUPER
+> SUPER
+
+@ gText_Hyper
+< HYPER
+> HIPER
+
+@ gText_Master
+< MASTER
+> MESTRE
+
+@ gText_Cool2
+< COOL
+> ESTILO
+
+@ gText_Beauty2
+< BEAUTY
+> BELEZA
+
+@ gText_Cute2
+< CUTE
+> FOFURA
+
+@ gText_Smart2
+< SMART
+> ESPERTEZA
+
+@ gText_Tough2
+< TOUGH
+> DUREZA
+
+# --- Pockets (the BAG's names), PCs, Battle Frontier menus ------------------------------------------------
+@ gText_Items
+< ITEMS
+> ITENS
+
+@ gText_Key_Items
+< KEY ITEMS
+> ITENS-CHAVE
+
+@ gText_Poke_Balls
+< POKé BALLS
+> POKé BOLAS
+
+@ gText_TMs_Hms
+< TMs & HMs
+> MTs e MOs
+
+@ gText_Berries2
+< BERRIES
+> FRUTAS
+
+@ gText_SomeonesPC
+< SOMEONE'S PC
+> PC DE ALGUÉM
+
+@ gText_LanettesPC
+< LANETTE'S PC
+> PC DE LANETTE
+
+@ gText_PlayersPC
+< {PLAYER}'s PC
+> PC DE {PLAYER}
+
+@ gText_HallOfFame
+< HALL OF FAME
+> SALÃO DA FAMA
+
+@ gText_LogOff
+< LOG OFF
+> DESCONECTAR
+
+@ gText_Opponent
+< OPPONENT
+> ADVERSÁRIO
+
+@ gText_Tourney_Tree
+< TOURNEY TREE
+> CHAVEAMENTO
+
+@ gText_ReadyToStart
+< READY TO START
+> COMEÇAR
+
+@ gText_NormalRank
+< NORMAL RANK
+> NÍVEL NORMAL
+
+@ gText_SuperRank
+< SUPER RANK
+> NÍVEL SUPER
+
+@ gText_HyperRank
+< HYPER RANK
+> NÍVEL HIPER
+
+@ gText_MasterRank
+< MASTER RANK
+> NÍVEL MESTRE
+
+@ gText_Single2
+< SINGLE
+> SIMPLES
+
+@ gText_Double2
+< DOUBLE
+> DUPLA
+
+@ gText_Multi
+< MULTI
+> MULTI
+
+@ gText_MultiLink
+< MULTI-LINK
+> MULTI-LINK
+
+@ gText_BattleBag
+< BATTLE BAG
+> MOCHILA DE BATALHA
+
+@ gText_HeldItem
+< HELD ITEM
+> ITEM SEGURADO
+
+@ gText_LinkContest
+< LINK CONTEST
+> CONCURSO LINK
+
+@ gText_AboutE_Mode
+< ABOUT E-MODE
+> SOBRE O MODO E
+
+@ gText_AboutG_Mode
+< ABOUT G-MODE
+> SOBRE O MODO G
+
+@ gText_E_Mode
+< E-MODE
+> MODO E
+
+@ gText_G_Mode
+< G-MODE
+> MODO G
+
+@ gText_MenuOptionPokedex
+< POKéDEX
+> POKéDEX
+
+@ gText_MenuOptionPokemon
+< POKéMON
+> POKéMON
+
+@ gText_MenuOptionBag
+< BAG
+> MOCHILA
+
+@ gText_MenuOptionPokenav
+< POKéNAV
+> POKéNAV
+
+@ gText_MenuOptionSave
+< SAVE
+> SALVAR
+
+@ gText_MenuOptionOption
+< OPTION
+> OPÇÕES
+
+@ gText_MenuOptionExit
+< EXIT
+> SAIR
+
+@ gText_5BP
+<   5BP
+>   5PB
+
+@ gText_10BP
+< 10BP
+> 10PB
+
+@ gText_15BP
+< 15BP
+> 15PB
+
+@ gText_RedTent
+< RED TENT
+> TENDA VERMELHA
+
+@ gText_BlueTent
+< BLUE TENT
+> TENDA AZUL
+
+@ gText_SouthernIsland
+< SOUTHERN ISLAND
+> ILHA DO SUL
+
+@ gText_BirthIsland
+< BIRTH ISLAND
+> ILHA BIRTH
+
+@ gText_FarawayIsland
+< FARAWAY ISLAND
+> ILHA DISTANTE
+
+@ gText_NavelRock
+< NAVEL ROCK
+> ROCHA NAVEL
+
+@ gText_ClawFossil
+< CLAW FOSSIL
+> FÓSSIL GARRA
+
+@ gText_RootFossil
+< ROOT FOSSIL
+> FÓSSIL RAIZ
+
+@ gText_No4
+< NO
+> NÃO
+
+@ gText_IllBattleNow
+< I'll battle now!
+> Vou batalhar agora!
+
+@ gText_IWon
+< I won!
+> Eu venci!
+
+@ gText_ILost
+< I lost!
+> Eu perdi!
+
+@ gText_IWontTell
+< I won't tell.
+> Não vou contar.
+
+@ gText_NormalTagMatch
+< NORMAL TAG MATCH
+> PARTIDA NORMAL
+
+@ gText_VarietyTagMatch
+< VARIETY TAG MATCH
+> PARTIDA VARIADA
+
+@ gText_UniqueTagMatch
+< UNIQUE TAG MATCH
+> PARTIDA ÚNICA
+
+@ gText_ExpertTagMatch
+< EXPERT TAG MATCH
+> PARTIDA EXPERT
+
+@ gText_TradeCenter
+< TRADE CENTER
+> CENTRO DE TROCAS
+
+@ gText_Colosseum
+< COLOSSEUM
+> COLISEU
+
+@ gText_RecordCorner
+< RECORD CORNER
+> CANTO DOS RECORDES
+
+@ gText_BerryCrush3
+< BERRY CRUSH
+> ESMAGA-FRUTAS
+
+@ gText_PokemonJump
+< POKéMON JUMP
+> PULO POKéMON
+
+@ gText_DodrioBerryPicking
+< DODRIO BERRY-PICKING
+> COLHEITA DO DODRIO
+
+@ gText_BecomeLeader
+< BECOME LEADER
+> VIRAR LÍDER
+
+@ gText_JoinGroup
+< JOIN GROUP
+> ENTRAR NO GRUPO
+
+@ gText_TwoStyles
+< TWO STYLES
+> DOIS ESTILOS
+
+@ gText_Lv50_3
+< LV. 50
+> NV. 50
+
+@ gText_OpenLevel2
+< OPEN LEVEL
+> NÍVEL LIVRE
+
+@ gText_MonTypeAndNo
+< {PKMN} TYPE & NO.
+> {PKMN} TIPO E N.º
+
+@ gText_HoldItems
+< HOLD ITEMS
+> ITENS SEGURADOS
+
+@ gText_Symbols2
+< SYMBOLS
+> SÍMBOLOS
+
+@ gText_Record3
+< RECORD
+> RECORDES
+
+@ gText_BattlePts
+< BATTLE PTS
+> PTS. BATALHA
+
+@ gText_TowerInfo
+< TOWER INFO
+> INFO DA TORRE
+
+@ gText_BattleMon
+< BATTLE {PKMN}
+> {PKMN} DE BATALHA
+
+@ gText_BattleSalon
+< BATTLE SALON
+> SALÃO DE BATALHA
+
+@ gText_MultiLink2
+< MULTI-LINK
+> MULTI-LINK
+
+@ gText_BattleRules
+< BATTLE RULES
+> REGRAS DA BATALHA
+
+@ gText_JudgeMind
+< JUDGE: MIND
+> JUIZ: MENTE
+
+@ gText_JudgeSkill
+< JUDGE: SKILL
+> JUIZ: TÉCNICA
+
+@ gText_JudgeBody
+< JUDGE: BODY
+> JUIZ: CORPO
+
+@ gText_Matchup
+< MATCHUP
+> CONFRONTO
+
+@ gText_TourneyTree
+< TOURNEY TREE
+> CHAVEAMENTO
+
+@ gText_DoubleKO
+< DOUBLE KO
+> NOCAUTE DUPLO
+
+@ gText_BasicRules
+< BASIC RULES
+> REGRAS BÁSICAS
+
+@ gText_SwapPartners
+< SWAP: PARTNER
+> TROCA: PARCEIRO
+
+@ gText_SwapNumber
+< SWAP: NUMBER
+> TROCA: NÚMERO
+
+@ gText_SwapNotes
+< SWAP: NOTES
+> TROCA: NOTAS
+
+@ gText_OpenLevel3
+< OPEN LEVEL
+> NÍVEL LIVRE
+
+@ gText_BattleBasics
+< BATTLE BASICS
+> BÁSICO DA BATALHA
+
+@ gText_PokemonNature
+< POKéMON NATURE
+> NATUREZA POKéMON
+
+@ gText_PokemonMoves
+< POKéMON MOVES
+> GOLPES POKéMON
+
+@ gText_Underpowered
+< UNDERPOWERED
+> DESEMPENHO FRACO
+
+@ gText_WhenInDanger
+< WHEN IN DANGER
+> EM PERIGO
+
+@ gText_PyramidPokemon
+< PYRAMID: POKéMON
+> PIRÂMIDE: POKéMON
+
+@ gText_PyramidTrainers
+< PYRAMID: TRAINERS
+> PIRÂMIDE: TREINADORES
+
+@ gText_PyramidMaze
+< PYRAMID: MAZE
+> PIRÂMIDE: LABIRINTO
+
+@ gText_BattleBag2
+< BATTLE BAG
+> MOCHILA DE BATALHA
+
+@ gText_PokenavAndBag
+< POKéNAV AND BAG
+> POKéNAV E MOCHILA
+
+@ gText_HeldItems
+< HELD ITEMS
+> ITENS SEGURADOS
+
+@ gText_PokemonOrder
+< POKéMON ORDER
+> ORDEM DOS POKéMON
+
+@ gText_BattlePokemon
+< BATTLE POKéMON
+> POKéMON DE BATALHA
+
+@ gText_BattleTrainers
+< BATTLE TRAINERS
+> ADVERSÁRIOS
+
+@ gText_GoOn
+< GO ON
+> CONTINUAR
+
+@ gText_Record2
+< RECORD
+> GRAVAR
+
+@ gText_Rest
+< REST
+> REPOUSO
+
+@ gText_Retire
+< RETIRE
+> DESISTIR
+
+@ gText_99TimesPlus
+< 99 times +
+> 99 vezes +
+
+@ gText_1MinutePlus
+< 1 minute +
+> 1 minuto +
+
+@ gText_SpaceSeconds
+<  seconds
+>  segundos
+
+@ gText_SpaceTimes
+<  time(s)
+>  vez(es)
+
+@ gText_BigGuy
+< Big guy
+> garotão
+
+@ gText_BigGirl
+< Big girl
+> garotona
+
+# --- Flutes, decorations, elevators, shops ---------------------------------------------------------------
+@ gText_BlueFlute
+< BLUE FLUTE
+> PIFE AZUL
+
+@ gText_YellowFlute
+< YELLOW FLUTE
+> PIFE AMARELO
+
+@ gText_RedFlute
+< RED FLUTE
+> PIFE VERMELHO
+
+@ gText_WhiteFlute
+< WHITE FLUTE
+> PIFE BRANCO
+
+@ gText_BlackFlute
+< BLACK FLUTE
+> PIFE PRETO
+
+@ gText_PrettyChair
+< PRETTY CHAIR
+> CADEIRA BONITA
+
+@ gText_PrettyDesk
+< PRETTY DESK
+> MESA BONITA
+
+@ gText_1F
+< 1F
+> 1º
+
+@ gText_2F
+< 2F
+> 2º
+
+@ gText_3F
+< 3F
+> 3º
+
+@ gText_4F
+< 4F
+> 4º
+
+@ gText_5F
+< 5F
+> 5º
+
+@ gText_6F
+< 6F
+> 6º
+
+@ gText_7F
+< 7F
+> 7º
+
+@ gText_8F
+< 8F
+> 8º
+
+@ gText_9F
+< 9F
+> 9º
+
+@ gText_10F
+< 10F
+> 10º
+
+@ gText_11F
+< 11F
+> 11º
+
+@ gText_B1F
+< B1F
+> S1
+
+@ gText_B2F
+< B2F
+> S2
+
+@ gText_B3F
+< B3F
+> S3
+
+@ gText_B4F
+< B4F
+> S4
+
+@ gText_Rooftop
+< ROOFTOP
+> TERRAÇO
+
+@ gText_ElevatorNowOn
+< Now on:
+> Agora em:
+
+@ gText_BP
+< BP
+> PB
+
+@ gText_EnergyPowder50
+< ENERGYPOWDER{CLEAR_TO 114}{FONT_SMALL}50
+> PÓ DE ENERGIA{CLEAR_TO 114}{FONT_SMALL}50
+
+@ gText_EnergyRoot80
+< ENERGY ROOT{CLEAR_TO 114}{FONT_SMALL}80
+> RAIZ ENERGIA{CLEAR_TO 114}{FONT_SMALL}80
+
+@ gText_HealPowder50
+< HEAL POWDER{CLEAR_TO 114}{FONT_SMALL}50
+> PÓ DE CURA{CLEAR_TO 114}{FONT_SMALL}50
+
+@ gText_RevivalHerb300
+< REVIVAL HERB{CLEAR_TO 108}{FONT_SMALL}300
+> ERVA REVIVER{CLEAR_TO 108}{FONT_SMALL}300
+
+@ gText_Protein1000
+< PROTEIN{CLEAR_TO 99}{FONT_SMALL}1,000
+> PROTEÍNA{CLEAR_TO 99}{FONT_SMALL}1.000
+
+@ gText_Iron1000
+< IRON{CLEAR_TO 99}{FONT_SMALL}1,000
+> FERRO{CLEAR_TO 99}{FONT_SMALL}1.000
+
+@ gText_Carbos1000
+< CARBOS{CLEAR_TO 99}{FONT_SMALL}1,000
+> CARBONO{CLEAR_TO 99}{FONT_SMALL}1.000
+
+@ gText_Calcium1000
+< CALCIUM{CLEAR_TO 99}{FONT_SMALL}1,000
+> CÁLCIO{CLEAR_TO 99}{FONT_SMALL}1.000
+
+@ gText_Zinc1000
+< ZINC{CLEAR_TO 99}{FONT_SMALL}1,000
+> ZINCO{CLEAR_TO 99}{FONT_SMALL}1.000
+
+@ gText_HPUp1000
+< HP UP{CLEAR_TO 99}{FONT_SMALL}1,000
+> PS UP{CLEAR_TO 99}{FONT_SMALL}1.000
+
+@ gText_PPUp3000
+< PP UP{CLEAR_TO 99}{FONT_SMALL}3,000
+> PP UP{CLEAR_TO 99}{FONT_SMALL}3.000
+
+@ gText_RankingHall
+< RANKING HALL
+> SALÃO DE RANKING
+
+@ gText_ExchangeService
+< EXCHANGE SERVICE
+> SERVIÇO DE TROCA
+
+@ gText_LilycoveCity
+< LILYCOVE CITY
+> CIDADE LILYCOVE
+
+@ gText_SlateportCity
+< SLATEPORT CITY
+> CIDADE SLATEPORT
+
+@ gText_CaveOfOrigin
+< CAVE OF ORIGIN
+> CAVERNA DA ORIGEM
+
+@ gText_MtPyre
+< MT. PYRE
+> MONTE PYRE
+
+@ gText_SkyPillar
+< SKY PILLAR
+> PILAR DO CÉU
+
+@ gText_DontRemember
+< Don't remember
+> Não lembro
+
+# --- The PC (POKéMON storage): one line of 144 dots ---------------------------------------------------------------
+@ gText_ExitFromBox
+< Exit from the BOX?
+> Sair da CAIXA?
+
+@ gText_WhatDoYouWantToDo
+< What do you want to do?
+> O que você quer fazer?
+
+@ gText_PleasePickATheme
+< Please pick a theme.
+> Escolha um tema.
+
+@ gText_PickTheWallpaper
+< Pick the wallpaper.
+> Escolha o fundo.
+
+@ gText_PkmnIsSelected
+< {DYNAMIC 0} is selected.
+> Escolheu {DYNAMIC 0}.
+
+@ gText_JumpToWhichBox
+< Jump to which BOX?
+> Ir para qual CAIXA?
+
+@ gText_DepositInWhichBox
+< Deposit in which BOX?
+> Depositar em qual CAIXA?
+
+@ gText_PkmnWasDeposited
+< {DYNAMIC 0} was deposited.
+> Depositou {DYNAMIC 0}.
+
+@ gText_BoxIsFull2
+< The BOX is full.
+> A CAIXA está cheia.
+
+@ gText_ReleaseThisPokemon
+< Release this POKéMON?
+> Soltar este POKéMON?
+
+@ gText_PkmnWasReleased
+< {DYNAMIC 0} was released.
+> Soltou {DYNAMIC 0}.
+
+@ gText_ByeByePkmn
+< Bye-bye, {DYNAMIC 0}!
+> Tchau, {DYNAMIC 0}!
+
+@ gText_MarkYourPkmn
+< Mark your POKéMON.
+> Marque o POKéMON.
+
+@ gText_ThatsYourLastPkmn
+< That's your last POKéMON!
+> É o seu último POKéMON!
+
+@ gText_YourPartysFull
+< Your party's full!
+> Sua equipe está cheia!
+
+@ gText_YoureHoldingAPkmn
+< You're holding a POKéMON!
+> Há um POKéMON na sua mão!
+
+@ gText_WhichOneWillYouTake
+< Which one will you take?
+> Qual você vai pegar?
+
+@ gText_YouCantReleaseAnEgg
+< You can't release an EGG.
+> Não dá para soltar um OVO.
+
+@ gText_ContinueBoxOperations
+< Continue BOX operations?
+> Continuar com as CAIXAS?
+
+@ gText_PkmnCameBack
+< {DYNAMIC 0} came back!
+> {DYNAMIC 0} voltou!
+
+@ gText_WasItWorriedAboutYou
+< Was it worried about you?
+> Se preocupou com você?
+
+@ gText_PleaseRemoveTheMail
+< Please remove the MAIL.
+> Retire a CARTA.
+
+@ gText_GiveToAPkmn
+< GIVE to a POKéMON?
+> DAR a um POKéMON?
+
+@ gText_PlacedItemInBag
+< Placed item in the BAG.
+> Item guardado na MOCHILA.
+
+@ gText_BagIsFull2
+< The BAG is full.
+> A MOCHILA está cheia.
+
+@ gText_PutItemInBag
+< Put this item in the BAG?
+> Pôr este item na MOCHILA?
+
+@ gText_ItemIsNowHeld
+< {DYNAMIC 0} is now held.
+> Agora tem {DYNAMIC 0}.
+
+@ gText_ChangedToNewItem
+< Changed to {DYNAMIC 0}.
+> Trocou por {DYNAMIC 0}.
+
+@ gText_MailCantBeStored
+< MAIL can't be stored!
+> Não dá para guardar CARTA!
+
+# The storage menu for a POKéMON or an item (the window is as wide as the longest word)
+@ gPCText_Cancel
+< CANCEL
+> CANCELAR
+
+@ gPCText_Store
+< STORE
+> GUARDAR
+
+@ gPCText_Withdraw
+< WITHDRAW
+> RETIRAR
+
+@ gPCText_Shift
+< SHIFT
+> TROCAR
+
+@ gPCText_Move
+< MOVE
+> MOVER
+
+@ gPCText_Place
+< PLACE
+> COLOCAR
+
+@ gPCText_Summary
+< SUMMARY
+> RESUMO
+
+@ gPCText_Release
+< RELEASE
+> SOLTAR
+
+@ gPCText_Mark
+< MARK
+> MARCAR
+
+@ gPCText_Name
+< NAME
+> NOME
+
+@ gPCText_Jump
+< JUMP
+> IR PARA
+
+@ gPCText_Wallpaper
+< WALLPAPER
+> FUNDO
+
+@ gPCText_Take
+< TAKE
+> PEGAR
+
+@ gPCText_Give
+< GIVE
+> DAR
+
+@ gPCText_Switch
+< SWITCH
+> MUDAR
+
+@ gPCText_Bag
+< BAG
+> MOCHILA
+
+@ gPCText_Info
+< INFO
+> INFO
+
+@ gPCText_Scenery1
+< SCENERY 1
+> CENÁRIO 1
+
+@ gPCText_Scenery2
+< SCENERY 2
+> CENÁRIO 2
+
+@ gPCText_Scenery3
+< SCENERY 3
+> CENÁRIO 3
+
+@ gPCText_Etcetera
+< ETCETERA
+> ETCÉTERA
+
+@ gPCText_Friends
+< FRIENDS
+> AMIGOS
+
+@ gPCText_Forest
+< FOREST
+> FLORESTA
+
+@ gPCText_City
+< CITY
+> CIDADE
+
+@ gPCText_Desert
+< DESERT
+> DESERTO
+
+@ gPCText_Savanna
+< SAVANNA
+> SAVANA
+
+@ gPCText_Crag
+< CRAG
+> PENHASCO
+
+@ gPCText_Volcano
+< VOLCANO
+> VULCÃO
+
+@ gPCText_Snow
+< SNOW
+> NEVE
+
+@ gPCText_Cave
+< CAVE
+> CAVERNA
+
+@ gPCText_Beach
+< BEACH
+> PRAIA
+
+@ gPCText_Seafloor
+< SEAFLOOR
+> FUNDO DO MAR
+
+@ gPCText_River
+< RIVER
+> RIO
+
+@ gPCText_Sky
+< SKY
+> CÉU
+
+@ gPCText_PolkaDot
+< POLKA-DOT
+> BOLINHAS
+
+@ gPCText_Pokecenter
+< POKéCENTER
+> CENTRO POKéMON
+
+@ gPCText_Machine
+< MACHINE
+> MÁQUINA
+
+@ gPCText_Simple
+< SIMPLE
+> SIMPLES
+
+@ gText_WhatWouldYouLikeToDo
+< What would you like to do?
+> O que você quer fazer?
+
+@ gText_WithdrawPokemon
+< WITHDRAW POKéMON
+> RETIRAR POKéMON
+
+@ gText_DepositPokemon
+< DEPOSIT POKéMON
+> DEPOSITAR POKéMON
+
+@ gText_MovePokemon
+< MOVE POKéMON
+> MOVER POKéMON
+
+@ gText_MoveItems
+< MOVE ITEMS
+> MOVER ITENS
+
+@ gText_SeeYa
+< SEE YA!
+> ATÉ LOGO!
+
+@ gText_WithdrawMonDescription
+< Move POKéMON stored in BOXES to\n
+< your party.
+> Passa POKéMON das CAIXAS\n
+> para a equipe.
+
+@ gText_DepositMonDescription
+< Store POKéMON in your party in BOXES.
+> Guarda POKéMON da equipe nas CAIXAS.
+
+@ gText_MoveMonDescription
+< Organize the POKéMON in BOXES and\n
+< in your party.
+> Organiza os POKéMON das CAIXAS\n
+> e da equipe.
+
+@ gText_MoveItemsDescription
+< Move items held by any POKéMON\n
+< in a BOX or your party.
+> Move itens segurados por POKéMON\n
+> de uma CAIXA ou da equipe.
+
+@ gText_SeeYaDescription
+< Return to the previous menu.
+> Volta ao menu anterior.
+
+@ gText_JustOnePkmn
+< There is just one POKéMON with you.
+> Só há um POKéMON com você.
+
+@ gText_PartyFull
+< Your party is full!
+> Sua equipe está cheia!
+
+@ gText_Box
+< BOX
+> CAIXA
+
+# --- The POKéNAV: a one-line description of 192 dots, the key hints of 128 -------------------------------------------
+@ gText_CheckMapOfHoenn
+< Check the map of the HOENN region.
+> Veja o mapa da região de HOENN.
+
+@ gText_CheckPokemonInDetail
+< Check POKéMON in detail.
+> Veja os POKéMON em detalhes.
+
+@ gText_CallRegisteredTrainer
+< Call a registered TRAINER.
+> Ligue para um TREINADOR registrado.
+
+@ gText_CheckObtainedRibbons
+< Check obtained RIBBONS.
+> Veja as FITAS obtidas.
+
+@ gText_PutAwayPokenav
+< Put away the POKéNAV.
+> Guarde o POKéNAV.
+
+@ gText_NoRibbonWinners
+< There are no RIBBON winners.
+> Nenhum POKéMON ganhou FITAS.
+
+@ gText_NoTrainersRegistered
+< No TRAINERS are registered.
+> Nenhum TREINADOR registrado.
+
+@ gText_CheckPartyPokemonInDetail
+< Check party POKéMON in detail.
+> Veja a equipe em detalhes.
+
+@ gText_CheckAllPokemonInDetail
+< Check all POKéMON in detail.
+> Veja todos os POKéMON em detalhes.
+
+@ gText_ReturnToPokenavMenu
+< Return to the POKéNAV menu.
+> Volte ao menu do POKéNAV.
+
+@ gText_FindCoolPokemon
+< Find cool POKéMON.
+> Encontre POKéMON descolados.
+
+@ gText_FindBeautifulPokemon
+< Find beautiful POKéMON.
+> Encontre POKéMON belos.
+
+@ gText_FindCutePokemon
+< Find cute POKéMON.
+> Encontre POKéMON fofos.
+
+@ gText_FindSmartPokemon
+< Find smart POKéMON.
+> Encontre POKéMON espertos.
+
+@ gText_FindToughPokemon
+< Find tough POKéMON.
+> Encontre POKéMON durões.
+
+@ gText_ReturnToConditionMenu
+< Return to the CONDITION menu.
+> Volte ao menu CONDIÇÃO.
+
+@ gText_NumberRegistered
+< No. registered
+> Registrados
+
+@ gText_NumberOfBattles
+< No. of battles
+> Batalhas
+
+@ gText_Detail
+< DETAIL
+> DETALHES
+
+@ gText_Call2
+< CALL
+> LIGAR
+
+@ gText_UnusedExit
+< EXIT
+> SAIR
+
+@ gText_CantCallOpponentHere
+< Can't call opponent here.
+> Não dá para ligar ao adversário aqui.
+
+@ gText_PokenavMatchCall_Strategy
+< STRATEGY
+> ESTRATÉGIA
+
+@ gText_PokenavMatchCall_TrainerPokemon
+< TRAINER'S POKéMON
+> POKéMON DO TREINADOR
+
+@ gText_PokenavMatchCall_SelfIntroduction
+< SELF-INTRODUCTION
+> AUTOAPRESENTAÇÃO
+
+@ gText_PokenavMap_ZoomedOutButtons
+< {A_BUTTON}ZOOM {B_BUTTON}CANCEL
+> {A_BUTTON}ZOOM {B_BUTTON}CANCELAR
+
+@ gText_PokenavMap_ZoomedInButtons
+< {A_BUTTON}FULL {B_BUTTON}CANCEL
+> {A_BUTTON}INTEIRO {B_BUTTON}CANCELAR
+
+@ gText_PokenavCondition_MonListButtons
+< {A_BUTTON}CONDITION {B_BUTTON}CANCEL
+> {A_BUTTON}CONDIÇÃO {B_BUTTON}CANCELAR
+
+@ gText_PokenavCondition_MonStatusButtons
+< {A_BUTTON}MARKINGS {B_BUTTON}CANCEL
+> {A_BUTTON}MARCAS {B_BUTTON}CANCELAR
+
+@ gText_PokenavCondition_MarkingButtons
+< {A_BUTTON}SELECT MARK {B_BUTTON}CANCEL
+> {A_BUTTON}MARCAR {B_BUTTON}CANCELAR
+
+@ gText_PokenavMatchCall_TrainerListButtons
+< {A_BUTTON}MENU {B_BUTTON}CANCEL
+> {A_BUTTON}MENU {B_BUTTON}CANCELAR
+
+@ gText_PokenavMatchCall_CallMenuButtons
+< {A_BUTTON}OK {B_BUTTON}CANCEL
+> {A_BUTTON}OK {B_BUTTON}CANCELAR
+
+@ gText_PokenavMatchCall_CheckTrainerButtons
+< {B_BUTTON}CANCEL
+> {B_BUTTON}CANCELAR
+
+@ gText_PokenavRibbons_MonListButtons
+< {A_BUTTON}RIBBONS {B_BUTTON}CANCEL
+> {A_BUTTON}FITAS {B_BUTTON}CANCELAR
+
+@ gText_PokenavRibbons_RibbonListButtons
+< {A_BUTTON}CHECK {B_BUTTON}CANCEL
+> {A_BUTTON}VER {B_BUTTON}CANCELAR
+
+@ gText_PokenavRibbons_RibbonCheckButtons
+< {B_BUTTON}CANCEL
+> {B_BUTTON}CANCELAR
+
+@ gText_NatureSlash
+< NATURE/
+> NATUREZA/
+
+@ gText_TrainerCloseBy
+< That TRAINER is close by.\n
+< Talk to the TRAINER in person!
+> Esse TREINADOR está por perto.\n
+> Fale com o TREINADOR pessoalmente!
+
+@ gText_InParty
+< IN PARTY
+> EQUIPE
+
+@ gText_Number2
+< No. 
+> N.º 
+
+@ gText_Ribbons
+< RIBBONS
+> FITAS
+
+@ gText_Unknown
+< UNKNOWN
+> DESCONHECIDO
+
+@ gText_Call
+< CALL
+> LIGAR
+
+@ gText_Check
+< CHECK
+> VER
+
+@ gText_Cancel6
+< CANCEL
+> CANCELAR
+
+@ gText_NumberIndex
+< No. {DYNAMIC 0}
+> N.º {DYNAMIC 0}
+
+@ gText_RibbonsF700
+< RIBBONS {DYNAMIC 0}
+> FITAS {DYNAMIC 0}
+
+# --- EASY CHAT (the prompts are one line of 192 dots each; the titles 144) ---------------------------------------------
+@ gText_CombineFourWordsOrPhrases
+< Combine four words or phrases
+> Combine quatro palavras ou frases
+
+@ gText_AndMakeYourProfile
+< and make your profile.
+> e crie o seu perfil.
+
+@ gText_CombineSixWordsOrPhrases
+< Combine six words or phrases
+> Combine seis palavras ou frases
+
+@ gText_AndMakeAMessage
+< and make a message.
+> e crie uma mensagem.
+
+@ gText_FindWordsThatDescribeYour
+< Find words that describe your
+> Encontre palavras que descrevam
+
+@ gText_FeelingsRightNow
+< feelings right now.
+> o que você sente agora.
+
+@ gText_WithFourPhrases
+< With four phrases,
+> Com quatro frases,
+
+@ gText_CombineNineWordsOrPhrases
+< Combine nine words or phrases
+> Combine nove palavras ou frases
+
+@ gText_AndMakeAMessage2
+< and make a message.
+> e crie uma mensagem.
+
+@ gText_ChangeJustOneWordOrPhrase
+< Change just one word or phrase
+> Mude só uma palavra ou frase
+
+@ gText_AndImproveTheBardsSong
+< and improve the BARD's song.
+> e melhore a canção do BARDO.
+
+@ gText_YourProfile
+< Your profile
+> Seu perfil
+
+@ gText_YourFeelingAtTheBattlesStart
+< Your feeling at the battle's start
+> Seu humor ao iniciar a batalha
+
+@ gText_WhatYouSayIfYouWin
+< What you say if you win a battle
+> O que dizer ao vencer uma batalha
+
+@ gText_WhatYouSayIfYouLose
+< What you say if you lose a battle
+> O que dizer ao perder uma batalha
+
+@ gText_TheAnswer
+< The answer
+> A resposta
+
+@ gText_TheMailMessage
+< The MAIL message
+> A mensagem da CARTA
+
+@ gText_TheMailSalutation
+< The MAIL salutation
+> A saudação da CARTA
+
+@ gText_TheBardsSong2
+< The new song
+> A nova canção
+
+@ gText_CombineTwoWordsOrPhrases
+< Combine two words or phrases
+> Combine duas palavras ou frases
+
+@ gText_AndMakeATrendySaying
+< and make a trendy saying.
+> e crie uma expressão da moda.
+
+@ gText_TheTrendySaying
+< The trendy saying
+> A expressão da moda
+
+@ gText_IsAsShownOkay
+< is as shown. Okay?
+> ficou assim. Tudo bem?
+
+@ gText_CombineTwoWordsOrPhrases2
+< Combine two words or phrases
+> Combine duas palavras ou frases
+
+@ gText_ToTeachHerAGoodSaying
+< to teach her a good saying.
+> para ensinar a ela um bom ditado.
+
+@ gText_FindWordsWhichFit
+< Find words which fit
+> Encontre palavras que combinem
+
+@ gText_TheTrainersImage
+< the TRAINER's image.
+> com a imagem do TREINADOR.
+
+@ gText_TheImage
+< The image:
+> A imagem:
+
+@ gText_OutOfTheListedChoices
+< Out of the listed choices,
+> Entre as opções listadas,
+
+@ gText_SelectTheAnswerToTheQuiz
+< select the answer to the quiz!
+> escolha a resposta do quiz!
+
+@ gText_AndCreateAQuiz
+< and create a quiz!
+> e crie um quiz!
+
+@ gText_PickAWordOrPhraseAnd
+< Pick a word or phrase and
+> Escolha uma palavra ou frase e
+
+@ gText_SetTheQuizAnswer
+< set the quiz answer.
+> defina a resposta do quiz.
+
+@ gText_TheAnswerColon
+< The answer:
+> A resposta:
+
+@ gText_TheQuizColon
+< The quiz:
+> O quiz:
+
+@ gText_ApprenticePhrase
+< Apprentice's phrase:
+> Frase do APRENDIZ:
+
+@ gText_QuitEditing
+< Quit editing?
+> Sair da edição?
+
+@ gText_StopGivingPkmnMail
+< Stop giving the POKéMON MAIL?
+> Parar de dar a CARTA ao POKéMON?
+
+@ gText_AndFillOutTheQuestionnaire
+< and fill out the questionnaire.
+> e preencha o questionário.
+
+@ gText_LetsReplyToTheInterview
+< Let's reply to the interview!
+> Vamos responder à entrevista!
+
+@ gText_AllTextBeingEditedWill
+< All the text being edited will
+> Todo o texto em edição será
+
+@ gText_BeDeletedThatOkay
+< be deleted. Is that okay?
+> apagado. Tudo bem?
+
+@ gText_QuitEditing2
+< Quit editing?
+> Sair da edição?
+
+@ gText_EditedTextWillNotBeSaved
+< The edited text will not be saved.
+> O texto editado não será salvo.
+
+@ gText_IsThatOkay
+< Is that okay?
+> Tudo bem?
+
+@ gText_PleaseEnterPhraseOrWord
+< Please enter a phrase or word.
+> Digite uma frase ou palavra.
+
+@ gText_EntireTextCantBeDeleted
+< The entire text can't be deleted.
+> Não dá para apagar o texto todo.
+
+@ gText_OnlyOnePhrase
+< Only one phrase may be changed.
+> Só uma frase pode ser mudada.
+
+@ gText_OriginalSongWillBeUsed
+< The original song will be used.
+> A canção original será usada.
+
+@ gText_ThatsTrendyAlready
+< That's trendy already!
+> Já está na moda!
+
+@ gText_CombineTwoWordsOrPhrases3
+< Combine two words or phrases.
+> Combine duas palavras ou frases.
+
+@ gText_QuitGivingInfo
+< Quit giving information?
+> Parar de dar informações?
+
+@ gText_StopGivingPkmnMail2
+< Stop giving the POKéMON MAIL?
+> Parar de dar a CARTA ao POKéMON?
+
+@ gText_CreateAQuiz2
+< Create a quiz!
+> Crie um quiz!
+
+@ gText_SetTheAnswer
+< Set the answer!
+> Defina a resposta!
+
+@ gText_CancelSelection
+< Cancel the selection?
+> Cancelar a seleção?
+
+@ gText_Profile
+< PROFILE
+> PERFIL
+
+@ gText_AtTheBattlesStart
+< At the battle's start:
+> No início da batalha:
+
+@ gText_UponWinningABattle
+< Upon winning a battle:
+> Ao vencer uma batalha:
+
+@ gText_UponLosingABattle
+< Upon losing a battle:
+> Ao perder uma batalha:
+
+@ gText_TheBardsSong
+< The BARD's Song
+> A canção do BARDO
+
+@ gText_WhatsHipAndHappening
+< What's hip and happening?
+> O que está na moda?
+
+@ gText_Interview
+< Interview
+> Entrevista
+
+@ gText_GoodSaying
+< Good saying
+> Bom ditado
+
+@ gText_FansQuestion
+< Fan's question
+> Pergunta do fã
+
+@ gText_ApprenticesPhrase
+< Apprentice's phrase
+> Frase do APRENDIZ
+
+@ gText_Questionnaire
+< QUESTIONNAIRE
+> QUESTIONÁRIO
+
+@ gText_YouCannotQuitHere
+< You cannot quit here.
+> Você não pode sair daqui.
+
+@ gText_SectionMustBeCompleted
+< This section must be completed.
+> Esta seção precisa ser preenchida.
+
+@ gText_F700sQuiz
+< {DYNAMIC 0}'s quiz
+> Quiz de {DYNAMIC 0}
+
+@ gText_Lady
+< Lady
+> Dama
+
+@ gText_AfterYouHaveReadTheQuiz
+< After you have read the quiz
+> Depois de ler a pergunta do quiz,
+
+@ gText_QuestionPressTheAButton
+< question, press the A Button.
+> aperte o Botão A.
+
+@ gText_TheQuizAnswerIs
+< The quiz answer is?
+> A resposta do quiz é?
+
+@ gText_LikeToQuitQuiz
+< Would you like to quit this quiz
+> Quer desistir do desafio
+
+@ gText_ChallengeQuestionMark
+< challenge?
+> do quiz?
+
+@ gText_IsThisQuizOK
+< Is this quiz OK?
+> Este quiz está bom?
+
+@ gText_CreateAQuiz
+< Create a quiz!
+> Crie um quiz!
+
+@ gText_SelectTheAnswer
+< Select the answer!
+> Escolha a resposta!
+
+@ gText_LyricsCantBeDeleted
+< The lyrics can't be deleted.
+> A letra não pode ser apagada.
+
+# --- Region map, POKéBLOCK feeding, save and clock messages ------------------------------------------------------
+@ gText_PokemonLeague
+< POKéMON LEAGUE
+> LIGA POKéMON
+
+@ gText_PokemonCenter
+< POKéMON CENTER
+> CENTRO POKéMON
+
+@ gText_GetsAPokeBlockQuestion
+<  gets a {POKEBLOCK}?
+>  recebe um {POKEBLOCK}?
+
+@ gText_Coolness
+< Coolness 
+> Estilo 
+
+@ gText_Beauty3
+< Beauty 
+> Beleza 
+
+@ gText_Cuteness
+< Cuteness 
+> Fofura 
+
+@ gText_Smartness
+< Smartness 
+> Esperteza 
+
+@ gText_Toughness
+< Toughness 
+> Dureza 
+
+@ gText_WasEnhanced
+< was enhanced!
+> aumentou!
+
+@ gText_NothingChanged
+< Nothing changed!
+> Nada mudou!
+
+@ gText_WontEatAnymore
+< It won't eat anymore…
+> Não quer mais comer…
+
+@ gText_SaveFailedCheckingBackup
+< Save failed. Checking the backup\n
+< memory… Please wait.\n
+< {COLOR RED}“Time required: about 1 minute”
+> Falha ao salvar. Verificando a\n
+> memória de backup… Aguarde.\n
+> {COLOR RED}“Tempo necessário: cerca de 1 minuto”
+
+@ gText_BackupMemoryDamaged
+< The backup memory is damaged, or\n
+< the internal battery has run dry.\n
+< You can still play, but not save.
+> A memória de backup está danificada\n
+> ou a bateria interna acabou.\n
+> É possível jogar, mas não salvar.
+
+@ gText_GamePlayCannotBeContinued
+< {COLOR RED}“Game play cannot be continued.\n
+< Returning to the title screen…”
+> {COLOR RED}“Não é possível continuar o jogo.\n
+> Voltando à tela de título…”
+
+@ gText_CheckCompleted
+< Check completed.\n
+< Attempting to save again.\n
+< Please wait.
+> Verificação concluída.\n
+> Tentando salvar de novo.\n
+> Aguarde.
+
+@ gText_SaveCompleteGameCannotContinue
+< Save completed.\n
+< {COLOR RED}“Game play cannot be continued.\n
+< Returning to the title screen.”
+> Jogo salvo.\n
+> {COLOR RED}“Não é possível continuar o jogo.\n
+> Voltando à tela de título.”
+
+@ gText_SaveCompletePressA
+< Save completed.\n
+< {COLOR RED}“Please press the A Button.”
+> Jogo salvo.\n
+> {COLOR RED}“Aperte o Botão A.”
+
+@ gText_Ferry
+< FERRY
+> BALSA
+
+@ gText_SecretBase
+< SECRET BASE
+> BASE SECRETA
+
+@ gText_Hideout
+< HIDEOUT
+> COVIL
+
+@ gText_ResetRTCConfirmCancel
+< Reset RTC?\n
+< A: Confirm, B: Cancel
+> Reiniciar o RTC?\n
+> A: Confirmar, B: Cancelar
+
+@ gText_PresentTime
+< Present time in game
+> Hora atual no jogo
+
+@ gText_PreviousTime
+< Previous time in game
+> Hora anterior no jogo
+
+@ gText_PleaseResetTime
+< Please reset the time.
+> Acerte a hora novamente.
+
+@ gText_ClockHasBeenReset
+< The clock has been reset.\n
+< Data will be saved. Please wait.
+> O relógio foi reajustado.\n
+> Os dados serão salvos. Aguarde.
+
+@ gText_SaveCompleted
+< Save completed.
+> Jogo salvo.
+
+@ gText_SaveFailed
+< Save failed…
+> Falha ao salvar…
+
+@ gText_NoSaveFileCantSetTime
+< There is no save file, so the time\n
+< can't be set.
+> Não há jogo salvo, então não é\n
+> possível acertar a hora.
+
+@ gText_InGameClockUsable
+< The in-game clock adjustment system\n
+< is now useable.
+> O sistema de ajuste do relógio do\n
+> jogo já pode ser usado.
+
+# --- Game CORNER and TV show words. The TV text reads "o prêmio {STR_VAR_2}", "muito {STR_VAR_1}" (masculine). ------------
+@ gText_Slots
+< SLOTS
+> CAÇA-NÍQUEIS
+
+@ gText_Roulette
+< ROULETTE
+> ROLETA
+
+@ gText_Good
+< Good
+> Bom
+
+@ gText_VeryGood
+< Very good
+> Muito bom
+
+@ gText_Excellent
+< Excellent
+> Excelente
+
+@ gText_SoSo
+< So-so
+> Mais ou menos
+
+@ gText_Bad
+< Bad
+> Ruim
+
+@ gText_TheWorst
+< The worst
+> O pior
+
+@ gText_Spicy2
+< spicy
+> picante
+
+@ gText_Dry2
+< dry
+> seco
+
+@ gText_Sweet2
+< sweet
+> doce
+
+@ gText_Bitter2
+< bitter
+> amargo
+
+@ gText_Sour2
+< sour
+> azedo
+
+@ gText_Single
+< SINGLE
+> SIMPLES
+
+@ gText_Double
+< DOUBLE
+> DUPLA
+
+@ gText_Jackpot
+< jackpot
+> máximo
+
+@ gText_First
+< first
+> de primeiro lugar
+
+@ gText_Second
+< second
+> de segundo lugar
+
+@ gText_Third
+< third
+> de terceiro lugar
+
+@ gText_0Pts
+< 0 pts
+> 0 pts
+
+@ gText_10Pts
+< 10 pts
+> 10 pts
+
+@ gText_20Pts
+< 20 pts
+> 20 pts
+
+@ gText_30Pts
+< 30 pts
+> 30 pts
+
+@ gText_40Pts
+< 40 pts
+> 40 pts
+
+@ gText_50Pts
+< 50 pts
+> 50 pts
+
+@ gText_60Pts
+< 60 pts
+> 60 pts
+
+@ gText_70Pts
+< 70 pts
+> 70 pts
+
+@ gText_80Pts
+< 80 pts
+> 80 pts
+
+@ gText_90Pts
+< 90 pts
+> 90 pts
+
+@ gText_100Pts
+< 100 pts
+> 100 pts
+
+# --- Battle Frontier EXCHANGE SERVICE lists (a name, a column, the price in PB). -----------------------------------------
+# The lists size themselves; the column moved from 94 and 88 to 100 so BONECO CHIKORITA and BONECO BLASTOISE fit.
+@ gText_KissPoster16BP
+< KISS POSTER{CLEAR_TO 94}16BP
+> PÔSTER KISS{CLEAR_TO 100}16PB
+
+@ gText_KissCushion32BP
+< KISS CUSHION{CLEAR_TO 94}32BP
+> ALMOFADA KISS{CLEAR_TO 100}32PB
+
+@ gText_SmoochumDoll32BP
+< SMOOCHUM DOLL{CLEAR_TO 94}32BP
+> BONECO SMOOCHUM{CLEAR_TO 100}32PB
+
+@ gText_TogepiDoll48BP
+< TOGEPI DOLL{CLEAR_TO 94}48BP
+> BONECO TOGEPI{CLEAR_TO 100}48PB
+
+@ gText_MeowthDoll48BP
+< MEOWTH DOLL{CLEAR_TO 94}48BP
+> BONECO MEOWTH{CLEAR_TO 100}48PB
+
+@ gText_ClefairyDoll48BP
+< CLEFAIRY DOLL{CLEAR_TO 94}48BP
+> BONECO CLEFAIRY{CLEAR_TO 100}48PB
+
+@ gText_DittoDoll48BP
+< DITTO DOLL{CLEAR_TO 94}48BP
+> BONECO DITTO{CLEAR_TO 100}48PB
+
+@ gText_CyndaquilDoll80BP
+< CYNDAQUIL DOLL{CLEAR_TO 94}80BP
+> BONECO CYNDAQUIL{CLEAR_TO 100}80PB
+
+@ gText_ChikoritaDoll80BP
+< CHIKORITA DOLL{CLEAR_TO 94}80BP
+> BONECO CHIKORITA{CLEAR_TO 100}80PB
+
+@ gText_TotodileDoll80BP
+< TOTODILE DOLL{CLEAR_TO 94}80BP
+> BONECO TOTODILE{CLEAR_TO 100}80PB
+
+@ gText_LaprasDoll128BP
+< LAPRAS DOLL{CLEAR_TO 88}128BP
+> BONECO LAPRAS{CLEAR_TO 100}128PB
+
+@ gText_SnorlaxDoll128BP
+< SNORLAX DOLL{CLEAR_TO 88}128BP
+> BONECO SNORLAX{CLEAR_TO 100}128PB
+
+@ gText_VenusaurDoll256BP
+< VENUSAUR DOLL{CLEAR_TO 88}256BP
+> BONECO VENUSAUR{CLEAR_TO 100}256PB
+
+@ gText_CharizardDoll256BP
+< CHARIZARD DOLL{CLEAR_TO 88}256BP
+> BONECO CHARIZARD{CLEAR_TO 100}256PB
+
+@ gText_BlastoiseDoll256BP
+< BLASTOISE DOLL{CLEAR_TO 88}256BP
+> BONECO BLASTOISE{CLEAR_TO 100}256PB
+
+@ gText_Protein1BP
+< PROTEIN{CLEAR_TO 100}1BP
+> PROTEÍNA{CLEAR_TO 100}1PB
+
+@ gText_Calcium1BP
+< CALCIUM{CLEAR_TO 100}1BP
+> CÁLCIO{CLEAR_TO 100}1PB
+
+@ gText_Iron1BP
+< IRON{CLEAR_TO 100}1BP
+> FERRO{CLEAR_TO 100}1PB
+
+@ gText_Zinc1BP
+< ZINC{CLEAR_TO 100}1BP
+> ZINCO{CLEAR_TO 100}1PB
+
+@ gText_Carbos1BP
+< CARBOS{CLEAR_TO 100}1BP
+> CARBONO{CLEAR_TO 100}1PB
+
+@ gText_HpUp1BP
+< HP UP{CLEAR_TO 100}1BP
+> PS UP{CLEAR_TO 100}1PB
+
+@ gText_Leftovers48BP
+< LEFTOVERS{CLEAR_TO 94}48BP
+> SOBRAS{CLEAR_TO 94}48PB
+
+@ gText_WhiteHerb48BP
+< WHITE HERB{CLEAR_TO 94}48BP
+> ERVA BRANCA{CLEAR_TO 94}48PB
+
+@ gText_QuickClaw48BP
+< QUICK CLAW{CLEAR_TO 94}48BP
+> GARRA RÁPIDA{CLEAR_TO 94}48PB
+
+@ gText_MentalHerb48BP
+< MENTAL HERB{CLEAR_TO 94}48BP
+> ERVA MENTAL{CLEAR_TO 94}48PB
+
+@ gText_BrightPowder64BP
+< BRIGHTPOWDER{CLEAR_TO 94}64BP
+> PÓ BRILHANTE{CLEAR_TO 94}64PB
+
+@ gText_ChoiceBand64BP
+< CHOICE BAND{CLEAR_TO 94}64BP
+> FAIXA SELETA{CLEAR_TO 94}64PB
+
+@ gText_KingsRock64BP
+< KING'S ROCK{CLEAR_TO 94}64BP
+> PEDRA DO REI{CLEAR_TO 94}64PB
+
+@ gText_FocusBand64BP
+< FOCUS BAND{CLEAR_TO 94}64BP
+> FAIXA FOCO{CLEAR_TO 94}64PB
+
+@ gText_ScopeLens64BP
+< SCOPE LENS{CLEAR_TO 94}64BP
+> LENTE MIRA{CLEAR_TO 94}64PB
+
+@ gText_Softboiled16BP
+< SOFTBOILED{CLEAR_TO 78}16BP
+> COZIDOS{CLEAR_TO 78}16PB
+
+@ gText_SeismicToss24BP
+< SEISMIC TOSS{CLEAR_TO 78}24BP
+> GIRO SÍSMICO{CLEAR_TO 78}24PB
+
+@ gText_DreamEater24BP
+< DREAM EATER{CLEAR_TO 78}24BP
+> DEVORA-SONHO{CLEAR_TO 78}24PB
+
+@ gText_MegaPunch24BP
+< MEGA PUNCH{CLEAR_TO 78}24BP
+> MEGASSOCO{CLEAR_TO 78}24PB
+
+@ gText_MegaKick48BP
+< MEGA KICK{CLEAR_TO 78}48BP
+> MEGACHUTE{CLEAR_TO 78}48PB
+
+@ gText_BodySlam48BP
+< BODY SLAM{CLEAR_TO 78}48BP
+> TROMBADA{CLEAR_TO 78}48PB
+
+@ gText_RockSlide48BP
+< ROCK SLIDE{CLEAR_TO 78}48BP
+> DESLIZAMENTO{CLEAR_TO 78}48PB
+
+@ gText_Counter48BP
+< COUNTER{CLEAR_TO 78}48BP
+> CONTRAGOLPE{CLEAR_TO 78}48PB
+
+@ gText_ThunderWave48BP
+< THUNDER WAVE{CLEAR_TO 78}48BP
+> ONDA TROVÃO{CLEAR_TO 78}48PB
+
+@ gText_SwordsDance48BP
+< SWORDS DANCE{CLEAR_TO 78}48BP
+> DANÇA ESPADA{CLEAR_TO 78}48PB
+
+@ gText_DefenseCurl16BP
+< DEFENSE CURL{CLEAR_TO 78}16BP
+> ENROSCAR{CLEAR_TO 78}16PB
+
+@ gText_Snore24BP
+< SNORE{CLEAR_TO 78}24BP
+> RONCO{CLEAR_TO 78}24PB
+
+@ gText_MudSlap24BP
+< MUD-SLAP{CLEAR_TO 78}24BP
+> TAPA DE LAMA{CLEAR_TO 78}24PB
+
+@ gText_Swift24BP
+< SWIFT{CLEAR_TO 78}24BP
+> ATAQUE VELOZ{CLEAR_TO 78}24PB
+
+@ gText_IcyWind24BP
+< ICY WIND{CLEAR_TO 78}24BP
+> VENTO GELADO{CLEAR_TO 78}24PB
+
+@ gText_Endure48BP
+< ENDURE{CLEAR_TO 78}48BP
+> RESISTÊNCIA{CLEAR_TO 78}48PB
+
+@ gText_PsychUp48BP
+< PSYCH UP{CLEAR_TO 78}48BP
+> PSICOCARGA{CLEAR_TO 78}48PB
+
+@ gText_IcePunch48BP
+< ICE PUNCH{CLEAR_TO 78}48BP
+> SOCO DE GELO{CLEAR_TO 78}48PB
+
+@ gText_ThunderPunch48BP
+< THUNDERPUNCH{CLEAR_TO 78}48BP
+> SOCO TROVÃO{CLEAR_TO 78}48PB
+
+@ gText_FirePunch48BP
+< FIRE PUNCH{CLEAR_TO 78}48BP
+> SOCO DE FOGO{CLEAR_TO 78}48PB
+
+# --- The TRAINER CARD ---------------------------------------------------------------------------------------
+@ gText_PkmnFainted_FldPsn
+< {STR_VAR_1} fainted…\p
+< \n
+> {STR_VAR_1} desmaiou…\p\n
+
+@ gText_Marco
+< MARCO
+> MARCO
+
+@ gText_TrainerCardName
+< NAME: 
+> NOME: 
+
+@ gText_TrainerCardIDNo
+< IDNo.
+> IDNo.
+
+@ gText_TrainerCardMoney
+< MONEY
+> DINHEIRO
+
+@ gText_TrainerCardPokedex
+< POKéDEX
+> POKéDEX
+
+@ gText_Points
+<  points
+>  pontos
+
+@ gText_TrainerCardTime
+< TIME
+> TEMPO
+
+@ gText_Var1sTrainerCard
+< {STR_VAR_1}'s TRAINER CARD
+> CARTÃO DE {STR_VAR_1}
+
+@ gText_HallOfFameDebut
+< HALL OF FAME DEBUT  
+> ESTREIA NO SALÃO DA FAMA  
+
+@ gText_LinkBattles
+< LINK BATTLES
+> BATALHAS LINK
+
+@ gText_LinkCableBattles
+< LINK CABLE BATTLES
+> BATALHAS COM CABO LINK
+
+@ gText_WinsLosses
+< W:{COLOR RED}{SHADOW LIGHT_RED}{STR_VAR_1}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}  L:{COLOR RED}{SHADOW LIGHT_RED}{STR_VAR_2}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}
+> V:{COLOR RED}{SHADOW LIGHT_RED}{STR_VAR_1}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}  D:{COLOR RED}{SHADOW LIGHT_RED}{STR_VAR_2}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}
+
+@ gText_PokemonTrades
+< POKéMON TRADES
+> TROCAS DE POKéMON
+
+@ gText_UnionTradesAndBattles
+< UNION TRADES & BATTLES
+> TROCAS E BATALHAS: UNIÃO
+
+@ gText_BerryCrush
+< BERRY CRUSH
+> ESMAGA-FRUTAS
+
+@ gText_WaitingTrainerFinishReading
+< Waiting for the other TRAINER to\n
+< finish reading your TRAINER CARD.
+> Aguardando o outro TREINADOR\n
+> terminar de ver o CARTÃO DE TREINADOR.
+
+@ gText_PokeblocksWithFriends
+< {POKEBLOCK}S W/FRIENDS
+> {POKEBLOCK}S COM AMIGOS
+
+@ gText_WonContestsWFriends
+< WON CONTESTS W/FRIENDS
+> CONCURSOS GANHOS COM AMIGOS
+
+@ gText_BattlePtsWon
+< BATTLE POINTS WON
+> PONTOS DE BATALHA GANHOS
+
+@ gText_NumBP
+< {STR_VAR_1}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}BP
+> {STR_VAR_1}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}PB
+
+@ gText_BattleTower
+< BATTLE TOWER
+> TORRE DE BATALHA
+
+@ gText_WinsStraight
+< W/{COLOR RED}{SHADOW LIGHT_RED}{STR_VAR_1}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}  STRAIGHT/{COLOR RED}{SHADOW LIGHT_RED}{STR_VAR_2}
+> V/{COLOR RED}{SHADOW LIGHT_RED}{STR_VAR_1}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}  SEGUIDAS/{COLOR RED}{SHADOW LIGHT_RED}{STR_VAR_2}
+
+@ gText_BattleTower2
+< BATTLE TOWER
+> TORRE DE BATALHA
+
+@ gText_BattleDome
+< BATTLE DOME
+> CÚPULA DE BATALHA
+
+@ gText_BattlePalace
+< BATTLE PALACE
+> PALÁCIO DE BATALHA
+
+@ gText_BattleFactory
+< BATTLE FACTORY
+> FÁBRICA DE BATALHA
+
+@ gText_BattleArena
+< BATTLE ARENA
+> ARENA DE BATALHA
+
+@ gText_BattlePike
+< BATTLE PIKE
+> PIQUE DE BATALHA

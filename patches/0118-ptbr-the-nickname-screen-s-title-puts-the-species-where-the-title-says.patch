@@ -1,0 +1,46 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 04:53:02 -0300
+Subject: [PATCH] ptbr: the nickname screen's title puts the species where the
+ title says
+
+The title is the species' name followed by the first 15 bytes of
+gText_PkmnsNickname ("'s nickname?"). Portuguese needs the name after
+"Apelido de", so with PORT_LANG_PTBR the title is expanded with the species
+in {STR_VAR_1}, wherever the catalog writes it.
+---
+ src/naming_screen.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/src/naming_screen.c b/src/naming_screen.c
+index aaadd6393..aa12acbca 100644
+--- a/src/naming_screen.c
++++ b/src/naming_screen.c
+@@ -27,6 +27,7 @@
+ #include "overworld.h"
+ #include "walda_phrase.h"
+ #include "main.h"
++#include "platform/language.h"
+ #include "constants/event_objects.h"
+ #include "constants/rgb.h"
+ 
+@@ -1720,8 +1721,17 @@ static void DrawMonTextEntryBox(void)
+ {
+     u8 buffer[32];
+ 
+-    StringCopy(buffer, gSpeciesNames[sNamingScreen->monSpecies]);
+-    StringAppendN(buffer, sNamingScreen->template->title, 15);
++    if (PORT_LANG_PTBR)
++    {
++        // "Apelido de {STR_VAR_1}?": the species goes where the title says, not before it.
++        StringCopy(gStringVar1, gSpeciesNames[sNamingScreen->monSpecies]);
++        StringExpandPlaceholders(buffer, sNamingScreen->template->title);
++    }
++    else
++    {
++        StringCopy(buffer, gSpeciesNames[sNamingScreen->monSpecies]);
++        StringAppendN(buffer, sNamingScreen->template->title, 15);
++    }
+     FillWindowPixelBuffer(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], PIXEL_FILL(1));
+     AddTextPrinterParameterized(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX], FONT_NORMAL, buffer, 8, 1, 0, 0);
+     PutWindowTilemap(sNamingScreen->windows[WIN_TEXT_ENTRY_BOX]);

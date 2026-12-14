@@ -1,0 +1,50 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 04:30:09 -0300
+Subject: [PATCH] ptbr: a berry's size is shown in centimeters
+
+The berry tag screen converts the berry's size (millimeters) to inches. With
+PORT_LANG_PTBR it prints centimeters and tenths ("2,0 cm"); the catalog's
+gText_Var1DotVar2 supplies the comma and the unit.
+---
+ src/berry_tag_screen.c | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
+
+diff --git a/src/berry_tag_screen.c b/src/berry_tag_screen.c
+index 6ff73a75e..051c053da 100644
+--- a/src/berry_tag_screen.c
++++ b/src/berry_tag_screen.c
+@@ -26,6 +26,7 @@
+ #include "item_menu_icons.h"
+ #include "decompress.h"
+ #include "international_string_util.h"
++#include "platform/language.h"
+ #include "constants/items.h"
+ #include "constants/rgb.h"
+ #include "constants/songs.h"
+@@ -418,11 +419,20 @@ static void PrintBerrySize(void)
+     {
+         u32 inches, fraction;
+ 
+-        inches = 1000 * berry->size / 254;
+-        if (inches % 10 > 4)
+-            inches += 10;
+-        fraction = (inches % 100) / 10;
+-        inches /= 100;
++        if (PORT_LANG_PTBR)
++        {
++            // The size is in millimeters: 20 is "2,0 cm" (the catalog's gText_Var1DotVar2).
++            inches = berry->size / 10;
++            fraction = berry->size % 10;
++        }
++        else
++        {
++            inches = 1000 * berry->size / 254;
++            if (inches % 10 > 4)
++                inches += 10;
++            fraction = (inches % 100) / 10;
++            inches /= 100;
++        }
+ 
+         ConvertIntToDecimalStringN(gStringVar1, inches, STR_CONV_MODE_LEFT_ALIGN, 2);
+         ConvertIntToDecimalStringN(gStringVar2, fraction, STR_CONV_MODE_LEFT_ALIGN, 2);

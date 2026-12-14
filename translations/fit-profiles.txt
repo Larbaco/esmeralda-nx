@@ -109,7 +109,8 @@ profile battle_menu font=normal width=96 lines=2
 profile battle_type font=normal width=66 lines=2
 profile typename font=normal width=48 lines=1 maxchars=6
 profile movename font=normal width=72 lines=1 maxchars=12
-profile category font=normal width=72 lines=1 maxchars=11
+# The Pokedex category follows POKéMON in the PT-BR build (patch 0114): 56 dots, a space, then at most 100.
+profile category font=normal width=100 lines=1 maxchars=11
 use battle_prompt key gText_WhatWillPkmnDo
 use battle_prompt key gText_WhatWillPkmnDo2
 use battle_menu key gText_BattleMenu
@@ -122,11 +123,58 @@ use battle key gText_PkmnIsEvolving
 use battle key gText_CongratsPkmnEvolved
 use battle key gText_PkmnStoppedEvolving
 use battle key gText_StatRose
+use battle key gText_DefendersStatRose
+use battle key gText_PkmnsXPreventsSwitching
+use battle key gText_PkmnGettingPumped
+use battle key gText_PkmnShroudedInMist
 use field key gText_BirchInTrouble
 use field key gText_ConfirmStarterChoice
 use field key gText_IsThisTheCorrectTime
 use menu_word key gText_Confirm3
 use yesno2 key gText_YesNo
+
+# The SAFARI ZONE's counters sit on the healthbox: small font, 8 tiles for the title, 6 for the
+# count (47 dots right-aligned, two digits take 12); the Win/Loss/Draw words fill 6 and 7 tiles.
+profile safari_title font=small width=64 lines=1
+profile safari_left font=small width=40 lines=1
+profile battle_title font=normal width=130 lines=1
+profile outcome font=normal width=48 lines=1
+profile nickname font=normal width=100 lines=1 maxchars=10
+use safari_title key gText_SafariBalls
+use safari_left key gText_SafariBallLeft
+use outcome key gText_Win
+use outcome key gText_Loss
+use outcome key gText_Draw
+use nickname key gText_BadEgg
+use nickname key gText_BattleWallyName
+use menu_word key gText_Are*
+use menu_word key gText_SpaceAndSpace
+use battle_menu key gText_SafariZoneMenu
+use battle_prompt key gText_WhatWillWallyDo
+use battle key gText_LinkStandby
+
+use battle key gText_TheGreatNewHope
+use battle key gText_WillChampionshipDreamComeTrue
+use battle key gText_AFormerChampion
+use battle key gText_ThePreviousChampion
+use battle key gText_TheUnbeatenChampion
+use battle key gText_RecordBattleToPass
+use battle key gText_BattleRecordedOnPass
+var key gText_BattleRecordedOnPass B_PLAYER_NAME=48
+use battle key gText_Judgment
+use menu_word key gText_Vs
+use battle_title key gText_BattleTourney
+use menu_word key gText_Mind
+use menu_word key gText_Skill
+use menu_word key gText_Body
+
+# A move named by its type (the battle's {B_CURRENT_MOVE} for NATURE POWER and the like): one word group, inserted in a battle line.
+profile atype font=normal width=100 lines=1
+use atype key src/battle_message.c:sATypeMove_Table*
+
+# The REFEREE's scores are one digit.
+var key src/battle_message.c:sText_Ref* B_BUFF1=12 B_BUFF2=12
+var key gText_Judgment B_BUFF1=12 B_BUFF2=12
 
 # What a {STR_VAR_n} holds where it is not a name of ten letters or less.
 var key RivalsHouse_1F_Text_OhYoureTheNewNeighbor STR_VAR_1=47
@@ -149,4 +197,301 @@ use menu_word key gText_Love
 # The map name popup: the name centered in 80 dots, in the narrow font.
 profile mapname font=narrow width=80 lines=1
 use mapname key MAPSEC_*
+use mapname key src/map_name_popup.c:sText_Pyramid*
+use field key gDaycareText_*
 var key MAPSEC_AQUA_HIDEOUT_OLD.name AQUA=24
+
+# --- Wave 3: names and descriptions (windows read from pret's window templates) ---
+# Names: the move and ability columns are 9 tiles (72 dots) wide. An item name starts at x=8 in a 120-dot
+# list that ends in a quantity (narrow, 24 dots) or, in the mart, a price (about 30): 80 dots is what is
+# left there. The arrays hold ITEM_NAME_LENGTH 14 (13 letters), MOVE/ABILITY_NAME_LENGTH 12.
+profile itemname font=normal width=80 lines=1 maxchars=13
+profile abilityname font=normal width=72 lines=1 maxchars=12
+profile classname font=normal width=80 lines=1 maxchars=12
+profile naturename font=normal width=72 lines=1
+# The bag's and the mart's item description: 14 tiles (112 dots; the mart starts at x=3),
+# 3 lines. The summary's move description: 20 tiles from x=6, 2 lines. Its ability
+# description: one line in 18 tiles. A Pokedex entry: 4 lines of 224 dots, as pret's longest.
+profile itemdesc font=normal width=109 lines=3
+profile movedesc font=normal width=154 lines=2
+profile abilitydesc font=normal width=144 lines=1
+profile dextext font=normal width=224 lines=4
+# A ribbon's description is two lines of one row each (summary), a berry's two rows.
+profile ribbon font=normal width=126 lines=1
+profile berrydesc font=normal width=200 lines=1
+use itemname key gItems*.name
+profile berryname font=normal width=40 lines=1 maxchars=6
+use berryname key gBerries*.name
+use abilityname key gAbilityNames*
+use classname key gTrainerClassNames*
+use naturename file src/data/text/nature_names.h
+use itemdesc file src/data/text/item_descriptions.h
+use movedesc file src/data/text/move_descriptions.h
+use abilitydesc file src/data/text/abilities.h
+use dextext key g*PokedexText
+use ribbon key gRibbonDescription*
+use ribbon key gGiftRibbonDescription*
+use berrydesc key src/berry.c:sBerryDescription*
+
+# Speech printed in the field's message box.
+use field file data/text/trainers.inc
+use field file data/text/berries.inc
+use field file data/scripts/*
+use field file data/event_scripts.s
+use field file data/scripts/profile_man.inc
+
+# --- The party menu's prompts (src/data/party_menu.h: window templates, 8 dots a tile) --------------
+profile party_msg font=normal width=168 lines=1
+profile party_msg_mon font=normal width=128 lines=1
+profile party_msg_item font=normal width=160 lines=1
+profile party_msg_mail font=normal width=144 lines=1
+profile party_msg_holding font=normal width=160 lines=2
+use party_msg key gText_ChoosePokemon
+use party_msg key gText_ChoosePokemon2
+use party_msg key gText_MoveToWhere
+use party_msg key gText_TeachWhichPokemon
+use party_msg key gText_TeachWhichPokemon2
+use party_msg key gText_UseOnWhichPokemon
+use party_msg key gText_GiveToWhichPokemon
+use party_msg key gText_ChoosePokemonCancel
+use party_msg key gText_ChoosePokemonConfirm
+use party_msg key gText_NotEnoughHp
+use party_msg key gText_PokemonAreNeeded
+use party_msg key gText_PokemonCantBeSame
+use party_msg key gText_NoIdenticalHoldItems
+use party_msg key gText_CurrentIsTooFast
+use party_msg key gText_NoPokemonForBattle
+use party_msg_mon key gText_DoWhatWithPokemon
+use party_msg_mon key gText_RestoreWhichMove
+use party_msg_mon key gText_BoostPp
+use party_msg_item key gText_DoWhatWithItem
+use party_msg_mail key gText_DoWhatWithMail
+use party_msg_holding key gText_AlreadyHoldingOne
+
+# The rest of strings.c's first part that is a sentence: the message boxes of the bag, the party, the mart
+# and the PC are 26 to 28 tiles wide, two lines; `field` is the narrowest of them.
+use field key gText_UpdatingSaveExternalData
+use field key gText_SaveFileUpdated
+use field key gText_PokedexRegistration
+use field key gText_SearchingPleaseWait
+use field key gText_NoMatchingPkmnWereFound
+use field key gText_SearchForPkmnBasedOnParameters
+use field key gText_SwitchPokedexListings
+use field key gText_ReturnToPokedex
+use field key gText_SelectPokedexMode
+use field key gText_SelectPokedexListingMode
+use field key gText_ListByFirstLetter
+use field key gText_ListByBodyColor
+use field key gText_ListByType
+use field key gText_ExecuteSearchSwitch
+use field key gText_DexSortNumericalDescription
+use field key gText_DexSortAtoZDescription
+use field key gText_DexSortHeaviestDescription
+use field key gText_DexSortLightestDescription
+use field key gText_DexSortTallestDescription
+use field key gText_DexSortSmallestDescription
+use field key gText_WelcomeToHOF
+use field key gText_HOFDexRating
+use field key gText_HOFDexSaving
+use field key gText_HOFCorrupted
+use field key gText_LeagueChamp
+use field key gText_GoBackPrevMenu
+use field key gText_WhatWouldYouLike
+use field key gText_Var1IsSelected
+use field key gText_CantWriteMail
+use field key gText_NoPokemon
+use field key gText_Var1CantBeHeld
+use field key gText_Var1CantBeHeldHere
+use field key gText_DepositHowManyVar1
+use field key gText_DepositedVar2Var1s
+use field key gText_NoRoomForItems
+use field key gText_TossHowManyVar1s
+use field key gText_ThrewAwayVar2Var1s
+use field key gText_DadsAdvice
+use field key gText_CantDismountBike
+use field key gText_ItemFinderNearby
+use field key gText_ItemFinderOnTop
+use field key gText_ItemFinderNothing
+use field key gText_CoinCase
+use field key gText_TMHMContainedVar1
+use field key gText_PlayerUsedVar2
+use field key gText_RepelEffectsLingered
+use field key gText_UsedVar2WildLured
+use field key gText_UsedVar2WildRepelled
+use field key gText_BoxFull
+use field key gText_PowderQty
+use field key gText_ReturnToVar1
+use field key gText_ThrowAwayVar1
+use field key gText_Var1ThrownAway
+use field key gText_Var1AteTheVar2
+use field key gText_Var1HappilyAteVar2
+use field key gText_Var1DisdainfullyAteVar2
+use field key gText_Var1CertainlyHowMany
+use field key gText_Var1CertainlyHowMany2
+use field key gText_Var1IsItThatllBeVar2
+use field key gText_HereYouGoThankYou
+use field key gText_ThankYouIllSendItHome
+use field key gText_ThanksIllSendItHome
+use field key gText_YouDontHaveMoney
+use field key gText_NoMoreRoomForThis
+use field key gText_SpaceForVar1Full
+use field key gText_AnythingElseICanHelp
+use field key gText_CanIHelpWithAnythingElse
+use field key gText_ThrowInPremierBall
+use field key gText_CantBuyKeyItem
+use field key gText_HowManyToSell
+use field key gText_ICanPayVar1
+use field key gText_TurnedOverVar1ForVar2
+use field key gText_WontHaveEffect
+use field key gText_CantBeUsedOnPkmn
+use field key gText_PkmnCantSwitchOut
+use field key gText_PkmnAlreadyInBattle
+use field key gText_PkmnAlreadySelected
+use field key gText_PkmnHasNoEnergy
+use field key gText_CantSwitchWithAlly
+use field key gText_EggCantBattle
+use field key gText_CantUseUntilNewBadge
+use field key gText_NoMoreThanVar1Pkmn
+use field key gText_SendMailToPC
+use field key gText_MailSentToPC
+use field key gText_PCMailboxFull
+use field key gText_MailMessageWillBeLost
+use field key gText_RemoveMailBeforeItem
+use field key gText_PkmnWasGivenItem
+use field key gText_PkmnAlreadyHoldingItemSwitch
+use field key gText_PkmnNotHolding
+use field key gText_ReceivedItemFromPkmn
+use field key gText_MailTakenFromPkmn
+use field key gText_SwitchedPkmnItem
+use field key gText_PkmnHoldingItemCantHoldMail
+use field key gText_MailTransferredFromMailbox
+use field key gText_BagFullCouldNotRemoveItem
+use field key gText_PkmnLearnedMove3
+use field key gText_PkmnCantLearnMove
+use field key gText_PkmnNeedsToReplaceMove
+use field key gText_StopLearningMove2
+use field key gText_MoveNotLearned
+use field key gText_WhichMoveToForget
+use field key gText_12PoofForgotMove
+use field key gText_PkmnAlreadyKnows
+use field key gText_PkmnHPRestoredByVar2
+use field key gText_PkmnCuredOfPoison
+use field key gText_PkmnCuredOfParalysis
+use field key gText_PkmnWokeUp2
+use field key gText_PkmnBurnHealed
+use field key gText_PkmnThawedOut
+use field key gText_PPWasRestored
+use field key gText_PkmnRegainhedHealth
+use field key gText_PkmnBecameHealthy
+use field key gText_MovesPPIncreased
+use field key gText_PkmnElevatedToLvVar2
+use field key gText_PkmnBaseVar2StatIncreased
+use field key gText_PkmnFriendlyBaseVar2Fell
+use field key gText_PkmnAdoresBaseVar2Fell
+use field key gText_PkmnFriendlyBaseVar2CantFall
+use field key gText_PkmnSnappedOutOfConfusion
+use field key gText_PkmnGotOverInfatuation
+use field key gText_ThrowAwayItem
+use field key gText_ItemThrownAway
+use field key gText_NothingToCut
+use field key gText_CantSurfHere
+use field key gText_AlreadySurfing
+use field key gText_CantUseHere
+use field key gText_EnjoyCycling
+use field key gText_InUseAlready_PM
+use field key gText_PkmnCantParticipate
+use field key gText_CancelParticipation
+use field key gText_ReturnToWaitingRoom
+use field key gText_CancelChallenge
+use field key gText_EscapeFromHere
+use field key gText_ReturnToHealingSpot
+use field key gText_OnlyPkmnForBattle
+use field key gText_PkmnCantBeTradedNow
+use field key gText_EggCantBeTradedNow
+use field key gText_OtherTrainersPkmnCantBeTraded
+use field key gText_OtherTrainerCantAcceptPkmn
+use field key gText_CantTradeWithTrainer
+use field key gText_NotPkmnOtherTrainerWants
+use field key gText_EggWillTakeALongTime
+use field key gText_EggWillTakeSomeTime
+use field key gText_EggWillHatchSoon
+use field key gText_EggAboutToHatch
+use field key gText_HMMovesCantBeForgotten2
+use field key gText_OddEggFoundByCouple
+use field key gText_PeculiarEggNicePlace
+use field key gText_PeculiarEggTrade
+use field key gText_EggFromHotSprings
+use field key gText_EggFromTraveler
+use field key gText_OkayToDeleteFromRegistry
+use field key gText_RegisteredDataDeleted
+use field key gText_NoRegistry
+use field key gText_PutOutSelectedDecorItem
+use field key gText_StoreChosenDecorInPC
+use field key gText_ThrowAwayUnwantedDecors
+use field key gText_NoDecorations
+use field key gText_CantBePlacedHere
+use field key gText_InUseAlready
+use field key gText_MustBePlacedOnDesk
+use field key gText_CantPlaceInRoom
+use field key gText_CantThrowAwayInUse
+use field key gText_DecorationWillBeDiscarded
+use field key gText_DecorationThrownAway
+use field key gText_StopPuttingAwayDecorations
+use field key gText_NoDecorationHere
+use field key gText_ReturnDecorationToPC
+use field key gText_DecorationReturnedToPC
+use field key gText_NoDecorationsInUse
+
+# Windows that are not the 208 x 2 box. The bag's and mart's message windows are 27 tiles; an item or
+# a mon in a STR_VAR is at most 72 dots. The bag's toss prompts and the summary's memo show three lines
+# (the memo is 18 tiles wide: 144 dots; its {DYNAMIC} codes are colors and names the checker cannot size).
+profile shop_msg font=normal width=216 lines=2 scroll=1 var:STR_VAR_1=72 var:STR_VAR_2=72
+profile msg3 font=normal width=208 lines=3
+profile memo font=normal width=144 lines=3
+profile deco_msg font=normal width=240 lines=2 scroll=1
+use shop_msg key gText_Var1AndYouWantedVar2
+use shop_msg key gText_YouWantedVar1ThatllBeVar2
+use msg3 key gText_MoveVar1Where
+use msg3 key gText_CantStoreImportantItems
+use msg3 key gText_TooImportantToToss
+use msg3 key gText_ConfirmTossItems
+use memo key gText_XNatureMetAtYZ
+use memo key gText_XNatureHatchedAtYZ
+use memo key gText_XNatureFatefulEncounter
+use memo key gText_XNatureProbablyMetAt
+use memo key gText_XNatureObtainedInTrade
+use memo key gText_XNature
+use memo key gText_XNatureMetSomewhereAt
+use memo key gText_XNatureHatchedSomewhereAt
+use deco_msg key gText_NoMoreDecorations
+use deco_msg key gText_NoMoreDecorations2
+# The prices and quantities a mart sentence holds are numbers.
+var key gText_Var1AndYouWantedVar2 STR_VAR_2=18 STR_VAR_3=30
+var key gText_YouWantedVar1ThatllBeVar2 STR_VAR_2=30
+var key gText_Var1IsItThatllBeVar2 STR_VAR_2=30
+var key gText_PokemonAreNeeded STR_VAR_1=12
+
+# The summary screen's labels (src/pokemon_summary_screen.c, windows in tiles of 8 dots): the title boxes are
+# 11 tiles with the text at x=2; the right-hand stat names are centered in 36 dots (a wider one wraps to the
+# right edge: the glyphs would be cut); the contest page's labels fit 5 tiles.
+profile summary_title font=normal width=86 lines=1
+profile stat_left font=normal width=42 lines=1
+profile stat_right font=normal width=38 lines=1
+profile appeal_jam font=normal width=40 lines=1
+use summary_title key gText_PkmnInfo
+use summary_title key gText_PkmnSkills
+use summary_title key gText_BattleMoves
+use summary_title key gText_ContestMoves
+use stat_left key gText_HP4
+use stat_left key gText_Attack3
+use stat_left key gText_Defense3
+use stat_right key gText_SpAtk4
+use stat_right key gText_SpDef4
+use stat_right key gText_Speed2
+use appeal_jam key gText_Appeal
+use appeal_jam key gText_Jam
+
+# The berry tag: a label, then the value at x=40.
+profile berry_label font=normal width=38 lines=1
+use berry_label key gText_SizeSlash
+use berry_label key gText_FirmSlash

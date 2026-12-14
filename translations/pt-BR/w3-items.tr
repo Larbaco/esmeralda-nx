@@ -1,0 +1,3665 @@
+# Wave 3: item names (src/data/items.h) and descriptions (item_descriptions.h).
+# Names: 13 letters, 80 dots (bag and mart list). Descriptions: 3 lines of 109 dots.
+@ gItems[ITEM_MASTER_BALL].name
+< MASTER BALL
+> BOLA MESTRA
+
+@ gItems[ITEM_ULTRA_BALL].name
+< ULTRA BALL
+> ULTRA BOLA
+
+@ gItems[ITEM_GREAT_BALL].name
+< GREAT BALL
+> GRANDE BOLA
+
+@ gItems[ITEM_POKE_BALL].name
+< POKé BALL
+> POKé BOLA
+
+@ gItems[ITEM_SAFARI_BALL].name
+< SAFARI BALL
+> BOLA SAFÁRI
+
+@ gItems[ITEM_NET_BALL].name
+< NET BALL
+> BOLA TELA
+
+@ gItems[ITEM_DIVE_BALL].name
+< DIVE BALL
+> BOLA IMERSÃO
+
+@ gItems[ITEM_NEST_BALL].name
+< NEST BALL
+> BOLA DE NINHO
+
+@ gItems[ITEM_REPEAT_BALL].name
+< REPEAT BALL
+> BOLA REPRISE
+
+@ gItems[ITEM_TIMER_BALL].name
+< TIMER BALL
+> BOLA TEMPO
+
+@ gItems[ITEM_LUXURY_BALL].name
+< LUXURY BALL
+> BOLA LUXO
+
+@ gItems[ITEM_PREMIER_BALL].name
+< PREMIER BALL
+> BOLA BRINDE
+
+@ gItems[ITEM_POTION].name
+< POTION
+> POÇÃO
+
+@ gItems[ITEM_ANTIDOTE].name
+< ANTIDOTE
+> ANTÍDOTO
+
+@ gItems[ITEM_BURN_HEAL].name
+< BURN HEAL
+> CURA QUEIMA
+
+@ gItems[ITEM_ICE_HEAL].name
+< ICE HEAL
+> CURA GELO
+
+@ gItems[ITEM_AWAKENING].name
+< AWAKENING
+> DESPERTAR
+
+@ gItems[ITEM_PARALYZE_HEAL].name
+< PARLYZ HEAL
+> CURA PARALIS.
+
+@ gItems[ITEM_FULL_RESTORE].name
+< FULL RESTORE
+> RESTAURAÇÃO
+
+@ gItems[ITEM_MAX_POTION].name
+< MAX POTION
+> POÇÃO MÁXIMA
+
+@ gItems[ITEM_HYPER_POTION].name
+< HYPER POTION
+> HIPERPOÇÃO
+
+@ gItems[ITEM_SUPER_POTION].name
+< SUPER POTION
+> SUPERPOÇÃO
+
+@ gItems[ITEM_FULL_HEAL].name
+< FULL HEAL
+> CURA TOTAL
+
+@ gItems[ITEM_REVIVE].name
+< REVIVE
+> REVIVER
+
+@ gItems[ITEM_MAX_REVIVE].name
+< MAX REVIVE
+> REVIVER MÁX.
+
+@ gItems[ITEM_FRESH_WATER].name
+< FRESH WATER
+> ÁGUA FRESCA
+
+@ gItems[ITEM_SODA_POP].name
+< SODA POP
+> REFRIGERANTE
+
+@ gItems[ITEM_LEMONADE].name
+< LEMONADE
+> LIMONADA
+
+@ gItems[ITEM_MOOMOO_MILK].name
+< MOOMOO MILK
+> LEITE MOOMOO
+
+@ gItems[ITEM_ENERGY_POWDER].name
+< ENERGYPOWDER
+> PÓ DE ENERGIA
+
+@ gItems[ITEM_ENERGY_ROOT].name
+< ENERGY ROOT
+> RAIZ ENERGIA
+
+@ gItems[ITEM_HEAL_POWDER].name
+< HEAL POWDER
+> PÓ DE CURA
+
+@ gItems[ITEM_REVIVAL_HERB].name
+< REVIVAL HERB
+> ERVA REVIVER
+
+@ gItems[ITEM_ETHER].name
+< ETHER
+> ÉTER
+
+@ gItems[ITEM_MAX_ETHER].name
+< MAX ETHER
+> ÉTER MÁXIMO
+
+@ gItems[ITEM_ELIXIR].name
+< ELIXIR
+> ELIXIR
+
+@ gItems[ITEM_MAX_ELIXIR].name
+< MAX ELIXIR
+> ELIXIR MÁX.
+
+@ gItems[ITEM_LAVA_COOKIE].name
+< LAVA COOKIE
+> DOCE DE LAVA
+
+@ gItems[ITEM_BLUE_FLUTE].name
+< BLUE FLUTE
+> PIFE AZUL
+
+@ gItems[ITEM_YELLOW_FLUTE].name
+< YELLOW FLUTE
+> PIFE AMARELO
+
+@ gItems[ITEM_RED_FLUTE].name
+< RED FLUTE
+> PIFE VERMELHO
+
+@ gItems[ITEM_BLACK_FLUTE].name
+< BLACK FLUTE
+> PIFE PRETO
+
+@ gItems[ITEM_WHITE_FLUTE].name
+< WHITE FLUTE
+> PIFE BRANCO
+
+@ gItems[ITEM_BERRY_JUICE].name
+< BERRY JUICE
+> SUCO DE FRUTA
+
+@ gItems[ITEM_SACRED_ASH].name
+< SACRED ASH
+> CINZA SACRA
+
+@ gItems[ITEM_SHOAL_SALT].name
+< SHOAL SALT
+> SAL SHOAL
+
+@ gItems[ITEM_SHOAL_SHELL].name
+< SHOAL SHELL
+> CONCHA SHOAL
+
+@ gItems[ITEM_RED_SHARD].name
+< RED SHARD
+> CACO VERMELHO
+
+@ gItems[ITEM_BLUE_SHARD].name
+< BLUE SHARD
+> CACO AZUL
+
+@ gItems[ITEM_YELLOW_SHARD].name
+< YELLOW SHARD
+> CACO AMARELO
+
+@ gItems[ITEM_GREEN_SHARD].name
+< GREEN SHARD
+> CACO VERDE
+
+@ gItems[ITEM_HP_UP].name
+< HP UP
+> PS UP
+
+@ gItems[ITEM_PROTEIN].name
+< PROTEIN
+> PROTEÍNA
+
+@ gItems[ITEM_IRON].name
+< IRON
+> FERRO
+
+@ gItems[ITEM_CARBOS].name
+< CARBOS
+> CARBONO
+
+@ gItems[ITEM_CALCIUM].name
+< CALCIUM
+> CÁLCIO
+
+@ gItems[ITEM_RARE_CANDY].name
+< RARE CANDY
+> DOCE RARO
+
+@ gItems[ITEM_PP_UP].name
+< PP UP
+> PP UP
+
+@ gItems[ITEM_ZINC].name
+< ZINC
+> ZINCO
+
+@ gItems[ITEM_PP_MAX].name
+< PP MAX
+> PP MÁXIMO
+
+@ gItems[ITEM_GUARD_SPEC].name
+< GUARD SPEC.
+> GUARDA ESP.
+
+@ gItems[ITEM_DIRE_HIT].name
+< DIRE HIT
+> GOLPE FATAL
+
+@ gItems[ITEM_X_ATTACK].name
+< X ATTACK
+> ATAQUE X
+
+@ gItems[ITEM_X_DEFEND].name
+< X DEFEND
+> DEFESA X
+
+@ gItems[ITEM_X_SPEED].name
+< X SPEED
+> RAPIDEZ X
+
+@ gItems[ITEM_X_ACCURACY].name
+< X ACCURACY
+> PRECISÃO X
+
+@ gItems[ITEM_X_SPECIAL].name
+< X SPECIAL
+> ATAQUE ESP. X
+
+@ gItems[ITEM_POKE_DOLL].name
+< POKé DOLL
+> BONECO POKé
+
+@ gItems[ITEM_FLUFFY_TAIL].name
+< FLUFFY TAIL
+> CAUDA MACIA
+
+@ gItems[ITEM_SUPER_REPEL].name
+< SUPER REPEL
+> SUPERREPEL.
+
+@ gItems[ITEM_MAX_REPEL].name
+< MAX REPEL
+> REPEL. MÁXIMO
+
+@ gItems[ITEM_ESCAPE_ROPE].name
+< ESCAPE ROPE
+> CORDA DE FUGA
+
+@ gItems[ITEM_REPEL].name
+< REPEL
+> REPELENTE
+
+@ gItems[ITEM_SUN_STONE].name
+< SUN STONE
+> PEDRA SOLAR
+
+@ gItems[ITEM_MOON_STONE].name
+< MOON STONE
+> PEDRA DA LUA
+
+@ gItems[ITEM_FIRE_STONE].name
+< FIRE STONE
+> PEDRA DE FOGO
+
+@ gItems[ITEM_THUNDER_STONE].name
+< THUNDERSTONE
+> PEDRA TROVÃO
+
+@ gItems[ITEM_WATER_STONE].name
+< WATER STONE
+> PEDRA DA ÁGUA
+
+@ gItems[ITEM_LEAF_STONE].name
+< LEAF STONE
+> PEDRA FOLHA
+
+@ gItems[ITEM_TINY_MUSHROOM].name
+< TINYMUSHROOM
+> COGUMELINHO
+
+@ gItems[ITEM_BIG_MUSHROOM].name
+< BIG MUSHROOM
+> COGUMELÃO
+
+@ gItems[ITEM_PEARL].name
+< PEARL
+> PÉROLA
+
+@ gItems[ITEM_BIG_PEARL].name
+< BIG PEARL
+> PÉROLA MAIOR
+
+@ gItems[ITEM_STARDUST].name
+< STARDUST
+> PÓ ESTELAR
+
+@ gItems[ITEM_STAR_PIECE].name
+< STAR PIECE
+> GEMA ESTELAR
+
+@ gItems[ITEM_NUGGET].name
+< NUGGET
+> PEPITA
+
+@ gItems[ITEM_HEART_SCALE].name
+< HEART SCALE
+> ESCAMA AMOR
+
+@ gItems[ITEM_ORANGE_MAIL].name
+< ORANGE MAIL
+> CARTA LARANJA
+
+@ gItems[ITEM_HARBOR_MAIL].name
+< HARBOR MAIL
+> CARTA PORTO
+
+@ gItems[ITEM_GLITTER_MAIL].name
+< GLITTER MAIL
+> CARTA BRILHO
+
+@ gItems[ITEM_MECH_MAIL].name
+< MECH MAIL
+> CARTA METAL
+
+@ gItems[ITEM_WOOD_MAIL].name
+< WOOD MAIL
+> CARTA BOSQUE
+
+@ gItems[ITEM_WAVE_MAIL].name
+< WAVE MAIL
+> CARTA ONDA
+
+@ gItems[ITEM_BEAD_MAIL].name
+< BEAD MAIL
+> CARTA CONTAS
+
+@ gItems[ITEM_SHADOW_MAIL].name
+< SHADOW MAIL
+> CARTA SOMBRA
+
+@ gItems[ITEM_TROPIC_MAIL].name
+< TROPIC MAIL
+> CARTA VERÃO
+
+@ gItems[ITEM_DREAM_MAIL].name
+< DREAM MAIL
+> CARTA SONHO
+
+@ gItems[ITEM_FAB_MAIL].name
+< FAB MAIL
+> CARTA CHIQUE
+
+@ gItems[ITEM_RETRO_MAIL].name
+< RETRO MAIL
+> CARTA RETRÔ
+
+@ gItems[ITEM_CHERI_BERRY].name
+< CHERI BERRY
+> FRUTA CHERI
+
+@ gItems[ITEM_CHESTO_BERRY].name
+< CHESTO BERRY
+> FRUTA CHESTO
+
+@ gItems[ITEM_PECHA_BERRY].name
+< PECHA BERRY
+> FRUTA PECHA
+
+@ gItems[ITEM_RAWST_BERRY].name
+< RAWST BERRY
+> FRUTA RAWST
+
+@ gItems[ITEM_ASPEAR_BERRY].name
+< ASPEAR BERRY
+> FRUTA ASPEAR
+
+@ gItems[ITEM_LEPPA_BERRY].name
+< LEPPA BERRY
+> FRUTA LEPPA
+
+@ gItems[ITEM_ORAN_BERRY].name
+< ORAN BERRY
+> FRUTA ORAN
+
+@ gItems[ITEM_PERSIM_BERRY].name
+< PERSIM BERRY
+> FRUTA PERSIM
+
+@ gItems[ITEM_LUM_BERRY].name
+< LUM BERRY
+> FRUTA LUM
+
+@ gItems[ITEM_SITRUS_BERRY].name
+< SITRUS BERRY
+> FRUTA SITRUS
+
+@ gItems[ITEM_FIGY_BERRY].name
+< FIGY BERRY
+> FRUTA FIGY
+
+@ gItems[ITEM_WIKI_BERRY].name
+< WIKI BERRY
+> FRUTA WIKI
+
+@ gItems[ITEM_MAGO_BERRY].name
+< MAGO BERRY
+> FRUTA MAGO
+
+@ gItems[ITEM_AGUAV_BERRY].name
+< AGUAV BERRY
+> FRUTA AGUAV
+
+@ gItems[ITEM_IAPAPA_BERRY].name
+< IAPAPA BERRY
+> FRUTA IAPAPA
+
+@ gItems[ITEM_RAZZ_BERRY].name
+< RAZZ BERRY
+> FRUTA RAZZ
+
+@ gItems[ITEM_BLUK_BERRY].name
+< BLUK BERRY
+> FRUTA BLUK
+
+@ gItems[ITEM_NANAB_BERRY].name
+< NANAB BERRY
+> FRUTA NANAB
+
+@ gItems[ITEM_WEPEAR_BERRY].name
+< WEPEAR BERRY
+> FRUTA WEPEAR
+
+@ gItems[ITEM_PINAP_BERRY].name
+< PINAP BERRY
+> FRUTA PINAP
+
+@ gItems[ITEM_POMEG_BERRY].name
+< POMEG BERRY
+> FRUTA POMEG
+
+@ gItems[ITEM_KELPSY_BERRY].name
+< KELPSY BERRY
+> FRUTA KELPSY
+
+@ gItems[ITEM_QUALOT_BERRY].name
+< QUALOT BERRY
+> FRUTA QUALOT
+
+@ gItems[ITEM_HONDEW_BERRY].name
+< HONDEW BERRY
+> FRUTA HONDEW
+
+@ gItems[ITEM_GREPA_BERRY].name
+< GREPA BERRY
+> FRUTA GREPA
+
+@ gItems[ITEM_TAMATO_BERRY].name
+< TAMATO BERRY
+> FRUTA TAMATO
+
+@ gItems[ITEM_CORNN_BERRY].name
+< CORNN BERRY
+> FRUTA CORNN
+
+@ gItems[ITEM_MAGOST_BERRY].name
+< MAGOST BERRY
+> FRUTA MAGOST
+
+@ gItems[ITEM_RABUTA_BERRY].name
+< RABUTA BERRY
+> FRUTA RABUTA
+
+@ gItems[ITEM_NOMEL_BERRY].name
+< NOMEL BERRY
+> FRUTA NOMEL
+
+@ gItems[ITEM_SPELON_BERRY].name
+< SPELON BERRY
+> FRUTA SPELON
+
+@ gItems[ITEM_PAMTRE_BERRY].name
+< PAMTRE BERRY
+> FRUTA PAMTRE
+
+@ gItems[ITEM_WATMEL_BERRY].name
+< WATMEL BERRY
+> FRUTA WATMEL
+
+@ gItems[ITEM_DURIN_BERRY].name
+< DURIN BERRY
+> FRUTA DURIN
+
+@ gItems[ITEM_BELUE_BERRY].name
+< BELUE BERRY
+> FRUTA BELUE
+
+@ gItems[ITEM_LIECHI_BERRY].name
+< LIECHI BERRY
+> FRUTA LIECHI
+
+@ gItems[ITEM_GANLON_BERRY].name
+< GANLON BERRY
+> FRUTA GANLON
+
+@ gItems[ITEM_SALAC_BERRY].name
+< SALAC BERRY
+> FRUTA SALAC
+
+@ gItems[ITEM_PETAYA_BERRY].name
+< PETAYA BERRY
+> FRUTA PETAYA
+
+@ gItems[ITEM_APICOT_BERRY].name
+< APICOT BERRY
+> FRUTA APICOT
+
+@ gItems[ITEM_LANSAT_BERRY].name
+< LANSAT BERRY
+> FRUTA LANSAT
+
+@ gItems[ITEM_STARF_BERRY].name
+< STARF BERRY
+> FRUTA STARF
+
+@ gItems[ITEM_ENIGMA_BERRY].name
+< ENIGMA BERRY
+> FRUTA ENIGMA
+
+@ gItems[ITEM_BRIGHT_POWDER].name
+< BRIGHTPOWDER
+> PÓ BRILHANTE
+
+@ gItems[ITEM_WHITE_HERB].name
+< WHITE HERB
+> ERVA BRANCA
+
+@ gItems[ITEM_MACHO_BRACE].name
+< MACHO BRACE
+> BRAÇAL MACHO
+
+@ gItems[ITEM_EXP_SHARE].name
+< EXP. SHARE
+> COMPART. EXP.
+
+@ gItems[ITEM_QUICK_CLAW].name
+< QUICK CLAW
+> GARRA RÁPIDA
+
+@ gItems[ITEM_SOOTHE_BELL].name
+< SOOTHE BELL
+> SINO CALMO
+
+@ gItems[ITEM_MENTAL_HERB].name
+< MENTAL HERB
+> ERVA MENTAL
+
+@ gItems[ITEM_CHOICE_BAND].name
+< CHOICE BAND
+> FAIXA SELETA
+
+@ gItems[ITEM_KINGS_ROCK].name
+< KING'S ROCK
+> PEDRA DO REI
+
+@ gItems[ITEM_SILVER_POWDER].name
+< SILVERPOWDER
+> PÓ PRATEADO
+
+@ gItems[ITEM_AMULET_COIN].name
+< AMULET COIN
+> MOEDA MÁGICA
+
+@ gItems[ITEM_CLEANSE_TAG].name
+< CLEANSE TAG
+> TALISMÃ PURO
+
+@ gItems[ITEM_SOUL_DEW].name
+< SOUL DEW
+> JOIA DA ALMA
+
+@ gItems[ITEM_DEEP_SEA_TOOTH].name
+< DEEPSEATOOTH
+> DENTE DO MAR
+
+@ gItems[ITEM_DEEP_SEA_SCALE].name
+< DEEPSEASCALE
+> ESCAMA DO MAR
+
+@ gItems[ITEM_SMOKE_BALL].name
+< SMOKE BALL
+> BOMBA FUMAÇA
+
+@ gItems[ITEM_EVERSTONE].name
+< EVERSTONE
+> PEDRA ETERNA
+
+@ gItems[ITEM_FOCUS_BAND].name
+< FOCUS BAND
+> FAIXA FOCO
+
+@ gItems[ITEM_LUCKY_EGG].name
+< LUCKY EGG
+> OVO DA SORTE
+
+@ gItems[ITEM_SCOPE_LENS].name
+< SCOPE LENS
+> LENTE MIRA
+
+@ gItems[ITEM_METAL_COAT].name
+< METAL COAT
+> CAPA DE METAL
+
+@ gItems[ITEM_LEFTOVERS].name
+< LEFTOVERS
+> SOBRAS
+
+@ gItems[ITEM_DRAGON_SCALE].name
+< DRAGON SCALE
+> ESCAMA DRACO
+
+@ gItems[ITEM_LIGHT_BALL].name
+< LIGHT BALL
+> ESFERA DE LUZ
+
+@ gItems[ITEM_SOFT_SAND].name
+< SOFT SAND
+> AREIA MACIA
+
+@ gItems[ITEM_HARD_STONE].name
+< HARD STONE
+> PEDRA DURA
+
+@ gItems[ITEM_MIRACLE_SEED].name
+< MIRACLE SEED
+> SEMENTE VIVA
+
+@ gItems[ITEM_BLACK_GLASSES].name
+< BLACKGLASSES
+> ÓCULOS DE SOL
+
+@ gItems[ITEM_BLACK_BELT].name
+< BLACK BELT
+> FAIXA PRETA
+
+@ gItems[ITEM_MAGNET].name
+< MAGNET
+> ÍMÃ
+
+@ gItems[ITEM_MYSTIC_WATER].name
+< MYSTIC WATER
+> ÁGUA MÍSTICA
+
+@ gItems[ITEM_SHARP_BEAK].name
+< SHARP BEAK
+> BICO AFIADO
+
+@ gItems[ITEM_POISON_BARB].name
+< POISON BARB
+> FARPA TÓXICA
+
+@ gItems[ITEM_NEVER_MELT_ICE].name
+< NEVERMELTICE
+> GELO ETERNO
+
+@ gItems[ITEM_SPELL_TAG].name
+< SPELL TAG
+> TALISMÃ MAU
+
+@ gItems[ITEM_TWISTED_SPOON].name
+< TWISTEDSPOON
+> COLHER TORTA
+
+@ gItems[ITEM_CHARCOAL].name
+< CHARCOAL
+> CARVÃO
+
+@ gItems[ITEM_DRAGON_FANG].name
+< DRAGON FANG
+> PRESA DRAGÃO
+
+@ gItems[ITEM_SILK_SCARF].name
+< SILK SCARF
+> XALE DE SEDA
+
+@ gItems[ITEM_UP_GRADE].name
+< UP-GRADE
+> MELHORIA
+
+@ gItems[ITEM_SHELL_BELL].name
+< SHELL BELL
+> SINO CONCHA
+
+@ gItems[ITEM_SEA_INCENSE].name
+< SEA INCENSE
+> INCENSO MAR
+
+@ gItems[ITEM_LAX_INCENSE].name
+< LAX INCENSE
+> INCENSO LEVE
+
+@ gItems[ITEM_LUCKY_PUNCH].name
+< LUCKY PUNCH
+> SOCO DA SORTE
+
+@ gItems[ITEM_METAL_POWDER].name
+< METAL POWDER
+> PÓ METÁLICO
+
+@ gItems[ITEM_THICK_CLUB].name
+< THICK CLUB
+> OSSO GROSSO
+
+@ gItems[ITEM_STICK].name
+< STICK
+> ALHO-PORÓ
+
+@ gItems[ITEM_RED_SCARF].name
+< RED SCARF
+> XALE VERMELHO
+
+@ gItems[ITEM_BLUE_SCARF].name
+< BLUE SCARF
+> XALE AZUL
+
+@ gItems[ITEM_PINK_SCARF].name
+< PINK SCARF
+> XALE ROSA
+
+@ gItems[ITEM_GREEN_SCARF].name
+< GREEN SCARF
+> XALE VERDE
+
+@ gItems[ITEM_YELLOW_SCARF].name
+< YELLOW SCARF
+> XALE AMARELO
+
+@ gItems[ITEM_MACH_BIKE].name
+< MACH BIKE
+> BIKE MACH
+
+@ gItems[ITEM_COIN_CASE].name
+< COIN CASE
+> PORTA-MOEDAS
+
+@ gItems[ITEM_ITEMFINDER].name
+< ITEMFINDER
+> DETECTOR
+
+@ gItems[ITEM_OLD_ROD].name
+< OLD ROD
+> VARA ANTIGA
+
+@ gItems[ITEM_GOOD_ROD].name
+< GOOD ROD
+> VARA BOA
+
+@ gItems[ITEM_SUPER_ROD].name
+< SUPER ROD
+> SUPERVARA
+
+@ gItems[ITEM_SS_TICKET].name
+< S.S. TICKET
+> BILHETE S.S.
+
+@ gItems[ITEM_CONTEST_PASS].name
+< CONTEST PASS
+> CREDENCIAL
+
+@ gItems[ITEM_WAILMER_PAIL].name
+< WAILMER PAIL
+> REGADOR
+
+@ gItems[ITEM_DEVON_GOODS].name
+< DEVON GOODS
+> ARTIGO DEVON
+
+@ gItems[ITEM_SOOT_SACK].name
+< SOOT SACK
+> SACO DE CINZA
+
+@ gItems[ITEM_BASEMENT_KEY].name
+< BASEMENT KEY
+> CHAVE PORÃO
+
+@ gItems[ITEM_ACRO_BIKE].name
+< ACRO BIKE
+> BIKE ACRO
+
+@ gItems[ITEM_POKEBLOCK_CASE].name
+< {POKEBLOCK} CASE
+> PORTA-{POKEBLOCK}
+
+@ gItems[ITEM_LETTER].name
+< LETTER
+> ENVELOPE
+
+@ gItems[ITEM_EON_TICKET].name
+< EON TICKET
+> BILHETE EON
+
+@ gItems[ITEM_RED_ORB].name
+< RED ORB
+> ORBE VERMELHO
+
+@ gItems[ITEM_BLUE_ORB].name
+< BLUE ORB
+> ORBE AZUL
+
+@ gItems[ITEM_SCANNER].name
+< SCANNER
+> SCANNER
+
+@ gItems[ITEM_GO_GOGGLES].name
+< GO-GOGGLES
+> ÓCULOS AREIA
+
+@ gItems[ITEM_METEORITE].name
+< METEORITE
+> METEORITO
+
+@ gItems[ITEM_ROOM_1_KEY].name
+< RM. 1 KEY
+> CHAVE SALA 1
+
+@ gItems[ITEM_ROOM_2_KEY].name
+< RM. 2 KEY
+> CHAVE SALA 2
+
+@ gItems[ITEM_ROOM_4_KEY].name
+< RM. 4 KEY
+> CHAVE SALA 4
+
+@ gItems[ITEM_ROOM_6_KEY].name
+< RM. 6 KEY
+> CHAVE SALA 6
+
+@ gItems[ITEM_STORAGE_KEY].name
+< STORAGE KEY
+> CHAVE CARGA
+
+@ gItems[ITEM_ROOT_FOSSIL].name
+< ROOT FOSSIL
+> FÓSSIL RAIZ
+
+@ gItems[ITEM_CLAW_FOSSIL].name
+< CLAW FOSSIL
+> FÓSSIL GARRA
+
+@ gItems[ITEM_DEVON_SCOPE].name
+< DEVON SCOPE
+> ESCOPO DEVON
+
+@ gItems[ITEM_TM_FOCUS_PUNCH].name
+< TM01
+> MT01
+
+@ gItems[ITEM_TM_DRAGON_CLAW].name
+< TM02
+> MT02
+
+@ gItems[ITEM_TM_WATER_PULSE].name
+< TM03
+> MT03
+
+@ gItems[ITEM_TM_CALM_MIND].name
+< TM04
+> MT04
+
+@ gItems[ITEM_TM_ROAR].name
+< TM05
+> MT05
+
+@ gItems[ITEM_TM_TOXIC].name
+< TM06
+> MT06
+
+@ gItems[ITEM_TM_HAIL].name
+< TM07
+> MT07
+
+@ gItems[ITEM_TM_BULK_UP].name
+< TM08
+> MT08
+
+@ gItems[ITEM_TM_BULLET_SEED].name
+< TM09
+> MT09
+
+@ gItems[ITEM_TM_HIDDEN_POWER].name
+< TM10
+> MT10
+
+@ gItems[ITEM_TM_SUNNY_DAY].name
+< TM11
+> MT11
+
+@ gItems[ITEM_TM_TAUNT].name
+< TM12
+> MT12
+
+@ gItems[ITEM_TM_ICE_BEAM].name
+< TM13
+> MT13
+
+@ gItems[ITEM_TM_BLIZZARD].name
+< TM14
+> MT14
+
+@ gItems[ITEM_TM_HYPER_BEAM].name
+< TM15
+> MT15
+
+@ gItems[ITEM_TM_LIGHT_SCREEN].name
+< TM16
+> MT16
+
+@ gItems[ITEM_TM_PROTECT].name
+< TM17
+> MT17
+
+@ gItems[ITEM_TM_RAIN_DANCE].name
+< TM18
+> MT18
+
+@ gItems[ITEM_TM_GIGA_DRAIN].name
+< TM19
+> MT19
+
+@ gItems[ITEM_TM_SAFEGUARD].name
+< TM20
+> MT20
+
+@ gItems[ITEM_TM_FRUSTRATION].name
+< TM21
+> MT21
+
+@ gItems[ITEM_TM_SOLAR_BEAM].name
+< TM22
+> MT22
+
+@ gItems[ITEM_TM_IRON_TAIL].name
+< TM23
+> MT23
+
+@ gItems[ITEM_TM_THUNDERBOLT].name
+< TM24
+> MT24
+
+@ gItems[ITEM_TM_THUNDER].name
+< TM25
+> MT25
+
+@ gItems[ITEM_TM_EARTHQUAKE].name
+< TM26
+> MT26
+
+@ gItems[ITEM_TM_RETURN].name
+< TM27
+> MT27
+
+@ gItems[ITEM_TM_DIG].name
+< TM28
+> MT28
+
+@ gItems[ITEM_TM_PSYCHIC].name
+< TM29
+> MT29
+
+@ gItems[ITEM_TM_SHADOW_BALL].name
+< TM30
+> MT30
+
+@ gItems[ITEM_TM_BRICK_BREAK].name
+< TM31
+> MT31
+
+@ gItems[ITEM_TM_DOUBLE_TEAM].name
+< TM32
+> MT32
+
+@ gItems[ITEM_TM_REFLECT].name
+< TM33
+> MT33
+
+@ gItems[ITEM_TM_SHOCK_WAVE].name
+< TM34
+> MT34
+
+@ gItems[ITEM_TM_FLAMETHROWER].name
+< TM35
+> MT35
+
+@ gItems[ITEM_TM_SLUDGE_BOMB].name
+< TM36
+> MT36
+
+@ gItems[ITEM_TM_SANDSTORM].name
+< TM37
+> MT37
+
+@ gItems[ITEM_TM_FIRE_BLAST].name
+< TM38
+> MT38
+
+@ gItems[ITEM_TM_ROCK_TOMB].name
+< TM39
+> MT39
+
+@ gItems[ITEM_TM_AERIAL_ACE].name
+< TM40
+> MT40
+
+@ gItems[ITEM_TM_TORMENT].name
+< TM41
+> MT41
+
+@ gItems[ITEM_TM_FACADE].name
+< TM42
+> MT42
+
+@ gItems[ITEM_TM_SECRET_POWER].name
+< TM43
+> MT43
+
+@ gItems[ITEM_TM_REST].name
+< TM44
+> MT44
+
+@ gItems[ITEM_TM_ATTRACT].name
+< TM45
+> MT45
+
+@ gItems[ITEM_TM_THIEF].name
+< TM46
+> MT46
+
+@ gItems[ITEM_TM_STEEL_WING].name
+< TM47
+> MT47
+
+@ gItems[ITEM_TM_SKILL_SWAP].name
+< TM48
+> MT48
+
+@ gItems[ITEM_TM_SNATCH].name
+< TM49
+> MT49
+
+@ gItems[ITEM_TM_OVERHEAT].name
+< TM50
+> MT50
+
+@ gItems[ITEM_HM_CUT].name
+< HM01
+> MO01
+
+@ gItems[ITEM_HM_FLY].name
+< HM02
+> MO02
+
+@ gItems[ITEM_HM_SURF].name
+< HM03
+> MO03
+
+@ gItems[ITEM_HM_STRENGTH].name
+< HM04
+> MO04
+
+@ gItems[ITEM_HM_FLASH].name
+< HM05
+> MO05
+
+@ gItems[ITEM_HM_ROCK_SMASH].name
+< HM06
+> MO06
+
+@ gItems[ITEM_HM_WATERFALL].name
+< HM07
+> MO07
+
+@ gItems[ITEM_HM_DIVE].name
+< HM08
+> MO08
+
+@ gItems[ITEM_OAKS_PARCEL].name
+< OAK'S PARCEL
+> PACOTE DO OAK
+
+@ gItems[ITEM_POKE_FLUTE].name
+< POKé FLUTE
+> PIFE POKé
+
+@ gItems[ITEM_SECRET_KEY].name
+< SECRET KEY
+> CHAVE OCULTA
+
+@ gItems[ITEM_BIKE_VOUCHER].name
+< BIKE VOUCHER
+> VALE-BIKE
+
+@ gItems[ITEM_GOLD_TEETH].name
+< GOLD TEETH
+> DENTADURA
+
+@ gItems[ITEM_OLD_AMBER].name
+< OLD AMBER
+> ÂMBAR VELHO
+
+@ gItems[ITEM_CARD_KEY].name
+< CARD KEY
+> CARTÃO-CHAVE
+
+@ gItems[ITEM_LIFT_KEY].name
+< LIFT KEY
+> CHAVE ELEV.
+
+@ gItems[ITEM_HELIX_FOSSIL].name
+< HELIX FOSSIL
+> FÓSSIL HÉLIX
+
+@ gItems[ITEM_DOME_FOSSIL].name
+< DOME FOSSIL
+> FÓSSIL DOMO
+
+@ gItems[ITEM_SILPH_SCOPE].name
+< SILPH SCOPE
+> ESCOPO SILPH
+
+@ gItems[ITEM_BICYCLE].name
+< BICYCLE
+> BICICLETA
+
+@ gItems[ITEM_TOWN_MAP].name
+< TOWN MAP
+> MAPA
+
+@ gItems[ITEM_VS_SEEKER].name
+< VS SEEKER
+> BUSCADOR VS
+
+@ gItems[ITEM_FAME_CHECKER].name
+< FAME CHECKER
+> GUIA DA FAMA
+
+@ gItems[ITEM_TM_CASE].name
+< TM CASE
+> PORTA-MT
+
+@ gItems[ITEM_BERRY_POUCH].name
+< BERRY POUCH
+> PORTA-FRUTAS
+
+@ gItems[ITEM_TEACHY_TV].name
+< TEACHY TV
+> TV EDUCATIVA
+
+@ gItems[ITEM_TRI_PASS].name
+< TRI-PASS
+> TRI-PASSE
+
+@ gItems[ITEM_RAINBOW_PASS].name
+< RAINBOW PASS
+> PASSE ÍRIS
+
+@ gItems[ITEM_TEA].name
+< TEA
+> CHÁ
+
+@ gItems[ITEM_MYSTIC_TICKET].name
+< MYSTICTICKET
+> BILH. MÍSTICO
+
+@ gItems[ITEM_AURORA_TICKET].name
+< AURORATICKET
+> BILH. AURORA
+
+@ gItems[ITEM_POWDER_JAR].name
+< POWDER JAR
+> POTE DE PÓ
+
+@ gItems[ITEM_RUBY].name
+< RUBY
+> RUBI
+
+@ gItems[ITEM_SAPPHIRE].name
+< SAPPHIRE
+> SAFIRA
+
+@ gItems[ITEM_MAGMA_EMBLEM].name
+< MAGMA EMBLEM
+> BRASÃO MAGMA
+
+@ gItems[ITEM_OLD_SEA_MAP].name
+< OLD SEA MAP
+> MAPA ANTIGO
+
+@ src/data/text/item_descriptions.h:sMasterBallDesc
+< The best BALL that\n
+< catches a POKéMON\n
+< without fail.
+> A melhor BOLA.\n
+> Captura qualquer\n
+> POKéMON sem falhar.
+
+@ src/data/text/item_descriptions.h:sUltraBallDesc
+< A better BALL with\n
+< a higher catch rate\n
+< than a GREAT BALL.
+> Uma BOLA melhor, que\n
+> captura mais que a\n
+> GRANDE BOLA.
+
+@ src/data/text/item_descriptions.h:sGreatBallDesc
+< A good BALL with a\n
+< higher catch rate\n
+< than a POKé BALL.
+> Uma boa BOLA, que\n
+> captura mais que a\n
+> POKé BOLA.
+
+@ src/data/text/item_descriptions.h:sPokeBallDesc
+< A tool used for\n
+< catching wild\n
+< POKéMON.
+> Um objeto usado para\n
+> capturar POKéMON\n
+> selvagens.
+
+@ src/data/text/item_descriptions.h:sSafariBallDesc
+< A special BALL that\n
+< is used only in the\n
+< SAFARI ZONE.
+> Uma BOLA especial,\n
+> usada só na ZONA\n
+> SAFÁRI.
+
+@ src/data/text/item_descriptions.h:sNetBallDesc
+< A BALL that works\n
+< well on WATER- and\n
+< BUG-type POKéMON.
+> Uma BOLA boa para\n
+> POKéMON dos tipos\n
+> ÁGUA e INSETO.
+
+@ src/data/text/item_descriptions.h:sDiveBallDesc
+< A BALL that works\n
+< better on POKéMON\n
+< on the ocean floor.
+> Uma BOLA boa para\n
+> POKéMON do fundo do\n
+> mar.
+
+@ src/data/text/item_descriptions.h:sNestBallDesc
+< A BALL that works\n
+< better on weaker\n
+< POKéMON.
+> Uma BOLA boa para\n
+> POKéMON mais fracos.
+
+@ src/data/text/item_descriptions.h:sRepeatBallDesc
+< A BALL that works\n
+< better on POKéMON\n
+< caught before.
+> Uma BOLA boa para\n
+> POKéMON já\n
+> capturados antes.
+
+@ src/data/text/item_descriptions.h:sTimerBallDesc
+< A BALL that gains\n
+< power in battles\n
+< taking many turns.
+> Uma BOLA que fica\n
+> mais forte quanto\n
+> mais longa a batalha.
+
+@ src/data/text/item_descriptions.h:sLuxuryBallDesc
+< A cozy BALL that\n
+< makes POKéMON\n
+< more friendly.
+> Uma BOLA macia que\n
+> deixa o POKéMON mais\n
+> amigável.
+
+@ src/data/text/item_descriptions.h:sPremierBallDesc
+< A rare BALL made\n
+< in commemoration\n
+< of some event.
+> Uma BOLA rara, feita\n
+> para comemorar um\n
+> evento.
+
+@ src/data/text/item_descriptions.h:sPotionDesc
+< Restores the HP of\n
+< a POKéMON by\n
+< 20 points.
+> Restaura 20 PS de um\n
+> POKéMON.
+
+@ src/data/text/item_descriptions.h:sAntidoteDesc
+< Heals a poisoned\n
+< POKéMON.
+> Cura um POKéMON\n
+> envenenado.
+
+@ src/data/text/item_descriptions.h:sBurnHealDesc
+< Heals POKéMON\n
+< of a burn.
+> Cura a queimadura de\n
+> um POKéMON.
+
+@ src/data/text/item_descriptions.h:sIceHealDesc
+< Defrosts a frozen\n
+< POKéMON.
+> Descongela um\n
+> POKéMON congelado.
+
+@ src/data/text/item_descriptions.h:sAwakeningDesc
+< Awakens a sleeping\n
+< POKéMON.
+> Acorda um POKéMON\n
+> adormecido.
+
+@ src/data/text/item_descriptions.h:sParalyzeHealDesc
+< Heals a paralyzed\n
+< POKéMON.
+> Cura um POKéMON\n
+> paralisado.
+
+@ src/data/text/item_descriptions.h:sFullRestoreDesc
+< Fully restores the\n
+< HP and status of a\n
+< POKéMON.
+> Restaura todos os\n
+> PS e cura qualquer\n
+> problema de estado.
+
+@ src/data/text/item_descriptions.h:sMaxPotionDesc
+< Fully restores the\n
+< HP of a POKéMON.
+> Restaura todos os\n
+> PS de um POKéMON.
+
+@ src/data/text/item_descriptions.h:sHyperPotionDesc
+< Restores the HP of\n
+< a POKéMON by\n
+< 200 points.
+> Restaura 200 PS de\n
+> um POKéMON.
+
+@ src/data/text/item_descriptions.h:sSuperPotionDesc
+< Restores the HP of\n
+< a POKéMON by\n
+< 50 points.
+> Restaura 50 PS de um\n
+> POKéMON.
+
+@ src/data/text/item_descriptions.h:sFullHealDesc
+< Heals all the\n
+< status problems of\n
+< one POKéMON.
+> Cura todos os\n
+> problemas de estado\n
+> de um POKéMON.
+
+@ src/data/text/item_descriptions.h:sReviveDesc
+< Revives a fainted\n
+< POKéMON with half\n
+< its HP.
+> Reanima um POKéMON\n
+> desmaiado com\n
+> metade dos PS.
+
+@ src/data/text/item_descriptions.h:sMaxReviveDesc
+< Revives a fainted\n
+< POKéMON with all\n
+< its HP.
+> Reanima um POKéMON\n
+> desmaiado com todos\n
+> os PS.
+
+@ src/data/text/item_descriptions.h:sFreshWaterDesc
+< A mineral water\n
+< that restores HP\n
+< by 50 points.
+> Uma água mineral que\n
+> restaura 50 PS.
+
+@ src/data/text/item_descriptions.h:sSodaPopDesc
+< A fizzy soda drink\n
+< that restores HP\n
+< by 60 points.
+> Um refrigerante com\n
+> gás que restaura 60\n
+> PS.
+
+@ src/data/text/item_descriptions.h:sLemonadeDesc
+< A very sweet drink\n
+< that restores HP\n
+< by 80 points.
+> Uma bebida bem doce\n
+> que restaura 80 PS.
+
+@ src/data/text/item_descriptions.h:sMoomooMilkDesc
+< A nutritious milk\n
+< that restores HP\n
+< by 100 points.
+> Um leite nutritivo\n
+> que restaura 100 PS.
+
+@ src/data/text/item_descriptions.h:sEnergyPowderDesc
+< A bitter powder\n
+< that restores HP\n
+< by 50 points.
+> Um pó amargo que\n
+> restaura 50 PS.
+
+@ src/data/text/item_descriptions.h:sEnergyRootDesc
+< A bitter root\n
+< that restores HP\n
+< by 200 points.
+> Uma raiz amarga que\n
+> restaura 200 PS.
+
+@ src/data/text/item_descriptions.h:sHealPowderDesc
+< A bitter powder\n
+< that heals all\n
+< status problems.
+> Um pó amargo que\n
+> cura todos os\n
+> problemas de estado.
+
+@ src/data/text/item_descriptions.h:sRevivalHerbDesc
+< A very bitter herb\n
+< that revives a\n
+< fainted POKéMON.
+> Erva muito amarga\n
+> que reanima um\n
+> POKéMON desmaiado.
+
+@ src/data/text/item_descriptions.h:sEtherDesc
+< Restores the PP\n
+< of a selected move\n
+< by 10.
+> Restaura 10 PP de um\n
+> golpe escolhido.
+
+@ src/data/text/item_descriptions.h:sMaxEtherDesc
+< Fully restores the\n
+< PP of a selected\n
+< move.
+> Restaura todos os\n
+> PP de um golpe\n
+> escolhido.
+
+@ src/data/text/item_descriptions.h:sElixirDesc
+< Restores the PP\n
+< of all moves by 10.
+> Restaura 10 PP de\n
+> todos os golpes.
+
+@ src/data/text/item_descriptions.h:sMaxElixirDesc
+< Fully restores the\n
+< PP of a POKéMON's\n
+< moves.
+> Restaura todos os\n
+> PP de todos os\n
+> golpes.
+
+@ src/data/text/item_descriptions.h:sLavaCookieDesc
+< A local specialty\n
+< that heals all\n
+< status problems.
+> Especialidade local\n
+> que cura todos os\n
+> problemas de estado.
+
+@ src/data/text/item_descriptions.h:sBlueFluteDesc
+< A glass flute that\n
+< awakens sleeping\n
+< POKéMON.
+> Um pife de vidro que\n
+> acorda POKéMON\n
+> adormecidos.
+
+@ src/data/text/item_descriptions.h:sYellowFluteDesc
+< A glass flute that\n
+< snaps POKéMON\n
+< out of confusion.
+> Um pife de vidro que\n
+> livra o POKéMON da\n
+> confusão.
+
+@ src/data/text/item_descriptions.h:sRedFluteDesc
+< A glass flute that\n
+< snaps POKéMON\n
+< out of attraction.
+> Um pife de vidro que\n
+> livra o POKéMON da\n
+> atração.
+
+@ src/data/text/item_descriptions.h:sBlackFluteDesc
+< A glass flute that\n
+< keeps away wild\n
+< POKéMON.
+> Um pife de vidro que\n
+> afasta POKéMON\n
+> selvagens.
+
+@ src/data/text/item_descriptions.h:sWhiteFluteDesc
+< A glass flute that\n
+< lures wild POKéMON.
+> Um pife de vidro que\n
+> atrai POKéMON\n
+> selvagens.
+
+@ src/data/text/item_descriptions.h:sBerryJuiceDesc
+< A 100% pure juice\n
+< that restores HP\n
+< by 20 points.
+> Um suco 100% puro\n
+> que restaura 20 PS.
+
+@ src/data/text/item_descriptions.h:sSacredAshDesc
+< Fully revives and\n
+< restores all\n
+< fainted POKéMON.
+> Reanima e restaura\n
+> todos os POKéMON\n
+> desmaiados.
+
+@ src/data/text/item_descriptions.h:sShoalSaltDesc
+< Salt obtained from\n
+< deep inside the\n
+< SHOAL CAVE.
+> Sal tirado do fundo\n
+> da CAVERNA SHOAL.
+
+@ src/data/text/item_descriptions.h:sShoalShellDesc
+< A seashell found\n
+< deep inside the\n
+< SHOAL CAVE.
+> Uma concha achada\n
+> no fundo da CAVERNA\n
+> SHOAL.
+
+@ src/data/text/item_descriptions.h:sRedShardDesc
+< A shard from an\n
+< ancient item. Can\n
+< be sold cheaply.
+> Um caco de um objeto\n
+> antigo. Pode ser\n
+> vendido barato.
+
+@ src/data/text/item_descriptions.h:sBlueShardDesc
+< A shard from an\n
+< ancient item. Can\n
+< be sold cheaply.
+> Um caco de um objeto\n
+> antigo. Pode ser\n
+> vendido barato.
+
+@ src/data/text/item_descriptions.h:sYellowShardDesc
+< A shard from an\n
+< ancient item. Can\n
+< be sold cheaply.
+> Um caco de um objeto\n
+> antigo. Pode ser\n
+> vendido barato.
+
+@ src/data/text/item_descriptions.h:sGreenShardDesc
+< A shard from an\n
+< ancient item. Can\n
+< be sold cheaply.
+> Um caco de um objeto\n
+> antigo. Pode ser\n
+> vendido barato.
+
+@ src/data/text/item_descriptions.h:sHPUpDesc
+< Raises the base HP\n
+< of one POKéMON.
+> Aumenta os PS de\n
+> base de um POKéMON.
+
+@ src/data/text/item_descriptions.h:sProteinDesc
+< Raises the base\n
+< ATTACK stat of one\n
+< POKéMON.
+> Aumenta o ataque de\n
+> base de um POKéMON.
+
+@ src/data/text/item_descriptions.h:sIronDesc
+< Raises the base\n
+< DEFENSE stat of\n
+< one POKéMON.
+> Aumenta a defesa de\n
+> base de um POKéMON.
+
+@ src/data/text/item_descriptions.h:sCarbosDesc
+< Raises the base\n
+< SPEED stat of one\n
+< POKéMON.
+> Aumenta a\n
+> velocidade de base\n
+> de um POKéMON.
+
+@ src/data/text/item_descriptions.h:sCalciumDesc
+< Raises the base\n
+< SP. ATK stat of one\n
+< POKéMON.
+> Aumenta o ataque\n
+> especial de base de\n
+> um POKéMON.
+
+@ src/data/text/item_descriptions.h:sRareCandyDesc
+< Raises the level\n
+< of a POKéMON by\n
+< one.
+> Sobe em um o nível de\n
+> um POKéMON.
+
+@ src/data/text/item_descriptions.h:sPPUpDesc
+< Raises the maximum\n
+< PP of a selected\n
+< move.
+> Aumenta o máximo de\n
+> PP de um golpe\n
+> escolhido.
+
+@ src/data/text/item_descriptions.h:sZincDesc
+< Raises the base\n
+< SP. DEF stat of one\n
+< POKéMON.
+> Aumenta a defesa\n
+> especial de base de\n
+> um POKéMON.
+
+@ src/data/text/item_descriptions.h:sPPMaxDesc
+< Raises the PP of a\n
+< move to its maximum\n
+< points.
+> Leva os PP de um\n
+> golpe ao máximo\n
+> possível.
+
+@ src/data/text/item_descriptions.h:sGuardSpecDesc
+< Prevents stat\n
+< reduction when\n
+< used in battle.
+> Impede a redução de\n
+> atributos durante a\n
+> batalha.
+
+@ src/data/text/item_descriptions.h:sDireHitDesc
+< Raises the\n
+< critical-hit ratio\n
+< during one battle.
+> Aumenta a chance de\n
+> golpe crítico\n
+> durante uma batalha.
+
+@ src/data/text/item_descriptions.h:sXAttackDesc
+< Raises the stat\n
+< ATTACK during one\n
+< battle.
+> Aumenta o ataque\n
+> durante uma batalha.
+
+@ src/data/text/item_descriptions.h:sXDefendDesc
+< Raises the stat\n
+< DEFENSE during one\n
+< battle.
+> Aumenta a defesa\n
+> durante uma batalha.
+
+@ src/data/text/item_descriptions.h:sXSpeedDesc
+< Raises the stat\n
+< SPEED during one\n
+< battle.
+> Aumenta a\n
+> velocidade durante\n
+> uma batalha.
+
+@ src/data/text/item_descriptions.h:sXAccuracyDesc
+< Raises accuracy\n
+< of attack moves\n
+< during one battle.
+> Aumenta a precisão\n
+> dos golpes durante\n
+> uma batalha.
+
+@ src/data/text/item_descriptions.h:sXSpecialDesc
+< Raises the stat\n
+< SP. ATK during one\n
+< battle.
+> Aumenta o ataque\n
+> especial durante uma\n
+> batalha.
+
+@ src/data/text/item_descriptions.h:sPokeDollDesc
+< Use to flee from\n
+< any battle with\n
+< a wild POKéMON.
+> Use para fugir de\n
+> batalhas contra\n
+> POKéMON selvagens.
+
+@ src/data/text/item_descriptions.h:sFluffyTailDesc
+< Use to flee from\n
+< any battle with\n
+< a wild POKéMON.
+> Use para fugir de\n
+> batalhas contra\n
+> POKéMON selvagens.
+
+@ src/data/text/item_descriptions.h:sSuperRepelDesc
+< Repels weak wild\n
+< POKéMON for 200\n
+< steps.
+> Afasta POKéMON\n
+> selvagens fracos\n
+> por 200 passos.
+
+@ src/data/text/item_descriptions.h:sMaxRepelDesc
+< Repels weak wild\n
+< POKéMON for 250\n
+< steps.
+> Afasta POKéMON\n
+> selvagens fracos\n
+> por 250 passos.
+
+@ src/data/text/item_descriptions.h:sEscapeRopeDesc
+< Use to escape\n
+< instantly from a\n
+< cave or a dungeon.
+> Use para sair na hora\n
+> de uma caverna ou de\n
+> um labirinto.
+
+@ src/data/text/item_descriptions.h:sRepelDesc
+< Repels weak wild\n
+< POKéMON for 100\n
+< steps.
+> Afasta POKéMON\n
+> selvagens fracos\n
+> por 100 passos.
+
+@ src/data/text/item_descriptions.h:sSunStoneDesc
+< Makes certain\n
+< species of POKéMON\n
+< evolve.
+> Faz certas espécies\n
+> de POKéMON\n
+> evoluírem.
+
+@ src/data/text/item_descriptions.h:sMoonStoneDesc
+< Makes certain\n
+< species of POKéMON\n
+< evolve.
+> Faz certas espécies\n
+> de POKéMON\n
+> evoluírem.
+
+@ src/data/text/item_descriptions.h:sFireStoneDesc
+< Makes certain\n
+< species of POKéMON\n
+< evolve.
+> Faz certas espécies\n
+> de POKéMON\n
+> evoluírem.
+
+@ src/data/text/item_descriptions.h:sThunderStoneDesc
+< Makes certain\n
+< species of POKéMON\n
+< evolve.
+> Faz certas espécies\n
+> de POKéMON\n
+> evoluírem.
+
+@ src/data/text/item_descriptions.h:sWaterStoneDesc
+< Makes certain\n
+< species of POKéMON\n
+< evolve.
+> Faz certas espécies\n
+> de POKéMON\n
+> evoluírem.
+
+@ src/data/text/item_descriptions.h:sLeafStoneDesc
+< Makes certain\n
+< species of POKéMON\n
+< evolve.
+> Faz certas espécies\n
+> de POKéMON\n
+> evoluírem.
+
+@ src/data/text/item_descriptions.h:sTinyMushroomDesc
+< A plain mushroom\n
+< that would sell\n
+< at a cheap price.
+> Um cogumelo simples,\n
+> que seria vendido\n
+> barato.
+
+@ src/data/text/item_descriptions.h:sBigMushroomDesc
+< A rare mushroom\n
+< that would sell at a\n
+< high price.
+> Um cogumelo raro,\n
+> que seria vendido\n
+> caro.
+
+@ src/data/text/item_descriptions.h:sPearlDesc
+< A pretty pearl\n
+< that would sell at a\n
+< cheap price.
+> Uma pérola bonita,\n
+> que seria vendida\n
+> barato.
+
+@ src/data/text/item_descriptions.h:sBigPearlDesc
+< A lovely large pearl\n
+< that would sell at a\n
+< high price.
+> Uma pérola grande e\n
+> linda, que seria\n
+> vendida caro.
+
+@ src/data/text/item_descriptions.h:sStardustDesc
+< Beautiful red sand.\n
+< Can be sold at a\n
+< high price.
+> Uma bela areia\n
+> vermelha. Pode ser\n
+> vendida caro.
+
+@ src/data/text/item_descriptions.h:sStarPieceDesc
+< A red gem shard.\n
+< It would sell for a\n
+< very high price.
+> Um caco de gema\n
+> vermelha. Seria\n
+> vendido bem caro.
+
+@ src/data/text/item_descriptions.h:sNuggetDesc
+< A nugget of pure\n
+< gold. Can be sold at\n
+< a high price.
+> Uma pepita de ouro\n
+> puro. Pode ser\n
+> vendida caro.
+
+@ src/data/text/item_descriptions.h:sHeartScaleDesc
+< A lovely scale.\n
+< It is coveted by\n
+< collectors.
+> Uma escama linda,\n
+> cobiçada por\n
+> colecionadores.
+
+@ src/data/text/item_descriptions.h:sOrangeMailDesc
+< A ZIGZAGOON-print\n
+< MAIL to be held by\n
+< a POKéMON.
+> CARTA com estampa\n
+> de ZIGZAGOON para\n
+> um POKéMON segurar.
+
+@ src/data/text/item_descriptions.h:sHarborMailDesc
+< A WINGULL-print\n
+< MAIL to be held by\n
+< a POKéMON.
+> CARTA com estampa\n
+> de WINGULL para um\n
+> POKéMON segurar.
+
+@ src/data/text/item_descriptions.h:sGlitterMailDesc
+< A PIKACHU-print\n
+< MAIL to be held by\n
+< a POKéMON.
+> CARTA com estampa\n
+> de PIKACHU para um\n
+> POKéMON segurar.
+
+@ src/data/text/item_descriptions.h:sMechMailDesc
+< A MAGNEMITE-print\n
+< MAIL to be held by\n
+< a POKéMON.
+> CARTA com estampa\n
+> de MAGNEMITE para\n
+> um POKéMON segurar.
+
+@ src/data/text/item_descriptions.h:sWoodMailDesc
+< A SLAKOTH-print\n
+< MAIL to be held by\n
+< a POKéMON.
+> CARTA com estampa\n
+> de SLAKOTH para um\n
+> POKéMON segurar.
+
+@ src/data/text/item_descriptions.h:sWaveMailDesc
+< A WAILMER-print\n
+< MAIL to be held by\n
+< a POKéMON.
+> CARTA com estampa\n
+> de WAILMER para um\n
+> POKéMON segurar.
+
+@ src/data/text/item_descriptions.h:sBeadMailDesc
+< MAIL featuring a\n
+< sketch of the\n
+< holding POKéMON.
+> CARTA com um\n
+> desenho do POKéMON\n
+> que a segura.
+
+@ src/data/text/item_descriptions.h:sShadowMailDesc
+< A DUSKULL-print\n
+< MAIL to be held by\n
+< a POKéMON.
+> CARTA com estampa\n
+> de DUSKULL para um\n
+> POKéMON segurar.
+
+@ src/data/text/item_descriptions.h:sTropicMailDesc
+< A BELLOSSOM-print\n
+< MAIL to be held by\n
+< a POKéMON.
+> CARTA com estampa\n
+> de BELLOSSOM para\n
+> um POKéMON segurar.
+
+@ src/data/text/item_descriptions.h:sDreamMailDesc
+< MAIL featuring a\n
+< sketch of the\n
+< holding POKéMON.
+> CARTA com um\n
+> desenho do POKéMON\n
+> que a segura.
+
+@ src/data/text/item_descriptions.h:sFabMailDesc
+< A gorgeous-print\n
+< MAIL to be held\n
+< by a POKéMON.
+> CARTA com estampa\n
+> luxuosa para um\n
+> POKéMON segurar.
+
+@ src/data/text/item_descriptions.h:sRetroMailDesc
+< MAIL featuring the\n
+< drawings of three\n
+< POKéMON.
+> CARTA com desenhos\n
+> de três POKéMON.
+
+@ src/data/text/item_descriptions.h:sCheriBerryDesc
+< A hold item that\n
+< heals paralysis\n
+< in battle.
+> Item segurado que\n
+> cura a paralisia na\n
+> batalha.
+
+@ src/data/text/item_descriptions.h:sChestoBerryDesc
+< A hold item that\n
+< awakens POKéMON\n
+< in battle.
+> Item segurado que\n
+> acorda o POKéMON na\n
+> batalha.
+
+@ src/data/text/item_descriptions.h:sPechaBerryDesc
+< A hold item that\n
+< heals poisoning\n
+< in battle.
+> Item segurado que\n
+> cura o veneno na\n
+> batalha.
+
+@ src/data/text/item_descriptions.h:sRawstBerryDesc
+< A hold item that\n
+< heals a burn in\n
+< battle.
+> Item segurado que\n
+> cura a queimadura na\n
+> batalha.
+
+@ src/data/text/item_descriptions.h:sAspearBerryDesc
+< A hold item that\n
+< defrosts POKéMON\n
+< in battle.
+> Item segurado que\n
+> descongela o\n
+> POKéMON na batalha.
+
+@ src/data/text/item_descriptions.h:sLeppaBerryDesc
+< A hold item that\n
+< restores 10 PP in\n
+< battle.
+> Item segurado que\n
+> restaura 10 PP na\n
+> batalha.
+
+@ src/data/text/item_descriptions.h:sOranBerryDesc
+< A hold item that\n
+< restores 10 HP in\n
+< battle.
+> Item segurado que\n
+> restaura 10 PS na\n
+> batalha.
+
+@ src/data/text/item_descriptions.h:sPersimBerryDesc
+< A hold item that\n
+< heals confusion\n
+< in battle.
+> Item segurado que\n
+> cura a confusão na\n
+> batalha.
+
+@ src/data/text/item_descriptions.h:sLumBerryDesc
+< A hold item that\n
+< heals any status\n
+< problem in battle.
+> Item segurado que\n
+> cura qualquer\n
+> problema de estado.
+
+@ src/data/text/item_descriptions.h:sSitrusBerryDesc
+< A hold item that\n
+< restores 30 HP in\n
+< battle.
+> Item segurado que\n
+> restaura 30 PS na\n
+> batalha.
+
+@ src/data/text/item_descriptions.h:sFigyBerryDesc
+< A hold item that\n
+< restores HP but\n
+< may confuse.
+> Item segurado que\n
+> restaura PS, mas\n
+> pode confundir.
+
+@ src/data/text/item_descriptions.h:sWikiBerryDesc
+< A hold item that\n
+< restores HP but\n
+< may confuse.
+> Item segurado que\n
+> restaura PS, mas\n
+> pode confundir.
+
+@ src/data/text/item_descriptions.h:sMagoBerryDesc
+< A hold item that\n
+< restores HP but\n
+< may confuse.
+> Item segurado que\n
+> restaura PS, mas\n
+> pode confundir.
+
+@ src/data/text/item_descriptions.h:sAguavBerryDesc
+< A hold item that\n
+< restores HP but\n
+< may confuse.
+> Item segurado que\n
+> restaura PS, mas\n
+> pode confundir.
+
+@ src/data/text/item_descriptions.h:sIapapaBerryDesc
+< A hold item that\n
+< restores HP but\n
+< may confuse.
+> Item segurado que\n
+> restaura PS, mas\n
+> pode confundir.
+
+@ src/data/text/item_descriptions.h:sRazzBerryDesc
+< {POKEBLOCK} ingredient.\n
+< Plant in loamy soil\n
+< to grow RAZZ.
+> Para {POKEBLOCK}S. Plante\n
+> em terra fofa para\n
+> colher RAZZ.
+
+@ src/data/text/item_descriptions.h:sBlukBerryDesc
+< {POKEBLOCK} ingredient.\n
+< Plant in loamy soil\n
+< to grow BLUK.
+> Para {POKEBLOCK}S. Plante\n
+> em terra fofa para\n
+> colher BLUK.
+
+@ src/data/text/item_descriptions.h:sNanabBerryDesc
+< {POKEBLOCK} ingredient.\n
+< Plant in loamy soil\n
+< to grow NANAB.
+> Para {POKEBLOCK}S. Plante\n
+> em terra fofa para\n
+> colher NANAB.
+
+@ src/data/text/item_descriptions.h:sWepearBerryDesc
+< {POKEBLOCK} ingredient.\n
+< Plant in loamy soil\n
+< to grow WEPEAR.
+> Para {POKEBLOCK}S. Plante\n
+> em terra fofa para\n
+> colher WEPEAR.
+
+@ src/data/text/item_descriptions.h:sPinapBerryDesc
+< {POKEBLOCK} ingredient.\n
+< Plant in loamy soil\n
+< to grow PINAP.
+> Para {POKEBLOCK}S. Plante\n
+> em terra fofa para\n
+> colher PINAP.
+
+@ src/data/text/item_descriptions.h:sPomegBerryDesc
+< Makes a POKéMON\n
+< friendly but lowers\n
+< base HP.
+> Aumenta a amizade,\n
+> mas reduz os PS de\n
+> base.
+
+@ src/data/text/item_descriptions.h:sKelpsyBerryDesc
+< Makes a POKéMON\n
+< friendly but lowers\n
+< base ATTACK.
+> Aumenta a amizade,\n
+> mas reduz o ataque\n
+> de base.
+
+@ src/data/text/item_descriptions.h:sQualotBerryDesc
+< Makes a POKéMON\n
+< friendly but lowers\n
+< base DEFENSE.
+> Aumenta a amizade,\n
+> mas reduz a defesa\n
+> de base.
+
+@ src/data/text/item_descriptions.h:sHondewBerryDesc
+< Makes a POKéMON\n
+< friendly but lowers\n
+< base SP. ATK.
+> Aumenta a amizade,\n
+> mas reduz o ataque\n
+> especial de base.
+
+@ src/data/text/item_descriptions.h:sGrepaBerryDesc
+< Makes a POKéMON\n
+< friendly but lowers\n
+< base SP. DEF.
+> Aumenta a amizade,\n
+> mas reduz a defesa\n
+> especial de base.
+
+@ src/data/text/item_descriptions.h:sTamatoBerryDesc
+< Makes a POKéMON\n
+< friendly but lowers\n
+< base SPEED.
+> Aumenta a amizade,\n
+> mas reduz a\n
+> velocidade de base.
+
+@ src/data/text/item_descriptions.h:sCornnBerryDesc
+< {POKEBLOCK} ingredient.\n
+< Plant in loamy soil\n
+< to grow CORNN.
+> Para {POKEBLOCK}S. Plante\n
+> em terra fofa para\n
+> colher CORNN.
+
+@ src/data/text/item_descriptions.h:sMagostBerryDesc
+< {POKEBLOCK} ingredient.\n
+< Plant in loamy soil\n
+< to grow MAGOST.
+> Para {POKEBLOCK}S. Plante\n
+> em terra fofa para\n
+> colher MAGOST.
+
+@ src/data/text/item_descriptions.h:sRabutaBerryDesc
+< {POKEBLOCK} ingredient.\n
+< Plant in loamy soil\n
+< to grow RABUTA.
+> Para {POKEBLOCK}S. Plante\n
+> em terra fofa para\n
+> colher RABUTA.
+
+@ src/data/text/item_descriptions.h:sNomelBerryDesc
+< {POKEBLOCK} ingredient.\n
+< Plant in loamy soil\n
+< to grow NOMEL.
+> Para {POKEBLOCK}S. Plante\n
+> em terra fofa para\n
+> colher NOMEL.
+
+@ src/data/text/item_descriptions.h:sSpelonBerryDesc
+< {POKEBLOCK} ingredient.\n
+< Plant in loamy soil\n
+< to grow SPELON.
+> Para {POKEBLOCK}S. Plante\n
+> em terra fofa para\n
+> colher SPELON.
+
+@ src/data/text/item_descriptions.h:sPamtreBerryDesc
+< {POKEBLOCK} ingredient.\n
+< Plant in loamy soil\n
+< to grow PAMTRE.
+> Para {POKEBLOCK}S. Plante\n
+> em terra fofa para\n
+> colher PAMTRE.
+
+@ src/data/text/item_descriptions.h:sWatmelBerryDesc
+< {POKEBLOCK} ingredient.\n
+< Plant in loamy soil\n
+< to grow WATMEL.
+> Para {POKEBLOCK}S. Plante\n
+> em terra fofa para\n
+> colher WATMEL.
+
+@ src/data/text/item_descriptions.h:sDurinBerryDesc
+< {POKEBLOCK} ingredient.\n
+< Plant in loamy soil\n
+< to grow DURIN.
+> Para {POKEBLOCK}S. Plante\n
+> em terra fofa para\n
+> colher DURIN.
+
+@ src/data/text/item_descriptions.h:sBelueBerryDesc
+< {POKEBLOCK} ingredient.\n
+< Plant in loamy soil\n
+< to grow BELUE.
+> Para {POKEBLOCK}S. Plante\n
+> em terra fofa para\n
+> colher BELUE.
+
+@ src/data/text/item_descriptions.h:sLiechiBerryDesc
+< A hold item that\n
+< raises ATTACK in\n
+< a pinch.
+> Item segurado que\n
+> aumenta o ataque em\n
+> apuros.
+
+@ src/data/text/item_descriptions.h:sGanlonBerryDesc
+< A hold item that\n
+< raises DEFENSE in\n
+< a pinch.
+> Item segurado que\n
+> aumenta a defesa em\n
+> apuros.
+
+@ src/data/text/item_descriptions.h:sSalacBerryDesc
+< A hold item that\n
+< raises SPEED in\n
+< a pinch.
+> Item segurado que,\n
+> em apuros, aumenta a\n
+> velocidade.
+
+@ src/data/text/item_descriptions.h:sPetayaBerryDesc
+< A hold item that\n
+< raises SP. ATK in\n
+< a pinch.
+> Item segurado que\n
+> aumenta o ataque\n
+> especial em apuros.
+
+@ src/data/text/item_descriptions.h:sApicotBerryDesc
+< A hold item that\n
+< raises SP. DEF in\n
+< a pinch.
+> Item segurado que\n
+> aumenta a defesa\n
+> especial em apuros.
+
+@ src/data/text/item_descriptions.h:sLansatBerryDesc
+< A hold item that\n
+< ups the critical-\n
+< hit rate in a pinch.
+> Item segurado que\n
+> aumenta a chance de\n
+> crítico em apuros.
+
+@ src/data/text/item_descriptions.h:sStarfBerryDesc
+< A hold item that\n
+< sharply boosts a\n
+< stat in a pinch.
+> Item segurado que\n
+> aumenta muito um\n
+> atributo em apuros.
+
+@ src/data/text/item_descriptions.h:sEnigmaBerryDesc
+< {POKEBLOCK} ingredient.\n
+< Plant in loamy soil\n
+< to grow a mystery.
+> Para {POKEBLOCK}S. Plante\n
+> em terra fofa e\n
+> colha um mistério.
+
+@ src/data/text/item_descriptions.h:sBrightPowderDesc
+< A hold item that\n
+< casts a glare to\n
+< reduce accuracy.
+> Item segurado que\n
+> ofusca e reduz a\n
+> precisão do alvo.
+
+@ src/data/text/item_descriptions.h:sWhiteHerbDesc
+< A hold item that\n
+< restores any\n
+< lowered stat.
+> Item segurado que\n
+> restaura qualquer\n
+> atributo reduzido.
+
+@ src/data/text/item_descriptions.h:sMachoBraceDesc
+< A hold item that\n
+< promotes growth,\n
+< but reduces SPEED.
+> Item segurado que\n
+> ajuda a crescer, mas\n
+> reduz a velocidade.
+
+@ src/data/text/item_descriptions.h:sExpShareDesc
+< A hold item that\n
+< gets EXP. points\n
+< from battles.
+> Item segurado que\n
+> recebe pontos de\n
+> EXP. das batalhas.
+
+@ src/data/text/item_descriptions.h:sQuickClawDesc
+< A hold item that\n
+< occasionally allows\n
+< the first strike.
+> Item segurado que\n
+> às vezes permite\n
+> atacar primeiro.
+
+@ src/data/text/item_descriptions.h:sSootheBellDesc
+< A hold item that\n
+< calms spirits and\n
+< fosters friendship.
+> Item segurado que\n
+> acalma o espírito e\n
+> aumenta a amizade.
+
+@ src/data/text/item_descriptions.h:sMentalHerbDesc
+< A hold item that\n
+< snaps POKéMON out\n
+< of infatuation.
+> Item segurado que\n
+> livra o POKéMON da\n
+> atração.
+
+@ src/data/text/item_descriptions.h:sChoiceBandDesc
+< Raises a move's\n
+< power, but permits\n
+< only that move.
+> Fortalece um golpe,\n
+> mas só deixa usar\n
+> esse golpe.
+
+@ src/data/text/item_descriptions.h:sKingsRockDesc
+< A hold item that\n
+< may cause flinching\n
+< when the foe is hit.
+> Item segurado que\n
+> pode fazer o alvo\n
+> atingido recuar.
+
+@ src/data/text/item_descriptions.h:sSilverPowderDesc
+< A hold item that\n
+< raises the power of\n
+< BUG-type moves.
+> Item segurado que\n
+> fortalece golpes do\n
+> tipo INSETO.
+
+@ src/data/text/item_descriptions.h:sAmuletCoinDesc
+< Doubles money in\n
+< battle if the\n
+< holder takes part.
+> Dobra o dinheiro da\n
+> batalha se quem o\n
+> segura participar.
+
+@ src/data/text/item_descriptions.h:sCleanseTagDesc
+< A hold item that\n
+< helps repel wild\n
+< POKéMON.
+> Item segurado que\n
+> ajuda a afastar\n
+> POKéMON selvagens.
+
+@ src/data/text/item_descriptions.h:sSoulDewDesc
+< Hold item: raises\n
+< SP. ATK & SP. DEF of\n
+< LATIOS & LATIAS.
+> Segurado, aumenta\n
+> AT. ESP. e DEF. ESP.\n
+> de LATIOS e LATIAS.
+
+@ src/data/text/item_descriptions.h:sDeepSeaToothDesc
+< A hold item that\n
+< raises the SP. ATK\n
+< of CLAMPERL.
+> Item que aumenta o\n
+> ataque especial de\n
+> CLAMPERL.
+
+@ src/data/text/item_descriptions.h:sDeepSeaScaleDesc
+< A hold item that\n
+< raises the SP. DEF\n
+< of CLAMPERL.
+> Item que aumenta a\n
+> defesa especial de\n
+> CLAMPERL.
+
+@ src/data/text/item_descriptions.h:sSmokeBallDesc
+< A hold item that\n
+< assures fleeing\n
+< from wild POKéMON.
+> Item segurado que\n
+> garante a fuga de\n
+> POKéMON selvagens.
+
+@ src/data/text/item_descriptions.h:sEverstoneDesc
+< A wondrous hold\n
+< item that prevents\n
+< evolution.
+> Um item segurado\n
+> incrível que impede\n
+> a evolução.
+
+@ src/data/text/item_descriptions.h:sFocusBandDesc
+< A hold item that\n
+< occasionally\n
+< prevents fainting.
+> Item segurado que\n
+> às vezes impede o\n
+> desmaio.
+
+@ src/data/text/item_descriptions.h:sLuckyEggDesc
+< A hold item that\n
+< boosts EXP. points\n
+< earned in battle.
+> Item segurado que\n
+> aumenta a EXP. ganha\n
+> nas batalhas.
+
+@ src/data/text/item_descriptions.h:sScopeLensDesc
+< A hold item that\n
+< improves the\n
+< critical-hit rate.
+> Item segurado que\n
+> aumenta a chance de\n
+> golpe crítico.
+
+@ src/data/text/item_descriptions.h:sMetalCoatDesc
+< A hold item that\n
+< raises the power of\n
+< STEEL-type moves.
+> Item segurado que\n
+> fortalece golpes do\n
+> tipo AÇO.
+
+@ src/data/text/item_descriptions.h:sLeftoversDesc
+< A hold item that\n
+< gradually restores\n
+< HP in battle.
+> Item segurado que\n
+> restaura PS aos\n
+> poucos na batalha.
+
+@ src/data/text/item_descriptions.h:sDragonScaleDesc
+< A strange scale\n
+< held by DRAGON-\n
+< type POKéMON.
+> Uma escama estranha\n
+> que POKéMON do tipo\n
+> DRAGÃO seguram.
+
+@ src/data/text/item_descriptions.h:sLightBallDesc
+< A hold item that\n
+< raises the SP. ATK\n
+< of PIKACHU.
+> Item segurado que\n
+> aumenta o ataque\n
+> especial de PIKACHU.
+
+@ src/data/text/item_descriptions.h:sSoftSandDesc
+< A hold item that\n
+< raises the power of\n
+< GROUND-type moves.
+> Item segurado que\n
+> fortalece golpes do\n
+> tipo TERRA.
+
+@ src/data/text/item_descriptions.h:sHardStoneDesc
+< A hold item that\n
+< raises the power of\n
+< ROCK-type moves.
+> Item segurado que\n
+> fortalece golpes do\n
+> tipo PEDRA.
+
+@ src/data/text/item_descriptions.h:sMiracleSeedDesc
+< A hold item that\n
+< raises the power of\n
+< GRASS-type moves.
+> Item segurado que\n
+> fortalece golpes do\n
+> tipo PLANTA.
+
+@ src/data/text/item_descriptions.h:sBlackGlassesDesc
+< A hold item that\n
+< raises the power of\n
+< DARK-type moves.
+> Item segurado que\n
+> fortalece golpes do\n
+> tipo TREVAS.
+
+@ src/data/text/item_descriptions.h:sBlackBeltDesc
+< A hold item that\n
+< boosts FIGHTING-\n
+< type moves.
+> Item segurado que\n
+> fortalece golpes do\n
+> tipo LUTA.
+
+@ src/data/text/item_descriptions.h:sMagnetDesc
+< A hold item that\n
+< boosts ELECTRIC-\n
+< type moves.
+> Item segurado que\n
+> fortalece golpes do\n
+> tipo ELÉTRICO.
+
+@ src/data/text/item_descriptions.h:sMysticWaterDesc
+< A hold item that\n
+< raises the power of\n
+< WATER-type moves.
+> Item segurado que\n
+> fortalece golpes do\n
+> tipo ÁGUA.
+
+@ src/data/text/item_descriptions.h:sSharpBeakDesc
+< A hold item that\n
+< raises the power of\n
+< FLYING-type moves.
+> Item segurado que\n
+> fortalece golpes do\n
+> tipo VOADOR.
+
+@ src/data/text/item_descriptions.h:sPoisonBarbDesc
+< A hold item that\n
+< raises the power of\n
+< POISON-type moves.
+> Item segurado que\n
+> fortalece golpes do\n
+> tipo VENENO.
+
+@ src/data/text/item_descriptions.h:sNeverMeltIceDesc
+< A hold item that\n
+< raises the power of\n
+< ICE-type moves.
+> Item segurado que\n
+> fortalece golpes do\n
+> tipo GELO.
+
+@ src/data/text/item_descriptions.h:sSpellTagDesc
+< A hold item that\n
+< raises the power of\n
+< GHOST-type moves.
+> Item segurado que\n
+> fortalece golpes do\n
+> tipo FANTASMA.
+
+@ src/data/text/item_descriptions.h:sTwistedSpoonDesc
+< A hold item that\n
+< boosts PSYCHIC-\n
+< type moves.
+> Item segurado que\n
+> fortalece golpes do\n
+> tipo PSÍQUICO.
+
+@ src/data/text/item_descriptions.h:sCharcoalDesc
+< A hold item that\n
+< raises the power of\n
+< FIRE-type moves.
+> Item segurado que\n
+> fortalece golpes do\n
+> tipo FOGO.
+
+@ src/data/text/item_descriptions.h:sDragonFangDesc
+< A hold item that\n
+< raises the power of\n
+< DRAGON-type moves.
+> Item segurado que\n
+> fortalece golpes do\n
+> tipo DRAGÃO.
+
+@ src/data/text/item_descriptions.h:sSilkScarfDesc
+< A hold item that\n
+< raises the power of\n
+< NORMAL-type moves.
+> Item segurado que\n
+> fortalece golpes do\n
+> tipo NORMAL.
+
+@ src/data/text/item_descriptions.h:sUpGradeDesc
+< A peculiar box made\n
+< by SILPH CO.
+> Uma caixa curiosa\n
+> feita pela SILPH CO.
+
+@ src/data/text/item_descriptions.h:sShellBellDesc
+< A hold item that\n
+< restores HP upon\n
+< striking the foe.
+> Item segurado que\n
+> restaura PS ao\n
+> atingir o alvo.
+
+@ src/data/text/item_descriptions.h:sSeaIncenseDesc
+< A hold item that\n
+< slightly boosts\n
+< WATER-type moves.
+> Item segurado que\n
+> fortalece um pouco\n
+> golpes do tipo ÁGUA.
+
+@ src/data/text/item_descriptions.h:sLaxIncenseDesc
+< A hold item that\n
+< slightly lowers the\n
+< foe's accuracy.
+> Item segurado que\n
+> reduz um pouco a\n
+> precisão do alvo.
+
+@ src/data/text/item_descriptions.h:sLuckyPunchDesc
+< A hold item that\n
+< raises CHANSEY's\n
+< critical-hit rate.
+> Item que aumenta a\n
+> chance de crítico de\n
+> CHANSEY.
+
+@ src/data/text/item_descriptions.h:sMetalPowderDesc
+< A hold item that\n
+< raises DITTO's\n
+< DEFENSE.
+> Item segurado que\n
+> aumenta a defesa de\n
+> DITTO.
+
+@ src/data/text/item_descriptions.h:sThickClubDesc
+< A hold item that \n
+< raises CUBONE or\n
+< MAROWAK's ATTACK.
+> Item segurado que\n
+> aumenta o ataque de\n
+> CUBONE ou MAROWAK.
+
+@ src/data/text/item_descriptions.h:sStickDesc
+< A hold item that\n
+< raises FARFETCH'D's\n
+< critical-hit ratio.
+> Item que aumenta a\n
+> chance de crítico de\n
+> FARFETCH'D.
+
+@ src/data/text/item_descriptions.h:sRedScarfDesc
+< A hold item that\n
+< raises COOL in\n
+< CONTESTS.
+> Item segurado que\n
+> aumenta o ESTILO\n
+> nos CONCURSOS.
+
+@ src/data/text/item_descriptions.h:sBlueScarfDesc
+< A hold item that\n
+< raises BEAUTY in\n
+< CONTESTS.
+> Item segurado que\n
+> aumenta a BELEZA\n
+> nos CONCURSOS.
+
+@ src/data/text/item_descriptions.h:sPinkScarfDesc
+< A hold item that\n
+< raises CUTE in\n
+< CONTESTS.
+> Item segurado que\n
+> aumenta a FOFURA\n
+> nos CONCURSOS.
+
+@ src/data/text/item_descriptions.h:sGreenScarfDesc
+< A hold item that\n
+< raises SMART in\n
+< CONTESTS.
+> Item segurado que\n
+> aumenta a ESPERTEZA\n
+> nos CONCURSOS.
+
+@ src/data/text/item_descriptions.h:sYellowScarfDesc
+< A hold item that\n
+< raises TOUGH in\n
+< CONTESTS.
+> Item segurado que\n
+> aumenta a FORÇA nos\n
+> CONCURSOS.
+
+@ src/data/text/item_descriptions.h:sMachBikeDesc
+< A folding bicycle\n
+< that doubles your\n
+< speed or better.
+> Bicicleta dobrável\n
+> que dobra a sua\n
+> velocidade ou mais.
+
+@ src/data/text/item_descriptions.h:sCoinCaseDesc
+< A case that holds\n
+< up to 9,999 COINS.
+> Um estojo que guarda\n
+> até 9.999 FICHAS.
+
+@ src/data/text/item_descriptions.h:sItemfinderDesc
+< A device that\n
+< signals an invisible\n
+< item by sound.
+> Aparelho que avisa\n
+> com um som onde há\n
+> um item escondido.
+
+@ src/data/text/item_descriptions.h:sOldRodDesc
+< Use by any body of\n
+< water to fish for\n
+< wild POKéMON.
+> Use perto da água\n
+> para pescar POKéMON\n
+> selvagens.
+
+@ src/data/text/item_descriptions.h:sGoodRodDesc
+< A decent fishing\n
+< rod for catching\n
+< wild POKéMON.
+> Uma boa vara de\n
+> pesca para pegar\n
+> POKéMON selvagens.
+
+@ src/data/text/item_descriptions.h:sSuperRodDesc
+< The best fishing\n
+< rod for catching\n
+< wild POKéMON.
+> A melhor vara de\n
+> pesca para pegar\n
+> POKéMON selvagens.
+
+@ src/data/text/item_descriptions.h:sSSTicketDesc
+< The ticket required\n
+< for sailing on a\n
+< ferry.
+> A passagem\n
+> necessária para\n
+> viajar de balsa.
+
+@ src/data/text/item_descriptions.h:sContestPassDesc
+< The pass required\n
+< for entering\n
+< POKéMON CONTESTS.
+> O passe necessário\n
+> para entrar nos\n
+> CONCURSOS POKéMON.
+
+@ src/data/text/item_descriptions.h:sWailmerPailDesc
+< A tool used for\n
+< watering BERRIES\n
+< and plants.
+> Um objeto usado para\n
+> regar FRUTAS e\n
+> plantas.
+
+@ src/data/text/item_descriptions.h:sDevonGoodsDesc
+< A package that\n
+< contains DEVON's\n
+< machine parts.
+> Um pacote com peças\n
+> de máquinas da\n
+> DEVON.
+
+@ src/data/text/item_descriptions.h:sSootSackDesc
+< A sack used to\n
+< gather and hold\n
+< volcanic ash.
+> Um saco usado para\n
+> recolher e guardar\n
+> cinza vulcânica.
+
+@ src/data/text/item_descriptions.h:sBasementKeyDesc
+< The key for NEW\n
+< MAUVILLE beneath\n
+< MAUVILLE CITY.
+> A chave de NOVA\n
+> MAUVILLE, sob a\n
+> CIDADE MAUVILLE.
+
+@ src/data/text/item_descriptions.h:sAcroBikeDesc
+< A folding bicycle\n
+< capable of jumps\n
+< and wheelies.
+> Uma bicicleta\n
+> dobrável que faz\n
+> saltos e empinadas.
+
+@ src/data/text/item_descriptions.h:sPokeblockCaseDesc
+< A case for holding\n
+< {POKEBLOCK}S made with\n
+< a BERRY BLENDER.
+> Guarda {POKEBLOCK}S do\n
+> PROCESSADOR DE\n
+> FRUTAS.
+
+@ src/data/text/item_descriptions.h:sLetterDesc
+< A letter to STEVEN\n
+< from the PRESIDENT\n
+< of the DEVON CORP.
+> Uma carta do\n
+> PRESIDENTE da DEVON\n
+> para STEVEN.
+
+@ src/data/text/item_descriptions.h:sEonTicketDesc
+< The ticket for a\n
+< ferry to a distant\n
+< southern island.
+> A passagem de um\n
+> barco para uma ilha\n
+> distante no sul.
+
+@ src/data/text/item_descriptions.h:sRedOrbDesc
+< A red, glowing orb\n
+< said to contain an\n
+< ancient power.
+> Um orbe vermelho que\n
+> brilha com um poder\n
+> antigo.
+
+@ src/data/text/item_descriptions.h:sBlueOrbDesc
+< A blue, glowing orb\n
+< said to contain an\n
+< ancient power.
+> Um orbe azul que\n
+> brilha com um poder\n
+> antigo.
+
+@ src/data/text/item_descriptions.h:sScannerDesc
+< A device found\n
+< inside the\n
+< ABANDONED SHIP.
+> Um aparelho achado\n
+> dentro do NAVIO\n
+> ABANDONADO.
+
+@ src/data/text/item_descriptions.h:sGoGogglesDesc
+< Nifty goggles that\n
+< protect eyes from\n
+< desert sandstorms.
+> Óculos que protegem\n
+> os olhos da areia do\n
+> deserto.
+
+@ src/data/text/item_descriptions.h:sMeteoriteDesc
+< A meteorite found\n
+< at METEOR FALLS.
+> Um meteorito achado\n
+> nas QUEDAS METEORO.
+
+@ src/data/text/item_descriptions.h:sRoom1KeyDesc
+< A key that opens a\n
+< door inside the\n
+< ABANDONED SHIP.
+> Uma chave que abre\n
+> uma porta do NAVIO\n
+> ABANDONADO.
+
+@ src/data/text/item_descriptions.h:sRoom2KeyDesc
+< A key that opens a\n
+< door inside the\n
+< ABANDONED SHIP.
+> Uma chave que abre\n
+> uma porta do NAVIO\n
+> ABANDONADO.
+
+@ src/data/text/item_descriptions.h:sRoom4KeyDesc
+< A key that opens a\n
+< door inside the\n
+< ABANDONED SHIP.
+> Uma chave que abre\n
+> uma porta do NAVIO\n
+> ABANDONADO.
+
+@ src/data/text/item_descriptions.h:sRoom6KeyDesc
+< A key that opens a\n
+< door inside the\n
+< ABANDONED SHIP.
+> Uma chave que abre\n
+> uma porta do NAVIO\n
+> ABANDONADO.
+
+@ src/data/text/item_descriptions.h:sStorageKeyDesc
+< The key to the\n
+< storage inside the\n
+< ABANDONED SHIP.
+> A chave do depósito\n
+> de carga do NAVIO\n
+> ABANDONADO.
+
+@ src/data/text/item_descriptions.h:sRootFossilDesc
+< A fossil of an\n
+< ancient, seafloor-\n
+< dwelling POKéMON.
+> Fóssil de um POKéMON\n
+> antigo que vivia no\n
+> fundo do mar.
+
+@ src/data/text/item_descriptions.h:sClawFossilDesc
+< A fossil of an\n
+< ancient, seafloor-\n
+< dwelling POKéMON.
+> Fóssil de um POKéMON\n
+> antigo que vivia no\n
+> fundo do mar.
+
+@ src/data/text/item_descriptions.h:sDevonScopeDesc
+< A device by DEVON\n
+< that signals any\n
+< unseeable POKéMON.
+> Um aparelho da DEVON\n
+> que revela POKéMON\n
+> invisíveis.
+
+@ src/data/text/item_descriptions.h:sTM01Desc
+< Powerful, but makes\n
+< the user flinch if\n
+< hit by the foe.
+> Golpe forte, mas o\n
+> usuário recua se for\n
+> atingido antes.
+
+@ src/data/text/item_descriptions.h:sTM02Desc
+< Hooks and slashes\n
+< the foe with long,\n
+< sharp claws.
+> Golpeia o alvo com\n
+> garras longas e\n
+> afiadas.
+
+@ src/data/text/item_descriptions.h:sTM03Desc
+< Generates an\n
+< ultrasonic wave\n
+< that may confuse.
+> Gera uma onda\n
+> ultrassônica que\n
+> pode confundir.
+
+@ src/data/text/item_descriptions.h:sTM04Desc
+< Raises SP. ATK and\n
+< SP. DEF by focusing\n
+< the mind.
+> Concentra a mente e\n
+> aumenta o ataque e a\n
+> defesa especiais.
+
+@ src/data/text/item_descriptions.h:sTM05Desc
+< A savage roar that\n
+< makes the foe flee \n
+< to end the battle.
+> Um rugido feroz que\n
+> faz o alvo fugir e\n
+> encerra a batalha.
+
+@ src/data/text/item_descriptions.h:sTM06Desc
+< Poisons the foe\n
+< with a toxin that\n
+< gradually worsens.
+> Envenena o alvo com\n
+> uma toxina que piora\n
+> aos poucos.
+
+@ src/data/text/item_descriptions.h:sTM07Desc
+< Creates a hailstorm\n
+< that damages all\n
+< types except ICE.
+> Chuva de granizo que\n
+> fere todos, menos o\n
+> tipo GELO.
+
+@ src/data/text/item_descriptions.h:sTM08Desc
+< Bulks up the body\n
+< to boost both\n
+< ATTACK & DEFENSE.
+> Fortalece o corpo\n
+> para aumentar o\n
+> ataque e a defesa.
+
+@ src/data/text/item_descriptions.h:sTM09Desc
+< Shoots 2 to 5 seeds\n
+< in a row to strike\n
+< the foe.
+> Dispara de 2 a 5\n
+> sementes seguidas\n
+> contra o alvo.
+
+@ src/data/text/item_descriptions.h:sTM10Desc
+< The attack power\n
+< varies among\n
+< different POKéMON.
+> A força do ataque\n
+> varia de um POKéMON\n
+> para outro.
+
+@ src/data/text/item_descriptions.h:sTM11Desc
+< Raises the power of\n
+< FIRE-type moves\n
+< for 5 turns.
+> Fortalece golpes do\n
+> tipo FOGO por 5\n
+> turnos.
+
+@ src/data/text/item_descriptions.h:sTM12Desc
+< Enrages the foe so\n
+< it can only use\n
+< attack moves.
+> Enfurece o alvo para\n
+> que ele só use\n
+> golpes de ataque.
+
+@ src/data/text/item_descriptions.h:sTM13Desc
+< Fires an icy cold\n
+< beam that may\n
+< freeze the foe.
+> Dispara um raio\n
+> gelado que pode\n
+> congelar o alvo.
+
+@ src/data/text/item_descriptions.h:sTM14Desc
+< A brutal snow-and-\n
+< wind attack that\n
+< may freeze the foe.
+> Uma nevasca brutal\n
+> que pode congelar o\n
+> alvo.
+
+@ src/data/text/item_descriptions.h:sTM15Desc
+< Powerful, but needs\n
+< recharging the\n
+< next turn.
+> Forte, mas o usuário\n
+> precisa recarregar\n
+> no turno seguinte.
+
+@ src/data/text/item_descriptions.h:sTM16Desc
+< Creates a wall of\n
+< light that lowers\n
+< SP. ATK damage.
+> Parede de luz que\n
+> reduz o dano de\n
+> ataques especiais.
+
+@ src/data/text/item_descriptions.h:sTM17Desc
+< Negates all damage,\n
+< but may fail if used\n
+< in succession.
+> Anula todo o dano,\n
+> mas pode falhar se\n
+> usado em sequência.
+
+@ src/data/text/item_descriptions.h:sTM18Desc
+< Raises the power of\n
+< WATER-type moves\n
+< for 5 turns.
+> Fortalece golpes do\n
+> tipo ÁGUA por 5\n
+> turnos.
+
+@ src/data/text/item_descriptions.h:sTM19Desc
+< Recovers half the\n
+< HP of the damage \n
+< this move inflicts.
+> Recupera PS iguais à\n
+> metade do dano\n
+> causado.
+
+@ src/data/text/item_descriptions.h:sTM20Desc
+< Prevents status\n
+< abnormality with a\n
+< mystical power.
+> Um poder místico que\n
+> impede problemas de\n
+> estado.
+
+@ src/data/text/item_descriptions.h:sTM21Desc
+< The less the user\n
+< likes you, the more\n
+< powerful this move.
+> Mais forte quanto\n
+> menos o POKéMON\n
+> gosta de você.
+
+@ src/data/text/item_descriptions.h:sTM22Desc
+< Absorbs sunlight in\n
+< the 1st turn, then\n
+< attacks next turn.
+> Absorve luz no 1º\n
+> turno e ataca no\n
+> turno seguinte.
+
+@ src/data/text/item_descriptions.h:sTM23Desc
+< Slams the foe with\n
+< a hard tail. It may\n
+< lower DEFENSE.
+> Golpeia o alvo com\n
+> uma cauda dura. Pode\n
+> reduzir a defesa.
+
+@ src/data/text/item_descriptions.h:sTM24Desc
+< A powerful electric\n
+< attack that may\n
+< cause paralysis.
+> Um forte ataque\n
+> elétrico que pode\n
+> causar paralisia.
+
+@ src/data/text/item_descriptions.h:sTM25Desc
+< Strikes the foe\n
+< with a thunderbolt.\n
+< It may paralyze.
+> Atinge o alvo com um\n
+> raio. Pode paralisar.
+
+@ src/data/text/item_descriptions.h:sTM26Desc
+< Causes a quake\n
+< that has no effect\n
+< on flying foes.
+> Causa um terremoto\n
+> que não afeta alvos\n
+> voadores.
+
+@ src/data/text/item_descriptions.h:sTM27Desc
+< The more the user\n
+< likes you, the more\n
+< powerful this move.
+> Mais forte quanto\n
+> mais o POKéMON gosta\n
+> de você.
+
+@ src/data/text/item_descriptions.h:sTM28Desc
+< Digs underground\n
+< the 1st turn, then\n
+< strikes next turn.
+> Cava no 1º turno e\n
+> ataca no turno\n
+> seguinte.
+
+@ src/data/text/item_descriptions.h:sTM29Desc
+< A powerful psychic\n
+< attack that may\n
+< lower SP. DEF.
+> Ataque psíquico\n
+> forte. Pode reduzir a\n
+> defesa especial.
+
+@ src/data/text/item_descriptions.h:sTM30Desc
+< Hurls a dark lump\n
+< at the foe. It may\n
+< lower SP. DEF.
+> Uma bola sombria que\n
+> pode reduzir a\n
+> defesa especial.
+
+@ src/data/text/item_descriptions.h:sTM31Desc
+< Destroys barriers\n
+< like LIGHT SCREEN\n
+< and causes damage.
+> Destrói barreiras\n
+> como TELA DE LUZ e\n
+> causa dano.
+
+@ src/data/text/item_descriptions.h:sTM32Desc
+< Creates illusory\n
+< copies to enhance\n
+< elusiveness.
+> Cria cópias ilusórias\n
+> para ficar mais\n
+> difícil de acertar.
+
+@ src/data/text/item_descriptions.h:sTM33Desc
+< Creates a wall of\n
+< light that weakens\n
+< physical attacks.
+> Cria uma parede de\n
+> luz que enfraquece\n
+> ataques físicos.
+
+@ src/data/text/item_descriptions.h:sTM34Desc
+< Zaps the foe with a\n
+< jolt of electricity\n
+< that never misses.
+> Atinge o alvo com um\n
+> choque elétrico que\n
+> nunca erra.
+
+@ src/data/text/item_descriptions.h:sTM35Desc
+< Looses a stream of\n
+< fire that may burn\n
+< the foe.
+> Lança uma rajada de\n
+> fogo que pode\n
+> queimar o alvo.
+
+@ src/data/text/item_descriptions.h:sTM36Desc
+< Hurls sludge at the\n
+< foe. It may poison\n
+< the foe.
+> Arremessa lodo no\n
+> alvo. Pode envenenar\n
+> o alvo.
+
+@ src/data/text/item_descriptions.h:sTM37Desc
+< Causes a sandstorm\n
+< that hits the foe\n
+< over several turns.
+> Cria uma tempestade\n
+> de areia que fere por\n
+> vários turnos.
+
+@ src/data/text/item_descriptions.h:sTM38Desc
+< A powerful fire\n
+< attack that may\n
+< burn the foe.
+> Um forte ataque de\n
+> fogo que pode\n
+> queimar o alvo.
+
+@ src/data/text/item_descriptions.h:sTM39Desc
+< Stops the foe from\n
+< moving with rocks.\n
+< May lower SPEED.
+> Prende o alvo com\n
+> rochas. Pode reduzir\n
+> a velocidade.
+
+@ src/data/text/item_descriptions.h:sTM40Desc
+< An extremely fast\n
+< attack that can't\n
+< be avoided.
+> Um ataque\n
+> rapidíssimo que não\n
+> pode ser evitado.
+
+@ src/data/text/item_descriptions.h:sTM41Desc
+< Prevents the foe\n
+< from using the same\n
+< move in a row.
+> Impede o alvo de\n
+> usar o mesmo golpe\n
+> duas vezes seguidas.
+
+@ src/data/text/item_descriptions.h:sTM42Desc
+< Raises ATTACK when\n
+< poisoned, burned,\n
+< or paralyzed.
+> Mais forte com\n
+> veneno, queimadura\n
+> ou paralisia.
+
+@ src/data/text/item_descriptions.h:sTM43Desc
+< Adds an effect to\n
+< attack depending\n
+< on the location.
+> O efeito extra do\n
+> ataque depende do\n
+> lugar.
+
+@ src/data/text/item_descriptions.h:sTM44Desc
+< The user sleeps for\n
+< 2 turns to restore\n
+< health and status.
+> O usuário dorme por 2\n
+> turnos e recupera PS\n
+> e estado.
+
+@ src/data/text/item_descriptions.h:sTM45Desc
+< Makes it tough to\n
+< attack a foe of the\n
+< opposite gender.
+> Dificulta que um alvo\n
+> do sexo oposto\n
+> ataque.
+
+@ src/data/text/item_descriptions.h:sTM46Desc
+< While attacking,\n
+< it may steal the\n
+< foe's held item.
+> Ao atacar, pode\n
+> roubar o item\n
+> segurado do alvo.
+
+@ src/data/text/item_descriptions.h:sTM47Desc
+< Spreads hard-\n
+< edged wings and\n
+< slams into the foe.
+> Abre asas duras e\n
+> afiadas e golpeia o\n
+> alvo.
+
+@ src/data/text/item_descriptions.h:sTM48Desc
+< Switches abilities\n
+< with the foe on the\n
+< turn this is used.
+> Troca de habilidade\n
+> com o alvo no turno\n
+> em que é usado.
+
+@ src/data/text/item_descriptions.h:sTM49Desc
+< Steals the effects\n
+< of the move the foe\n
+< is trying to use.
+> Rouba os efeitos do\n
+> golpe que o alvo\n
+> tenta usar.
+
+@ src/data/text/item_descriptions.h:sTM50Desc
+< Enables full-power\n
+< attack, but sharply\n
+< lowers SP. ATK.
+> Ataque com força\n
+> total. Reduz muito o\n
+> ataque especial.
+
+@ src/data/text/item_descriptions.h:sHM01Desc
+< Attacks the foe\n
+< with sharp blades\n
+< or claws.
+> Ataca o alvo com\n
+> lâminas ou garras\n
+> afiadas.
+
+@ src/data/text/item_descriptions.h:sHM02Desc
+< Flies up on the\n
+< first turn, then\n
+< attacks next turn.
+> Voa no 1º turno e\n
+> ataca no turno\n
+> seguinte.
+
+@ src/data/text/item_descriptions.h:sHM03Desc
+< Creates a huge\n
+< wave, then crashes\n
+< it down on the foe.
+> Cria uma onda enorme\n
+> e a lança sobre o\n
+> alvo.
+
+@ src/data/text/item_descriptions.h:sHM04Desc
+< Builds enormous\n
+< power, then slams\n
+< the foe.
+> Junta uma força\n
+> enorme e golpeia o\n
+> alvo.
+
+@ src/data/text/item_descriptions.h:sHM05Desc
+< Looses a powerful\n
+< blast of light that\n
+< reduces accuracy.
+> Solta um clarão\n
+> forte que reduz a\n
+> precisão.
+
+@ src/data/text/item_descriptions.h:sHM06Desc
+< A rock-crushingly\n
+< tough attack that\n
+< may lower DEFENSE.
+> Um ataque capaz de\n
+> quebrar pedras. Pode\n
+> reduzir a defesa.
+
+@ src/data/text/item_descriptions.h:sHM07Desc
+< Attacks the foe\n
+< with enough power\n
+< to climb waterfalls.
+> Ataca com força\n
+> suficiente para\n
+> subir cachoeiras.
+
+@ src/data/text/item_descriptions.h:sHM08Desc
+< Dives underwater\n
+< the 1st turn, then\n
+< attacks next turn.
+> Mergulha no 1º turno\n
+> e ataca no turno\n
+> seguinte.
+
+@ src/data/text/item_descriptions.h:sOaksParcelDesc
+< A parcel for PROF.\n
+< OAK from a POKéMON\n
+< MART's clerk.
+> Pacote para o PROF.\n
+> OAK, do vendedor do\n
+> POKéMON MART.
+
+@ src/data/text/item_descriptions.h:sPokeFluteDesc
+< A sweet-sounding\n
+< flute that awakens\n
+< POKéMON.
+> Um pife de som suave\n
+> que acorda POKéMON.
+
+@ src/data/text/item_descriptions.h:sSecretKeyDesc
+< The key to the\n
+< CINNABAR ISLAND\n
+< GYM's entrance.
+> A chave da entrada\n
+> do GINÁSIO da ILHA\n
+> CINNABAR.
+
+@ src/data/text/item_descriptions.h:sBikeVoucherDesc
+< A voucher for\n
+< obtaining a bicycle\n
+< from the BIKE SHOP.
+> Um vale para trocar\n
+> por uma bicicleta na\n
+> LOJA DE BICICLETAS.
+
+@ src/data/text/item_descriptions.h:sGoldTeethDesc
+< Gold dentures lost\n
+< by the SAFARI\n
+< ZONE's WARDEN.
+> Dentadura de ouro\n
+> perdida pelo DIRETOR\n
+> da ZONA SAFÁRI.
+
+@ src/data/text/item_descriptions.h:sOldAmberDesc
+< A stone containing\n
+< the genes of an\n
+< ancient POKéMON.
+> Uma pedra com os\n
+> genes de um POKéMON\n
+> antigo.
+
+@ src/data/text/item_descriptions.h:sCardKeyDesc
+< A card-type door\n
+< key used in SILPH\n
+< CO's office.
+> Chave em forma de\n
+> cartão do escritório\n
+> da SILPH CO.
+
+@ src/data/text/item_descriptions.h:sLiftKeyDesc
+< An elevator key\n
+< used in TEAM\n
+< ROCKET's HIDEOUT.
+> A chave do elevador\n
+> do ESCONDERIJO da\n
+> EQUIPE ROCKET.
+
+@ src/data/text/item_descriptions.h:sHelixFossilDesc
+< A piece of an\n
+< ancient marine\n
+< POKéMON's seashell.
+> Pedaço da concha de\n
+> um antigo POKéMON\n
+> marinho.
+
+@ src/data/text/item_descriptions.h:sDomeFossilDesc
+< A piece of an\n
+< ancient marine\n
+< POKéMON's shell.
+> Pedaço do casco de\n
+> um antigo POKéMON\n
+> marinho.
+
+@ src/data/text/item_descriptions.h:sSilphScopeDesc
+< SILPH CO's scope\n
+< makes unseeable\n
+< POKéMON visible.
+> O escopo da SILPH\n
+> CO. revela POKéMON\n
+> invisíveis.
+
+@ src/data/text/item_descriptions.h:sBicycleDesc
+< A folding bicycle\n
+< that is faster than\n
+< the RUNNING SHOES.
+> Bicicleta dobrável\n
+> mais rápida que os\n
+> TÊNIS DE CORRIDA.
+
+@ src/data/text/item_descriptions.h:sTownMapDesc
+< Can be viewed\n
+< anytime. Shows your\n
+< present location.
+> Mostra onde você\n
+> está. Pode ser visto\n
+> a qualquer hora.
+
+@ src/data/text/item_descriptions.h:sVSSeekerDesc
+< A rechargeable unit\n
+< that flags battle-\n
+< ready TRAINERS.
+> Acha TREINADORES\n
+> que querem lutar de\n
+> novo. É recarregável.
+
+@ src/data/text/item_descriptions.h:sFameCheckerDesc
+< Stores information\n
+< on famous people\n
+< for instant recall.
+> Guarda dados de\n
+> gente famosa para\n
+> consulta rápida.
+
+@ src/data/text/item_descriptions.h:sTMCaseDesc
+< A convenient case \n
+< that holds TMs and\n
+< HMs.
+> Um estojo prático\n
+> que guarda MTs e\n
+> MOs.
+
+@ src/data/text/item_descriptions.h:sBerryPouchDesc
+< A convenient\n
+< container that\n
+< holds BERRIES.
+> Uma bolsa prática\n
+> que guarda FRUTAS.
+
+@ src/data/text/item_descriptions.h:sTeachyTVDesc
+< A TV set tuned to\n
+< an advice program\n
+< for TRAINERS.
+> TV com um programa\n
+> de dicas para\n
+> TREINADORES.
+
+@ src/data/text/item_descriptions.h:sTriPassDesc
+< A pass for ferries\n
+< between ONE, TWO,\n
+< and THREE ISLAND.
+> Passe para as balsas\n
+> entre as ILHAS UM,\n
+> DOIS e TRÊS.
+
+@ src/data/text/item_descriptions.h:sRainbowPassDesc
+< For ferries serving\n
+< VERMILION and the\n
+< SEVII ISLANDS.
+> Para as balsas que\n
+> vão a VERMILION e às\n
+> ILHAS SEVII.
+
+@ src/data/text/item_descriptions.h:sTeaDesc
+< A thirst-quenching\n
+< tea prepared by an\n
+< old lady.
+> Um chá que mata a\n
+> sede, preparado por\n
+> uma senhora.
+
+@ src/data/text/item_descriptions.h:sMysticTicketDesc
+< A ticket required\n
+< to board the ship\n
+< to NAVEL ROCK.
+> A passagem para o\n
+> barco que vai à\n
+> ROCHA NAVEL.
+
+@ src/data/text/item_descriptions.h:sAuroraTicketDesc
+< A ticket required\n
+< to board the ship\n
+< to BIRTH ISLAND.
+> A passagem para o\n
+> barco que vai à ILHA\n
+> BIRTH.
+
+@ src/data/text/item_descriptions.h:sPowderJarDesc
+< Stores BERRY\n
+< POWDER made using\n
+< a BERRY CRUSHER.
+> Guarda o PÓ DE FRUTA\n
+> feito no\n
+> ESMAGA-FRUTAS.
+
+@ src/data/text/item_descriptions.h:sRubyDesc
+< An exquisite, red-\n
+< glowing gem that\n
+< symbolizes passion.
+> Uma gema vermelha\n
+> brilhante que\n
+> simboliza a paixão.
+
+@ src/data/text/item_descriptions.h:sSapphireDesc
+< A brilliant blue gem\n
+< that symbolizes\n
+< honesty.
+> Uma gema azul\n
+> brilhante que\n
+> simboliza a verdade.
+
+@ src/data/text/item_descriptions.h:sMagmaEmblemDesc
+< A medal-like item in\n
+< the same shape as\n
+< TEAM MAGMA's mark.
+> Medalha com o\n
+> formato da marca da\n
+> EQUIPE MAGMA.
+
+@ src/data/text/item_descriptions.h:sOldSeaMapDesc
+< A faded sea chart\n
+< that shows the way\n
+< to a certain island.
+> Um mapa marítimo\n
+> desbotado que leva a\n
+> uma certa ilha.

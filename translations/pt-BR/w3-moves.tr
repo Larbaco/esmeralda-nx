@@ -1,0 +1,3504 @@
+# Wave 3: move names (12 letters) and the summary screen's move descriptions
+# (2 lines of 154 dots). Names follow Bulbapedia's Brazilian Portuguese rows
+# (translations/wip/bp/moves.tsv); a name longer than 12 letters takes the next
+# attested term that fits, else an own shortening. Descriptions: "o alvo",
+# stats as running text, HP is PS, a flinch is "recuar".
+@ src/data/text/move_descriptions.h:sPoundDescription
+< Pounds the foe with\n
+< forelegs or tail.
+> Golpeia o alvo com as patas\n
+> ou a cauda.
+
+@ gMoveNames[MOVE_KARATE_CHOP]
+< KARATE CHOP
+> CORTE CARATÊ
+
+@ src/data/text/move_descriptions.h:sKarateChopDescription
+< A chopping attack with a\n
+< high critical-hit ratio.
+> Um golpe cortante com alta\n
+> chance de golpe crítico.
+
+@ gMoveNames[MOVE_DOUBLE_SLAP]
+< DOUBLESLAP
+> TAPA DUPLO
+
+@ src/data/text/move_descriptions.h:sDoubleSlapDescription
+< Repeatedly slaps the foe\n
+< 2 to 5 times.
+> Dá tapas no alvo de 2 a 5\n
+> vezes seguidas.
+
+@ gMoveNames[MOVE_COMET_PUNCH]
+< COMET PUNCH
+> SOCO COMETA
+
+@ src/data/text/move_descriptions.h:sCometPunchDescription
+< Repeatedly punches the foe\n
+< 2 to 5 times.
+> Dá socos no alvo de 2 a 5\n
+> vezes seguidas.
+
+@ gMoveNames[MOVE_MEGA_PUNCH]
+< MEGA PUNCH
+> MEGASSOCO
+
+@ src/data/text/move_descriptions.h:sMegaPunchDescription
+< A strong punch thrown with\n
+< incredible power.
+> Um soco forte, desferido com\n
+> uma força incrível.
+
+@ gMoveNames[MOVE_PAY_DAY]
+< PAY DAY
+> DIA DE PAGAR
+
+@ src/data/text/move_descriptions.h:sPayDayDescription
+< Throws coins at the foe.\n
+< Money is recovered after.
+> Joga moedas no alvo. O\n
+> dinheiro é recolhido depois.
+
+@ gMoveNames[MOVE_FIRE_PUNCH]
+< FIRE PUNCH
+> SOCO DE FOGO
+
+@ src/data/text/move_descriptions.h:sFirePunchDescription
+< A fiery punch that may burn\n
+< the foe.
+> Um soco em chamas que pode\n
+> queimar o alvo.
+
+@ gMoveNames[MOVE_ICE_PUNCH]
+< ICE PUNCH
+> SOCO DE GELO
+
+@ src/data/text/move_descriptions.h:sIcePunchDescription
+< An icy punch that may\n
+< freeze the foe.
+> Um soco gélido que pode\n
+> congelar o alvo.
+
+@ gMoveNames[MOVE_THUNDER_PUNCH]
+< THUNDERPUNCH
+> SOCO TROVÃO
+
+@ src/data/text/move_descriptions.h:sThunderPunchDescription
+< An electrified punch that\n
+< may paralyze the foe.
+> Um soco elétrico que pode\n
+> paralisar o alvo.
+
+@ src/data/text/move_descriptions.h:sScratchDescription
+< Scratches the foe with\n
+< sharp claws.
+> Arranha o alvo com garras\n
+> afiadas.
+
+@ gMoveNames[MOVE_VICE_GRIP]
+< VICEGRIP
+> VICE-AGARRAR
+
+@ src/data/text/move_descriptions.h:sViceGripDescription
+< Grips the foe with large and\n
+< powerful pincers.
+> Agarra o alvo com pinças\n
+> grandes e fortes.
+
+@ gMoveNames[MOVE_GUILLOTINE]
+< GUILLOTINE
+> GUILHOTINA
+
+@ src/data/text/move_descriptions.h:sGuillotineDescription
+< A powerful pincer attack\n
+< that may cause fainting.
+> Um forte golpe de pinça que\n
+> pode nocautear o alvo.
+
+@ gMoveNames[MOVE_RAZOR_WIND]
+< RAZOR WIND
+> VENTO GILETE
+
+@ src/data/text/move_descriptions.h:sRazorWindDescription
+< A 2-turn move that strikes\n
+< the foe on the 2nd turn.
+> Um golpe de 2 turnos que\n
+> atinge o alvo no segundo.
+
+@ gMoveNames[MOVE_SWORDS_DANCE]
+< SWORDS DANCE
+> DANÇA ESPADA
+
+@ src/data/text/move_descriptions.h:sSwordsDanceDescription
+< A fighting dance that\n
+< sharply raises ATTACK.
+> Uma dança de luta que\n
+> aumenta muito o ataque.
+
+@ gMoveNames[MOVE_CUT]
+< CUT
+> CORTAR
+
+@ src/data/text/move_descriptions.h:sCutDescription
+< Cuts the foe with sharp\n
+< scythes, claws, etc.
+> Corta o alvo com foices,\n
+> garras etc.
+
+@ gMoveNames[MOVE_GUST]
+< GUST
+> VENTANIA
+
+@ src/data/text/move_descriptions.h:sGustDescription
+< Strikes the foe with a gust\n
+< of wind whipped up by wings.
+> Atinge o alvo com uma rajada\n
+> de vento das asas.
+
+@ gMoveNames[MOVE_WING_ATTACK]
+< WING ATTACK
+> ATAQUE ASA
+
+@ src/data/text/move_descriptions.h:sWingAttackDescription
+< Strikes the foe with wings\n
+< spread wide.
+> Atinge o alvo com as asas bem\n
+> abertas.
+
+@ gMoveNames[MOVE_WHIRLWIND]
+< WHIRLWIND
+> FURACÃO
+
+@ src/data/text/move_descriptions.h:sWhirlwindDescription
+< Blows away the foe with\n
+< wind and ends the battle.
+> Sopra o alvo para longe e\n
+> encerra a batalha.
+
+@ gMoveNames[MOVE_FLY]
+< FLY
+> VOAR
+
+@ src/data/text/move_descriptions.h:sFlyDescription
+< Flies up on the first turn,\n
+< then strikes the next turn.
+> Voa alto no 1º turno e ataca\n
+> no turno seguinte.
+
+@ gMoveNames[MOVE_BIND]
+< BIND
+> LIGAÇÃO
+
+@ src/data/text/move_descriptions.h:sBindDescription
+< Binds and squeezes the foe\n
+< for 2 to 5 turns.
+> Prende e aperta o alvo por 2 a\n
+> 5 turnos.
+
+@ gMoveNames[MOVE_SLAM]
+< SLAM
+> CACETADA
+
+@ src/data/text/move_descriptions.h:sSlamDescription
+< Slams the foe with a long\n
+< tail, vine, etc.
+> Golpeia o alvo com uma cauda\n
+> longa, cipós etc.
+
+@ gMoveNames[MOVE_VINE_WHIP]
+< VINE WHIP
+> CHICOTE CIPÓ
+
+@ src/data/text/move_descriptions.h:sVineWhipDescription
+< Strikes the foe with\n
+< slender, whiplike vines.
+> Atinge o alvo com cipós finos\n
+> como chicotes.
+
+@ gMoveNames[MOVE_STOMP]
+< STOMP
+> PISOTEAR
+
+@ src/data/text/move_descriptions.h:sStompDescription
+< Stomps the enemy with a big\n
+< foot. May cause flinching.
+> Pisa no alvo com um pé enorme.\n
+> Pode fazer o alvo recuar.
+
+@ gMoveNames[MOVE_DOUBLE_KICK]
+< DOUBLE KICK
+> CHUTE DUPLO
+
+@ src/data/text/move_descriptions.h:sDoubleKickDescription
+< A double-kicking attack\n
+< that strikes the foe twice.
+> Um chute duplo que atinge o\n
+> alvo duas vezes.
+
+@ gMoveNames[MOVE_MEGA_KICK]
+< MEGA KICK
+> MEGACHUTE
+
+@ src/data/text/move_descriptions.h:sMegaKickDescription
+< An extremely powerful kick\n
+< with intense force.
+> Um chute de força extrema e\n
+> muito intenso.
+
+@ gMoveNames[MOVE_JUMP_KICK]
+< JUMP KICK
+> CHUTE PULO
+
+@ src/data/text/move_descriptions.h:sJumpKickDescription
+< A strong jumping kick. May\n
+< miss and hurt the kicker.
+> Um forte chute com salto. Se\n
+> errar, fere o usuário.
+
+@ gMoveNames[MOVE_ROLLING_KICK]
+< ROLLING KICK
+> CHUTE GIRO
+
+@ src/data/text/move_descriptions.h:sRollingKickDescription
+< A fast kick delivered from\n
+< a rapid spin.
+> Um chute veloz desferido\n
+> após um giro rápido.
+
+@ gMoveNames[MOVE_SAND_ATTACK]
+< SAND-ATTACK
+> ATAQUE AREIA
+
+@ src/data/text/move_descriptions.h:sSandAttackDescription
+< Reduces the foe's accuracy\n
+< by hurling sand in its face.
+> Joga areia no rosto do alvo e\n
+> reduz a precisão.
+
+@ gMoveNames[MOVE_HEADBUTT]
+< HEADBUTT
+> CABEÇADA
+
+@ src/data/text/move_descriptions.h:sHeadbuttDescription
+< A ramming attack that may\n
+< cause flinching.
+> Um golpe com a cabeça que\n
+> pode fazer o alvo recuar.
+
+@ gMoveNames[MOVE_HORN_ATTACK]
+< HORN ATTACK
+> CHIFRADA
+
+@ src/data/text/move_descriptions.h:sHornAttackDescription
+< Jabs the foe with sharp\n
+< horns.
+> Golpeia o alvo com chifres\n
+> afiados.
+
+@ gMoveNames[MOVE_FURY_ATTACK]
+< FURY ATTACK
+> ATAQUE FÚRIA
+
+@ src/data/text/move_descriptions.h:sFuryAttackDescription
+< Jabs the foe 2 to 5 times\n
+< with sharp horns, etc.
+> Golpeia o alvo de 2 a 5 vezes\n
+> com chifres etc.
+
+@ gMoveNames[MOVE_HORN_DRILL]
+< HORN DRILL
+> CHIFRE BROCA
+
+@ src/data/text/move_descriptions.h:sHornDrillDescription
+< A one-hit KO attack that\n
+< uses a horn like a drill.
+> Usa o chifre como broca.\n
+> Nocauteia num só golpe.
+
+@ src/data/text/move_descriptions.h:sTackleDescription
+< Charges the foe with a full-\n
+< body tackle.
+> Avança contra o alvo com o\n
+> corpo inteiro.
+
+@ gMoveNames[MOVE_BODY_SLAM]
+< BODY SLAM
+> TROMBADA
+
+@ src/data/text/move_descriptions.h:sBodySlamDescription
+< A full-body slam that may\n
+< cause paralysis.
+> Uma trombada com o corpo\n
+> todo que pode paralisar.
+
+@ gMoveNames[MOVE_WRAP]
+< WRAP
+> EMBRULHO
+
+@ src/data/text/move_descriptions.h:sWrapDescription
+< Wraps and squeezes the foe\n
+< 2 to 5 times with vines, etc.
+> Enrola e aperta o alvo de 2 a\n
+> 5 vezes com cipós etc.
+
+@ gMoveNames[MOVE_TAKE_DOWN]
+< TAKE DOWN
+> DESMANTELAR
+
+@ src/data/text/move_descriptions.h:sTakeDownDescription
+< A reckless charge attack\n
+< that also hurts the user.
+> Uma investida imprudente que\n
+> também fere o usuário.
+
+@ gMoveNames[MOVE_THRASH]
+< THRASH
+> CASTIGAR
+
+@ src/data/text/move_descriptions.h:sThrashDescription
+< A rampage of 2 to 3 turns\n
+< that confuses the user.
+> Ataca em fúria por 2 ou 3\n
+> turnos e fica confuso.
+
+@ gMoveNames[MOVE_DOUBLE_EDGE]
+< DOUBLE-EDGE
+> DOIS GUMES
+
+@ src/data/text/move_descriptions.h:sDoubleEdgeDescription
+< A life-risking tackle that\n
+< also hurts the user.
+> Uma investida arriscada que\n
+> também fere o usuário.
+
+@ gMoveNames[MOVE_TAIL_WHIP]
+< TAIL WHIP
+> ABANAR CAUDA
+
+@ src/data/text/move_descriptions.h:sTailWhipDescription
+< Wags the tail to lower the\n
+< foe's DEFENSE.
+> Abana a cauda para reduzir a\n
+> defesa do alvo.
+
+@ gMoveNames[MOVE_POISON_STING]
+< POISON STING
+> FERROADA
+
+@ src/data/text/move_descriptions.h:sPoisonStingDescription
+< A toxic attack with barbs,\n
+< etc., that may poison.
+> Um ataque com ferrões etc.\n
+> que pode envenenar.
+
+@ gMoveNames[MOVE_TWINEEDLE]
+< TWINEEDLE
+> AGULHA DUPLA
+
+@ src/data/text/move_descriptions.h:sTwineedleDescription
+< Stingers on the forelegs\n
+< jab the foe twice.
+> Ferrões nas patas da frente\n
+> golpeiam o alvo duas vezes.
+
+@ gMoveNames[MOVE_PIN_MISSILE]
+< PIN MISSILE
+> AGULHADA
+
+@ src/data/text/move_descriptions.h:sPinMissileDescription
+< Sharp pins are fired to\n
+< strike 2 to 5 times.
+> Dispara agulhas afiadas que\n
+> golpeiam de 2 a 5 vezes.
+
+@ src/data/text/move_descriptions.h:sLeerDescription
+< Frightens the foe with a\n
+< leer to lower DEFENSE.
+> Encara o alvo com um olhar\n
+> assustador e reduz a defesa.
+
+@ src/data/text/move_descriptions.h:sBiteDescription
+< Bites with vicious fangs.\n
+< May cause flinching.
+> Morde com presas cruéis. Pode\n
+> fazer o alvo recuar.
+
+@ src/data/text/move_descriptions.h:sGrowlDescription
+< Growls cutely to reduce the\n
+< foe's ATTACK.
+> Rosna de um jeito fofo e\n
+> reduz o ataque do alvo.
+
+@ gMoveNames[MOVE_ROAR]
+< ROAR
+> RUGIDO
+
+@ src/data/text/move_descriptions.h:sRoarDescription
+< Makes the foe flee to end\n
+< the battle.
+> Faz o alvo fugir e encerra a\n
+> batalha.
+
+@ gMoveNames[MOVE_SING]
+< SING
+> CANÇÃO
+
+@ src/data/text/move_descriptions.h:sSingDescription
+< A soothing song lulls the\n
+< foe into a deep slumber.
+> Uma canção suave que faz o\n
+> alvo cair em sono profundo.
+
+@ gMoveNames[MOVE_SUPERSONIC]
+< SUPERSONIC
+> SUPERSÔNICO
+
+@ src/data/text/move_descriptions.h:sSupersonicDescription
+< Emits bizarre sound waves\n
+< that may confuse the foe.
+> Ondas sonoras estranhas que\n
+> podem confundir o alvo.
+
+@ gMoveNames[MOVE_SONIC_BOOM]
+< SONICBOOM
+> BOMBA SÔNICA
+
+@ src/data/text/move_descriptions.h:sSonicBoomDescription
+< Launches shock waves that\n
+< always inflict 20 HP damage.
+> Lança ondas de choque que\n
+> sempre causam 20 PS de dano.
+
+@ gMoveNames[MOVE_DISABLE]
+< DISABLE
+> INABILITAR
+
+@ src/data/text/move_descriptions.h:sDisableDescription
+< Psychically disables one of\n
+< the foe's moves.
+> Bloqueia com a mente um dos\n
+> golpes do alvo.
+
+@ gMoveNames[MOVE_ACID]
+< ACID
+> ÁCIDO
+
+@ src/data/text/move_descriptions.h:sAcidDescription
+< Sprays a hide-melting acid.\n
+< May lower DEFENSE.
+> Borrifa um ácido corrosivo.\n
+> Pode reduzir a defesa.
+
+@ gMoveNames[MOVE_EMBER]
+< EMBER
+> BRASA
+
+@ src/data/text/move_descriptions.h:sEmberDescription
+< A weak fire attack that may\n
+< inflict a burn.
+> Um ataque de fogo fraco que\n
+> pode causar queimadura.
+
+@ gMoveNames[MOVE_FLAMETHROWER]
+< FLAMETHROWER
+> LANÇA-CHAMAS
+
+@ src/data/text/move_descriptions.h:sFlamethrowerDescription
+< A powerful fire attack that\n
+< may inflict a burn.
+> Um forte ataque de fogo que\n
+> pode causar queimadura.
+
+@ gMoveNames[MOVE_MIST]
+< MIST
+> NÉVOA
+
+@ src/data/text/move_descriptions.h:sMistDescription
+< Creates a mist that stops\n
+< reduction of abilities.
+> Cria uma névoa que impede a\n
+> redução de atributos.
+
+@ src/data/text/move_descriptions.h:sWaterGunDescription
+< Squirts water to attack\n
+< the foe.
+> Esguicha água para atacar o\n
+> alvo.
+
+@ gMoveNames[MOVE_HYDRO_PUMP]
+< HYDRO PUMP
+> HIDRO BOMBA
+
+@ src/data/text/move_descriptions.h:sHydroPumpDescription
+< Blasts water at high power\n
+< to strike the foe.
+> Dispara água com muita força\n
+> para golpear o alvo.
+
+@ gMoveNames[MOVE_SURF]
+< SURF
+> SURFAR
+
+@ src/data/text/move_descriptions.h:sSurfDescription
+< Creates a huge wave, then\n
+< crashes it down on the foe.
+> Cria uma onda enorme e a joga\n
+> sobre o alvo.
+
+@ gMoveNames[MOVE_ICE_BEAM]
+< ICE BEAM
+> RAIO DE GELO
+
+@ src/data/text/move_descriptions.h:sIceBeamDescription
+< Blasts the foe with an icy\n
+< beam that may freeze it.
+> Atinge o alvo com um raio\n
+> gélido que pode congelá-lo.
+
+@ gMoveNames[MOVE_BLIZZARD]
+< BLIZZARD
+> NEVASCA
+
+@ src/data/text/move_descriptions.h:sBlizzardDescription
+< Hits the foe with an icy\n
+< storm that may freeze it.
+> Atinge o alvo com uma\n
+> nevasca que pode congelá-lo.
+
+@ gMoveNames[MOVE_PSYBEAM]
+< PSYBEAM
+> PSIRRAIO
+
+@ src/data/text/move_descriptions.h:sPsybeamDescription
+< Fires a peculiar ray that\n
+< may confuse the foe.
+> Dispara um raio estranho que\n
+> pode confundir o alvo.
+
+@ gMoveNames[MOVE_BUBBLE_BEAM]
+< BUBBLEBEAM
+> JATO BOLHAS
+
+@ src/data/text/move_descriptions.h:sBubbleBeamDescription
+< Forcefully sprays bubbles\n
+< that may lower SPEED.
+> Borrifa bolhas com força.\n
+> Pode reduzir a velocidade.
+
+@ gMoveNames[MOVE_AURORA_BEAM]
+< AURORA BEAM
+> RAIO AURORA
+
+@ src/data/text/move_descriptions.h:sAuroraBeamDescription
+< Fires a rainbow-colored\n
+< beam that may lower ATTACK.
+> Dispara um raio colorido que\n
+> pode reduzir o ataque.
+
+@ gMoveNames[MOVE_HYPER_BEAM]
+< HYPER BEAM
+> HIPER-RAIO
+
+@ src/data/text/move_descriptions.h:sHyperBeamDescription
+< Powerful, but leaves the\n
+< user immobile the next turn.
+> Poderoso, mas deixa o usuário\n
+> imóvel no turno seguinte.
+
+@ gMoveNames[MOVE_PECK]
+< PECK
+> BICADA
+
+@ src/data/text/move_descriptions.h:sPeckDescription
+< Attacks the foe with a\n
+< jabbing beak, etc.
+> Ataca o alvo com um bico\n
+> pontudo etc.
+
+@ gMoveNames[MOVE_DRILL_PECK]
+< DRILL PECK
+> BICO BROCA
+
+@ src/data/text/move_descriptions.h:sDrillPeckDescription
+< A corkscrewing attack with\n
+< the beak acting as a drill.
+> Um ataque giratório que usa o\n
+> bico como broca.
+
+@ gMoveNames[MOVE_SUBMISSION]
+< SUBMISSION
+> SUBMISSÃO
+
+@ src/data/text/move_descriptions.h:sSubmissionDescription
+< A reckless body slam that\n
+< also hurts the user.
+> Uma trombada imprudente que\n
+> também fere o usuário.
+
+@ gMoveNames[MOVE_LOW_KICK]
+< LOW KICK
+> RASTEIRA
+
+@ src/data/text/move_descriptions.h:sLowKickDescription
+< A kick that inflicts more\n
+< damage on heavier foes.
+> Um chute que causa mais dano\n
+> em alvos mais pesados.
+
+@ gMoveNames[MOVE_COUNTER]
+< COUNTER
+> CONTRAGOLPE
+
+@ src/data/text/move_descriptions.h:sCounterDescription
+< Retaliates any physical hit\n
+< with double the power.
+> Revida um golpe físico com o\n
+> dobro da força.
+
+@ gMoveNames[MOVE_SEISMIC_TOSS]
+< SEISMIC TOSS
+> GIRO SÍSMICO
+
+@ src/data/text/move_descriptions.h:sSeismicTossDescription
+< Inflicts damage identical\n
+< to the user's level.
+> Causa dano igual ao nível do\n
+> usuário.
+
+@ gMoveNames[MOVE_STRENGTH]
+< STRENGTH
+> FORÇA
+
+@ src/data/text/move_descriptions.h:sStrengthDescription
+< Builds enormous power,\n
+< then slams the foe.
+> Junta uma força enorme e\n
+> golpeia o alvo.
+
+@ gMoveNames[MOVE_ABSORB]
+< ABSORB
+> ABSORÇÃO
+
+@ src/data/text/move_descriptions.h:sAbsorbDescription
+< An attack that absorbs\n
+< half the damage inflicted.
+> Um ataque que absorve\n
+> metade do dano causado.
+
+@ gMoveNames[MOVE_MEGA_DRAIN]
+< MEGA DRAIN
+> MEGADRENO
+
+@ src/data/text/move_descriptions.h:sMegaDrainDescription
+< An attack that absorbs\n
+< half the damage inflicted.
+> Um ataque que absorve\n
+> metade do dano causado.
+
+@ gMoveNames[MOVE_LEECH_SEED]
+< LEECH SEED
+> SANGUESSUGA
+
+@ src/data/text/move_descriptions.h:sLeechSeedDescription
+< Plants a seed on the foe to\n
+< steal HP on every turn.
+> Planta uma semente no alvo\n
+> que rouba PS a cada turno.
+
+@ gMoveNames[MOVE_GROWTH]
+< GROWTH
+> CRESCIMENTO
+
+@ src/data/text/move_descriptions.h:sGrowthDescription
+< Forces the body to grow\n
+< and heightens SP. ATK.
+> Faz o corpo crescer e\n
+> aumenta o ataque especial.
+
+@ gMoveNames[MOVE_RAZOR_LEAF]
+< RAZOR LEAF
+> FOLHA GILETE
+
+@ src/data/text/move_descriptions.h:sRazorLeafDescription
+< Cuts the enemy with leaves.\n
+< High critical-hit ratio.
+> Corta o alvo com folhas. Alta\n
+> chance de golpe crítico.
+
+@ gMoveNames[MOVE_SOLAR_BEAM]
+< SOLARBEAM
+> RAIO SOLAR
+
+@ src/data/text/move_descriptions.h:sSolarBeamDescription
+< Absorbs light in one turn,\n
+< then attacks next turn.
+> Absorve luz num turno e\n
+> ataca no turno seguinte.
+
+@ gMoveNames[MOVE_POISON_POWDER]
+< POISONPOWDER
+> PÓ VENENOSO
+
+@ src/data/text/move_descriptions.h:sPoisonPowderDescription
+< Scatters a toxic powder\n
+< that may poison the foe.
+> Espalha um pó tóxico que\n
+> pode envenenar o alvo.
+
+@ gMoveNames[MOVE_STUN_SPORE]
+< STUN SPORE
+> PÓ PARALISIA
+
+@ src/data/text/move_descriptions.h:sStunSporeDescription
+< Scatters a powder that may\n
+< paralyze the foe.
+> Espalha um pó que pode\n
+> paralisar o alvo.
+
+@ gMoveNames[MOVE_SLEEP_POWDER]
+< SLEEP POWDER
+> PÓ DO SONO
+
+@ src/data/text/move_descriptions.h:sSleepPowderDescription
+< Scatters a powder that may\n
+< cause the foe to sleep.
+> Espalha um pó que pode fazer\n
+> o alvo dormir.
+
+@ gMoveNames[MOVE_PETAL_DANCE]
+< PETAL DANCE
+> DANÇA PÉTALA
+
+@ src/data/text/move_descriptions.h:sPetalDanceDescription
+< A rampage of 2 to 3 turns\n
+< that confuses the user.
+> Ataca em fúria por 2 ou 3\n
+> turnos e fica confuso.
+
+@ src/data/text/move_descriptions.h:sStringShotDescription
+< Binds the foe with string\n
+< to reduce its SPEED.
+> Prende o alvo com fios e\n
+> reduz a velocidade dele.
+
+@ gMoveNames[MOVE_DRAGON_RAGE]
+< DRAGON RAGE
+> IRA DRAGÃO
+
+@ src/data/text/move_descriptions.h:sDragonRageDescription
+< Launches shock waves that\n
+< always inflict 40 HP damage.
+> Lança ondas de choque que\n
+> sempre causam 40 PS de dano.
+
+@ gMoveNames[MOVE_FIRE_SPIN]
+< FIRE SPIN
+> FOGO GIRANTE
+
+@ src/data/text/move_descriptions.h:sFireSpinDescription
+< Traps the foe in a ring of\n
+< fire for 2 to 5 turns.
+> Prende o alvo num anel de\n
+> fogo por 2 a 5 turnos.
+
+@ gMoveNames[MOVE_THUNDER_SHOCK]
+< THUNDERSHOCK
+> TROVOADA
+
+@ src/data/text/move_descriptions.h:sThunderShockDescription
+< An electrical attack that\n
+< may paralyze the foe.
+> Um ataque elétrico que pode\n
+> paralisar o alvo.
+
+@ gMoveNames[MOVE_THUNDERBOLT]
+< THUNDERBOLT
+> RELÂMPAGO
+
+@ src/data/text/move_descriptions.h:sThunderboltDescription
+< A strong electrical attack\n
+< that may paralyze the foe.
+> Um forte ataque elétrico que\n
+> pode paralisar o alvo.
+
+@ gMoveNames[MOVE_THUNDER_WAVE]
+< THUNDER WAVE
+> ONDA TROVÃO
+
+@ src/data/text/move_descriptions.h:sThunderWaveDescription
+< A weak jolt of electricity\n
+< that paralyzes the foe.
+> Um choque elétrico fraco que\n
+> paralisa o alvo.
+
+@ gMoveNames[MOVE_THUNDER]
+< THUNDER
+> TROVÃO
+
+@ src/data/text/move_descriptions.h:sThunderDescription
+< A lightning attack that may\n
+< cause paralysis.
+> Um ataque com raios que pode\n
+> causar paralisia.
+
+@ gMoveNames[MOVE_ROCK_THROW]
+< ROCK THROW
+> PEDRADA
+
+@ src/data/text/move_descriptions.h:sRockThrowDescription
+< Throws small rocks to\n
+< strike the foe.
+> Arremessa pedras pequenas\n
+> para golpear o alvo.
+
+@ gMoveNames[MOVE_EARTHQUAKE]
+< EARTHQUAKE
+> TERREMOTO
+
+@ src/data/text/move_descriptions.h:sEarthquakeDescription
+< A powerful quake, but has\n
+< no effect on flying foes.
+> Um tremor forte, mas sem\n
+> efeito em alvos voadores.
+
+@ gMoveNames[MOVE_FISSURE]
+< FISSURE
+> FISSURA
+
+@ src/data/text/move_descriptions.h:sFissureDescription
+< A one-hit KO move that\n
+< drops the foe in a fissure.
+> Joga o alvo numa fenda e o\n
+> nocauteia num só golpe.
+
+@ gMoveNames[MOVE_DIG]
+< DIG
+> CAVAR
+
+@ src/data/text/move_descriptions.h:sDigDescription
+< Digs underground the first\n
+< turn and strikes next turn.
+> Cava um buraco no 1º turno e\n
+> ataca no seguinte.
+
+@ gMoveNames[MOVE_TOXIC]
+< TOXIC
+> TÓXICO
+
+@ src/data/text/move_descriptions.h:sToxicDescription
+< Poisons the foe with an\n
+< intensifying toxin.
+> Envenena o alvo com uma\n
+> toxina cada vez mais forte.
+
+@ gMoveNames[MOVE_CONFUSION]
+< CONFUSION
+> CONFUSÃO
+
+@ src/data/text/move_descriptions.h:sConfusionDescription
+< A psychic attack that may\n
+< cause confusion.
+> Um ataque psíquico que pode\n
+> causar confusão.
+
+@ gMoveNames[MOVE_PSYCHIC]
+< PSYCHIC
+> PSÍQUICO
+
+@ src/data/text/move_descriptions.h:sPsychicDescription
+< A powerful psychic attack\n
+< that may lower SP. DEF.
+> Golpe psíquico forte. Pode\n
+> reduzir a defesa especial.
+
+@ gMoveNames[MOVE_HYPNOSIS]
+< HYPNOSIS
+> HIPNOSE
+
+@ src/data/text/move_descriptions.h:sHypnosisDescription
+< A hypnotizing move that\n
+< may induce sleep.
+> Um golpe hipnótico que pode\n
+> fazer o alvo dormir.
+
+@ gMoveNames[MOVE_MEDITATE]
+< MEDITATE
+> MEDITAÇÃO
+
+@ src/data/text/move_descriptions.h:sMeditateDescription
+< Meditates in a peaceful\n
+< fashion to raise ATTACK.
+> Medita em paz para aumentar\n
+> o ataque.
+
+@ gMoveNames[MOVE_AGILITY]
+< AGILITY
+> AGILIDADE
+
+@ src/data/text/move_descriptions.h:sAgilityDescription
+< Relaxes the body to sharply\n
+< boost SPEED.
+> Relaxa o corpo para aumentar\n
+> muito a velocidade.
+
+@ gMoveNames[MOVE_QUICK_ATTACK]
+< QUICK ATTACK
+> RAPIDEZ
+
+@ src/data/text/move_descriptions.h:sQuickAttackDescription
+< An extremely fast attack\n
+< that always strikes first.
+> Um ataque muito veloz que\n
+> sempre vem primeiro.
+
+@ gMoveNames[MOVE_RAGE]
+< RAGE
+> IRA
+
+@ src/data/text/move_descriptions.h:sRageDescription
+< Raises the user's ATTACK\n
+< every time it is hit.
+> Aumenta o ataque do usuário\n
+> cada vez que é atingido.
+
+@ gMoveNames[MOVE_TELEPORT]
+< TELEPORT
+> TELEPORTE
+
+@ src/data/text/move_descriptions.h:sTeleportDescription
+< A psychic move for fleeing\n
+< from battle instantly.
+> Um golpe psíquico para fugir\n
+> da batalha na hora.
+
+@ gMoveNames[MOVE_NIGHT_SHADE]
+< NIGHT SHADE
+> LUZ NEGRA
+
+@ src/data/text/move_descriptions.h:sNightShadeDescription
+< Inflicts damage identical\n
+< to the user's level.
+> Causa dano igual ao nível do\n
+> usuário.
+
+@ gMoveNames[MOVE_MIMIC]
+< MIMIC
+> MÍMICA
+
+@ src/data/text/move_descriptions.h:sMimicDescription
+< Copies a move used by the\n
+< foe during one battle.
+> Copia um golpe usado pelo\n
+> alvo durante a batalha.
+
+@ gMoveNames[MOVE_SCREECH]
+< SCREECH
+> AGUDO
+
+@ src/data/text/move_descriptions.h:sScreechDescription
+< Emits a screech to sharply\n
+< reduce the foe's DEFENSE.
+> Solta um guincho que reduz\n
+> muito a defesa do alvo.
+
+@ gMoveNames[MOVE_DOUBLE_TEAM]
+< DOUBLE TEAM
+> TIME DUPLO
+
+@ src/data/text/move_descriptions.h:sDoubleTeamDescription
+< Creates illusory copies to\n
+< raise evasiveness.
+> Cria cópias ilusórias para\n
+> aumentar a evasão.
+
+@ gMoveNames[MOVE_RECOVER]
+< RECOVER
+> RECUPERAÇÃO
+
+@ src/data/text/move_descriptions.h:sRecoverDescription
+< Recovers up to half the\n
+< user's maximum HP.
+> Recupera até metade dos PS\n
+> máximos do usuário.
+
+@ gMoveNames[MOVE_HARDEN]
+< HARDEN
+> ENDURECER
+
+@ src/data/text/move_descriptions.h:sHardenDescription
+< Stiffens the body's \n
+< muscles to raise DEFENSE.
+> Enrijece os músculos para\n
+> aumentar a defesa.
+
+@ gMoveNames[MOVE_MINIMIZE]
+< MINIMIZE
+> MINIMIZAR
+
+@ src/data/text/move_descriptions.h:sMinimizeDescription
+< Minimizes the user's size\n
+< to raise evasiveness.
+> Diminui o tamanho do usuário\n
+> para aumentar a evasão.
+
+@ gMoveNames[MOVE_SMOKESCREEN]
+< SMOKESCREEN
+> FUMAÇA NEGRA
+
+@ src/data/text/move_descriptions.h:sSmokescreenDescription
+< Lowers the foe's accuracy\n
+< using smoke, ink, etc.
+> Reduz a precisão do alvo com\n
+> fumaça, tinta etc.
+
+@ gMoveNames[MOVE_CONFUSE_RAY]
+< CONFUSE RAY
+> RAIO CONFUSO
+
+@ src/data/text/move_descriptions.h:sConfuseRayDescription
+< A sinister ray that\n
+< confuses the foe.
+> Um raio sinistro que deixa o\n
+> alvo confuso.
+
+@ gMoveNames[MOVE_WITHDRAW]
+< WITHDRAW
+> RETIRADA
+
+@ src/data/text/move_descriptions.h:sWithdrawDescription
+< Withdraws the body into its\n
+< hard shell to raise DEFENSE.
+> Recolhe o corpo no casco\n
+> duro para aumentar a defesa.
+
+@ gMoveNames[MOVE_DEFENSE_CURL]
+< DEFENSE CURL
+> ENROSCAR
+
+@ src/data/text/move_descriptions.h:sDefenseCurlDescription
+< Curls up to conceal weak\n
+< spots and raise DEFENSE.
+> Enrola-se, esconde os pontos\n
+> fracos e aumenta a defesa.
+
+@ gMoveNames[MOVE_BARRIER]
+< BARRIER
+> BARREIRA
+
+@ src/data/text/move_descriptions.h:sBarrierDescription
+< Creates a barrier that\n
+< sharply raises DEFENSE.
+> Cria uma barreira que aumenta\n
+> muito a defesa.
+
+@ gMoveNames[MOVE_LIGHT_SCREEN]
+< LIGHT SCREEN
+> TELA DE LUZ
+
+@ src/data/text/move_descriptions.h:sLightScreenDescription
+< Creates a wall of light that\n
+< lowers SP. ATK damage.
+> Cria uma parede de luz que\n
+> reduz o dano especial.
+
+@ gMoveNames[MOVE_HAZE]
+< HAZE
+> NEVOEIRO
+
+@ src/data/text/move_descriptions.h:sHazeDescription
+< Creates a black haze that\n
+< eliminates all stat changes.
+> Cria uma névoa negra que\n
+> anula mudanças de atributos.
+
+@ gMoveNames[MOVE_REFLECT]
+< REFLECT
+> REFLETIR
+
+@ src/data/text/move_descriptions.h:sReflectDescription
+< Creates a wall of light that\n
+< weakens physical attacks.
+> Cria uma parede de luz que\n
+> enfraquece ataques físicos.
+
+@ gMoveNames[MOVE_FOCUS_ENERGY]
+< FOCUS ENERGY
+> CONCENTRAÇÃO
+
+@ src/data/text/move_descriptions.h:sFocusEnergyDescription
+< Focuses power to raise the\n
+< critical-hit ratio.
+> Concentra-se para aumentar\n
+> a chance de golpe crítico.
+
+@ gMoveNames[MOVE_BIDE]
+< BIDE
+> AGUARDAR
+
+@ src/data/text/move_descriptions.h:sBideDescription
+< Endures attack for 2\n
+< turns to retaliate double.
+> Aguenta ataques por 2 turnos\n
+> e revida em dobro.
+
+@ gMoveNames[MOVE_METRONOME]
+< METRONOME
+> METRÔNOMO
+
+@ src/data/text/move_descriptions.h:sMetronomeDescription
+< Waggles a finger to use any\n
+< POKéMON move at random.
+> Balança um dedo e usa um\n
+> golpe POKéMON qualquer.
+
+@ gMoveNames[MOVE_MIRROR_MOVE]
+< MIRROR MOVE
+> ESPELHAMENTO
+
+@ src/data/text/move_descriptions.h:sMirrorMoveDescription
+< Counters the foe's attack\n
+< with the same move.
+> Revida o ataque do alvo com o\n
+> mesmo golpe.
+
+@ gMoveNames[MOVE_SELF_DESTRUCT]
+< SELFDESTRUCT
+> AUTODESTRUIR
+
+@ src/data/text/move_descriptions.h:sSelfDestructDescription
+< Inflicts severe damage but\n
+< makes the user faint.
+> Causa dano enorme, mas faz o\n
+> usuário desmaiar.
+
+@ gMoveNames[MOVE_EGG_BOMB]
+< EGG BOMB
+> OVO BOMBA
+
+@ src/data/text/move_descriptions.h:sEggBombDescription
+< An egg is forcibly hurled at\n
+< the foe.
+> Arremessa um ovo com força\n
+> contra o alvo.
+
+@ gMoveNames[MOVE_LICK]
+< LICK
+> LAMBIDA
+
+@ src/data/text/move_descriptions.h:sLickDescription
+< Licks with a long tongue to\n
+< injure. May also paralyze.
+> Lambe com a língua comprida.\n
+> Também pode paralisar.
+
+@ gMoveNames[MOVE_SMOG]
+< SMOG
+> FUMAÇA
+
+@ src/data/text/move_descriptions.h:sSmogDescription
+< An exhaust-gas attack\n
+< that may also poison.
+> Um ataque de gás poluente\n
+> que também pode envenenar.
+
+@ gMoveNames[MOVE_SLUDGE]
+< SLUDGE
+> LAMA
+
+@ src/data/text/move_descriptions.h:sSludgeDescription
+< Sludge is hurled to inflict\n
+< damage. May also poison.
+> Arremessa lodo para causar\n
+> dano. Também pode envenenar.
+
+@ gMoveNames[MOVE_BONE_CLUB]
+< BONE CLUB
+> OSSO PORRETE
+
+@ src/data/text/move_descriptions.h:sBoneClubDescription
+< Clubs the foe with a bone.\n
+< May cause flinching.
+> Bate no alvo com um osso.\n
+> Pode fazer o alvo recuar.
+
+@ gMoveNames[MOVE_FIRE_BLAST]
+< FIRE BLAST
+> RAJADA FOGO
+
+@ src/data/text/move_descriptions.h:sFireBlastDescription
+< Incinerates everything it\n
+< strikes. May cause a burn.
+> Incinera tudo o que atinge.\n
+> Pode causar queimadura.
+
+@ gMoveNames[MOVE_WATERFALL]
+< WATERFALL
+> CACHOEIRA
+
+@ src/data/text/move_descriptions.h:sWaterfallDescription
+< Charges the foe with speed\n
+< to climb waterfalls.
+> Avança contra o alvo com a\n
+> força de subir cachoeiras.
+
+@ gMoveNames[MOVE_CLAMP]
+< CLAMP
+> CAPTURAR
+
+@ src/data/text/move_descriptions.h:sClampDescription
+< Traps and squeezes the\n
+< foe for 2 to 5 turns.
+> Prende e aperta o alvo por 2 a\n
+> 5 turnos.
+
+@ gMoveNames[MOVE_SWIFT]
+< SWIFT
+> ATAQUE VELOZ
+
+@ src/data/text/move_descriptions.h:sSwiftDescription
+< Sprays star-shaped rays\n
+< that never miss.
+> Dispara raios em forma de\n
+> estrela que nunca erram.
+
+@ gMoveNames[MOVE_SKULL_BASH]
+< SKULL BASH
+> ARÍETE
+
+@ src/data/text/move_descriptions.h:sSkullBashDescription
+< Tucks in the head, then\n
+< attacks on the next turn.
+> Recolhe a cabeça e ataca no\n
+> turno seguinte.
+
+@ gMoveNames[MOVE_SPIKE_CANNON]
+< SPIKE CANNON
+> CANHÃO CRAVO
+
+@ src/data/text/move_descriptions.h:sSpikeCannonDescription
+< Launches sharp spikes that\n
+< strike 2 to 5 times.
+> Lança cravos afiados que\n
+> golpeiam de 2 a 5 vezes.
+
+@ gMoveNames[MOVE_CONSTRICT]
+< CONSTRICT
+> CONTRAIR
+
+@ src/data/text/move_descriptions.h:sConstrictDescription
+< Constricts to inflict pain.\n
+< May lower SPEED.
+> Aperta o alvo para feri-lo.\n
+> Pode reduzir a velocidade.
+
+@ gMoveNames[MOVE_AMNESIA]
+< AMNESIA
+> AMNÉSIA
+
+@ src/data/text/move_descriptions.h:sAmnesiaDescription
+< Forgets about something\n
+< and sharply raises SP. DEF.
+> Esquece algo e aumenta muito\n
+> a defesa especial.
+
+@ gMoveNames[MOVE_KINESIS]
+< KINESIS
+> CINESE
+
+@ src/data/text/move_descriptions.h:sKinesisDescription
+< Distracts the foe.\n
+< May lower accuracy.
+> Distrai o alvo. Pode reduzir a\n
+> precisão.
+
+@ gMoveNames[MOVE_SOFT_BOILED]
+< SOFTBOILED
+> COZIDOS
+
+@ src/data/text/move_descriptions.h:sSoftBoiledDescription
+< Recovers up to half the\n
+< user's maximum HP.
+> Recupera até metade dos PS\n
+> máximos do usuário.
+
+@ gMoveNames[MOVE_HI_JUMP_KICK]
+< HI JUMP KICK
+> CHUTE ALTO
+
+@ src/data/text/move_descriptions.h:sHiJumpKickDescription
+< A jumping knee kick. If it\n
+< misses, the user is hurt.
+> Uma joelhada com salto. Se\n
+> errar, fere o usuário.
+
+@ gMoveNames[MOVE_GLARE]
+< GLARE
+> OLHAR FEROZ
+
+@ src/data/text/move_descriptions.h:sGlareDescription
+< Intimidates and frightens\n
+< the foe into paralysis.
+> Intimida e assusta o alvo até\n
+> paralisá-lo.
+
+@ gMoveNames[MOVE_DREAM_EATER]
+< DREAM EATER
+> DEVORA-SONHO
+
+@ src/data/text/move_descriptions.h:sDreamEaterDescription
+< Takes one half the damage\n
+< inflicted on a sleeping foe.
+> Absorve metade do dano\n
+> causado a um alvo dormindo.
+
+@ gMoveNames[MOVE_POISON_GAS]
+< POISON GAS
+> GÁS VENENOSO
+
+@ src/data/text/move_descriptions.h:sPoisonGasDescription
+< Envelops the foe in a toxic\n
+< gas that may poison.
+> Envolve o alvo num gás tóxico\n
+> que pode envenenar.
+
+@ gMoveNames[MOVE_BARRAGE]
+< BARRAGE
+> BARRICADA
+
+@ src/data/text/move_descriptions.h:sBarrageDescription
+< Hurls round objects at the\n
+< foe 2 to 5 times.
+> Arremessa objetos redondos\n
+> no alvo de 2 a 5 vezes.
+
+@ gMoveNames[MOVE_LEECH_LIFE]
+< LEECH LIFE
+> SUGA-VIDAS
+
+@ src/data/text/move_descriptions.h:sLeechLifeDescription
+< An attack that steals half\n
+< the damage inflicted.
+> Um ataque que rouba metade\n
+> do dano causado.
+
+@ gMoveNames[MOVE_LOVELY_KISS]
+< LOVELY KISS
+> BEIJO AMÁVEL
+
+@ src/data/text/move_descriptions.h:sLovelyKissDescription
+< Demands a kiss with a scary\n
+< face that induces sleep.
+> Pede um beijo com cara feia e\n
+> faz o alvo dormir.
+
+@ gMoveNames[MOVE_SKY_ATTACK]
+< SKY ATTACK
+> ATAQUE AÉREO
+
+@ src/data/text/move_descriptions.h:sSkyAttackDescription
+< Searches out weak spots,\n
+< then strikes the next turn.
+> Procura pontos fracos e\n
+> ataca no turno seguinte.
+
+@ gMoveNames[MOVE_TRANSFORM]
+< TRANSFORM
+> TRANSFORMAR
+
+@ src/data/text/move_descriptions.h:sTransformDescription
+< Alters the user's cells to\n
+< become a copy of the foe.
+> Muda as células do usuário\n
+> para copiar o alvo.
+
+@ gMoveNames[MOVE_BUBBLE]
+< BUBBLE
+> BOLHA
+
+@ src/data/text/move_descriptions.h:sBubbleDescription
+< An attack using bubbles.\n
+< May lower the foe's SPEED.
+> Um ataque com bolhas. Pode\n
+> reduzir a velocidade do alvo.
+
+@ gMoveNames[MOVE_DIZZY_PUNCH]
+< DIZZY PUNCH
+> SOCO LOUCO
+
+@ src/data/text/move_descriptions.h:sDizzyPunchDescription
+< A rhythmic punch that may\n
+< confuse the foe.
+> Um soco ritmado que pode\n
+> confundir o alvo.
+
+@ gMoveNames[MOVE_SPORE]
+< SPORE
+> ESPOROS
+
+@ src/data/text/move_descriptions.h:sSporeDescription
+< Scatters a cloud of spores\n
+< that always induce sleep.
+> Espalha uma nuvem de esporos\n
+> que sempre faz dormir.
+
+@ gMoveNames[MOVE_FLASH]
+< FLASH
+> CLARÃO
+
+@ src/data/text/move_descriptions.h:sFlashDescription
+< Looses a powerful blast of\n
+< light that cuts accuracy.
+> Solta um forte clarão que\n
+> reduz a precisão.
+
+@ gMoveNames[MOVE_PSYWAVE]
+< PSYWAVE
+> PSIONDA
+
+@ src/data/text/move_descriptions.h:sPsywaveDescription
+< Attacks with a psychic\n
+< wave of varying intensity.
+> Ataca com uma onda psíquica\n
+> de força variável.
+
+@ gMoveNames[MOVE_SPLASH]
+< SPLASH
+> BORRIFADA
+
+@ src/data/text/move_descriptions.h:sSplashDescription
+< It's just a splash...\n
+< Has no effect whatsoever.
+> É só um borrifo… Não tem\n
+> efeito nenhum.
+
+@ gMoveNames[MOVE_ACID_ARMOR]
+< ACID ARMOR
+> ESCUDO ÁCIDO
+
+@ src/data/text/move_descriptions.h:sAcidArmorDescription
+< Liquifies the user's body\n
+< to sharply raise DEFENSE.
+> Liquefaz o corpo para\n
+> aumentar muito a defesa.
+
+@ gMoveNames[MOVE_CRABHAMMER]
+< CRABHAMMER
+> MARTELADA
+
+@ src/data/text/move_descriptions.h:sCrabhammerDescription
+< Hammers with a pincer. Has a\n
+< high critical-hit ratio.
+> Martela com uma pinça. Alta\n
+> chance de golpe crítico.
+
+@ gMoveNames[MOVE_EXPLOSION]
+< EXPLOSION
+> EXPLOSÃO
+
+@ src/data/text/move_descriptions.h:sExplosionDescription
+< Inflicts severe damage but\n
+< makes the user faint.
+> Causa dano enorme, mas faz o\n
+> usuário desmaiar.
+
+@ gMoveNames[MOVE_FURY_SWIPES]
+< FURY SWIPES
+> ATAQUE GARRA
+
+@ src/data/text/move_descriptions.h:sFurySwipesDescription
+< Rakes the foe with sharp\n
+< claws, etc., 2 to 5 times.
+> Arranha o alvo de 2 a 5 vezes\n
+> com garras afiadas etc.
+
+@ gMoveNames[MOVE_BONEMERANG]
+< BONEMERANG
+> OSSOMERANGUE
+
+@ src/data/text/move_descriptions.h:sBonemerangDescription
+< Throws a bone boomerang\n
+< that strikes twice.
+> Lança um osso bumerangue\n
+> que golpeia duas vezes.
+
+@ gMoveNames[MOVE_REST]
+< REST
+> DESCANSAR
+
+@ src/data/text/move_descriptions.h:sRestDescription
+< The user sleeps for 2 turns,\n
+< restoring HP and status.
+> O usuário dorme 2 turnos e se\n
+> cura por completo.
+
+@ gMoveNames[MOVE_ROCK_SLIDE]
+< ROCK SLIDE
+> DESLIZAMENTO
+
+@ src/data/text/move_descriptions.h:sRockSlideDescription
+< Large boulders are hurled.\n
+< May cause flinching.
+> Arremessa rochas enormes.\n
+> Pode fazer o alvo recuar.
+
+@ gMoveNames[MOVE_HYPER_FANG]
+< HYPER FANG
+> HIPERPRESA
+
+@ src/data/text/move_descriptions.h:sHyperFangDescription
+< Attacks with sharp fangs.\n
+< May cause flinching.
+> Ataca com presas afiadas.\n
+> Pode fazer o alvo recuar.
+
+@ gMoveNames[MOVE_SHARPEN]
+< SHARPEN
+> AFIAR
+
+@ src/data/text/move_descriptions.h:sSharpenDescription
+< Reduces the polygon count\n
+< and raises ATTACK.
+> Reduz os próprios polígonos\n
+> e aumenta o ataque.
+
+@ gMoveNames[MOVE_CONVERSION]
+< CONVERSION
+> CONVERSÃO
+
+@ src/data/text/move_descriptions.h:sConversionDescription
+< Changes the user's type\n
+< into a known move's type.
+> Muda o tipo do usuário para o\n
+> de um golpe que conhece.
+
+@ gMoveNames[MOVE_TRI_ATTACK]
+< TRI ATTACK
+> TRIATAQUE
+
+@ src/data/text/move_descriptions.h:sTriAttackDescription
+< Fires three types of beams\n
+< at the same time.
+> Dispara três tipos de raios\n
+> ao mesmo tempo.
+
+@ gMoveNames[MOVE_SUPER_FANG]
+< SUPER FANG
+> SUPERPRESA
+
+@ src/data/text/move_descriptions.h:sSuperFangDescription
+< Attacks with sharp fangs\n
+< and cuts half the foe's HP.
+> Ataca com presas afiadas e\n
+> corta metade dos PS do alvo.
+
+@ gMoveNames[MOVE_SLASH]
+< SLASH
+> TALHO
+
+@ src/data/text/move_descriptions.h:sSlashDescription
+< Slashes with claws, etc. Has\n
+< a high critical-hit ratio.
+> Corta com garras etc. Alta\n
+> chance de golpe crítico.
+
+@ gMoveNames[MOVE_SUBSTITUTE]
+< SUBSTITUTE
+> SUBSTITUIÇÃO
+
+@ src/data/text/move_descriptions.h:sSubstituteDescription
+< Creates a decoy using 1/4\n
+< of the user's maximum HP.
+> Cria uma isca usando 1/4 dos\n
+> PS máximos do usuário.
+
+@ gMoveNames[MOVE_STRUGGLE]
+< STRUGGLE
+> INSISTÊNCIA
+
+@ src/data/text/move_descriptions.h:sStruggleDescription
+< Used only if all PP are gone.\n
+< Also hurts the user a little.
+> Usado quando os PP acabam.\n
+> Também fere o usuário.
+
+@ gMoveNames[MOVE_SKETCH]
+< SKETCH
+> RASCUNHO
+
+@ src/data/text/move_descriptions.h:sSketchDescription
+< Copies the foe's last move\n
+< permanently.
+> Copia para sempre o último\n
+> golpe usado pelo alvo.
+
+@ gMoveNames[MOVE_TRIPLE_KICK]
+< TRIPLE KICK
+> CHUTE TRIPLO
+
+@ src/data/text/move_descriptions.h:sTripleKickDescription
+< Kicks the foe 3 times in a\n
+< row with rising intensity.
+> Chuta o alvo 3 vezes, cada\n
+> vez com mais força.
+
+@ gMoveNames[MOVE_THIEF]
+< THIEF
+> ROUBAR
+
+@ src/data/text/move_descriptions.h:sThiefDescription
+< While attacking, it may\n
+< steal the foe's held item.
+> Ao atacar, pode roubar o item\n
+> segurado do alvo.
+
+@ gMoveNames[MOVE_SPIDER_WEB]
+< SPIDER WEB
+> TEIA ARANHA
+
+@ src/data/text/move_descriptions.h:sSpiderWebDescription
+< Ensnares the foe to stop it\n
+< from fleeing or switching.
+> Prende o alvo numa teia para\n
+> ele não fugir nem trocar.
+
+@ gMoveNames[MOVE_MIND_READER]
+< MIND READER
+> LER A MENTE
+
+@ src/data/text/move_descriptions.h:sMindReaderDescription
+< Senses the foe's action to\n
+< ensure the next move's hit.
+> Prevê a ação do alvo para\n
+> garantir o próximo golpe.
+
+@ gMoveNames[MOVE_NIGHTMARE]
+< NIGHTMARE
+> PESADELO
+
+@ src/data/text/move_descriptions.h:sNightmareDescription
+< Inflicts 1/4 damage on a\n
+< sleeping foe every turn.
+> Causa 1/4 de dano a um alvo\n
+> dormindo a cada turno.
+
+@ gMoveNames[MOVE_FLAME_WHEEL]
+< FLAME WHEEL
+> RODA DE FOGO
+
+@ src/data/text/move_descriptions.h:sFlameWheelDescription
+< A fiery charge attack that\n
+< may inflict a burn.
+> Uma investida em chamas que\n
+> pode causar queimadura.
+
+@ gMoveNames[MOVE_SNORE]
+< SNORE
+> RONCO
+
+@ src/data/text/move_descriptions.h:sSnoreDescription
+< A loud attack that can be\n
+< used only while asleep.
+> Um ataque barulhento que só\n
+> pode ser usado dormindo.
+
+@ gMoveNames[MOVE_CURSE]
+< CURSE
+> MALDIÇÃO
+
+@ src/data/text/move_descriptions.h:sCurseDescription
+< A move that functions\n
+< differently for GHOSTS.
+> Um golpe que funciona de\n
+> outro jeito para FANTASMAS.
+
+@ gMoveNames[MOVE_FLAIL]
+< FLAIL
+> MANGUAL
+
+@ src/data/text/move_descriptions.h:sFlailDescription
+< Inflicts more damage when\n
+< the user's HP is down.
+> Causa mais dano quanto menos\n
+> PS o usuário tem.
+
+@ gMoveNames[MOVE_CONVERSION_2]
+< CONVERSION 2
+> CONVERSÃO 2
+
+@ src/data/text/move_descriptions.h:sConversion2Description
+< Makes the user resistant\n
+< to the last attack's type.
+> Torna o usuário resistente\n
+> ao tipo do último ataque.
+
+@ gMoveNames[MOVE_AEROBLAST]
+< AEROBLAST
+> AEROEXPLOSÃO
+
+@ src/data/text/move_descriptions.h:sAeroblastDescription
+< Launches a vacuumed blast.\n
+< High critical-hit ratio.
+> Lança uma rajada de vácuo.\n
+> Alta chance de golpe crítico.
+
+@ gMoveNames[MOVE_COTTON_SPORE]
+< COTTON SPORE
+> ESPORO PLUMA
+
+@ src/data/text/move_descriptions.h:sCottonSporeDescription
+< Spores cling to the foe,\n
+< sharply reducing SPEED.
+> Esporos grudam no alvo e\n
+> reduzem muito a velocidade.
+
+@ gMoveNames[MOVE_REVERSAL]
+< REVERSAL
+> REVERSÃO
+
+@ src/data/text/move_descriptions.h:sReversalDescription
+< Inflicts more damage when\n
+< the user's HP is down.
+> Causa mais dano quanto menos\n
+> PS o usuário tem.
+
+@ gMoveNames[MOVE_SPITE]
+< SPITE
+> DESPEITO
+
+@ src/data/text/move_descriptions.h:sSpiteDescription
+< Spitefully cuts the PP\n
+< of the foe's last move.
+> Corta por despeito os PP do\n
+> último golpe do alvo.
+
+@ gMoveNames[MOVE_POWDER_SNOW]
+< POWDER SNOW
+> NEVE EM PÓ
+
+@ src/data/text/move_descriptions.h:sPowderSnowDescription
+< Blasts the foe with a snowy\n
+< gust. May cause freezing.
+> Atinge o alvo com uma rajada\n
+> de neve. Pode congelar.
+
+@ gMoveNames[MOVE_PROTECT]
+< PROTECT
+> PROTEÇÃO
+
+@ src/data/text/move_descriptions.h:sProtectDescription
+< Evades attack, but may fail\n
+< if used in succession.
+> Evita ataques, mas pode\n
+> falhar se usado em sequência.
+
+@ gMoveNames[MOVE_MACH_PUNCH]
+< MACH PUNCH
+> SOCO MACH
+
+@ src/data/text/move_descriptions.h:sMachPunchDescription
+< A punch is thrown at wicked\n
+< speed to strike first.
+> Um soco tão veloz que sempre\n
+> atinge primeiro.
+
+@ gMoveNames[MOVE_SCARY_FACE]
+< SCARY FACE
+> CARA DE MEDO
+
+@ src/data/text/move_descriptions.h:sScaryFaceDescription
+< Frightens with a scary face\n
+< to sharply reduce SPEED.
+> Assusta com uma cara feia e\n
+> reduz muito a velocidade.
+
+@ gMoveNames[MOVE_FAINT_ATTACK]
+< FAINT ATTACK
+> ATAQUE FINTA
+
+@ src/data/text/move_descriptions.h:sFaintAttackDescription
+< Draws the foe close, then\n
+< strikes without fail.
+> Atrai o alvo para perto e\n
+> ataca sem nunca errar.
+
+@ gMoveNames[MOVE_SWEET_KISS]
+< SWEET KISS
+> BEIJO DOCE
+
+@ src/data/text/move_descriptions.h:sSweetKissDescription
+< Demands a kiss with a cute\n
+< look. May cause confusion.
+> Pede um beijo com cara fofa.\n
+> Pode causar confusão.
+
+@ gMoveNames[MOVE_BELLY_DRUM]
+< BELLY DRUM
+> TAMBOR PANÇA
+
+@ src/data/text/move_descriptions.h:sBellyDrumDescription
+< Maximizes ATTACK while\n
+< sacrificing HP.
+> Aumenta o ataque ao máximo,\n
+> mas sacrifica PS.
+
+@ gMoveNames[MOVE_SLUDGE_BOMB]
+< SLUDGE BOMB
+> BOMBA LODO
+
+@ src/data/text/move_descriptions.h:sSludgeBombDescription
+< Sludge is hurled to inflict\n
+< damage. May also poison.
+> Arremessa lodo para causar\n
+> dano. Também pode envenenar.
+
+@ src/data/text/move_descriptions.h:sMudSlapDescription
+< Hurls mud in the foe's face\n
+< to reduce its accuracy.
+> Joga lama no rosto do alvo e\n
+> reduz a precisão dele.
+
+@ gMoveNames[MOVE_OCTAZOOKA]
+< OCTAZOOKA
+> POLVO-CANHÃO
+
+@ src/data/text/move_descriptions.h:sOctazookaDescription
+< Fires a lump of ink to\n
+< damage and cut accuracy.
+> Dispara um jato de tinta que\n
+> fere e reduz a precisão.
+
+@ gMoveNames[MOVE_SPIKES]
+< SPIKES
+> ESPINHOS
+
+@ src/data/text/move_descriptions.h:sSpikesDescription
+< Sets spikes that hurt a \n
+< foe switching in.
+> Espalha espinhos que ferem o\n
+> alvo que entra na luta.
+
+@ gMoveNames[MOVE_ZAP_CANNON]
+< ZAP CANNON
+> CANHÃO ZAP
+
+@ src/data/text/move_descriptions.h:sZapCannonDescription
+< Powerful and sure to cause\n
+< paralysis, but inaccurate.
+> Forte e sempre paralisa, mas\n
+> é impreciso.
+
+@ gMoveNames[MOVE_FORESIGHT]
+< FORESIGHT
+> PREVISÃO
+
+@ src/data/text/move_descriptions.h:sForesightDescription
+< Negates the foe's efforts\n
+< to heighten evasiveness.
+> Anula as tentativas do alvo\n
+> de aumentar a evasão.
+
+@ gMoveNames[MOVE_DESTINY_BOND]
+< DESTINY BOND
+> DESTINO
+
+@ src/data/text/move_descriptions.h:sDestinyBondDescription
+< If the user faints, the foe\n
+< is also made to faint.
+> Se o usuário desmaiar, o alvo\n
+> desmaia também.
+
+@ gMoveNames[MOVE_PERISH_SONG]
+< PERISH SONG
+> CANÇÃO FATAL
+
+@ src/data/text/move_descriptions.h:sPerishSongDescription
+< Any POKéMON hearing this\n
+< song faints in 3 turns.
+> Todo POKéMON que ouvir esta\n
+> canção desmaia em 3 turnos.
+
+@ gMoveNames[MOVE_ICY_WIND]
+< ICY WIND
+> VENTO GELADO
+
+@ src/data/text/move_descriptions.h:sIcyWindDescription
+< A chilling attack that\n
+< lowers the foe's SPEED.
+> Um ataque gélido que reduz a\n
+> velocidade do alvo.
+
+@ gMoveNames[MOVE_DETECT]
+< DETECT
+> DETECTAR
+
+@ src/data/text/move_descriptions.h:sDetectDescription
+< Evades attack, but may fail\n
+< if used in succession.
+> Evita ataques, mas pode\n
+> falhar se usado em sequência.
+
+@ gMoveNames[MOVE_BONE_RUSH]
+< BONE RUSH
+> FÚRIA ÓSSEA
+
+@ src/data/text/move_descriptions.h:sBoneRushDescription
+< Strikes the foe with a bone\n
+< in hand 2 to 5 times.
+> Golpeia o alvo com um osso de\n
+> 2 a 5 vezes.
+
+@ gMoveNames[MOVE_LOCK_ON]
+< LOCK-ON
+> MIRAR
+
+@ src/data/text/move_descriptions.h:sLockOnDescription
+< Locks on to the foe to\n
+< ensure the next move hits.
+> Mira no alvo para garantir\n
+> que o próximo golpe acerte.
+
+@ gMoveNames[MOVE_OUTRAGE]
+< OUTRAGE
+> ULTRAJE
+
+@ src/data/text/move_descriptions.h:sOutrageDescription
+< A rampage of 2 to 3 turns\n
+< that confuses the user.
+> Ataca em fúria por 2 ou 3\n
+> turnos e fica confuso.
+
+@ gMoveNames[MOVE_SANDSTORM]
+< SANDSTORM
+> TEMPESTADE
+
+@ src/data/text/move_descriptions.h:sSandstormDescription
+< Causes a sandstorm that\n
+< rages for several turns.
+> Causa uma tempestade de\n
+> areia que dura vários turnos.
+
+@ gMoveNames[MOVE_GIGA_DRAIN]
+< GIGA DRAIN
+> GIGADRENO
+
+@ src/data/text/move_descriptions.h:sGigaDrainDescription
+< An attack that steals half\n
+< the damage inflicted.
+> Um ataque que rouba metade\n
+> do dano causado.
+
+@ gMoveNames[MOVE_ENDURE]
+< ENDURE
+> RESISTÊNCIA
+
+@ src/data/text/move_descriptions.h:sEndureDescription
+< Endures any attack for\n
+< 1 turn, leaving at least 1HP.
+> Aguenta qualquer ataque por\n
+> 1 turno, ficando com 1 PS.
+
+@ gMoveNames[MOVE_CHARM]
+< CHARM
+> ENCANTAR
+
+@ src/data/text/move_descriptions.h:sCharmDescription
+< Charms the foe and sharply\n
+< reduces its ATTACK.
+> Encanta o alvo e reduz muito\n
+> o ataque dele.
+
+@ gMoveNames[MOVE_ROLLOUT]
+< ROLLOUT
+> ROLAGEM
+
+@ src/data/text/move_descriptions.h:sRolloutDescription
+< An attack lasting 5 turns\n
+< with rising intensity.
+> Um ataque de 5 turnos cada\n
+> vez mais forte.
+
+@ gMoveNames[MOVE_FALSE_SWIPE]
+< FALSE SWIPE
+> CORTE FALSO
+
+@ src/data/text/move_descriptions.h:sFalseSwipeDescription
+< An attack that leaves the\n
+< foe with at least 1 HP.
+> Um ataque que deixa o alvo\n
+> com pelo menos 1 PS.
+
+@ gMoveNames[MOVE_SWAGGER]
+< SWAGGER
+> ARROGÂNCIA
+
+@ src/data/text/move_descriptions.h:sSwaggerDescription
+< Confuses the foe, but also\n
+< sharply raises ATTACK.
+> Confunde o alvo, mas aumenta\n
+> muito o ataque dele.
+
+@ gMoveNames[MOVE_MILK_DRINK]
+< MILK DRINK
+> LEITE CURA
+
+@ src/data/text/move_descriptions.h:sMilkDrinkDescription
+< Recovers up to half the\n
+< user's maximum HP.
+> Recupera até metade dos PS\n
+> máximos do usuário.
+
+@ gMoveNames[MOVE_SPARK]
+< SPARK
+> FAÍSCA
+
+@ src/data/text/move_descriptions.h:sSparkDescription
+< An electrified tackle that\n
+< may paralyze the foe.
+> Uma investida elétrica que\n
+> pode paralisar o alvo.
+
+@ gMoveNames[MOVE_FURY_CUTTER]
+< FURY CUTTER
+> CORTE FÚRIA
+
+@ src/data/text/move_descriptions.h:sFuryCutterDescription
+< An attack that intensifies\n
+< on each successive hit.
+> Um ataque que fica mais forte\n
+> a cada acerto seguido.
+
+@ gMoveNames[MOVE_STEEL_WING]
+< STEEL WING
+> ASA DE AÇO
+
+@ src/data/text/move_descriptions.h:sSteelWingDescription
+< Strikes the foe with hard\n
+< wings spread wide.
+> Atinge o alvo com asas duras\n
+> e bem abertas.
+
+@ gMoveNames[MOVE_MEAN_LOOK]
+< MEAN LOOK
+> LACRAR
+
+@ src/data/text/move_descriptions.h:sMeanLookDescription
+< Fixes the foe with a mean\n
+< look that prevents escape.
+> Encara o alvo com um olhar\n
+> malvado que impede a fuga.
+
+@ gMoveNames[MOVE_ATTRACT]
+< ATTRACT
+> ATRAÇÃO
+
+@ src/data/text/move_descriptions.h:sAttractDescription
+< Makes the opposite gender\n
+< less likely to attack.
+> O sexo oposto fica menos\n
+> propenso a atacar.
+
+@ gMoveNames[MOVE_SLEEP_TALK]
+< SLEEP TALK
+> SONAMBULISMO
+
+@ src/data/text/move_descriptions.h:sSleepTalkDescription
+< Uses an available move\n
+< randomly while asleep.
+> Usa um golpe conhecido ao\n
+> acaso enquanto dorme.
+
+@ gMoveNames[MOVE_HEAL_BELL]
+< HEAL BELL
+> SINO DA CURA
+
+@ src/data/text/move_descriptions.h:sHealBellDescription
+< Chimes soothingly to heal\n
+< all status abnormalities.
+> Toca um sino que cura todos\n
+> os problemas de estado.
+
+@ gMoveNames[MOVE_RETURN]
+< RETURN
+> RETORNO
+
+@ src/data/text/move_descriptions.h:sReturnDescription
+< An attack that increases\n
+< in power with friendship.
+> Um ataque que fica mais forte\n
+> com a amizade.
+
+@ gMoveNames[MOVE_PRESENT]
+< PRESENT
+> PRESENTE
+
+@ src/data/text/move_descriptions.h:sPresentDescription
+< A gift in the form of a\n
+< bomb. May restore HP.
+> Um presente em forma de\n
+> bomba. Pode recuperar PS.
+
+@ gMoveNames[MOVE_FRUSTRATION]
+< FRUSTRATION
+> FRUSTRAÇÃO
+
+@ src/data/text/move_descriptions.h:sFrustrationDescription
+< An attack that is stronger\n
+< if the TRAINER is disliked.
+> Um ataque mais forte se não\n
+> gostar do TREINADOR.
+
+@ gMoveNames[MOVE_SAFEGUARD]
+< SAFEGUARD
+> SALVAGUARDA
+
+@ src/data/text/move_descriptions.h:sSafeguardDescription
+< A mystical force prevents\n
+< all status problems.
+> Uma força mística evita os\n
+> problemas de estado.
+
+@ gMoveNames[MOVE_PAIN_SPLIT]
+< PAIN SPLIT
+> DIVIDIR DOR
+
+@ src/data/text/move_descriptions.h:sPainSplitDescription
+< Adds the user and foe's HP,\n
+< then shares them equally.
+> Soma os PS do usuário e do\n
+> alvo e os divide igualmente.
+
+@ gMoveNames[MOVE_SACRED_FIRE]
+< SACRED FIRE
+> FOGO SAGRADO
+
+@ src/data/text/move_descriptions.h:sSacredFireDescription
+< A mystical fire attack that\n
+< may inflict a burn.
+> Um ataque de fogo místico\n
+> que pode causar queimadura.
+
+@ gMoveNames[MOVE_MAGNITUDE]
+< MAGNITUDE
+> MAGNITUDE
+
+@ src/data/text/move_descriptions.h:sMagnitudeDescription
+< A ground-shaking attack\n
+< of random intensity.
+> Um ataque que treme o chão\n
+> com força variável.
+
+@ gMoveNames[MOVE_DYNAMIC_PUNCH]
+< DYNAMICPUNCH
+> SOCO DÍNAMO
+
+@ src/data/text/move_descriptions.h:sDynamicPunchDescription
+< Powerful and sure to cause\n
+< confusion, but inaccurate.
+> Forte e sempre confunde, mas\n
+> é impreciso.
+
+@ gMoveNames[MOVE_MEGAHORN]
+< MEGAHORN
+> MEGACHIFRE
+
+@ src/data/text/move_descriptions.h:sMegahornDescription
+< A brutal ramming attack\n
+< using out-thrust horns.
+> Uma investida brutal com os\n
+> chifres para a frente.
+
+@ gMoveNames[MOVE_DRAGON_BREATH]
+< DRAGONBREATH
+> SOPRO DRAGÃO
+
+@ src/data/text/move_descriptions.h:sDragonBreathDescription
+< Strikes the foe with an\n
+< incredible blast of breath.
+> Atinge o alvo com um sopro de\n
+> força incrível.
+
+@ gMoveNames[MOVE_BATON_PASS]
+< BATON PASS
+> PASSA BASTÃO
+
+@ src/data/text/move_descriptions.h:sBatonPassDescription
+< Switches out the user while\n
+< keeping effects in play.
+> Troca o usuário e mantém os\n
+> efeitos em jogo.
+
+@ gMoveNames[MOVE_ENCORE]
+< ENCORE
+> BIS
+
+@ src/data/text/move_descriptions.h:sEncoreDescription
+< Makes the foe repeat its\n
+< last move over 2 to 6 turns.
+> Faz o alvo repetir o último\n
+> golpe por 2 a 6 turnos.
+
+@ gMoveNames[MOVE_PURSUIT]
+< PURSUIT
+> PERSEGUIÇÃO
+
+@ src/data/text/move_descriptions.h:sPursuitDescription
+< Inflicts bad damage if used\n
+< on a foe switching out.
+> Causa muito dano se usado\n
+> num alvo que está trocando.
+
+@ gMoveNames[MOVE_RAPID_SPIN]
+< RAPID SPIN
+> GIRO RÁPIDO
+
+@ src/data/text/move_descriptions.h:sRapidSpinDescription
+< Spins the body at high\n
+< speed to strike the foe.
+> Gira em alta velocidade para\n
+> atingir o alvo.
+
+@ gMoveNames[MOVE_SWEET_SCENT]
+< SWEET SCENT
+> AROMA DOCE
+
+@ src/data/text/move_descriptions.h:sSweetScentDescription
+< Allures the foe to reduce\n
+< evasiveness.
+> Atrai o alvo para reduzir a\n
+> evasão dele.
+
+@ gMoveNames[MOVE_IRON_TAIL]
+< IRON TAIL
+> CAUDA FERRO
+
+@ src/data/text/move_descriptions.h:sIronTailDescription
+< Attacks with a rock-hard\n
+< tail. May lower DEFENSE.
+> Ataca com a cauda dura como\n
+> pedra. Pode reduzir a defesa.
+
+@ gMoveNames[MOVE_METAL_CLAW]
+< METAL CLAW
+> GARRA METAL
+
+@ src/data/text/move_descriptions.h:sMetalClawDescription
+< A claw attack that may\n
+< raise the user's ATTACK.
+> Golpe de garra que pode\n
+> aumentar o próprio ataque.
+
+@ gMoveNames[MOVE_VITAL_THROW]
+< VITAL THROW
+> ARREMESSO
+
+@ src/data/text/move_descriptions.h:sVitalThrowDescription
+< Makes the user's move last,\n
+< but it never misses.
+> O golpe do usuário vem por\n
+> último, mas nunca erra.
+
+@ gMoveNames[MOVE_MORNING_SUN]
+< MORNING SUN
+> SOL DA MANHÃ
+
+@ src/data/text/move_descriptions.h:sMorningSunDescription
+< Restores HP. The amount\n
+< varies with the weather.
+> Recupera PS. A quantidade\n
+> varia com o clima.
+
+@ gMoveNames[MOVE_SYNTHESIS]
+< SYNTHESIS
+> SÍNTESE
+
+@ src/data/text/move_descriptions.h:sSynthesisDescription
+< Restores HP. The amount\n
+< varies with the weather.
+> Recupera PS. A quantidade\n
+> varia com o clima.
+
+@ gMoveNames[MOVE_MOONLIGHT]
+< MOONLIGHT
+> LUAR
+
+@ src/data/text/move_descriptions.h:sMoonlightDescription
+< Restores HP. The amount\n
+< varies with the weather.
+> Recupera PS. A quantidade\n
+> varia com o clima.
+
+@ gMoveNames[MOVE_HIDDEN_POWER]
+< HIDDEN POWER
+> PODER OCULTO
+
+@ src/data/text/move_descriptions.h:sHiddenPowerDescription
+< The effectiveness varies\n
+< with the user.
+> A eficácia varia de acordo\n
+> com o usuário.
+
+@ gMoveNames[MOVE_CROSS_CHOP]
+< CROSS CHOP
+> CORTE EM X
+
+@ src/data/text/move_descriptions.h:sCrossChopDescription
+< A double-chopping attack.\n
+< High critical-hit ratio.
+> Um golpe cortante duplo. Alta\n
+> chance de golpe crítico.
+
+@ gMoveNames[MOVE_TWISTER]
+< TWISTER
+> TWISTER
+
+@ src/data/text/move_descriptions.h:sTwisterDescription
+< Whips up a vicious twister\n
+< to tear at the foe.
+> Cria um tornado violento que\n
+> dilacera o alvo.
+
+@ gMoveNames[MOVE_RAIN_DANCE]
+< RAIN DANCE
+> DANÇA CHUVA
+
+@ src/data/text/move_descriptions.h:sRainDanceDescription
+< Boosts the power of WATER-\n
+< type moves for 5 turns.
+> Fortalece golpes do tipo\n
+> ÁGUA por 5 turnos.
+
+@ gMoveNames[MOVE_SUNNY_DAY]
+< SUNNY DAY
+> DIA DE SOL
+
+@ src/data/text/move_descriptions.h:sSunnyDayDescription
+< Boosts the power of FIRE-\n
+< type moves for 5 turns.
+> Fortalece golpes do tipo\n
+> FOGO por 5 turnos.
+
+@ gMoveNames[MOVE_CRUNCH]
+< CRUNCH
+> MASTIGADA
+
+@ src/data/text/move_descriptions.h:sCrunchDescription
+< Crunches with sharp fangs.\n
+< May lower SP. DEF.
+> Mastiga com presas. Pode\n
+> reduzir a defesa especial.
+
+@ gMoveNames[MOVE_MIRROR_COAT]
+< MIRROR COAT
+> CAPA ESPELHO
+
+@ src/data/text/move_descriptions.h:sMirrorCoatDescription
+< Counters the foe's special\n
+< attack at double the power.
+> Revida o ataque especial do\n
+> alvo com o dobro da força.
+
+@ gMoveNames[MOVE_PSYCH_UP]
+< PSYCH UP
+> PSICOCARGA
+
+@ src/data/text/move_descriptions.h:sPsychUpDescription
+< Copies the foe's effect(s)\n
+< and gives to the user.
+> Copia os efeitos ativos do\n
+> alvo para o usuário.
+
+@ gMoveNames[MOVE_EXTREME_SPEED]
+< EXTREMESPEED
+> HIPERVELOZ
+
+@ src/data/text/move_descriptions.h:sExtremeSpeedDescription
+< An extremely fast and\n
+< powerful attack.
+> Um ataque poderoso e\n
+> extremamente rápido.
+
+@ gMoveNames[MOVE_ANCIENT_POWER]
+< ANCIENTPOWER
+> PODER ANTIGO
+
+@ src/data/text/move_descriptions.h:sAncientPowerDescription
+< An attack that may raise\n
+< all stats.
+> Um ataque que pode aumentar\n
+> todos os atributos.
+
+@ gMoveNames[MOVE_SHADOW_BALL]
+< SHADOW BALL
+> BOLA SOMBRIA
+
+@ src/data/text/move_descriptions.h:sShadowBallDescription
+< Hurls a black blob that may\n
+< lower the foe's SP. DEF.
+> Lança uma massa negra. Pode\n
+> reduzir a defesa especial.
+
+@ gMoveNames[MOVE_FUTURE_SIGHT]
+< FUTURE SIGHT
+> VISÃO FUTURA
+
+@ src/data/text/move_descriptions.h:sFutureSightDescription
+< Heightens inner power to\n
+< strike 2 turns later.
+> Acumula poder interior e\n
+> ataca 2 turnos depois.
+
+@ gMoveNames[MOVE_ROCK_SMASH]
+< ROCK SMASH
+> ESMAGA-PEDRA
+
+@ src/data/text/move_descriptions.h:sRockSmashDescription
+< A rock-crushing attack\n
+< that may lower DEFENSE.
+> Um golpe que quebra rochas.\n
+> Pode reduzir a defesa.
+
+@ gMoveNames[MOVE_WHIRLPOOL]
+< WHIRLPOOL
+> REDEMOINHO
+
+@ src/data/text/move_descriptions.h:sWhirlpoolDescription
+< Traps and hurts the foe in\n
+< a whirlpool for 2 to 5 turns.
+> Prende e fere o alvo num\n
+> redemoinho por 2 a 5 turnos.
+
+@ gMoveNames[MOVE_BEAT_UP]
+< BEAT UP
+> ESPANCAR
+
+@ src/data/text/move_descriptions.h:sBeatUpDescription
+< Summons party POKéMON to\n
+< join in the attack.
+> Chama os POKéMON da equipe\n
+> para atacar juntos.
+
+@ gMoveNames[MOVE_FAKE_OUT]
+< FAKE OUT
+> FINGIMENTO
+
+@ src/data/text/move_descriptions.h:sFakeOutDescription
+< A 1st-turn, 1st-strike move\n
+< that causes flinching.
+> Golpe do 1º turno que vem\n
+> primeiro e faz o alvo recuar.
+
+@ gMoveNames[MOVE_UPROAR]
+< UPROAR
+> TUMULTO
+
+@ src/data/text/move_descriptions.h:sUproarDescription
+< Causes an uproar for 2 to 5\n
+< turns and prevents sleep.
+> Faz um tumulto por 2 a 5\n
+> turnos e impede o sono.
+
+@ gMoveNames[MOVE_STOCKPILE]
+< STOCKPILE
+> ESTOCAGEM
+
+@ src/data/text/move_descriptions.h:sStockpileDescription
+< Charges up power for up to\n
+< 3 turns.
+> Acumula força por até 3\n
+> turnos.
+
+@ gMoveNames[MOVE_SPIT_UP]
+< SPIT UP
+> CUSPIR
+
+@ src/data/text/move_descriptions.h:sSpitUpDescription
+< Releases stockpiled power\n
+< (the more the better).
+> Libera a força acumulada\n
+> (quanto mais, melhor).
+
+@ gMoveNames[MOVE_SWALLOW]
+< SWALLOW
+> ENGOLIR
+
+@ src/data/text/move_descriptions.h:sSwallowDescription
+< Absorbs stockpiled power\n
+< and restores HP.
+> Absorve a força acumulada e\n
+> recupera PS.
+
+@ gMoveNames[MOVE_HEAT_WAVE]
+< HEAT WAVE
+> ONDA CALOR
+
+@ src/data/text/move_descriptions.h:sHeatWaveDescription
+< Exhales a hot breath on the\n
+< foe. May inflict a burn.
+> Solta um bafo quente no alvo.\n
+> Pode causar queimadura.
+
+@ gMoveNames[MOVE_HAIL]
+< HAIL
+> GRANIZO
+
+@ src/data/text/move_descriptions.h:sHailDescription
+< Summons a hailstorm that\n
+< strikes every turn.
+> Invoca uma chuva de granizo\n
+> que atinge todo turno.
+
+@ gMoveNames[MOVE_TORMENT]
+< TORMENT
+> ATORMENTAR
+
+@ src/data/text/move_descriptions.h:sTormentDescription
+< Torments the foe and stops\n
+< successive use of a move.
+> Atormenta o alvo e impede o\n
+> uso seguido de um golpe.
+
+@ gMoveNames[MOVE_FLATTER]
+< FLATTER
+> BAJULAR
+
+@ src/data/text/move_descriptions.h:sFlatterDescription
+< Confuses the foe, but\n
+< raises its SP. ATK.
+> Confunde o alvo, mas aumenta\n
+> o ataque especial dele.
+
+@ gMoveNames[MOVE_WILL_O_WISP]
+< WILL-O-WISP
+> FOGO FÁTUO
+
+@ src/data/text/move_descriptions.h:sWillOWispDescription
+< Inflicts a burn on the foe\n
+< with intense fire.
+> Causa queimadura no alvo com\n
+> um fogo intenso.
+
+@ gMoveNames[MOVE_MEMENTO]
+< MEMENTO
+> RECORDAÇÃO
+
+@ src/data/text/move_descriptions.h:sMementoDescription
+< The user faints and lowers\n
+< the foe's abilities.
+> O usuário desmaia e reduz os\n
+> atributos do alvo.
+
+@ gMoveNames[MOVE_FACADE]
+< FACADE
+> FACHADA
+
+@ src/data/text/move_descriptions.h:sFacadeDescription
+< Boosts ATTACK when burned,\n
+< paralyzed, or poisoned.
+> Mais forte com queimadura,\n
+> paralisia ou veneno.
+
+@ gMoveNames[MOVE_FOCUS_PUNCH]
+< FOCUS PUNCH
+> SOCO FOCADO
+
+@ src/data/text/move_descriptions.h:sFocusPunchDescription
+< A powerful loyalty attack.\n
+< The user flinches if hit.
+> Um soco forte. O usuário\n
+> recua se for atingido.
+
+@ gMoveNames[MOVE_SMELLING_SALT]
+< SMELLINGSALT
+> ESSÊNCIA SAL
+
+@ src/data/text/move_descriptions.h:sSmellingSaltDescription
+< Powerful against paralyzed\n
+< foes, but also heals them.
+> Forte contra alvos\n
+> paralisados, mas os cura.
+
+@ gMoveNames[MOVE_FOLLOW_ME]
+< FOLLOW ME
+> ISCA-VIVA
+
+@ src/data/text/move_descriptions.h:sFollowMeDescription
+< Draws attention to make\n
+< foes attack only the user.
+> Chama a atenção para que só\n
+> o usuário seja atacado.
+
+@ gMoveNames[MOVE_NATURE_POWER]
+< NATURE POWER
+> PODER NATURA
+
+@ src/data/text/move_descriptions.h:sNaturePowerDescription
+< The type of attack varies\n
+< depending on the location.
+> O tipo do ataque varia de\n
+> acordo com o lugar.
+
+@ gMoveNames[MOVE_CHARGE]
+< CHARGE
+> CARGA
+
+@ src/data/text/move_descriptions.h:sChargeDescription
+< Charges power to boost the\n
+< electric move used next.
+> Acumula força para o próximo\n
+> golpe elétrico.
+
+@ gMoveNames[MOVE_TAUNT]
+< TAUNT
+> INSULTO
+
+@ src/data/text/move_descriptions.h:sTauntDescription
+< Taunts the foe into only\n
+< using attack moves.
+> Provoca o alvo para que só\n
+> use golpes de ataque.
+
+@ gMoveNames[MOVE_HELPING_HAND]
+< HELPING HAND
+> MÃOZINHA
+
+@ src/data/text/move_descriptions.h:sHelpingHandDescription
+< Boosts the power of the\n
+< recipient's moves.
+> Aumenta a força dos golpes\n
+> de quem recebe a ajuda.
+
+@ gMoveNames[MOVE_TRICK]
+< TRICK
+> TRAVESSURA
+
+@ src/data/text/move_descriptions.h:sTrickDescription
+< Tricks the foe into trading\n
+< held items.
+> Engana o alvo e troca de item\n
+> segurado com ele.
+
+@ gMoveNames[MOVE_ROLE_PLAY]
+< ROLE PLAY
+> ATUAR
+
+@ src/data/text/move_descriptions.h:sRolePlayDescription
+< Mimics the target and\n
+< copies its special ability.
+> Imita o alvo e copia a\n
+> habilidade especial dele.
+
+@ gMoveNames[MOVE_WISH]
+< WISH
+> DESEJO
+
+@ src/data/text/move_descriptions.h:sWishDescription
+< A wish that restores HP.\n
+< It takes time to work.
+> Um desejo que recupera PS.\n
+> Demora um pouco para agir.
+
+@ gMoveNames[MOVE_ASSIST]
+< ASSIST
+> ASSISTÊNCIA
+
+@ src/data/text/move_descriptions.h:sAssistDescription
+< Attacks randomly with one\n
+< of the partner's moves.
+> Ataca com um golpe qualquer\n
+> de um parceiro.
+
+@ gMoveNames[MOVE_INGRAIN]
+< INGRAIN
+> ENRAIZAR
+
+@ src/data/text/move_descriptions.h:sIngrainDescription
+< Lays roots that restore HP.\n
+< The user can't switch out.
+> Cria raízes que recuperam PS.\n
+> O usuário não pode trocar.
+
+@ gMoveNames[MOVE_SUPERPOWER]
+< SUPERPOWER
+> SUPERPODER
+
+@ src/data/text/move_descriptions.h:sSuperpowerDescription
+< Boosts strength sharply,\n
+< but lowers abilities.
+> Aumenta muito a força, mas\n
+> reduz atributos.
+
+@ gMoveNames[MOVE_MAGIC_COAT]
+< MAGIC COAT
+> CAPA MÁGICA
+
+@ src/data/text/move_descriptions.h:sMagicCoatDescription
+< Reflects special effects\n
+< back to the attacker.
+> Devolve efeitos especiais\n
+> para quem atacou.
+
+@ gMoveNames[MOVE_RECYCLE]
+< RECYCLE
+> RECICLAGEM
+
+@ src/data/text/move_descriptions.h:sRecycleDescription
+< Recycles a used item for\n
+< one more use.
+> Recicla um item usado para\n
+> mais um uso.
+
+@ gMoveNames[MOVE_REVENGE]
+< REVENGE
+> VINGANÇA
+
+@ src/data/text/move_descriptions.h:sRevengeDescription
+< An attack that gains power\n
+< if injured by the foe.
+> Um ataque que fica mais forte\n
+> se o alvo ferir o usuário.
+
+@ gMoveNames[MOVE_BRICK_BREAK]
+< BRICK BREAK
+> QUEBRA-TELHA
+
+@ src/data/text/move_descriptions.h:sBrickBreakDescription
+< Destroys barriers such as\n
+< REFLECT and causes damage.
+> Destrói barreiras como\n
+> REFLETIR e causa dano.
+
+@ gMoveNames[MOVE_YAWN]
+< YAWN
+> BOCEJO
+
+@ src/data/text/move_descriptions.h:sYawnDescription
+< Lulls the foe into yawning,\n
+< then sleeping next turn.
+> Faz o alvo bocejar e dormir no\n
+> turno seguinte.
+
+@ gMoveNames[MOVE_KNOCK_OFF]
+< KNOCK OFF
+> DERRUBAR
+
+@ src/data/text/move_descriptions.h:sKnockOffDescription
+< Knocks down the foe's held\n
+< item to prevent its use.
+> Derruba o item segurado do\n
+> alvo para que não o use.
+
+@ gMoveNames[MOVE_ENDEAVOR]
+< ENDEAVOR
+> ESFORÇO
+
+@ src/data/text/move_descriptions.h:sEndeavorDescription
+< Gains power if the user's HP\n
+< is lower than the foe's HP.
+> Mais forte se o usuário tiver\n
+> menos PS que o alvo.
+
+@ gMoveNames[MOVE_ERUPTION]
+< ERUPTION
+> ERUPÇÃO
+
+@ src/data/text/move_descriptions.h:sEruptionDescription
+< The higher the user's HP,\n
+< the more damage caused.
+> Quanto mais PS o usuário\n
+> tiver, maior o dano.
+
+@ gMoveNames[MOVE_SKILL_SWAP]
+< SKILL SWAP
+> TROCA DE DOM
+
+@ src/data/text/move_descriptions.h:sSkillSwapDescription
+< The user swaps special\n
+< abilities with the target.
+> O usuário troca de habilidade\n
+> especial com o alvo.
+
+@ gMoveNames[MOVE_IMPRISON]
+< IMPRISON
+> APRISIONAR
+
+@ src/data/text/move_descriptions.h:sImprisonDescription
+< Prevents foes from using\n
+< moves known by the user.
+> Impede o alvo de usar golpes\n
+> que o usuário conhece.
+
+@ gMoveNames[MOVE_REFRESH]
+< REFRESH
+> REFRESCAR
+
+@ src/data/text/move_descriptions.h:sRefreshDescription
+< Heals poisoning, paralysis,\n
+< or a burn.
+> Cura envenenamento,\n
+> paralisia ou queimadura.
+
+@ gMoveNames[MOVE_GRUDGE]
+< GRUDGE
+> RANCOR
+
+@ src/data/text/move_descriptions.h:sGrudgeDescription
+< If the user faints, deletes\n
+< all PP of foe's last move.
+> Se o usuário desmaiar, zera\n
+> os PP do último golpe do alvo.
+
+@ gMoveNames[MOVE_SNATCH]
+< SNATCH
+> ARREBATADOR
+
+@ src/data/text/move_descriptions.h:sSnatchDescription
+< Steals the effects of the\n
+< move the target uses next.
+> Rouba os efeitos do próximo\n
+> golpe que o alvo usar.
+
+@ gMoveNames[MOVE_SECRET_POWER]
+< SECRET POWER
+> PODER ARCANO
+
+@ src/data/text/move_descriptions.h:sSecretPowerDescription
+< An attack with effects\n
+< that vary by location.
+> Um ataque com efeitos que\n
+> variam conforme o lugar.
+
+@ gMoveNames[MOVE_DIVE]
+< DIVE
+> MERGULHO
+
+@ src/data/text/move_descriptions.h:sDiveDescription
+< Dives underwater the first\n
+< turn and strikes next turn.
+> Mergulha no 1º turno e ataca\n
+> no turno seguinte.
+
+@ gMoveNames[MOVE_ARM_THRUST]
+< ARM THRUST
+> SOCO BOXER
+
+@ src/data/text/move_descriptions.h:sArmThrustDescription
+< Straight-arm punches that\n
+< strike the foe 2 to 5 times.
+> Socos diretos que golpeiam o\n
+> alvo de 2 a 5 vezes.
+
+@ gMoveNames[MOVE_CAMOUFLAGE]
+< CAMOUFLAGE
+> CAMUFLAGEM
+
+@ src/data/text/move_descriptions.h:sCamouflageDescription
+< Alters the POKéMON's type\n
+< depending on the location.
+> Muda o tipo do POKéMON de\n
+> acordo com o lugar.
+
+@ gMoveNames[MOVE_TAIL_GLOW]
+< TAIL GLOW
+> CAUDA ACESA
+
+@ src/data/text/move_descriptions.h:sTailGlowDescription
+< Flashes a light that sharply\n
+< raises SP. ATK.
+> Emite uma luz que aumenta\n
+> muito o ataque especial.
+
+@ gMoveNames[MOVE_LUSTER_PURGE]
+< LUSTER PURGE
+> PURGA BRILHO
+
+@ src/data/text/move_descriptions.h:sLusterPurgeDescription
+< Attacks with a burst of\n
+< light. May lower SP. DEF.
+> Explosão de luz. Pode\n
+> reduzir a defesa especial.
+
+@ gMoveNames[MOVE_MIST_BALL]
+< MIST BALL
+> BOLA NÉVOA
+
+@ src/data/text/move_descriptions.h:sMistBallDescription
+< Attacks with a flurry of\n
+< down. May lower SP. ATK.
+> Nuvem de penugem. Pode\n
+> reduzir o ataque especial.
+
+@ gMoveNames[MOVE_FEATHER_DANCE]
+< FEATHERDANCE
+> DANÇA PENAS
+
+@ src/data/text/move_descriptions.h:sFeatherDanceDescription
+< Envelops the foe with down\n
+< to sharply reduce ATTACK.
+> Cobre o alvo de penugem e\n
+> reduz muito o ataque dele.
+
+@ gMoveNames[MOVE_TEETER_DANCE]
+< TEETER DANCE
+> DANÇA TONTA
+
+@ src/data/text/move_descriptions.h:sTeeterDanceDescription
+< Confuses all POKéMON on\n
+< the scene.
+> Confunde todos os POKéMON\n
+> em campo.
+
+@ gMoveNames[MOVE_BLAZE_KICK]
+< BLAZE KICK
+> CHUTE FOGO
+
+@ src/data/text/move_descriptions.h:sBlazeKickDescription
+< A kick with a high critical-\n
+< hit ratio. May cause a burn.
+> Chute com alta chance de\n
+> golpe crítico. Pode queimar.
+
+@ gMoveNames[MOVE_MUD_SPORT]
+< MUD SPORT
+> ESPORTE LAMA
+
+@ src/data/text/move_descriptions.h:sMudSportDescription
+< Covers the user in mud to\n
+< raise electrical resistance.
+> Cobre o usuário de lama para\n
+> resistir à eletricidade.
+
+@ gMoveNames[MOVE_ICE_BALL]
+< ICE BALL
+> BOLA DE GELO
+
+@ src/data/text/move_descriptions.h:sIceBallDescription
+< A 5-turn attack that gains\n
+< power on successive hits.
+> Ataque de 5 turnos que fica\n
+> mais forte a cada acerto.
+
+@ gMoveNames[MOVE_NEEDLE_ARM]
+< NEEDLE ARM
+> BRAÇO AGULHA
+
+@ src/data/text/move_descriptions.h:sNeedleArmDescription
+< Attacks with thorny arms.\n
+< May cause flinching.
+> Ataca com braços espinhosos.\n
+> Pode fazer o alvo recuar.
+
+@ gMoveNames[MOVE_SLACK_OFF]
+< SLACK OFF
+> RELAXAR
+
+@ src/data/text/move_descriptions.h:sSlackOffDescription
+< Slacks off and restores\n
+< half the maximum HP.
+> Relaxa e recupera metade dos\n
+> PS máximos.
+
+@ gMoveNames[MOVE_HYPER_VOICE]
+< HYPER VOICE
+> HIPERVOZ
+
+@ src/data/text/move_descriptions.h:sHyperVoiceDescription
+< A loud attack that uses\n
+< sound waves to injure.
+> Um ataque barulhento que\n
+> fere com ondas sonoras.
+
+@ gMoveNames[MOVE_POISON_FANG]
+< POISON FANG
+> PRESA TÓXICA
+
+@ src/data/text/move_descriptions.h:sPoisonFangDescription
+< A sharp-fanged attack.\n
+< May badly poison the foe.
+> Ataque com presas afiadas.\n
+> Pode envenenar gravemente.
+
+@ gMoveNames[MOVE_CRUSH_CLAW]
+< CRUSH CLAW
+> GARRA BRUTAL
+
+@ src/data/text/move_descriptions.h:sCrushClawDescription
+< Tears at the foe with sharp\n
+< claws. May lower DEFENSE.
+> Rasga com garras afiadas.\n
+> Pode reduzir a defesa.
+
+@ gMoveNames[MOVE_BLAST_BURN]
+< BLAST BURN
+> LABAREDA
+
+@ src/data/text/move_descriptions.h:sBlastBurnDescription
+< Powerful, but leaves the\n
+< user immobile the next turn.
+> Poderoso, mas deixa o usuário\n
+> imóvel no turno seguinte.
+
+@ gMoveNames[MOVE_HYDRO_CANNON]
+< HYDRO CANNON
+> HIDRO CANHÃO
+
+@ src/data/text/move_descriptions.h:sHydroCannonDescription
+< Powerful, but leaves the\n
+< user immobile the next turn.
+> Poderoso, mas deixa o usuário\n
+> imóvel no turno seguinte.
+
+@ gMoveNames[MOVE_METEOR_MASH]
+< METEOR MASH
+> SOCO METEORO
+
+@ src/data/text/move_descriptions.h:sMeteorMashDescription
+< Fires a meteor-like punch.\n
+< May raise ATTACK.
+> Dá um soco como um meteoro.\n
+> Pode aumentar o ataque.
+
+@ gMoveNames[MOVE_ASTONISH]
+< ASTONISH
+> ABISMAR
+
+@ src/data/text/move_descriptions.h:sAstonishDescription
+< An attack that may shock\n
+< the foe into flinching.
+> Um ataque que pode assustar\n
+> o alvo e fazê-lo recuar.
+
+@ gMoveNames[MOVE_WEATHER_BALL]
+< WEATHER BALL
+> BOLA CLIMA
+
+@ src/data/text/move_descriptions.h:sWeatherBallDescription
+< The move's type and power\n
+< change with the weather.
+> O tipo e a força do golpe\n
+> mudam com o clima.
+
+@ gMoveNames[MOVE_AROMATHERAPY]
+< AROMATHERAPY
+> AROMATERAPIA
+
+@ src/data/text/move_descriptions.h:sAromatherapyDescription
+< Heals all status problems\n
+< with a soothing scent.
+> Cura todos os problemas de\n
+> estado com um aroma suave.
+
+@ gMoveNames[MOVE_FAKE_TEARS]
+< FAKE TEARS
+> CHORO FALSO
+
+@ src/data/text/move_descriptions.h:sFakeTearsDescription
+< Feigns crying to sharply\n
+< lower the foe's SP. DEF.
+> Finge chorar. Reduz muito a\n
+> defesa especial do alvo.
+
+@ gMoveNames[MOVE_AIR_CUTTER]
+< AIR CUTTER
+> LÂMINA DE AR
+
+@ src/data/text/move_descriptions.h:sAirCutterDescription
+< Hacks with razorlike wind.\n
+< High critical-hit ratio.
+> Corta com um vento afiado.\n
+> Alta chance de golpe crítico.
+
+@ gMoveNames[MOVE_OVERHEAT]
+< OVERHEAT
+> SUPERAQUECER
+
+@ src/data/text/move_descriptions.h:sOverheatDescription
+< Allows a full-power attack,\n
+< but sharply lowers SP. ATK.
+> Força total, mas reduz muito\n
+> o próprio ataque especial.
+
+@ gMoveNames[MOVE_ODOR_SLEUTH]
+< ODOR SLEUTH
+> FAREJADOR
+
+@ src/data/text/move_descriptions.h:sOdorSleuthDescription
+< Negates the foe's efforts\n
+< to heighten evasiveness.
+> Anula as tentativas do alvo\n
+> de aumentar a evasão.
+
+@ gMoveNames[MOVE_ROCK_TOMB]
+< ROCK TOMB
+> TUMBA ROCHAS
+
+@ src/data/text/move_descriptions.h:sRockTombDescription
+< Stops the foe from moving\n
+< with rocks and cuts SPEED.
+> Prende o alvo com rochas e\n
+> reduz a velocidade dele.
+
+@ gMoveNames[MOVE_SILVER_WIND]
+< SILVER WIND
+> ASA DE PRATA
+
+@ src/data/text/move_descriptions.h:sSilverWindDescription
+< A powdery attack that may\n
+< raise abilities.
+> Um ataque de pó que pode\n
+> aumentar os atributos.
+
+@ gMoveNames[MOVE_METAL_SOUND]
+< METAL SOUND
+> SOM DE METAL
+
+@ src/data/text/move_descriptions.h:sMetalSoundDescription
+< Emits a horrible screech\n
+< that sharply lowers SP. DEF.
+> Um som horrível que reduz\n
+> muito a defesa especial.
+
+@ gMoveNames[MOVE_GRASS_WHISTLE]
+< GRASSWHISTLE
+> APITO FOLHA
+
+@ src/data/text/move_descriptions.h:sGrassWhistleDescription
+< Lulls the foe into sleep\n
+< with a pleasant melody.
+> Faz o alvo dormir com uma\n
+> melodia agradável.
+
+@ gMoveNames[MOVE_TICKLE]
+< TICKLE
+> CÓCEGAS
+
+@ src/data/text/move_descriptions.h:sTickleDescription
+< Makes the foe laugh to\n
+< lower ATTACK and DEFENSE.
+> Faz o alvo rir para reduzir o\n
+> ataque e a defesa.
+
+@ gMoveNames[MOVE_COSMIC_POWER]
+< COSMIC POWER
+> PODER ASTRAL
+
+@ src/data/text/move_descriptions.h:sCosmicPowerDescription
+< Raises DEFENSE and SP. DEF\n
+< with a mystic power.
+> Um poder místico aumenta a\n
+> defesa e a defesa especial.
+
+@ gMoveNames[MOVE_WATER_SPOUT]
+< WATER SPOUT
+> JORRO D'ÁGUA
+
+@ src/data/text/move_descriptions.h:sWaterSpoutDescription
+< Inflicts more damage if the\n
+< user's HP is high.
+> Causa mais dano se o usuário\n
+> tiver muitos PS.
+
+@ gMoveNames[MOVE_SIGNAL_BEAM]
+< SIGNAL BEAM
+> RAIO SINAL
+
+@ src/data/text/move_descriptions.h:sSignalBeamDescription
+< A strange beam attack that\n
+< may confuse the foe.
+> Um raio estranho que pode\n
+> confundir o alvo.
+
+@ gMoveNames[MOVE_SHADOW_PUNCH]
+< SHADOW PUNCH
+> SOCO SOMBRIO
+
+@ src/data/text/move_descriptions.h:sShadowPunchDescription
+< An unavoidable punch that\n
+< is thrown from shadows.
+> Um soco que sai das sombras e\n
+> não pode ser evitado.
+
+@ gMoveNames[MOVE_EXTRASENSORY]
+< EXTRASENSORY
+> EXTRASSENSOR
+
+@ src/data/text/move_descriptions.h:sExtrasensoryDescription
+< Attacks with a peculiar\n
+< power. May cause flinching.
+> Ataca com um poder estranho.\n
+> Pode fazer o alvo recuar.
+
+@ gMoveNames[MOVE_SKY_UPPERCUT]
+< SKY UPPERCUT
+> SOCO DO CÉU
+
+@ src/data/text/move_descriptions.h:sSkyUppercutDescription
+< An uppercut thrown as if\n
+< leaping into the sky.
+> Um soco de baixo para cima,\n
+> como um salto para o céu.
+
+@ gMoveNames[MOVE_SAND_TOMB]
+< SAND TOMB
+> FOSSO AREIA
+
+@ src/data/text/move_descriptions.h:sSandTombDescription
+< Traps and hurts the foe in\n
+< quicksand for 2 to 5 turns.
+> Prende e fere o alvo em areia\n
+> movediça por 2 a 5 turnos.
+
+@ gMoveNames[MOVE_SHEER_COLD]
+< SHEER COLD
+> FRIO EXTREMO
+
+@ src/data/text/move_descriptions.h:sSheerColdDescription
+< A chilling attack that\n
+< causes fainting if it hits.
+> Um ataque gélido que faz o\n
+> alvo desmaiar se acertar.
+
+@ gMoveNames[MOVE_MUDDY_WATER]
+< MUDDY WATER
+> ÁGUA VISCOSA
+
+@ src/data/text/move_descriptions.h:sMuddyWaterDescription
+< Attacks with muddy water.\n
+< May lower accuracy.
+> Ataca com água barrenta.\n
+> Pode reduzir a precisão.
+
+@ gMoveNames[MOVE_BULLET_SEED]
+< BULLET SEED
+> TIRO SEMENTE
+
+@ src/data/text/move_descriptions.h:sBulletSeedDescription
+< Shoots 2 to 5 seeds in a row\n
+< to strike the foe.
+> Atira de 2 a 5 sementes\n
+> seguidas para golpear o alvo.
+
+@ gMoveNames[MOVE_AERIAL_ACE]
+< AERIAL ACE
+> ÁS DOS ARES
+
+@ src/data/text/move_descriptions.h:sAerialAceDescription
+< An extremely speedy and\n
+< unavoidable attack.
+> Um ataque muito veloz que\n
+> não pode ser evitado.
+
+@ gMoveNames[MOVE_ICICLE_SPEAR]
+< ICICLE SPEAR
+> LANÇA GELO
+
+@ src/data/text/move_descriptions.h:sIcicleSpearDescription
+< Attacks the foe by firing\n
+< 2 to 5 icicles in a row.
+> Ataca o alvo disparando de 2\n
+> a 5 pingentes de gelo.
+
+@ gMoveNames[MOVE_IRON_DEFENSE]
+< IRON DEFENSE
+> DEFESA FERRO
+
+@ src/data/text/move_descriptions.h:sIronDefenseDescription
+< Hardens the body's surface\n
+< to sharply raise DEFENSE.
+> Endurece o corpo para\n
+> aumentar muito a defesa.
+
+@ gMoveNames[MOVE_BLOCK]
+< BLOCK
+> BLOQUEAR
+
+@ src/data/text/move_descriptions.h:sBlockDescription
+< Blocks the foe's way to\n
+< prevent escape.
+> Fecha o caminho do alvo para\n
+> impedir a fuga.
+
+@ src/data/text/move_descriptions.h:sHowlDescription
+< Howls to raise the spirit\n
+< and boosts ATTACK.
+> Uiva para se animar e aumenta\n
+> o ataque.
+
+@ gMoveNames[MOVE_DRAGON_CLAW]
+< DRAGON CLAW
+> GARRA DRAGÃO
+
+@ src/data/text/move_descriptions.h:sDragonClawDescription
+< Slashes the foe with sharp\n
+< claws.
+> Corta o alvo com garras\n
+> afiadas.
+
+@ gMoveNames[MOVE_FRENZY_PLANT]
+< FRENZY PLANT
+> PLANTA FÚRIA
+
+@ src/data/text/move_descriptions.h:sFrenzyPlantDescription
+< Powerful, but leaves the\n
+< user immobile the next turn.
+> Poderoso, mas deixa o usuário\n
+> imóvel no turno seguinte.
+
+@ gMoveNames[MOVE_BULK_UP]
+< BULK UP
+> FORÇA BRUTA
+
+@ src/data/text/move_descriptions.h:sBulkUpDescription
+< Bulks up the body to boost\n
+< both ATTACK and DEFENSE.
+> Fortalece o corpo e aumenta\n
+> o ataque e a defesa.
+
+@ gMoveNames[MOVE_BOUNCE]
+< BOUNCE
+> RICOCHETE
+
+@ src/data/text/move_descriptions.h:sBounceDescription
+< Bounces up, then down the\n
+< next turn. May paralyze.
+> Salta e cai no turno\n
+> seguinte. Pode paralisar.
+
+@ gMoveNames[MOVE_MUD_SHOT]
+< MUD SHOT
+> TIRO DE LAMA
+
+@ src/data/text/move_descriptions.h:sMudShotDescription
+< Hurls mud at the foe and\n
+< reduces SPEED.
+> Atira lama no alvo e reduz a\n
+> velocidade dele.
+
+@ gMoveNames[MOVE_POISON_TAIL]
+< POISON TAIL
+> CAUDA TÓXICA
+
+@ src/data/text/move_descriptions.h:sPoisonTailDescription
+< Has a high critical-hit\n
+< ratio. May also poison.
+> Alta chance de golpe crítico.\n
+> Também pode envenenar.
+
+@ gMoveNames[MOVE_COVET]
+< COVET
+> COBIÇA
+
+@ src/data/text/move_descriptions.h:sCovetDescription
+< Cutely begs to obtain an\n
+< item held by the foe.
+> Implora com fofura para\n
+> ganhar o item do alvo.
+
+@ gMoveNames[MOVE_VOLT_TACKLE]
+< VOLT TACKLE
+> ATAQUE VOLT
+
+@ src/data/text/move_descriptions.h:sVoltTackleDescription
+< A life-risking tackle that\n
+< slightly hurts the user.
+> Uma investida arriscada que\n
+> fere um pouco o usuário.
+
+@ gMoveNames[MOVE_MAGICAL_LEAF]
+< MAGICAL LEAF
+> FOLHA MÁGICA
+
+@ src/data/text/move_descriptions.h:sMagicalLeafDescription
+< Attacks with a strange leaf\n
+< that cannot be evaded.
+> Ataca com uma folha estranha\n
+> que não pode ser evitada.
+
+@ gMoveNames[MOVE_WATER_SPORT]
+< WATER SPORT
+> ESPORTE ÁGUA
+
+@ src/data/text/move_descriptions.h:sWaterSportDescription
+< The user becomes soaked to\n
+< raise resistance to fire.
+> Encharca o usuário para\n
+> resistir ao fogo.
+
+@ gMoveNames[MOVE_CALM_MIND]
+< CALM MIND
+> MENTE CALMA
+
+@ src/data/text/move_descriptions.h:sCalmMindDescription
+< Raises SP. ATK and SP. DEF\n
+< by focusing the mind.
+> Foca a mente e aumenta o\n
+> ataque e a defesa especiais.
+
+@ gMoveNames[MOVE_LEAF_BLADE]
+< LEAF BLADE
+> LÂMINA FOLHA
+
+@ src/data/text/move_descriptions.h:sLeafBladeDescription
+< Slashes with a sharp leaf.\n
+< High critical-hit ratio.
+> Corta com uma folha afiada.\n
+> Alta chance de golpe crítico.
+
+@ gMoveNames[MOVE_DRAGON_DANCE]
+< DRAGON DANCE
+> DANÇA DRAGÃO
+
+@ src/data/text/move_descriptions.h:sDragonDanceDescription
+< A mystical dance that ups\n
+< ATTACK and SPEED.
+> Dança mística que aumenta o\n
+> ataque e a velocidade.
+
+@ gMoveNames[MOVE_ROCK_BLAST]
+< ROCK BLAST
+> RAJADA PEDRA
+
+@ src/data/text/move_descriptions.h:sRockBlastDescription
+< Hurls boulders at the foe\n
+< 2 to 5 times in a row.
+> Arremessa pedras no alvo de 2\n
+> a 5 vezes seguidas.
+
+@ gMoveNames[MOVE_SHOCK_WAVE]
+< SHOCK WAVE
+> ONDA CHOQUE
+
+@ src/data/text/move_descriptions.h:sShockWaveDescription
+< A fast and unavoidable\n
+< electric attack.
+> Um ataque elétrico rápido que\n
+> não pode ser evitado.
+
+@ gMoveNames[MOVE_WATER_PULSE]
+< WATER PULSE
+> PULSO D'ÁGUA
+
+@ src/data/text/move_descriptions.h:sWaterPulseDescription
+< Attacks with ultrasonic\n
+< waves. May confuse the foe.
+> Golpeia com ultrassom. Pode\n
+> confundir o alvo.
+
+@ gMoveNames[MOVE_DOOM_DESIRE]
+< DOOM DESIRE
+> DESEJO CRUEL
+
+@ src/data/text/move_descriptions.h:sDoomDesireDescription
+< Summons strong sunlight to\n
+< attack 2 turns later.
+> Invoca uma luz solar forte\n
+> que ataca 2 turnos depois.
+
+@ gMoveNames[MOVE_PSYCHO_BOOST]
+< PSYCHO BOOST
+> PSICOIMPULSO
+
+@ src/data/text/move_descriptions.h:sPsychoBoostDescription
+< Allows a full-power attack,\n
+< but sharply lowers SP. ATK.
+> Força total, mas reduz muito\n
+> o próprio ataque especial.

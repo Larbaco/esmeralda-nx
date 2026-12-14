@@ -31,7 +31,7 @@ DEFAULT_VAR_WIDTHS = {
 # {B_...} placeholders of the battle strings: a move or an item, a mon with
 # "Wild " or "Foe " in front, a trainer.
 BATTLE_VAR_WIDTH = {
-    'NAME_WITH_PREFIX': 90, 'MON': 66, 'BUFF': 78, 'MOVE': 78, 'ITEM': 84, 'ABILITY': 78,
+    'NAME_WITH_PREFIX': 90, 'MON': 66, 'BUFF': 78, 'MOVE': 78, 'ITEM': 72, 'ABILITY': 78,
     'TRAINER': 66, 'CLASS': 90, 'LINK': 48,
 }
 
@@ -178,6 +178,10 @@ def layout(text: str, font: str, cm: Charmap, widths: Widths,
                 pass
             elif name in vw:
                 x += vw[name]
+            elif name in cm.consts and name.endswith('_BUTTON'):
+                # the buttons' icons are glyphs ({B_BUTTON} is not a battle variable)
+                for b in cm.consts[name]:
+                    x += widths.width(cur_font, b)
             elif name.startswith('B_'):
                 x += _battle_var_width(name, vw)
             elif name in cm.consts:
