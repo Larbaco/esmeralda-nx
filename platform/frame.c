@@ -34,6 +34,9 @@ static struct {
     uint32_t frames;
     bool reported_render_error;
     bool skip_picture;
+    bool sync_picture;   /* the host hook reads this frame's pixels (frame_sync_next_picture) */
+    bool drawing;        /* a frame's lines are being drawn (draw_lines_start) */
+    unsigned drawn;      /* the pixels[] they are drawn into */
     bool recording;
     bool check_lines; /* ESMERALDA_PPU_CHECK: deferred lines vs drawn at their moment */
     uint32_t check_failures;
@@ -42,7 +45,7 @@ static struct {
     uint64_t hook_returned_ns; /* 0 before the first frame */
     struct sound_grid grid;
     struct sound_mix_state mix;
-    uint16_t pixels[PPU_VIEW_WIDTH * FRAME_HEIGHT];
+    uint16_t pixels[2][PPU_VIEW_WIDTH * FRAME_HEIGHT];
     uint16_t check_pixels[PPU_VIEW_WIDTH * FRAME_HEIGHT];
     int8_t fifo_a[SOUND_GRID_MAX_SAMPLES_PER_FRAME];
     int8_t fifo_b[SOUND_GRID_MAX_SAMPLES_PER_FRAME];
@@ -56,6 +59,7 @@ int frame_init(frame_host_hook host, bool audio_to_device, const char *audio_dum
     frame.frames = 0;
     frame.audio_frames_queued = 0;
     frame.check_lines = getenv("ESMERALDA_PPU_CHECK") != NULL;
+    frame.sync_picture = true; /* until the host says what it reads */
     if (psg_init(FRAME_AUDIO_RATE_HZ) != PSG_OK) {
         (void)fprintf(stderr, "frame: psg_init failed\n");
         return -1;
@@ -72,8 +76,11 @@ int frame_init(frame_host_hook host, bool audio_to_device, const char *audio_dum
     return 0;
 }
 
+static void draw_lines_finish(void);
+
 void frame_shutdown(void)
 {
+    draw_lines_finish();
     line_workers_shutdown();
     if (frame.check_lines)
         (void)fprintf(stderr, "frame: ESMERALDA_PPU_CHECK: %u frame(s) where a deferred line differed\n",
@@ -157,8 +164,10 @@ static void report_render_error(const char *what, unsigned line, int result)
  * battle transitions), which the capture holds. VRAM, palette RAM and OAM
  * change at V-Blank and in game code; the lines are drawn from a copy of
  * VRAM and palette RAM taken after line 159 (ppu_draw_begin) and the OAM
- * read at line 0, so the workers draw them while V-Blank and the sound mix
- * run on this thread (draw_lines_finish joins them).
+ * read at line 0, so the workers draw them while V-Blank, the sound mix and,
+ * unless the host hook reads the frame's pixels, the next frame run on this
+ * thread: draw_lines_finish joins them before the next frame's lines are
+ * drawn, or before the hook. Two pixel buffers keep the two frames apart.
  * ESMERALDA_PPU_CHECK=1 also draws each line at its moment and reports a
  * frame where the two differ. */
 static void capture_line(uint16_t line)
@@ -173,7 +182,7 @@ static void capture_line(uint16_t line)
 
 static void draw_captured(unsigned line)
 {
-    uint16_t *row = &frame.pixels[(size_t)line * ppu_line_width()];
+    uint16_t *row = &frame.pixels[frame.drawn][(size_t)line * ppu_line_width()];
 
     report_render_error("ppu_draw_captured_line", line, ppu_draw_captured_line((uint16_t)line, row));
     video_line_drawn(line, row, ppu_line_width());
@@ -181,16 +190,24 @@ static void draw_captured(unsigned line)
 
 static void draw_lines_start(void)
 {
+    frame.drawn ^= 1u;
     ppu_draw_begin();
+    video_picture_start();
     line_workers_start(draw_captured, LCD_VISIBLE_LINES);
+    frame.drawing = true;
 }
 
+/* Takes the lines still left and waits for the rest; nothing when no frame
+ * is being drawn. */
 static void draw_lines_finish(void)
 {
+    if (!frame.drawing)
+        return;
     line_workers_finish();
-    ppu_draw_end();
+    frame.drawing = false;
     if (frame.check_lines
-        && memcmp(frame.pixels, frame.check_pixels, sizeof frame.pixels[0] * ppu_line_width() * LCD_VISIBLE_LINES)) {
+        && memcmp(frame.pixels[frame.drawn], frame.check_pixels,
+                  sizeof frame.pixels[0][0] * ppu_line_width() * LCD_VISIBLE_LINES)) {
         if (frame.check_failures++ == 0)
             (void)fprintf(stderr, "frame: ESMERALDA_PPU_CHECK: frame %u differs\n", frame.frames + 1);
     }
@@ -199,6 +216,11 @@ static void draw_lines_finish(void)
 void frame_skip_next_picture(bool skip)
 {
     frame.skip_picture = skip;
+}
+
+void frame_sync_next_picture(bool sync)
+{
+    frame.sync_picture = sync;
 }
 
 static uint64_t now_ns(void)
@@ -230,6 +252,7 @@ void frame_run(void)
     }
     frame.stage_ns[FRAME_STAGE_LINES] = now_ns() - t;
     t += frame.stage_ns[FRAME_STAGE_LINES];
+    draw_lines_finish(); /* the previous frame's, if it is still drawn */
     if (!frame.skip_picture)
         draw_lines_start();
     const uint64_t draw_start_ns = now_ns() - t;
@@ -247,7 +270,9 @@ void frame_run(void)
     mix_sound();
     frame.stage_ns[FRAME_STAGE_MIX] = now_ns() - t;
     t += frame.stage_ns[FRAME_STAGE_MIX];
-    if (!frame.skip_picture)
+    /* The hook reads the pixels, or the jobs ran inside start (no workers):
+     * the frame is drawn before the hook. */
+    if (frame.sync_picture || frame.check_lines || !line_workers_async())
         draw_lines_finish();
     frame.stage_ns[FRAME_STAGE_PPU] = draw_start_ns + (now_ns() - t);
 
@@ -257,7 +282,7 @@ void frame_run(void)
         exit(1);
     }
     if (frame.host != NULL
-        && !frame.host(frame.frames, frame.skip_picture ? NULL : frame.pixels, ppu_line_width()))
+        && !frame.host(frame.frames, frame.skip_picture ? NULL : frame.pixels[frame.drawn], ppu_line_width()))
         frame.host = NULL;
     frame.hook_returned_ns = now_ns();
 }

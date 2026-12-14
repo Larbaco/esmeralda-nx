@@ -133,10 +133,12 @@ frames.csv splits each frame's `work_ms` into stages (`platform/frame.h`,
 `lines_ms` (lines 0-159: their handlers, H-Blank DMA and the line
 captures), `ppu_ms` (the game thread's part of drawing the lines), `vblank_ms`
 (with `m4a_ms`, the m4a mixer, inside it), `mix_ms` (the frame's sound),
-`draw_ms` (the hand-over to the render thread) and `render_ms` (the render
-thread's upload, render and present, not in `work_ms`). `tools/nx-g2-ab.sh`
-runs NROs interleaved on the G2 segment and keeps the runs on an
-unsaturated host with no Ryujinx pause (a frame over 100 ms: Ryujinx
+`draw_ms` (the hand-over to the render thread), `workers_ms` (the line
+workers' CPU time) and `render_ms` (the render thread's upload, render and
+present), the last two not in `work_ms`, and `shown_ms` (a shown frame's
+start to the end of its present). `tools/nx-g2-ab.sh [--args --uncapped]`
+runs NROs interleaved on the G2 segment, gives each run's CPU a frame on
+all threads, and keeps the runs on an unsaturated host with no Ryujinx pause (a frame over 100 ms: Ryujinx
 stopped every guest thread, seen while the host's swap was full).
 `tools/perf-gates.sh` runs the host gates a change must pass.
 
@@ -193,7 +195,55 @@ host's, `tools/check-saves.sh --nro` passes 23/23, and ZR runs at 179.18 fps
 first-gym route and the menus replay (0 frames differ), which before ran
 only on the G2 segment.
 
-The limit now is the PPU: 1.0 ms of the game thread's 1.5 ms, about 3 ms
+## Throughput (G6b)
+
+Uncapped (`tools/nx-g2-ab.sh --args --uncapped`) the segment runs as fast as
+the game thread goes, with the PPU still drawing every frame (`--trace`)
+and one picture shown a display refresh. In one interleaved session, 3 runs
+each:
+
+| | fps | CPU a frame, all threads | game thread | line workers |
+|---|---|---|---|---|
+| 278fe85 | 415.1 (413-431) | 5.77 ms (its code with `workers_ms`, 419 fps) | 2.38 ms | 3.39 ms |
+| 421fbd6 | 886.2 (817-887) | 3.65 ms | 1.13 ms | 2.02 ms |
+
+2.13x by the medians (the final run at 817 fps had the host 46% busy). The
+render thread adds 0.50 ms a frame of wall time on core 2 (one present in
+about 15 frames, slowed by sharing the core with a worker). What gave it,
+after 13de4f8's 1.56x:
+
+- **Frames pipelined.** The PPU keeps two frames of what the lines read
+  (captured lines, the OAM table, the view, the VRAM and palette copy):
+  frame N is drawn by the workers while the game thread runs V-Blank and
+  frame N+1, which finishes N's lines, helping, before starting its own. A
+  hook that reads the pixels (a screenshot, a replay) waits for them
+  first. The workers convert a line for the texture only when the host
+  will show it, and the render thread waits for a picture's last row.
+  655/680 to 737/770 fps.
+- **Per-line overheads:** OBJs listed by pointer, no colour clear on lines
+  without OBJ dots, whole tile rows decoded inline: 737/756 to 775/782 fps.
+- **BG lines with no visible dot left out** of the composition: 757/792/721
+  to 889/896/880 fps; the workers' CPU 2.37 to 2.01 ms a frame. Which BGs
+  those lines are was not measured.
+
+Dropped: the tile row's nibbles with 128-bit vectors. Fewer aarch64
+instructions than GCC's 256-bit vector built on the stack, but 3 runs each
+in Ryujinx gave 783/789/778 to 749/745/753 fps.
+
+At 1x the same code moves the PPU off the game thread: work_ms handheld
+mean 3.224 to 0.708 ms, p50 2.958 to 0.478 ms (docked 3.323 to 0.585,
+3.035 to 0.473), so work_ms no longer measures the frame's cost. The CPU a
+frame on all threads does: 6.67 ms (278fe85's code, timed) to 4.63 ms
+handheld, 4.37 ms docked. A frame is shown 2.35-2.42 ms after its start
+(p50; p99 6.0-13.6 ms), inside its 16.74 ms slot, against about 2.14 ms
+(p99 5.5) at 13de4f8 (`docs/evidence/g6/g6b-latency.txt`). G2 still
+passes: 59.647-59.727 fps, p99 16.746-16.773 ms.
+
+On 421fbd6 G1 (`run-nx.sh`: 390 lines, 12 screenshots, 141 s of guest wall
+time), the 10 G2 screenshots, G4 (`check-saves.sh --nro` 23/23) and G5
+(179.18 fps, 3.00x) hold.
+
+The limit at 13de4f8 was the PPU: 1.0 ms of the game thread's 1.5 ms, about 3 ms
 of CPU a frame over three cores (BGs about half of it, OBJs, the top
 pass and blends the rest, in a profiled run). Game code, the lines and the
 frame log are 0.2 ms the PPU cannot overlap.

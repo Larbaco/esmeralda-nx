@@ -40,7 +40,9 @@
  * and ppu_draw_captured_line draws it later from that copy. Drawing reads
  * only the copy, the frame's view, VRAM and palette RAM (the copy that
  * ppu_draw_begin takes) and the OAM table read at line 0, and writes only
- * its output line, so lines can be drawn on several threads at once.
+ * its output line, so lines can be drawn on several threads at once. All
+ * of that is kept for two frames, so one frame can be drawn while the next
+ * one's lines are captured.
  *
  * State: the module's only state is `ppu` below (whether it is initialised,
  * the two reference points, the captured lines, and the wide view). Every
@@ -103,31 +105,33 @@ static struct {
     uint16_t maps[2][PPU_BG_COUNT][PPU_WIDE_MAP_ROWS * PPU_WIDE_MAP_COLUMNS];
     unsigned shown_set;   /* the set ppu_wide_show wrote last */
     unsigned latched_set; /* the set the frame's view reads */
-    struct ppu_view frame_view;         /* this frame's, latched at line 0 */
-    struct captured_line {
-        struct ppu_regs regs;
-        struct ppu_affine_reference reference[PPU_AFFINE_BG_COUNT];
-    } lines[PPU_SCREEN_HEIGHT];
-    struct ppu_obj_table objs; /* OAM at this frame's line 0, for the deferred lines */
+    struct ppu_view frame_view;         /* this frame's, latched at line 0, live memory */
+    /* What the deferred lines read, twice: lines are captured into
+     * frames[capture] while frames[capture ^ 1] may still be drawn. */
+    struct ppu_frame {
+        struct captured_line {
+            struct ppu_regs regs;
+            struct ppu_affine_reference reference[PPU_AFFINE_BG_COUNT];
+        } lines[PPU_SCREEN_HEIGHT];
+        struct ppu_obj_table objs; /* OAM at the frame's line 0 */
+        struct ppu_view view;      /* the frame's view, reading vram and pltt */
+        unsigned char vram[GBA_VRAM_SIZE];
+        unsigned char pltt[GBA_PALETTE_RAM_SIZE];
+    } frames[2];
+    unsigned capture; /* the frame lines are captured into */
+    unsigned draw;    /* the frame ppu_draw_captured_line draws */
 } ppu;
-
-const unsigned char *ppu_vram = gPlatformVram;
-const unsigned char *ppu_pltt = gPlatformPltt;
-static unsigned char vram_copy[GBA_VRAM_SIZE];
-static unsigned char pltt_copy[GBA_PALETTE_RAM_SIZE];
 
 void ppu_draw_begin(void)
 {
-    memcpy(vram_copy, gPlatformVram, sizeof vram_copy);
-    memcpy(pltt_copy, gPlatformPltt, sizeof pltt_copy);
-    ppu_vram = vram_copy;
-    ppu_pltt = pltt_copy;
-}
-
-void ppu_draw_end(void)
-{
-    ppu_vram = gPlatformVram;
-    ppu_pltt = gPlatformPltt;
+    struct ppu_frame *f = &ppu.frames[ppu.capture];
+    memcpy(f->vram, gPlatformVram, sizeof f->vram);
+    memcpy(f->pltt, gPlatformPltt, sizeof f->pltt);
+    f->view = ppu.frame_view;
+    f->view.vram = f->vram;
+    f->view.pltt = f->pltt;
+    ppu.draw = ppu.capture;
+    ppu.capture ^= 1u;
 }
 
 /* ---- the registers ---- */
@@ -187,18 +191,19 @@ static bool bg_in_mode(unsigned bg, enum bg_mode mode)
     return mode == MODE_0 || bg < MODE_1_BG_COUNT;
 }
 
-static void draw_bg(const struct captured_line *state, const struct ppu_view *view, enum bg_mode mode, unsigned bg,
+/* False when every dot of the BG's line is transparent. */
+static bool draw_bg(const struct captured_line *state, const struct ppu_view *view, enum bg_mode mode, unsigned bg,
                     uint16_t line, uint16_t dots[PPU_LINE_MAX])
 {
     const struct ppu_regs *regs = &state->regs;
     if (mode == MODE_1 && bg >= PPU_AFFINE_BG_FIRST)
-        ppu_bg_render_affine(regs, view, bg, &state->reference[bg - PPU_AFFINE_BG_FIRST], line, dots);
-    else
-        ppu_bg_render_text(regs, view, bg, line, dots);
+        return ppu_bg_render_affine(regs, view, bg, &state->reference[bg - PPU_AFFINE_BG_FIRST], line, dots);
+    return ppu_bg_render_text(regs, view, bg, line, dots);
 }
 
 /* Draws the enabled BGs and lists them front to back: by priority, then by
- * BG number (the insertion keeps equal priorities in BG order). */
+ * BG number (the insertion keeps equal priorities in BG order). A BG line
+ * with no visible dot is left out: it covers nothing in any composition. */
 static void draw_bgs(const struct captured_line *state, const struct ppu_view *view, enum bg_mode mode,
                      uint16_t line, struct line_layers *layers)
 {
@@ -207,7 +212,8 @@ static void draw_bgs(const struct captured_line *state, const struct ppu_view *v
     for (unsigned bg = 0; bg < PPU_BG_COUNT; bg++) {
         if (!(regs->dispcnt & (PPU_DISPCNT_BG0_ON << bg)) || !bg_in_mode(bg, mode))
             continue;
-        draw_bg(state, view, mode, bg, line, layers->bg_dots[bg]);
+        if (!draw_bg(state, view, mode, bg, line, layers->bg_dots[bg]))
+            continue;
         const unsigned priority = regs->bgcnt[bg] & PPU_PRIORITY_MASK;
         layers->bg_priority[bg] = priority;
         unsigned slot = layers->bg_count++;
@@ -384,7 +390,7 @@ static int draw_line(const struct captured_line *state, const struct ppu_view *v
     else
         ppu_obj_clear_line(&layers.obj);
     ppu_window_render_line(regs, view, line, &layers.obj, layers.window);
-    const uint16_t backdrop = ppu_palette_colour(ppu_pltt, PPU_BACKDROP_COLOUR_INDEX);
+    const uint16_t backdrop = ppu_palette_colour(view->pltt, PPU_BACKDROP_COLOUR_INDEX);
     /* ppu_blend_pixel returns the top colour where the window turns effects
      * off, and everywhere when BLDCNT can change nothing. */
     const bool line_blends = (regs->bldcnt & (BLDCNT_EFFECT_BITS | BLDCNT_SECOND_TARGET_BITS)) != 0;
@@ -415,6 +421,8 @@ static const struct ppu_view gba_view = {
     .x0 = 0,
     .count = PPU_SCREEN_WIDTH,
     .obj_x_first_negative = PPU_OBJ_X_FIRST_NEGATIVE,
+    .vram = gPlatformVram,
+    .pltt = gPlatformPltt,
 };
 
 /* The view of the frame line 0 starts: wide if the game's wide maps are
@@ -445,10 +453,9 @@ static struct ppu_view frame_view(const struct ppu_regs *regs)
 
 /* A line of the frame's view, into out[ppu_line_width()]: a narrow view
  * between the pillarbox bars when the line is wider. */
-static int render_view_line(const struct captured_line *state, uint16_t line, const struct ppu_obj_table *objs,
-                            uint16_t *out)
+static int render_view_line(const struct captured_line *state, const struct ppu_view *view, uint16_t line,
+                            const struct ppu_obj_table *objs, uint16_t *out)
 {
-    const struct ppu_view *view = &ppu.frame_view;
     const unsigned width = ppu_line_width();
     if (view->count == width)
         return draw_line(state, view, line, objs, out);
@@ -488,7 +495,7 @@ int ppu_capture_line(uint16_t line)
         return PPU_ERR_NOT_INITIALIZED;
     if (line >= PPU_SCREEN_HEIGHT)
         return PPU_ERR_BAD_LINE;
-    struct captured_line *state = &ppu.lines[line];
+    struct captured_line *state = &ppu.frames[ppu.capture].lines[line];
     read_regs(&state->regs);
     for (unsigned i = 0; i < PPU_AFFINE_BG_COUNT; i++) {
         ppu_affine_reference_pick_up_writes(&ppu.reference[i], &state->regs.affine[i]);
@@ -499,7 +506,7 @@ int ppu_capture_line(uint16_t line)
     }
     if (line == 0) {
         ppu.frame_view = frame_view(&state->regs);
-        ppu_obj_table_read(&ppu.frame_view, &ppu.objs);
+        ppu_obj_table_read(&ppu.frame_view, &ppu.frames[ppu.capture].objs);
     }
     return PPU_OK;
 }
@@ -512,7 +519,8 @@ int ppu_draw_captured_line(uint16_t line, uint16_t *out)
         return PPU_ERR_NULL_OUTPUT;
     if (line >= PPU_SCREEN_HEIGHT)
         return PPU_ERR_BAD_LINE;
-    return render_view_line(&ppu.lines[line], line, &ppu.objs, out);
+    const struct ppu_frame *f = &ppu.frames[ppu.draw];
+    return render_view_line(&f->lines[line], &f->view, line, &f->objs, out);
 }
 
 /* Reads OAM at the line's moment, not the frame's table: what
@@ -522,7 +530,8 @@ int ppu_render_line(uint16_t line, uint16_t *out)
     if (out == NULL && ppu.initialized && line < PPU_SCREEN_HEIGHT)
         return PPU_ERR_NULL_OUTPUT; /* nothing captured, as before */
     const int status = ppu_capture_line(line);
-    return status != PPU_OK ? status : render_view_line(&ppu.lines[line], line, NULL, out);
+    return status != PPU_OK ? status
+                            : render_view_line(&ppu.frames[ppu.capture].lines[line], &ppu.frame_view, line, NULL, out);
 }
 
 void ppu_set_widescreen(bool on)

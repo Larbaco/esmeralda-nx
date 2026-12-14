@@ -14,6 +14,16 @@ void line_workers_finish(void)
 {
 }
 
+bool line_workers_async(void)
+{
+    return false;
+}
+
+uint64_t line_workers_busy_ns(void)
+{
+    return 0;
+}
+
 void line_workers_shutdown(void)
 {
 }

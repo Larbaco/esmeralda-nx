@@ -8,7 +8,6 @@
  */
 #include "nx_game.h"
 
-#include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -17,6 +16,7 @@
 
 #include "frame.h"
 #include "input.h"
+#include "line_workers.h"
 #include "nx_host.h"
 #include "ppu.h"
 #include "video.h"
@@ -70,13 +70,27 @@ void __wrap_SoundMain(void)
     s_sound_main_ns = armTicksToNs(armGetSystemTick() - t);
 }
 
-/* Rows of the next picture converted by the line workers. */
-static atomic_uint s_rows_converted;
+/* The picture being drawn: converted for the texture as its lines are
+ * drawn when the host will show it (at 1x always; fast-forward and
+ * uncapped show one picture a display refresh), else not converted.
+ * s_drawn_* belong to the picture being drawn (the workers read them until
+ * its lines are done, past its video_present); s_present_* to the one the
+ * next video_present shows. */
+static bool s_drawn_converted, s_present_converted;
+static int s_drawn_buffer;
+
+void video_picture_start(void)
+{
+    s_drawn_converted = nx_host_picture_wanted();
+    if (s_drawn_converted)
+        s_drawn_buffer = nx_host_picture_begin(FRAME_HEIGHT);
+    s_present_converted = s_drawn_converted;
+}
 
 void video_line_drawn(unsigned line, const uint16_t *row, unsigned width)
 {
-    nx_host_convert_row((int)line, row, (int)width);
-    atomic_fetch_add_explicit(&s_rows_converted, 1, memory_order_relaxed);
+    if (s_drawn_converted)
+        nx_host_convert_row(s_drawn_buffer, (int)line, row, (int)width);
 }
 
 bool video_present(const uint16_t *pixels, uint16_t *held)
@@ -84,14 +98,16 @@ bool video_present(const uint16_t *pixels, uint16_t *held)
     const uint64_t *stage = frame_stage_ns();
     const uint64_t ns[NX_HOST_STAGES] = {
         stage[FRAME_STAGE_GAME], stage[FRAME_STAGE_LINES], stage[FRAME_STAGE_PPU],
-        stage[FRAME_STAGE_VBLANK], s_sound_main_ns, stage[FRAME_STAGE_MIX],
+        stage[FRAME_STAGE_VBLANK], s_sound_main_ns, stage[FRAME_STAGE_MIX], line_workers_busy_ns(),
     };
 
     nx_host_set_stages(ns);
-    if (pixels != NULL && atomic_exchange(&s_rows_converted, 0) == FRAME_HEIGHT)
-        nx_host_present_converted((int)s_width, FRAME_HEIGHT);
+    /* The pixels may still be being drawn: only the converted rows are read. */
+    if (pixels != NULL && s_present_converted)
+        nx_host_present_picture(s_drawn_buffer, (int)s_width, FRAME_HEIGHT);
     else
-        nx_host_present(pixels, (int)s_width, FRAME_HEIGHT);
+        nx_host_present(NULL, (int)s_width, FRAME_HEIGHT);
+    s_present_converted = false;
     frame_skip_next_picture(!nx_host_picture_wanted());
     *held = nx_host_poll_input().keys;
     return !nx_host_should_quit();

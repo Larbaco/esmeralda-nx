@@ -1,4 +1,4 @@
-# G4 on 13de4f8: tools/check-saves.sh --nro (RYU_ROOT=/tmp/esmeralda-ryu-perf)
+# G4 on 421fbd6: tools/check-saves.sh --nro (RYU_ROOT=/tmp/esmeralda-ryu-perf)
 == a. real saves continue natively as in mGBA
 PASS a teros: CONTINUE box identical to mGBA (0 px differ)
 PASS a teros: same map and spot as mGBA

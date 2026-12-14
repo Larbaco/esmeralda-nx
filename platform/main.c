@@ -391,10 +391,11 @@ static uint16_t scripted_keys(uint32_t frame)
  * other frames run without the PPU drawing (frame_skip_next_picture). */
 static uint32_t pictures_drawn;
 
-static bool picture_wanted(uint32_t next)
+/* The pictures the host hook reads itself: all of picture_wanted's but the
+ * trace's, which reads only the frame's width. Their lines are drawn before
+ * the hook (frame_sync_next_picture). */
+static bool picture_read(uint32_t next)
 {
-    if (options.trace_path != NULL)
-        return true;
     for (unsigned i = 0; i < options.shot_count; i++) {
         if (options.shots[i].frame == next)
             return true;
@@ -402,6 +403,11 @@ static bool picture_wanted(uint32_t next)
     if (options.screenshot_path != NULL && next >= options.frames)
         return true;
     return options.replay_path != NULL && replay_picture_wanted();
+}
+
+static bool picture_wanted(uint32_t next)
+{
+    return options.trace_path != NULL || picture_read(next);
 }
 
 static void stop(int status)
@@ -454,6 +460,8 @@ static bool host_frame(uint32_t frame, const uint16_t *pixels, unsigned width)
     /* A window's host may skip pictures too (fast-forward); one that is read
      * is drawn. */
     bool wanted = picture_wanted(frame + 1);
+    /* A replay may also write a failing frame's picture. */
+    frame_sync_next_picture(picture_read(frame + 1) || options.replay_path != NULL);
     if (options.headless || wanted)
         frame_skip_next_picture(!wanted);
     if (flash_flush() != 0)

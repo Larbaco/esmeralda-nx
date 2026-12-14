@@ -169,6 +169,10 @@ struct ppu_view {
     const uint16_t *wide_map[PPU_BG_COUNT]; /* a text BG's margin map, or NULL: transparent there */
     uint16_t wide_hofs_bias;
     bool wide_debug;                     /* undrawn wide cells are PPU_WIDE_DEBUG_COLOUR */
+    /* The VRAM and palette RAM drawn from: the live memory, or a frame's
+     * copy (ppu_draw_begin). The readers below take them as arguments, so a
+     * drawing loop holds them in registers. */
+    const unsigned char *vram, *pltt;
 };
 
 /* x mod m for a positive m, in [0, m) also for negative x (C's % truncates). */
@@ -199,13 +203,6 @@ static inline uint16_t ppu_read_halfword_in(const unsigned char *region, uint32_
     memcpy(&value, region + offset, sizeof value);
     return value;
 }
-
-/* The VRAM and palette RAM the PPU reads: the live memory, or between
- * ppu_draw_begin and ppu_draw_end the copy ppu_draw_begin took (ppu.c).
- * The readers below take them as arguments, so a drawing loop holds them
- * in registers instead of reloading the globals after every store. */
-extern const unsigned char *ppu_vram;
-extern const unsigned char *ppu_pltt;
 
 /* A byte of BG map or tile data. GBATEK does not say what a BG fetch beyond
  * the 64 KiB BG area returns (a large tile number with character base 3 can
@@ -324,13 +321,13 @@ void ppu_affine_reference_step(struct ppu_affine_reference *ref, const struct pp
 
 /* Draws text BG bg (0-3) for line into out: a colour per dot of the view,
  * or PPU_TRANSPARENT. A dot outside the GBA screen reads the BG's wide map,
- * or is transparent without one. */
-void ppu_bg_render_text(const struct ppu_regs *regs, const struct ppu_view *view, unsigned bg, uint16_t line,
+ * or is transparent without one. False only when every dot is transparent. */
+bool ppu_bg_render_text(const struct ppu_regs *regs, const struct ppu_view *view, unsigned bg, uint16_t line,
                         uint16_t out[PPU_LINE_MAX]);
 
 /* Draws rotation/scaling BG bg (2 or 3) for line from its internal reference
  * point into out, as ppu_bg_render_text; transparent outside the GBA screen. */
-void ppu_bg_render_affine(const struct ppu_regs *regs, const struct ppu_view *view, unsigned bg,
+bool ppu_bg_render_affine(const struct ppu_regs *regs, const struct ppu_view *view, unsigned bg,
                           const struct ppu_affine_reference *ref, uint16_t line, uint16_t out[PPU_LINE_MAX]);
 
 /* ---- ppu_obj.c ---- */
@@ -342,7 +339,8 @@ struct ppu_obj_line {
     uint8_t priority[PPU_LINE_MAX]; /* the drawn OBJ's priority relative to BG, 0-3; set where colour is */
     bool semi_transparent[PPU_LINE_MAX]; /* set where colour is */
     bool in_obj_window[PPU_LINE_MAX]; /* an OBJ window OBJ has a non-zero dot here */
-    uint8_t priorities; /* bit p: some dot holds an OBJ of priority p */
+    uint8_t priorities; /* bit p: some dot may hold an OBJ of priority p; with none set,
+                         * colour is not filled in */
 };
 
 /* One displayed OBJ as OAM gives it. */

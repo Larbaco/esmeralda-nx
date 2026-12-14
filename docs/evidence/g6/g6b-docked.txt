@@ -1,0 +1,6 @@
+base-docked-1          trace: same | 59.727 fps | p99 16.748 | work mean 3.336 p50 3.043 | draw 0.977 | host 34% busy, 0.0 s at >=95%, mem pressure 0.7%, 0 pauses | PASS
+final-docked-1         trace: same | 59.727 fps | p99 16.750 | work mean 0.591 p50 0.474 | game 0.086 lines 0.045 ppu 0.046 vblank 0.094 m4a 0.049 mix 0.234 draw 0.013 workers 3.011 render 0.799 | cpu/frame 4.401 | host 32% busy, 0.0 s at >=95%, mem pressure 0.2%, 0 pauses | PASS
+base-docked-2          trace: same | 59.727 fps | p99 16.748 | work mean 3.310 p50 3.028 | draw 0.975 | host 33% busy, 0.0 s at >=95%, mem pressure 0.2%, 0 pauses | PASS
+final-docked-2         trace: same | 59.727 fps | p99 16.746 | work mean 0.580 p50 0.473 | game 0.087 lines 0.044 ppu 0.044 vblank 0.092 m4a 0.048 mix 0.233 draw 0.008 workers 2.969 render 0.792 | cpu/frame 4.340 | host 31% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+base docked: 2 clean of 2 runs, median work mean 3.323 ms, p50 3.035 ms, 59.7 fps
+final docked: 2 clean of 2 runs, median work mean 0.585 ms, p50 0.473 ms, 59.7 fps, cpu/frame 4.370 ms

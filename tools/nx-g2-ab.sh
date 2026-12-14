@@ -4,8 +4,10 @@
 # run appended to OUT/runs.txt, then the medians of the clean runs: a host
 # under 5 s at >= 95% busy, and no frame over 100 ms (a Ryujinx pause).
 #
-# usage: tools/nx-g2-ab.sh [--docked] [--rounds N] [--out DIR] NAME=NRO [NAME=NRO...]
+# usage: tools/nx-g2-ab.sh [--docked] [--rounds N] [--out DIR] [--args OPTS] NAME=NRO [NAME=NRO...]
 #   --rounds  default 2
+#   --args    more options for every run (tools/nx-g2.sh --args), e.g. --uncapped:
+#             then fps is the segment's frames over its time (throughput)
 #   --out     default ~/.cache/esmeralda-nx/ryu-evidence/ab
 #   RYU_ROOT, G2_SAVE as for tools/nx-g2.sh
 set -uo pipefail
@@ -13,16 +15,18 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 mode=handheld
 docked=()
 rounds=2
+extra=""
 out="$HOME/.cache/esmeralda-nx/ryu-evidence/ab"
 while [[ $# -gt 0 && "$1" == --* ]]; do
   case "$1" in
     --docked) mode=docked; docked=(--docked); shift ;;
     --rounds) rounds="$2"; shift 2 ;;
     --out) out="$2"; shift 2 ;;
+    --args) extra="$2"; shift 2 ;;
     *) echo "unknown option $1" >&2; exit 2 ;;
   esac
 done
-[[ $# -ge 1 ]] || { sed -n '2,11p' "$0" >&2; exit 2; }
+[[ $# -ge 1 ]] || { sed -n '2,13p' "$0" >&2; exit 2; }
 mkdir -p "$out"
 runs="$out/runs.txt"
 
@@ -36,12 +40,15 @@ def grab(pat, default="?"):
     m = re.search(pat, text)
     return m.group(1) if m else default
 rows = list(csv.DictReader(open(seg)))
+if not rows:
+    print(f"{name:<22} no segment frames (the run ended early: crash, hang or time limit) | 0 pauses | FAIL")
+    sys.exit(0)
 work = [float(r["work_ms"]) for r in rows]
 stages = ""
 if rows and "mix_ms" in rows[0]:
     stages = " | " + " ".join(f"{c[:-3]} {st.mean(float(r[c]) for r in rows):.3f}"
                              for c in ["game_ms", "lines_ms", "ppu_ms", "vblank_ms", "m4a_ms", "mix_ms", "draw_ms",
-                                       "render_ms"] if c in rows[0])
+                                       "workers_ms", "render_ms"] if c in rows[0])
 else:
     stages = f" | draw {st.mean(float(r['draw_ms']) for r in rows):.3f}"
 hot = float(grab(r"busy, ([0-9.]+) s at >=95%", "999"))
@@ -51,8 +58,18 @@ mem = grab(r"memory pressure full avg10 max ([0-9.]+)%", "?")
 pauses = sum(float(r["dt_ms"]) > 100 for r in rows)
 trace = grab(r"trace: (\S+)")
 verdict = "PASS" if re.search(r"^PASS$", text, re.M) else "FAIL"
-print(f"{name:<22} trace: {trace} | {grab(r'1x: .* ([0-9.]+) fps')} fps | p99 {grab(r'dt ms .*p99 ([0-9.]+)')}"
-      f" | work mean {st.mean(work):.3f} p50 {st.median(work):.3f}{stages}"
+dts = sorted(float(r["dt_ms"]) for r in rows)
+fps = len(dts) * 1000 / sum(dts)
+if rows and rows[0]["ff_mult"] == "0":
+    verdict = "uncapped"
+# CPU a frame on every thread: the game thread's work, the line workers', and
+# the render thread's (render_ms is logged once per drawn frame, so its mean
+# over all frames is its share of each).
+cpu = st.mean(work) + sum(st.mean(float(r[c]) for r in rows) for c in ("workers_ms", "render_ms") if c in rows[0])
+cpu_text = f" | cpu/frame {cpu:.3f}" if rows and "workers_ms" in rows[0] else ""
+p99 = grab(r"dt ms .*p99 ([0-9.]+)") if verdict != "uncapped" else f"{dts[int(0.99 * (len(dts) - 1))]:.3f}"
+print(f"{name:<22} trace: {trace} | {fps:.3f} fps | p99 {p99}"
+      f" | work mean {st.mean(work):.3f} p50 {st.median(work):.3f}{stages}{cpu_text}"
       f" | host {grab(r'host cpu: mean ([0-9]+%) busy')} busy, {hot:.1f} s at >=95%, mem pressure {mem}%,"
       f" {pauses} pauses"
       f" | {verdict}")
@@ -65,7 +82,7 @@ for ((r = 1; r <= rounds; r++)); do
     nro=${spec#*=}
     label="$name-$mode-$r"
     dir="$out/$label"
-    "$ROOT/tools/nx-g2.sh" "${docked[@]}" --nro "$nro" --out "$dir" "$label" > /dev/null 2>&1
+    "$ROOT/tools/nx-g2.sh" "${docked[@]}" --nro "$nro" --out "$dir" --args "$extra" "$label" > /dev/null 2>&1
     line "$label" "$dir" | tee -a "$runs"
   done
 done
@@ -85,5 +102,8 @@ for spec in specs:
         continue
     mean = st.median(float(re.search(r"work mean ([0-9.]+)", l).group(1)) for l in clean)
     p50 = st.median(float(re.search(r"p50 ([0-9.]+)", l).group(1)) for l in clean)
-    print(f"{name} {mode}: {len(clean)} clean of {len(mine)} runs, median work mean {mean:.3f} ms, p50 {p50:.3f} ms")
+    fps = st.median(float(re.search(r"\| ([0-9.]+) fps", l).group(1)) for l in clean)
+    cpu = [float(m.group(1)) for l in clean for m in [re.search(r"cpu/frame ([0-9.]+)", l)] if m]
+    print(f"{name} {mode}: {len(clean)} clean of {len(mine)} runs, median work mean {mean:.3f} ms, p50 {p50:.3f} ms,"
+          f" {fps:.1f} fps" + (f", cpu/frame {st.median(cpu):.3f} ms" if cpu else ""))
 EOF

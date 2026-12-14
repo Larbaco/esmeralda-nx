@@ -144,21 +144,21 @@ static uint16_t dot_8bpp(const unsigned char *vram, const unsigned char *pltt, u
 /* ---- text backgrounds ---- */
 
 struct text_layout {
-    const unsigned char *vram, *pltt; /* ppu_vram, ppu_pltt */
+    const unsigned char *vram, *pltt; /* the view's */
     uint32_t chars, screens;
     uint32_t width_mask, height_mask; /* map size in dots, minus 1 */
     uint32_t blocks_across;           /* screen blocks per row of the map: 1 or 2 */
     bool eight_bpp;
 };
 
-static struct text_layout text_layout(uint16_t bgcnt)
+static struct text_layout text_layout(const struct ppu_view *view, uint16_t bgcnt)
 {
     const uint32_t size = size_field(bgcnt);
     const uint32_t width = (size & TEXT_SIZE_WIDE) ? TWO_SCREEN_BLOCKS_DOTS : SCREEN_BLOCK_DOTS;
     const uint32_t height = (size & TEXT_SIZE_TALL) ? TWO_SCREEN_BLOCKS_DOTS : SCREEN_BLOCK_DOTS;
     return (struct text_layout){
-        .vram = ppu_vram,
-        .pltt = ppu_pltt,
+        .vram = view->vram,
+        .pltt = view->pltt,
         .chars = char_base(bgcnt),
         .screens = screen_base(bgcnt),
         .width_mask = width - 1,
@@ -222,8 +222,9 @@ static uint16_t wide_dot(const struct text_layout *bg, const struct ppu_view *vi
 typedef uint16_t u16x8 __attribute__((vector_size(16)));
 typedef uint32_t u32x8 __attribute__((vector_size(32)));
 
-static void tile_row_4bpp(const unsigned char *pltt, uint32_t dots, uint32_t bank, bool hflip,
-                          uint16_t out[PPU_TILE_SIZE])
+static inline __attribute__((always_inline)) void tile_row_4bpp(const unsigned char *pltt, uint32_t dots,
+                                                                 uint32_t bank, bool hflip,
+                                                                 uint16_t out[PPU_TILE_SIZE])
 {
     static const u32x8 shifts = {0, 4, 8, 12, 16, 20, 24, 28};
     static const u32x8 mirrored = {28, 24, 20, 16, 12, 8, 4, 0};
@@ -241,7 +242,7 @@ static void tile_row_4bpp(const unsigned char *pltt, uint32_t dots, uint32_t ban
 /* Dots first..first+count-1 (count <= 8 - first) of the row of map entry
  * `entry` that map line my shows, into out: entry_dot for each, with the
  * tile row read once. */
-static void entry_row(const struct text_layout *bg, uint16_t entry, uint32_t my, uint32_t first, uint32_t count,
+static bool entry_row(const struct text_layout *bg, uint16_t entry, uint32_t my, uint32_t first, uint32_t count,
                       uint16_t *out)
 {
     const uint32_t tile = entry & MAP_TILE_MASK;
@@ -251,11 +252,13 @@ static void entry_row(const struct text_layout *bg, uint16_t entry, uint32_t my,
     const uint32_t flip = (entry & MAP_HFLIP) ? TILE_LAST_DOT : 0;
     if (bg->eight_bpp) {
         const uint32_t base = bg->chars + tile * PPU_TILE_BYTES_8BPP + row * PPU_TILE_ROW_BYTES_8BPP;
+        uint32_t any = 0;
         for (uint32_t k = 0; k < count; k++) {
             const uint8_t index = ppu_bg_vram_byte(bg->vram, base + ((first + k) ^ flip));
             out[k] = index == 0 ? PPU_TRANSPARENT : ppu_palette_colour(bg->pltt, index);
+            any |= index;
         }
-        return;
+        return any != 0;
     }
     const uint32_t base = bg->chars + tile * PPU_TILE_BYTES_4BPP + row * PPU_TILE_ROW_BYTES_4BPP;
     /* The row's eight 4-bit dots, dot c in bits 4c-4c+3: four bytes from a
@@ -269,25 +272,51 @@ static void entry_row(const struct text_layout *bg, uint16_t entry, uint32_t my,
     if (dots == 0) {
         for (uint32_t k = 0; k < count; k++)
             out[k] = PPU_TRANSPARENT;
-        return;
+        return false;
     }
     if (first == 0 && count == PPU_TILE_SIZE) {
         tile_row_4bpp(bg->pltt, dots, (uint32_t)(entry >> MAP_PALETTE_SHIFT), flip != 0, out);
-        return;
+        return true;
     }
     const uint32_t palette = (uint32_t)(entry >> MAP_PALETTE_SHIFT) * PPU_PALETTE_BANK_COLOURS;
     for (uint32_t k = 0; k < count; k++) {
         const uint32_t index = (dots >> (PPU_NIBBLE_BITS * ((first + k) ^ flip))) & PPU_NIBBLE_MASK;
         out[k] = index == 0 ? PPU_TRANSPARENT : ppu_palette_colour(bg->pltt, palette + index);
     }
+    return true; /* some of the row's dots may show */
+}
+
+/* entry_row for a whole row of a 4bpp tile (first 0, count 8), inlined in
+ * the runs below: most of a line's tiles are whole. */
+static inline __attribute__((always_inline)) bool whole_row_4bpp(const struct text_layout *bg, uint16_t entry,
+                                                                  uint32_t my, uint16_t out[PPU_TILE_SIZE])
+{
+    uint32_t row = my % PPU_TILE_SIZE;
+    if (entry & MAP_VFLIP)
+        row = TILE_LAST_DOT - row;
+    const uint32_t base = bg->chars + (entry & MAP_TILE_MASK) * PPU_TILE_BYTES_4BPP + row * PPU_TILE_ROW_BYTES_4BPP;
+    uint32_t dots = 0;
+    if (base < PPU_BG_VRAM_SIZE) {
+        const unsigned char *row_bytes = bg->vram + base;
+        dots = (uint32_t)row_bytes[0] | (uint32_t)row_bytes[1] << 8 | (uint32_t)row_bytes[2] << 16
+               | (uint32_t)row_bytes[3] << 24;
+    }
+    if (dots == 0) {
+        for (uint32_t k = 0; k < PPU_TILE_SIZE; k++)
+            out[k] = PPU_TRANSPARENT;
+        return false;
+    }
+    tile_row_4bpp(bg->pltt, dots, (uint32_t)(entry >> MAP_PALETTE_SHIFT), (entry & MAP_HFLIP) != 0, out);
+    return true;
 }
 
 /* count dots of the screen from map dot (mx, my), mx wrapping: text_dot for
- * each, a map entry and a tile row at a time. */
-static void text_run(const struct text_layout *bg, uint32_t mx, uint32_t my, uint32_t count, uint16_t *out)
+ * each, a map entry and a tile row at a time. False when all are transparent. */
+static bool text_run(const struct text_layout *bg, uint32_t mx, uint32_t my, uint32_t count, uint16_t *out)
 {
     const uint32_t block_row = (my / SCREEN_BLOCK_DOTS) * bg->blocks_across;
     const uint32_t entry_row_index = ((my % SCREEN_BLOCK_DOTS) / PPU_TILE_SIZE) * SCREEN_BLOCK_ENTRIES_ACROSS;
+    bool any = false;
     while (count > 0) {
         mx &= bg->width_mask;
         const uint32_t block = mx / SCREEN_BLOCK_DOTS + block_row;
@@ -296,20 +325,25 @@ static void text_run(const struct text_layout *bg, uint32_t mx, uint32_t my, uin
                                                                   + entry_index * TEXT_ENTRY_BYTES);
         const uint32_t first = mx % PPU_TILE_SIZE;
         const uint32_t n = count < PPU_TILE_SIZE - first ? count : PPU_TILE_SIZE - first;
-        entry_row(bg, entry, my, first, n, out);
+        if (n == PPU_TILE_SIZE && !bg->eight_bpp)
+            any |= whole_row_4bpp(bg, entry, my, out);
+        else
+            any |= entry_row(bg, entry, my, first, n, out);
         out += n;
         mx += n;
         count -= n;
     }
+    return any;
 }
 
 /* count margin dots from wide map dot (wx, my): wide_dot for each, an entry
- * at a time. */
-static void wide_run(const struct text_layout *bg, const struct ppu_view *view, const uint16_t *map, uint32_t wx,
+ * at a time. False when all are transparent. */
+static bool wide_run(const struct text_layout *bg, const struct ppu_view *view, const uint16_t *map, uint32_t wx,
                      uint32_t my, uint32_t count, uint16_t *out)
 {
     my &= WIDE_MAP_HEIGHT_MASK;
     const uint16_t *map_row = &map[(my / PPU_TILE_SIZE) * PPU_WIDE_MAP_COLUMNS];
+    bool any = false;
     while (count > 0) {
         wx &= WIDE_MAP_WIDTH_MASK;
         const uint16_t entry = map_row[wx / PPU_TILE_SIZE];
@@ -318,20 +352,24 @@ static void wide_run(const struct text_layout *bg, const struct ppu_view *view, 
         if (entry == PPU_WIDE_MAP_UNDRAWN) {
             for (uint32_t k = 0; k < n; k++)
                 out[k] = view->wide_debug ? PPU_WIDE_DEBUG_COLOUR : PPU_TRANSPARENT;
+            any |= view->wide_debug;
+        } else if (n == PPU_TILE_SIZE && !bg->eight_bpp) {
+            any |= whole_row_4bpp(bg, entry, my, out);
         } else {
-            entry_row(bg, entry, my, first, n, out);
+            any |= entry_row(bg, entry, my, first, n, out);
         }
         out += n;
         wx += n;
         count -= n;
     }
+    return any;
 }
 
-void ppu_bg_render_text(const struct ppu_regs *regs, const struct ppu_view *view, unsigned bg, uint16_t line,
+bool ppu_bg_render_text(const struct ppu_regs *regs, const struct ppu_view *view, unsigned bg, uint16_t line,
                         uint16_t out[PPU_LINE_MAX])
 {
     const uint16_t bgcnt = regs->bgcnt[bg];
-    const struct text_layout layout = text_layout(bgcnt);
+    const struct text_layout layout = text_layout(view, bgcnt);
     const int32_t mosaic_w = (int32_t)mosaic_size(bgcnt, regs->mosaic, PPU_MOSAIC_BG_H_SHIFT);
     const uint32_t mosaic_h = mosaic_size(bgcnt, regs->mosaic, PPU_MOSAIC_BG_V_SHIFT);
     const uint32_t hofs = regs->hofs[bg] & SCROLL_MASK, vofs = regs->vofs[bg] & SCROLL_MASK;
@@ -343,24 +381,25 @@ void ppu_bg_render_text(const struct ppu_regs *regs, const struct ppu_view *view
          * right margin, each drawn a tile at a time. */
         const uint32_t left = view->x0 < 0 ? (uint32_t)-view->x0 : 0;
         const uint32_t right = view->count - left - PPU_SCREEN_WIDTH;
+        bool any = false;
         if (left > 0) {
             if (wide != NULL)
-                wide_run(&layout, view, wide, (uint32_t)view->x0 + hofs + view->wide_hofs_bias, screen_y + vofs,
-                         left, out);
+                any |= wide_run(&layout, view, wide, (uint32_t)view->x0 + hofs + view->wide_hofs_bias,
+                                screen_y + vofs, left, out);
             else
                 for (uint32_t i = 0; i < left; i++)
                     out[i] = PPU_TRANSPARENT;
         }
-        text_run(&layout, hofs, my, PPU_SCREEN_WIDTH, out + left);
+        any |= text_run(&layout, hofs, my, PPU_SCREEN_WIDTH, out + left);
         if (right > 0) {
             if (wide != NULL)
-                wide_run(&layout, view, wide, PPU_SCREEN_WIDTH + hofs + view->wide_hofs_bias, screen_y + vofs, right,
-                         out + left + PPU_SCREEN_WIDTH);
+                any |= wide_run(&layout, view, wide, PPU_SCREEN_WIDTH + hofs + view->wide_hofs_bias,
+                                screen_y + vofs, right, out + left + PPU_SCREEN_WIDTH);
             else
                 for (uint32_t i = 0; i < right; i++)
                     out[left + PPU_SCREEN_WIDTH + i] = PPU_TRANSPARENT;
         }
-        return;
+        return any;
     }
     for (uint32_t i = 0; i < view->count; i++) {
         const int32_t x = view->x0 + (int32_t)i;
@@ -373,12 +412,13 @@ void ppu_bg_render_text(const struct ppu_regs *regs, const struct ppu_view *view
         else
             out[i] = PPU_TRANSPARENT;
     }
+    return true;
 }
 
 /* ---- rotation/scaling backgrounds ---- */
 
 struct affine_layout {
-    const unsigned char *vram, *pltt; /* ppu_vram, ppu_pltt */
+    const unsigned char *vram, *pltt; /* the view's */
     uint32_t chars, screens;
     uint32_t size; /* dots per side, a power of two */
     bool wrap;
@@ -407,14 +447,14 @@ static uint16_t affine_dot(const struct affine_layout *bg, int32_t tx, int32_t t
     return dot_8bpp(bg->vram, bg->pltt, bg->chars, tile, mx % PPU_TILE_SIZE, my % PPU_TILE_SIZE);
 }
 
-void ppu_bg_render_affine(const struct ppu_regs *regs, const struct ppu_view *view, unsigned bg,
+bool ppu_bg_render_affine(const struct ppu_regs *regs, const struct ppu_view *view, unsigned bg,
                           const struct ppu_affine_reference *ref, uint16_t line, uint16_t out[PPU_LINE_MAX])
 {
     const uint16_t bgcnt = regs->bgcnt[bg];
     const struct ppu_affine_regs *params = &regs->affine[bg - PPU_AFFINE_BG_FIRST];
     const struct affine_layout layout = {
-        .vram = ppu_vram,
-        .pltt = ppu_pltt,
+        .vram = view->vram,
+        .pltt = view->pltt,
         .chars = char_base(bgcnt),
         .screens = screen_base(bgcnt),
         .size = AFFINE_SMALLEST_DOTS << size_field(bgcnt),
@@ -436,4 +476,5 @@ void ppu_bg_render_affine(const struct ppu_regs *regs, const struct ppu_view *vi
         const int32_t screen_x = (int32_t)((uint32_t)x - (uint32_t)x % mosaic_w);
         out[i] = affine_dot(&layout, origin_x + params->pa * screen_x, origin_y + params->pc * screen_x);
     }
+    return true;
 }
