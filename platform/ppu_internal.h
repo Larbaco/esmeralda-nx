@@ -169,6 +169,10 @@ struct ppu_view {
     const uint16_t *wide_map[PPU_BG_COUNT]; /* a text BG's margin map, or NULL: transparent there */
     uint16_t wide_hofs_bias;
     bool wide_debug;                     /* undrawn wide cells are PPU_WIDE_DEBUG_COLOUR */
+    /* The VRAM and palette RAM drawn from: the live memory, or a frame's
+     * copy (ppu_draw_begin). The readers below take them as arguments, so a
+     * drawing loop holds them in registers. */
+    const unsigned char *vram, *pltt;
 };
 
 /* x mod m for a positive m, in [0, m) also for negative x (C's % truncates). */
@@ -199,13 +203,6 @@ static inline uint16_t ppu_read_halfword_in(const unsigned char *region, uint32_
     memcpy(&value, region + offset, sizeof value);
     return value;
 }
-
-/* The VRAM and palette RAM the PPU reads: the live memory, or between
- * ppu_draw_begin and ppu_draw_end the copy ppu_draw_begin took (ppu.c).
- * The readers below take them as arguments, so a drawing loop holds them
- * in registers instead of reloading the globals after every store. */
-extern const unsigned char *ppu_vram;
-extern const unsigned char *ppu_pltt;
 
 /* A byte of BG map or tile data. GBATEK does not say what a BG fetch beyond
  * the 64 KiB BG area returns (a large tile number with character base 3 can

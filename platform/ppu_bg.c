@@ -144,21 +144,21 @@ static uint16_t dot_8bpp(const unsigned char *vram, const unsigned char *pltt, u
 /* ---- text backgrounds ---- */
 
 struct text_layout {
-    const unsigned char *vram, *pltt; /* ppu_vram, ppu_pltt */
+    const unsigned char *vram, *pltt; /* the view's */
     uint32_t chars, screens;
     uint32_t width_mask, height_mask; /* map size in dots, minus 1 */
     uint32_t blocks_across;           /* screen blocks per row of the map: 1 or 2 */
     bool eight_bpp;
 };
 
-static struct text_layout text_layout(uint16_t bgcnt)
+static struct text_layout text_layout(const struct ppu_view *view, uint16_t bgcnt)
 {
     const uint32_t size = size_field(bgcnt);
     const uint32_t width = (size & TEXT_SIZE_WIDE) ? TWO_SCREEN_BLOCKS_DOTS : SCREEN_BLOCK_DOTS;
     const uint32_t height = (size & TEXT_SIZE_TALL) ? TWO_SCREEN_BLOCKS_DOTS : SCREEN_BLOCK_DOTS;
     return (struct text_layout){
-        .vram = ppu_vram,
-        .pltt = ppu_pltt,
+        .vram = view->vram,
+        .pltt = view->pltt,
         .chars = char_base(bgcnt),
         .screens = screen_base(bgcnt),
         .width_mask = width - 1,
@@ -331,7 +331,7 @@ void ppu_bg_render_text(const struct ppu_regs *regs, const struct ppu_view *view
                         uint16_t out[PPU_LINE_MAX])
 {
     const uint16_t bgcnt = regs->bgcnt[bg];
-    const struct text_layout layout = text_layout(bgcnt);
+    const struct text_layout layout = text_layout(view, bgcnt);
     const int32_t mosaic_w = (int32_t)mosaic_size(bgcnt, regs->mosaic, PPU_MOSAIC_BG_H_SHIFT);
     const uint32_t mosaic_h = mosaic_size(bgcnt, regs->mosaic, PPU_MOSAIC_BG_V_SHIFT);
     const uint32_t hofs = regs->hofs[bg] & SCROLL_MASK, vofs = regs->vofs[bg] & SCROLL_MASK;
@@ -378,7 +378,7 @@ void ppu_bg_render_text(const struct ppu_regs *regs, const struct ppu_view *view
 /* ---- rotation/scaling backgrounds ---- */
 
 struct affine_layout {
-    const unsigned char *vram, *pltt; /* ppu_vram, ppu_pltt */
+    const unsigned char *vram, *pltt; /* the view's */
     uint32_t chars, screens;
     uint32_t size; /* dots per side, a power of two */
     bool wrap;
@@ -413,8 +413,8 @@ void ppu_bg_render_affine(const struct ppu_regs *regs, const struct ppu_view *vi
     const uint16_t bgcnt = regs->bgcnt[bg];
     const struct ppu_affine_regs *params = &regs->affine[bg - PPU_AFFINE_BG_FIRST];
     const struct affine_layout layout = {
-        .vram = ppu_vram,
-        .pltt = ppu_pltt,
+        .vram = view->vram,
+        .pltt = view->pltt,
         .chars = char_base(bgcnt),
         .screens = screen_base(bgcnt),
         .size = AFFINE_SMALLEST_DOTS << size_field(bgcnt),

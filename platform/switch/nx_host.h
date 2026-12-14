@@ -62,17 +62,20 @@ void nx_host_present(const uint16_t *gba555, int w, int h);
 
 /* The frame's own stage times, logged in frames.csv after late_ms by the
  * next nx_host_present (0 when never set). The game's: game code, lines,
- * PPU, V-Blank, m4a's SoundMain (inside V-Blank), sound mix. */
-#define NX_HOST_STAGES 6
+ * PPU, V-Blank, m4a's SoundMain (inside V-Blank), sound mix, and the line
+ * workers' CPU time (on their own threads, not in work_ms). */
+#define NX_HOST_STAGES 7
 void nx_host_set_stages(const uint64_t ns[NX_HOST_STAGES]);
 
-/* Converts row y of the next picture, w dots of gba555, for the texture.
- * Any thread may convert distinct rows at once; nx_host_present_converted
- * then draws the picture without converting it again. */
-void nx_host_convert_row(int y, const uint16_t *gba555, int w);
-/* nx_host_present for a w x h picture whose rows nx_host_convert_row has
- * converted since the last present. */
-void nx_host_present_converted(int w, int h);
+/* The next picture, h rows: returns its buffer, for nx_host_convert_row
+ * (row y, w dots of gba555, converted for the texture; any thread may
+ * convert distinct rows at once) and nx_host_present_picture, which hands
+ * it to the render thread: that one waits for the last row before drawing
+ * it, so the rows may still be being converted. Call begin and present on
+ * the game thread, a begin after the previous picture's present. */
+int nx_host_picture_begin(int h);
+void nx_host_convert_row(int buffer, int y, const uint16_t *gba555, int w);
+void nx_host_present_picture(int buffer, int w, int h);
 
 /* Whether the next nx_host_present will draw its picture: always at 1x;
  * while fast-forwarding, only when a display refresh has gone by. A caller

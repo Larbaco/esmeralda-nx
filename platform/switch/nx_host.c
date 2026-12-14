@@ -4,11 +4,11 @@
  *
  * Video: a render thread on core 2 owns the SDL renderer (its GL context
  * is current there only). The game thread hands it each picture at the
- * frame boundary and goes on to pace; the render thread uploads, renders
- * and presents it while the game thread waits for the next frame. Two
- * picture buffers: the line workers convert the next picture into one while
- * the render thread uploads the other, and a hand-over first waits for the
- * previous picture to be done.
+ * frame boundary and goes on; the render thread waits until every row of
+ * the picture is converted (the line workers may still be drawing it), then
+ * uploads, renders and presents it. Two picture buffers: the workers
+ * convert the next picture into one while the render thread uploads the
+ * other, and a hand-over first waits for the previous picture to be done.
  *
  * Pacing: absolute deadlines every NX_HOST_FRAME_NS / multiplier, slept to
  * with svcSleepThread up to the last 1.5 ms, which spin on the system tick
@@ -21,6 +21,7 @@
 #include "nx_internal.h"
 
 #include <math.h>
+#include <stdatomic.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
@@ -40,9 +41,12 @@ static int s_out_w, s_out_h;
 static uint32_t s_lut[32768]; /* GBA 555 -> SDL ABGR8888 (R,G,B,A bytes) */
 #define PICTURE_MAX_W 512
 #define PICTURE_MAX_H 256
-/* The pictures as uploaded, rows packed: s_fill is the one rows are
- * converted into, the other is the render thread's. */
+/* The pictures as uploaded, rows packed: s_fill is the one the next
+ * picture is converted into, the other may be the render thread's.
+ * s_rows counts each one's converted rows. */
 static uint32_t s_rgba[2][PICTURE_MAX_W * PICTURE_MAX_H];
+static atomic_int s_rows[2];
+static int s_rows_wanted[2]; /* the picture's height, set before its rows */
 static int s_fill;
 
 #define RENDER_STACK 0x100000
@@ -53,6 +57,7 @@ static struct {
     Mutex lock;
     CondVar wake; /* the render thread waits for a picture, a resize or quit */
     CondVar done; /* the game thread waits for the picture before to be done */
+    CondVar rows; /* the render thread waits for a picture's last rows */
     bool started; /* the thread runs and has created the renderer */
     bool ready;   /* under lock: the thread has tried to create the renderer */
     bool quit;    /* under lock */
@@ -61,6 +66,8 @@ static struct {
     int buffer, w, h;   /* under lock: the picture handed over */
     int win_w, win_h;   /* under lock: the window size to set, 0 when set */
     uint64_t render_ns; /* under lock: the last picture's upload + render + present */
+    uint64_t start_ns;  /* under lock: the handed-over picture's frame start */
+    uint64_t shown_ns;  /* under lock: the last picture's frame start to its present's end */
 } s_render;
 
 static AppletOperationMode s_mode;
@@ -141,14 +148,27 @@ static SDL_Texture *make_texture(int access, int w, int h, SDL_ScaleMode mode) {
     return t;
 }
 
-void nx_host_convert_row(int y, const uint16_t *gba555, int w) {
-    uint32_t *row = &s_rgba[s_fill][(size_t)y * (size_t)w];
+int nx_host_picture_begin(int h) {
+    const int buffer = s_fill;
+
+    s_rows_wanted[buffer] = h;
+    atomic_store(&s_rows[buffer], 0);
+    return buffer;
+}
+
+void nx_host_convert_row(int buffer, int y, const uint16_t *gba555, int w) {
+    uint32_t *row = &s_rgba[buffer][(size_t)y * (size_t)w];
 
     if (y < 0 || y >= PICTURE_MAX_H || w <= 0 || w > PICTURE_MAX_W) {
         return;
     }
     for (int x = 0; x < w; x++) {
         row[x] = s_lut[gba555[x] & 0x7FFF];
+    }
+    if (atomic_fetch_add(&s_rows[buffer], 1) + 1 == s_rows_wanted[buffer] && s_render.started) {
+        mutexLock(&s_render.lock);
+        condvarWakeAll(&s_render.rows);
+        mutexUnlock(&s_render.lock);
     }
 }
 
@@ -240,15 +260,20 @@ static void render_main(void *arg) {
             continue;
         }
         const int buffer = s_render.buffer, w = s_render.w, h = s_render.h;
+        const uint64_t start = s_render.start_ns;
         s_render.pending = false;
         s_render.busy = true;
+        while (atomic_load(&s_rows[buffer]) < h) {
+            condvarWait(&s_render.rows, &s_render.lock);
+        }
         mutexUnlock(&s_render.lock);
         const uint64_t t = now_ns();
         draw_frame(buffer, w, h);
-        const uint64_t drawn = now_ns() - t;
+        const uint64_t end = now_ns();
         mutexLock(&s_render.lock);
         s_render.busy = false;
-        s_render.render_ns = drawn;
+        s_render.render_ns = end - t;
+        s_render.shown_ns = end - start;
         condvarWakeAll(&s_render.done);
     }
     mutexUnlock(&s_render.lock);
@@ -264,6 +289,7 @@ static bool start_render(void) {
     mutexInit(&s_render.lock);
     condvarInit(&s_render.wake);
     condvarInit(&s_render.done);
+    condvarInit(&s_render.rows);
     Result rc = threadCreate(&s_render.thread, render_main, NULL, NULL, RENDER_STACK, RENDER_PRIORITY, RENDER_CORE);
     if (R_SUCCEEDED(rc)) {
         rc = threadStart(&s_render.thread);
@@ -298,10 +324,11 @@ static void stop_render(void) {
     s_render.started = false;
 }
 
-/* Hands the picture in s_rgba[s_fill] to the render thread, once the one
- * before is drawn, and converts the next into the other buffer. Returns the
- * last drawn picture's render time. */
-static uint64_t hand_over(int w, int h) {
+/* Hands the picture in s_rgba[buffer] to the render thread, once the one
+ * before is presented; the next picture is converted into the other buffer.
+ * Returns the last presented picture's render time and, in shown_ns, its
+ * frame start to the end of its present. */
+static uint64_t hand_over(int buffer, int w, int h, uint64_t *shown_ns) {
     uint64_t render_ns;
 
     mutexLock(&s_render.lock);
@@ -309,13 +336,15 @@ static uint64_t hand_over(int w, int h) {
         condvarWait(&s_render.done, &s_render.lock);
     }
     render_ns = s_render.render_ns;
-    s_render.buffer = s_fill;
+    *shown_ns = s_render.shown_ns;
+    s_render.buffer = buffer;
     s_render.w = w;
     s_render.h = h;
+    s_render.start_ns = s_boundary_ns;
     s_render.pending = true;
     condvarWakeOne(&s_render.wake);
     mutexUnlock(&s_render.lock);
-    s_fill ^= 1;
+    s_fill = buffer ^ 1;
     return render_ns;
 }
 
@@ -452,22 +481,24 @@ static char *put_ms(char *p, int64_t ns) {
     return p;
 }
 
-static void present(bool picture, const uint16_t *gba555, int w, int h);
+static void present(int buffer, const uint16_t *gba555, int w, int h);
 
 void nx_host_present(const uint16_t *gba555, int w, int h) {
-    present(gba555 != NULL, gba555, w, h);
+    present(-1, gba555, w, h);
 }
 
-void nx_host_present_converted(int w, int h) {
-    present(true, NULL, w, h);
+void nx_host_present_picture(int buffer, int w, int h) {
+    present(buffer, NULL, w, h);
 }
 
-/* gba555 NULL with picture: the rows are converted already. */
-static void present(bool picture, const uint16_t *gba555, int w, int h) {
+/* A picture in s_rgba[buffer] (converted, or being converted), or gba555 to
+ * convert here, or neither. */
+static void present(int buffer, const uint16_t *gba555, int w, int h) {
+    const bool picture = buffer >= 0 || gba555 != NULL;
     bool ff = s_input.fast_forward;
     int mult = ff ? s_ff_mult : (s_uncapped ? 0 : 1);
     bool drawn = false;
-    uint64_t t, work_end, boundary, render_ns = 0;
+    uint64_t t, work_end, boundary, render_ns = 0, shown_ns = 0;
     NxAudioStats a;
     char row[512]; /* every field at its widest fits */
     int n;
@@ -475,10 +506,13 @@ static void present(bool picture, const uint16_t *gba555, int w, int h) {
     t = now_ns();
     if (s_video_ok && picture && w <= PICTURE_MAX_W && h <= PICTURE_MAX_H
         && (mult == 1 || t - s_last_draw_ns + paced_ns(mult) >= DRAW_MIN_NS)) {
-        for (int y = 0; gba555 != NULL && y < h; y++) {
-            nx_host_convert_row(y, gba555 + (size_t)y * (size_t)w, w);
+        if (gba555 != NULL) {
+            buffer = nx_host_picture_begin(h);
+            for (int y = 0; y < h; y++) {
+                nx_host_convert_row(buffer, y, gba555 + (size_t)y * (size_t)w, w);
+            }
         }
-        render_ns = hand_over(w, h);
+        render_ns = hand_over(buffer, w, h, &shown_ns);
         s_last_draw_ns = t;
         drawn = true;
     }
@@ -506,6 +540,7 @@ static void present(bool picture, const uint16_t *gba555, int w, int h) {
             p = put_ms(p, (int64_t)s_stage_ns[i]);
         }
         p = put_ms(p, (int64_t)render_ns);
+        p = put_ms(p, (int64_t)shown_ns);
         p[-1] = '\n';
         n = (int)(p - row);
     }
@@ -593,7 +628,7 @@ bool nx_host_init(const char *app_name) {
     {
         static const char header[] =
             "frame,dt_ms,work_ms,ff,ff_mult,drawn,draw_ms,audio_queued,underruns,audio_dropped,audio_played,keys,"
-            "late_ms,game_ms,lines_ms,ppu_ms,vblank_ms,m4a_ms,mix_ms,render_ms\n";
+            "late_ms,game_ms,lines_ms,ppu_ms,vblank_ms,m4a_ms,mix_ms,workers_ms,render_ms,shown_ms\n";
         nx_log_write(NX_LOG_FRAMES, header, sizeof(header) - 1);
     }
     s_boundary_ns = s_first_boundary_ns = now_ns();

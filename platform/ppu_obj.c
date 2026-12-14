@@ -346,7 +346,7 @@ static void store_bytes8(void *p, obj_dots8 v)
 static void draw_plain_row(const struct ppu_view *view, const struct ppu_obj *obj, enum obj_mapping mapping,
                            int32_t row, struct ppu_obj_line *out)
 {
-    const unsigned char *const vram = ppu_vram, *const pltt = ppu_pltt;
+    const unsigned char *const vram = view->vram, *const pltt = view->pltt;
     const int32_t view_end = view->x0 + (int32_t)view->count;
     const int32_t first = obj->x < view->x0 ? view->x0 - obj->x : 0;
     const int32_t end = obj->x + obj->width > view_end ? view_end - obj->x : obj->width;
@@ -399,7 +399,7 @@ static void draw_plain_row(const struct ppu_view *view, const struct ppu_obj *ob
 static void draw_obj(const struct ppu_regs *regs, const struct ppu_view *view, const struct line_obj *entry,
                      uint16_t line, struct ppu_obj_line *out)
 {
-    const unsigned char *const vram = ppu_vram, *const pltt = ppu_pltt;
+    const unsigned char *const vram = view->vram, *const pltt = view->pltt;
     const int32_t view_end = view->x0 + (int32_t)view->count;
     const struct ppu_obj *obj = &entry->obj;
     const enum obj_mapping mapping = (regs->dispcnt & PPU_DISPCNT_OBJ_1D) ? OBJ_MAPPING_1D : OBJ_MAPPING_2D;
@@ -440,8 +440,8 @@ void ppu_obj_render_line(const struct ppu_regs *regs, const struct ppu_view *vie
         ppu_obj_table_read(view, &live);
         table = &live;
     }
-    ppu_obj_clear_line(out);
     const unsigned count = collect_line_objs(regs->dispcnt, view, line, table, list);
+    ppu_obj_clear_line(out);
     for (unsigned i = 0; i < count; i++)
         draw_obj(regs, view, &list[i], line, out);
 }

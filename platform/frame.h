@@ -46,6 +46,13 @@ void frame_power_on(void);
  * host hook then gets no picture. */
 void frame_skip_next_picture(bool skip);
 
+/* Whether the host hook reads the next frame's pixels itself (a screenshot,
+ * a replay's check). If not, they may still be being drawn on other threads
+ * when the hook runs: the hook passes them on (video_present) without
+ * reading them, and the frame after next does not start drawing until they
+ * are done. */
+void frame_sync_next_picture(bool sync);
+
 /* One frame (bios_control.c's frame hook). */
 void frame_run(void);
 
@@ -54,9 +61,10 @@ void frame_run(void);
 enum frame_stage {
     FRAME_STAGE_GAME,   /* game code since the previous frame's host hook returned */
     FRAME_STAGE_LINES,  /* lines 0-159: V-Count and H-Blank handlers, H-Blank DMA, line capture */
-    FRAME_STAGE_PPU,    /* this thread's part of drawing the captured lines: the copy of VRAM
-                         * and palette RAM, starting the workers, and after the sound mix the
-                         * lines still left and the wait for the workers; 0 when skipped */
+    FRAME_STAGE_PPU,    /* this thread's part of drawing the captured lines: finishing the
+                         * previous frame's, the copy of VRAM and palette RAM, starting the
+                         * workers, and when the hook reads the pixels the lines still left
+                         * and the wait for the workers */
     FRAME_STAGE_VBLANK, /* timers, V-Blank DMA and handlers (the game's VBlankIntr) */
     FRAME_STAGE_MIX,    /* the frame's sound on the 65536 Hz grid, queued to the host */
     FRAME_STAGE_COUNT

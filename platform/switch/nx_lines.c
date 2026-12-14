@@ -42,6 +42,7 @@ static struct {
     unsigned count;
     atomic_uint next;
     atomic_uint busy;
+    _Atomic uint64_t busy_ticks; /* system ticks the workers spent in calls, for frames.csv */
 } s;
 
 static unsigned take_jobs(void)
@@ -70,9 +71,11 @@ static void worker_main(void *arg)
         mutexUnlock(&s.lock);
         if (quit)
             return;
+        const uint64_t t = armGetSystemTick();
         atomic_fetch_add(&s.busy, 1);
         atomic_fetch_add(&s.taken[n], take_jobs());
         atomic_fetch_sub(&s.busy, 1);
+        atomic_fetch_add(&s.busy_ticks, armGetSystemTick() - t);
     }
 }
 
@@ -121,6 +124,16 @@ void line_workers_finish(void)
     take_jobs();
     while (atomic_load(&s.busy) != 0) {
     }
+}
+
+bool line_workers_async(void)
+{
+    return s.started > 0;
+}
+
+uint64_t line_workers_busy_ns(void)
+{
+    return armTicksToNs(atomic_exchange(&s.busy_ticks, 0));
 }
 
 void line_workers_shutdown(void)
