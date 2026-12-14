@@ -1,0 +1,62 @@
+# The OPTION menu's port page (patch 0101): from a clean start, open it from
+# the main menu, set SCREEN to GBA and FILTER to NEAREST (the cursor skips
+# FILTER where the host has no filter), and check both pages; then in the
+# field, change SCREEN from the start menu, both ways. Run: tests/settings/run.sh
+
+# --- The main menu's OPTION: both pages -------------------------------------
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press DOWN
+press A until task:option_menu.c:Task_OptionMenuProcessInput max 600
+wait-until !fade max 600
+wait 10
+screenshot option-game
+expect wide
+press R
+wait 4
+screenshot option-port
+press RIGHT
+wait 4
+expect setting:PORT_SETTING_SCREEN=PORT_SCREEN_GBA
+press DOWN
+press RIGHT
+wait 4
+screenshot option-port-changed
+expect !wide
+press R
+wait 4
+screenshot option-game-again
+press R
+press B until task:main_menu.c:Task_HandleMainMenuInput & !fade max 600
+
+# --- NEW GAME to the truck, at GBA width ------------------------------------
+press UP
+press A until task:main_menu.c:Task_NewGameBirchSpeech_WaitToShowBirch max 600
+press A until map=MAP_INSIDE_OF_TRUCK max 20000
+wait-until field max 1200
+wait 30
+screenshot field-gba
+
+# --- The start menu's OPTION (BAG, card, SAVE, OPTION, EXIT): WIDE, then GBA --
+press START until task:Task_ShowStartMenu max 300
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=3 max 300
+press A until task:option_menu.c:Task_OptionMenuProcessInput max 600
+wait-until !fade max 600
+press R
+press LEFT
+expect setting:PORT_SETTING_SCREEN=PORT_SCREEN_WIDE
+press B until cb2=CB2_Overworld & task:Task_ShowStartMenu & !fade max 1200
+press B until field max 300
+wait 30
+expect wide
+screenshot field-wide
+press START until task:Task_ShowStartMenu max 300
+press A until task:option_menu.c:Task_OptionMenuProcessInput max 600
+wait-until !fade max 600
+press R
+press RIGHT
+press B until cb2=CB2_Overworld & task:Task_ShowStartMenu & !fade max 1200
+press B until field max 300
+wait 30
+expect !wide
+screenshot field-gba-again

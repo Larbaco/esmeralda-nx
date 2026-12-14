@@ -13,7 +13,7 @@
 #include "video.h"
 
 #define TEXT_MAX (16u * 1024u)
-#define NEW_FILE_HEADER "# esmeralda-nx settings (docs/NEXT.md). The game's save is not here.\n"
+#define NEW_FILE_HEADER "# esmeralda-nx settings: the OPTION menu, page 2 (L or R). The save is not here.\n"
 
 /* A setting: its key in the file, its values' names (value 0, the default,
  * first), whether this host uses it, and what changes at once when the
@@ -185,6 +185,10 @@ static bool read_text(void)
 int settings_load(const char *path)
 {
     memset(&settings, 0, sizeof settings);
+    if (path == NULL) {
+        (void)fprintf(stderr, "settings: none, the defaults\n");
+        return 0;
+    }
     if (strlen(path) >= sizeof settings.path - sizeof ".tmp") {
         (void)fprintf(stderr, "settings: path too long: %s\n", path);
         return -1;

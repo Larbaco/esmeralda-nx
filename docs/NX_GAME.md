@@ -26,7 +26,8 @@ take it from `PRET_PREPROC`, and the data is assembled with
 | `sdmc:/switch/esmeralda-nx/esmeralda-nx.nro` | the game |
 | `sdmc:/switch/esmeralda-nx/*.gba` | the owner's ROM under any name: each `.gba` there is checked by SHA-1 and the first match (by name) is used; none opens the system error applet |
 | `sdmc:/switch/esmeralda-nx/<rom name>.sav`, `.rtc` | the 128 KiB flash save (GBA layout) and the clock offset; the ROM's name with `.sav`, as mGBA names it, or an existing `emerald.sav` while no `<rom name>.sav` exists |
-| `sdmc:/switch/esmeralda-nx/args.txt` | optional: the host build's options (`--press`, `--frames`, `--shot`, `--save`, `--headless`, `--replay`, `--narrow`), plus `--ff-mult N` and `--filter nearest\|sharp` |
+| `sdmc:/switch/esmeralda-nx/settings.txt` | the port's settings (SCREEN, FILTER), set in the game's OPTION menu, page 2 (`docs/NEXT.md`); written when one changes, apart from the save |
+| `sdmc:/switch/esmeralda-nx/args.txt` | optional: the host build's options (`--press`, `--frames`, `--shot`, `--save`, `--settings`, `--headless`, `--replay`, `--narrow`, `--filter nearest\|sharp`; the last two for one run, over `settings.txt`), plus `--ff-mult N` |
 | `sdmc:/switch/esmeralda-nx/logs/<run>/` | `boot.log`, `frames.csv`, `stdout.log`, `stderr.log`, `crash.txt`; `replay/` for a replay (run log, screenshots, save) |
 
 Pad: A, B, L, R, Plus = Start, Minus = Select, D-pad or left stick. ZR held

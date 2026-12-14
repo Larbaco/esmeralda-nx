@@ -3,7 +3,9 @@
 Frames are 284 x 160. The overworld fills all of it: real map tiles and NPCs
 in a 22-dot margin on each side of the GBA's 240 columns. Every other screen
 (intro, title, menus, bag, party, summary, battle) is the GBA's 240 x 160
-between black bars. `--narrow` gives the GBA's 240 x 160 frames.
+between black bars. SCREEN = GBA in the OPTION menu's port page
+(`docs/NEXT.md`), or `--narrow` for one run, gives the GBA's 240 x 160
+frames; a change in the menu takes effect from the next frame.
 
 ## Width
 

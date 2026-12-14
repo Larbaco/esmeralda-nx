@@ -130,7 +130,8 @@ static void usage(FILE *out)
                   "                      on the Switch, the ROM's name with .sav, or an existing emerald.sav)\n"
                   "  --settings PATH     the port's settings file, key=value lines (default: settings.txt\n"
                   "                      beside the executable, on the Switch in its folder; a replay\n"
-                  "                      starts from the defaults in its output directory)\n"
+                  "                      starts from none in its output directory, and --headless\n"
+                  "                      without --settings keeps the defaults)\n"
                   "  --rtc-fixed SECS    the cartridge clock starts at SECS (Unix time, UTC) and runs with\n"
                   "                      emulated time, not the host clock (deterministic runs)\n"
                   "  --frames N          stop after N frames\n"
@@ -709,6 +710,9 @@ int main(int argc, char **argv)
 #endif
     if (options.replay_path != NULL && start_replay() != 0)
         return fail(2, "The replay script failed to load.");
+    /* A test run without a player: the defaults, unless it names a file. */
+    if (options.headless && options.replay_path == NULL && !options.settings_given)
+        options.settings_path = NULL;
     if (settings_load(options.settings_path) != 0)
         return fail(2, "The settings file's path is too long.");
     if (options.narrow)

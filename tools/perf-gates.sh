@@ -11,6 +11,9 @@
 #           replay: no frame whose deferred lines differ
 #   saves   tools/check-saves.sh: 0 failed (its contact sheets in
 #           docs/evidence/g4 are put back afterwards)
+#   settings
+#           tests/settings/run.sh: the OPTION menu's port page and the
+#           settings file
 # usage: tools/perf-gates.sh [BUILD_DIR]     (needs ESMERALDA_ROM)
 # Each gate's output is in $WORK/<gate>.log.
 set -uo pipefail
@@ -54,7 +57,9 @@ saves() {
   [[ $status -eq 0 ]] && grep -q '^== 0 failed' "$WORK/saves.out"
 }
 
-gates=(ppu menus check-route check-menus saves)
+settings() { "$ROOT/tests/settings/run.sh" "$BUILD" "$WORK/settings"; }
+
+gates=(ppu menus check-route check-menus saves settings)
 for gate in "${gates[@]}"; do
   ( $gate > "$WORK/$gate.log" 2>&1; echo $? > "$WORK/$gate.status" ) &
 done

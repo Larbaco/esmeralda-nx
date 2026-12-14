@@ -33,6 +33,9 @@ Salvar pelo menu do jogo grava o save com o nome do ROM, como no mGBA:
 GBA (abre no mGBA; o par .gba + .sav de um emulador pode ser copiado como
 esta). Um emerald.sav antigo continua sendo usado enquanto nao houver
 <nome>.sav.
+Opcoes do port: no menu OPTION do jogo, L ou R abre a segunda pagina
+(SCREEN: WIDE ou GBA; FILTER: SHARP ou NEAREST). Ficam em
+sd:/switch/esmeralda-nx/settings.txt, separadas do save.
 Logs de cada execucao: sd:/switch/esmeralda-nx/logs/<data-hora>/
 (boot.log, frames.csv, stderr.log; crash.txt se travar).
 EOF

@@ -1,0 +1,261 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 02:42:26 -0300
+Subject: [PATCH] native: the OPTION menu's second page, the port's settings
+
+esmeralda-nx's own settings go in the game's OPTION menu, on a second
+page that L or R turns to and back (the first page keeps its six
+options, CANCEL, positions and keys). The port page lists SCREEN
+(WIDE/GBA) and FILTER (SHARP/NEAREST) as the game lists its ON/OFF
+options, in its font, and CANCEL. LEFT and RIGHT change a setting at
+once through PlatformSettingSet (include/platform/port_settings.h),
+which also writes settings.txt; nothing goes in the save. A setting the
+host has no use for (the filter off the Switch) is drawn faded and the
+cursor skips it. Each page keeps its own cursor, in task data the menu
+does not use (7 and 8).
+
+With the L=A button mode L is A, as everywhere in the game; R still
+turns the page.
+---
+ src/option_menu.c | 196 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 196 insertions(+)
+
+diff --git a/src/option_menu.c b/src/option_menu.c
+index 1b1d1c10a..11a9ffc52 100644
+--- a/src/option_menu.c
++++ b/src/option_menu.c
+@@ -15,6 +15,9 @@
+ #include "window.h"
+ #include "gba/m4a_internal.h"
+ #include "constants/rgb.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/port_settings.h"
++#endif
+ 
+ #define tMenuSelection data[0]
+ #define tTextSpeed data[1]
+@@ -23,6 +26,19 @@
+ #define tSound data[4]
+ #define tButtonMode data[5]
+ #define tWindowFrameType data[6]
++#ifdef PLATFORM_NATIVE
++// esmeralda-nx: a second page, the port's own settings
++// (include/platform/port_settings.h). L or R turns the page; the first page
++// is the game's, unchanged.
++#define tPage data[7]
++#define tPortSelection data[8]
++
++enum
++{
++    PAGE_GAME,
++    PAGE_PORT,
++};
++#endif
+ 
+ enum
+ {
+@@ -69,6 +85,10 @@ static void ButtonMode_DrawChoices(u8 selection);
+ static void DrawHeaderText(void);
+ static void DrawOptionMenuTexts(void);
+ static void DrawBgWindowFrames(void);
++#ifdef PLATFORM_NATIVE
++static void ShowOptionMenuPage(u8 taskId, u8 page);
++static void PortOption_ProcessInput(u8 taskId);
++#endif
+ 
+ EWRAM_DATA static bool8 sArrowPressed = FALSE;
+ 
+@@ -263,6 +283,13 @@ static void Task_OptionMenuFadeIn(u8 taskId)
+ 
+ static void Task_OptionMenuProcessInput(u8 taskId)
+ {
++#ifdef PLATFORM_NATIVE
++    if (gTasks[taskId].tPage == PAGE_PORT)
++    {
++        PortOption_ProcessInput(taskId);
++        return;
++    }
++#endif
+     if (JOY_NEW(A_BUTTON))
+     {
+         if (gTasks[taskId].tMenuSelection == MENUITEM_CANCEL)
+@@ -272,6 +299,12 @@ static void Task_OptionMenuProcessInput(u8 taskId)
+     {
+         gTasks[taskId].func = Task_OptionMenuSave;
+     }
++#ifdef PLATFORM_NATIVE
++    else if (JOY_NEW(L_BUTTON | R_BUTTON))
++    {
++        ShowOptionMenuPage(taskId, PAGE_PORT);
++    }
++#endif
+     else if (JOY_NEW(DPAD_UP))
+     {
+         if (gTasks[taskId].tMenuSelection > 0)
+@@ -666,3 +699,166 @@ static void DrawBgWindowFrames(void)
+ 
+     CopyBgTilemapBufferToVram(1);
+ }
++
++#ifdef PLATFORM_NATIVE
++static const u8 sText_PortOption[] = _("PORT OPTION");
++static const u8 sText_PortPageHint[] = _("L/R: PAGE");
++static const u8 sText_Screen[] = _("SCREEN");
++static const u8 sText_ScreenWide[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}WIDE");
++static const u8 sText_ScreenGba[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}GBA");
++static const u8 sText_Filter[] = _("FILTER");
++static const u8 sText_FilterSharp[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SHARP");
++static const u8 sText_FilterNearest[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}NEAREST");
++
++// A row of the port page: a setting with two values, drawn as the game's
++// ON/OFF rows are.
++struct PortOptionRow
++{
++    u8 setting;
++    const u8 *name;
++    const u8 *values[2];
++};
++
++static const struct PortOptionRow sPortOptionRows[] =
++{
++    {PORT_SETTING_SCREEN, sText_Screen, {sText_ScreenWide, sText_ScreenGba}},
++    {PORT_SETTING_FILTER, sText_Filter, {sText_FilterSharp, sText_FilterNearest}},
++};
++
++#define PORT_ROW_CANCEL ARRAY_COUNT(sPortOptionRows)
++
++// A setting this host has no use for is drawn faded, and the cursor skips it.
++static const u8 sPortOptionFadedColors[] = {TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GREEN, TEXT_COLOR_WHITE};
++
++static bool8 PortRowAvailable(u8 row)
++{
++    return row == PORT_ROW_CANCEL || PlatformSettingAvailable(sPortOptionRows[row].setting);
++}
++
++// DrawOptionMenuChoice with the color and shadow given.
++static void DrawPortOptionValue(const u8 *text, u8 x, u8 y, u8 color, u8 shadow)
++{
++    u8 dst[16];
++    u16 i;
++
++    for (i = 0; *text != EOS && i < ARRAY_COUNT(dst) - 1; i++)
++        dst[i] = *(text++);
++    dst[2] = color;
++    dst[5] = shadow;
++    dst[i] = EOS;
++    AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, dst, x, y + 1, TEXT_SKIP_DRAW, NULL);
++}
++
++static void DrawPortOptionValues(u8 row)
++{
++    const struct PortOptionRow *option = &sPortOptionRows[row];
++    int value = PlatformSettingGet(option->setting);
++    u8 i, x;
++
++    for (i = 0; i < ARRAY_COUNT(option->values); i++)
++    {
++        x = i == 0 ? 104 : GetStringRightAlignXOffset(FONT_NORMAL, option->values[i], 198);
++        if (!PlatformSettingAvailable(option->setting))
++            DrawPortOptionValue(option->values[i], x, row * 16, TEXT_COLOR_LIGHT_GREEN, TEXT_COLOR_WHITE);
++        else if (i == value)
++            DrawPortOptionValue(option->values[i], x, row * 16, TEXT_COLOR_RED, TEXT_COLOR_LIGHT_RED);
++        else
++            DrawPortOptionValue(option->values[i], x, row * 16, TEXT_COLOR_GREEN, TEXT_COLOR_LIGHT_GREEN);
++    }
++}
++
++static void DrawPortOptionPage(void)
++{
++    u8 i;
++
++    FillWindowPixelBuffer(WIN_HEADER, PIXEL_FILL(1));
++    AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, sText_PortOption, 8, 1, TEXT_SKIP_DRAW, NULL);
++    AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, sText_PortPageHint,
++                                GetStringRightAlignXOffset(FONT_NORMAL, sText_PortPageHint, 200), 1, TEXT_SKIP_DRAW, NULL);
++    CopyWindowToVram(WIN_HEADER, COPYWIN_FULL);
++
++    FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
++    for (i = 0; i < ARRAY_COUNT(sPortOptionRows); i++)
++    {
++        if (PlatformSettingAvailable(sPortOptionRows[i].setting))
++            AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, sPortOptionRows[i].name, 8, i * 16 + 1, TEXT_SKIP_DRAW, NULL);
++        else
++            AddTextPrinterParameterized3(WIN_OPTIONS, FONT_NORMAL, 8, i * 16 + 1, sPortOptionFadedColors, TEXT_SKIP_DRAW,
++                                         sPortOptionRows[i].name);
++        DrawPortOptionValues(i);
++    }
++    AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, gText_OptionMenuCancel, 8, PORT_ROW_CANCEL * 16 + 1,
++                                TEXT_SKIP_DRAW, NULL);
++    CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
++}
++
++// The game's page as CB2_InitOptionMenu draws it.
++static void DrawGameOptionPage(u8 taskId)
++{
++    DrawHeaderText();
++    DrawOptionMenuTexts();
++    TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
++    BattleScene_DrawChoices(gTasks[taskId].tBattleSceneOff);
++    BattleStyle_DrawChoices(gTasks[taskId].tBattleStyle);
++    Sound_DrawChoices(gTasks[taskId].tSound);
++    ButtonMode_DrawChoices(gTasks[taskId].tButtonMode);
++    FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
++    CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
++}
++
++// Each page keeps its own cursor.
++static void ShowOptionMenuPage(u8 taskId, u8 page)
++{
++    gTasks[taskId].tPage = page;
++    if (page == PAGE_PORT)
++    {
++        DrawPortOptionPage();
++        HighlightOptionMenuItem(gTasks[taskId].tPortSelection);
++    }
++    else
++    {
++        DrawGameOptionPage(taskId);
++        HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
++    }
++}
++
++// The port page's keys: A on CANCEL or B leaves, as on the game's page, and
++// L or R turns back to it. LEFT and RIGHT change a setting at once
++// (PlatformSettingSet also writes it to settings.txt).
++static void PortOption_ProcessInput(u8 taskId)
++{
++    s16 *selection = &gTasks[taskId].tPortSelection;
++
++    if (JOY_NEW(A_BUTTON))
++    {
++        if (*selection == PORT_ROW_CANCEL)
++            gTasks[taskId].func = Task_OptionMenuSave;
++    }
++    else if (JOY_NEW(B_BUTTON))
++    {
++        gTasks[taskId].func = Task_OptionMenuSave;
++    }
++    else if (JOY_NEW(L_BUTTON | R_BUTTON))
++    {
++        ShowOptionMenuPage(taskId, PAGE_GAME);
++    }
++    else if (JOY_NEW(DPAD_UP | DPAD_DOWN))
++    {
++        u8 step = JOY_NEW(DPAD_UP) ? PORT_ROW_CANCEL : 1;
++
++        do
++            *selection = (*selection + step) % (PORT_ROW_CANCEL + 1);
++        while (!PortRowAvailable(*selection));
++        HighlightOptionMenuItem(*selection);
++    }
++    else if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT) && *selection != PORT_ROW_CANCEL)
++    {
++        u8 setting = sPortOptionRows[*selection].setting;
++        int count = PlatformSettingValueCount(setting);
++
++        PlatformSettingSet(setting, (PlatformSettingGet(setting) + (JOY_NEW(DPAD_RIGHT) ? 1 : count - 1)) % count);
++        DrawPortOptionValues(*selection);
++        CopyWindowToVram(WIN_OPTIONS, COPYWIN_GFX);
++    }
++}
++#endif // PLATFORM_NATIVE
