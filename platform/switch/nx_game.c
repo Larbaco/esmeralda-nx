@@ -18,6 +18,7 @@
 #include "input.h"
 #include "line_workers.h"
 #include "nx_host.h"
+#include "nx_profile.h"
 #include "ppu.h"
 #include "video.h"
 
@@ -51,6 +52,7 @@ int video_init(unsigned width)
 
 void video_shutdown(void)
 {
+    nx_profile_exit();
     if (s_started)
         nx_host_shutdown();
     s_started = false;

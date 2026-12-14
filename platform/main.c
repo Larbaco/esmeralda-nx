@@ -42,6 +42,7 @@
 #include "video.h"
 #if defined(__SWITCH__)
 #include "switch/nx_game.h"
+#include "switch/nx_profile.h"
 #define ROM_DIR NX_GAME_DIR
 #define DEFAULT_REPLAY_OUT nx_game_replay_dir()
 #else
@@ -407,26 +408,6 @@ static const char *find_rom(void)
     return result;
 }
 
-#if defined(__SWITCH__)
-/* The save takes the ROM's name, as in mGBA: "<name>.gba" saves to
- * "<name>.sav" beside it, so an emulator's ROM and save pair can be copied
- * as they are. An emerald.sav from before this rule is still used while no
- * "<name>.sav" exists. */
-static const char *save_beside_rom(const char *rom)
-{
-    static char path[1024];
-    const char *dot = strrchr(rom, '.');
-
-    if (dot == NULL || (size_t)(dot - rom) + sizeof ".sav" > sizeof path)
-        return NX_GAME_SAVE;
-    (void)snprintf(path, sizeof path, "%.*s.sav", (int)(dot - rom), rom);
-    if (access(path, F_OK) != 0 && access(NX_GAME_SAVE, F_OK) == 0)
-        return NX_GAME_SAVE;
-    (void)fprintf(stderr, "esmeralda: save %s\n", path);
-    return path;
-}
-#endif
-
 /* A replay runs from a clean start: no save, and a clock that starts at a
  * fixed time and advances with the frames, so the run does not depend on
  * the host's clock or time zone. */
@@ -668,8 +649,11 @@ int main(int argc, char **argv)
     if (options.rom_path == NULL)
         return fail(2, "No Pokemon Emerald (USA) ROM (.gba) found.");
 #if defined(__SWITCH__)
-    if (!options.save_given)
-        options.save_path = save_beside_rom(options.rom_path);
+    if (!options.save_given && options.replay_path == NULL
+        && (options.save_path = nx_profile_save_path(options.rom_path)) == NULL) {
+        video_shutdown(); /* the player cancelled the profile selector */
+        return 0;
+    }
 #endif
     if (options.replay_path != NULL && start_replay() != 0)
         return fail(2, "The replay script failed to load.");
