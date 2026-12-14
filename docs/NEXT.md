@@ -81,6 +81,23 @@ Why this order:
     small, touch no save data, and use the same bag code as the Y shortcut.
     With BUTTON MODE L=A, L is A as everywhere else, so only R turns the
     pocket. The pocket keys follow the remapping.
+    **Move effectiveness icon** (owner, 2026-12-14, placed in W1). A small
+    icon beside each move name in the battle's move menu:
+    - a green ▲ for super effective (2× and 4×);
+    - a red ▼ for not very effective;
+    - a grey dash or dot for neutral;
+    - an ✕ for no effect;
+    - no icon for status moves.
+
+    The details:
+    - **What it reads:** the target's types only, from the game's own type
+      chart. Abilities such as Levitate are not revealed. In double battles,
+      it measures against the target the cursor would hit.
+    - **Default:** off, so the original game is unchanged until the owner
+      turns it on.
+    - **Order:** it comes after the widescreen battles merge, because that
+      work changes the move menu's layout. The glyphs are drawn in the
+      game's style.
   - **W2:** reusable TMs, trade evolutions without trading, forget HMs
     anywhere.
   - **W3** (approved 2026-12-14): the 16 features below, from the research.
