@@ -10,9 +10,9 @@ Those projects, and the ports in `docs/PRIOR_ART.md`, are reference only.
 1. **ROM-gated.** The build refuses to run without the owner's ROM, USA sha1
    `f3ae0881…` (`third_party/pokeemerald/rom.sha1`). Never commit or share a
    ROM, a BIOS, a save, or an SD folder that contains one.
-   Exception (owner, 2026-12-14): the NRO's icon may be the official box
-   art (`platform/switch/icon.jpg`), for the hbmenu entry and a HOME
-   forwarder.
+   Exception (owner, 2026-12-14): the NRO's icon is the official box art
+   (`platform/switch/icon.jpg`), for the hbmenu entry and a HOME forwarder,
+   in private builds and public releases alike.
 2. **pret is pinned and untouched.** `third_party/pokeemerald` is a submodule.
    Port changes go in `platform/` or as patches applied at build time, so a
    pret bump stays a one-line diff.

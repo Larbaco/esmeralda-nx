@@ -17,7 +17,7 @@ used by one agent at a time.
 | Track | Order |
 |---|---|
 | **A. Distribution** (critical path) | 1. D0+D1, the binary assets from the ROM (running). 2. D2, the songs. 3. D3, the text from the ROM **together with** the runtime LANGUAGE option (one NRO, the translation catalog as an overlay). 4. D4, the owner's decision on the remaining tables. 5. D5, the release: an original icon, a public repo, the tag workflow, and the first public preview. |
-| **B. Features** | 1. Widescreen battles (running). 2. Controls: ZL/ZR speed 1–8× with the overlay and sound off above 2×; X map and Y bag; remapping with reset; the page-2 hint on OPTION page 1. 3. QoL W1, with L/R bag pockets. 4. Music at normal speed whatever the game speed (after controls, so fast-forward has sound). 5. QoL W2. 6. QoL W3. 7. The map zoom-out, last. |
+| **B. Features** | 1. Widescreen battles (running). 2. Controls: ZL/ZR speed 1–8× with the overlay and sound off above 2×; X map and Y bag; remapping with reset; the page-2 hint on OPTION page 1; a QUIT GAME entry in the START menu (below). 3. QoL W1, with L/R bag pockets. 4. Music at normal speed whatever the game speed (after controls, so fast-forward has sound). 5. QoL W2. 6. QoL W3. 7. The map zoom-out, last. |
 | **C. Translation** | Waves 1 to 3 of `docs/TRANSLATION.md` (intro, menus and battle UI; Littleroot to Rustboro; items, moves, Pokédex), in that order. The catalog survives D3's change of how it is applied. Wave 4 comes after the release, or when the owner asks. |
 | **Owner** | Test on the OLED: profiles, the forwarder, and the `boot.log` `profile:` lines read over FTP. Before D5: the icon idea, and whether to make this repo public or create a release repo. At D4: the tables decision. |
 
@@ -199,6 +199,16 @@ game reads is the same three rows, `PlatformSettingGet` at the place it
 changes the game.
 
 ## Queued fixes
+
+- **QUIT GAME in the START menu** (owner, 2026-12-14). It sits in track B,
+  step 2, because it touches the same menus.
+  - It is a START menu entry with a YES/NO confirmation: "Quit the game?
+    Progress since your last save will be lost." YES leaves cleanly to the
+    loader: the threads closed, the log flushed, `exit: done`.
+  - Today the owner closes from HOME, which kills the process, so the log's
+    last lines are lost.
+  - It goes after the original entries, so `menus.replay`'s cursor indexes
+    stay valid.
 
 - **Page 1 of OPTION shows that page 2 exists** (owner, 2026-12-14, not
   urgent). Use a small icon, for example an "L/R" or arrow glyph in the

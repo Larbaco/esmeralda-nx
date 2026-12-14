@@ -13,9 +13,13 @@ not affiliated with ...".
 1. **pret's assets are compiled in.** Graphics, palettes, tilemaps, map
    blocks, sound samples, songs and text are built from pret's files into
    the NRO's data.
-2. **The icon is the official box art.** The owner allowed it for private
+2. ~~**The icon is the official box art.**~~ Settled: the owner keeps the
+   official box art as the icon in public releases too, as an exception to
+   rule 1 (2026-12-14). It was first allowed for private
    use only (CLAUDE.md rule 1).
-3. **The repo is private.** A public release needs a public repo, or a
+3. **The repo is private.** The owner decided on 2026-12-14 that **this
+   repo** becomes the public one (see the pre-public audit in D5). Before
+   that, the plan allowed a public repo, or a
    public release repo that holds only code and the NRO.
 
 The decompiled C stays in the NRO, as dw3's does. That is a risk the owner
@@ -40,7 +44,7 @@ offsets and hashes are facts about the ROM, not its content.
 | **D2** | Songs: the m4a sequence data, assembled from `sound/songs`. | The same, for songs. |
 | **D3** | Text: the strings in the data scripts and in C (`_("...")`). The PT-BR translation (`docs/TRANSLATION.md`) becomes our own catalog applied over the text read from the ROM. | The same, for text. |
 | **D4** | What remains, such as species, move, item and trainer tables. The owner decides between ROM-loaded and "code-like" data shipped as dw3 ships its tables. | The owner's decision is recorded here. |
-| **D5** | Release: an original icon (no official art), a public repo or release repo, a tag-driven release workflow modelled on dw3's `switch-release.yml` (NRO + ELF zip + README), and the own-ROM / not-affiliated note. | A tagged release builds in CI from code alone and runs from a player's ROM. |
+| **D5** | Release. The icon stays the official box art (owner's exception). Then:<br>1. **Pre-public audit** of this repo's whole history, which then becomes public:<br>&nbsp;&nbsp;• no ROM, BIOS, save or asset bytes in any commit (leak checker over history);<br>&nbsp;&nbsp;• the evidence screenshots reviewed;<br>&nbsp;&nbsp;• personal data reviewed: commit author emails, home paths, Switch IP and nicknames in docs.<br>2. A tag-driven release workflow modelled on dw3's `switch-release.yml` (NRO + ELF zip + README).<br>3. The own-ROM / not-affiliated note. | A tagged release builds in CI from code alone and runs from a player's ROM. The audit is clean and the owner has flipped the repo to public. |
 
 ## Rules for every phase
 
