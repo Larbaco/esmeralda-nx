@@ -275,25 +275,26 @@ static uint32_t tile_row_offset(const struct ppu_obj *obj, enum obj_mapping mapp
 }
 
 /* The colour index (0 = transparent) of dot dot_x (0-7) of a tile row. */
-static uint32_t row_index(const struct ppu_obj *obj, uint32_t row_offset, uint32_t dot_x)
+static uint32_t row_index(const unsigned char *vram, const struct ppu_obj *obj, uint32_t row_offset, uint32_t dot_x)
 {
     if (obj->attr0 & ATTR0_8BPP)
-        return ppu_obj_vram_byte(row_offset + dot_x);
-    return ppu_4bpp_index(ppu_obj_vram_byte(row_offset + dot_x / PPU_DOTS_PER_BYTE_4BPP), dot_x);
+        return ppu_obj_vram_byte(vram, row_offset + dot_x);
+    return ppu_4bpp_index(ppu_obj_vram_byte(vram, row_offset + dot_x / PPU_DOTS_PER_BYTE_4BPP), dot_x);
 }
 
 /* The colour index (0 = transparent) of image dot (tx, ty). */
-static uint32_t colour_index(const struct ppu_obj *obj, enum obj_mapping mapping, uint32_t tx, uint32_t ty)
+static uint32_t colour_index(const unsigned char *vram, const struct ppu_obj *obj, enum obj_mapping mapping,
+                             uint32_t tx, uint32_t ty)
 {
-    return row_index(obj, tile_row_offset(obj, mapping, tx / PPU_TILE_SIZE, ty), tx % PPU_TILE_SIZE);
+    return row_index(vram, obj, tile_row_offset(obj, mapping, tx / PPU_TILE_SIZE, ty), tx % PPU_TILE_SIZE);
 }
 
-static uint16_t obj_colour(const struct ppu_obj *obj, uint32_t index)
+static uint16_t obj_colour(const unsigned char *pltt, const struct ppu_obj *obj, uint32_t index)
 {
     if (obj->attr0 & ATTR0_8BPP)
-        return ppu_palette_colour(PPU_OBJ_PALETTE_FIRST + index);
+        return ppu_palette_colour(pltt, PPU_OBJ_PALETTE_FIRST + index);
     const uint32_t bank = (uint32_t)(obj->attr2 >> ATTR2_PALETTE_SHIFT);
-    return ppu_palette_colour_4bpp(PPU_OBJ_PALETTE_FIRST, bank, index);
+    return ppu_palette_colour_4bpp(pltt, PPU_OBJ_PALETTE_FIRST, bank, index);
 }
 
 /* The mosaic block size along one axis for obj: 1 unless it has mosaic on. */
@@ -304,7 +305,8 @@ static int32_t mosaic_size(const struct ppu_obj *obj, uint16_t mosaic, unsigned 
 
 /* Writes one dot of obj at line buffer index x, if it wins against what is
  * there. */
-static void put_dot(const struct ppu_obj *obj, uint32_t index, int32_t x, struct ppu_obj_line *out)
+static void put_dot(const unsigned char *pltt, const struct ppu_obj *obj, uint32_t index, int32_t x,
+                    struct ppu_obj_line *out)
 {
     const enum obj_mode mode = mode_of(obj->attr0);
     if (mode == MODE_OBJ_WINDOW) {
@@ -314,7 +316,7 @@ static void put_dot(const struct ppu_obj *obj, uint32_t index, int32_t x, struct
     const uint8_t priority = (uint8_t)((obj->attr2 >> ATTR2_PRIORITY_SHIFT) & PPU_PRIORITY_MASK);
     if (out->colour[x] != PPU_TRANSPARENT && out->priority[x] <= priority)
         return; /* drawn earlier (lower OAM index) at the same or a better priority */
-    out->colour[x] = obj_colour(obj, index);
+    out->colour[x] = obj_colour(pltt, obj, index);
     out->priority[x] = priority;
     out->priorities |= (uint8_t)(1u << priority);
     out->semi_transparent[x] = mode == MODE_SEMI_TRANSPARENT;
@@ -344,6 +346,7 @@ static void store_bytes8(void *p, obj_dots8 v)
 static void draw_plain_row(const struct ppu_view *view, const struct ppu_obj *obj, enum obj_mapping mapping,
                            int32_t row, struct ppu_obj_line *out)
 {
+    const unsigned char *const vram = ppu_vram, *const pltt = ppu_pltt;
     const int32_t view_end = view->x0 + (int32_t)view->count;
     const int32_t first = obj->x < view->x0 ? view->x0 - obj->x : 0;
     const int32_t end = obj->x + obj->width > view_end ? view_end - obj->x : obj->width;
@@ -356,7 +359,7 @@ static void draw_plain_row(const struct ppu_view *view, const struct ppu_obj *ob
         const uint32_t offset = tile_row_offset(obj, mapping, tile_col, ty);
         for (uint32_t dot_x = 0; dot_x < PPU_TILE_SIZE; dot_x++) {
             const uint32_t tx = tile_col * PPU_TILE_SIZE + dot_x;
-            index[hflip ? (uint32_t)obj->width - 1 - tx : tx] = (uint8_t)row_index(obj, offset, dot_x);
+            index[hflip ? (uint32_t)obj->width - 1 - tx : tx] = (uint8_t)row_index(vram, obj, offset, dot_x);
         }
     }
     const enum obj_mode mode = mode_of(obj->attr0);
@@ -367,8 +370,8 @@ static void draw_plain_row(const struct ppu_view *view, const struct ppu_obj *ob
         const uint16_t semi = mode == MODE_SEMI_TRANSPARENT;
         const uint32_t bank = PPU_OBJ_PALETTE_FIRST + (uint32_t)(obj->attr2 >> ATTR2_PALETTE_SHIFT) * PPU_PALETTE_BANK_COLOURS;
         obj_dots8 low, high, put = {0};
-        memcpy(&low, ppu_pltt + bank * PPU_COLOUR_BYTES, sizeof low);
-        memcpy(&high, ppu_pltt + (bank + OBJ_DOTS8) * PPU_COLOUR_BYTES, sizeof high);
+        memcpy(&low, pltt + bank * PPU_COLOUR_BYTES, sizeof low);
+        memcpy(&high, pltt + (bank + OBJ_DOTS8) * PPU_COLOUR_BYTES, sizeof high);
         for (; col + OBJ_DOTS8 <= end; col += OBJ_DOTS8) {
             const int32_t x = obj->x + col - view->x0;
             const obj_dots8 i = load_bytes8(index + col);
@@ -390,12 +393,13 @@ static void draw_plain_row(const struct ppu_view *view, const struct ppu_obj *ob
     }
     for (; col < end; col++)
         if (index[col] != 0)
-            put_dot(obj, index[col], obj->x + col - view->x0, out);
+            put_dot(pltt, obj, index[col], obj->x + col - view->x0, out);
 }
 
 static void draw_obj(const struct ppu_regs *regs, const struct ppu_view *view, const struct line_obj *entry,
                      uint16_t line, struct ppu_obj_line *out)
 {
+    const unsigned char *const vram = ppu_vram, *const pltt = ppu_pltt;
     const int32_t view_end = view->x0 + (int32_t)view->count;
     const struct ppu_obj *obj = &entry->obj;
     const enum obj_mapping mapping = (regs->dispcnt & PPU_DISPCNT_OBJ_1D) ? OBJ_MAPPING_1D : OBJ_MAPPING_2D;
@@ -421,9 +425,9 @@ static void draw_obj(const struct ppu_regs *regs, const struct ppu_view *view, c
         int32_t tx, ty;
         if (!image_dot(obj, sample_x - obj->x, row, &tx, &ty))
             continue;
-        const uint32_t index = colour_index(obj, mapping, (uint32_t)tx, (uint32_t)ty);
+        const uint32_t index = colour_index(vram, obj, mapping, (uint32_t)tx, (uint32_t)ty);
         if (index != 0)
-            put_dot(obj, index, x - view->x0, out);
+            put_dot(pltt, obj, index, x - view->x0, out);
     }
 }
 

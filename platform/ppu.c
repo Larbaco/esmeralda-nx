@@ -384,7 +384,7 @@ static int draw_line(const struct captured_line *state, const struct ppu_view *v
     else
         ppu_obj_clear_line(&layers.obj);
     ppu_window_render_line(regs, view, line, &layers.obj, layers.window);
-    const uint16_t backdrop = ppu_palette_colour(PPU_BACKDROP_COLOUR_INDEX);
+    const uint16_t backdrop = ppu_palette_colour(ppu_pltt, PPU_BACKDROP_COLOUR_INDEX);
     /* ppu_blend_pixel returns the top colour where the window turns effects
      * off, and everywhere when BLDCNT can change nothing. */
     const bool line_blends = (regs->bldcnt & (BLDCNT_EFFECT_BITS | BLDCNT_SECOND_TARGET_BITS)) != 0;
