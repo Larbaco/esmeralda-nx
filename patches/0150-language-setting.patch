@@ -1,3 +1,9 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 06:19:59 -0300
+Subject: [PATCH] the LANGUAGE setting on OPTION page two
+
+---
 diff --git a/include/platform/port_settings.h b/include/platform/port_settings.h
 --- a/include/platform/port_settings.h
 +++ b/include/platform/port_settings.h
@@ -8,11 +14,11 @@ diff --git a/include/platform/port_settings.h b/include/platform/port_settings.h
 +    PORT_SETTING_LANGUAGE,
      PORT_SETTING_COUNT,
  };
- 
+
 @@ -29,6 +30,13 @@
      PORT_FILTER_COUNT,
  };
- 
+
 +enum
 +{
 +    PORT_LANGUAGE_EN,
@@ -29,7 +35,7 @@ diff --git a/src/option_menu.c b/src/option_menu.c
 @@ -710,6 +710,10 @@
  static const u8 sText_FilterSharp[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SHARP");
  static const u8 sText_FilterNearest[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}NEAREST");
- 
+
 +static const u8 sText_Language[] = _("LANGUAGE");
 +static const u8 sText_LanguageEnglish[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ENGLISH");
 +static const u8 sText_LanguagePortuguese[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}PORTUGUÊS");
@@ -43,5 +49,5 @@ diff --git a/src/option_menu.c b/src/option_menu.c
      {PORT_SETTING_FILTER, sText_Filter, {sText_FilterSharp, sText_FilterNearest}},
 +    {PORT_SETTING_LANGUAGE, sText_Language, {sText_LanguageEnglish, sText_LanguagePortuguese}},
  };
- 
+
  #define PORT_ROW_CANCEL ARRAY_COUNT(sPortOptionRows)

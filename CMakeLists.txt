@@ -39,6 +39,13 @@ if(PRET_APPLY_PATCHES)
   endif()
   file(GLOB patch_files CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/patches/*")
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${patch_files})
+elseif(NOT NINTENDO_SWITCH)
+  # The developer's patch workspace has the same includes, but no copy
+  # step. Generate only the ignored headers, leaving tracked files alone.
+  execute_process(COMMAND python3 -I "${CMAKE_SOURCE_DIR}/tools/translation/apply.py"
+    "${PRET_DIR}" "${CMAKE_SOURCE_DIR}/translations/pt-BR" COMMAND_ERROR_IS_FATAL ANY)
+endif()
+if(NOT NINTENDO_SWITCH)
   file(GLOB catalog_files CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/translations/pt-BR/*.tr"
     "${CMAKE_SOURCE_DIR}/tools/translation/*.py")
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
@@ -156,6 +163,9 @@ foreach(src IN LISTS PRET_DATA_SOURCES)
     DEPENDS "${PRET_DIR}/${src}" ${PRET_ASM_INCLUDES} ${ASM_FILTER_FILES} "${OPERANDS_CHECKED}" ${PRET_PREPROC}
             ${ROM_ASSET_DEPENDS}
     COMMENT "Assembling ${src}")
+  if(src STREQUAL "data/event_scripts.s")
+    add_custom_command(OUTPUT "${obj}" APPEND DEPENDS "${PRET_DIR}/include/platform/ptbr_labels.inc")
+  endif()
   list(APPEND PRET_DATA_OBJECTS "${obj}")
 endforeach()
 

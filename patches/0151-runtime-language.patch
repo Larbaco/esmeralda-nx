@@ -1,10 +1,16 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 06:19:59 -0300
+Subject: [PATCH] select Portuguese word order and units at runtime
+
+---
 diff --git a/include/platform/language.h b/include/platform/language.h
 --- a/include/platform/language.h
 +++ b/include/platform/language.h
 @@ -1,15 +1,20 @@
  #ifndef GUARD_PLATFORM_LANGUAGE_H
  #define GUARD_PLATFORM_LANGUAGE_H
- 
+
 -// The game's language, as the code sees it (docs/TRANSLATION.md).
 -//
 -// PORT_LANG_PTBR is the one predicate for every place where Brazilian
@@ -30,7 +36,7 @@ diff --git a/include/platform/language.h b/include/platform/language.h
 +};
 +
 +const unsigned char *PortText(const unsigned char *source);
- 
+
  #endif // GUARD_PLATFORM_LANGUAGE_H
 diff --git a/src/battle_message.c b/src/battle_message.c
 --- a/src/battle_message.c
@@ -58,7 +64,7 @@ diff --git a/src/battle_message.c b/src/battle_message.c
 +    if (PortLanguageIsPtBr() && GetBattlerSide(battler) != B_SIDE_PLAYER) \
          StringAppend(text, toCpy);                                      \
      toCpy = text;
- 
+
 @@ -2316,7 +2315,7 @@
  // noun goes first: "FRUTA <name>".
  static void CopyEnigmaBerryName(u8 *dst, const u8 *name)
@@ -84,7 +90,7 @@ diff --git a/src/battle_message.c b/src/battle_message.c
 -                if (!PORT_LANG_PTBR)
 +                if (!PortLanguageIsPtBr())
                      StringAppend(dst, affix);
- 
+
                  GetMonData(&gEnemyParty[src[srcID + 2]], MON_DATA_NICKNAME, nickname);
              }
              StringGet_Nickname(nickname);
@@ -100,7 +106,7 @@ diff --git a/src/berry_tag_screen.c b/src/berry_tag_screen.c
 @@ -419,7 +419,7 @@
      {
          u32 inches, fraction;
- 
+
 -        if (PORT_LANG_PTBR)
 +        if (PortLanguageIsPtBr())
          {
@@ -112,7 +118,7 @@ diff --git a/src/international_string_util.c b/src/international_string_util.c
 @@ -88,7 +88,7 @@
  {
      u8 *str;
- 
+
 -    if (PORT_LANG_PTBR)
 +    if (PortLanguageIsPtBr())
      {
@@ -124,7 +130,7 @@ diff --git a/src/item.c b/src/item.c
 @@ -110,7 +110,7 @@
      else
          berryString = gText_Berries;
- 
+
 -    if (PORT_LANG_PTBR)
 +    if (PortLanguageIsPtBr())
      {
@@ -136,7 +142,7 @@ diff --git a/src/naming_screen.c b/src/naming_screen.c
 @@ -1721,7 +1721,7 @@
  {
      u8 buffer[32];
- 
+
 -    if (PORT_LANG_PTBR)
 +    if (PortLanguageIsPtBr())
      {
@@ -148,7 +154,7 @@ diff --git a/src/pokedex.c b/src/pokedex.c
 @@ -4158,7 +4158,7 @@
      u32 inches, feet;
      u8 i = 0;
- 
+
 -    if (PORT_LANG_PTBR)
 +    if (PortLanguageIsPtBr())
      {
@@ -157,7 +163,7 @@ diff --git a/src/pokedex.c b/src/pokedex.c
 @@ -4216,7 +4216,7 @@
      u8 i;
      u32 lbs = (weight * 100000) / 4536;
- 
+
 -    if (PORT_LANG_PTBR)
 +    if (PortLanguageIsPtBr())
      {

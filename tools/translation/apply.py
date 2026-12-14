@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the PT-BR catalog against a fresh patched tree and emit the
+"""Validate the PT-BR catalog against a patched tree and emit the
 address overlay in that build copy (tools/apply_patches.sh).
 
   apply.py PRET_BUILD_COPY CATALOG_DIR
@@ -72,6 +72,7 @@ def generate(root: Path, entries: dict[str, pretscan.Entry], translations: dict[
     # offsets on both targets, with no ELF parser or duplicate C declarations.
     groups: dict[str, list[str]] = {}
     labels = []
+    map_names = {}
     for key, pt in translations.items():
         entry = entries[key]
         path = entry.file
@@ -82,14 +83,16 @@ def generate(root: Path, entries: dict[str, pretscan.Entry], translations: dict[
             labels.append(key)
             path = 'src/strings.c'
         elif entry.kind == 'json':
+            # jsonproc shares equal map names unless name_clone is set.
+            if map_names.setdefault(entry.text, pt) != pt:
+                raise SystemExit(f'{key}: inconsistent translations for shared map name {entry.text}')
             path = 'src/region_map.c'
             expr = f'gRegionMapEntries[{key.removesuffix(".name")}].name'
         groups.setdefault(path, []).append(f'    {{{expr}, (const u8[])_("{pt}")}},\n')
 
     # .global changes visibility only. The original labels, their contents
     # and the bytecode's slot-relative pointers stay exactly where they were.
-    with (root / 'data/event_scripts.s').open('a', encoding='utf-8') as asm:
-        asm.write('\n')
+    with (root / 'include/platform/ptbr_labels.inc').open('w', encoding='utf-8') as asm:
         for label in labels:
             asm.write(f'\t.global {label}\n')
 
@@ -97,8 +100,8 @@ def generate(root: Path, entries: dict[str, pretscan.Entry], translations: dict[
     registry = []
     for path, rows in sorted(groups.items()):
         name = 'ptbr_' + path.replace('/', '_').replace('.', '_')
-        with (root / path).open('a', encoding='utf-8') as source:
-            source.write(f'\n#include "platform/{name}.inc"\n')
+        if f'#include "platform/{name}.inc"' not in (root / path).read_text(encoding='utf-8'):
+            raise SystemExit(f'{path}: add #include "platform/{name}.inc" after the definitions (patch 0153)')
         # Keep generated literals out of pretscan's C source inventory.
         with (root / f'include/platform/{name}.inc').open('w', encoding='utf-8') as table:
             table.write('#include "platform/language.h"\n')
