@@ -1,0 +1,165 @@
+diff --git a/include/platform/language.h b/include/platform/language.h
+--- a/include/platform/language.h
++++ b/include/platform/language.h
+@@ -1,15 +1,20 @@
+ #ifndef GUARD_PLATFORM_LANGUAGE_H
+ #define GUARD_PLATFORM_LANGUAGE_H
+ 
+-// The game's language, as the code sees it (docs/TRANSLATION.md).
+-//
+-// PORT_LANG_PTBR is the one predicate for every place where Brazilian
+-// Portuguese needs the code to differ from the English game: word order,
+-// units, a word that does not fit its box. It is 0 unless the build writes
+-// the pt-BR catalog (tools/translation/apply.py replaces this line with a 1),
+-// so each `if (PORT_LANG_PTBR)` folds away and the English game's code, data
+-// and pixels are pret's. The runtime language option (distribution phase D3)
+-// replaces this one definition with a read of the setting.
+-#define PORT_LANG_PTBR 0
++#include "platform/port_settings.h"
++
++static inline int PortLanguageIsPtBr(void)
++{
++    return PlatformSettingGet(PORT_SETTING_LANGUAGE) == PORT_LANGUAGE_PT_BR;
++}
++
++// The catalog uses addresses, including those of fixed-size name fields.
++struct PortTranslation
++{
++    const unsigned char *en;
++    const unsigned char *pt;
++};
++
++const unsigned char *PortText(const unsigned char *source);
+ 
+ #endif // GUARD_PLATFORM_LANGUAGE_H
+diff --git a/src/battle_message.c b/src/battle_message.c
+--- a/src/battle_message.c
++++ b/src/battle_message.c
+@@ -2295,11 +2295,10 @@
+             toCpy = sText_FoePkmnPrefix;                                \
+         else                                                            \
+             toCpy = sText_WildPkmnPrefix;                               \
+-        while (!PORT_LANG_PTBR && *toCpy != EOS)                        \
++        if (!PortLanguageIsPtBr())                                      \
+         {                                                               \
+-            dst[dstID] = *toCpy;                                        \
+-            dstID++;                                                    \
+-            toCpy++;                                                    \
++            while (*toCpy != EOS)                                       \
++                dst[dstID++] = *toCpy++;                                \
+         }                                                               \
+         GetMonData(&gEnemyParty[monIndex], MON_DATA_NICKNAME, text);    \
+     }                                                                   \
+@@ -2308,7 +2307,7 @@
+         GetMonData(&gPlayerParty[monIndex], MON_DATA_NICKNAME, text);   \
+     }                                                                   \
+     StringGet_Nickname(text);                                           \
+-    if (PORT_LANG_PTBR && GetBattlerSide(battler) != B_SIDE_PLAYER)     \
++    if (PortLanguageIsPtBr() && GetBattlerSide(battler) != B_SIDE_PLAYER) \
+         StringAppend(text, toCpy);                                      \
+     toCpy = text;
+ 
+@@ -2316,7 +2315,7 @@
+ // noun goes first: "FRUTA <name>".
+ static void CopyEnigmaBerryName(u8 *dst, const u8 *name)
+ {
+-    if (PORT_LANG_PTBR)
++    if (PortLanguageIsPtBr())
+     {
+         StringCopy(dst, sText_BerrySuffix);
+         StringAppend(dst, name);
+@@ -2797,7 +2796,7 @@
+         {
+         case B_BUFF_STRING: // battle string
+             hword = T1_READ_16(&src[srcID + 1]);
+-            if (PORT_LANG_PTBR
++            if (PortLanguageIsPtBr()
+              && (hword == STRINGID_STATSHARPLY || hword == STRINGID_STATHARSHLY)
+              && src[srcID + 3] == B_BUFF_STRING)
+             {
+@@ -2846,14 +2845,14 @@
+                     affix = sText_FoePkmnPrefix;
+                 else
+                     affix = sText_WildPkmnPrefix;
+-                if (!PORT_LANG_PTBR)
++                if (!PortLanguageIsPtBr())
+                     StringAppend(dst, affix);
+ 
+                 GetMonData(&gEnemyParty[src[srcID + 2]], MON_DATA_NICKNAME, nickname);
+             }
+             StringGet_Nickname(nickname);
+             StringAppend(dst, nickname);
+-            if (PORT_LANG_PTBR && GetBattlerSide(src[srcID + 1]) != B_SIDE_PLAYER)
++            if (PortLanguageIsPtBr() && GetBattlerSide(src[srcID + 1]) != B_SIDE_PLAYER)
+                 StringAppend(dst, affix); // "ZIGZAGOON selvagem", not "Wild ZIGZAGOON"
+             srcID += 3;
+             break;
+diff --git a/src/berry_tag_screen.c b/src/berry_tag_screen.c
+--- a/src/berry_tag_screen.c
++++ b/src/berry_tag_screen.c
+@@ -419,7 +419,7 @@
+     {
+         u32 inches, fraction;
+ 
+-        if (PORT_LANG_PTBR)
++        if (PortLanguageIsPtBr())
+         {
+             // The size is in millimeters: 20 is "2,0 cm" (the catalog's gText_Var1DotVar2).
+             inches = berry->size / 10;
+diff --git a/src/international_string_util.c b/src/international_string_util.c
+--- a/src/international_string_util.c
++++ b/src/international_string_util.c
+@@ -88,7 +88,7 @@
+ {
+     u8 *str;
+ 
+-    if (PORT_LANG_PTBR)
++    if (PortLanguageIsPtBr())
+     {
+         // "POKéMON SEMENTE": the category follows the noun it qualifies.
+         str = StringCopy(dest, gText_Pokemon);
+diff --git a/src/item.c b/src/item.c
+--- a/src/item.c
++++ b/src/item.c
+@@ -110,7 +110,7 @@
+     else
+         berryString = gText_Berries;
+ 
+-    if (PORT_LANG_PTBR)
++    if (PortLanguageIsPtBr())
+     {
+         // "FRUTA CHERI", "FRUTAS CHERI": the noun comes first.
+         txtPtr = StringCopy(dst, berryString);
+diff --git a/src/naming_screen.c b/src/naming_screen.c
+--- a/src/naming_screen.c
++++ b/src/naming_screen.c
+@@ -1721,7 +1721,7 @@
+ {
+     u8 buffer[32];
+ 
+-    if (PORT_LANG_PTBR)
++    if (PortLanguageIsPtBr())
+     {
+         // "Apelido de {STR_VAR_1}?": the species goes where the title says, not before it.
+         StringCopy(gStringVar1, gSpeciesNames[sNamingScreen->monSpecies]);
+diff --git a/src/pokedex.c b/src/pokedex.c
+--- a/src/pokedex.c
++++ b/src/pokedex.c
+@@ -4158,7 +4158,7 @@
+     u32 inches, feet;
+     u8 i = 0;
+ 
+-    if (PORT_LANG_PTBR)
++    if (PortLanguageIsPtBr())
+     {
+         // The height is in decimeters: 17 is "1,7 m".
+         buffer[i++] = EXT_CTRL_CODE_BEGIN;
+@@ -4216,7 +4216,7 @@
+     u8 i;
+     u32 lbs = (weight * 100000) / 4536;
+ 
+-    if (PORT_LANG_PTBR)
++    if (PortLanguageIsPtBr())
+     {
+         // The weight is in hectograms: 69 is "6,9 kg". Three digits before the
+         // comma, as many columns as the English lbs. value uses.

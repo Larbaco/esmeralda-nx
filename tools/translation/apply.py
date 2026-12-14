@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
-"""Applier: writes a catalog into a patched pret build copy.
+"""Validate the PT-BR catalog against a fresh patched tree and emit the
+address overlay in that build copy (tools/apply_patches.sh).
 
   apply.py PRET_BUILD_COPY CATALOG_DIR
 
-tools/apply_patches.sh --lang runs it after the patch series, so a language
-build is the pinned pret, the patches, and this. For every catalog record with
-a `>` text it finds the string by key and replaces its text: `.string` lines
-in data/, `_("...")` in src/, `"name"` in the region map JSON. It refuses (exit
-1, nothing written) a record that
+Reject a record before generation if it
   - names a key the tree does not have, or whose English (`<` lines) is not
     the tree's: pret changed under the translation, so it needs a look;
   - has a character the patched charmap cannot print, or lacks a {CODE} the
@@ -64,31 +61,63 @@ def main() -> int:
         if len(errors) > 40:
             print(f'  ... and {len(errors) - 40} more', file=sys.stderr)
         return 1
-    n = pretscan.apply_text(root, replacements)
-    print(f'apply.py: {n} string(s) written into {root}')
-    set_language(root, cat_dir.name)
+    generate(root, by_key, replacements)
+    print(f'apply.py: {len(replacements)} PT-BR strings in the runtime overlay')
     return 0
 
 
-# The patched tree's language predicates (patch 0111, include/platform/language.h):
-# each language's catalog turns its own to 1. A catalog directory with no
-# predicate (a language the code does not special-case) leaves the file as is.
-LANGUAGE_PREDICATES = {'pt-BR': 'PORT_LANG_PTBR'}
+def generate(root: Path, entries: dict[str, pretscan.Entry], translations: dict[str, str]) -> None:
+    # Keep each C initializer in the unit that defines its English object.
+    # That gives us static symbols, type-correct array strides and field
+    # offsets on both targets, with no ELF parser or duplicate C declarations.
+    groups: dict[str, list[str]] = {}
+    labels = []
+    for key, pt in translations.items():
+        entry = entries[key]
+        path = entry.file
+        expr = key.split(':')[-1]
+        if entry.kind == 'inc':
+            if not entry.eos or not key.isidentifier():
+                raise SystemExit(f'{key}: expected a labeled, terminated script string')
+            labels.append(key)
+            path = 'src/strings.c'
+        elif entry.kind == 'json':
+            path = 'src/region_map.c'
+            expr = f'gRegionMapEntries[{key.removesuffix(".name")}].name'
+        groups.setdefault(path, []).append(f'    {{{expr}, (const u8[])_("{pt}")}},\n')
 
+    # .global changes visibility only. The original labels, their contents
+    # and the bytecode's slot-relative pointers stay exactly where they were.
+    with (root / 'data/event_scripts.s').open('a', encoding='utf-8') as asm:
+        asm.write('\n')
+        for label in labels:
+            asm.write(f'\t.global {label}\n')
 
-def set_language(root: Path, lang: str) -> None:
-    macro = LANGUAGE_PREDICATES.get(lang)
-    if macro is None:
-        return
-    header = root / 'include' / 'platform' / 'language.h'
-    if not header.exists():
-        raise SystemExit(f'apply.py: {header} is missing (patch 0111, the language predicate)')
-    text = header.read_text(encoding='utf-8')
-    line = f'#define {macro} 0'
-    if line not in text:
-        raise SystemExit(f'apply.py: {header} has no `{line}`')
-    header.write_text(text.replace(line, f'#define {macro} 1'), encoding='utf-8')
-    print(f'apply.py: {macro} is 1 in {header.relative_to(root)}')
+    declarations = []
+    registry = []
+    for path, rows in sorted(groups.items()):
+        name = 'ptbr_' + path.replace('/', '_').replace('.', '_')
+        with (root / path).open('a', encoding='utf-8') as source:
+            source.write(f'\n#include "platform/{name}.inc"\n')
+        # Keep generated literals out of pretscan's C source inventory.
+        with (root / f'include/platform/{name}.inc').open('w', encoding='utf-8') as table:
+            table.write('#include "platform/language.h"\n')
+            if path == 'src/strings.c':
+                for label in labels:
+                    table.write(f'extern const u8 {label}[];\n')
+            table.write(f'const struct PortTranslation {name}[] = {{\n')
+            table.writelines(rows)
+            table.write('};\n')
+        declarations.append(f'extern const struct PortTranslation {name}[{len(rows)}];\n')
+        registry.append(f'    {{{name}, {len(rows)}}},\n')
+    # Keep at least half the hash slots free even as the catalog grows.
+    bits = (2 * len(translations) - 1).bit_length()
+    with (root / 'include/platform/ptbr.inc').open('w', encoding='utf-8') as index:
+        index.writelines(declarations)
+        index.write(f'enum {{ HASH_BITS = {bits} }};\n')
+        index.write('static const struct TranslationTable tables[] = {\n')
+        index.writelines(registry)
+        index.write('};\n')
 
 
 if __name__ == '__main__':

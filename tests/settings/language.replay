@@ -1,9 +1,11 @@
-# A restart after switching languages on page 2.
+# Reload the file left by change.replay and draw the same page in PT-BR.
 expect setting:PORT_SETTING_LANGUAGE=PORT_LANGUAGE_PT_BR
-# A start with settings.txt from change.replay: SCREEN is GBA, so frames are
-# 240 wide from the first. Run: tests/settings/run.sh
 expect setting:PORT_SETTING_SCREEN=PORT_SCREEN_GBA
-wait 2
 expect !wide
 press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
-screenshot title
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press DOWN
+press A until task:option_menu.c:Task_OptionMenuProcessInput max 600
+wait-until !fade max 600
+wait 10
+screenshot option-game

@@ -1,0 +1,310 @@
+diff --git a/src/battle_dome.c b/src/battle_dome.c
+--- a/src/battle_dome.c
++++ b/src/battle_dome.c
+@@ -1,4 +1,5 @@
+ #include "global.h"
++#include "platform/language.h"
+ #include "battle_dome.h"
+ #include "battle.h"
+ #include "battle_main.h"
+@@ -4405,8 +4406,9 @@
+     else
+         j = GetFrontierOpponentClass(trainerId);
+ 
+-    for (;gTrainerClassNames[j][i] != EOS; i++)
+-        gStringVar1[i] = gTrainerClassNames[j][i];
++    const u8 *className = PortText(gTrainerClassNames[j]);
++    for (; className[i] != EOS; i++)
++        gStringVar1[i] = className[i];
+     gStringVar1[i] = CHAR_SPACE;
+     gStringVar1[i + 1] = EOS;
+ 
+diff --git a/src/battle_message.c b/src/battle_message.c
+--- a/src/battle_message.c
++++ b/src/battle_message.c
+@@ -2345,6 +2345,7 @@
+     else
+         multiplayerId = GetMultiplayerId();
+ 
++    src = PortText(src);
+     while (*src != EOS)
+     {
+         if (*src == PLACEHOLDER_BEGIN)
+@@ -2751,7 +2752,7 @@
+                 break;
+             }
+ 
+-            // missing if (toCpy != NULL) check
++            toCpy = PortText(toCpy);
+             while (*toCpy != EOS)
+             {
+                 dst[dstID] = *toCpy;
+diff --git a/src/dynamic_placeholder_text_util.c b/src/dynamic_placeholder_text_util.c
+--- a/src/dynamic_placeholder_text_util.c
++++ b/src/dynamic_placeholder_text_util.c
+@@ -1,4 +1,5 @@
+ #include "global.h"
++#include "platform/language.h"
+ #include "text.h"
+ #include "dynamic_placeholder_text_util.h"
+ #include "string_util.h"
+@@ -22,6 +23,7 @@
+ 
+ u8 *DynamicPlaceholderTextUtil_ExpandPlaceholders(u8 *dest, const u8 *src)
+ {
++    src = PortText(src);
+     while (*src != EOS)
+     {
+         if (*src != CHAR_DYNAMIC)
+diff --git a/src/mystery_event_script.c b/src/mystery_event_script.c
+--- a/src/mystery_event_script.c
++++ b/src/mystery_event_script.c
+@@ -322,9 +322,9 @@
+     species = GetMonData(&pokemon, MON_DATA_SPECIES_OR_EGG);
+ 
+     if (species == SPECIES_EGG)
+-        StringCopyN(gStringVar1, gText_EggNickname, POKEMON_NAME_LENGTH + 1);
+-    else
+-        StringCopyN(gStringVar1, gText_Pokemon, POKEMON_NAME_LENGTH + 1);
++        StringCopy(gStringVar1, gText_EggNickname);
++    else
++        StringCopy(gStringVar1, gText_Pokemon);
+ 
+     if (gPlayerPartyCount == PARTY_SIZE)
+     {
+diff --git a/src/option_menu.c b/src/option_menu.c
+--- a/src/option_menu.c
++++ b/src/option_menu.c
+@@ -1,4 +1,5 @@
+ #include "global.h"
++#include "platform/language.h"
+ #include "option_menu.h"
+ #include "bg.h"
+ #include "gpu_regs.h"
+@@ -415,6 +416,7 @@
+     u8 dst[16];
+     u16 i;
+ 
++    text = PortText(text);
+     for (i = 0; *text != EOS && i < ARRAY_COUNT(dst) - 1; i++)
+         dst[i] = *(text++);
+ 
+@@ -710,6 +712,14 @@
+ static const u8 sText_FilterSharp[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SHARP");
+ static const u8 sText_FilterNearest[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}NEAREST");
+ 
++static const u8 sText_PortOptionPt[] = _("OPÇÕES DO PORT");
++static const u8 sText_PortPageHintPt[] = _("L/R: PÁGINA");
++static const u8 sText_ScreenPt[] = _("TELA");
++static const u8 sText_ScreenWidePt[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}AMPLA");
++static const u8 sText_FilterPt[] = _("FILTRO");
++static const u8 sText_FilterSharpPt[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}NÍTIDO");
++static const u8 sText_FilterNearestPt[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}VIZINHO");
++static const u8 sText_LanguagePt[] = _("IDIOMA");
+ static const u8 sText_Language[] = _("LANGUAGE");
+ static const u8 sText_LanguageEnglish[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ENGLISH");
+ static const u8 sText_LanguagePortuguese[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}PORTUGUÊS");
+@@ -721,13 +731,18 @@
+     u8 setting;
+     const u8 *name;
+     const u8 *values[2];
++    const u8 *namePt;
++    const u8 *valuesPt[2];
+ };
+ 
+ static const struct PortOptionRow sPortOptionRows[] =
+ {
+-    {PORT_SETTING_SCREEN, sText_Screen, {sText_ScreenWide, sText_ScreenGba}},
+-    {PORT_SETTING_FILTER, sText_Filter, {sText_FilterSharp, sText_FilterNearest}},
+-    {PORT_SETTING_LANGUAGE, sText_Language, {sText_LanguageEnglish, sText_LanguagePortuguese}},
++    {PORT_SETTING_SCREEN, sText_Screen, {sText_ScreenWide, sText_ScreenGba},
++                          sText_ScreenPt, {sText_ScreenWidePt, sText_ScreenGba}},
++    {PORT_SETTING_FILTER, sText_Filter, {sText_FilterSharp, sText_FilterNearest},
++                          sText_FilterPt, {sText_FilterSharpPt, sText_FilterNearestPt}},
++    {PORT_SETTING_LANGUAGE, sText_Language, {sText_LanguageEnglish, sText_LanguagePortuguese},
++                            sText_LanguagePt, {sText_LanguageEnglish, sText_LanguagePortuguese}},
+ };
+ 
+ #define PORT_ROW_CANCEL ARRAY_COUNT(sPortOptionRows)
+@@ -757,39 +772,46 @@
+ static void DrawPortOptionValues(u8 row)
+ {
+     const struct PortOptionRow *option = &sPortOptionRows[row];
++    const u8 *const *values = PortLanguageIsPtBr() ? option->valuesPt : option->values;
+     int value = PlatformSettingGet(option->setting);
+     u8 i, x;
+ 
+     for (i = 0; i < ARRAY_COUNT(option->values); i++)
+     {
+-        x = i == 0 ? 104 : GetStringRightAlignXOffset(FONT_NORMAL, option->values[i], 198);
++        x = i == 0 ? 104 : GetStringRightAlignXOffset(FONT_NORMAL, values[i], 198);
++        if (i == 0 && option->setting == PORT_SETTING_LANGUAGE)
++            x = 88; // leave space between ENGLISH and PORTUGUÊS
+         if (!PlatformSettingAvailable(option->setting))
+-            DrawPortOptionValue(option->values[i], x, row * 16, TEXT_COLOR_LIGHT_GREEN, TEXT_COLOR_WHITE);
++            DrawPortOptionValue(values[i], x, row * 16, TEXT_COLOR_LIGHT_GREEN, TEXT_COLOR_WHITE);
+         else if (i == value)
+-            DrawPortOptionValue(option->values[i], x, row * 16, TEXT_COLOR_RED, TEXT_COLOR_LIGHT_RED);
+-        else
+-            DrawPortOptionValue(option->values[i], x, row * 16, TEXT_COLOR_GREEN, TEXT_COLOR_LIGHT_GREEN);
++            DrawPortOptionValue(values[i], x, row * 16, TEXT_COLOR_RED, TEXT_COLOR_LIGHT_RED);
++        else
++            DrawPortOptionValue(values[i], x, row * 16, TEXT_COLOR_GREEN, TEXT_COLOR_LIGHT_GREEN);
+     }
+ }
+ 
+ static void DrawPortOptionPage(void)
+ {
++    const int pt = PortLanguageIsPtBr();
++    const u8 *title = pt ? sText_PortOptionPt : sText_PortOption;
++    const u8 *hint = pt ? sText_PortPageHintPt : sText_PortPageHint;
+     u8 i;
+ 
+     FillWindowPixelBuffer(WIN_HEADER, PIXEL_FILL(1));
+-    AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, sText_PortOption, 8, 1, TEXT_SKIP_DRAW, NULL);
+-    AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, sText_PortPageHint,
+-                                GetStringRightAlignXOffset(FONT_NORMAL, sText_PortPageHint, 200), 1, TEXT_SKIP_DRAW, NULL);
++    AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, title, 8, 1, TEXT_SKIP_DRAW, NULL);
++    AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, hint,
++                                GetStringRightAlignXOffset(FONT_NORMAL, hint, 200), 1, TEXT_SKIP_DRAW, NULL);
+     CopyWindowToVram(WIN_HEADER, COPYWIN_FULL);
+ 
+     FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
+     for (i = 0; i < ARRAY_COUNT(sPortOptionRows); i++)
+     {
++        const u8 *name = pt ? sPortOptionRows[i].namePt : sPortOptionRows[i].name;
+         if (PlatformSettingAvailable(sPortOptionRows[i].setting))
+-            AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, sPortOptionRows[i].name, 8, i * 16 + 1, TEXT_SKIP_DRAW, NULL);
++            AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, name, 8, i * 16 + 1, TEXT_SKIP_DRAW, NULL);
+         else
+             AddTextPrinterParameterized3(WIN_OPTIONS, FONT_NORMAL, 8, i * 16 + 1, sPortOptionFadedColors, TEXT_SKIP_DRAW,
+-                                         sPortOptionRows[i].name);
++                                         name);
+         DrawPortOptionValues(i);
+     }
+     AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, gText_OptionMenuCancel, 8, PORT_ROW_CANCEL * 16 + 1,
+@@ -862,6 +884,11 @@
+         int count = PlatformSettingValueCount(setting);
+ 
+         PlatformSettingSet(setting, (PlatformSettingGet(setting) + (JOY_NEW(DPAD_RIGHT) ? 1 : count - 1)) % count);
++        if (setting == PORT_SETTING_LANGUAGE)
++        {
++            DrawPortOptionPage();
++            return;
++        }
+         DrawPortOptionValues(*selection);
+         CopyWindowToVram(WIN_OPTIONS, COPYWIN_GFX);
+     }
+diff --git a/src/pokemon.c b/src/pokemon.c
+--- a/src/pokemon.c
++++ b/src/pokemon.c
+@@ -1,4 +1,5 @@
+ #include "global.h"
++#include "platform/language.h"
+ #include "malloc.h"
+ #include "apprentice.h"
+ #include "battle.h"
+@@ -3752,9 +3753,10 @@
+     {
+         if (boxMon->isBadEgg)
+         {
++            const u8 *badEgg = PortText(gText_BadEgg);
+             for (retVal = 0;
+-                retVal < POKEMON_NAME_LENGTH && gText_BadEgg[retVal] != EOS;
+-                data[retVal] = gText_BadEgg[retVal], retVal++) {}
++                retVal < POKEMON_NAME_LENGTH && badEgg[retVal] != EOS;
++                data[retVal] = badEgg[retVal], retVal++) {}
+ 
+             data[retVal] = EOS;
+         }
+diff --git a/src/string_util.c b/src/string_util.c
+--- a/src/string_util.c
++++ b/src/string_util.c
+@@ -1,4 +1,5 @@
+ #include "global.h"
++#include "platform/language.h"
+ #include "string_util.h"
+ #include "text.h"
+ #include "strings.h"
+@@ -57,6 +58,7 @@
+ 
+ u8 *StringCopy_PlayerName(u8 *dest, const u8 *src)
+ {
++    src = PortText(src);
+     s32 i;
+     s32 limit = PLAYER_NAME_LENGTH;
+ 
+@@ -74,6 +76,7 @@
+ 
+ u8 *StringCopy(u8 *dest, const u8 *src)
+ {
++    src = PortText(src);
+     while (*src != EOS)
+     {
+         *dest = *src;
+@@ -113,6 +116,7 @@
+ 
+ u16 StringLength(const u8 *str)
+ {
++    str = PortText(str);
+     u16 length = 0;
+ 
+     while (str[length] != EOS)
+@@ -334,6 +338,7 @@
+ 
+ u8 *StringExpandPlaceholders(u8 *dest, const u8 *src)
+ {
++    src = PortText(src);
+     for (;;)
+     {
+         u8 c = *src++;
+@@ -537,6 +542,7 @@
+ 
+ u8 *StringCopyPadded(u8 *dest, const u8 *src, u8 c, u16 n)
+ {
++    src = PortText(src);
+     while (*src != EOS)
+     {
+         *dest++ = *src++;
+@@ -586,6 +592,7 @@
+ 
+ u32 StringLength_Multibyte(const u8 *str)
+ {
++    str = PortText(str);
+     u32 length = 0;
+ 
+     while (*str != EOS)
+diff --git a/src/text.c b/src/text.c
+--- a/src/text.c
++++ b/src/text.c
+@@ -1,4 +1,5 @@
+ #include "global.h"
++#include "platform/language.h"
+ #include "battle.h"
+ #include "main.h"
+ #include "m4a.h"
+@@ -286,6 +287,7 @@
+         sTempTextPrinter.subStructFields[i] = 0;
+ 
+     sTempTextPrinter.printerTemplate = *printerTemplate;
++    sTempTextPrinter.printerTemplate.currentChar = PortText(printerTemplate->currentChar);
+     sTempTextPrinter.callback = callback;
+     sTempTextPrinter.minLetterSpacing = 0;
+     sTempTextPrinter.japanese = 0;
+@@ -1339,6 +1341,7 @@
+     isJapanese = 0;
+     minGlyphWidth = 0;
+ 
++    str = PortText(str);
+     func = GetFontWidthFunc(fontId);
+     if (func == NULL)
+         return 0;
+@@ -1378,7 +1381,7 @@
+             }
+         case CHAR_DYNAMIC:
+             if (bufferPointer == NULL)
+-                bufferPointer = DynamicPlaceholderTextUtil_GetPlaceholderPtr(*++str);
++                bufferPointer = PortText(DynamicPlaceholderTextUtil_GetPlaceholderPtr(*++str));
+             while (*bufferPointer != EOS)
+             {
+                 glyphWidth = func(*bufferPointer++, isJapanese);
