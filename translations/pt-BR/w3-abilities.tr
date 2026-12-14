@@ -1,0 +1,721 @@
+# Wave 3: ability names (12 letters), ability descriptions (one line of 144
+# dots) and the 25 nature names (a feminine adjective read after "Natureza").
+@ src/data/text/abilities.h:sNoneDescription
+< No special ability.
+> Sem habilidade especial.
+
+@ gAbilityNames[ABILITY_STENCH]
+< STENCH
+> FEDOR
+
+@ src/data/text/abilities.h:sStenchDescription
+< Helps repel wild POKéMON.
+> Afasta POKéMON selvagens.
+
+@ gAbilityNames[ABILITY_DRIZZLE]
+< DRIZZLE
+> CHUVISCO
+
+@ src/data/text/abilities.h:sDrizzleDescription
+< Summons rain in battle.
+> Invoca chuva na batalha.
+
+@ gAbilityNames[ABILITY_SPEED_BOOST]
+< SPEED BOOST
+> IMPULSO
+
+@ src/data/text/abilities.h:sSpeedBoostDescription
+< Gradually boosts SPEED.
+> Acelera aos poucos.
+
+@ gAbilityNames[ABILITY_BATTLE_ARMOR]
+< BATTLE ARMOR
+> ARMADURA
+
+@ src/data/text/abilities.h:sBattleArmorDescription
+< Blocks critical hits.
+> Bloqueia golpes críticos.
+
+@ gAbilityNames[ABILITY_STURDY]
+< STURDY
+> ROBUSTEZ
+
+@ src/data/text/abilities.h:sSturdyDescription
+< Negates 1-hit KO attacks.
+> Anula nocautes de um golpe.
+
+@ gAbilityNames[ABILITY_DAMP]
+< DAMP
+> ENSOPADO
+
+@ src/data/text/abilities.h:sDampDescription
+< Prevents self-destruction.
+> Impede a autodestruição.
+
+@ gAbilityNames[ABILITY_LIMBER]
+< LIMBER
+> ELASTICIDADE
+
+@ src/data/text/abilities.h:sLimberDescription
+< Prevents paralysis.
+> Evita a paralisia.
+
+@ gAbilityNames[ABILITY_SAND_VEIL]
+< SAND VEIL
+> VÉU DE AREIA
+
+@ src/data/text/abilities.h:sSandVeilDescription
+< Ups evasion in a sandstorm.
+> Mais evasão na areia.
+
+@ gAbilityNames[ABILITY_STATIC]
+< STATIC
+> ESTÁTICA
+
+@ src/data/text/abilities.h:sStaticDescription
+< Paralyzes on contact.
+> Paralisa ao contato.
+
+@ gAbilityNames[ABILITY_VOLT_ABSORB]
+< VOLT ABSORB
+> ABSORVE VOLT
+
+@ src/data/text/abilities.h:sVoltAbsorbDescription
+< Turns electricity into HP.
+> Eletricidade vira PS.
+
+@ gAbilityNames[ABILITY_WATER_ABSORB]
+< WATER ABSORB
+> ABSORVE ÁGUA
+
+@ src/data/text/abilities.h:sWaterAbsorbDescription
+< Changes water into HP.
+> Água vira PS.
+
+@ gAbilityNames[ABILITY_OBLIVIOUS]
+< OBLIVIOUS
+> INSENSÍVEL
+
+@ src/data/text/abilities.h:sObliviousDescription
+< Prevents attraction.
+> Evita a atração.
+
+@ gAbilityNames[ABILITY_CLOUD_NINE]
+< CLOUD NINE
+> ACLIMATAÇÃO
+
+@ src/data/text/abilities.h:sCloudNineDescription
+< Negates weather effects.
+> Anula os efeitos do clima.
+
+@ gAbilityNames[ABILITY_COMPOUND_EYES]
+< COMPOUNDEYES
+> MULTIVISÃO
+
+@ src/data/text/abilities.h:sCompoundEyesDescription
+< Raises accuracy.
+> Aumenta a precisão.
+
+@ gAbilityNames[ABILITY_INSOMNIA]
+< INSOMNIA
+> INSÔNIA
+
+@ src/data/text/abilities.h:sInsomniaDescription
+< Prevents sleep.
+> Evita o sono.
+
+@ gAbilityNames[ABILITY_COLOR_CHANGE]
+< COLOR CHANGE
+> TROCA DE COR
+
+@ src/data/text/abilities.h:sColorChangeDescription
+< Changes type to foe's move.
+> Assume o tipo do golpe.
+
+@ gAbilityNames[ABILITY_IMMUNITY]
+< IMMUNITY
+> IMUNIDADE
+
+@ src/data/text/abilities.h:sImmunityDescription
+< Prevents poisoning.
+> Evita o envenenamento.
+
+@ gAbilityNames[ABILITY_FLASH_FIRE]
+< FLASH FIRE
+> CHAMA VIVA
+
+@ src/data/text/abilities.h:sFlashFireDescription
+< Powers up if hit by fire.
+> Fogo o deixa mais forte.
+
+@ gAbilityNames[ABILITY_SHIELD_DUST]
+< SHIELD DUST
+> PÓ ESCUDO
+
+@ src/data/text/abilities.h:sShieldDustDescription
+< Prevents added effects.
+> Evita efeitos extras.
+
+@ gAbilityNames[ABILITY_OWN_TEMPO]
+< OWN TEMPO
+> NO SEU RITMO
+
+@ src/data/text/abilities.h:sOwnTempoDescription
+< Prevents confusion.
+> Evita a confusão.
+
+@ gAbilityNames[ABILITY_SUCTION_CUPS]
+< SUCTION CUPS
+> VENTOSAS
+
+@ src/data/text/abilities.h:sSuctionCupsDescription
+< Firmly anchors the body.
+> Prende o corpo com firmeza.
+
+@ gAbilityNames[ABILITY_INTIMIDATE]
+< INTIMIDATE
+> INTIMIDAÇÃO
+
+@ src/data/text/abilities.h:sIntimidateDescription
+< Lowers the foe's ATTACK.
+> Reduz o ataque do alvo.
+
+@ gAbilityNames[ABILITY_SHADOW_TAG]
+< SHADOW TAG
+> TOQUE SOMBRA
+
+@ src/data/text/abilities.h:sShadowTagDescription
+< Prevents the foe's escape.
+> Impede a fuga do alvo.
+
+@ gAbilityNames[ABILITY_ROUGH_SKIN]
+< ROUGH SKIN
+> PELE ÁSPERA
+
+@ src/data/text/abilities.h:sRoughSkinDescription
+< Hurts to touch.
+> Fere quem a toca.
+
+@ gAbilityNames[ABILITY_WONDER_GUARD]
+< WONDER GUARD
+> BLINDAGEM
+
+@ src/data/text/abilities.h:sWonderGuardDescription
+< “Super effective” hits.
+> Só “super eficaz” acerta.
+
+@ gAbilityNames[ABILITY_LEVITATE]
+< LEVITATE
+> LEVITAÇÃO
+
+@ src/data/text/abilities.h:sLevitateDescription
+< Not hit by GROUND attacks.
+> Imune a golpes de TERRA.
+
+@ gAbilityNames[ABILITY_EFFECT_SPORE]
+< EFFECT SPORE
+> ESPORO ATIVO
+
+@ src/data/text/abilities.h:sEffectSporeDescription
+< Leaves spores on contact.
+> Solta esporos ao contato.
+
+@ gAbilityNames[ABILITY_SYNCHRONIZE]
+< SYNCHRONIZE
+> SINCRONIA
+
+@ src/data/text/abilities.h:sSynchronizeDescription
+< Passes on status problems.
+> Passa problemas de estado.
+
+@ gAbilityNames[ABILITY_CLEAR_BODY]
+< CLEAR BODY
+> CORPO PURO
+
+@ src/data/text/abilities.h:sClearBodyDescription
+< Prevents ability reduction.
+> Evita perder atributos.
+
+@ gAbilityNames[ABILITY_NATURAL_CURE]
+< NATURAL CURE
+> CURA NATURAL
+
+@ src/data/text/abilities.h:sNaturalCureDescription
+< Heals upon switching out.
+> Cura-se ao sair da batalha.
+
+@ gAbilityNames[ABILITY_LIGHTNING_ROD]
+< LIGHTNINGROD
+> PARA-RAIOS
+
+@ src/data/text/abilities.h:sLightningRodDescription
+< Draws electrical moves.
+> Atrai golpes elétricos.
+
+@ gAbilityNames[ABILITY_SERENE_GRACE]
+< SERENE GRACE
+> GRAÇA SERENA
+
+@ src/data/text/abilities.h:sSereneGraceDescription
+< Promotes added effects.
+> Favorece efeitos extras.
+
+@ gAbilityNames[ABILITY_SWIFT_SWIM]
+< SWIFT SWIM
+> NADO RÁPIDO
+
+@ src/data/text/abilities.h:sSwiftSwimDescription
+< Raises SPEED in rain.
+> Mais velocidade na chuva.
+
+@ gAbilityNames[ABILITY_CHLOROPHYLL]
+< CHLOROPHYLL
+> CLOROFILA
+
+@ src/data/text/abilities.h:sChlorophyllDescription
+< Raises SPEED in sunshine.
+> Mais velocidade sob o sol.
+
+@ gAbilityNames[ABILITY_ILLUMINATE]
+< ILLUMINATE
+> ILUMINAÇÃO
+
+@ src/data/text/abilities.h:sIlluminateDescription
+< Encounter rate increases.
+> Aumenta os encontros.
+
+@ gAbilityNames[ABILITY_TRACE]
+< TRACE
+> TRAÇAR
+
+@ src/data/text/abilities.h:sTraceDescription
+< Copies special ability.
+> Copia a habilidade especial.
+
+@ gAbilityNames[ABILITY_HUGE_POWER]
+< HUGE POWER
+> PODERZÃO
+
+@ src/data/text/abilities.h:sHugePowerDescription
+< Raises ATTACK.
+> Aumenta o ataque.
+
+@ gAbilityNames[ABILITY_POISON_POINT]
+< POISON POINT
+> PONTO TÓXICO
+
+@ src/data/text/abilities.h:sPoisonPointDescription
+< Poisons foe on contact.
+> Envenena ao contato.
+
+@ gAbilityNames[ABILITY_INNER_FOCUS]
+< INNER FOCUS
+> FOCO INTERNO
+
+@ src/data/text/abilities.h:sInnerFocusDescription
+< Prevents flinching.
+> Evita recuar.
+
+@ gAbilityNames[ABILITY_MAGMA_ARMOR]
+< MAGMA ARMOR
+> ESCUDO MAGMA
+
+@ src/data/text/abilities.h:sMagmaArmorDescription
+< Prevents freezing.
+> Evita o congelamento.
+
+@ gAbilityNames[ABILITY_WATER_VEIL]
+< WATER VEIL
+> VÉU DE ÁGUA
+
+@ src/data/text/abilities.h:sWaterVeilDescription
+< Prevents burns.
+> Evita a queimadura.
+
+@ gAbilityNames[ABILITY_MAGNET_PULL]
+< MAGNET PULL
+> MAGNETISMO
+
+@ src/data/text/abilities.h:sMagnetPullDescription
+< Traps STEEL-type POKéMON.
+> Prende POKéMON do tipo AÇO.
+
+@ gAbilityNames[ABILITY_SOUNDPROOF]
+< SOUNDPROOF
+> ISOLAMENTO
+
+@ src/data/text/abilities.h:sSoundproofDescription
+< Avoids sound-based moves.
+> Evita golpes de som.
+
+@ gAbilityNames[ABILITY_RAIN_DISH]
+< RAIN DISH
+> PRATO CHUVA
+
+@ src/data/text/abilities.h:sRainDishDescription
+< Slight HP recovery in rain.
+> Recupera PS na chuva.
+
+@ gAbilityNames[ABILITY_SAND_STREAM]
+< SAND STREAM
+> FLUXO AREIA
+
+@ src/data/text/abilities.h:sSandStreamDescription
+< Summons a sandstorm.
+> Traz tempestade de areia.
+
+@ gAbilityNames[ABILITY_PRESSURE]
+< PRESSURE
+> PRESSÃO
+
+@ src/data/text/abilities.h:sPressureDescription
+< Raises foe's PP usage.
+> O alvo gasta mais PP.
+
+@ gAbilityNames[ABILITY_THICK_FAT]
+< THICK FAT
+> GORDURA
+
+@ src/data/text/abilities.h:sThickFatDescription
+< Heat-and-cold protection.
+> Protege do calor e do frio.
+
+@ gAbilityNames[ABILITY_EARLY_BIRD]
+< EARLY BIRD
+> MADRUGAR
+
+@ src/data/text/abilities.h:sEarlyBirdDescription
+< Awakens quickly from sleep.
+> Acorda depressa.
+
+@ gAbilityNames[ABILITY_FLAME_BODY]
+< FLAME BODY
+> CORPO CHAMAS
+
+@ src/data/text/abilities.h:sFlameBodyDescription
+< Burns the foe on contact.
+> Queima o alvo ao contato.
+
+@ gAbilityNames[ABILITY_RUN_AWAY]
+< RUN AWAY
+> DAR NO PÉ
+
+@ src/data/text/abilities.h:sRunAwayDescription
+< Makes escaping easier.
+> Facilita a fuga.
+
+@ gAbilityNames[ABILITY_KEEN_EYE]
+< KEEN EYE
+> OLHO AGUÇADO
+
+@ src/data/text/abilities.h:sKeenEyeDescription
+< Prevents loss of accuracy.
+> Evita a perda de precisão.
+
+@ gAbilityNames[ABILITY_HYPER_CUTTER]
+< HYPER CUTTER
+> HIPERCORTE
+
+@ src/data/text/abilities.h:sHyperCutterDescription
+< Prevents ATTACK reduction.
+> Evita a redução do ataque.
+
+@ gAbilityNames[ABILITY_PICKUP]
+< PICKUP
+> PEGAR
+
+@ src/data/text/abilities.h:sPickupDescription
+< May pick up items.
+> Pode pegar itens.
+
+@ gAbilityNames[ABILITY_TRUANT]
+< TRUANT
+> MOLENGA
+
+@ src/data/text/abilities.h:sTruantDescription
+< Moves only every two turns.
+> Só age a cada dois turnos.
+
+@ gAbilityNames[ABILITY_HUSTLE]
+< HUSTLE
+> TRANCO
+
+@ src/data/text/abilities.h:sHustleDescription
+< Trades accuracy for power.
+> Troca precisão por força.
+
+@ gAbilityNames[ABILITY_CUTE_CHARM]
+< CUTE CHARM
+> CHARME FOFO
+
+@ src/data/text/abilities.h:sCuteCharmDescription
+< Infatuates on contact.
+> Encanta ao contato.
+
+@ gAbilityNames[ABILITY_PLUS]
+< PLUS
+> MAIS
+
+@ src/data/text/abilities.h:sPlusDescription
+< Powers up with MINUS.
+> Mais forte com MENOS.
+
+@ gAbilityNames[ABILITY_MINUS]
+< MINUS
+> MENOS
+
+@ src/data/text/abilities.h:sMinusDescription
+< Powers up with PLUS.
+> Mais forte com MAIS.
+
+@ gAbilityNames[ABILITY_FORECAST]
+< FORECAST
+> METEOROLOGIA
+
+@ src/data/text/abilities.h:sForecastDescription
+< Changes with the weather.
+> Muda de acordo com o clima.
+
+@ gAbilityNames[ABILITY_STICKY_HOLD]
+< STICKY HOLD
+> VISCOSIDADE
+
+@ src/data/text/abilities.h:sStickyHoldDescription
+< Prevents item theft.
+> Evita o roubo de itens.
+
+@ gAbilityNames[ABILITY_SHED_SKIN]
+< SHED SKIN
+> MUDA DE PELE
+
+@ src/data/text/abilities.h:sShedSkinDescription
+< Heals the body by shedding.
+> Troca de pele para se curar.
+
+@ gAbilityNames[ABILITY_GUTS]
+< GUTS
+> TENACIDADE
+
+@ src/data/text/abilities.h:sGutsDescription
+< Ups ATTACK if suffering.
+> Mais ataque em apuros.
+
+@ gAbilityNames[ABILITY_MARVEL_SCALE]
+< MARVEL SCALE
+> ESCAMA RARA
+
+@ src/data/text/abilities.h:sMarvelScaleDescription
+< Ups DEFENSE if suffering.
+> Mais defesa em apuros.
+
+@ gAbilityNames[ABILITY_LIQUID_OOZE]
+< LIQUID OOZE
+> LODO LÍQUIDO
+
+@ src/data/text/abilities.h:sLiquidOozeDescription
+< Draining causes injury.
+> Fere quem drena seus PS.
+
+@ gAbilityNames[ABILITY_OVERGROW]
+< OVERGROW
+> SUPERCRESCER
+
+@ src/data/text/abilities.h:sOvergrowDescription
+< Ups GRASS moves in a pinch.
+> Reforça PLANTA no aperto.
+
+@ gAbilityNames[ABILITY_BLAZE]
+< BLAZE
+> INCÊNDIO
+
+@ src/data/text/abilities.h:sBlazeDescription
+< Ups FIRE moves in a pinch.
+> Reforça FOGO no aperto.
+
+@ gAbilityNames[ABILITY_TORRENT]
+< TORRENT
+> DILÚVIO
+
+@ src/data/text/abilities.h:sTorrentDescription
+< Ups WATER moves in a pinch.
+> Reforça ÁGUA no aperto.
+
+@ gAbilityNames[ABILITY_SWARM]
+< SWARM
+> ENXAME
+
+@ src/data/text/abilities.h:sSwarmDescription
+< Ups BUG moves in a pinch.
+> Reforça INSETO no aperto.
+
+@ gAbilityNames[ABILITY_ROCK_HEAD]
+< ROCK HEAD
+> CABEÇA PEDRA
+
+@ src/data/text/abilities.h:sRockHeadDescription
+< Prevents recoil damage.
+> Evita dano de rebote.
+
+@ gAbilityNames[ABILITY_DROUGHT]
+< DROUGHT
+> SECA
+
+@ src/data/text/abilities.h:sDroughtDescription
+< Summons sunlight in battle.
+> Invoca sol na batalha.
+
+@ gAbilityNames[ABILITY_ARENA_TRAP]
+< ARENA TRAP
+> ARMADILHA
+
+@ src/data/text/abilities.h:sArenaTrapDescription
+< Prevents fleeing.
+> Impede a fuga.
+
+@ gAbilityNames[ABILITY_VITAL_SPIRIT]
+< VITAL SPIRIT
+> VITALIDADE
+
+@ src/data/text/abilities.h:sVitalSpiritDescription
+< Prevents sleep.
+> Evita o sono.
+
+@ gAbilityNames[ABILITY_WHITE_SMOKE]
+< WHITE SMOKE
+> FUMAÇA ALVA
+
+@ src/data/text/abilities.h:sWhiteSmokeDescription
+< Prevents ability reduction.
+> Evita perder atributos.
+
+@ gAbilityNames[ABILITY_PURE_POWER]
+< PURE POWER
+> PODER PURO
+
+@ src/data/text/abilities.h:sPurePowerDescription
+< Raises ATTACK.
+> Aumenta o ataque.
+
+@ gAbilityNames[ABILITY_SHELL_ARMOR]
+< SHELL ARMOR
+> COURAÇA
+
+@ src/data/text/abilities.h:sShellArmorDescription
+< Blocks critical hits.
+> Bloqueia golpes críticos.
+
+@ gAbilityNames[ABILITY_CACOPHONY]
+< CACOPHONY
+> CACOFONIA
+
+@ src/data/text/abilities.h:sCacophonyDescription
+< Avoids sound-based moves.
+> Evita golpes de som.
+
+@ gAbilityNames[ABILITY_AIR_LOCK]
+< AIR LOCK
+> TRAVA AÉREA
+
+@ src/data/text/abilities.h:sAirLockDescription
+< Negates weather effects.
+> Anula os efeitos do clima.
+
+@ src/data/text/nature_names.h:sHardyNatureName
+< HARDY
+> ROBUSTA
+
+@ src/data/text/nature_names.h:sLonelyNatureName
+< LONELY
+> SOLITÁRIA
+
+@ src/data/text/nature_names.h:sBraveNatureName
+< BRAVE
+> CORAJOSA
+
+@ src/data/text/nature_names.h:sAdamantNatureName
+< ADAMANT
+> INFLEXÍVEL
+
+@ src/data/text/nature_names.h:sNaughtyNatureName
+< NAUGHTY
+> TRAVESSA
+
+@ src/data/text/nature_names.h:sBoldNatureName
+< BOLD
+> OUSADA
+
+@ src/data/text/nature_names.h:sDocileNatureName
+< DOCILE
+> DÓCIL
+
+@ src/data/text/nature_names.h:sRelaxedNatureName
+< RELAXED
+> RELAXADA
+
+@ src/data/text/nature_names.h:sImpishNatureName
+< IMPISH
+> ARTEIRA
+
+@ src/data/text/nature_names.h:sLaxNatureName
+< LAX
+> RELAPSA
+
+@ src/data/text/nature_names.h:sTimidNatureName
+< TIMID
+> TÍMIDA
+
+@ src/data/text/nature_names.h:sHastyNatureName
+< HASTY
+> APRESSADA
+
+@ src/data/text/nature_names.h:sSeriousNatureName
+< SERIOUS
+> SÉRIA
+
+@ src/data/text/nature_names.h:sJollyNatureName
+< JOLLY
+> ALEGRE
+
+@ src/data/text/nature_names.h:sNaiveNatureName
+< NAIVE
+> INGÊNUA
+
+@ src/data/text/nature_names.h:sModestNatureName
+< MODEST
+> MODESTA
+
+@ src/data/text/nature_names.h:sMildNatureName
+< MILD
+> BRANDA
+
+@ src/data/text/nature_names.h:sQuietNatureName
+< QUIET
+> QUIETA
+
+@ src/data/text/nature_names.h:sBashfulNatureName
+< BASHFUL
+> ACANHADA
+
+@ src/data/text/nature_names.h:sRashNatureName
+< RASH
+> IMPRUDENTE
+
+@ src/data/text/nature_names.h:sCalmNatureName
+< CALM
+> CALMA
+
+@ src/data/text/nature_names.h:sGentleNatureName
+< GENTLE
+> GENTIL
+
+@ src/data/text/nature_names.h:sSassyNatureName
+< SASSY
+> ATREVIDA
+
+@ src/data/text/nature_names.h:sCarefulNatureName
+< CAREFUL
+> CUIDADOSA
+
+@ src/data/text/nature_names.h:sQuirkyNatureName
+< QUIRKY
+> EXCÊNTRICA

@@ -54,8 +54,8 @@ card, the Pokédex's `SEEN`/`OWN`/`AREA`/`CRY`/`SIZE`.
 
 `tests/translation/wave2.sh build/ptbr OUT` plays `tests/translation/wave2.replay`, the first-gym route with extra
 waits and screenshots of the story text (no extra keys: the route is the same). `w2-*.png` are its frames, 284x160;
-`first-gym-run.log` is the log of `tests/route/first-gym.replay` in the PT-BR build with waves 1 and 2 (PASS at
-frame 175,663, `FLAG_BADGE01_GET` set; English: PASS at 191,029, `docs/evidence/g1/run.log`).
+`first-gym-run.log` is the log of `tests/route/first-gym.replay` in the PT-BR build with waves 1 to 3 (PASS at
+frame 185,763, `FLAG_BADGE01_GET` set; English: PASS at 191,029, `docs/evidence/g1/run.log`).
 
 | File | Shows |
 |---|---|
@@ -67,4 +67,19 @@ frame 175,663, `FLAG_BADGE01_GET` set; English: PASS at 191,029, `docs/evidence/
 | w2-roxanne-intro, w2-roxanne | ROXANNE: `Olá, eu sou ROXANNE, a LÍDER DO GINÁSIO POKéMON de RUSTBORO.` |
 | w2-roxanne-battle | `O que MARSHTOMP fará?`, LUTAR / MOCHILA / POKéMON / FUGIR |
 | w2-badge | `… recebeu a INSÍGNIA PEDRA de ROXANNE.` |
+
+## Wave 3 (2026-12-14, second run)
+
+Taken with the full catalog (waves 1 to 3) from `tests/route/run.sh --menus build/ptbr OUT` and `wave2.sh`; 284x160.
+
+| File | Shows |
+|---|---|
+| w3-bag, w3-bag-menu | `POÇÃO`, `Restaura 20 PS de um POKéMON.`, `Selecionado: POÇÃO.`, USAR / DAR / JOGAR / CANCELAR |
+| w3-bag-balls | `POKé BOLA`, `BOLA BRINDE` (PREMIER BALL), `Uma BOLA rara, feita para comemorar um evento.` |
+| w3-bag-berries, w3-berry-tag | `FRUTA ORAN` (patch 0116), `Item segurado que restaura 10 PS na batalha.`; the tag: `TAM. / 3,5 cm`, `Uma FRUTA curiosa, de vários sabores.` |
+| w3-mart | POKé BOLA, POÇÃO, ANTÍDOTO, CURA PARALIS., DESPERTAR with prices; `Um objeto usado para capturar POKéMON selvagens.` |
+| w3-summary-info | the ability `DILÚVIO` and `Reforça ÁGUA no aperto.`, `Natureza RELAXADA` |
+| w3-summary-move | `INVESTIDA`, `ROSNADURA`, `Avança contra o alvo com o corpo inteiro.` |
+| w3-dex-entry, w3-dex-page-caught | `Em terra, firma as quatro patas e ergue com força pedras enormes…`; `POKéMON LAGARTA` (WURMPLE), `PESO 3,6 kg` |
+| w3-class-intro | `LÍDER ROXANNE quer batalhar!` |
 

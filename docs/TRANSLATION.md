@@ -1,10 +1,10 @@
 # Translation: Brazilian Portuguese (pt-BR)
 
-Status (2026-12-14, second run): waves 1 and 2 are done (3,230 strings,
-22,370 words), with seven code patches (0112 to 0118) for natural Portuguese
-behind one predicate (section 10). Wave 3 follows in the next commit of this
-branch. The slice is unchanged (394 strings). Wave 4, 127,000 words, is not
-started.
+Status (2026-12-14, second run): waves 1 to 3 are done: 7,051 strings and
+43,300 words, 25% of the text (the slice's 394 strings are inside them). Eight
+patches (0111 to 0118) make the code say natural Portuguese behind one predicate
+(section 10). Wave 4, 127,000 words, is not started. Nothing here has been read by
+a native speaker.
 
 ```bash
 cmake -S . -B build/ptbr -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -206,18 +206,33 @@ same profiles (498 translated strings, 0 problems).
 
 ## 6. Waves
 
-By what a player sees first. Share of the text by words, with what is done:
+By what a player sees first. Words, strings in the tree, and how much of each wave the
+catalog has (a string kept as pret has it, like a species name, counts as done in
+`coverage.py`; the right-hand columns count only text a translator wrote):
 
-| Wave | strings | words | done |
-|---|---:|---:|---:|
-| 1. Intro, menus, battle UI (`strings.c`, `battle_message.c`, the intro, save, nurse, mart) | 2,246 | 7,391 | 1,081 (15%) |
-| 2. Littleroot to Rustboro scripts, common scripts, place names | 972 | 14,719 | 3,234 (22%) |
-| 3. Items, moves, abilities, natures, Pokédex, trainer classes, berries | 3,821 | 20,962 | 1,307 (6%) |
-| 4. Everything else: later maps, trainer speech, TV, Match Call, apprentices, contests, Frontier, Easy Chat, credits | 10,031 | 127,432 | 0 |
+| Wave | strings | words | `coverage.py` before / after | translated text, strings / words |
+|---|---:|---:|---|---:|
+| 1. Intro, menus, battle UI (`strings.c`, `battle_message.c`, the intro, save, nurse, mart, PC, SURF) | 2,246 | 7,391 | 303 str, 1,081 words (15%) / **100%** | 2,184 / 7,285 |
+| 2. Littleroot to Rustboro scripts, common scripts, place names, trainers of Routes 102-104 and 116, the PROFILE MAN | 984 | 14,979 | 241 str, 3,234 words (22%) / **100%** | 984 / 14,979 |
+| 3. Items, moves, abilities, natures, Pokédex, trainer classes, berries, ribbons | 3,821 | 20,962 | 1,253 str, 1,307 words (6%) / **100%** | 2,581 / 19,672 |
+| 4. Everything else: later maps, trainer speech, TV, Match Call, apprentices, contests, Frontier, Easy Chat, credits | 10,019 | 127,172 | 0 / 0 | 0 |
 
-`tools/translation/coverage.py` prints this table and the slice row. A wave is
-done when every string has a `>` text, fits, and `trace-report.py` finds none
-of its strings untranslated in a replay of the route that reaches them.
+The 12 strings of the PROFILE MAN moved from wave 4 to wave 2 (`waves.txt`): `tests/route/menus.replay`
+prints them, so a first-hour player reads them. The record of how wave 3 was written: moves, abilities and
+items took Bulbapedia's Brazilian Portuguese term where it exists and fits; the rest are `own`
+(`translations/pt-BR/glossary.md` has the families). The Pokédex's 386 entries are re-told in four lines, not
+translated word for word, and every length is converted to metric.
+
+`tools/translation/coverage.py` prints this table and the slice row. A wave is done when every string has
+a `>` text, fits, and `trace-report.py` finds none of its strings untranslated in a replay of the route
+that reaches them: `tests/translation/run.sh` runs that on `first-gym.replay` and `menus.replay` (0 strings
+untranslated in the 233 and 320 they print).
+
+**Windows.** 1,306 of the 5,750 catalog strings have no fit profile: the labels and messages of screens that
+size themselves (menus, the Battle Frontier, Pokénav, Wonder Cards, the union room), which `fit.py --lint-width`
+checks only against the English width. Each has to be sized from pret's window templates, with the
+checker's `--english` run as proof the profile is the game's (`translations/fit-profiles.txt`
+has the 376 `use`/`var` rules, many sized this run).
 
 ## 7. Tools
 
@@ -273,23 +288,20 @@ Choices that cost something and are worth a look:
 
 ## 9. What remains
 
-An honest estimate, by words: wave 1 6,300 more, wave 2 11,500, wave 3 19,700,
-wave 4 127,400. This run translated 4,000 words and built everything above,
-the tooling being most of the time. At about 4,000-6,000 words of finished
-text per session (guess, from this one) that is 2 to 3 sessions for wave 1, 2
-to 3 for wave 2, 4 to 5 for wave 3, and 25 to 35 for wave 4, plus review by a
-native speaker, which is not counted and matters more than the sessions. Waves
-1-3 give a game that is in Portuguese up to the first gym. Wave 4 is mostly
-trainer speech and TV/Match Call/apprentice text that a first-gym player never
-sees: the owner may stop after wave 3.
+Wave 4, 127,172 words in 10,019 strings: trainer speech (31,600 words), the rest of the maps, TV, Match Call,
+apprentices, contests, the Frontier, Easy Chat's 998 words, the credits. This run wrote 39,300 words
+in one session of one lead and eight workers in parallel (the English count of the strings: the lead 3,400, two
+Sonnet workers 3,200, six Opus workers 30,100, plus the first run's 4,000 and the existing text); wave 4 is
+three times that, so about three runs of the same shape. A native speaker's review comes first: it changes the style
+guide the later work follows.
 
-Work that is not text: the naming screen's keyboard (decision 5); a patch for
-prefix order (decision 4); the Pokédex's `POKéMON` suffix order; a fit profile
-for each window of waves 1 to 3 (each wave adds its profiles first, and the
-checker names the strings that lack one); the same for `--english` over the
-whole tree (`fit.py --english`: 5,909 profiled strings, 51 fail today: 21 are
-the Battle Frontier lounge's three-line box, which has no profile, and 30 hold
-a `{STR_VAR}` the profiles do not yet size).
+Work that is not text:
+- the art with English words (section 10): type chips, `Lv`/`HP`/`EXP`, the summary's pane headers, the
+  trainer card, the Pokédex's tabs, the title screen. They need new graphics in the PT-BR build;
+- fit profiles for the 1,306 strings that have none;
+- the berries' bare names (`CHERI`) and the Mossdeep scripts that print a Lotad's size in inches
+  (`gSpecialVar` in inches) and the Berry Powder/Contest "inches" texts are wave 4's code;
+- the naming screen has no `ã`/`õ` keys by the owner's decision, so a nickname cannot spell them.
 
 ## 10. Code that differs by language
 
@@ -324,3 +336,17 @@ headers (`PROFILE`, `ABILITY`, `TRAINER MEMO`, `ITEM`, `RIBBON`, `STATS`, `EXP.`
 `MOVES`, `DESCRIPTION`), the bag's `MONEY` label, the trainer card, the
 Pokédex's `SEEN`/`OWN`/`AREA`/`CRY`/`SIZE`, the title screen. They are art:
 a later task draws them, as patch 0110 drew the glyphs.
+
+## 11. The routes in the PT-BR build
+
+`tests/route/first-gym.replay` and `menus.replay` wait on game state, never on text, so they play in any
+language; but a language takes other frames to print its text and the RNG advances once a frame. In the
+PT-BR build the first-gym route passes at another frame (175,663 on this branch, English 191,029) and the
+menus route's wild battle takes another path. That path is not always a good one: with the finished catalog
+the menus route's RUN loop failed (the lead fainted while the route kept trying to escape and the replay
+pressed A on a party menu that had no one left), and a one-word change in the mart clerk's greeting
+(`Pois não.` to `Claro.`) made it pass again. Neither word is better. If a catalog change makes
+`menus.replay` fail, look at its RUN loop first; try an equivalent wording earlier in the route
+before suspecting a translation. `tests/translation/run.sh` plays both routes and `wave2.replay`
+(`tests/translation/wave2.sh`: the first-gym route with extra screenshots of the story text, waits and
+screenshots only) after the slice.

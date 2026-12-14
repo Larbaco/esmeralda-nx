@@ -1,0 +1,905 @@
+# Wave 3: berry tags (src/berry.c) and berry speech (data/text/berries.inc).
+# Berry names stay as pret writes them; the tag shows two rows of 200 dots.
+@ src/berry.c:sBerryDescriptionPart1_Cheri
+< Blooms with delicate pretty flowers.
+> Dá flores delicadas e bonitas.
+
+@ src/berry.c:sBerryDescriptionPart2_Cheri
+< The bright red BERRY is very spicy.
+> Esta FRUTA vermelha é bem picante.
+
+@ src/berry.c:sBerryDescriptionPart1_Chesto
+< The BERRY's thick skin and fruit are
+> A casca grossa e a polpa desta FRUTA
+
+@ src/berry.c:sBerryDescriptionPart2_Chesto
+< very tough. It is dry-tasting all over.
+> são bem duras. Tem um gosto seco.
+
+@ src/berry.c:sBerryDescriptionPart1_Pecha
+< Very sweet and delicious.
+> Muito doce e deliciosa.
+
+@ src/berry.c:sBerryDescriptionPart2_Pecha
+< Also very tender - handle with care.
+> Também é bem macia. Cuidado ao pegar.
+
+@ src/berry.c:sBerryDescriptionPart1_Rawst
+< If the leaves grow long and curly,
+> Se as folhas crescem enroladas,
+
+@ src/berry.c:sBerryDescriptionPart2_Rawst
+< the BERRY seems to grow very bitter.
+> a FRUTA parece ficar bem amarga.
+
+@ src/berry.c:sBerryDescriptionPart1_Aspear
+< The hard BERRY is dense with a rich
+> Esta FRUTA dura é cheia de um suco
+
+@ src/berry.c:sBerryDescriptionPart2_Aspear
+< juice. It is quite sour.
+> denso. É bem azeda.
+
+@ src/berry.c:sBerryDescriptionPart1_Leppa
+< Grows slower than CHERI and others.
+> Cresce mais devagar que a CHERI.
+
+@ src/berry.c:sBerryDescriptionPart2_Leppa
+< The smaller the BERRY, the tastier.
+> Quanto menor a FRUTA, mais gostosa.
+
+@ src/berry.c:sBerryDescriptionPart1_Oran
+< A peculiar BERRY with a mix of flavors.
+> Uma FRUTA curiosa, de vários sabores.
+
+@ src/berry.c:sBerryDescriptionPart2_Oran
+< BERRIES grow in half a day.
+> As FRUTAS crescem em meio dia.
+
+@ src/berry.c:sBerryDescriptionPart1_Persim
+< Loves sunlight. The BERRY's color
+> Adora o sol. A cor da FRUTA fica mais
+
+@ src/berry.c:sBerryDescriptionPart2_Persim
+< grows vivid when exposed to the sun.
+> viva quando exposta à luz do sol.
+
+@ src/berry.c:sBerryDescriptionPart1_Lum
+< Slow to grow. If raised with loving
+> Cresce devagar. Com muito carinho,
+
+@ src/berry.c:sBerryDescriptionPart2_Lum
+< care, it may grow two BERRIES.
+> pode dar duas FRUTAS.
+
+@ src/berry.c:sBerryDescriptionPart1_Sitrus
+< Closely related to ORAN. The large
+> Parente próxima de ORAN. Esta FRUTA
+
+@ src/berry.c:sBerryDescriptionPart2_Sitrus
+< BERRY has a well-rounded flavor.
+> grande tem um sabor bem equilibrado.
+
+@ src/berry.c:sBerryDescriptionPart1_Figy
+< The BERRY, which looks chewed up,
+> Esta FRUTA, que parece mastigada,
+
+@ src/berry.c:sBerryDescriptionPart2_Figy
+< brims with spicy substances.
+> é cheia de substâncias picantes.
+
+@ src/berry.c:sBerryDescriptionPart1_Wiki
+< The BERRY is said to have grown lumpy
+> Dizem que a FRUTA tem calombos para
+
+@ src/berry.c:sBerryDescriptionPart2_Wiki
+< to help POKéMON grip it.
+> os POKéMON poderem segurá-la.
+
+@ src/berry.c:sBerryDescriptionPart1_Mago
+< The BERRY turns curvy as it grows.
+> A FRUTA fica curvada ao crescer.
+
+@ src/berry.c:sBerryDescriptionPart2_Mago
+< The curvier, the sweeter and tastier.
+> Mais curva, mais doce e gostosa.
+
+@ src/berry.c:sBerryDescriptionPart1_Aguav
+< The flower is dainty. It is rare in its
+> A flor é delicada. É rara por
+
+@ src/berry.c:sBerryDescriptionPart2_Aguav
+< ability to grow without light.
+> conseguir crescer sem luz.
+
+@ src/berry.c:sBerryDescriptionPart1_Iapapa
+< The BERRY is very big and sour.
+> Esta FRUTA é bem grande e azeda.
+
+@ src/berry.c:sBerryDescriptionPart2_Iapapa
+< It takes at least a day to grow.
+> Leva pelo menos um dia para crescer.
+
+@ src/berry.c:sBerryDescriptionPart1_Razz
+< The red BERRY tastes slightly spicy.
+> A FRUTA vermelha é um pouco picante.
+
+@ src/berry.c:sBerryDescriptionPart2_Razz
+< It grows quickly in just four hours.
+> Cresce rápido, em só quatro horas.
+
+@ src/berry.c:sBerryDescriptionPart1_Bluk
+< The BERRY is blue on the outside, but
+> A FRUTA é azul por fora, mas deixa
+
+@ src/berry.c:sBerryDescriptionPart2_Bluk
+< it blackens the mouth when eaten.
+> a boca preta quando é comida.
+
+@ src/berry.c:sBerryDescriptionPart1_Nanab
+< This BERRY was the seventh
+> Esta FRUTA foi a sétima a ser
+
+@ src/berry.c:sBerryDescriptionPart2_Nanab
+< discovered in the world. It is sweet.
+> descoberta no mundo. É doce.
+
+@ src/berry.c:sBerryDescriptionPart1_Wepear
+< The flower is small and white. It has a
+> A flor é pequena e branca. A FRUTA tem
+
+@ src/berry.c:sBerryDescriptionPart2_Wepear
+< delicate balance of bitter and sour.
+> um equilíbrio de amargo e azedo.
+
+@ src/berry.c:sBerryDescriptionPart1_Pinap
+< Weak against wind and cold.
+> Não resiste bem ao vento e ao frio.
+
+@ src/berry.c:sBerryDescriptionPart2_Pinap
+< The fruit is spicy and the skin, sour.
+> A polpa é picante, e a casca, azeda.
+
+@ src/berry.c:sBerryDescriptionPart1_Pomeg
+< However much it is watered,
+> Por mais que seja regada,
+
+@ src/berry.c:sBerryDescriptionPart2_Pomeg
+< it only grows up to six BERRIES.
+> só chega a dar seis FRUTAS.
+
+@ src/berry.c:sBerryDescriptionPart1_Kelpsy
+< A rare variety shaped like a root.
+> Uma variedade rara, em forma de raiz.
+
+@ src/berry.c:sBerryDescriptionPart2_Kelpsy
+< Grows a very large flower.
+> Dá uma flor bem grande.
+
+@ src/berry.c:sBerryDescriptionPart1_Qualot
+< Loves water. Grows strong even in
+> Adora água. Cresce forte mesmo em
+
+@ src/berry.c:sBerryDescriptionPart2_Qualot
+< locations with constant rainfall.
+> lugares onde chove sem parar.
+
+@ src/berry.c:sBerryDescriptionPart1_Hondew
+< A BERRY that is very valuable and
+> Uma FRUTA muito valiosa e rara
+
+@ src/berry.c:sBerryDescriptionPart2_Hondew
+< rarely seen. It is very delicious.
+> de se ver. É uma delícia.
+
+@ src/berry.c:sBerryDescriptionPart1_Grepa
+< Despite its tenderness and round
+> Apesar de macia e redonda, esta
+
+@ src/berry.c:sBerryDescriptionPart2_Grepa
+< shape, the BERRY is unimaginably sour.
+> FRUTA é azeda além da imaginação.
+
+@ src/berry.c:sBerryDescriptionPart1_Tamato
+< The BERRY is lip-bendingly spicy.
+> Esta FRUTA é tão picante que
+
+@ src/berry.c:sBerryDescriptionPart2_Tamato
+< It takes time to grow.
+> entorta os lábios. Demora a crescer.
+
+@ src/berry.c:sBerryDescriptionPart1_Cornn
+< A BERRY from an ancient era. May not
+> Uma FRUTA de uma era antiga. Pode não
+
+@ src/berry.c:sBerryDescriptionPart2_Cornn
+< grow unless planted in quantity.
+> crescer se não plantar várias.
+
+@ src/berry.c:sBerryDescriptionPart1_Magost
+< A BERRY that is widely said to have
+> Dizem que esta FRUTA tem um sabor
+
+@ src/berry.c:sBerryDescriptionPart2_Magost
+< a finely balanced flavor.
+> muito bem equilibrado.
+
+@ src/berry.c:sBerryDescriptionPart1_Rabuta
+< A rare variety that is overgrown with
+> Uma variedade rara, coberta de pelos.
+
+@ src/berry.c:sBerryDescriptionPart2_Rabuta
+< hair. It is quite bitter.
+> É bem amarga.
+
+@ src/berry.c:sBerryDescriptionPart1_Nomel
+< Quite sour. Just one bite makes it
+> Muito azeda. Uma só mordida tira o
+
+@ src/berry.c:sBerryDescriptionPart2_Nomel
+< impossible to taste for three days.
+> paladar por três dias.
+
+@ src/berry.c:sBerryDescriptionPart1_Spelon
+< The vividly red BERRY is very spicy.
+> Esta FRUTA vermelha é bem picante.
+
+@ src/berry.c:sBerryDescriptionPart2_Spelon
+< Its warts secrete a spicy substance.
+> As verrugas soltam algo picante.
+
+@ src/berry.c:sBerryDescriptionPart1_Pamtre
+< Drifts on the sea from somewhere.
+> Chega boiando pelo mar, de longe.
+
+@ src/berry.c:sBerryDescriptionPart2_Pamtre
+< It is thought to grow elsewhere.
+> Deve crescer em outro lugar.
+
+@ src/berry.c:sBerryDescriptionPart1_Watmel
+< A huge BERRY, with some over 20
+> Uma FRUTA enorme; já acharam algumas
+
+@ src/berry.c:sBerryDescriptionPart2_Watmel
+< inches discovered. Exceedingly sweet.
+> com mais de 50 cm. É docíssima.
+
+@ src/berry.c:sBerryDescriptionPart1_Durin
+< Bitter to even look at. It is so
+> É amarga só de olhar. É tão amarga
+
+@ src/berry.c:sBerryDescriptionPart2_Durin
+< bitter, no one has ever eaten it as is.
+> que ninguém nunca a comeu pura.
+
+@ src/berry.c:sBerryDescriptionPart1_Belue
+< It is glossy and looks delicious, but
+> É lustrosa e parece deliciosa, mas é
+
+@ src/berry.c:sBerryDescriptionPart2_Belue
+< it is awfully sour. Takes time to grow.
+> muito azeda. Demora a crescer.
+
+@ src/berry.c:sBerryDescriptionPart1_Liechi
+< A mysterious BERRY. It is rumored to
+> Uma FRUTA misteriosa. Dizem que
+
+@ src/berry.c:sBerryDescriptionPart2_Liechi
+< contain the power of the sea.
+> contém o poder do mar.
+
+@ src/berry.c:sBerryDescriptionPart1_Ganlon
+< A mysterious BERRY. It is rumored to
+> Uma FRUTA misteriosa. Dizem que
+
+@ src/berry.c:sBerryDescriptionPart2_Ganlon
+< contain the power of the land.
+> contém o poder da terra.
+
+@ src/berry.c:sBerryDescriptionPart1_Salac
+< A mysterious BERRY. It is rumored to
+> Uma FRUTA misteriosa. Dizem que
+
+@ src/berry.c:sBerryDescriptionPart2_Salac
+< contain the power of the sky.
+> contém o poder do céu.
+
+@ src/berry.c:sBerryDescriptionPart1_Petaya
+< A mysterious BERRY. It is rumored to
+> Uma FRUTA misteriosa. Dizem que
+
+@ src/berry.c:sBerryDescriptionPart2_Petaya
+< contain the power of all living things.
+> contém o poder de toda a vida.
+
+@ src/berry.c:sBerryDescriptionPart1_Apicot
+< A very mystifying BERRY. No telling
+> Uma FRUTA intrigante. Ninguém sabe
+
+@ src/berry.c:sBerryDescriptionPart2_Apicot
+< what may happen or how it can be used.
+> o que pode acontecer ou como usá-la.
+
+@ src/berry.c:sBerryDescriptionPart1_Lansat
+< Said to be a legendary BERRY.
+> Dizem que é uma FRUTA lendária.
+
+@ src/berry.c:sBerryDescriptionPart2_Lansat
+< Holding it supposedly brings joy.
+> Segurá-la traria alegria.
+
+@ src/berry.c:sBerryDescriptionPart1_Starf
+< So strong, it was abandoned at the
+> Tão forte que foi abandonada no fim
+
+@ src/berry.c:sBerryDescriptionPart2_Starf
+< world's edge. Considered a mirage.
+> do mundo. Considerada uma miragem.
+
+@ src/berry.c:sBerryDescriptionPart1_Enigma
+< A completely enigmatic BERRY.
+> Uma FRUTA totalmente enigmática.
+
+@ src/berry.c:sBerryDescriptionPart2_Enigma
+< Appears to have the power of stars.
+> Parece ter o poder das estrelas.
+
+@ gBerries[ITEM_CHERI_BERRY-FIRST_BERRY_INDEX].name
+< CHERI
+> CHERI
+
+@ gBerries[ITEM_CHESTO_BERRY-FIRST_BERRY_INDEX].name
+< CHESTO
+> CHESTO
+
+@ gBerries[ITEM_PECHA_BERRY-FIRST_BERRY_INDEX].name
+< PECHA
+> PECHA
+
+@ gBerries[ITEM_RAWST_BERRY-FIRST_BERRY_INDEX].name
+< RAWST
+> RAWST
+
+@ gBerries[ITEM_ASPEAR_BERRY-FIRST_BERRY_INDEX].name
+< ASPEAR
+> ASPEAR
+
+@ gBerries[ITEM_LEPPA_BERRY-FIRST_BERRY_INDEX].name
+< LEPPA
+> LEPPA
+
+@ gBerries[ITEM_ORAN_BERRY-FIRST_BERRY_INDEX].name
+< ORAN
+> ORAN
+
+@ gBerries[ITEM_PERSIM_BERRY-FIRST_BERRY_INDEX].name
+< PERSIM
+> PERSIM
+
+@ gBerries[ITEM_LUM_BERRY-FIRST_BERRY_INDEX].name
+< LUM
+> LUM
+
+@ gBerries[ITEM_SITRUS_BERRY-FIRST_BERRY_INDEX].name
+< SITRUS
+> SITRUS
+
+@ gBerries[ITEM_FIGY_BERRY-FIRST_BERRY_INDEX].name
+< FIGY
+> FIGY
+
+@ gBerries[ITEM_WIKI_BERRY-FIRST_BERRY_INDEX].name
+< WIKI
+> WIKI
+
+@ gBerries[ITEM_MAGO_BERRY-FIRST_BERRY_INDEX].name
+< MAGO
+> MAGO
+
+@ gBerries[ITEM_AGUAV_BERRY-FIRST_BERRY_INDEX].name
+< AGUAV
+> AGUAV
+
+@ gBerries[ITEM_IAPAPA_BERRY-FIRST_BERRY_INDEX].name
+< IAPAPA
+> IAPAPA
+
+@ gBerries[ITEM_RAZZ_BERRY-FIRST_BERRY_INDEX].name
+< RAZZ
+> RAZZ
+
+@ gBerries[ITEM_BLUK_BERRY-FIRST_BERRY_INDEX].name
+< BLUK
+> BLUK
+
+@ gBerries[ITEM_NANAB_BERRY-FIRST_BERRY_INDEX].name
+< NANAB
+> NANAB
+
+@ gBerries[ITEM_WEPEAR_BERRY-FIRST_BERRY_INDEX].name
+< WEPEAR
+> WEPEAR
+
+@ gBerries[ITEM_PINAP_BERRY-FIRST_BERRY_INDEX].name
+< PINAP
+> PINAP
+
+@ gBerries[ITEM_POMEG_BERRY-FIRST_BERRY_INDEX].name
+< POMEG
+> POMEG
+
+@ gBerries[ITEM_KELPSY_BERRY-FIRST_BERRY_INDEX].name
+< KELPSY
+> KELPSY
+
+@ gBerries[ITEM_QUALOT_BERRY-FIRST_BERRY_INDEX].name
+< QUALOT
+> QUALOT
+
+@ gBerries[ITEM_HONDEW_BERRY-FIRST_BERRY_INDEX].name
+< HONDEW
+> HONDEW
+
+@ gBerries[ITEM_GREPA_BERRY-FIRST_BERRY_INDEX].name
+< GREPA
+> GREPA
+
+@ gBerries[ITEM_TAMATO_BERRY-FIRST_BERRY_INDEX].name
+< TAMATO
+> TAMATO
+
+@ gBerries[ITEM_CORNN_BERRY-FIRST_BERRY_INDEX].name
+< CORNN
+> CORNN
+
+@ gBerries[ITEM_MAGOST_BERRY-FIRST_BERRY_INDEX].name
+< MAGOST
+> MAGOST
+
+@ gBerries[ITEM_RABUTA_BERRY-FIRST_BERRY_INDEX].name
+< RABUTA
+> RABUTA
+
+@ gBerries[ITEM_NOMEL_BERRY-FIRST_BERRY_INDEX].name
+< NOMEL
+> NOMEL
+
+@ gBerries[ITEM_SPELON_BERRY-FIRST_BERRY_INDEX].name
+< SPELON
+> SPELON
+
+@ gBerries[ITEM_PAMTRE_BERRY-FIRST_BERRY_INDEX].name
+< PAMTRE
+> PAMTRE
+
+@ gBerries[ITEM_WATMEL_BERRY-FIRST_BERRY_INDEX].name
+< WATMEL
+> WATMEL
+
+@ gBerries[ITEM_DURIN_BERRY-FIRST_BERRY_INDEX].name
+< DURIN
+> DURIN
+
+@ gBerries[ITEM_BELUE_BERRY-FIRST_BERRY_INDEX].name
+< BELUE
+> BELUE
+
+@ gBerries[ITEM_LIECHI_BERRY-FIRST_BERRY_INDEX].name
+< LIECHI
+> LIECHI
+
+@ gBerries[ITEM_GANLON_BERRY-FIRST_BERRY_INDEX].name
+< GANLON
+> GANLON
+
+@ gBerries[ITEM_SALAC_BERRY-FIRST_BERRY_INDEX].name
+< SALAC
+> SALAC
+
+@ gBerries[ITEM_PETAYA_BERRY-FIRST_BERRY_INDEX].name
+< PETAYA
+> PETAYA
+
+@ gBerries[ITEM_APICOT_BERRY-FIRST_BERRY_INDEX].name
+< APICOT
+> APICOT
+
+@ gBerries[ITEM_LANSAT_BERRY-FIRST_BERRY_INDEX].name
+< LANSAT
+> LANSAT
+
+@ gBerries[ITEM_STARF_BERRY-FIRST_BERRY_INDEX].name
+< STARF
+> STARF
+
+@ gBerries[ITEM_ENIGMA_BERRY-FIRST_BERRY_INDEX].name
+< ENIGMA
+> ENIGMA
+
+# data/text/berries.inc: NPC speech about BERRIES, in the field message box.
+@ PetalburgCity_Gym_Text_GiveEnigmaBerry
+< DAD: Hi, {PLAYER}!\p
+< I just received a very rare BERRY.\n
+< I'd like you to have it.
+> PAI: Oi, {PLAYER}!\p
+> Acabei de receber uma FRUTA muito rara.\n
+> Quero que fique com ela.
+
+@ Route104_Text_PlantBerriesInSoilTakeThis
+< If you see BERRIES growing in loamy\n
+< soil, feel free to take them.\p
+< But make sure you plant a BERRY in the\n
+< same spot. That's common courtesy.\p
+< Here, I'll share this with you.
+> Se vir FRUTAS crescendo em terra fofa,\n
+> pode pegá-las à vontade.\p
+> Mas plante uma FRUTA no mesmo lugar.\n
+> É questão de educação.\p
+> Tome, vou dividir isto com você.
+
+@ Route104_Text_TrainersOftenMakeMonHoldBerries
+< The way you look, you must be a\n
+< TRAINER, no?\p
+< TRAINERS often make POKéMON hold\n
+< BERRIES.\p
+< It's up to you whether to grow BERRIES\n
+< or use them.
+> Pelo seu jeito, você deve treinar\n
+> POKéMON, não é?\p
+> Os TREINADORES costumam dar FRUTAS\n
+> para os POKéMON segurarem.\p
+> Cultivar FRUTAS ou usá-las:\n
+> a escolha é sua.
+
+@ Route111_Text_WateredPlantsEveryDayTakeBerry
+< I watered the plants every day.\n
+< They grew lots of flowers.\p
+< And they gave me lots of BERRIES, too.\p
+< Here you go!\n
+< You can have it!
+> Eu reguei as plantas todos os dias.\n
+> Elas deram muitas flores.\p
+> E também me deram muitas FRUTAS.\p
+> Tome!\n
+> Pode ficar com esta!
+
+@ Route111_Text_GoingToTryToMakeDifferentColorBerries
+< I'm going to try really hard and make\n
+< BERRIES in different colors.\p
+< I hope you try hard, too!
+> Vou me esforçar muito para fazer\n
+> FRUTAS de cores diferentes.\p
+> Espero que você se esforce também!
+
+@ Route111_Text_WhatColorBerriesToLookForToday
+< I wonder what color BERRIES I'll look\n
+< for today?
+> De que cor serão as FRUTAS que vou\n
+> procurar hoje?
+
+@ Route114_Text_LoveUsingBerryCrushShareBerry
+< I love using the BERRY CRUSH machine,\n
+< so I'm collecting BERRIES.\p
+< I'll share one with you, if you'd like.
+> Adoro usar a máquina ESMAGA-FRUTAS,\n
+> por isso junto FRUTAS.\p
+> Se quiser, divido uma com você.
+
+@ Route114_Text_TryBerryCrushWithFriends
+< You should try the BERRY CRUSH\n
+< machine with your friends.
+> Experimente a máquina ESMAGA-FRUTAS\n
+> com os seus amigos.
+
+@ Route114_Text_FunToThinkAboutBerries
+< Which BERRY should be planted?\n
+< Should you use or hoard BERRIES?\p
+< It's fun to think about.
+> Que FRUTA plantar?\n
+> Usar as FRUTAS ou guardar?\p
+> É divertido pensar nisso.
+
+@ Route120_Text_BerriesExpressionOfLoveIsntIt
+< BERRIES grow by soaking up sunlight.\p
+< We help the BERRIES grow by watering\n
+< them regularly.\p
+< It's an expression of love, isn't it?
+> As FRUTAS crescem absorvendo\n
+> a luz do sol.\p
+> Nós ajudamos as FRUTAS a crescer\n
+> quando as regamos sempre.\p
+> É uma forma de amor, não é?
+
+@ Route120_Text_YesYouUnderstand
+< Yes, yes.\n
+< You understand what I mean.\p
+< You should take this.
+> Isso, isso.\n
+> Você entende o que eu quero dizer.\p
+> Fique com isto.
+
+@ Route120_Text_MakeYourOwnImpressions
+< Oh… But it is important to make your\n
+< own impressions, I guess…\p
+< You can have this.
+> Ah… Mas acho que é importante ter as\n
+> suas próprias impressões…\p
+> Pode ficar com isto.
+
+@ Route120_Text_BerryIsRareRaiseItWithCare
+< I think that BERRY is rare.\n
+< I hope you raise it with loving care.
+> Acho que essa FRUTA é rara.\n
+> Espero que você a cultive com carinho.
+
+@ Route120_Text_IllGetMoreBerriesFromBerryMaster
+< I'll get more BERRIES from\n
+< the BERRY MASTER.
+> Vou pegar mais FRUTAS com\n
+> o MESTRE DAS FRUTAS.
+
+@ LilycoveCity_Text_BerrySuitsYou
+< When it gets right down to it…\p
+< The same way suits suit me perfectly,\n
+< a crisp breeze suits the sea.\p
+< And you, a BERRY suits you to a “T”…\p
+< Why should that be so?
+> No fim das contas…\p
+> Assim como ternos me caem bem, a brisa\n
+> fresca cai bem ao mar.\p
+> E a você, uma FRUTA cai como uma luva…\p
+> Por que será?
+
+@ LilycoveCity_Text_BecauseYoureTrainer
+< When it gets right down to it…\p
+< It's because you're a TRAINER!
+> No fim das contas…\p
+> É porque você treina POKéMON!
+
+@ LilycoveCity_Text_PokeblocksSuitPokemon
+< When it gets right down to it…\p
+< The way dignified simplicity suits me,\n
+< {POKEBLOCK}S perfectly suit POKéMON.
+> No fim das contas…\p
+> Assim como a simplicidade elegante cai\n
+> bem em mim, os {POKEBLOCK}S caem bem nos\l
+> POKéMON.
+
+@ Route123_BerryMastersHouse_Text_YoureDeservingOfBerry
+< You may call me the BERRY MASTER.\p
+< I dream of filling the world with\n
+< beautiful flowers, so I raise BERRIES\l
+< and hand them out to everyone.\p
+< You're deserving of one!
+> Pode me chamar de MESTRE DAS FRUTAS.\p
+> Sonho em encher o mundo de lindas\n
+> flores, por isso cultivo FRUTAS e as dou\l
+> a todo mundo.\p
+> Você merece uma!
+
+@ Route123_BerryMastersHouse_Text_WhyBeStingyTakeAnother
+< Why be stingy?\n
+< Take another!
+> Para que ser mesquinho?\n
+> Leve outra!
+
+@ Route123_BerryMastersHouse_Text_VisitPrettyPetalFlowerShop
+< Be sure to visit the PRETTY PETAL\n
+< flower shop near RUSTBORO.\p
+< Let flowers fill the world!
+> Não deixe de visitar a floricultura\n
+> PRETTY PETAL, perto de RUSTBORO.\p
+> Que as flores encham o mundo!
+
+@ Route123_BerryMastersHouse_Text_DoneForToday
+< I'm done for today.\n
+< Come again another day.\p
+< Let flowers fill the world!
+> Por hoje chega.\n
+> Volte outro dia.\p
+> Que as flores encham o mundo!
+
+@ Route123_BerryMastersHouse_Text_HeardAGoodSayingLately
+< The way my husband grows BERRIES,\n
+< oh, he's the best in the world.\p
+< He makes me proud, that he does.\p
+< Incidentally, child, have you heard\n
+< a good saying lately?
+> Ninguém cultiva FRUTAS como o meu\n
+> marido. Ah, ele é o melhor do mundo.\p
+> Ele me enche de orgulho, isso enche.\p
+> Aliás, criança, você ouviu algum ditado\n
+> bom ultimamente?
+
+@ Route123_BerryMastersHouse_Text_InspirationalTakeThis
+< Ah! What a remarkable saying!\n
+< Inspirational, it is!\p
+< I want you to have this.
+> Ah! Que ditado notável!\n
+> Que inspirador!\p
+> Quero que fique com isto.
+
+@ Route123_BerryMastersHouse_Text_GoodSayingTakeThis
+< Oh! A good saying it is.\n
+< You're quite remarkable.\p
+< I want you to have this.
+> Oh! Que ditado bom!\n
+> Você é mesmo notável.\p
+> Quero que fique com isto.
+
+@ Route123_BerryMastersHouse_Text_JoyNeverGoesOutOfMyLife
+< Our four grandchildren should become\n
+< more accomplished than my husband.\p
+< Joy never goes out of my life!
+> Os nossos quatro netos ainda vão longe,\n
+> mais até que o meu marido.\p
+> A alegria nunca sai da minha vida!
+
+@ Route123_BerryMastersHouse_Text_Ah
+< Ah…
+> Ah…
+
+@ Route104_PrettyPetalFlowerShop_Text_ThisIsPrettyPetalFlowerShop
+< Hello!\p
+< This is the PRETTY PETAL flower shop.\n
+< Spreading flowers all over the world!
+> Olá!\p
+> Esta é a floricultura PRETTY PETAL.\n
+> Espalhando flores pelo mundo todo!
+
+@ Route104_PrettyPetalFlowerShop_Text_LearnAboutBerries
+< {PLAYER}{KUN}, would you like to learn about\n
+< BERRIES?
+> {PLAYER}{KUN}, quer aprender sobre as FRUTAS?
+
+@ Route104_PrettyPetalFlowerShop_Text_IntroLearnAboutBerries
+< Your name is?\p
+< {PLAYER}{KUN}.\n
+< That's a nice name.\p
+< {PLAYER}{KUN}, would you like to learn about\n
+< BERRIES?
+> Qual é o seu nome?\p
+> {PLAYER}{KUN}.\n
+> Que nome bonito.\p
+> {PLAYER}{KUN}, quer aprender sobre as FRUTAS?
+
+@ Route104_PrettyPetalFlowerShop_Text_BerriesExplanation
+< BERRIES grow on trees that thrive\n
+< only in soft, loamy soil.\p
+< If you take some BERRIES, be sure to\n
+< plant one in the loamy soil again.\p
+< A planted BERRY will soon sprout,\n
+< grow into a plant, flower beautifully,\l
+< then grow BERRIES again.\p
+< I want to see the whole wide world\n
+< filled with beautiful flowers.\l
+< That's my dream.\p
+< Please help me, {PLAYER}{KUN}. Plant BERRIES\n
+< and bring more flowers into the world.
+> As FRUTAS crescem em árvores que só\n
+> vingam em terra macia e fofa.\p
+> Se pegar algumas FRUTAS, não deixe de\n
+> plantar uma de novo na terra fofa.\p
+> Uma FRUTA plantada logo brota, vira uma\n
+> planta, dá flores lindas e depois dá\l
+> FRUTAS de novo.\p
+> Quero ver o mundo inteiro cheio de\n
+> flores lindas. Esse é o meu sonho.\p
+> Por favor, me ajude, {PLAYER}{KUN}. Plante\n
+> FRUTAS e encha o mundo de flores.
+
+@ Route104_PrettyPetalFlowerShop_Text_FlowersBringHappiness
+< Flowers bring so much happiness to\n
+< people, don't they?
+> As flores trazem tanta felicidade para\n
+> as pessoas, não é?
+
+@ Route104_PrettyPetalFlowerShop_Text_YouCanHaveThis
+< Hello!\p
+< The more attention you give to flowers,\n
+< the more beautifully they bloom.\p
+< You'll like tending flowers. I'm sure\n
+< of it. You can have this.
+> Olá!\p
+> Quanto mais atenção você dá às flores,\n
+> mais bonitas elas ficam.\p
+> Você vai gostar de cuidar de flores.\n
+> Tenho certeza. Pode ficar com isto.
+
+@ Route104_PrettyPetalFlowerShop_Text_WailmerPailExplanation
+< While BERRY plants are growing,\n
+< water them with the WAILMER PAIL.\p
+< Oh, another thing.\p
+< If you don't pick BERRIES for a while,\n
+< they'll drop off onto the ground.\l
+< But they'll sprout again.\p
+< Isn't that awesome?\n
+< It's like they have the will to live.
+> Enquanto as plantas de FRUTA crescem,\n
+> regue-as com o REGADOR.\p
+> Ah, mais uma coisa.\p
+> Se você não colher as FRUTAS por um\n
+> tempo, elas caem no chão.\l
+> Mas brotam de novo.\p
+> Não é incrível?\n
+> É como se tivessem vontade de viver.
+
+@ Route104_PrettyPetalFlowerShop_Text_ImGrowingFlowers
+< I'm trying to be like my big sisters.\n
+< I'm growing flowers, too!\p
+< Here you go!\n
+< It's for you!
+> Quero ser como as minhas irmãs mais\n
+> velhas. Eu também cultivo flores!\p
+> Tome!\n
+> É para você!
+
+@ Route104_PrettyPetalFlowerShop_Text_MachineMixesBerries
+< You can plant a BERRY and grow it big,\n
+< or you can make a POKéMON hold it.\p
+< But now they have a machine that mixes\n
+< up different BERRIES and makes candies\l
+< for POKéMON.\p
+< I want some candy, too.
+> Dá para plantar uma FRUTA e deixar ela\n
+> crescer, ou dar para um POKéMON\l
+> segurar.\p
+> Mas agora tem uma máquina que mistura\n
+> FRUTAS diferentes e faz doces para\l
+> POKéMON.\p
+> Eu também quero doce.
+
+@ SootopolisCity_Text_NameIsKiriHaveOneOfThese
+< Hi, what's your name?\p
+< … … …  … … …  … … …\n
+< Okay. That's nice!\p
+< My name is KIRI.\p
+< My mommy and daddy named me that so\n
+< I would grow healthy and warmhearted.\l
+< That's what they wished.\p
+< You can have one of these.
+> Oi, qual é o seu nome?\p
+> … … …  … … …  … … …\n
+> Certo. Que bonito!\p
+> Meu nome é KIRI.\p
+> Meu papai e minha mamãe me deram esse\n
+> nome para eu crescer saudável e de bom\l
+> coração. Era o que eles queriam.\p
+> Pode ficar com um destes.
+
+@ SootopolisCity_Text_GiveYouThisBerryToo
+< KIRI will give you this BERRY, too!\n
+< I really like it lots!
+> A KIRI vai lhe dar esta FRUTA também!\n
+> Eu gosto muito dela!
+
+@ SootopolisCity_Text_WhatKindOfWishInYourName
+< I wonder what kind of wish is included\n
+< in your name.
+> Que desejo será que tem no seu nome?
+
+@ SootopolisCity_Text_LikeSeasonBornIn
+< Spring, summer, autumn, and winter.\p
+< If you're born in springtime, do you like\n
+< the spring, and if you're born in the\l
+< summer, do you like the summer?
+> Primavera, verão, outono e inverno.\p
+> Se você nasce na primavera, gosta da\n
+> primavera? E se nasce no verão, gosta\l
+> do verão?
+
+@ SootopolisCity_Text_ThenILoveAutumn
+< Then KIRI was born in the autumn,\n
+< so I love the autumn!\p
+< Which season do you like?
+> Então, a KIRI nasceu no outono, por\n
+> isso eu adoro o outono!\p
+> De que estação você gosta?
+
+@ SootopolisCity_Text_OhDoesntMatter
+< Oh…\n
+< It doesn't matter…\p
+< There's so much that I want to know…
+> Ah…\n
+> Não tem importância…\p
+> Tem tanta coisa que eu quero saber…

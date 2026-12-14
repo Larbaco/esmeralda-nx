@@ -1,0 +1,2700 @@
+# Wave 3: Pokédex entries and categories, second half of the national dex (YANMA to DEOXYS).
+# An entry is four lines of 224 dots (profile dextext). The category follows "POKéMON " (profile category).
+
+@ gYanmaPokedexText
+< It can see 360 degrees without moving\n
+< its eyes. It is a great flier capable of\n
+< making sudden stops and turning midair to\n
+< quickly chase down targeted prey.
+> Enxerga em 360 graus sem mover os olhos.\n
+> É um ótimo voador: para de repente e\n
+> faz curvas no ar para perseguir com\n
+> rapidez a presa que escolheu.
+
+@ gWooperPokedexText
+< WOOPER usually live in water but come\n
+< out onto land seeking food occasionally.\n
+< On land, they coat their bodies with a\n
+< gooey, toxic film.
+> Os WOOPER vivem na água, mas às vezes\n
+> sobem à terra em busca de comida. Fora\n
+> da água, cobrem o corpo com uma película\n
+> pegajosa e tóxica.
+
+@ gQuagsirePokedexText
+< A QUAGSIRE hunts by leaving its mouth wide\n
+< open in water and waiting for its prey to\n
+< blunder in. Because it doesn't move, it\n
+< does not get very hungry.
+> O QUAGSIRE caça deixando a boca bem\n
+> aberta na água, à espera de que alguma\n
+> presa entre por descuido. Como não se\n
+> mexe, quase não sente fome.
+
+@ gEspeonPokedexText
+< An ESPEON is extremely loyal to any\n
+< TRAINER it considers to be worthy. It is\n
+< said to have developed precognitive\n
+< powers to protect its TRAINER from harm.
+> O ESPEON é extremamente leal ao\n
+> TREINADOR que julga digno. Dizem que\n
+> desenvolveu poderes de premonição para\n
+> proteger seu TREINADOR de qualquer mal.
+
+@ gUmbreonPokedexText
+< UMBREON evolved from exposure to the\n
+< moon's energy pulses. It lurks in darkness\n
+< and waits for its foes to move. The rings\n
+< on its body glow when it leaps to attack.
+> O UMBREON evoluiu exposto aos pulsos de\n
+> energia da lua. Espreita no escuro à\n
+> espera de que o inimigo se mova. Seus\n
+> anéis brilham quando salta ao ataque.
+
+@ gMurkrowPokedexText
+< MURKROW were feared as the alleged\n
+< bearers of ill fortune. It shows strong\n
+< interest in anything that sparkles. It will\n
+< even try to steal rings from women.
+> Os MURKROW eram temidos como supostos\n
+> portadores de azar. Sente forte atração\n
+> por tudo que brilha e tenta até roubar\n
+> anéis das mulheres.
+
+@ gSlowkingPokedexText
+< It undertakes research every day to\n
+< solve the mysteries of the world.\n
+< However, it apparently forgets everything\n
+< if the SHELLDER on its head comes off.
+> Pesquisa todos os dias para desvendar\n
+> os mistérios do mundo. Mas, ao que\n
+> parece, esquece tudo se o SHELLDER da\n
+> sua cabeça se soltar.
+
+@ gMisdreavusPokedexText
+< A MISDREAVUS frightens people with a\n
+< creepy, sobbing cry. It apparently uses\n
+< its red spheres to absorb the fear of foes\n
+< as its nutrition.
+> O MISDREAVUS assusta as pessoas com um\n
+> choro soluçante e sinistro. Parece usar\n
+> as esferas vermelhas para absorver o\n
+> medo dos inimigos como alimento.
+
+@ gUnownPokedexText
+< This POKéMON is shaped like ancient text\n
+< characters. Although research is ongoing,\n
+< it is a mystery as to which came first,\n
+< the ancient writings or the various UNOWN.
+> Este POKéMON tem a forma de antigos\n
+> caracteres de escrita. As pesquisas\n
+> continuam, mas não se sabe o que veio\n
+> antes: a escrita antiga ou os UNOWN.
+
+@ gWobbuffetPokedexText
+< Usually docile, a WOBBUFFET strikes back\n
+< ferociously if its black tail is attacked.\n
+< It makes its lair in caves where it waits\n
+< for nightfall.
+> Em geral dócil, o WOBBUFFET revida com\n
+> ferocidade se atacam sua cauda preta.\n
+> Faz seu covil em cavernas, onde espera\n
+> o anoitecer.
+
+@ gGirafarigPokedexText
+< A GIRAFARIG is an herbivore--it eats\n
+< grass and tree shoots. While it is eating,\n
+< its tail makes chewing and swallowing\n
+< motions as if it were also eating.
+> O GIRAFARIG é herbívoro: come capim e\n
+> brotos de árvores. Enquanto ele come, a\n
+> cauda faz movimentos de mastigar e\n
+> engolir, como se também comesse.
+
+@ gPinecoPokedexText
+< A PINECO hangs from a tree branch and\n
+< waits for prey. While eating, if it is\n
+< disturbed by someone shaking its tree, it\n
+< falls on the ground and suddenly explodes.
+> O PINECO pende de um galho à espera de\n
+> presas. Se alguém sacode a árvore\n
+> enquanto ele come, ele cai no chão e\n
+> explode de repente.
+
+@ gForretressPokedexText
+< It keeps itself inside its steel shell.\n
+< The shell is opened when it is catching\n
+< prey, but it is so quick that the shell's\n
+< inside cannot be seen.
+> Vive fechado em sua concha de aço. Ela\n
+> se abre quando captura uma presa, mas\n
+> tão depressa que ninguém consegue ver\n
+> o seu interior.
+
+@ gDunsparcePokedexText
+< Its drill-tipped tail is used to burrow into\n
+< the ground backwards. This POKéMON is\n
+< known to make its nest in complex shapes\n
+< deep under the ground.
+> Usa a cauda com ponta de broca para\n
+> cavar a terra de marcha a ré. Sabe-se\n
+> que faz ninhos de formas complexas nas\n
+> profundezas do subsolo.
+
+@ gGligarPokedexText
+< It glides without making a single sound.\n
+< It grasps the face of its foe using its\n
+< hind and large front claws, then stabs\n
+< with its poison barb.
+> Plana sem fazer o menor ruído. Agarra o\n
+> rosto do inimigo com as patas traseiras\n
+> e as grandes garras dianteiras e então\n
+> o fere com seu ferrão venenoso.
+
+@ gSteelixPokedexText
+< STEELIX live even further underground\n
+< than ONIX. This POKéMON is known to dig\n
+< toward the earth's core, reaching a depth\n
+< of over six-tenths of a mile underground.
+> Os STEELIX vivem ainda mais fundo que\n
+> os ONIX. Sabe-se que cavam rumo ao\n
+> centro da Terra e chegam a mais de\n
+> 900 m de profundidade.
+
+@ gSnubbullPokedexText
+< By baring its fangs and making a scary\n
+< face, it sends smaller POKéMON scurrying\n
+< in terror. The SNUBBULL does seem a\n
+< little sad at making its foes flee.
+> Mostrando as presas e fazendo cara feia,\n
+> põe POKéMON menores para correr de\n
+> medo. Mas o SNUBBULL parece ficar um\n
+> pouco triste ao ver os inimigos fugirem.
+
+@ gGranbullPokedexText
+< It has a particularly well-developed lower\n
+< jaw. The huge fangs are heavy, causing\n
+< it to tilt its head. Unless it is startled, it\n
+< will not try to bite.
+> Tem a mandíbula inferior muito\n
+> desenvolvida. As presas enormes pesam\n
+> tanto que inclinam sua cabeça. Só tenta\n
+> morder quando se assusta.
+
+@ gQwilfishPokedexText
+< A QWILFISH uses the pressure of water\n
+< it swallows to shoot toxic quills all at\n
+< once from all over its body. It finds\n
+< swimming to be somewhat challenging.
+> O QWILFISH usa a pressão da água que\n
+> engole para disparar de uma vez os\n
+> espinhos tóxicos de todo o corpo. Nadar\n
+> é um tanto difícil para ele.
+
+@ gScizorPokedexText
+< A SCIZOR has a body with the hardness of\n
+< steel. It is not easily fazed by ordinary\n
+< sorts of attacks. It flaps its wings to\n
+< regulate its body temperature.
+> O corpo do SCIZOR tem a dureza do aço.\n
+> Ataques comuns quase não o abalam. Ele\n
+> bate as asas para regular a temperatura\n
+> do corpo.
+
+@ gShucklePokedexText
+< A SHUCKLE hides under rocks, keeping its\n
+< body concealed inside its shell while\n
+< eating stored berries. The berries mix with\n
+< its body fluids to become a juice.
+> O SHUCKLE se esconde sob as pedras,\n
+> recolhido na concha, e come as frutas\n
+> que guarda. Elas se misturam aos fluidos\n
+> do corpo e viram um suco.
+
+@ gHeracrossPokedexText
+< They gather in forests seeking the sweet\n
+< sap of trees. It is completely clad in a\n
+< steel-hard shell. It is proud of its horn,\n
+< which it uses to fling foes.
+> Reúnem-se nas matas atrás da seiva doce\n
+> das árvores. Uma carapaça dura como aço\n
+> cobre todo o corpo. Tem orgulho do\n
+> chifre, com que arremessa os inimigos.
+
+@ gSneaselPokedexText
+< A SNEASEL scales trees by punching its\n
+< hooked claws into the bark. It seeks out\n
+< unguarded nests and steals eggs for food\n
+< while the parents are away.
+> O SNEASEL escala árvores cravando as\n
+> garras curvas na casca. Procura ninhos\n
+> sem vigia e rouba ovos para comer\n
+> enquanto os pais estão fora.
+
+@ gTeddiursaPokedexText
+< It licks its palms that are sweetened by\n
+< being soaked in honey. A TEDDIURSA makes\n
+< its own honey by blending fruits and pollen\n
+< collected by BEEDRILL.
+> Lambe as palmas das patas, adoçadas de\n
+> tanto mergulhá-las no mel. O TEDDIURSA\n
+> faz o próprio mel misturando frutas e o\n
+> pólen colhido pelos BEEDRILL.
+
+@ gUrsaringPokedexText
+< In forests, it is said that there are many\n
+< streams and towering trees where an\n
+< URSARING gathers food. It walks through\n
+< its forest collecting food every day.
+> Dizem que as florestas onde o URSARING\n
+> busca comida têm muitos riachos e\n
+> árvores altíssimas. Todo dia, percorre\n
+> sua floresta coletando alimento.
+
+@ gSlugmaPokedexText
+< It is a species of POKéMON that lives in\n
+< volcanic areas. If its body cools, its skin\n
+< hardens and immobilizes it. To avoid that,\n
+< it sleeps near magma.
+> É uma espécie de POKéMON que vive em\n
+> regiões vulcânicas. Se o corpo esfria, a\n
+> pele endurece e o deixa imóvel. Para\n
+> evitar isso, dorme perto do magma.
+
+@ gMagcargoPokedexText
+< The shell on its back is made of hardened\n
+< magma. Tens of thousands of years spent\n
+< living in volcanic craters have turned\n
+< MAGCARGO's bodies into magma.
+> A concha das costas é de magma\n
+> endurecido. Dezenas de milhares de anos\n
+> vivendo em crateras de vulcões fizeram\n
+> do corpo dos MAGCARGO puro magma.
+
+@ gSwinubPokedexText
+< It roots for food by rubbing its snout\n
+< against the ground. Its favorite food is a\n
+< mushroom that grows under dried grass.\n
+< It occasionally roots out hot springs.
+> Fuça a terra com o focinho em busca de\n
+> comida. Seu prato favorito é um cogumelo\n
+> que nasce sob o capim seco. Às vezes,\n
+> fuçando, acaba achando fontes termais.
+
+@ gPiloswinePokedexText
+< A PILOSWINE is covered by a thick coat\n
+< of long hair for enduring freezing cold.\n
+< It uses its tusks to dig up food that has\n
+< been buried under ice.
+> O PILOSWINE tem uma pelagem grossa de\n
+> pelos longos para suportar o frio\n
+> congelante. Usa as presas para\n
+> desenterrar comida soterrada no gelo.
+
+@ gCorsolaPokedexText
+< CORSOLA live in warm southern seas.\n
+< If the sea becomes polluted, the beautiful\n
+< coral stalks become discolored and crumble\n
+< away in tatters.
+> Os CORSOLA vivem nos mares quentes do\n
+> sul. Se o mar fica poluído, seus belos\n
+> ramos de coral perdem a cor e se\n
+> desfazem em pedaços.
+
+@ gRemoraidPokedexText
+< A REMORAID uses its abdominal muscles\n
+< to forcefully expel swallowed water, then\n
+< shoot down flying prey. When evolution\n
+< approaches, it travels down rivers.
+> O REMORAID usa os músculos abdominais\n
+> para expelir com força a água engolida\n
+> e abater presas em pleno voo. Perto de\n
+> evoluir, desce os rios.
+
+@ gOctilleryPokedexText
+< It ensnares its foe with its suction-\n
+< cupped tentacles before delivering the\n
+< finishing blow. If the foe turns out to be\n
+< too strong, it spews ink to escape.
+> Prende o inimigo com os tentáculos\n
+> cheios de ventosas antes de dar o golpe\n
+> final. Se o inimigo se revela forte\n
+> demais, solta tinta para fugir.
+
+@ gDelibirdPokedexText
+< It carries food bundled up in its tail.\n
+< There was a famous explorer who\n
+< managed to scale Mt. Everest thanks\n
+< to a DELIBIRD sharing its food.
+> Carrega a comida embrulhada na cauda.\n
+> Um explorador famoso só conseguiu\n
+> escalar o Monte Everest porque um\n
+> DELIBIRD dividiu com ele sua comida.
+
+@ gMantinePokedexText
+< On sunny days, schools of MANTINE can be\n
+< seen elegantly leaping over the waves.\n
+< It is not bothered by the REMORAID that\n
+< hitches rides.
+> Em dias de sol, é possível ver cardumes\n
+> de MANTINE saltando com elegância sobre\n
+> as ondas. Não se incomoda com os\n
+> REMORAID que pegam carona nele.
+
+@ gSkarmoryPokedexText
+< A POKéMON that has a body and wings of\n
+< steel. People in the past used feathers\n
+< fallen from SKARMORY to make swords and\n
+< knives.
+> Um POKéMON de corpo e asas de aço.\n
+> Antigamente, as pessoas usavam as penas\n
+> que caíam dos SKARMORY para fazer\n
+> espadas e facas.
+
+@ gHoundourPokedexText
+< HOUNDOUR communicate with each other\n
+< using a variety of cries to corner their\n
+< prey. This POKéMON's remarkable teamwork\n
+< is simply unparalleled.
+> Os HOUNDOUR se comunicam com uma\n
+> variedade de latidos para encurralar a\n
+> presa. O trabalho em equipe deste\n
+> POKéMON simplesmente não tem igual.
+
+@ gHoundoomPokedexText
+< In a HOUNDOOM pack, the one with its horns\n
+< raked sharply back serves a leadership\n
+< role. They choose their leader by fighting\n
+< among themselves.
+> Na matilha de HOUNDOOM, o que tem os\n
+> chifres mais inclinados para trás é o\n
+> líder. Eles escolhem o líder lutando\n
+> entre si.
+
+@ gKingdraPokedexText
+< It sleeps quietly, deep on the seafloor.\n
+< When it comes up to the surface, it\n
+< creates a huge whirlpool that can swallow\n
+< even ships.
+> Dorme em silêncio no fundo do mar.\n
+> Quando sobe à superfície, cria um\n
+> redemoinho gigante capaz de engolir\n
+> até navios.
+
+@ gPhanpyPokedexText
+< PHANPY's big ears serve as broad fans.\n
+< When it becomes hot, it flaps the ears\n
+< busily to cool down. Even the young are\n
+< very strong.
+> As orelhas grandes do PHANPY servem de\n
+> abanos. Quando faz calor, ele as agita\n
+> sem parar para se refrescar. Mesmo os\n
+> filhotes são muito fortes.
+
+@ gDonphanPokedexText
+< A DONPHAN is so strong it can easily haul\n
+< a dump truck. Its hide has toughened to a\n
+< rock-hard state. An ordinary sort of\n
+< attack won't even leave a scratch.
+> O DONPHAN é tão forte que puxa um\n
+> caminhão basculante com facilidade. Seu\n
+> couro é duro como rocha: um ataque\n
+> comum não deixa nem um arranhão.
+
+@ gPorygon2PokedexText
+< It was created by humans using the power\n
+< of science. It has been given artificial\n
+< intelligence that enables it to learn new\n
+< gestures and emotions on its own.
+> Foi criado pelos humanos com o poder da\n
+> ciência. Recebeu uma inteligência\n
+> artificial que lhe permite aprender\n
+> sozinho novos gestos e emoções.
+
+@ gStantlerPokedexText
+< STANTLER's magnificent antlers were\n
+< once traded at high prices as works of art.\n
+< As a result, this POKéMON was hunted\n
+< close to extinction.
+> Os magníficos chifres do STANTLER já\n
+> foram vendidos a preços altos como\n
+> obras de arte. Por isso, este POKéMON\n
+> foi caçado quase até a extinção.
+
+@ gSmearglePokedexText
+< A SMEARGLE marks its territory using a\n
+< fluid that leaks out from the tip of its\n
+< tail. About 5,000 different marks left by\n
+< this POKéMON have been found.
+> O SMEARGLE marca seu território com um\n
+> líquido que escorre da ponta da cauda.\n
+> Já foram encontradas cerca de 5.000\n
+> marcas diferentes deixadas por ele.
+
+@ gTyroguePokedexText
+< TYROGUE become stressed out if they do\n
+< not get to train every day. When raising\n
+< this POKéMON, the TRAINER must establish\n
+< a regular training schedule.
+> Os TYROGUE ficam estressados se não\n
+> treinam todos os dias. O TREINADOR que\n
+> cria este POKéMON precisa definir uma\n
+> rotina regular de treinos.
+
+@ gHitmontopPokedexText
+< Its technique of kicking while spinning is\n
+< a remarkable mix of both offense and\n
+< defense. HITMONTOP travel faster\n
+< spinning than they do walking.
+> Sua técnica de chutar girando é uma\n
+> combinação notável de ataque e defesa.\n
+> Os HITMONTOP se deslocam mais rápido\n
+> girando do que andando.
+
+@ gSmoochumPokedexText
+< It actively runs about, but also falls\n
+< often. Whenever it falls, it will check its\n
+< reflection on a lake's surface to make\n
+< sure its face hasn't become dirty.
+> Corre por toda parte, mas também cai\n
+> muito. Sempre que cai, confere seu\n
+> reflexo na superfície de um lago para\n
+> ver se o rosto não ficou sujo.
+
+@ gElekidPokedexText
+< If it touches metal and discharges the\n
+< electricity it has stored in its body, an\n
+< ELEKID begins swinging its arms in circles\n
+< to recharge itself.
+> Se toca em metal e descarrega a\n
+> eletricidade guardada no corpo, o\n
+> ELEKID começa a girar os braços em\n
+> círculos para se recarregar.
+
+@ gMagbyPokedexText
+< If a MAGBY is spouting yellow flames from\n
+< its mouth, it is in good health. When it is\n
+< fatigued, black smoke will be mixed in with\n
+< the flames.
+> Se o MAGBY solta chamas amarelas pela\n
+> boca, está com boa saúde. Quando está\n
+> cansado, as chamas saem misturadas com\n
+> fumaça preta.
+
+@ gMiltankPokedexText
+< It gives over five gallons of milk daily.\n
+< Its sweet milk is enjoyed by children and\n
+< grown-ups alike. People who can't drink\n
+< milk turn it into yogurt and eat it instead.
+> Dá mais de 18 litros de leite por dia.\n
+> Seu leite doce agrada crianças e\n
+> adultos. Quem não pode beber leite o\n
+> transforma em iogurte para comer.
+
+@ gBlisseyPokedexText
+< If it senses sadness with its fluffy fur,\n
+< a BLISSEY will rush over to the sad person,\n
+< however far away, to share an egg of\n
+< happiness that brings a smile to any face.
+> Ao sentir tristeza com seu pelo fofo,\n
+> o BLISSEY corre até a pessoa triste,\n
+> por mais longe que esteja, e reparte um\n
+> ovo da felicidade que faz todos sorrirem.
+
+@ gRaikouPokedexText
+< RAIKOU embodies the speed of lightning.\n
+< Its roars send shock waves shuddering\n
+< through the air and ground as if\n
+< lightning bolts were crashing down.
+> RAIKOU encarna a velocidade do raio.\n
+> Seus rugidos enviam ondas de choque\n
+> que sacodem o ar e a terra como se\n
+> caíssem relâmpagos.
+
+@ gEnteiPokedexText
+< ENTEI embodies the passion of magma.\n
+< It is thought to have been born in the\n
+< eruption of a volcano. It blasts fire that\n
+< consumes all that it touches.
+> ENTEI encarna a paixão do magma.\n
+> Acredita-se que tenha nascido da\n
+> erupção de um vulcão. Lança chamas que\n
+> consomem tudo o que tocam.
+
+@ gSuicunePokedexText
+< SUICUNE embodies the compassion of\n
+< a pure spring of water. It runs across\n
+< the land with gliding elegance. It has the\n
+< power to purify dirty water.
+> SUICUNE encarna a compaixão de uma\n
+> fonte de água pura. Corre pela terra\n
+> com a elegância de quem desliza. Tem o\n
+> poder de purificar a água suja.
+
+@ gLarvitarPokedexText
+< A LARVITAR is born deep under the ground.\n
+< It must eat its way through the soil above\n
+< and reach the surface for it to see its\n
+< parents' faces.
+> O LARVITAR nasce no fundo da terra.\n
+> Precisa abrir caminho comendo o solo\n
+> acima dele até chegar à superfície para\n
+> ver o rosto dos pais.
+
+@ gPupitarPokedexText
+< A PUPITAR creates a gas inside its body\n
+< that it ejects under compression to propel\n
+< itself like a jet. Its body can withstand\n
+< a collision with solid steel.
+> O PUPITAR produz um gás no corpo e o\n
+> expele sob pressão para se impulsionar\n
+> como um jato. Seu corpo resiste a uma\n
+> colisão contra aço maciço.
+
+@ gTyranitarPokedexText
+< A TYRANITAR is so overwhelmingly powerful,\n
+< it can bring down a whole mountain to make\n
+< its nest. It roams in mountains seeking\n
+< new opponents to fight.
+> O TYRANITAR é tão poderoso que derruba\n
+> uma montanha inteira para fazer seu\n
+> ninho. Vaga pelas montanhas atrás de\n
+> novos adversários para enfrentar.
+
+@ gLugiaPokedexText
+< LUGIA is so powerful even a light\n
+< fluttering of its wings can blow apart\n
+< houses. As a result, it chooses to live out\n
+< of sight deep under the sea.
+> LUGIA é tão poderoso que um leve bater\n
+> de asas pode destruir casas. Por isso,\n
+> prefere viver longe dos olhares, no\n
+> fundo do mar.
+
+@ gHoOhPokedexText
+< Its feathers--which glow in seven colors\n
+< depending on the angle at which they are\n
+< struck by light--are thought to bring joy.\n
+< It is said to live at the foot of a rainbow.
+> Suas penas brilham em sete cores\n
+> conforme o ângulo da luz e, acredita-se,\n
+> trazem alegria. Dizem que vive no pé\n
+> de um arco-íris.
+
+@ gCelebiPokedexText
+< This POKéMON came from the future by\n
+< crossing over time. It is thought that so\n
+< long as CELEBI appears, a bright and\n
+< shining future awaits us.
+> Este POKéMON veio do futuro viajando\n
+> pelo tempo. Acredita-se que, enquanto\n
+> CELEBI aparecer, um futuro brilhante e\n
+> luminoso nos aguarda.
+
+@ gTreeckoPokedexText
+< It makes its nest in a giant tree in the\n
+< forest. It ferociously guards against\n
+< anything nearing its territory. It is said\n
+< to be the protector of the forest's trees.
+> Faz o ninho numa árvore gigante da\n
+> floresta e defende com ferocidade seu\n
+> território de quem se aproxima. Dizem\n
+> que é o protetor das árvores da mata.
+
+@ gGrovylePokedexText
+< Leaves grow out of this POKéMON's body.\n
+< They help obscure a GROVYLE from the eyes\n
+< of its enemies while it is in a thickly\n
+< overgrown forest.
+> Folhas brotam do corpo deste POKéMON.\n
+> Elas ajudam a esconder o GROVYLE dos\n
+> olhos dos inimigos quando ele está numa\n
+> floresta de mata fechada.
+
+@ gSceptilePokedexText
+< In the jungle, its power is without equal.\n
+< This POKéMON carefully grows trees and\n
+< plants. It regulates its body temperature\n
+< by basking in sunlight.
+> Na selva, seu poder não tem igual.\n
+> Este POKéMON cultiva com cuidado\n
+> árvores e plantas. Regula a temperatura\n
+> do corpo tomando banho de sol.
+
+@ gTorchicPokedexText
+< If attacked, it strikes back by spitting\n
+< balls of fire it forms in its stomach.\n
+< A TORCHIC dislikes darkness because it\n
+< can't see its surroundings.
+> Se atacado, revida cuspindo bolas de\n
+> fogo que forma no estômago. O TORCHIC\n
+> não gosta do escuro, pois não consegue\n
+> ver o que está à sua volta.
+
+@ gCombuskenPokedexText
+< It lashes out with 10 kicks per second.\n
+< Its strong fighting instinct compels it\n
+< to keep up its offensive until the\n
+< opponent gives up.
+> Desfere 10 chutes por segundo. Seu\n
+> forte instinto de luta o faz manter a\n
+> ofensiva até que o adversário desista.
+
+@ gBlazikenPokedexText
+< It learns martial arts that use punches\n
+< and kicks. Every several years, its old\n
+< feathers burn off, and new, supple\n
+< feathers grow back in their place.
+> Aprende artes marciais com socos e\n
+> chutes. A cada poucos anos, suas penas\n
+> velhas se queimam e penas novas e\n
+> macias crescem no lugar.
+
+@ gMudkipPokedexText
+< On land, it can powerfully lift large\n
+< boulders by planting its four feet and\n
+< heaving. It sleeps by burying itself in soil\n
+< at the water's edge.
+> Em terra, firma as quatro patas e ergue\n
+> com força pedras enormes. Para dormir,\n
+> enterra-se no solo da beira d'água.
+
+@ gMarshtompPokedexText
+< Its toughened hind legs enable it to stand\n
+< upright. Because it weakens if its skin\n
+< dries out, it replenishes fluids by playing\n
+< in mud.
+> As patas traseiras fortes permitem que\n
+> fique de pé. Como enfraquece se a pele\n
+> resseca, repõe a umidade brincando na\n
+> lama.
+
+@ gSwampertPokedexText
+< If it senses the approach of a storm and\n
+< a tidal wave, it protects its seaside nest\n
+< by piling up boulders. It swims as fast as\n
+< a jet ski.
+> Se pressente uma tempestade e um\n
+> maremoto, protege o ninho à beira-mar\n
+> empilhando pedras enormes. Nada tão\n
+> rápido quanto um jet ski.
+
+@ gPoochyenaPokedexText
+< It savagely threatens foes with bared\n
+< fangs. It chases after fleeing targets\n
+< tenaciously. It turns tail and runs,\n
+< however, if the foe strikes back.
+> Ameaça os inimigos com ferocidade,\n
+> mostrando as presas. Persegue sem\n
+> trégua quem foge, mas dá meia-volta e\n
+> corre se o inimigo revida.
+
+@ gMightyenaPokedexText
+< In the wild, MIGHTYENA live in a pack.\n
+< They never defy their leader's orders.\n
+< They defeat foes with perfectly\n
+< coordinated teamwork.
+> Na natureza, os MIGHTYENA vivem em\n
+> matilha e nunca desobedecem às ordens\n
+> do líder. Vencem os inimigos agindo em\n
+> equipe com coordenação perfeita.
+
+@ gZigzagoonPokedexText
+< Rubbing its nose against the ground, it\n
+< always wanders about back and forth in\n
+< search of something. It is distinguished\n
+< by the zigzag footprints it leaves.
+> Esfregando o focinho no chão, vive\n
+> andando para lá e para cá em busca de\n
+> algo. É reconhecido pelas pegadas em\n
+> zigue-zague que deixa.
+
+@ gLinoonePokedexText
+< It is exceedingly fast if it only has to run\n
+< in a straight line. When it spots pond-\n
+< dwelling prey underwater, it quickly leaps\n
+< in and catches it with its sharp claws.
+> É rapidíssimo quando só precisa correr\n
+> em linha reta. Se avista uma presa de\n
+> lagoa debaixo d'água, salta depressa e\n
+> a pega com as garras afiadas.
+
+@ gWurmplePokedexText
+< It sticks to tree branches and eats\n
+< leaves. The thread it spits from its mouth,\n
+< which becomes gooey when it touches\n
+< air, slows the movement of its foes.
+> Gruda nos galhos e come folhas. O fio\n
+> que cospe pela boca fica pegajoso ao\n
+> tocar o ar e deixa os inimigos mais\n
+> lentos.
+
+@ gSilcoonPokedexText
+< It prepares for evolution using the\n
+< energy it stored while it was a WURMPLE.\n
+< It keeps watch over the surroundings with\n
+< its two eyes.
+> Prepara-se para evoluir com a energia\n
+> que guardou quando era um WURMPLE.\n
+> Vigia os arredores com seus dois olhos.
+
+@ gBeautiflyPokedexText
+< Its colorfully patterned wings are its\n
+< most prominent feature. It flies through\n
+< flower-covered fields collecting pollen.\n
+< It attacks ferociously when angered.
+> Suas asas de padrões coloridos são sua\n
+> marca mais notável. Voa por campos\n
+> floridos coletando pólen. Quando se\n
+> irrita, ataca com ferocidade.
+
+@ gCascoonPokedexText
+< To avoid detection by its enemies, it hides\n
+< motionlessly beneath large leaves and in\n
+< the gaps of branches. It also attaches\n
+< dead leaves to its body for camouflage.
+> Para não ser visto pelos inimigos,\n
+> fica imóvel sob folhas grandes e entre\n
+> os galhos. Também prende folhas secas\n
+> ao corpo para se camuflar.
+
+@ gDustoxPokedexText
+< It is a nocturnal POKéMON that flies from\n
+< fields and mountains to the attraction of\n
+< streetlights at night. It looses highly\n
+< toxic powder from its wings.
+> É um POKéMON noturno que deixa campos\n
+> e montanhas atraído pelas luzes dos\n
+> postes à noite. Solta das asas um pó\n
+> altamente tóxico.
+
+@ gLotadPokedexText
+< This POKéMON lives in ponds with clean\n
+< water. It is known to ferry small POKéMON\n
+< across ponds by carrying them on the\n
+< broad leaf on its head.
+> Este POKéMON vive em lagoas de água\n
+> limpa. Costuma levar POKéMON pequenos\n
+> de uma margem a outra, carregando-os na\n
+> folha larga da cabeça.
+
+@ gLombrePokedexText
+< In the evening, it takes great delight in\n
+< popping out of rivers and startling people.\n
+< It feeds on aquatic moss that grows on\n
+< rocks in the riverbed.
+> Ao entardecer, adora pular para fora\n
+> dos rios e assustar as pessoas. Come o\n
+> musgo aquático que cresce nas pedras\n
+> do leito do rio.
+
+@ gLudicoloPokedexText
+< When it hears festive music, all the cells\n
+< in its body become stimulated, and it\n
+< begins moving in rhythm. It does not\n
+< quail even when it faces a tough opponent.
+> Quando ouve música festiva, todas as\n
+> células do corpo se agitam e ele começa\n
+> a se mexer no ritmo. Não se intimida nem\n
+> diante de um adversário forte.
+
+@ gSeedotPokedexText
+< It hangs off branches and absorbs\n
+< nutrients. When it finishes eating, its\n
+< body becomes so heavy that it drops to\n
+< the ground with a thump.
+> Pendura-se nos galhos e absorve\n
+> nutrientes. Quando termina de comer,\n
+> fica tão pesado que cai no chão com um\n
+> baque.
+
+@ gNuzleafPokedexText
+< A forest-dwelling POKéMON that is skilled\n
+< at climbing trees. Its long and pointed\n
+< nose is its weak point. It loses power if\n
+< the nose is gripped.
+> POKéMON da floresta, hábil em subir em\n
+> árvores. O nariz longo e pontudo é seu\n
+> ponto fraco: se o seguram, ele perde\n
+> as forças.
+
+@ gShiftryPokedexText
+< It is said to arrive on chilly, wintry winds.\n
+< Feared from long ago as the guardian of\n
+< forests, this POKéMON lives in a deep\n
+< forest where people do not venture.
+> Dizem que chega com os ventos gelados\n
+> do inverno. Temido desde a antiguidade\n
+> como guardião das florestas, vive na\n
+> mata fechada, onde ninguém se aventura.
+
+@ gTaillowPokedexText
+< Although it is small, it is very courageous.\n
+< It will take on a larger SKARMORY on an\n
+< equal footing. However, its will weakens if\n
+< it becomes hungry.
+> Apesar de pequeno, é muito corajoso.\n
+> Enfrenta de igual para igual até um\n
+> SKARMORY maior que ele. Mas, quando\n
+> tem fome, sua determinação fraqueja.
+
+@ gSwellowPokedexText
+< A SWELLOW dives upon prey from far above.\n
+< It never misses its targets. It takes to\n
+< the skies in search of lands with a warm\n
+< climate.
+> O SWELLOW mergulha sobre a presa do\n
+> alto do céu e nunca erra o alvo. Voa em\n
+> busca de terras de clima quente.
+
+@ gWingullPokedexText
+< It makes its nest on a sheer cliff at the\n
+< edge of the sea. It has trouble keeping\n
+< its wings flapping in flight. Instead, it\n
+< soars on updrafts.
+> Faz o ninho em penhascos íngremes à\n
+> beira-mar. Tem dificuldade de bater as\n
+> asas sem parar durante o voo, por isso\n
+> plana nas correntes de ar ascendentes.
+
+@ gPelipperPokedexText
+< It skims the tops of waves as it flies.\n
+< When it spots prey, it uses its large beak\n
+< to scoop up the victim with water.\n
+< It protects its eggs in its beak.
+> Voa rente às ondas. Quando avista uma\n
+> presa, usa o bico enorme para pegá-la\n
+> junto com a água. Protege os ovos\n
+> dentro do bico.
+
+@ gRaltsPokedexText
+< A RALTS has the power to sense the\n
+< emotions of people and POKéMON with the\n
+< horns on its head. It takes cover if it\n
+< senses any hostility.
+> Com os chifres da cabeça, o RALTS\n
+> sente as emoções de pessoas e POKéMON.\n
+> Se percebe qualquer hostilidade, ele\n
+> se esconde.
+
+@ gKirliaPokedexText
+< A KIRLIA has the psychic power to create \n
+< a rip in the dimensions and see into the\n
+< future. It is said to dance with pleasure\n
+< on sunny mornings.
+> O KIRLIA tem o poder psíquico de abrir\n
+> uma fenda entre as dimensões e ver o\n
+> futuro. Dizem que dança de alegria em\n
+> manhãs de sol.
+
+@ gGardevoirPokedexText
+< It apparently does not feel the pull of\n
+< gravity because it supports itself with\n
+< psychic power. It will give its life to\n
+< protect its TRAINER.
+> Parece não sentir a força da gravidade,\n
+> pois se sustenta com poder psíquico.\n
+> É capaz de dar a vida para proteger\n
+> seu TREINADOR.
+
+@ gSurskitPokedexText
+< They gather on puddles after evening\n
+< downpours, gliding across the surface\n
+< of water as if sliding. It secretes honey\n
+< with a sweet aroma from its head.
+> Reúnem-se nas poças após os temporais\n
+> do fim da tarde e deslizam sobre a água\n
+> como se patinassem. Da cabeça, secretam\n
+> um mel de aroma doce.
+
+@ gMasquerainPokedexText
+< It intimidates foes with the large eyelike\n
+< patterns on its antennae. Because it can't\n
+< fly if its wings get wet, it shelters itself\n
+< from rain under large trees and eaves.
+> Intimida os inimigos com os grandes\n
+> desenhos em forma de olho das antenas.\n
+> Como não voa com as asas molhadas, se\n
+> abriga da chuva sob árvores e beirais.
+
+@ gShroomishPokedexText
+< It loves to eat damp, composted soil in\n
+< forests. If you enter a forest after a\n
+< long rain, you can see many SHROOMISH\n
+< feasting on composted soil.
+> Adora comer a terra úmida e adubada\n
+> das florestas. Depois de uma longa\n
+> chuva, veem-se muitos SHROOMISH na\n
+> mata, banqueteando-se com essa terra.
+
+@ gBreloomPokedexText
+< It scatters spores from holes in the cap\n
+< on its head. It loves warm and humid\n
+< climates. It feeds on trees and plants in\n
+< fields and forests.
+> Espalha esporos pelos furos do chapéu\n
+> da cabeça. Adora climas quentes e\n
+> úmidos. Alimenta-se das árvores e\n
+> plantas dos campos e florestas.
+
+@ gSlakothPokedexText
+< It sleeps virtually all day and night long.\n
+< It doesn't change its nest its entire life,\n
+< but it sometimes travels great distances\n
+< by swimming in rivers.
+> Dorme praticamente o dia e a noite\n
+> inteiros. Não troca de ninho a vida\n
+> toda, mas às vezes percorre grandes\n
+> distâncias nadando pelos rios.
+
+@ gVigorothPokedexText
+< It can't keep still because its blood boils\n
+< with energy. It runs through the fields\n
+< and mountains all day to calm itself. If it\n
+< doesn't, it can't sleep at night.
+> Não consegue ficar parado: seu sangue\n
+> ferve de energia. Corre o dia todo por\n
+> campos e montanhas para se acalmar.\n
+> Se não corre, não dorme à noite.
+
+@ gSlakingPokedexText
+< Hordes of SLAKING gather around trees\n
+< when fruits come into season. They wait\n
+< around patiently for ripened fruits to fall\n
+< out of the trees.
+> Bandos de SLAKING se juntam ao redor\n
+> das árvores na época das frutas e\n
+> esperam com paciência que as frutas\n
+> maduras caiam.
+
+@ gNincadaPokedexText
+< It makes its nest at the roots of a mighty\n
+< tree. Using its whiskerlike antennae, it\n
+< probes its surroundings in the\n
+< pitch-black darkness of soil.
+> Faz o ninho nas raízes de uma árvore\n
+> imponente. Com as antenas parecidas\n
+> com bigodes, sonda os arredores na\n
+> escuridão total do subsolo.
+
+@ gNinjaskPokedexText
+< Because it darts about vigorously at high\n
+< speed, it is very difficult to see. Hearing\n
+< its distinctive cries for too long induces\n
+< a headache.
+> Como se move de um lado a outro em\n
+> alta velocidade, é muito difícil de\n
+> ver. Ouvir seu grito característico\n
+> por muito tempo provoca dor de cabeça.
+
+@ gShedinjaPokedexText
+< A peculiar POKéMON that floats in air even\n
+< though its wings remain completely still.\n
+< The inside of its body is hollow and\n
+< utterly dark.
+> Um POKéMON curioso que flutua no ar\n
+> mesmo com as asas totalmente imóveis.\n
+> Seu corpo é oco e, por dentro, de uma\n
+> escuridão completa.
+
+@ gWhismurPokedexText
+< Its cries equal a jet plane in volume.\n
+< It inhales through its ear canals. Because\n
+< of this system, it can cry continually\n
+< without having to catch its breath.
+> Seu grito é tão alto quanto um avião a\n
+> jato. Respira pelos canais auditivos e,\n
+> graças a isso, grita sem parar, sem\n
+> precisar tomar fôlego.
+
+@ gLoudredPokedexText
+< It positions the round speakers on its\n
+< head to assail foes with ultrasonic waves\n
+< at massive volume. It builds power by\n
+< stomping the ground.
+> Aponta os alto-falantes redondos da\n
+> cabeça para atacar os inimigos com\n
+> ondas ultrassônicas de volume enorme.\n
+> Ganha força batendo os pés no chão.
+
+@ gExploudPokedexText
+< It has sound-generating organs all over\n
+< its body. It communicates with others by\n
+< adjusting the tone and volume of the cries\n
+< it emits.
+> Tem órgãos que produzem som pelo corpo\n
+> todo. Comunica-se com os outros\n
+> ajustando o tom e o volume dos gritos\n
+> que emite.
+
+@ gMakuhitaPokedexText
+< It loves to toughen up its body above all\n
+< else. If you hear quaking rumbles in a cave,\n
+< it is the sound of MAKUHITA undertaking\n
+< strenuous training.
+> Acima de tudo, adora fortalecer o\n
+> corpo. Quando se ouvem estrondos que\n
+> fazem tremer uma caverna, é o som de\n
+> MAKUHITA em treino pesado.
+
+@ gHariyamaPokedexText
+< It has the habit of challenging others\n
+< without hesitation to tests of strength.\n
+< It's been known to stand on train tracks\n
+< and stop trains using forearm thrusts.
+> Tem o hábito de desafiar qualquer um,\n
+> sem hesitar, para medir forças. Já foi\n
+> visto nos trilhos parando trens com\n
+> empurrões dos antebraços.
+
+@ gAzurillPokedexText
+< Its tail, which is packed with nutrition,\n
+< is very bouncy like a rubber ball. On sunny\n
+< days they gather at the edge of water and\n
+< splash about for fun.
+> Sua cauda, cheia de nutrientes, quica\n
+> como uma bola de borracha. Em dias de\n
+> sol, reúnem-se à beira d'água para\n
+> brincar espirrando água.
+
+@ gNosepassPokedexText
+< Its body emits a powerful magnetism.\n
+< It feeds on prey that is pulled in by the\n
+< force. Its magnetism is stronger in cold\n
+< seasons.
+> Seu corpo emite um forte magnetismo.\n
+> Alimenta-se das presas atraídas por\n
+> essa força. O magnetismo fica mais\n
+> forte nas estações frias.
+
+@ gSkittyPokedexText
+< A SKITTY's adorably cute behavior makes it\n
+< highly popular. In battle, it makes its tail\n
+< puff out. It threatens foes with a sharp\n
+< growl.
+> O jeito adorável do SKITTY o torna\n
+> muito popular. Na batalha, eriça a\n
+> cauda e ameaça os inimigos com um\n
+> rosnado agudo.
+
+@ gDelcattyPokedexText
+< Rather than keeping a permanent lair,\n
+< it habitually seeks comfortable spots and\n
+< sleeps there. It is nocturnal and becomes\n
+< active at dusk.
+> Em vez de ter uma toca fixa, costuma\n
+> buscar lugares confortáveis para\n
+> dormir. É noturno e fica ativo ao\n
+> anoitecer.
+
+@ gSableyePokedexText
+< It digs branching holes in caves using its\n
+< sharp claws in search of food--raw gems.\n
+< A SABLEYE lurks in darkness and is seen\n
+< only rarely.
+> Cava túneis ramificados nas cavernas\n
+> com as garras afiadas em busca de seu\n
+> alimento: pedras preciosas brutas.\n
+> Espreita no escuro e raramente é visto.
+
+@ gMawilePokedexText
+< Its giant jaws are actually steel horns\n
+< that transformed. It fools foes into\n
+< complacency with its adorable gestures,\n
+< then chomps them with its huge jaws.
+> Suas mandíbulas gigantes são, na\n
+> verdade, chifres de aço transformados.\n
+> Desarma os inimigos com gestos fofos e\n
+> então os abocanha com as mandíbulas.
+
+@ gAronPokedexText
+< A POKéMON that is clad in steel armor.\n
+< A new suit of armor is made when it evolves.\n
+< The old, discarded armor is salvaged as\n
+< metal for making iron products.
+> Um POKéMON coberto por uma armadura de\n
+> aço. Ao evoluir, faz uma armadura nova.\n
+> A velha, descartada, é recolhida como\n
+> metal para fabricar objetos de ferro.
+
+@ gLaironPokedexText
+< When two LAIRON meet in the wild, they\n
+< fight for territory by bashing into each\n
+< other with their steel bodies. The sound\n
+< of their collision carries for miles.
+> Quando dois LAIRON se encontram na\n
+> natureza, disputam território batendo\n
+> os corpos de aço um contra o outro. O\n
+> estrondo se ouve a quilômetros.
+
+@ gAggronPokedexText
+< Its iron horns grow longer a little at\n
+< a time. They are used to determine the\n
+< AGGRON's age. The gouges in its armor are\n
+< worn with pride as mementos from battles.
+> Seus chifres de ferro crescem pouco a\n
+> pouco e indicam a idade do AGGRON. Ele\n
+> exibe com orgulho os sulcos da\n
+> armadura como lembranças de batalhas.
+
+@ gMedititePokedexText
+< It continually meditates for hours every\n
+< day. As a result of rigorous and dedicated\n
+< yoga training, it has tempered its\n
+< spiritual power so much it can fly.
+> Medita por horas a fio todos os dias.\n
+> Graças a um treino de ioga rigoroso e\n
+> dedicado, fortaleceu tanto o poder\n
+> espiritual que consegue voar.
+
+@ gMedichamPokedexText
+< Through crushingly harsh yoga training, it\n
+< gained the power to foretell its foe's\n
+< actions. It battles with elegant, dance-\n
+< like movement.
+> Com um treino de ioga duríssimo,\n
+> ganhou o poder de prever as ações do\n
+> inimigo. Luta com movimentos elegantes,\n
+> como se dançasse.
+
+@ gElectrikePokedexText
+< It generates electricity using friction\n
+< from the atmosphere. In seasons with\n
+< especially arid air, its entire body blazes\n
+< with violent showers of sparks.
+> Gera eletricidade com o atrito do ar.\n
+> Nas estações de ar muito seco, o corpo\n
+> todo solta violentas chuvas de\n
+> faíscas.
+
+@ gManectricPokedexText
+< Because lightning falls in their vicinities,\n
+< MANECTRIC were thought to have been born\n
+< from lightning. In battle, they create\n
+< thunderclouds.
+> Como os raios caem perto deles, os\n
+> MANECTRIC eram tidos como nascidos dos\n
+> raios. Na batalha, criam nuvens de\n
+> tempestade.
+
+@ gPluslePokedexText
+< It has the trait of cheering on its fellow\n
+< POKéMON. By shorting out the electricity\n
+< it releases from its paws, it creates\n
+< pom-poms for cheering.
+> Tem o costume de torcer pelos POKéMON\n
+> aliados. Provocando curtos-circuitos na\n
+> eletricidade que solta pelas patas, cria\n
+> pompons para animar a torcida.
+
+@ gMinunPokedexText
+< At a meeting of POKéMON academics, it was\n
+< announced that simultaneous exposure to\n
+< electricity from a PLUSLE and MINUN will\n
+< promote circulation and boost vitality.
+> Num congresso de estudiosos de POKéMON,\n
+> anunciou-se que receber ao mesmo tempo\n
+> a eletricidade de um PLUSLE e um MINUN\n
+> ativa a circulação e dá mais vitalidade.
+
+@ gVolbeatPokedexText
+< With their taillights lit, VOLBEAT fly in\n
+< a swarm, drawing geometric designs in the\n
+< night sky. They move their nests if their\n
+< pond water becomes dirty.
+> Com as luzes da cauda acesas, os\n
+> VOLBEAT voam em enxame desenhando\n
+> figuras geométricas no céu noturno. Se\n
+> a água da lagoa fica suja, mudam de ninho.
+
+@ gIllumisePokedexText
+< A nocturnal POKéMON that becomes active\n
+< upon nightfall. It leads a VOLBEAT swarm\n
+< to draw patterns in the night sky. Over 200\n
+< different patterns have been confirmed.
+> POKéMON noturno que se agita ao cair da\n
+> noite. Guia os enxames de VOLBEAT para\n
+> desenhar figuras no céu. Há mais de 200\n
+> figuras diferentes já confirmadas.
+
+@ gRoseliaPokedexText
+< A ROSELIA that drinks nutritionally rich\n
+< springwater blooms with lovely flowers.\n
+< The fragrance of its flowers has the\n
+< effect of making its foes careless.
+> O ROSELIA que bebe água de nascente\n
+> rica em nutrientes floresce com lindas\n
+> flores. O perfume delas faz os inimigos\n
+> baixarem a guarda.
+
+@ gGulpinPokedexText
+< This POKéMON's stomach fluid can even\n
+< digest scrap iron. In one gulp, it can\n
+< swallow something that is as large as\n
+< itself.
+> O suco gástrico deste POKéMON digere\n
+> até sucata de ferro. De um só gole,\n
+> engole algo do seu próprio tamanho.
+
+@ gSwalotPokedexText
+< Its powerful stomach acid is capable of\n
+< digesting almost anything. The one thing\n
+< in the whole world a SWALOT can't digest is\n
+< its own stomach.
+> Seu poderoso ácido estomacal digere\n
+> quase tudo. A única coisa no mundo que\n
+> o SWALOT não consegue digerir é o\n
+> próprio estômago.
+
+@ gCarvanhaPokedexText
+< CARVANHA attack ships in swarms, making\n
+< them sink. Although it is said to be a very\n
+< vicious POKéMON, it timidly flees as soon\n
+< as it finds itself alone.
+> Os CARVANHA atacam navios em cardumes\n
+> e os afundam. Dizem que é um POKéMON\n
+> muito feroz, mas foge com medo assim\n
+> que se vê sozinho.
+
+@ gSharpedoPokedexText
+< The vicious and sly gangster of the sea.\n
+< Its skin is specially textured to minimize\n
+< drag in water. Its speed tops out at over\n
+< 75 miles per hour.
+> O bandido cruel e astuto dos mares.\n
+> Sua pele tem uma textura especial que\n
+> reduz o atrito com a água. Sua\n
+> velocidade passa dos 120 km/h.
+
+@ gWailmerPokedexText
+< While this POKéMON usually lives in the sea,\n
+< it can survive on land, although not too\n
+< long. It loses vitality if its body becomes\n
+< dried out.
+> Este POKéMON costuma viver no mar, mas\n
+> sobrevive em terra por pouco tempo.\n
+> Perde a vitalidade se o corpo resseca.
+
+@ gWailordPokedexText
+< It breathes through nostrils that it\n
+< raises above the sea. By inhaling to its\n
+< maximum capacity, a WAILORD can dive close\n
+< to 10,000 feet beneath the waves.
+> Respira pelas narinas, que ergue acima\n
+> do mar. Enchendo os pulmões ao máximo,\n
+> o WAILORD mergulha a cerca de 3.000 m\n
+> de profundidade.
+
+@ gNumelPokedexText
+< A NUMEL stores boiling magma in the hump\n
+< on its back. It is a hardy POKéMON that can\n
+< transport a 220-pound load. It has served\n
+< humans at work since long ago.
+> O NUMEL guarda magma fervente na\n
+> corcova. É um POKéMON resistente, capaz\n
+> de carregar 100 kg, e trabalha para os\n
+> humanos desde tempos antigos.
+
+@ gCameruptPokedexText
+< A POKéMON that lives in the crater of\n
+< a volcano. Every 10 years, the volcanoes\n
+< on its back erupt violently. Research is\n
+< under way on the cause of eruption.
+> POKéMON que vive na cratera de um\n
+> vulcão. A cada 10 anos, os vulcões das\n
+> costas entram em erupção violenta. A\n
+> causa ainda está sendo pesquisada.
+
+@ gTorkoalPokedexText
+< It battles using energy it gets from\n
+< burning coal. When loosing smoke from its\n
+< nostrils, it lets off a sound that is\n
+< similar to a locomotive's horn.
+> Luta com a energia que obtém queimando\n
+> carvão. Quando solta fumaça pelas\n
+> narinas, emite um som parecido com o\n
+> apito de uma locomotiva.
+
+@ gSpoinkPokedexText
+< A POKéMON that manipulates psychic power\n
+< at will. It doesn't stop bouncing even when\n
+< it is asleep. It loves eating mushrooms\n
+< that grow underground.
+> POKéMON que controla o poder psíquico à\n
+> vontade. Não para de quicar nem quando\n
+> dorme. Adora comer cogumelos que\n
+> crescem debaixo da terra.
+
+@ gGrumpigPokedexText
+< It stores power in the black pearls on its\n
+< forehead. When it uses psychic power, it\n
+< performs an odd dance step. Its style of\n
+< dancing became hugely popular overseas.
+> Guarda energia nas pérolas pretas da\n
+> testa. Ao usar o poder psíquico, faz um\n
+> passo de dança estranho, que virou\n
+> grande sucesso no exterior.
+
+@ gSpindaPokedexText
+< It is distinguished by a pattern of\n
+< spots that is always different. Its\n
+< unsteady, tottering walk has the\n
+< effect of fouling its foe's aim.
+> Distingue-se pelas manchas, cujo padrão\n
+> nunca se repete. Seu andar cambaleante\n
+> e trôpego atrapalha a mira dos\n
+> inimigos.
+
+@ gTrapinchPokedexText
+< Its big jaws crunch through boulders.\n
+< Because its head is so big, it has a hard\n
+< time getting back upright if it tips over\n
+< onto its back.
+> Suas grandes mandíbulas trituram\n
+> rochas. Como a cabeça é muito grande,\n
+> tem dificuldade para se levantar se cai\n
+> de costas.
+
+@ gVibravaPokedexText
+< It looses ultrasonic waves by rubbing its\n
+< wings together. Since a VIBRAVA's wings\n
+< are still in the process of growing, it can\n
+< only fly short distances.
+> Emite ondas ultrassônicas esfregando\n
+> as asas. Como as asas do VIBRAVA ainda\n
+> estão crescendo, ele só consegue voar\n
+> distâncias curtas.
+
+@ gFlygonPokedexText
+< The flapping of its wings sounds like\n
+< singing. To prevent detection by enemies,\n
+< it hides itself by flapping up a cloud of\n
+< desert sand.
+> O bater de suas asas parece um canto.\n
+> Para não ser visto pelos inimigos, se\n
+> esconde batendo as asas e levantando\n
+> uma nuvem de areia do deserto.
+
+@ gCacneaPokedexText
+< CACNEA live in deserts with virtually no\n
+< rainfall. It battles by swinging its thick,\n
+< spiked arms. Once a year, a yellow flower\n
+< blooms.
+> Os CACNEA vivem em desertos onde quase\n
+> não chove. Lutam agitando os braços\n
+> grossos e cheios de espinhos. Uma vez\n
+> por ano, desabrocha uma flor amarela.
+
+@ gCacturnePokedexText
+< After spending thousands of years in\n
+< harsh deserts, its blood transformed into\n
+< the same substances as sand. It is\n
+< nocturnal, so it hunts at night.
+> Depois de milhares de anos em desertos\n
+> hostis, seu sangue virou as mesmas\n
+> substâncias da areia. É noturno e,\n
+> por isso, caça à noite.
+
+@ gSwabluPokedexText
+< A POKéMON that has wings like cottony\n
+< clouds. After enduring winter, in which\n
+< little food is available, SWABLU flocks\n
+< move closer to towns in the spring.
+> Suas asas parecem nuvens de algodão.\n
+> Após suportar o inverno, de pouca\n
+> comida, os bandos de SWABLU chegam\n
+> perto das cidades na primavera.
+
+@ gAltariaPokedexText
+< It hums in a beautiful soprano voice.\n
+< It flies among white clouds in the blue\n
+< sky. It launches intensely hot fireballs\n
+< from its mouth.
+> Cantarola com uma bela voz de soprano.\n
+> Voa entre as nuvens brancas do céu\n
+> azul. Lança pela boca bolas de fogo\n
+> muito quentes.
+
+@ gZangoosePokedexText
+< When it battles, it stands on its hind legs\n
+< and attacks with its sharply clawed\n
+< forelegs. Its fur bristles if it encounters\n
+< any SEVIPER.
+> Na batalha, fica de pé nas patas\n
+> traseiras e ataca com as garras afiadas\n
+> das patas dianteiras. Seus pelos se\n
+> eriçam se encontra um SEVIPER.
+
+@ gSeviperPokedexText
+< SEVIPER and ZANGOOSE are eternal rivals.\n
+< It counters a ZANGOOSE's dazzling agility\n
+< with its swordlike tail, which also oozes\n
+< a horrible poison.
+> SEVIPER e ZANGOOSE são rivais eternos.\n
+> Enfrenta a agilidade incrível do\n
+> ZANGOOSE com a cauda em forma de espada,\n
+> que também destila um veneno terrível.
+
+@ gLunatonePokedexText
+< It becomes very active on the night of\n
+< a full moon. This POKéMON was first\n
+< discovered 40 years ago at the site of\n
+< a meteor strike.
+> Fica muito ativo nas noites de lua\n
+> cheia. Este POKéMON foi descoberto há\n
+> 40 anos, no local da queda de um\n
+> meteoro.
+
+@ gSolrockPokedexText
+< Solar energy is the source of this \n
+< POKéMON's power. On sunny days, groups of\n
+< SOLROCK line up facing the sun and absorb\n
+< its light.
+> A energia solar é a fonte do poder\n
+> deste POKéMON. Em dias de sol, grupos\n
+> de SOLROCK se alinham de frente para o\n
+> sol e absorvem sua luz.
+
+@ gBarboachPokedexText
+< Its body is covered with a slimy film.\n
+< The film acts as a barrier to prevent germs\n
+< in muddy water from entering the\n
+< BARBOACH's body.
+> Seu corpo é coberto por uma película\n
+> viscosa. Ela serve de barreira contra\n
+> os germes da água lamacenta, que assim\n
+> não entram no corpo do BARBOACH.
+
+@ gWhiscashPokedexText
+< Mysteriously, it can foretell earthquakes.\n
+< In the daytime, it sleeps in mud at the\n
+< bottom of a pond. When it awakens, it\n
+< continually feeds throughout the night.
+> Misteriosamente, prevê terremotos. De\n
+> dia, dorme na lama do fundo da lagoa.\n
+> Quando acorda, come sem parar a noite\n
+> inteira.
+
+@ gCorphishPokedexText
+< Once it grips prey with its large pincers,\n
+< it will never let go, no matter what.\n
+< It is a hardy POKéMON that can thrive\n
+< in any environment.
+> Quando agarra a presa com suas grandes\n
+> pinças, não a solta por nada. É um\n
+> POKéMON resistente, que prospera em\n
+> qualquer ambiente.
+
+@ gCrawdauntPokedexText
+< A brutish POKéMON that loves to battle.\n
+< A veteran CRAWDAUNT that has prevailed in\n
+< hundreds of battles has giant pincers\n
+< marked with countless scars.
+> Um POKéMON bruto que adora lutar. O\n
+> CRAWDAUNT veterano, vencedor de\n
+> centenas de batalhas, tem pinças enormes\n
+> marcadas por incontáveis cicatrizes.
+
+@ gBaltoyPokedexText
+< A BALTOY moves by spinning on its single\n
+< foot. It has been depicted in murals \n
+< adorning the walls of a once-bustling city\n
+< in an ancient age.
+> O BALTOY se move girando sobre seu\n
+> único pé. Aparece em murais nas\n
+> paredes de uma cidade que foi\n
+> movimentada em tempos antigos.
+
+@ gClaydolPokedexText
+< A CLAYDOL sleeps while hovering in midair.\n
+< Its arms are separate from its body.\n
+< They are kept floating by the POKéMON's\n
+< manipulation of psychic power.
+> O CLAYDOL dorme pairando no ar. Seus\n
+> braços são separados do corpo e\n
+> flutuam graças ao poder psíquico que\n
+> este POKéMON controla.
+
+@ gLileepPokedexText
+< It disguises itself as seaweed by making\n
+< its tentacles sway. Unsuspecting prey\n
+< that come too close are swallowed whole.\n
+< It became extinct 100 million years ago.
+> Disfarça-se de alga balançando os\n
+> tentáculos. A presa desavisada que\n
+> chega perto é engolida inteira. Foi\n
+> extinto há 100 milhões de anos.
+
+@ gCradilyPokedexText
+< It drags its heavy body along the\n
+< seafloor. It makes its nest in the shallows\n
+< of warm seas. CRADILY can be seen on\n
+< beaches when the tide goes out.
+> Arrasta o corpo pesado pelo fundo do\n
+> mar e faz o ninho nas águas rasas de\n
+> mares quentes. Na maré baixa, o\n
+> CRADILY pode ser visto nas praias.
+
+@ gAnorithPokedexText
+< It was resurrected from a fossil using the\n
+< power of science. It swims by undulating\n
+< the eight wings at its sides. They were\n
+< feet that adapted to life in the sea.
+> Foi ressuscitado de um fóssil pelo\n
+> poder da ciência. Nada ondulando as\n
+> oito asas laterais, que eram pés\n
+> adaptados à vida no mar.
+
+@ gArmaldoPokedexText
+< ARMALDO usually lives on land. However,\n
+< when it hunts for prey, it dives beneath\n
+< the ocean. It swims around using its two\n
+< large wings.
+> O ARMALDO costuma viver em terra, mas\n
+> mergulha no oceano quando caça. Nada\n
+> usando suas duas grandes asas.
+
+@ gFeebasPokedexText
+< FEEBAS live in ponds that are heavily\n
+< infested with weeds. Because of its\n
+< hopelessly shabby appearance, it\n
+< seems as if few TRAINERS raise it.
+> Os FEEBAS vivem em lagoas tomadas por\n
+> ervas aquáticas. Por sua aparência tão\n
+> pobre e sem graça, parece que poucos\n
+> TREINADORES o criam.
+
+@ gMiloticPokedexText
+< It is said to live at the bottom of\n
+< large lakes. Considered to be the most\n
+< beautiful of all POKéMON, it has been\n
+< depicted in paintings and statues.
+> Dizem que vive no fundo de grandes\n
+> lagos. Considerado o mais belo de todos\n
+> os POKéMON, já foi retratado em\n
+> pinturas e estátuas.
+
+@ gCastformPokedexText
+< It alters its form depending on the\n
+< weather. Changes in the climate such as\n
+< the temperature and humidity appear to\n
+< affect its cellular structure.
+> Muda de forma conforme o tempo.\n
+> Mudanças no clima, como temperatura e\n
+> umidade, parecem afetar sua estrutura\n
+> celular.
+
+@ gKecleonPokedexText
+< A POKéMON that has the ability to alter its\n
+< body colors to match its surroundings.\n
+< A KECLEON reverts to its original colors if\n
+< it is startled.
+> Um POKéMON capaz de mudar as cores do\n
+> corpo para combinar com o ambiente. O\n
+> KECLEON volta às cores originais se\n
+> leva um susto.
+
+@ gShuppetPokedexText
+< This POKéMON roams about deep in the\n
+< night seeking such negative emotions as\n
+< grudges and envy. It retreats to its nest\n
+< when the sun begins to rise.
+> Este POKéMON vaga na calada da noite\n
+> em busca de emoções negativas, como\n
+> rancor e inveja. Volta ao ninho quando\n
+> o sol começa a nascer.
+
+@ gBanettePokedexText
+< An abandoned plush doll became this\n
+< POKéMON. They are said to live in garbage\n
+< dumps and wander about in search of the\n
+< children that threw them away.
+> Um boneco de pelúcia abandonado se\n
+> tornou este POKéMON. Dizem que vivem em\n
+> lixões e vagam à procura das crianças\n
+> que os jogaram fora.
+
+@ gDuskullPokedexText
+< A glare from its single scarlet eye makes\n
+< even burly grown-ups freeze in utter fear.\n
+< It is a nocturnal POKéMON that roams\n
+< about under the cloak of darkness.
+> Um olhar de seu único olho escarlate\n
+> paralisa de pavor até adultos\n
+> robustos. É um POKéMON noturno que\n
+> vaga sob o manto da escuridão.
+
+@ gDusclopsPokedexText
+< It is thought that its body is hollow with\n
+< only a spectral ball of fire burning inside.\n
+< However, no one has been able to\n
+< confirm this theory as fact.
+> Acredita-se que seu corpo seja oco,\n
+> com apenas uma bola de fogo espectral\n
+> queimando por dentro. Mas ninguém\n
+> conseguiu comprovar essa teoria.
+
+@ gTropiusPokedexText
+< It flies by flapping its broad leaves.\n
+< The bunch of fruit that grows around its\n
+< neck is deliciously sweet. In the spring,\n
+< it scatters pollen from its neck.
+> Voa batendo suas folhas largas. O cacho\n
+> de frutas que cresce em volta do\n
+> pescoço é deliciosamente doce. Na\n
+> primavera, solta pólen do pescoço.
+
+@ gChimechoPokedexText
+< They fly about very actively when the hot\n
+< season arrives. They communicate among\n
+< themselves using seven different and\n
+< distinguishing cries.
+> Voam por toda parte, muito ativos,\n
+> quando chega a estação quente. Eles se\n
+> comunicam com sete gritos diferentes\n
+> e fáceis de distinguir.
+
+@ gAbsolPokedexText
+< It sharply senses even subtle changes in\n
+< the sky and the land to predict natural\n
+< disasters. It is a long-lived POKéMON that\n
+< has a life-span of 100 years.
+> Percebe até mudanças sutis no céu e na\n
+> terra para prever desastres naturais.\n
+> É um POKéMON longevo, que vive até\n
+> 100 anos.
+
+@ gWynautPokedexText
+< A WYNAUT loves to eat sweet fruits.\n
+< It cleverly picks fruits using its earlike\n
+< arms. They gather in fruit gardens, drawn\n
+< by the fragrance.
+> O WYNAUT adora comer frutas doces.\n
+> Colhe-as com habilidade usando os braços\n
+> parecidos com orelhas. Reúnem-se em\n
+> pomares, atraídos pelo perfume.
+
+@ gSnoruntPokedexText
+< They tend to move about in groups of\n
+< around five SNORUNT. In snowy regions,\n
+< it is said that when they are seen late at\n
+< night, snowfall will arrive by morning.
+> Costumam andar em grupos de uns cinco\n
+> SNORUNT. Nas regiões de neve, dizem que,\n
+> se forem vistos tarde da noite, vai\n
+> nevar até de manhã.
+
+@ gGlaliePokedexText
+< A GLALIE has the power to instantaneously\n
+< freeze moisture in the atmosphere.\n
+< A dazzling cloud of diamondlike ice\n
+< crystals forms around its body.
+> O GLALIE congela num instante a umidade\n
+> do ar. Uma nuvem deslumbrante de\n
+> cristais de gelo que parecem diamantes\n
+> se forma ao redor do seu corpo.
+
+@ gSphealPokedexText
+< It is completely covered with plushy fur.\n
+< As a result, it never feels the cold even\n
+< when it is rolling about on ice floes or\n
+< diving in the sea.
+> Tem o corpo todo coberto por um pelo\n
+> macio. Por isso, nunca sente frio, nem\n
+> quando rola sobre blocos de gelo ou\n
+> mergulha no mar.
+
+@ gSealeoPokedexText
+< SEALEO live in herds on ice floes. Using its\n
+< powerful flippers, it shatters ice.\n
+< It dives into the sea to hunt prey five\n
+< times a day.
+> Os SEALEO vivem em grupos sobre blocos\n
+> de gelo e quebram o gelo com suas\n
+> fortes nadadeiras. Mergulham no mar\n
+> para caçar cinco vezes por dia.
+
+@ gWalreinPokedexText
+< To protect its herd, the leader battles\n
+< anything that invades its territory, even\n
+< at the cost of its life. Its tusks may snap\n
+< off in battle.
+> Para proteger o bando, o líder enfrenta\n
+> qualquer invasor do território, mesmo\n
+> que isso lhe custe a vida. Suas presas\n
+> podem se quebrar na batalha.
+
+@ gClamperlPokedexText
+< A CLAMPERL slams its shell closed on prey\n
+< to prevent escape. The pearl it creates\n
+< upon evolution is said to be infused with\n
+< a mysterious energy.
+> O CLAMPERL fecha a concha com força\n
+> sobre a presa para impedir a fuga.\n
+> Dizem que a pérola que cria ao evoluir\n
+> guarda uma energia misteriosa.
+
+@ gHuntailPokedexText
+< To withstand the crushing pressure of\n
+< water deep under the sea, its spine is very\n
+< thick and sturdy. Its tail, which is shaped\n
+< like a small fish, has eyes that light up.
+> Para suportar a pressão esmagadora do\n
+> fundo do mar, tem a espinha grossa e\n
+> robusta. Sua cauda, em forma de peixe\n
+> pequeno, tem olhos que se acendem.
+
+@ gGorebyssPokedexText
+< A GOREBYSS siphons the body fluids of prey\n
+< through its thin, tubular mouth. Its light\n
+< pink body color turns vivid when it\n
+< finishes feeding.
+> O GOREBYSS suga os fluidos da presa\n
+> com a boca fina em forma de tubo. Seu\n
+> corpo rosa-claro fica de cor viva\n
+> quando termina de se alimentar.
+
+@ gRelicanthPokedexText
+< A POKéMON that was once believed to have\n
+< been extinct. The species has not changed\n
+< its form for 100 million years. It walks on\n
+< the seafloor using its pectoral fins.
+> Um POKéMON que se julgava extinto. A\n
+> espécie não muda de forma há 100\n
+> milhões de anos. Anda pelo fundo do mar\n
+> usando as nadadeiras peitorais.
+
+@ gLuvdiscPokedexText
+< LUVDISC make the branches of CORSOLA\n
+< their nests. There is a custom from long\n
+< ago of giving a LUVDISC as a gift to\n
+< express one's feelings of love.
+> Os LUVDISC fazem ninho nos ramos dos\n
+> CORSOLA. Há um costume antigo de dar\n
+> um LUVDISC de presente para declarar\n
+> o seu amor.
+
+@ gBagonPokedexText
+< Although it is small, this POKéMON is very\n
+< powerful because its body is a bundle of\n
+< muscles. It launches head-butts with its\n
+< ironlike skull.
+> Apesar de pequeno, este POKéMON é\n
+> muito forte, pois seu corpo é um feixe\n
+> de músculos. Dá cabeçadas com seu\n
+> crânio duro como ferro.
+
+@ gShelgonPokedexText
+< It hardly eats while it awaits evolution.\n
+< It becomes hardier by enduring hunger.\n
+< Its shell peels off the instant it begins\n
+< to evolve.
+> Quase não come enquanto espera a\n
+> evolução e fica mais resistente\n
+> suportando a fome. A carapaça se solta\n
+> no instante em que começa a evoluir.
+
+@ gSalamencePokedexText
+< After many long years, its cellular\n
+< structure underwent a sudden mutation to\n
+< grow wings. When angered, it loses all\n
+< thought and rampages out of control.
+> Após longos anos, sua estrutura celular\n
+> sofreu uma súbita mutação e criou asas.\n
+> Quando se enfurece, perde a razão e\n
+> destrói tudo, fora de controle.
+
+@ gBeldumPokedexText
+< When BELDUM gather in a swarm, they move\n
+< in perfect unison as if they were but one\n
+< POKéMON. They communicate with each other\n
+< using brain waves.
+> Quando os BELDUM se reúnem em bando,\n
+> movem-se em perfeita sintonia, como se\n
+> fossem um só POKéMON. Comunicam-se\n
+> por ondas cerebrais.
+
+@ gMetangPokedexText
+< The claws tipping its arms pack the\n
+< destructive power to tear through thick\n
+< iron sheets as if they were silk. It flies\n
+< at over 60 miles per hour.
+> As garras dos braços têm força\n
+> destrutiva para rasgar chapas grossas\n
+> de ferro como se fossem seda. Voa a\n
+> mais de 95 km/h.
+
+@ gMetagrossPokedexText
+< METAGROSS has four brains that are joined\n
+< by a complex neural network. As a result of\n
+< integration, this POKéMON is smarter than\n
+< a supercomputer.
+> O METAGROSS tem quatro cérebros\n
+> ligados por uma complexa rede neural.\n
+> Com essa integração, este POKéMON é\n
+> mais inteligente que um supercomputador.
+
+@ gRegirockPokedexText
+< A POKéMON that is made entirely of rocks\n
+< and boulders. If parts of its body chip off\n
+< in battle, REGIROCK repairs itself by\n
+< adding new rocks.
+> Um POKéMON feito inteiramente de pedras\n
+> e rochas. Se partes do corpo lascam na\n
+> batalha, o REGIROCK se conserta\n
+> juntando pedras novas.
+
+@ gRegicePokedexText
+< Its entire body is made of Antarctic ice.\n
+< After extensive studies, researchers\n
+< believe the ice was formed during an\n
+< ice age.
+> Seu corpo é todo feito de gelo da\n
+> Antártida. Após longos estudos, os\n
+> pesquisadores acreditam que esse gelo\n
+> se formou numa era glacial.
+
+@ gRegisteelPokedexText
+< Its body is harder than any other kind of\n
+< metal. The body metal is composed of a\n
+< mysterious substance. Not only is it hard,\n
+< it shrinks and stretches flexibly.
+> Seu corpo é mais duro que qualquer\n
+> outro metal e feito de uma substância\n
+> misteriosa. Além de duro, encolhe e se\n
+> estica com flexibilidade.
+
+@ gLatiasPokedexText
+< They make a small herd of only several\n
+< members. They rarely make contact with\n
+< people or other POKéMON. They disappear\n
+< if they sense enemies.
+> Vivem em pequenos bandos de poucos\n
+> membros e raramente têm contato com\n
+> pessoas ou outros POKéMON. Somem se\n
+> pressentem inimigos.
+
+@ gLatiosPokedexText
+< Even in hiding, it can detect the locations\n
+< of others and sense their emotions since\n
+< it has telepathy. Its intelligence allows\n
+< it to understand human languages.
+> Graças à telepatia, mesmo escondido,\n
+> detecta onde os outros estão e sente\n
+> suas emoções. Sua inteligência lhe\n
+> permite entender as línguas humanas.
+
+@ gKyogrePokedexText
+< KYOGRE has appeared in mythology as the\n
+< creator of the sea. After long years of\n
+< feuding with GROUDON, it took to sleep at\n
+< the bottom of the sea.
+> KYOGRE aparece na mitologia como o\n
+> criador do mar. Após longos anos de\n
+> disputa com GROUDON, adormeceu no\n
+> fundo do mar.
+
+@ gGroudonPokedexText
+< GROUDON has appeared in mythology as the\n
+< creator of the land. It sleeps in magma\n
+< underground and is said to make volcanoes\n
+< erupt on awakening.
+> GROUDON aparece na mitologia como o\n
+> criador da terra. Dorme no magma do\n
+> subsolo e dizem que faz os vulcões\n
+> entrarem em erupção ao despertar.
+
+@ gRayquazaPokedexText
+< A POKéMON that flies endlessly in the\n
+< ozone layer. It is said it would descend\n
+< to the ground if KYOGRE and GROUDON\n
+< were to fight.
+> Um POKéMON que voa sem parar na camada\n
+> de ozônio. Dizem que desceria à terra\n
+> se KYOGRE e GROUDON lutassem entre si.
+
+@ gJirachiPokedexText
+< JIRACHI is said to make wishes come true.\n
+< While it sleeps, a tough crystalline shell\n
+< envelops the body to protect it from\n
+< enemies.
+> Dizem que JIRACHI realiza desejos.\n
+> Enquanto dorme, uma casca cristalina\n
+> e resistente envolve seu corpo para\n
+> protegê-lo dos inimigos.
+
+@ gDeoxysPokedexText
+< A POKéMON that mutated from an\n
+< extraterrestrial virus exposed to a laser\n
+< beam. Its body is configured for superior\n
+< agility and speed.
+> Um POKéMON que surgiu da mutação de um\n
+> vírus extraterrestre exposto a um raio\n
+> laser. Seu corpo é feito para ter\n
+> agilidade e velocidade superiores.
+
+# --- Categories (printed after "POKéMON ") ---
+
+@ gPokedexEntries[NATIONAL_DEX_YANMA].categoryName
+< CLEAR WING
+> ASA LÍMPIDA
+
+@ gPokedexEntries[NATIONAL_DEX_WOOPER].categoryName
+< WATER FISH
+> PEIXE-ÁGUA
+
+@ gPokedexEntries[NATIONAL_DEX_QUAGSIRE].categoryName
+< WATER FISH
+> PEIXE-ÁGUA
+
+@ gPokedexEntries[NATIONAL_DEX_ESPEON].categoryName
+< SUN
+> SOL
+
+@ gPokedexEntries[NATIONAL_DEX_UMBREON].categoryName
+< MOONLIGHT
+> LUAR
+
+@ gPokedexEntries[NATIONAL_DEX_MURKROW].categoryName
+< DARKNESS
+> ESCURIDÃO
+
+@ gPokedexEntries[NATIONAL_DEX_SLOWKING].categoryName
+< ROYAL
+> REALEZA
+
+@ gPokedexEntries[NATIONAL_DEX_MISDREAVUS].categoryName
+< SCREECH
+> GUINCHO
+
+@ gPokedexEntries[NATIONAL_DEX_UNOWN].categoryName
+< SYMBOL
+> SÍMBOLO
+
+@ gPokedexEntries[NATIONAL_DEX_WOBBUFFET].categoryName
+< PATIENT
+> PACIENTE
+
+@ gPokedexEntries[NATIONAL_DEX_GIRAFARIG].categoryName
+< LONG NECK
+> PESCOÇUDO
+
+@ gPokedexEntries[NATIONAL_DEX_PINECO].categoryName
+< BAGWORM
+> BICHO-CESTO
+
+@ gPokedexEntries[NATIONAL_DEX_FORRETRESS].categoryName
+< BAGWORM
+> BICHO-CESTO
+
+@ gPokedexEntries[NATIONAL_DEX_DUNSPARCE].categoryName
+< LAND SNAKE
+> COBRA-TERRA
+
+@ gPokedexEntries[NATIONAL_DEX_GLIGAR].categoryName
+< FLYSCORPION
+> ESCORPIÃO
+
+@ gPokedexEntries[NATIONAL_DEX_STEELIX].categoryName
+< IRON SNAKE
+> COBRA-FERRO
+
+@ gPokedexEntries[NATIONAL_DEX_SNUBBULL].categoryName
+< FAIRY
+> FADA
+
+@ gPokedexEntries[NATIONAL_DEX_GRANBULL].categoryName
+< FAIRY
+> FADA
+
+@ gPokedexEntries[NATIONAL_DEX_QWILFISH].categoryName
+< BALLOON
+> BALÃO
+
+@ gPokedexEntries[NATIONAL_DEX_SCIZOR].categoryName
+< PINCER
+> PINÇA
+
+@ gPokedexEntries[NATIONAL_DEX_SHUCKLE].categoryName
+< MOLD
+> BOLOR
+
+@ gPokedexEntries[NATIONAL_DEX_HERACROSS].categoryName
+< SINGLE HORN
+> UNICÓRNIO
+
+@ gPokedexEntries[NATIONAL_DEX_SNEASEL].categoryName
+< SHARP CLAW
+> GARRA AGUDA
+
+@ gPokedexEntries[NATIONAL_DEX_TEDDIURSA].categoryName
+< LITTLE BEAR
+> URSINHO
+
+@ gPokedexEntries[NATIONAL_DEX_URSARING].categoryName
+< HIBERNATOR
+> HIBERNANTE
+
+@ gPokedexEntries[NATIONAL_DEX_SLUGMA].categoryName
+< LAVA
+> LAVA
+
+@ gPokedexEntries[NATIONAL_DEX_MAGCARGO].categoryName
+< LAVA
+> LAVA
+
+@ gPokedexEntries[NATIONAL_DEX_SWINUB].categoryName
+< PIG
+> PORCO
+
+@ gPokedexEntries[NATIONAL_DEX_PILOSWINE].categoryName
+< SWINE
+> SUÍNO
+
+@ gPokedexEntries[NATIONAL_DEX_CORSOLA].categoryName
+< CORAL
+> CORAL
+
+@ gPokedexEntries[NATIONAL_DEX_REMORAID].categoryName
+< JET
+> JATO
+
+@ gPokedexEntries[NATIONAL_DEX_OCTILLERY].categoryName
+< JET
+> JATO
+
+@ gPokedexEntries[NATIONAL_DEX_DELIBIRD].categoryName
+< DELIVERY
+> ENTREGA
+
+@ gPokedexEntries[NATIONAL_DEX_MANTINE].categoryName
+< KITE
+> PIPA
+
+@ gPokedexEntries[NATIONAL_DEX_SKARMORY].categoryName
+< ARMOR BIRD
+> AVE-COURAÇA
+
+@ gPokedexEntries[NATIONAL_DEX_HOUNDOUR].categoryName
+< DARK
+> SOMBRIO
+
+@ gPokedexEntries[NATIONAL_DEX_HOUNDOOM].categoryName
+< DARK
+> SOMBRIO
+
+@ gPokedexEntries[NATIONAL_DEX_KINGDRA].categoryName
+< DRAGON
+> DRAGÃO
+
+@ gPokedexEntries[NATIONAL_DEX_PHANPY].categoryName
+< LONG NOSE
+> NARIGUDO
+
+@ gPokedexEntries[NATIONAL_DEX_DONPHAN].categoryName
+< ARMOR
+> ARMADURA
+
+@ gPokedexEntries[NATIONAL_DEX_PORYGON2].categoryName
+< VIRTUAL
+> VIRTUAL
+
+@ gPokedexEntries[NATIONAL_DEX_STANTLER].categoryName
+< BIG HORN
+> CHIFRUDO
+
+@ gPokedexEntries[NATIONAL_DEX_SMEARGLE].categoryName
+< PAINTER
+> PINTOR
+
+@ gPokedexEntries[NATIONAL_DEX_TYROGUE].categoryName
+< SCUFFLE
+> BRIGA
+
+@ gPokedexEntries[NATIONAL_DEX_HITMONTOP].categoryName
+< HANDSTAND
+> BANANEIRA
+
+@ gPokedexEntries[NATIONAL_DEX_SMOOCHUM].categoryName
+< KISS
+> BEIJO
+
+@ gPokedexEntries[NATIONAL_DEX_ELEKID].categoryName
+< ELECTRIC
+> ELÉTRICO
+
+@ gPokedexEntries[NATIONAL_DEX_MAGBY].categoryName
+< LIVE COAL
+> BRASA
+
+@ gPokedexEntries[NATIONAL_DEX_MILTANK].categoryName
+< MILK COW
+> LEITEIRA
+
+@ gPokedexEntries[NATIONAL_DEX_BLISSEY].categoryName
+< HAPPINESS
+> FELICIDADE
+
+@ gPokedexEntries[NATIONAL_DEX_RAIKOU].categoryName
+< THUNDER
+> TROVÃO
+
+@ gPokedexEntries[NATIONAL_DEX_ENTEI].categoryName
+< VOLCANO
+> VULCÃO
+
+@ gPokedexEntries[NATIONAL_DEX_SUICUNE].categoryName
+< AURORA
+> AURORA
+
+@ gPokedexEntries[NATIONAL_DEX_LARVITAR].categoryName
+< ROCK SKIN
+> PELE-ROCHA
+
+@ gPokedexEntries[NATIONAL_DEX_PUPITAR].categoryName
+< HARD SHELL
+> CASCA-DURA
+
+@ gPokedexEntries[NATIONAL_DEX_TYRANITAR].categoryName
+< ARMOR
+> ARMADURA
+
+@ gPokedexEntries[NATIONAL_DEX_LUGIA].categoryName
+< DIVING
+> MERGULHO
+
+@ gPokedexEntries[NATIONAL_DEX_HO_OH].categoryName
+< RAINBOW
+> ARCO-ÍRIS
+
+@ gPokedexEntries[NATIONAL_DEX_CELEBI].categoryName
+< TIME TRAVEL
+> CRONOVIAGEM
+
+@ gPokedexEntries[NATIONAL_DEX_GROVYLE].categoryName
+< WOOD GECKO
+> GECO-ÁRVORE
+
+@ gPokedexEntries[NATIONAL_DEX_SCEPTILE].categoryName
+< FOREST
+> FLORESTA
+
+@ gPokedexEntries[NATIONAL_DEX_COMBUSKEN].categoryName
+< YOUNG FOWL
+> FRANGOTE
+
+@ gPokedexEntries[NATIONAL_DEX_BLAZIKEN].categoryName
+< BLAZE
+> LABAREDA
+
+@ gPokedexEntries[NATIONAL_DEX_MARSHTOMP].categoryName
+< MUD FISH
+> PEIXE-LAMA
+
+@ gPokedexEntries[NATIONAL_DEX_SWAMPERT].categoryName
+< MUD FISH
+> PEIXE-LAMA
+
+@ gPokedexEntries[NATIONAL_DEX_POOCHYENA].categoryName
+< BITE
+> MORDIDA
+
+@ gPokedexEntries[NATIONAL_DEX_MIGHTYENA].categoryName
+< BITE
+> MORDIDA
+
+@ gPokedexEntries[NATIONAL_DEX_ZIGZAGOON].categoryName
+< TINYRACCOON
+> GUAXININHO
+
+@ gPokedexEntries[NATIONAL_DEX_LINOONE].categoryName
+< RUSHING
+> DISPARADA
+
+@ gPokedexEntries[NATIONAL_DEX_WURMPLE].categoryName
+< WORM
+> LAGARTA
+
+@ gPokedexEntries[NATIONAL_DEX_SILCOON].categoryName
+< COCOON
+> CASULO
+
+@ gPokedexEntries[NATIONAL_DEX_BEAUTIFLY].categoryName
+< BUTTERFLY
+> BORBOLETA
+
+@ gPokedexEntries[NATIONAL_DEX_CASCOON].categoryName
+< COCOON
+> CASULO
+
+@ gPokedexEntries[NATIONAL_DEX_DUSTOX].categoryName
+< POISON MOTH
+> MARIPOSA
+
+@ gPokedexEntries[NATIONAL_DEX_LOTAD].categoryName
+< WATER WEED
+> ERVA D'ÁGUA
+
+@ gPokedexEntries[NATIONAL_DEX_LOMBRE].categoryName
+< JOLLY
+> ALEGRE
+
+@ gPokedexEntries[NATIONAL_DEX_LUDICOLO].categoryName
+< CAREFREE
+> TRANQUILO
+
+@ gPokedexEntries[NATIONAL_DEX_SEEDOT].categoryName
+< ACORN
+> BOLOTA
+
+@ gPokedexEntries[NATIONAL_DEX_NUZLEAF].categoryName
+< WILY
+> ASTUTO
+
+@ gPokedexEntries[NATIONAL_DEX_SHIFTRY].categoryName
+< WICKED
+> MALVADO
+
+@ gPokedexEntries[NATIONAL_DEX_TAILLOW].categoryName
+< TINYSWALLOW
+> ANDORINHA
+
+@ gPokedexEntries[NATIONAL_DEX_SWELLOW].categoryName
+< SWALLOW
+> ANDORINHÃO
+
+@ gPokedexEntries[NATIONAL_DEX_WINGULL].categoryName
+< SEAGULL
+> GAIVOTA
+
+@ gPokedexEntries[NATIONAL_DEX_PELIPPER].categoryName
+< WATER BIRD
+> AVE D'ÁGUA
+
+@ gPokedexEntries[NATIONAL_DEX_RALTS].categoryName
+< FEELING
+> SENTIMENTO
+
+@ gPokedexEntries[NATIONAL_DEX_KIRLIA].categoryName
+< EMOTION
+> EMOÇÃO
+
+@ gPokedexEntries[NATIONAL_DEX_GARDEVOIR].categoryName
+< EMBRACE
+> ABRAÇO
+
+@ gPokedexEntries[NATIONAL_DEX_SURSKIT].categoryName
+< POND SKATER
+> PATINADOR
+
+@ gPokedexEntries[NATIONAL_DEX_MASQUERAIN].categoryName
+< EYEBALL
+> OLHO
+
+@ gPokedexEntries[NATIONAL_DEX_SHROOMISH].categoryName
+< MUSHROOM
+> COGUMELO
+
+@ gPokedexEntries[NATIONAL_DEX_BRELOOM].categoryName
+< MUSHROOM
+> COGUMELO
+
+@ gPokedexEntries[NATIONAL_DEX_SLAKOTH].categoryName
+< SLACKER
+> FOLGADO
+
+@ gPokedexEntries[NATIONAL_DEX_VIGOROTH].categoryName
+< WILD MONKEY
+> SÍMIO BRAVO
+
+@ gPokedexEntries[NATIONAL_DEX_SLAKING].categoryName
+< LAZY
+> PREGUIÇOSO
+
+@ gPokedexEntries[NATIONAL_DEX_NINCADA].categoryName
+< TRAINEE
+> APRENDIZ
+
+@ gPokedexEntries[NATIONAL_DEX_NINJASK].categoryName
+< NINJA
+> NINJA
+
+@ gPokedexEntries[NATIONAL_DEX_SHEDINJA].categoryName
+< SHED
+> MUDA
+
+@ gPokedexEntries[NATIONAL_DEX_WHISMUR].categoryName
+< WHISPER
+> SUSSURRO
+
+@ gPokedexEntries[NATIONAL_DEX_LOUDRED].categoryName
+< BIG VOICE
+> VOZEIRÃO
+
+@ gPokedexEntries[NATIONAL_DEX_EXPLOUD].categoryName
+< LOUD NOISE
+> ESTRONDO
+
+@ gPokedexEntries[NATIONAL_DEX_MAKUHITA].categoryName
+< GUTS
+> CORAGEM
+
+@ gPokedexEntries[NATIONAL_DEX_HARIYAMA].categoryName
+< ARM THRUST
+> EMPURRÃO
+
+@ gPokedexEntries[NATIONAL_DEX_AZURILL].categoryName
+< POLKA DOT
+> BOLINHAS
+
+@ gPokedexEntries[NATIONAL_DEX_NOSEPASS].categoryName
+< COMPASS
+> BÚSSOLA
+
+@ gPokedexEntries[NATIONAL_DEX_SKITTY].categoryName
+< KITTEN
+> GATINHO
+
+@ gPokedexEntries[NATIONAL_DEX_DELCATTY].categoryName
+< PRIM
+> ELEGANTE
+
+@ gPokedexEntries[NATIONAL_DEX_SABLEYE].categoryName
+< DARKNESS
+> ESCURIDÃO
+
+@ gPokedexEntries[NATIONAL_DEX_MAWILE].categoryName
+< DECEIVER
+> ENGANADOR
+
+@ gPokedexEntries[NATIONAL_DEX_ARON].categoryName
+< IRON ARMOR
+> BLINDAGEM
+
+@ gPokedexEntries[NATIONAL_DEX_LAIRON].categoryName
+< IRON ARMOR
+> BLINDAGEM
+
+@ gPokedexEntries[NATIONAL_DEX_AGGRON].categoryName
+< IRON ARMOR
+> BLINDAGEM
+
+@ gPokedexEntries[NATIONAL_DEX_MEDITITE].categoryName
+< MEDITATE
+> MEDITAÇÃO
+
+@ gPokedexEntries[NATIONAL_DEX_MEDICHAM].categoryName
+< MEDITATE
+> MEDITAÇÃO
+
+@ gPokedexEntries[NATIONAL_DEX_ELECTRIKE].categoryName
+< LIGHTNING
+> RELÂMPAGO
+
+@ gPokedexEntries[NATIONAL_DEX_MANECTRIC].categoryName
+< DISCHARGE
+> DESCARGA
+
+@ gPokedexEntries[NATIONAL_DEX_PLUSLE].categoryName
+< CHEERING
+> TORCIDA
+
+@ gPokedexEntries[NATIONAL_DEX_MINUN].categoryName
+< CHEERING
+> TORCIDA
+
+@ gPokedexEntries[NATIONAL_DEX_VOLBEAT].categoryName
+< FIREFLY
+> VAGA-LUME
+
+@ gPokedexEntries[NATIONAL_DEX_ILLUMISE].categoryName
+< FIREFLY
+> VAGA-LUME
+
+@ gPokedexEntries[NATIONAL_DEX_ROSELIA].categoryName
+< THORN
+> ESPINHO
+
+@ gPokedexEntries[NATIONAL_DEX_GULPIN].categoryName
+< STOMACH
+> ESTÔMAGO
+
+@ gPokedexEntries[NATIONAL_DEX_SWALOT].categoryName
+< POISON BAG
+> SACO TÓXICO
+
+@ gPokedexEntries[NATIONAL_DEX_CARVANHA].categoryName
+< SAVAGE
+> FEROZ
+
+@ gPokedexEntries[NATIONAL_DEX_SHARPEDO].categoryName
+< BRUTAL
+> BRUTAL
+
+@ gPokedexEntries[NATIONAL_DEX_WAILMER].categoryName
+< BALL WHALE
+> BALEIA-BOLA
+
+@ gPokedexEntries[NATIONAL_DEX_WAILORD].categoryName
+< FLOAT WHALE
+> BALEIA-BOIA
+
+@ gPokedexEntries[NATIONAL_DEX_NUMEL].categoryName
+< NUMB
+> INSENSÍVEL
+
+@ gPokedexEntries[NATIONAL_DEX_CAMERUPT].categoryName
+< ERUPTION
+> ERUPÇÃO
+
+@ gPokedexEntries[NATIONAL_DEX_TORKOAL].categoryName
+< COAL
+> CARVÃO
+
+@ gPokedexEntries[NATIONAL_DEX_SPOINK].categoryName
+< BOUNCE
+> SALTITANTE
+
+@ gPokedexEntries[NATIONAL_DEX_GRUMPIG].categoryName
+< MANIPULATE
+> MANIPULADOR
+
+@ gPokedexEntries[NATIONAL_DEX_SPINDA].categoryName
+< SPOT PANDA
+> PANDA-PINTA
+
+@ gPokedexEntries[NATIONAL_DEX_TRAPINCH].categoryName
+< ANT PIT
+> ARMADILHA
+
+@ gPokedexEntries[NATIONAL_DEX_VIBRAVA].categoryName
+< VIBRATION
+> VIBRAÇÃO
+
+@ gPokedexEntries[NATIONAL_DEX_FLYGON].categoryName
+< MYSTIC
+> MÍSTICO
+
+@ gPokedexEntries[NATIONAL_DEX_CACNEA].categoryName
+< CACTUS
+> CACTO
+
+@ gPokedexEntries[NATIONAL_DEX_CACTURNE].categoryName
+< SCARECROW
+> ESPANTALHO
+
+@ gPokedexEntries[NATIONAL_DEX_SWABLU].categoryName
+< COTTON BIRD
+> AVE-ALGODÃO
+
+@ gPokedexEntries[NATIONAL_DEX_ALTARIA].categoryName
+< HUMMING
+> MELODIOSO
+
+@ gPokedexEntries[NATIONAL_DEX_ZANGOOSE].categoryName
+< CAT FERRET
+> GATO-FURÃO
+
+@ gPokedexEntries[NATIONAL_DEX_SEVIPER].categoryName
+< FANG SNAKE
+> COBRA-PRESA
+
+@ gPokedexEntries[NATIONAL_DEX_LUNATONE].categoryName
+< METEORITE
+> METEORITO
+
+@ gPokedexEntries[NATIONAL_DEX_SOLROCK].categoryName
+< METEORITE
+> METEORITO
+
+@ gPokedexEntries[NATIONAL_DEX_BARBOACH].categoryName
+< WHISKERS
+> BIGODES
+
+@ gPokedexEntries[NATIONAL_DEX_WHISCASH].categoryName
+< WHISKERS
+> BIGODES
+
+@ gPokedexEntries[NATIONAL_DEX_CORPHISH].categoryName
+< RUFFIAN
+> ARRUACEIRO
+
+@ gPokedexEntries[NATIONAL_DEX_CRAWDAUNT].categoryName
+< ROGUE
+> MALANDRO
+
+@ gPokedexEntries[NATIONAL_DEX_BALTOY].categoryName
+< CLAY DOLL
+> TERRACOTA
+
+@ gPokedexEntries[NATIONAL_DEX_CLAYDOL].categoryName
+< CLAY DOLL
+> TERRACOTA
+
+@ gPokedexEntries[NATIONAL_DEX_LILEEP].categoryName
+< SEA LILY
+> LÍRIO-MAR
+
+@ gPokedexEntries[NATIONAL_DEX_CRADILY].categoryName
+< BARNACLE
+> CRACA
+
+@ gPokedexEntries[NATIONAL_DEX_ANORITH].categoryName
+< OLD SHRIMP
+> CAMARÃO
+
+@ gPokedexEntries[NATIONAL_DEX_ARMALDO].categoryName
+< PLATE
+> PLACA
+
+@ gPokedexEntries[NATIONAL_DEX_FEEBAS].categoryName
+< FISH
+> PEIXE
+
+@ gPokedexEntries[NATIONAL_DEX_MILOTIC].categoryName
+< TENDER
+> TERNURA
+
+@ gPokedexEntries[NATIONAL_DEX_CASTFORM].categoryName
+< WEATHER
+> CLIMA
+
+@ gPokedexEntries[NATIONAL_DEX_KECLEON].categoryName
+< COLOR SWAP
+> MUDA-COR
+
+@ gPokedexEntries[NATIONAL_DEX_SHUPPET].categoryName
+< PUPPET
+> FANTOCHE
+
+@ gPokedexEntries[NATIONAL_DEX_BANETTE].categoryName
+< MARIONETTE
+> MARIONETE
+
+@ gPokedexEntries[NATIONAL_DEX_DUSKULL].categoryName
+< REQUIEM
+> RÉQUIEM
+
+@ gPokedexEntries[NATIONAL_DEX_DUSCLOPS].categoryName
+< BECKON
+> ACENO
+
+@ gPokedexEntries[NATIONAL_DEX_TROPIUS].categoryName
+< FRUIT
+> FRUTA
+
+@ gPokedexEntries[NATIONAL_DEX_CHIMECHO].categoryName
+< WIND CHIME
+> SINO-VENTO
+
+@ gPokedexEntries[NATIONAL_DEX_ABSOL].categoryName
+< DISASTER
+> DESASTRE
+
+@ gPokedexEntries[NATIONAL_DEX_WYNAUT].categoryName
+< BRIGHT
+> RADIANTE
+
+@ gPokedexEntries[NATIONAL_DEX_SNORUNT].categoryName
+< SNOW HAT
+> CHAPÉU-NEVE
+
+@ gPokedexEntries[NATIONAL_DEX_GLALIE].categoryName
+< FACE
+> ROSTO
+
+@ gPokedexEntries[NATIONAL_DEX_SPHEAL].categoryName
+< CLAP
+> PALMAS
+
+@ gPokedexEntries[NATIONAL_DEX_SEALEO].categoryName
+< BALL ROLL
+> ROLA-BOLA
+
+@ gPokedexEntries[NATIONAL_DEX_WALREIN].categoryName
+< ICE BREAK
+> QUEBRA-GELO
+
+@ gPokedexEntries[NATIONAL_DEX_CLAMPERL].categoryName
+< BIVALVE
+> BIVALVE
+
+@ gPokedexEntries[NATIONAL_DEX_HUNTAIL].categoryName
+< DEEP SEA
+> ABISSAL
+
+@ gPokedexEntries[NATIONAL_DEX_GOREBYSS].categoryName
+< SOUTH SEA
+> MAR DO SUL
+
+@ gPokedexEntries[NATIONAL_DEX_RELICANTH].categoryName
+< LONGEVITY
+> LONGEVIDADE
+
+@ gPokedexEntries[NATIONAL_DEX_LUVDISC].categoryName
+< RENDEZVOUS
+> ENCONTRO
+
+@ gPokedexEntries[NATIONAL_DEX_BAGON].categoryName
+< ROCK HEAD
+> CABEÇA-DURA
+
+@ gPokedexEntries[NATIONAL_DEX_SHELGON].categoryName
+< ENDURANCE
+> RESISTÊNCIA
+
+@ gPokedexEntries[NATIONAL_DEX_SALAMENCE].categoryName
+< DRAGON
+> DRAGÃO
+
+@ gPokedexEntries[NATIONAL_DEX_BELDUM].categoryName
+< IRON BALL
+> BOLA-FERRO
+
+@ gPokedexEntries[NATIONAL_DEX_METANG].categoryName
+< IRON CLAW
+> GARRA-FERRO
+
+@ gPokedexEntries[NATIONAL_DEX_METAGROSS].categoryName
+< IRON LEG
+> PERNA-FERRO
+
+@ gPokedexEntries[NATIONAL_DEX_REGIROCK].categoryName
+< ROCK PEAK
+> PICO-ROCHA
+
+@ gPokedexEntries[NATIONAL_DEX_REGICE].categoryName
+< ICEBERG
+> ICEBERG
+
+@ gPokedexEntries[NATIONAL_DEX_REGISTEEL].categoryName
+< IRON
+> FERRO
+
+@ gPokedexEntries[NATIONAL_DEX_LATIAS].categoryName
+< EON
+> EON
+
+@ gPokedexEntries[NATIONAL_DEX_LATIOS].categoryName
+< EON
+> EON
+
+@ gPokedexEntries[NATIONAL_DEX_KYOGRE].categoryName
+< SEA BASIN
+> OCEANO
+
+@ gPokedexEntries[NATIONAL_DEX_GROUDON].categoryName
+< CONTINENT
+> CONTINENTE
+
+@ gPokedexEntries[NATIONAL_DEX_RAYQUAZA].categoryName
+< SKY HIGH
+> ALTOS CÉUS
+
+@ gPokedexEntries[NATIONAL_DEX_JIRACHI].categoryName
+< WISH
+> DESEJO
+
+@ gPokedexEntries[NATIONAL_DEX_DEOXYS].categoryName
+< DNA
+> DNA

@@ -918,13 +918,13 @@
 @ gText_Var1CertainlyHowMany
 < {STR_VAR_1}? Certainly.\n
 < How many would you like?
-> {STR_VAR_1}? Pois não.\n
+> {STR_VAR_1}? Claro.\n
 > Quantas você quer?
 
 @ gText_Var1CertainlyHowMany2
 < {STR_VAR_1}? Certainly.\n
 < How many would you like?
-> {STR_VAR_1}? Pois não.\n
+> {STR_VAR_1}? Claro.\n
 > Quantas você quer?
 
 @ gText_Var1AndYouWantedVar2

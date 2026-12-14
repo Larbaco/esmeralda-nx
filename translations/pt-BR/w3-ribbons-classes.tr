@@ -1,0 +1,524 @@
+# Wave 3: ribbon descriptions (two rows of 126 dots) and trainer class names (12 letters, 80 dots).
+@ gRibbonDescriptionPart1_Champion
+< CHAMPION-beating, HALL
+> FITA do SALÃO DA FAMA,
+
+@ gRibbonDescriptionPart2_Champion
+< OF FAME Member RIBBON
+> por vencer o CAMPEÃO.
+
+@ gRibbonDescriptionPart1_CoolContest
+< COOL CONTEST
+> CONCURSO DE ESTILO
+
+@ gRibbonDescriptionPart1_BeautyContest
+< BEAUTY CONTEST
+> CONCURSO DE BELEZA
+
+@ gRibbonDescriptionPart1_CuteContest
+< CUTE CONTEST
+> CONCURSO DE FOFURA
+
+@ gRibbonDescriptionPart1_SmartContest
+< SMART CONTEST
+> CONCURSO DE ESPERTEZA
+
+@ gRibbonDescriptionPart1_ToughContest
+< TOUGH CONTEST
+> CONCURSO DE DUREZA
+
+@ gRibbonDescriptionPart2_NormalRank
+< Normal Rank winner!
+> Vitória no Nível Normal!
+
+@ gRibbonDescriptionPart2_SuperRank
+< Super Rank winner!
+> Vitória no Nível Super!
+
+@ gRibbonDescriptionPart2_HyperRank
+< Hyper Rank winner!
+> Vitória no Nível Hiper!
+
+@ gRibbonDescriptionPart2_MasterRank
+< Master Rank winner!
+> Vitória no Nível Mestre!
+
+@ gRibbonDescriptionPart1_Winning
+< For clearing LV50
+> Por vencer o NV50 na
+
+@ gRibbonDescriptionPart2_Winning
+< at the BATTLE TOWER.
+> TORRE DE BATALHA.
+
+@ gRibbonDescriptionPart1_Victory
+< For clearing Open Level
+> Por vencer o Nível Livre
+
+@ gRibbonDescriptionPart2_Victory
+< at the BATTLE TOWER.
+> na TORRE DE BATALHA.
+
+@ gRibbonDescriptionPart1_Artist
+< RIBBON for being chosen
+> FITA por ser modelo
+
+@ gRibbonDescriptionPart2_Artist
+< as a super sketch model.
+> de um super retrato.
+
+@ gRibbonDescriptionPart1_Effort
+< RIBBON awarded for
+> FITA dada a quem
+
+@ gRibbonDescriptionPart2_Effort
+< being a hard worker.
+> se esforça muito.
+
+@ gGiftRibbonDescriptionPart1_2003RegionalTourney
+< 2003 REGIONAL TOURNEY
+> TORNEIO REGIONAL 2003
+
+@ gGiftRibbonDescriptionPart2_Champion
+< CHAMPION RIBBON
+> FITA de campeão
+
+@ gGiftRibbonDescriptionPart1_2003NationalTourney
+< 2003 NATIONAL TOURNEY
+> TORNEIO NACIONAL 2003
+
+@ gGiftRibbonDescriptionPart1_2003GlobalCup
+< 2003 GLOBAL CUP
+> COPA MUNDIAL 2003
+
+@ gGiftRibbonDescriptionPart2_RunnerUp
+< Runner-up RIBBON
+> FITA de vice-campeão
+
+@ gGiftRibbonDescriptionPart2_Semifinalist
+< Semifinalist RIBBON
+> FITA de semifinalista
+
+@ gGiftRibbonDescriptionPart1_2004RegionalTourney
+< 2004 REGIONAL TOURNEY
+> TORNEIO REGIONAL 2004
+
+@ gGiftRibbonDescriptionPart1_2004NationalTourney
+< 2004 NATIONAL TOURNEY
+> TORNEIO NACIONAL 2004
+
+@ gGiftRibbonDescriptionPart1_2004GlobalCup
+< 2004 GLOBAL CUP
+> COPA MUNDIAL 2004
+
+@ gGiftRibbonDescriptionPart1_2005RegionalTourney
+< 2005 REGIONAL TOURNEY
+> TORNEIO REGIONAL 2005
+
+@ gGiftRibbonDescriptionPart1_2005NationalTourney
+< 2005 NATIONAL TOURNEY
+> TORNEIO NACIONAL 2005
+
+@ gGiftRibbonDescriptionPart1_2005GlobalCup
+< 2005 GLOBAL CUP
+> COPA MUNDIAL 2005
+
+@ gGiftRibbonDescriptionPart1_PokemonBattleCup
+< POKéMON BATTLE CUP
+> COPA BATALHA POKéMON
+
+@ gGiftRibbonDescriptionPart2_Participation
+< Participation RIBBON
+> FITA de participação
+
+@ gGiftRibbonDescriptionPart1_PokemonLeague
+< POKéMON LEAGUE
+> LIGA POKéMON
+
+@ gGiftRibbonDescriptionPart1_AdvanceCup
+< ADVANCE CUP
+> COPA ADVANCE
+
+@ gGiftRibbonDescriptionPart1_PokemonTournament
+< POKéMON Tournament
+> Torneio POKéMON
+
+@ gGiftRibbonDescriptionPart2_Participation2
+< Participation RIBBON
+> FITA de participação
+
+@ gGiftRibbonDescriptionPart1_PokemonEvent
+< POKéMON Event
+> Evento POKéMON
+
+@ gGiftRibbonDescriptionPart1_PokemonFestival
+< POKéMON Festival
+> Festival POKéMON
+
+@ gGiftRibbonDescriptionPart1_DifficultyClearing
+< Difficulty-clearing
+> Por vencer o desafio
+
+@ gGiftRibbonDescriptionPart2_Commemorative
+< Commemorative RIBBON
+> FITA comemorativa
+
+@ gGiftRibbonDescriptionPart1_ClearingAllChallenges
+< RIBBON awarded for
+> FITA por vencer
+
+@ gGiftRibbonDescriptionPart2_ClearingAllChallenges
+< clearing all challenges.
+> todos os desafios.
+
+@ gGiftRibbonDescriptionPart1_100StraightWin
+< 100-straight Win
+> 100 vitórias seguidas
+
+@ gGiftRibbonDescriptionPart1_DarknessTower
+< DARKNESS TOWER Clear
+> TORRE ESCURA vencida
+
+@ gGiftRibbonDescriptionPart1_RedTower
+< RED TOWER Clear
+> TORRE VERMELHA vencida
+
+@ gGiftRibbonDescriptionPart1_BlackironTower
+< BLACKIRON TOWER Clear
+> TORRE DE FERRO vencida
+
+@ gGiftRibbonDescriptionPart1_FinalTower
+< FINAL TOWER Clear
+> TORRE FINAL vencida
+
+@ gGiftRibbonDescriptionPart1_LegendMaking
+< Legend-making
+> Feito lendário
+
+@ gGiftRibbonDescriptionPart1_PokemonCenterTokyo
+< POKéMON CENTER TOKYO
+> CENTRO POKéMON TÓQUIO
+
+@ gGiftRibbonDescriptionPart1_PokemonCenterOsaka
+< POKéMON CENTER OSAKA
+> CENTRO POKéMON OSAKA
+
+@ gGiftRibbonDescriptionPart1_PokemonCenterNagoya
+< POKéMON CENTER NAGOYA
+> CENTRO POKéMON NAGOYA
+
+@ gGiftRibbonDescriptionPart1_PokemonCenterNY
+< POKéMON CENTER NY
+> CENTRO POKéMON NY
+
+@ gGiftRibbonDescriptionPart1_SummerHolidays
+< Summer Holidays RIBBON
+> FITA de verão
+
+@ gGiftRibbonDescriptionPart1_WinterHolidays
+< Winter Holidays RIBBON
+> FITA de inverno
+
+@ gGiftRibbonDescriptionPart1_SpringHolidays
+< Spring Holidays RIBBON
+> FITA de primavera
+
+@ gGiftRibbonDescriptionPart1_Evergreen
+< Evergreen RIBBON
+> FITA Sempre-Viva
+
+@ gGiftRibbonDescriptionPart1_SpecialHoliday
+< Special Holiday RIBBON
+> FITA de dia especial
+
+@ gGiftRibbonDescriptionPart1_HardWorker
+< Hard Worker RIBBON
+> FITA do esforço
+
+@ gGiftRibbonDescriptionPart1_LotsOfFriends
+< Lots of Friends RIBBON
+> FITA de muitos amigos
+
+@ gGiftRibbonDescriptionPart1_FullOfEnergy
+< Full of Energy RIBBON
+> FITA cheia de energia
+
+@ gGiftRibbonDescriptionPart1_LovedPokemon
+< A commemorative RIBBON
+> Uma FITA comemorativa
+
+@ gGiftRibbonDescriptionPart2_LovedPokemon
+< for a loved POKéMON.
+> para um POKéMON amado.
+
+@ gGiftRibbonDescriptionPart1_LoveForPokemon
+< RIBBON that shows
+> FITA que mostra
+
+@ gGiftRibbonDescriptionPart2_LoveForPokemon
+< love for POKéMON.
+> amor pelos POKéMON.
+
+@ gTrainerClassNames[TRAINER_CLASS_PKMN_TRAINER_1]
+< {PKMN} TRAINER
+> TREINADOR {PKMN}
+
+@ gTrainerClassNames[TRAINER_CLASS_PKMN_TRAINER_2]
+< {PKMN} TRAINER
+> TREINADOR {PKMN}
+
+@ gTrainerClassNames[TRAINER_CLASS_HIKER]
+< HIKER
+> MONTANHISTA
+
+@ gTrainerClassNames[TRAINER_CLASS_TEAM_AQUA]
+< TEAM AQUA
+> EQUIPE AQUA
+
+@ gTrainerClassNames[TRAINER_CLASS_PKMN_BREEDER]
+< {PKMN} BREEDER
+> CRIADOR {PKMN}
+
+@ gTrainerClassNames[TRAINER_CLASS_COOLTRAINER]
+< COOLTRAINER
+> TREINADOR ÁS
+
+@ gTrainerClassNames[TRAINER_CLASS_BIRD_KEEPER]
+< BIRD KEEPER
+> ORNITÓLOGO
+
+@ gTrainerClassNames[TRAINER_CLASS_COLLECTOR]
+< COLLECTOR
+> COLECIONADOR
+
+@ gTrainerClassNames[TRAINER_CLASS_SWIMMER_M]
+< SWIMMER♂
+> NADADOR
+
+@ gTrainerClassNames[TRAINER_CLASS_TEAM_MAGMA]
+< TEAM MAGMA
+> EQUIPE MAGMA
+
+@ gTrainerClassNames[TRAINER_CLASS_EXPERT]
+< EXPERT
+> ESPECIALISTA
+
+@ gTrainerClassNames[TRAINER_CLASS_AQUA_ADMIN]
+< AQUA ADMIN
+> ADMIN. AQUA
+
+@ gTrainerClassNames[TRAINER_CLASS_BLACK_BELT]
+< BLACK BELT
+> FAIXA PRETA
+
+@ gTrainerClassNames[TRAINER_CLASS_AQUA_LEADER]
+< AQUA LEADER
+> LÍDER AQUA
+
+@ gTrainerClassNames[TRAINER_CLASS_HEX_MANIAC]
+< HEX MANIAC
+> FEITICEIRA
+
+@ gTrainerClassNames[TRAINER_CLASS_AROMA_LADY]
+< AROMA LADY
+> DAMA AROMA
+
+@ gTrainerClassNames[TRAINER_CLASS_RUIN_MANIAC]
+< RUIN MANIAC
+> ARQUEÓLOGO
+
+@ gTrainerClassNames[TRAINER_CLASS_INTERVIEWER]
+< INTERVIEWER
+> REPÓRTER
+
+@ gTrainerClassNames[TRAINER_CLASS_TUBER_F]
+< TUBER
+> BANHISTA
+
+@ gTrainerClassNames[TRAINER_CLASS_TUBER_M]
+< TUBER
+> BANHISTA
+
+@ gTrainerClassNames[TRAINER_CLASS_LADY]
+< LADY
+> DAMA
+
+@ gTrainerClassNames[TRAINER_CLASS_BEAUTY]
+< BEAUTY
+> MODELO
+
+@ gTrainerClassNames[TRAINER_CLASS_RICH_BOY]
+< RICH BOY
+> MENINO RICO
+
+@ gTrainerClassNames[TRAINER_CLASS_POKEMANIAC]
+< POKéMANIAC
+> POKéMANÍACO
+
+@ gTrainerClassNames[TRAINER_CLASS_GUITARIST]
+< GUITARIST
+> GUITARRISTA
+
+@ gTrainerClassNames[TRAINER_CLASS_KINDLER]
+< KINDLER
+> COSPE-FOGO
+
+@ gTrainerClassNames[TRAINER_CLASS_CAMPER]
+< CAMPER
+> ESCOTEIRO
+
+@ gTrainerClassNames[TRAINER_CLASS_PICNICKER]
+< PICNICKER
+> ESCOTEIRA
+
+@ gTrainerClassNames[TRAINER_CLASS_BUG_MANIAC]
+< BUG MANIAC
+> FÃ DE INSETO
+
+@ gTrainerClassNames[TRAINER_CLASS_PSYCHIC]
+< PSYCHIC
+> MÉDIUM
+
+@ gTrainerClassNames[TRAINER_CLASS_GENTLEMAN]
+< GENTLEMAN
+> CAVALHEIRO
+
+@ gTrainerClassNames[TRAINER_CLASS_ELITE_FOUR]
+< ELITE FOUR
+> ELITE DOS 4
+
+@ gTrainerClassNames[TRAINER_CLASS_LEADER]
+< LEADER
+> LÍDER
+
+@ gTrainerClassNames[TRAINER_CLASS_SCHOOL_KID]
+< SCHOOL KID
+> ESTUDANTE
+
+@ gTrainerClassNames[TRAINER_CLASS_SR_AND_JR]
+< SR. AND JR.
+> SR. E JR.
+
+@ gTrainerClassNames[TRAINER_CLASS_WINSTRATE]
+< WINSTRATE
+> WINSTRATE
+
+@ gTrainerClassNames[TRAINER_CLASS_POKEFAN]
+< POKéFAN
+> POKéFÃ
+
+@ gTrainerClassNames[TRAINER_CLASS_YOUNGSTER]
+< YOUNGSTER
+> JOVEM
+
+@ gTrainerClassNames[TRAINER_CLASS_CHAMPION]
+< CHAMPION
+> CAMPEÃO
+
+@ gTrainerClassNames[TRAINER_CLASS_FISHERMAN]
+< FISHERMAN
+> PESCADOR
+
+@ gTrainerClassNames[TRAINER_CLASS_TRIATHLETE]
+< TRIATHLETE
+> TRIATLETA
+
+@ gTrainerClassNames[TRAINER_CLASS_DRAGON_TAMER]
+< DRAGON TAMER
+> DOMA-DRAGÃO
+
+@ gTrainerClassNames[TRAINER_CLASS_NINJA_BOY]
+< NINJA BOY
+> MENINO NINJA
+
+@ gTrainerClassNames[TRAINER_CLASS_BATTLE_GIRL]
+< BATTLE GIRL
+> LUTADORA
+
+@ gTrainerClassNames[TRAINER_CLASS_PARASOL_LADY]
+< PARASOL LADY
+> DAMA PRAIANA
+
+@ gTrainerClassNames[TRAINER_CLASS_SWIMMER_F]
+< SWIMMER♀
+> NADADORA
+
+@ gTrainerClassNames[TRAINER_CLASS_TWINS]
+< TWINS
+> GÊMEAS
+
+@ gTrainerClassNames[TRAINER_CLASS_SAILOR]
+< SAILOR
+> MARINHEIRO
+
+@ gTrainerClassNames[TRAINER_CLASS_COOLTRAINER_2]
+< COOLTRAINER
+> TREINADOR ÁS
+
+@ gTrainerClassNames[TRAINER_CLASS_MAGMA_ADMIN]
+< MAGMA ADMIN
+> ADMIN. MAGMA
+
+@ gTrainerClassNames[TRAINER_CLASS_RIVAL]
+< {PKMN} TRAINER
+> TREINADOR {PKMN}
+
+@ gTrainerClassNames[TRAINER_CLASS_BUG_CATCHER]
+< BUG CATCHER
+> CAÇA-INSETO
+
+@ gTrainerClassNames[TRAINER_CLASS_PKMN_RANGER]
+< {PKMN} RANGER
+> GUARDA {PKMN}
+
+@ gTrainerClassNames[TRAINER_CLASS_MAGMA_LEADER]
+< MAGMA LEADER
+> LÍDER MAGMA
+
+@ gTrainerClassNames[TRAINER_CLASS_LASS]
+< LASS
+> GAROTA
+
+@ gTrainerClassNames[TRAINER_CLASS_YOUNG_COUPLE]
+< YOUNG COUPLE
+> CASAL JOVEM
+
+@ gTrainerClassNames[TRAINER_CLASS_OLD_COUPLE]
+< OLD COUPLE
+> CASAL IDOSO
+
+@ gTrainerClassNames[TRAINER_CLASS_SIS_AND_BRO]
+< SIS AND BRO
+> IRMÃOS
+
+@ gTrainerClassNames[TRAINER_CLASS_SALON_MAIDEN]
+< SALON MAIDEN
+> DONZELA
+
+@ gTrainerClassNames[TRAINER_CLASS_DOME_ACE]
+< DOME ACE
+> ÁS DO DOMO
+
+@ gTrainerClassNames[TRAINER_CLASS_PALACE_MAVEN]
+< PALACE MAVEN
+> SÁBIO
+
+@ gTrainerClassNames[TRAINER_CLASS_ARENA_TYCOON]
+< ARENA TYCOON
+> MAGNATA
+
+@ gTrainerClassNames[TRAINER_CLASS_FACTORY_HEAD]
+< FACTORY HEAD
+> CHEFE
+
+@ gTrainerClassNames[TRAINER_CLASS_PIKE_QUEEN]
+< PIKE QUEEN
+> RAINHA
+
+@ gTrainerClassNames[TRAINER_CLASS_PYRAMID_KING]
+< PYRAMID KING
+> REI
+
+@ gTrainerClassNames[TRAINER_CLASS_RS_PROTAG]
+< {PKMN} TRAINER
+> TREINADOR {PKMN}

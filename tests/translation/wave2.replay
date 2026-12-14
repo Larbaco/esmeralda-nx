@@ -240,6 +240,8 @@ screenshot w2-roxanne-intro
 wait 200
 screenshot w2-roxanne-intro2
 press A until in_battle max 1200
+wait 330
+screenshot w3-class-intro
 auto until choosing max 3000
 wait 30
 screenshot roxanne
