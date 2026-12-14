@@ -87,7 +87,8 @@ Why this order:
     - a red ▼ for not very effective;
     - a grey dash or dot for neutral;
     - an ✕ for no effect;
-    - no icon for status moves.
+    - for status moves, a spiky "attention" burst, a many-pointed star like a
+      comic exclamation cloud (owner, 2026-12-14).
 
     The details:
     - **What it reads:** the target's types only, from the game's own type
