@@ -7,14 +7,20 @@
 # 2. In the pinned devkitA64 image (tools/dk.sh): cross-compile pret's C, the
 #    data and the platform for aarch64 and link a PIE NRO.
 #
+# ESMERALDA_LANG=pt-BR tools/build-nx.sh builds the translated game (the catalog
+# translations/pt-BR/ written into the build copy, docs/TRANSLATION.md) in
+# build/nx-game-pt-BR; the default is English in build/nx-game.
+#
 # usage: tools/build-nx.sh [ninja args...]
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+LANG_CODE="${ESMERALDA_LANG:-en}"
 B=build/nx-game
+[[ "$LANG_CODE" == en ]] || B="build/nx-game-$LANG_CODE"
 REV="$(git -C "$ROOT" rev-parse --short=10 HEAD 2>/dev/null || echo unknown)"
 if ! git -C "$ROOT" diff --quiet HEAD -- platform cmake patches CMakeLists.txt tools 2>/dev/null; then REV="$REV-dirty"; fi
 
-"$ROOT/tools/apply_patches.sh" "$ROOT/$B/pret"
+"$ROOT/tools/apply_patches.sh" --lang "$LANG_CODE" "$ROOT/$B/pret"
 make -C "$ROOT/$B/pret" -f "$ROOT/tools/pret_assets.mk" -j"$(nproc)" native-assets
 
 "$ROOT/tools/dk.sh" cmake -S . -B "$B/cmake" -G Ninja \

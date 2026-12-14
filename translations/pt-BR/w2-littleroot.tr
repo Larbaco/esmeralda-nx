@@ -1,0 +1,825 @@
+# Wave 2, the playable slice: the moving truck, LITTLEROOT TOWN and its houses,
+# the lab, ROUTE 101 and OLDALE TOWN's scripts.
+# Style: see glossary.md. The player may be a boy or a girl, so nothing that
+# addresses the player takes a gendered ending.
+
+# --- The truck -------------------------------------------------------------
+@ InsideOfTruck_Text_BoxPrintedWithMonLogo
+< The box is printed with a POKéMON logo.\p
+< It's a POKéMON brand moving and\n
+< delivery service.
+> A caixa tem um logotipo de POKéMON.\p
+> É uma empresa de mudanças e entregas\n
+> da marca POKéMON.
+
+# --- LITTLEROOT TOWN -------------------------------------------------------
+@ LittlerootTown_Text_OurNewHomeLetsGoInside
+< MOM: {PLAYER}, we're here, honey!\p
+< It must be tiring riding with our things\n
+< in the moving truck.\p
+< Well, this is LITTLEROOT TOWN.\p
+< How do you like it?\n
+< This is our new home!\p
+< It has a quaint feel, but it seems to be\n
+< an easy place to live, don't you think?\p
+< And, you get your own room, {PLAYER}!\n
+< Let's go inside.
+> MÃE: {PLAYER}, chegamos, meu bem!\p
+> Deve ter sido cansativo viajar com as\n
+> nossas coisas no caminhão de mudança.\p
+> Bem, esta é a VILA LITTLEROOT.\p
+> Gostou?\n
+> Esta é a nossa nova casa!\p
+> Tem um ar aconchegante, mas parece ser\n
+> um lugar fácil de viver, não acha?\p
+> E você ganhou um quarto só seu, {PLAYER}!\n
+> Vamos entrar.
+
+@ LittlerootTown_Text_WaitPlayer
+< MOM: Wait, {PLAYER}!
+> MÃE: Espere, {PLAYER}!
+
+@ LittlerootTown_Text_WearTheseRunningShoes
+< MOM: {PLAYER}! {PLAYER}! Did you\n
+< introduce yourself to PROF. BIRCH?\p
+< Oh! What an adorable POKéMON!\n
+< You got it from PROF. BIRCH. How nice!\p
+< You're your father's child, all right.\n
+< You look good together with POKéMON!\p
+< Here, honey! If you're going out on an\n
+< adventure, wear these RUNNING SHOES.\p
+< They'll put a zip in your step!
+> MÃE: {PLAYER}! {PLAYER}! Você já se\n
+> apresentou ao PROF. BIRCH?\p
+> Ah! Que POKéMON adorável!\n
+> Foi o PROF. BIRCH que lhe deu? Que bom!\p
+> Puxou mesmo ao seu pai.\n
+> Você fica bem ao lado de POKéMON!\p
+> Tome, meu bem! Se vai sair em uma\n
+> aventura, use estes TÊNIS DE CORRIDA.\p
+> Eles vão dar mais gás aos seus passos!
+
+@ LittlerootTown_Text_SwitchShoesWithRunningShoes
+< {PLAYER} switched shoes with the\n
+< RUNNING SHOES.
+> {PLAYER} trocou de sapatos e calçou\n
+> os TÊNIS DE CORRIDA.
+
+@ LittlerootTown_Text_ExplainRunningShoes
+< MOM: {PLAYER}, those shoes came with\n
+< instructions.\p
+< “Press the B Button while wearing these\n
+< RUNNING SHOES to run extra-fast!\p
+< “Slip on these RUNNING SHOES and race\n
+< in the great outdoors!”
+> MÃE: {PLAYER}, esses tênis vieram\n
+> com um manual.\p
+> “Aperte o Botão B com estes TÊNIS DE\n
+> CORRIDA para correr bem mais rápido!\p
+> “Calce estes TÊNIS DE CORRIDA e corra\n
+> por aí, ao ar livre!”
+
+@ LittlerootTown_Text_ComeHomeIfAnythingHappens
+< … … … … … … … …\n
+< … … … … … … … …\p
+< To think that you have your very own\n
+< POKéMON now…\l
+< Your father will be overjoyed.\p
+< …But please be careful.\n
+< If anything happens, you can come home.\p
+< Go on, go get them, honey!
+> … … … … … … … …\n
+> … … … … … … … …\p
+> Pensar que você já tem o seu próprio\n
+> POKéMON agora…\l
+> Seu pai vai ficar radiante.\p
+> …Mas, por favor, tome cuidado.\n
+> Se algo acontecer, volte para casa.\p
+> Vá em frente, meu bem, vá com tudo!
+
+@ LittlerootTown_Text_CanUsePCToStoreItems
+< If you use a PC, you can store items\n
+< and POKéMON.\p
+< The power of science is staggering!
+> Se usar um PC, você pode guardar itens\n
+> e POKéMON.\p
+> O poder da ciência é impressionante!
+
+@ LittlerootTown_Text_BirchSpendsDaysInLab
+< PROF. BIRCH spends days in his LAB\n
+< studying, then he'll suddenly go out in\l
+< the wild to do more research…\p
+< When does PROF. BIRCH spend time\n
+< at home?
+> O PROF. BIRCH passa dias estudando no\n
+> LABORATÓRIO e, de repente, sai pela\l
+> natureza para pesquisar mais…\p
+> Quando será que o PROF. BIRCH\n
+> passa um tempo em casa?
+
+@ LittlerootTown_Text_IfYouGoInGrassPokemonWillJumpOut
+< Um, um, um!\p
+< If you go outside and go in the grass,\n
+< wild POKéMON will jump out!
+> Ai, ai, ai!\p
+> Se você for lá fora e entrar no mato,\n
+> POKéMON selvagens vão pular em você!
+
+@ LittlerootTown_Text_DangerousIfYouDontHavePokemon
+< It's dangerous if you don't have\n
+< your own POKéMON.
+> É perigoso se você não tem\n
+> o seu próprio POKéMON.
+
+@ LittlerootTown_Text_CanYouGoSeeWhatsHappening
+< Um, hi!\p
+< There are scary POKéMON outside!\n
+< I can hear their cries!\p
+< I want to go see what's going on,\n
+< but I don't have any POKéMON…\p
+< Can you go see what's happening\n
+< for me?
+> Oi!\p
+> Tem POKéMON assustadores lá fora!\n
+> Eu escuto os gritos deles!\p
+> Eu queria ver o que está acontecendo,\n
+> mas não tenho nenhum POKéMON…\p
+> Você pode ir ver o que está\n
+> acontecendo por mim?
+
+@ LittlerootTown_Text_YouSavedBirch
+< You saved PROF. BIRCH!\n
+< I'm so glad!
+> Você salvou o PROF. BIRCH!\n
+> Que alívio!
+
+@ LittlerootTown_Text_GoodLuckCatchingPokemon
+< Are you going to catch POKéMON?\n
+< Good luck!
+> Você vai capturar POKéMON?\n
+> Boa sorte!
+
+@ LittlerootTown_Text_TownSign
+< LITTLEROOT TOWN\n
+< “A town that can't be shaded any hue.”
+> VILA LITTLEROOT\n
+> “Uma vila que nenhuma cor pode tingir.”
+
+@ LittlerootTown_Text_ProfBirchsLab
+< PROF. BIRCH'S POKéMON LAB
+> LABORATÓRIO POKéMON DO PROF. BIRCH
+
+@ LittlerootTown_Text_PlayersHouse
+< {PLAYER}'s HOUSE
+> CASA DE {PLAYER}
+
+@ LittlerootTown_Text_ProfBirchsHouse
+< PROF. BIRCH'S HOUSE
+> CASA DO PROF. BIRCH
+
+@ LittlerootTown_Text_BirchSomethingToShowYouAtLab
+< PROF. BIRCH: Well, well, {PLAYER}{KUN}!\n
+< That was good work out there!\p
+< I knew there was something special\n
+< about you when I first saw you,\l
+< but I never expected this.\p
+< Oh, yes. Do you still have the POKéDEX\n
+< I gave you?\p
+< I have something to show you.\n
+< Let's go to my LAB.
+> PROF. BIRCH: Ora, ora, {PLAYER}{KUN}!\n
+> Que ótimo trabalho lá fora!\p
+> Eu sabia que você tinha algo especial\n
+> desde a primeira vez que vi você,\l
+> mas nunca esperei por isso.\p
+> Ah, sim. Você ainda tem a POKéDEX\n
+> que eu lhe dei?\p
+> Tenho algo para lhe mostrar.\n
+> Vamos ao meu LABORATÓRIO.
+
+# --- The player's house ----------------------------------------------------
+@ PlayersHouse_1F_Text_IsntItNiceInHere
+< MOM: See, {PLAYER}?\n
+< Isn't it nice in here, too?
+> MÃE: Viu só, {PLAYER}?\n
+> Aqui dentro também é bonito, não é?
+
+@ PlayersHouse_1F_Text_MoversPokemonGoSetClock
+< The mover's POKéMON do all the work\n
+< of moving us in and cleaning up after.\l
+< This is so convenient!\p
+< {PLAYER}, your room is upstairs.\n
+< Go check it out, dear!\p
+< DAD bought you a new clock to mark\n
+< our move here.\l
+< Don't forget to set it!
+> Os POKéMON da empresa de mudanças\n
+> fazem todo o trabalho de carregar\l
+> e de limpar depois. Muito prático!\p
+> {PLAYER}, o seu quarto fica lá em cima.\n
+> Vá dar uma olhada, meu bem!\p
+> O PAI comprou um relógio novo para\n
+> marcar a nossa mudança para cá.\l
+> Não se esqueça de acertá-lo!
+
+@ PlayersHouse_1F_Text_ArentYouInterestedInRoom
+< MOM: Well, {PLAYER}?\p
+< Aren't you interested in seeing your\n
+< very own room?
+> MÃE: Então, {PLAYER}?\p
+> Não quer ver o seu próprio quarto?
+
+@ PlayersHouse_1F_Text_GoSetTheClock
+< MOM: {PLAYER}.\p
+< Go set the clock in your room, honey.
+> MÃE: {PLAYER}.\p
+> Vá acertar o relógio do seu quarto,\n
+> meu bem.
+
+@ PlayersHouse_1F_Text_OhComeQuickly
+< MOM: Oh! {PLAYER}, {PLAYER}!\n
+< Quick! Come quickly!
+> MÃE: Ah! {PLAYER}, {PLAYER}!\n
+> Depressa! Venha logo!
+
+@ PlayersHouse_1F_Text_MaybeDadWillBeOn
+< MOM: Look! It's PETALBURG GYM!\n
+< Maybe DAD will be on!
+> MÃE: Olhe! É o GINÁSIO PETALBURG!\n
+> Talvez o PAI apareça!
+
+@ PlayersHouse_1F_Text_ItsOverWeMissedHim
+< MOM: Oh… It's over.\p
+< I think DAD was on, but we missed him.\n
+< Too bad.
+> MÃE: Ah… Acabou.\p
+> Acho que o PAI apareceu, mas nós\n
+> o perdemos. Que pena.
+
+@ PlayersHouse_1F_Text_GoIntroduceYourselfNextDoor
+< Oh, yes.\n
+< One of DAD's friends lives in town.\p
+< PROF. BIRCH is his name.\p
+< He lives right next door, so you should\n
+< go over and introduce yourself.
+> Ah, sim.\n
+> Um amigo do PAI mora na vila.\p
+> O nome dele é PROF. BIRCH.\p
+> Ele mora na casa ao lado, então vá\n
+> até lá e se apresente.
+
+@ PlayersHouse_1F_Text_SeeYouHoney
+< MOM: See you, honey!
+> MÃE: Até logo, meu bem!
+
+@ PlayersHouse_1F_Text_DidYouMeetProfBirch
+< MOM: Did you introduce yourself to\n
+< PROF. BIRCH?
+> MÃE: Você já se apresentou ao\n
+> PROF. BIRCH?
+
+@ PlayersHouse_1F_Text_YouShouldRestABit
+< MOM: How are you doing, {PLAYER}?\n
+< You look a little tired.\p
+< I think you should rest a bit.
+> MÃE: Como você está, {PLAYER}?\n
+> Você parece estar precisando de\l
+> descanso.\p
+> Acho que deveria descansar um pouco.
+
+@ PlayersHouse_1F_Text_TakeCareHoney
+< MOM: Take care, honey!
+> MÃE: Cuide-se, meu bem!
+
+@ PlayersHouse_1F_Text_GotDadsBadgeHeresSomethingFromMom
+< MOM: Oh? Did DAD give you that BADGE?\p
+< Then here's something from your MOM!
+> MÃE: Ah? O PAI lhe deu essa INSÍGNIA?\p
+> Então aqui vai algo da sua MÃE!
+
+@ PlayersHouse_1F_Text_DontPushYourselfTooHard
+< Don't push yourself too hard, dear.\n
+< You can always come home.\p
+< Go for it, honey!
+> Não se esforce demais, meu bem.\n
+> Você sempre pode voltar para casa.\p
+> Vá em frente, meu bem!
+
+@ PlayersHouse_1F_Text_IsThatAPokenav
+< MOM: What is that, honey? A POKéNAV?\n
+< Someone from DEVON gave it to you?\p
+< Well, honey, how about registering\n
+< your mom?\p
+< … … …
+> MÃE: O que é isso, meu bem? Um POKéNAV?\n
+> Alguém da DEVON lhe deu?\p
+> Bem, meu bem, que tal registrar\n
+> a sua mãe?\p
+> … … …
+
+@ PlayersHouse_1F_Text_RegisteredMom
+< Registered MOM\n
+< in the POKéNAV.
+> MÃE registrada\n
+> no POKéNAV.
+
+@ PlayersHouse_1F_Text_Vigoroth1
+< Fugiiiiih!
+> Fugiiiiih!
+
+@ PlayersHouse_1F_Text_Vigoroth2
+< Huggoh, uggo uggo…
+> Huggoh, uggo uggo…
+
+@ PlayersHouse_1F_Text_ReportFromPetalburgGym
+< INTERVIEWER: …We brought you this\n
+< report from in front of PETALBURG GYM.
+> REPÓRTER: …Trouxemos esta reportagem\n
+> direto do GINÁSIO PETALBURG.
+
+@ PlayersHouse_1F_Text_TheresAMovieOnTV
+< There is a movie on TV.\p
+< Two men are dancing on a big piano\n
+< keyboard.\p
+< Better get going!
+> Está passando um filme na TV.\p
+> Dois homens dançam em cima de um\n
+> teclado de piano gigante.\p
+> É melhor ir andando!
+
+@ PlayersHouse_1F_Text_RunningShoesManual
+< It's the instruction booklet for the\n
+< RUNNING SHOES.\p
+< “Press the B Button to run while\n
+< wearing your RUNNING SHOES.\p
+< “Lace up your RUNNING SHOES and hit\n
+< the road running!”
+> É o manual de instruções dos\n
+> TÊNIS DE CORRIDA.\p
+> “Aperte o Botão B para correr com\n
+> os seus TÊNIS DE CORRIDA.\p
+> “Amarre os seus TÊNIS DE CORRIDA e\n
+> caia na estrada!”
+
+@ PlayersHouse_1F_Text_TicketFromBrineyCameForYou
+< DAD: Hm?\p
+< Hey, it's {PLAYER}!\p
+< It's been a while since I saw you,\n
+< but you look…stronger, somehow.\p
+< That's the impression I get.\n
+< But your old man hasn't given up yet!\p
+< Oh, yes, I have something for you.\n
+< This came to you from someone named\l
+< MR. BRINEY.
+> PAI: Hum?\p
+> Ei, é {PLAYER}!\p
+> Faz tempo que não vejo você, mas está\n
+> mais forte, de alguma forma.\p
+> É a impressão que eu tenho.\n
+> Mas este velho ainda não desistiu!\p
+> Ah, sim, tenho algo para você.\n
+> Isto chegou de alguém chamado\l
+> SR. BRINEY.
+
+@ PlayersHouse_1F_Text_PortsInSlateportLilycove
+< DAD: Hm, a TICKET for a ferry?\p
+< If I recall, there are ferry ports in\n
+< SLATEPORT and LILYCOVE.
+> PAI: Hum, um BILHETE de balsa?\p
+> Se me lembro bem, há portos de balsa\n
+> em SLATEPORT e LILYCOVE.
+
+@ PlayersHouse_1F_Text_BetterGetBackToGym
+< I'd better get back to PETALBURG GYM.\p
+< MOM, thanks for looking after the house\n
+< while I'm away.
+> Melhor voltar ao GINÁSIO PETALBURG.\p
+> MÃE, obrigado por cuidar da casa\n
+> enquanto estou fora.
+
+@ PlayersHouse_1F_Text_DadShouldStayLonger
+< MOM: That DAD of yours…\p
+< He comes home for the first time in a\n
+< while, but all he talks about is POKéMON.\p
+< He should relax and stay a little longer.
+> MÃE: Esse seu PAI…\p
+> Volta para casa depois de um tempão\n
+> e só fala de POKéMON.\p
+> Devia relaxar e ficar mais um pouco.
+
+@ PlayersHouse_1F_Text_IsThatABreakingStory
+< MOM: Is that a breaking news story?
+> MÃE: Será que é uma notícia de última\n
+> hora?
+
+@ PlayersHouse_1F_Text_LatiEmergencyNewsFlash
+< We bring you this emergency\n
+< news flash!\p
+< In various HOENN locales, there have\n
+< been reports of a BZZT…colored\l
+< POKéMON in flight.\p
+< The identity of this POKéMON is\n
+< currently unknown.\p
+< We now return you to the regular\n
+< movie program.
+> Trazemos a você este plantão\n
+> de emergência!\p
+> Em várias regiões de HOENN, houve\n
+> relatos de um POKéMON de cor BZZT\l
+> em pleno voo.\p
+> A identidade desse POKéMON\n
+> ainda é desconhecida.\p
+> Voltamos agora à programação\n
+> normal do filme.
+
+@ PlayersHouse_1F_Text_WhatColorDidTheySay
+< MOM: {PLAYER}, did you catch that?\p
+< What color did the announcer say\n
+< that POKéMON was?
+> MÃE: {PLAYER}, você ouviu?\p
+> Que cor o apresentador disse\n
+> que era esse POKéMON?
+
+@ PlayersHouse_1F_Text_StillUnknownPokemon
+< MOM: Well, isn't that something!\n
+< There are still unknown POKéMON.
+> MÃE: Mas que coisa!\n
+> Ainda existem POKéMON desconhecidos.
+
+@ PlayersHouse_2F_Text_ClockIsStopped
+< The clock is stopped…\p
+< Better set it and start it!
+> O relógio está parado…\p
+> É melhor acertá-lo e fazê-lo funcionar!
+
+@ PlayersHouse_2F_Text_HowDoYouLikeYourRoom
+< MOM: {PLAYER}, how do you like your\n
+< new room?\p
+< Good! Everything's put away neatly!\p
+< They finished moving everything in\n
+< downstairs, too.\p
+< POKéMON movers are so convenient!\p
+< Oh, you should make sure that\n
+< everything's all there on your desk.
+> MÃE: {PLAYER}, gostou do seu\n
+> novo quarto?\p
+> Ótimo! Tudo está bem arrumado!\p
+> Eles terminaram de levar tudo lá\n
+> para baixo também.\p
+> Os carregadores POKéMON são tão\n
+> práticos!\p
+> Ah, confira se está tudo certo em\n
+> cima da sua mesa.
+
+@ PlayersHouse_2F_Text_Notebook
+< {PLAYER} flipped open the notebook.\p
+< ADVENTURE RULE NO. 1\n
+< Open the MENU with START.\p
+< ADVENTURE RULE NO. 2\n
+< Record your progress with SAVE.\p
+< The remaining pages are blank…
+> {PLAYER} abriu o caderno.\p
+> REGRA DE AVENTURA Nº 1\n
+> Abra o MENU com START.\p
+> REGRA DE AVENTURA Nº 2\n
+> Registre seu progresso com SALVAR.\p
+> As outras páginas estão em branco…
+
+@ Common_Text_LookCloserAtMap
+< {PLAYER} took a closer look at the\n
+< HOENN region map.
+> {PLAYER} olhou mais de perto o mapa\n
+> da região de HOENN.
+
+@ PlayersHouse_2F_Text_ItsAGameCube
+< It's a Nintendo GameCube.\p
+< A Game Boy Advance is connected to\n
+< serve as the Controller.
+> É um Nintendo GameCube.\p
+> Há um Game Boy Advance conectado\n
+> para servir de controle.
+
+# --- The rival's house ------------------------------------------------------
+@ RivalsHouse_1F_Text_OhYoureTheNewNeighbor
+% var STR_VAR_1=59
+< Oh, hello. And you are?\p
+< … … … … … … … … …\n
+< … … … … … … … … …\p
+< Oh, you're {PLAYER}{KUN}, our new next-door\n
+< neighbor! Hi!\p
+< We have a {STR_VAR_1} about the same\n
+< age as you.\p
+< Our {STR_VAR_1} was excited about making\n
+< a new friend.\p
+< Our {STR_VAR_1} is upstairs, I think.
+> Ah, olá. E você é?\p
+> … … … … … … … … …\n
+> … … … … … … … … …\p
+> Ah, você é {PLAYER}{KUN}, quem acaba de\n
+> se mudar para a casa ao lado! Olá!\p
+> Aliás, {STR_VAR_1} tem mais ou menos\n
+> a sua idade.\p
+> E {STR_VAR_1} adorou a ideia de\n
+> fazer um novo amigo.\p
+> Acho que {STR_VAR_1} está lá em cima.
+
+@ RivalsHouse_1F_Text_LikeChildLikeFather
+< Like child, like father.\p
+< My husband is as wild about POKéMON\n
+< as our child.\p
+< If he's not at his LAB, he's likely\n
+< scrabbling about in grassy places.
+> Tal pai, tal criança.\p
+> Meu marido é tão louco por POKéMON\n
+> quanto a nossa criança.\p
+> Se não está no LABORATÓRIO, deve estar\n
+> remexendo por aí no meio do mato.
+
+@ RivalsHouse_1F_Text_TooBusyToNoticeVisit
+< That {RIVAL}!\p
+< I guess our child is too busy with\n
+< POKéMON to notice that you came\l
+< to visit, {PLAYER}{KUN}.
+> Ora, {RIVAL}!\p
+> Acho que a nossa criança está tão\n
+> ocupada com POKéMON que nem notou que\l
+> você veio visitar, {PLAYER}{KUN}.
+
+@ RivalsHouse_1F_Text_WentOutToRoute103
+< Oh, {RIVAL} went out to ROUTE 103\n
+< just a little while ago.\p
+< Like father, like child.\n
+< {RIVAL} can't stay quietly at home.
+> Ah, {RIVAL} saiu para a ROTA 103\n
+> há pouco tempo.\p
+> Filho de peixe, peixinho é.\n
+> {RIVAL} não para quieto em casa.
+
+@ RivalsHouse_1F_Text_ShouldGoHomeEverySoOften
+< I think it's wonderful for people to\n
+< travel with POKéMON.\p
+< But you should go home every so often\n
+< to let your mother know you're okay.\p
+< She might not say it, but I'm sure she\n
+< worries about you, {PLAYER}{KUN}.
+> Acho maravilhoso que as pessoas\n
+> viajem com POKéMON.\p
+> Mas você deveria voltar para casa de\n
+> vez em quando para avisar a sua mãe\l
+> de que está tudo bem.\p
+> Ela pode não dizer, mas tenho certeza\n
+> de que se preocupa com você, {PLAYER}{KUN}.
+
+@ RivalsHouse_1F_Text_MayWhoAreYou
+< Huh?\n
+< Who… Who are you?\p
+< … … … … … … … …\n
+< … … … … … … … …\p
+< Oh, you're {PLAYER}{KUN}.\n
+< So your move was today.\p
+< Um… I'm MAY.\n
+< Glad to meet you!\p
+< I…\n
+< I have this dream of becoming friends\l
+< with POKéMON all over the world.\p
+< I… I heard about you, {PLAYER}{KUN}, from\n
+< my dad, PROF. BIRCH.\p
+< I was hoping that you would be nice,\n
+< {PLAYER}{KUN}, and that we could be friends.\p
+< Oh, this is silly, isn't it?\n
+< I… I've just met you, {PLAYER}{KUN}.\p
+< Eheheh…\p
+< Oh, no! I forgot!\p
+< I was supposed to go help Dad catch\n
+< some wild POKéMON!\p
+< {PLAYER}{KUN}, I'll catch you later!
+> Hã?\n
+> Quem… Quem é você?\p
+> … … … … … … … …\n
+> … … … … … … … …\p
+> Ah, você é {PLAYER}{KUN}.\n
+> Então a sua mudança foi hoje.\p
+> Hum… Eu sou a MAY.\n
+> Muito prazer!\p
+> Eu…\n
+> Eu tenho o sonho de ser amiga de\l
+> POKéMON do mundo inteiro.\p
+> Eu… Eu ouvi falar de você, {PLAYER}{KUN},\n
+> pelo meu pai, o PROF. BIRCH.\p
+> Eu torcia para que você fosse legal,\n
+> {PLAYER}{KUN}, e que a gente fosse amigos.\p
+> Ah, que bobagem, não é?\n
+> Eu… Acabei de conhecer você, {PLAYER}{KUN}.\p
+> Ehehehe…\p
+> Ah, não! Eu esqueci!\p
+> Era para eu ajudar o papai a capturar\n
+> alguns POKéMON selvagens!\p
+> {PLAYER}{KUN}, a gente se vê!
+
+@ RivalsHouse_1F_Text_BrendanWhoAreYou
+< Hey!\n
+< You…\p
+< Who are you?\p
+< Oh, you're {PLAYER}, aren't you?\n
+< Moved in next door, right?\p
+< I didn't know that you're a girl.\p
+< Dad, PROF. BIRCH, said that our new\n
+< next-door neighbor is a GYM LEADER's\l
+< kid, so I assumed you'd be a guy.\p
+< My name's BRENDAN.\n
+< So, hi, neighbor!\p
+< Huh? Hey, {PLAYER}, don't you have\n
+< a POKéMON?\p
+< Do you want me to go catch you one?\p
+< Aw, darn, I forgot…\p
+< I'm supposed to go help my dad catch\n
+< some wild POKéMON.\p
+< Some other time, okay?
+> Ei!\n
+> Você…\p
+> Quem é você?\p
+> Ah, você é {PLAYER}, não é?\n
+> Você se mudou para a casa ao lado, né?\p
+> Eu não sabia que você é uma menina.\p
+> O papai, o PROF. BIRCH, disse que o\n
+> nosso novo vizinho é da família de um\l
+> LÍDER DE GINÁSIO, então achei que\l
+> fosse um menino.\p
+> Meu nome é BRENDAN.\n
+> Então, olá, vizinha!\p
+> Hã? Ei, {PLAYER}, você não tem\n
+> um POKéMON?\p
+> Quer que eu vá capturar um para você?\p
+> Ah, droga, esqueci…\p
+> Eu devia ajudar o meu pai a capturar\n
+> alguns POKéMON selvagens.\p
+> Fica para outra hora, tá?
+
+@ RivalsHouse_1F_Text_DoYouHavePokemon
+< Hi, neighbor!\p
+< Do you already have your\n
+< own POKéMON?
+> Olá! Você aí, da casa ao lado!\p
+> Você já tem o seu próprio\n
+> POKéMON?
+
+@ RivalsHouse_2F_Text_MayWhoAreYou
+< Huh?\n
+< Who… Who are you?\p
+< … … … … … … … …\n
+< … … … … … … … …\p
+< Oh, you're {PLAYER}{KUN}.\n
+< So your move was today.\p
+< Um… I'm MAY.\n
+< Glad to meet you!\p
+< I…\n
+< I have this dream of becoming friends\l
+< with POKéMON all over the world.\p
+< I… I heard about you, {PLAYER}{KUN}, from\n
+< my dad, PROF. BIRCH.\p
+< I was hoping that you would be nice,\n
+< {PLAYER}{KUN}, and that we could be friends.\p
+< Oh, this is silly, isn't it?\n
+< I… I've just met you, {PLAYER}{KUN}.\p
+< Eheheh…\p
+< Oh, no! I forgot!\p
+< I was supposed to go help Dad catch\n
+< some wild POKéMON!\p
+< {PLAYER}{KUN}, I'll catch you later!
+> Hã?\n
+> Quem… Quem é você?\p
+> … … … … … … … …\n
+> … … … … … … … …\p
+> Ah, você é {PLAYER}{KUN}.\n
+> Então a sua mudança foi hoje.\p
+> Hum… Eu sou a MAY.\n
+> Muito prazer!\p
+> Eu…\n
+> Eu tenho o sonho de ser amiga de\l
+> POKéMON do mundo inteiro.\p
+> Eu… Eu ouvi falar de você, {PLAYER}{KUN},\n
+> pelo meu pai, o PROF. BIRCH.\p
+> Eu torcia para que você fosse legal,\n
+> {PLAYER}{KUN}, e que a gente fosse amigos.\p
+> Ah, que bobagem, não é?\n
+> Eu… Acabei de conhecer você, {PLAYER}{KUN}.\p
+> Ehehehe…\p
+> Ah, não! Eu esqueci!\p
+> Era para eu ajudar o papai a capturar\n
+> alguns POKéMON selvagens!\p
+> {PLAYER}{KUN}, a gente se vê!
+
+@ RivalsHouse_2F_Text_MayGettingReady
+< POKéMON fully restored!\n
+< Items ready, and…
+> POKéMON totalmente recuperados!\n
+> Itens prontos, e…
+
+@ RivalsHouse_2F_Text_BrendanWhoAreYou
+< Hey!\n
+< You…\p
+< Who are you?\p
+< Oh, you're {PLAYER}, aren't you?\n
+< Moved in next door, right?\p
+< I didn't know that you're a girl.\p
+< Dad, PROF. BIRCH, said that our new\n
+< next-door neighbor is a GYM LEADER's\l
+< kid, so I assumed you'd be a guy.\p
+< My name's BRENDAN.\n
+< So, hi, neighbor!\p
+< Huh? Hey, {PLAYER}, don't you have\n
+< a POKéMON?\p
+< Do you want me to go catch you one?\p
+< Aw, darn, I forgot…\p
+< I'm supposed to go help my dad catch\n
+< some wild POKéMON.\p
+< Some other time, okay?
+> Ei!\n
+> Você…\p
+> Quem é você?\p
+> Ah, você é {PLAYER}, não é?\n
+> Você se mudou para a casa ao lado, né?\p
+> Eu não sabia que você é uma menina.\p
+> O papai, o PROF. BIRCH, disse que o\n
+> nosso novo vizinho é da família de um\l
+> LÍDER DE GINÁSIO, então achei que\l
+> fosse um menino.\p
+> Meu nome é BRENDAN.\n
+> Então, olá, vizinha!\p
+> Hã? Ei, {PLAYER}, você não tem\n
+> um POKéMON?\p
+> Quer que eu vá capturar um para você?\p
+> Ah, droga, esqueci…\p
+> Eu devia ajudar o meu pai a capturar\n
+> alguns POKéMON selvagens.\p
+> Fica para outra hora, tá?
+
+@ RivalsHouse_2F_Text_BrendanGettingReady
+< POKéMON fully restored…\n
+< Items all packed, and…
+> POKéMON totalmente recuperados…\n
+> Itens todos guardados, e…
+
+@ RivalsHouse_2F_Text_ItsRivalsPokeBall
+< It's {RIVAL}'s POKé BALL!\p
+< Better leave it right where it is.
+> É a POKé BOLA de {RIVAL}!\p
+> É melhor deixá-la onde está.
+
+@ RivalsHouse_2F_Text_MayJustCheckingMyPokedex
+< MAY: {PLAYER}{KUN}!\p
+< I was just checking my POKéDEX.\p
+< There's still a lot of POKéMON that\n
+< I've seen but haven't caught.\p
+< And there are many others that\n
+< I think will evolve.\p
+< I wonder where I should go catch\n
+< some POKéMON next?
+> MAY: {PLAYER}{KUN}!\p
+> Eu estava só dando uma olhada na\n
+> minha POKéDEX.\p
+> Ainda há muitos POKéMON que eu vi,\n
+> mas não capturei.\p
+> E há muitos outros que acho que\n
+> vão evoluir.\p
+> Onde será que devo ir capturar\n
+> POKéMON agora?
+
+@ RivalsHouse_2F_Text_MayWhereShouldIGoNext
+< MAY: I wonder where I should go catch\n
+< some POKéMON next?\p
+< Wouldn't it be funny if we ran into each\n
+< other, {PLAYER}{KUN}?
+> MAY: Onde será que devo ir capturar\n
+> POKéMON agora?\p
+> Não seria engraçado se a gente se\n
+> encontrasse por aí, {PLAYER}{KUN}?
+
+@ RivalsHouse_2F_Text_BrendanJustCheckingMyPokedex
+< BRENDAN: Hey, it's {PLAYER}.\p
+< I was just checking out my POKéDEX.\p
+< There are still many POKéMON that\n
+< I need to catch, I know, but this\l
+< is looking pretty good.\p
+< Checking this POKéDEX out gives me\n
+< the urge to hit the road again.
+> BRENDAN: Ei, é o {PLAYER}.\p
+> Eu estava só dando uma olhada na\n
+> minha POKéDEX.\p
+> Ainda há muitos POKéMON que preciso\n
+> capturar, eu sei, mas até que\l
+> está indo bem.\p
+> Ver esta POKéDEX me dá vontade de\n
+> cair na estrada de novo.
+
+@ RivalsHouse_2F_Text_BrendanWhereShouldIGoNext
+< BRENDAN: I'm having a hard time deciding\n
+< where I should catch POKéMON next.\p
+< Hey, {PLAYER}, if I see you while I'm out\n
+< catching POKéMON, I can pitch you a\l
+< battle if you'd like.
+> BRENDAN: Estou com dificuldade de\n
+> decidir onde capturar POKéMON agora.\p
+> Ei, {PLAYER}, se eu encontrar você\n
+> enquanto estiver capturando POKéMON,\l
+> posso lhe propor uma batalha, se quiser.

@@ -1,0 +1,102 @@
+# The order a player meets the text in (docs/TRANSLATION.md, "Waves").
+# A rule is `<wave> file|key <glob>`; the first rule that matches a string
+# decides its wave. Everything no rule names is in the last wave.
+# `keep <wave> ...` names text that stays as pret has it (species names),
+# `skip <wave> ...` text that is not for the game's reader. Japanese text and
+# strings with no letter in them are skipped without a rule.
+
+wave 1 Intro, menus, battle UI
+wave 2 Littleroot to Rustboro scripts
+wave 3 Items, moves, abilities, Pokedex, trainers
+wave 4 Everything else
+
+# --- Wave 1 ------------------------------------------------------------------
+# Text that stays as pret has it: letters of the naming screen's keyboard,
+# cursors, the rival's and the player's default names.
+keep 1 key gText_NamingScreenKeyboard_*
+keep 1 key gText_SelectorArrow*
+keep 1 key gText_ExpandedPlaceholder_*
+keep 1 key gText_DefaultName*
+1 file data/text/birch_speech.inc
+1 file data/text/save.inc
+1 file data/text/pkmn_center_nurse.inc
+1 file data/text/mart_clerk.inc
+1 file data/text/obtain_item.inc
+1 file data/text/pc.inc
+1 file data/text/pc_transfer.inc
+1 file data/text/surf.inc
+1 file src/strings.c
+1 file src/battle_message.c
+1 file src/battle_main.c
+1 file src/map_name_popup.c
+1 file src/naming_screen.c
+1 file src/pokedex.c
+1 file src/pokemon_summary_screen.c
+1 file src/trainer_card.c
+1 file src/menu_specialized.c
+1 file src/pokemon_storage_system.c
+1 file src/new_game.c
+
+# --- Wave 3 (before the story rules: a key may match both) ---------------------
+keep 3 file src/data/text/species_names.h
+keep 3 file src/data/trainers.h
+3 file src/data/items.h
+3 file src/data/text/item_descriptions.h
+3 file src/data/text/move_names.h
+3 file src/data/text/move_descriptions.h
+3 file src/data/text/abilities.h
+3 file src/data/text/nature_names.h
+3 file src/data/text/ribbon_descriptions.h
+3 file src/data/text/gift_ribbon_descriptions.h
+3 file src/data/text/trainer_class_names.h
+3 file src/data/pokemon/*
+3 file src/berry.c
+3 file data/text/berries.inc
+
+# --- Wave 2: the story's maps, by label prefix -------------------------------
+2 key InsideOfTruck_*
+2 key LittlerootTown*
+2 key OldaleTown*
+2 key Route101_*
+2 key Route102_*
+2 key Route103_*
+2 key Route104*
+2 key PetalburgCity*
+2 key PetalburgWoods_*
+2 key RustboroCity*
+2 key Route116*
+2 key RusturfTunnel_*
+2 key MAPSEC_*
+2 file data/maps/InsideOfTruck/*
+2 file data/maps/LittlerootTown*/*
+2 file data/maps/OldaleTown*/*
+2 file data/maps/Route101/*
+2 file data/maps/Route102/*
+2 file data/maps/Route103/*
+2 file data/maps/Route104*/*
+2 file data/maps/PetalburgCity*/*
+2 file data/maps/PetalburgWoods/*
+2 file data/maps/RustboroCity*/*
+2 file data/maps/Route116*/*
+2 file data/maps/RusturfTunnel/*
+2 file data/scripts/field_move_scripts.inc
+2 file data/scripts/berry_tree.inc
+2 file data/scripts/repel.inc
+2 file data/event_scripts.s
+2 file src/data/region_map/*
+
+# --- The playable slice (docs/TRANSLATION.md, "First playable slice") ---------
+slice file data/maps/InsideOfTruck/scripts.inc
+slice file data/maps/LittlerootTown/scripts.inc
+slice file data/maps/LittlerootTown_BrendansHouse_1F/scripts.inc
+slice file data/maps/LittlerootTown_BrendansHouse_2F/scripts.inc
+slice file data/maps/LittlerootTown_MaysHouse_1F/scripts.inc
+slice file data/maps/LittlerootTown_MaysHouse_2F/scripts.inc
+slice file data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc
+slice file data/maps/Route101/scripts.inc
+slice file data/maps/OldaleTown/scripts.inc
+slice file data/text/birch_speech.inc
+# Strings a catalog file below names as a record are in the slice too (an
+# untranslated record there is a gap the fit checker reports).
+slice catalog w1-ui.tr
+slice catalog w1-battle.tr

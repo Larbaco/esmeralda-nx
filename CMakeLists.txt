@@ -26,16 +26,25 @@ endforeach()
 # ---------------------------------------------------------------------------
 set(PRET_DIR "${CMAKE_BINARY_DIR}/pret" CACHE PATH "Patched pret build copy")
 option(PRET_APPLY_PATCHES "Create PRET_DIR from the submodule and patches/" ON)
+# The game's language: `en` is pret's text; any other value names a catalog in
+# translations/<lang>/ that the build writes into its copy of pret
+# (docs/TRANSLATION.md). Use a build directory of its own for each language.
+set(ESMERALDA_LANG "en" CACHE STRING "Game language: en, or a catalog under translations/ (pt-BR)")
 
 if(PRET_APPLY_PATCHES)
   execute_process(
-    COMMAND "${CMAKE_SOURCE_DIR}/tools/apply_patches.sh" "${PRET_DIR}"
+    COMMAND "${CMAKE_SOURCE_DIR}/tools/apply_patches.sh" --lang "${ESMERALDA_LANG}" "${PRET_DIR}"
     RESULT_VARIABLE apply_result)
   if(NOT apply_result EQUAL 0)
     message(FATAL_ERROR "tools/apply_patches.sh failed")
   endif()
   file(GLOB patch_files CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/patches/*")
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${patch_files})
+  if(NOT ESMERALDA_LANG STREQUAL "en")
+    file(GLOB catalog_files CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/translations/${ESMERALDA_LANG}/*"
+      "${CMAKE_SOURCE_DIR}/tools/translation/*.py")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${catalog_files})
+  endif()
 endif()
 
 if(NOT EXISTS "${PRET_DIR}/Makefile")

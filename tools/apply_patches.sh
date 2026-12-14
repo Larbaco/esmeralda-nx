@@ -3,6 +3,9 @@
 # Adapted from the owner's dw3-switch (MIT), tools/apply_patches.sh.
 # Usage:
 #   tools/apply_patches.sh [DEST]          # copy + apply (DEST default build/pret)
+#   tools/apply_patches.sh --lang pt-BR [DEST]
+#                                          # ... then write translations/pt-BR/ into
+#                                          # the copy (docs/TRANSLATION.md)
 #   tools/apply_patches.sh --check         # verify pin, clean tree, patches apply
 #   tools/apply_patches.sh --force [DEST]  # copy + apply even when nothing changed
 #
@@ -20,9 +23,10 @@ PIN_FILE="${ROOT}/patches/PRET_PIN"
 PATCH_DIR="${ROOT}/patches"
 MODE="apply"
 FORCE=0
+LANG_CODE="en"
 
 usage() {
-  echo "Usage: $0 [--check] [--force] [DEST]" >&2
+  echo "Usage: $0 [--check] [--force] [--lang LANG] [DEST]" >&2
   exit 2
 }
 
@@ -30,6 +34,7 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --check) MODE="check" ;;
     --force) FORCE=1 ;;
+    --lang) shift; LANG_CODE="${1:?--lang needs a language}" ;;
     -h|--help) usage ;;
     -*) usage ;;
     *) DST="$(realpath -m "$1")" ;;
@@ -153,6 +158,10 @@ inputs_hash() {
       basename "$p"
       cat "$p"
     done
+    if [[ "$LANG_CODE" != en ]]; then
+      echo "lang=$LANG_CODE"
+      cat "${ROOT}/translations/${LANG_CODE}"/*.tr "${ROOT}"/tools/translation/*.py
+    fi
   } | sha256sum | awk '{print $1}'
 }
 
@@ -162,6 +171,11 @@ apply_incremental() {
   local stage="${DST}.new"
   copy_src_to "$stage"
   apply_patches_to "$stage" 0
+  if [[ "$LANG_CODE" != en ]]; then
+    [[ -d "${ROOT}/translations/${LANG_CODE}" ]] || die "no catalog translations/${LANG_CODE}"
+    python3 -I "${ROOT}/tools/translation/apply.py" "$stage" "${ROOT}/translations/${LANG_CODE}" \
+      || die "translation failed: ${LANG_CODE}"
+  fi
   if [[ -d "$DST" ]] && command -v rsync >/dev/null 2>&1; then
     # No -t: a file whose content changed gets mtime=now, so ninja rebuilds it;
     # identical files keep their old mtime. pret writes its generated files

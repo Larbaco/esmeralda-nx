@@ -1,0 +1,135 @@
+# The playable slice, for the language builds (docs/TRANSLATION.md): the route
+# of tests/route/first-gym.replay from the title to the arrival in OLDALE TOWN,
+# with a screenshot of each screen the slice translates: the title and main
+# menu, PROF. BIRCH's speech, the naming screen, the truck, MOM's lines, the
+# clock, the start menu, the option menu, ROUTE 101, the first battle and its
+# menus, and OLDALE TOWN. It waits on game state only, so it plays the same in
+# any language; a screenshot is taken when the text has finished printing.
+# Run: tests/translation/slice.sh BUILD_DIR OUT_DIR
+
+goto start
+
+label start
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+screenshot s01-title
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+wait 20
+screenshot s02-main-menu
+press A until task:main_menu.c:Task_NewGameBirchSpeech_WaitToShowBirch max 600
+wait 700
+screenshot s03-birch-welcome
+press A until task:main_menu.c:Task_NewGameBirchSpeech_MainSpeech max 3000
+wait 700
+screenshot s04-birch-speech
+press A
+wait 300
+press A
+wait 300
+press A
+wait 300
+press A
+wait 300
+press A
+wait 300
+press A
+wait 300
+press A
+wait 300
+press A
+wait 300
+press A
+wait 300
+screenshot s04b-birch-speech-last-page
+press A until task:main_menu.c:Task_NewGameBirchSpeech_ChooseGender max 9000
+wait 20
+screenshot s05-boy-or-girl
+press A until cb2=CB2_NamingScreen max 3000
+wait 40
+screenshot s06-naming-screen
+press A until map=MAP_INSIDE_OF_TRUCK max 20000
+wait-until field max 1200
+screenshot s07-truck
+walk-to 3 2
+hold RIGHT until map=MAP_LITTLEROOT_TOWN max 3000
+wait 520
+screenshot s08-mom-arrival
+auto until map=MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F & field max 3000
+walk-to 8 2
+expect map=MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F
+walk-to 5 2
+face UP
+press A until task:wallclock.c:Task_SetClock_HandleInput max 600
+wait 20
+screenshot s09-clock
+press A until task:wallclock.c:Task_SetClock_HandleConfirmInput max 600
+press UP
+press A until !task:wallclock.c:Task_SetClock_HandleConfirmInput max 600
+auto until flag:FLAG_SET_WALL_CLOCK & field max 3000
+walk-to 7 1
+auto until var:VAR_LITTLEROOT_INTRO_STATE=7 & field max 6000
+walk-to 8 8
+hold DOWN until map=MAP_LITTLEROOT_TOWN & field max 600
+screenshot s10-littleroot
+# The start menu and the option menu.
+press START until task:start_menu.c:Task_ShowStartMenu max 300
+wait 30
+screenshot s11-start-menu
+press DOWN 3
+press A
+wait 120
+screenshot s11b-option-menu
+press B until field max 600
+wait 30
+walk-to 14 8
+auto until map=MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F & field max 3000
+walk-to 2 2
+expect map=MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F
+walk-to 5 5
+face UP
+press A until locked max 300
+auto until var:VAR_LITTLEROOT_RIVAL_STATE=3 & field max 6000
+expect var:VAR_LITTLEROOT_TOWN_STATE=1
+walk-to 1 1
+walk-to 1 8
+hold DOWN until map=MAP_LITTLEROOT_TOWN & field max 600
+walk-to 11 1
+walk-to 11 0
+hold UP until map=MAP_ROUTE101 max 600
+auto until var:VAR_ROUTE101_STATE=2 & field max 3000
+screenshot s12-route101
+walk-to 8 14
+face LEFT
+press A until task:starter_choose.c:Task_HandleStarterChooseInput max 1200
+wait 40
+screenshot s13-starter-bag
+press RIGHT
+press A until task:starter_choose.c:Task_HandleConfirmStarterInput max 300
+wait 40
+screenshot s14-starter-confirm
+press A until in_battle max 600
+auto until choosing max 3000
+wait 30
+screenshot s15-first-battle
+press A
+wait 40
+screenshot s16-battle-moves
+press B
+battle-auto
+expect species:0=SPECIES_MUDKIP
+expect var:VAR_BIRCH_LAB_STATE=2
+screenshot s17-lab
+press B until task:script_menu.c:Task_HandleYesNoInput max 3000
+wait 20
+screenshot s18-nickname-yes-no
+press B until !task:script_menu.c:Task_HandleYesNoInput max 300
+press B until task:script_menu.c:Task_HandleYesNoInput max 3000
+press A until var:VAR_BIRCH_LAB_STATE=3 max 600
+auto until field max 3000
+walk-to 6 12
+hold DOWN until map=MAP_LITTLEROOT_TOWN & field max 600
+walk-to 11 0
+hold UP until map=MAP_ROUTE101 & field max 600
+walk-to 10 0
+hold UP until map=MAP_OLDALE_TOWN & field max 600
+wait 120
+screenshot s19-oldale

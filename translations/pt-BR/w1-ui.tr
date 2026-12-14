@@ -1,0 +1,605 @@
+# Wave 1, the playable slice: the title and main menu, PROF. BIRCH's speech,
+# the naming screen, the start menu, the option menu, saving, the POKéMON
+# CENTER and MART lines, and finding items.
+# Names of things stay in capitals, as pret writes them.
+
+# --- Main menu ----------------------------------------------------------------
+@ gText_MainMenuNewGame
+< NEW GAME
+> NOVO JOGO
+
+@ gText_MainMenuContinue
+< CONTINUE
+> CONTINUAR
+
+@ gText_MainMenuOption
+< OPTION
+> OPÇÕES
+
+@ gText_MainMenuMysteryGift
+< MYSTERY GIFT
+> PRESENTE MISTERIOSO
+
+@ gText_MainMenuMysteryGift2
+< MYSTERY GIFT
+> PRESENTE MISTERIOSO
+
+@ gText_MainMenuMysteryEvents
+< MYSTERY EVENTS
+> EVENTOS MISTERIOSOS
+
+@ gText_WirelessNotConnected
+< The Wireless Adapter is not\n
+< connected.
+> O Adaptador Sem Fio não está\n
+> conectado.
+
+@ gText_MysteryGiftCantUse
+< MYSTERY GIFT can't be used while\n
+< the Wireless Adapter is attached.
+> PRESENTE MISTERIOSO não funciona\n
+> com o Adaptador Sem Fio ligado.
+
+@ gText_MysteryEventsCantUse
+< MYSTERY EVENTS can't be used while\n
+< the Wireless Adapter is attached.
+> EVENTOS MISTERIOSOS não funciona\n
+> com o Adaptador Sem Fio ligado.
+
+@ gText_SaveFileCorrupted
+< The save file is corrupted. The\n
+< previous save file will be loaded.
+> O arquivo de jogo está corrompido.\n
+> O arquivo anterior será carregado.
+
+@ gText_SaveFileErased
+< The save file has been erased\n
+< due to corruption or damage.
+> O arquivo de jogo foi apagado\n
+> por corrupção ou dano.
+
+@ gText_BatteryRunDry
+< The internal battery has run dry.\n
+< The game can be played.\p
+< However, clock-based events will\n
+< no longer occur.
+> A bateria interna acabou.\n
+> O jogo ainda pode ser jogado.\p
+> Porém, eventos baseados no relógio\n
+> não ocorrerão mais.
+
+@ gText_ContinueMenuPlayer
+< PLAYER
+> JOGADOR
+
+@ gText_ContinueMenuTime
+< TIME
+> TEMPO
+
+@ gText_ContinueMenuPokedex
+< POKéDEX
+> POKéDEX
+
+@ gText_ContinueMenuBadges
+< BADGES
+> INSÍGNIAS
+
+# --- PROF. BIRCH's speech -----------------------------------------------------
+@ gText_Birch_Welcome
+< Hi! Sorry to keep you waiting!\p
+< Welcome to the world of POKéMON!\p
+< My name is BIRCH.\p
+< But everyone calls me the POKéMON\n
+< PROFESSOR.\p
+> Olá! Desculpe a demora!\p
+> Boas-vindas ao mundo dos POKéMON!\p
+> Meu nome é BIRCH.\p
+> Mas todos me chamam de PROFESSOR\n
+> POKéMON.\p
+
+@ gText_Birch_Pokemon
+< This is what we call a “POKéMON.”\p
+< \n
+> Isto é o que chamamos de “POKéMON”.\p\n
+
+@ gText_ThisIsAPokemon
+< This is what we call a “POKéMON.”{PAUSE 96}\p
+> Isto é o que chamamos de “POKéMON”.{PAUSE 96}\p
+
+@ gText_Birch_MainSpeech
+< This world is widely inhabited by\n
+< creatures known as POKéMON.\p
+< We humans live alongside POKéMON,\n
+< at times as friendly playmates, and\l
+< at times as cooperative workmates.\p
+< And sometimes, we band together\n
+< and battle others like us.\p
+< But despite our closeness, we don't\n
+< know everything about POKéMON.\p
+< In fact, there are many, many\n
+< secrets surrounding POKéMON.\p
+< To unravel POKéMON mysteries,\n
+< I've been undertaking research.\l
+< That's what I do.\p
+> Este mundo é habitado em larga escala\n
+> por criaturas conhecidas como POKéMON.\p
+> Nós, humanos, vivemos ao lado dos\n
+> POKéMON, às vezes como amigos de\l
+> brincadeira, às vezes como parceiros\l
+> de trabalho.\p
+> E, às vezes, nos unimos para\n
+> batalhar contra outros como nós.\p
+> Mas, apesar da nossa proximidade, não\n
+> sabemos tudo sobre os POKéMON.\p
+> Na verdade, existem muitos, muitos\n
+> segredos envolvendo os POKéMON.\p
+> Para desvendar os mistérios dos\n
+> POKéMON, realizo investigações.\l
+> É isso que eu faço.\p
+
+@ gText_Birch_AndYouAre
+< And you are?
+> E você, quem é?
+
+@ gText_Birch_BoyOrGirl
+< Are you a boy?\n
+< Or are you a girl?
+> Você é menino?\n
+> Ou você é menina?
+
+@ gText_Birch_WhatsYourName
+< All right.\n
+< What's your name?
+> Certo.\n
+> Qual é o seu nome?
+
+@ gText_Birch_SoItsPlayer
+< So it's {PLAYER}{KUN}?
+> Então é {PLAYER}{KUN}?
+
+@ gText_Birch_YourePlayer
+< Ah, okay!\p
+< You're {PLAYER}{KUN} who's moving to my\n
+< hometown of LITTLEROOT.\l
+< I get it now!\p
+> Ah, certo!\p
+> Você é {PLAYER}{KUN}, que está se mudando\n
+> para a minha cidade natal, LITTLEROOT.\l
+> Agora entendi!\p
+
+@ gText_Birch_AreYouReady
+< All right, are you ready?\p
+< Your very own adventure is about\n
+< to unfold.\p
+< Take courage, and leap into the\n
+< world of POKéMON where dreams,\l
+< adventure, and friendships await!\p
+< Well, I'll be expecting you later.\n
+< Come see me in my POKéMON LAB.\p
+> Muito bem, vamos lá?\p
+> A sua própria aventura está prestes\n
+> a começar.\p
+> Tenha coragem e salte para o mundo\n
+> dos POKéMON, onde sonhos, aventura\l
+> e amizades aguardam você!\p
+> Bem, eu espero você mais tarde.\n
+> Venha me ver no LABORATÓRIO POKéMON.\p
+
+@ gText_BirchBoy
+< BOY
+> MENINO
+
+@ gText_BirchGirl
+< GIRL
+> MENINA
+
+# --- Yes, no, cancel -----------------------------------------------------------
+@ gText_Yes
+< YES
+> SIM
+
+@ gText_No
+< NO
+> NÃO
+
+@ gText_Cancel
+< CANCEL
+> CANCELAR
+
+@ gText_Exit
+< EXIT
+> SAIR
+
+# --- Naming screen -------------------------------------------------------------
+@ gText_YourName
+< YOUR NAME?
+> SEU NOME?
+
+@ gText_BoxName
+< BOX NAME?
+> NOME DA CAIXA?
+
+@ gText_PkmnsNickname
+< {STR_VAR_1}'s nickname?
+> Apelido de {STR_VAR_1}?
+
+@ gText_TellHimTheWords
+< Tell him the words.
+> Diga a ele as palavras.
+
+@ gText_MoveOkBack
+< {DPAD_NONE}MOVE  {A_BUTTON}OK  {B_BUTTON}BACK
+> {DPAD_NONE}MOVER  {A_BUTTON}OK  {B_BUTTON}VOLTAR
+
+# --- Start menu and saving -------------------------------------------------------
+@ gText_MenuPokedex
+< POKéDEX
+> POKéDEX
+
+@ gText_MenuPokemon
+< POKéMON
+> POKéMON
+
+@ gText_MenuBag
+< BAG
+> MOCHILA
+
+@ gText_MenuPokenav
+< POKéNAV
+> POKéNAV
+
+@ gText_MenuSave
+< SAVE
+> SALVAR
+
+@ gText_MenuOption
+< OPTION
+> OPÇÕES
+
+@ gText_MenuExit
+< EXIT
+> SAIR
+
+@ gText_MenuRetire
+< RETIRE
+> DESISTIR
+
+@ gText_MenuRest
+< REST
+> REPOUSO
+
+@ gText_SavingPlayer
+< PLAYER
+> JOGADOR
+
+@ gText_SavingBadges
+< BADGES
+> INSÍGNIAS
+
+@ gText_SavingPokedex
+< POKéDEX
+> POKéDEX
+
+@ gText_SavingTime
+< TIME
+> TEMPO
+
+@ gText_ConfirmSave
+< Would you like to save the game?
+> Deseja salvar o jogo?
+
+@ gText_AlreadySavedFile
+< There is already a saved file.\n
+< Is it okay to overwrite it?
+> Já existe um jogo salvo.\n
+> Deseja substituí-lo?
+
+@ gText_SavingDontTurnOff
+< SAVING…\n
+< DON'T TURN OFF THE POWER.
+> SALVANDO…\n
+> NÃO DESLIGUE O APARELHO.
+
+@ gText_SavingDontTurnOffPower
+< SAVING…\n
+< DON'T TURN OFF THE POWER.
+> SALVANDO…\n
+> NÃO DESLIGUE O APARELHO.
+
+@ gText_PlayerSavedGame
+< {PLAYER} saved the game.
+> {PLAYER} salvou o jogo.
+
+@ gText_DifferentSaveFile
+< WARNING!\p
+< There is a different game file that\n
+< is already saved.\p
+< If you save now, the other file's\n
+< adventure, including items and\l
+< POKéMON, will be entirely lost.\p
+< Are you sure you want to save now\n
+< and overwrite the other save file?
+> ATENÇÃO!\p
+> Já existe um arquivo de jogo\n
+> diferente salvo.\p
+> Se você salvar agora, a aventura do\n
+> outro arquivo, incluindo itens e\l
+> POKéMON, será totalmente perdida.\p
+> Tem certeza de que deseja salvar\n
+> agora e substituir o outro arquivo?
+
+@ gText_SaveError
+< Save error.\p
+< Please exchange the\n
+< backup memory.
+> Erro ao salvar.\p
+> Troque a memória de\n
+> backup.
+
+# --- The option menu --------------------------------------------------------------
+@ gText_Option
+< OPTION
+> OPÇÕES
+
+@ gText_TextSpeed
+< TEXT SPEED
+> VEL. DO TEXTO
+
+@ gText_BattleScene
+< BATTLE SCENE
+> ANIM. BATALHA
+
+@ gText_BattleStyle
+< BATTLE STYLE
+> ESTILO BATALHA
+
+@ gText_Sound
+< SOUND
+> SOM
+
+@ gText_Frame
+< FRAME
+> MOLDURA
+
+@ gText_OptionMenuCancel
+< CANCEL
+> CANCELAR
+
+@ gText_ButtonMode
+< BUTTON MODE
+> MODO BOTÕES
+
+@ gText_TextSpeedSlow
+< {COLOR GREEN}{SHADOW LIGHT_GREEN}SLOW
+> {COLOR GREEN}{SHADOW LIGHT_GREEN}LENTO
+
+@ gText_TextSpeedMid
+< {COLOR GREEN}{SHADOW LIGHT_GREEN}MID
+> {COLOR GREEN}{SHADOW LIGHT_GREEN}MÉD.
+
+@ gText_TextSpeedFast
+< {COLOR GREEN}{SHADOW LIGHT_GREEN}FAST
+> {COLOR GREEN}{SHADOW LIGHT_GREEN}RÁP.
+
+@ gText_BattleSceneOn
+< {COLOR GREEN}{SHADOW LIGHT_GREEN}ON
+> {COLOR GREEN}{SHADOW LIGHT_GREEN}SIM
+
+@ gText_BattleSceneOff
+< {COLOR GREEN}{SHADOW LIGHT_GREEN}OFF
+> {COLOR GREEN}{SHADOW LIGHT_GREEN}NÃO
+
+@ gText_BattleStyleShift
+< {COLOR GREEN}{SHADOW LIGHT_GREEN}SHIFT
+> {COLOR GREEN}{SHADOW LIGHT_GREEN}TROCA
+
+@ gText_BattleStyleSet
+< {COLOR GREEN}{SHADOW LIGHT_GREEN}SET
+> {COLOR GREEN}{SHADOW LIGHT_GREEN}FIXO
+
+@ gText_SoundMono
+< {COLOR GREEN}{SHADOW LIGHT_GREEN}MONO
+> {COLOR GREEN}{SHADOW LIGHT_GREEN}MONO
+
+@ gText_SoundStereo
+< {COLOR GREEN}{SHADOW LIGHT_GREEN}STEREO
+> {COLOR GREEN}{SHADOW LIGHT_GREEN}ESTÉREO
+
+@ gText_FrameType
+< {COLOR GREEN}{SHADOW LIGHT_GREEN}TYPE
+> {COLOR GREEN}{SHADOW LIGHT_GREEN}TIPO
+
+@ gText_ButtonTypeNormal
+< {COLOR GREEN}{SHADOW LIGHT_GREEN}NORMAL
+> {COLOR GREEN}{SHADOW LIGHT_GREEN}NORMAL
+
+@ gText_ButtonTypeLR
+< {COLOR GREEN}{SHADOW LIGHT_GREEN}LR
+> {COLOR GREEN}{SHADOW LIGHT_GREEN}LR
+
+@ gText_ButtonTypeLEqualsA
+< {COLOR GREEN}{SHADOW LIGHT_GREEN}L=A
+> {COLOR GREEN}{SHADOW LIGHT_GREEN}L=A
+
+# --- Finding and getting items ------------------------------------------------------
+@ gText_ObtainedTheItem
+< Obtained the {STR_VAR_2}!
+> Você obteve {STR_VAR_2}!
+
+@ gText_TheBagIsFull
+< The BAG is full…
+> A MOCHILA está cheia…
+
+@ gText_PutItemInPocket
+< {PLAYER} put away the {STR_VAR_2}\n
+< in the {STR_VAR_3} POCKET.
+> {PLAYER} guardou {STR_VAR_2}\n
+> no bolso {STR_VAR_3}.
+
+@ gText_PlayerFoundOneItem
+< {PLAYER} found one {STR_VAR_2}!
+> {PLAYER} encontrou {STR_VAR_2}!
+
+@ gText_TooBadBagIsFull
+< Too bad!\n
+< The BAG is full…
+> Que pena!\n
+> A MOCHILA está cheia…
+
+@ gText_PlayerPutItemInBag
+< {PLAYER} put away the {STR_VAR_2}\n
+< in the BAG.
+> {PLAYER} guardou {STR_VAR_2}\n
+> na MOCHILA.
+
+@ gText_ObtainedTheDecor
+< Obtained the {STR_VAR_2}!
+> Você obteve {STR_VAR_2}!
+
+@ gText_NoRoomLeftForAnother
+< Too bad! There's no room left for\n
+< another {STR_VAR_2}…
+> Que pena! Não há mais espaço\n
+> para {STR_VAR_2}…
+
+@ gText_TheDecorWasTransferredToThePC
+< The {STR_VAR_2} was transferred\n
+< to the PC.
+> Enviamos {STR_VAR_2}\n
+> para o PC.
+
+# --- POKéMON CENTER and MART ----------------------------------------------------------
+@ gText_WouldYouLikeToRestYourPkmn
+< Hello, and welcome to\n
+< the POKéMON CENTER.\p
+< We restore your tired POKéMON\n
+< to full health.\p
+< Would you like to rest your POKéMON?
+> Olá, boas-vindas ao\n
+> CENTRO POKéMON.\p
+> Recuperamos totalmente a saúde dos\n
+> seus POKéMON cansados.\p
+> Deseja descansar os seus POKéMON?
+
+@ gText_IllTakeYourPkmn
+< Okay, I'll take your POKéMON\n
+< for a few seconds.
+> Certo, vou pegar os seus POKéMON\n
+> por alguns segundos.
+
+@ gText_RestoredPkmnToFullHealth
+< Thank you for waiting.\p
+< We've restored your POKéMON\n
+< to full health.
+> Obrigada por esperar.\p
+> Recuperamos totalmente a saúde dos\n
+> seus POKéMON.
+
+@ gText_WeHopeToSeeYouAgain
+< We hope to see you again!
+> Esperamos ver você de novo!
+
+@ gText_WelcomeCutShort
+< Hello, and welcome to\n
+< the POKéMON CENTER.\p
+< We restore your tired POKéMON\n
+< to full health.\p
+< Would you like to…
+> Olá, boas-vindas ao\n
+> CENTRO POKéMON.\p
+> Recuperamos totalmente a saúde dos\n
+> seus POKéMON cansados.\p
+> Deseja…
+
+@ gText_NoticesGoldCard
+< Th-that card…\n
+< Could it be… The GOLD CARD?!\p
+< Oh, the gold color is brilliant!\n
+< The four stars seem to sparkle!\p
+< I've seen several TRAINERS with\n
+< a SILVER CARD before, but, {PLAYER},\l
+< you're the first TRAINER I've ever\l
+< seen with a GOLD CARD!\p
+< Okay, {PLAYER}, please allow me\n
+< the honor of resting your POKéMON!
+> E-esse cartão…\n
+> Será possível… O CARTÃO DOURADO?!\p
+> Ah, a cor dourada é brilhante!\n
+> As quatro estrelas parecem cintilar!\p
+> Já vi vários TREINADORES com um\n
+> CARTÃO PRATA, mas nunca vi ninguém\l
+> com um CARTÃO DOURADO até agora,\l
+> {PLAYER}!\p
+> Muito bem, {PLAYER}, permita-me a honra\n
+> de descansar os seus POKéMON!
+
+@ gText_YouWantTheUsual
+< I'm delighted to see you, {PLAYER}!\n
+< You want the usual, am I right?
+> Que alegria ver você, {PLAYER}!\n
+> Quer o de sempre, certo?
+
+@ gText_IllTakeYourPkmn2
+< Okay, I'll take your POKéMON\n
+< for a few seconds.
+> Certo, vou pegar os seus POKéMON\n
+> por alguns segundos.
+
+@ gText_ThankYouForWaiting
+< Thank you for waiting.
+> Obrigada por esperar.
+
+@ gText_WeHopeToSeeYouAgain2
+< We hope to see you again!
+> Esperamos ver você de novo!
+
+@ gText_HowMayIServeYou
+< Welcome!\p
+< How may I serve you?
+> Boas-vindas!\p
+> Como posso ajudar?
+
+@ gText_PleaseComeAgain
+< Please come again!
+> Volte sempre!
+
+@ gText_PlayerWhatCanIDoForYou
+< {PLAYER}{KUN}, welcome!\p
+< What can I do for you?
+> {PLAYER}{KUN}, boas-vindas!\p
+> O que posso fazer por você?
+
+# --- field_specials.c: the rival's parents' "son" and "daughter" ---------------------
+# They carry the possessive, so "Aliás, {STR_VAR_1} tem..." reads for both.
+@ gText_Son
+< son
+> nosso filho
+
+@ gText_Daughter
+< daughter
+> nossa filha
+
+# --- Seen on the way to OLDALE TOWN (tools/translation/trace-text.sh) ---------------
+@ gText_YesNo
+< YES\n
+< NO
+> SIM\n
+> NÃO
+
+@ gText_Confirm3
+< CONFIRM
+> CONFIRMAR
+
+@ gText_IsThisTheCorrectTime
+< Is this the correct time?
+> Este é o horário correto?
+
+@ gText_BirchInTrouble
+< PROF. BIRCH is in trouble!\n
+< Release a POKéMON and rescue him!
+> O PROF. BIRCH está em apuros!\n
+> Liberte um POKéMON e salve-o!
+
+@ gText_ConfirmStarterChoice
+< Do you choose this POKéMON?
+> Você escolhe este POKéMON?
