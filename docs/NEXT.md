@@ -51,7 +51,37 @@ The owner set these goals on 2026-12-13. Nothing is implemented yet.
     Pokémon in the PC, and the modern Exp. Share.
   - **W2:** reusable TMs, trade evolutions without trading, forget HMs
     anywhere.
-  - More candidates: a research list of about 15 is being gathered.
+  - **More candidates** (research 2026-12-14, not yet assigned to a
+    wave). Ranked, with how many Emerald QoL hacks have each. The pret
+    wiki pages named are under https://github.com/pret/pokeemerald/wiki/.
+    1. HMs usable from the bag with the badge, no Pokémon needs to know
+       them (many; wiki `Use-HMs-Without-Any-Pokemon-in-your-Party-Knowing-Them`).
+    2. Fishing always hooks, no timing game (many; `Fish-Will-Now-Always-Get-on-Hook`).
+    3. Summary screen: stats colored by nature, IVs/EVs, Hidden Power type
+       (many; `Colored-stats-by-nature-in-summary-screen`, `Show-IVs-EVs-in-Summary-Screen`).
+    4. Swap Mach/Acro Bike anywhere (many).
+    5. Use Potions, candies, PP Up repeatedly from the party menu (a few;
+       `Repeated-Field-Medicine-Use`).
+    6. Fast Pokémon Center heal (a few; `Speedy-Nurse-Joy`).
+    7. B in a wild battle moves the cursor to Run (a few;
+       `Push-B-in-wild-battle-moves-to-Run`).
+    8. R throws the last-used Poké Ball (a few; pokeemerald-expansion).
+    9. Party/PC shortcuts: Select swaps party slots, nickname from the party
+       menu, "Move Pokémon" first in the PC (a few).
+    10. Skip the copyright/intro, the second save confirmation, warp fades
+        (a few; settings in our file, not a save flag).
+    11. Overworld poison stops at 1 HP (a few).
+    12. Berries and the blender: fewer messages, throw all berries at once (a few).
+    13. Match Call only when a trainer wants a rematch (a few;
+        `Get-Match-Calls-Only-If-Caller-Wants-a-Rematch`).
+    14. A full bag sends items to the PC (a few). A second registered item
+        would need a new save field: rejected (rule 5).
+    15. Move Relearner from the party menu, still paying a Heart Scale (a few).
+    16. Event tickets without Mystery Gift: sets vanilla flags and items, the
+        save stays valid but holds event content (a few).
+    Rejected: DexNav (new save data), a bigger bag (changes the save layout),
+    EV/IV editors and mints, pocket heal/mart, level caps, type hints
+    (difficulty or legality).
 
 ## Still open
 
