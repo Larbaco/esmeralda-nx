@@ -6,7 +6,6 @@
 
 /* Where the owner puts the ROM, and where the save and options live. */
 #define NX_GAME_DIR "sdmc:/switch/esmeralda-nx"
-#define NX_GAME_ROM NX_GAME_DIR "/rom.gba"
 #define NX_GAME_SAVE NX_GAME_DIR "/emerald.sav"
 
 /* Opens the host (run log folder, window, audio, pad), then appends the

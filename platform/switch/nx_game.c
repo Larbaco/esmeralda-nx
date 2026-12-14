@@ -196,8 +196,8 @@ void nx_game_fail(const char *reason)
     nx_host_log("game: cannot run: %s", reason);
     (void)snprintf(details, sizeof details,
                    "%s\n\nesmeralda-nx runs only beside your own Pokemon Emerald (USA) cartridge dump, "
-                   "copied to %s.\nDetails: %s/stderr.log",
-                   reason, NX_GAME_ROM, nx_host_run_dir());
+                   "copied as any *.gba file to %s.\nDetails: %s/stderr.log",
+                   reason, NX_GAME_DIR, nx_host_run_dir());
     rc = errorApplicationCreate(&error, reason, details);
     if (R_SUCCEEDED(rc))
         rc = errorApplicationShow(&error);

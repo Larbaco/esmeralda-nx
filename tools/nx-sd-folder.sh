@@ -3,7 +3,7 @@
 #
 # usage: tools/nx-sd-folder.sh [DEST]
 #   DEST default ~/.cache/esmeralda-nx/sd; the result is DEST/switch/esmeralda-nx/.
-# The owner copies DEST/switch to the card's root and his own ROM as rom.gba.
+# The owner copies DEST/switch to the card's root and their own ROM as any *.gba file.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 NRO="$ROOT/build/nx-game/esmeralda-nx.nro"
@@ -19,10 +19,10 @@ NRO sha1 $sha, revisao $(git -C "$ROOT" rev-parse --short=10 HEAD)
 
 1. Copie a pasta switch/ para a raiz do cartao SD. Fica assim:
    sd:/switch/esmeralda-nx/esmeralda-nx.nro
-2. Copie o dump do SEU cartucho Pokemon Emerald (USA) para a mesma pasta
-   com o nome rom.gba:  sd:/switch/esmeralda-nx/rom.gba
-   (o jogo confere o sha1 f3ae088181bf583e55daf962a92bb46f4f1d07b7 e
-   recusa outro arquivo, mostrando uma mensagem de erro).
+2. Copie o dump do SEU cartucho Pokemon Emerald (USA) para a mesma pasta,
+   com qualquer nome terminado em .gba:  sd:/switch/esmeralda-nx/<nome>.gba
+   (o jogo confere o sha1 f3ae088181bf583e55daf962a92bb46f4f1d07b7 de cada
+   .gba da pasta e usa o que bater; sem nenhum, mostra uma mensagem de erro).
 3. Abra o hbmenu (de preferencia segurando R ao abrir um jogo, modo titulo)
    e escolha "Pokemon Emerald (esmeralda-nx)".
 

@@ -9,6 +9,7 @@
  * after each one, host_frame here captures screenshots, applies scripted
  * key presses, stores the save and decides when the run ends.
  */
+#include <dirent.h>
 #include <errno.h>
 #include <setjmp.h>
 #include <signal.h>
@@ -41,10 +42,10 @@
 #include "video.h"
 #if defined(__SWITCH__)
 #include "switch/nx_game.h"
-#define DEFAULT_ROM NX_GAME_ROM
+#define ROM_DIR NX_GAME_DIR
 #define DEFAULT_REPLAY_OUT nx_game_replay_dir()
 #else
-#define DEFAULT_ROM "emerald.gba"
+#define ROM_DIR "."
 #define DEFAULT_REPLAY_OUT "replay-out"
 #endif
 
@@ -115,7 +116,7 @@ static void usage(FILE *out)
     (void)fprintf(out,
                   "usage: esmeralda [options]\n"
                   "  --rom PATH          the owner's Pokemon Emerald (USA) ROM, checked by SHA-1\n"
-                  "                      (default: $ESMERALDA_ROM, else ./emerald.gba)\n"
+                  "                      (default: $ESMERALDA_ROM, else any *.gba in " ROM_DIR " that matches)\n"
                   "  --save PATH         the 128 KiB flash save, raw GBA layout as mGBA writes it\n"
                   "                      (default: $ESMERALDA_SAVE, else emerald.sav beside the executable)\n"
                   "  --rtc-fixed SECS    the cartridge clock starts at SECS (Unix time, UTC) and runs with\n"
@@ -229,8 +230,6 @@ static bool parse_press(char *text)
 static int parse_options(int argc, char **argv)
 {
     options.rom_path = getenv("ESMERALDA_ROM");
-    if (options.rom_path == NULL)
-        options.rom_path = DEFAULT_ROM;
 #if defined(__SWITCH__)
     options.save_path = NX_GAME_SAVE;
 #else
@@ -317,8 +316,9 @@ static int parse_options(int argc, char **argv)
     return 0;
 }
 
-/* The ROM gate: the file must be the USA ROM pret's build reproduces. */
-static int check_rom(const char *path)
+/* The ROM gate: the file must be the USA ROM pret's build reproduces.
+ * `report` says why a file is refused; the folder search stays quiet. */
+static int check_rom(const char *path, bool report)
 {
     static unsigned char rom[ROM_SIZE + 1];
     char hex[41];
@@ -327,22 +327,80 @@ static int check_rom(const char *path)
     FILE *f = fopen(path, "rb");
 
     if (f == NULL) {
-        (void)fprintf(stderr, "esmeralda: cannot open the ROM %s (%s). This build runs only beside the owner's "
-                              "Pokemon Emerald (USA) ROM; give it with --rom or ESMERALDA_ROM.\n",
-                      path, strerror(errno));
+        if (report)
+            (void)fprintf(stderr, "esmeralda: cannot open the ROM %s (%s)\n", path, strerror(errno));
         return -1;
     }
     size = fread(rom, 1, sizeof rom, f);
     (void)fclose(f);
+    if (size != ROM_SIZE) {
+        if (report)
+            (void)fprintf(stderr, "esmeralda: %s is not Pokemon Emerald (USA): %zu bytes\n", path, size);
+        return -1;
+    }
     sha1(rom, size, digest);
     for (int i = 0; i < 20; i++)
         (void)snprintf(hex + 2 * i, 3, "%02x", digest[i]);
-    if (size != ROM_SIZE || strcmp(hex, kRomSha1) != 0) {
-        (void)fprintf(stderr, "esmeralda: %s is not Pokemon Emerald (USA): sha1 %s, expected %s\n", path, hex,
-                      kRomSha1);
+    if (strcmp(hex, kRomSha1) != 0) {
+        if (report)
+            (void)fprintf(stderr, "esmeralda: %s is not Pokemon Emerald (USA): sha1 %s, expected %s\n", path, hex,
+                          kRomSha1);
         return -1;
     }
     return 0;
+}
+
+static bool has_gba_suffix(const char *name)
+{
+    size_t n = strlen(name);
+
+    return n > 4 && name[n - 4] == '.' && (name[n - 3] | 0x20) == 'g' && (name[n - 2] | 0x20) == 'b'
+        && (name[n - 1] | 0x20) == 'a';
+}
+
+static int compare_names(const void *a, const void *b)
+{
+    return strcmp(*(char *const *)a, *(char *const *)b);
+}
+
+/* With no --rom and no $ESMERALDA_ROM: any *.gba in ROM_DIR whose SHA-1 is
+ * the USA ROM's, whatever its name. The names are tried in sorted order so
+ * the choice does not depend on the directory's order. */
+static const char *find_rom(void)
+{
+    static char found[1024];
+    char *names[64];
+    unsigned count = 0;
+    const char *result = NULL;
+    DIR *dir = opendir(ROM_DIR);
+    struct dirent *entry;
+
+    if (dir == NULL) {
+        (void)fprintf(stderr, "esmeralda: cannot open %s (%s)\n", ROM_DIR, strerror(errno));
+        return NULL;
+    }
+    while ((entry = readdir(dir)) != NULL && count < sizeof names / sizeof names[0]) {
+        if (has_gba_suffix(entry->d_name) && (names[count] = strdup(entry->d_name)) != NULL)
+            count++;
+    }
+    (void)closedir(dir);
+    qsort(names, count, sizeof names[0], compare_names);
+    for (unsigned i = 0; i < count; i++) {
+        if (result == NULL) {
+            (void)snprintf(found, sizeof found, "%s/%s", ROM_DIR, names[i]);
+            if (check_rom(found, false) == 0)
+                result = found;
+            else
+                (void)fprintf(stderr, "esmeralda: %s is not Pokemon Emerald (USA)\n", found);
+        }
+        free(names[i]);
+    }
+    if (result == NULL)
+        (void)fprintf(stderr, "esmeralda: no Pokemon Emerald (USA) ROM among the %u .gba file(s) in %s\n", count,
+                      ROM_DIR);
+    else
+        (void)fprintf(stderr, "esmeralda: ROM %s\n", result);
+    return result;
 }
 
 /* A replay runs from a clean start: no save, and a clock that starts at a
@@ -579,8 +637,12 @@ int main(int argc, char **argv)
 #endif
     if (parse_options(argc, argv) != 0)
         return fail(2, "Bad option in args.txt.");
-    if (check_rom(options.rom_path) != 0)
-        return fail(2, "No Pokemon Emerald (USA) ROM at " DEFAULT_ROM ".");
+    if (options.rom_path == NULL)
+        options.rom_path = find_rom();
+    else if (check_rom(options.rom_path, true) != 0)
+        options.rom_path = NULL;
+    if (options.rom_path == NULL)
+        return fail(2, "No Pokemon Emerald (USA) ROM (.gba) found.");
     if (options.replay_path != NULL && start_replay() != 0)
         return fail(2, "The replay script failed to load.");
     ppu_set_widescreen(!options.narrow);

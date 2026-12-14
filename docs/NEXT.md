@@ -86,3 +86,8 @@ The owner set these goals on 2026-12-13. Nothing is implemented yet.
 ## Still open
 
 - **QoL:** which features to add.
+
+## Later (only after everything above, or when the owner asks)
+
+- **Map zoom-out in the PokeDaisy style:** a wider view of the overworld.
+  The reference still needs to be studied when this starts.

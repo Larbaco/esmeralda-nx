@@ -24,7 +24,7 @@ take it from `PRET_PREPROC`, and the data is assembled with
 | Path | What |
 |---|---|
 | `sdmc:/switch/esmeralda-nx/esmeralda-nx.nro` | the game |
-| `sdmc:/switch/esmeralda-nx/rom.gba` | the owner's ROM, checked by SHA-1 only; a missing or wrong file opens the system error applet |
+| `sdmc:/switch/esmeralda-nx/*.gba` | the owner's ROM under any name: each `.gba` there is checked by SHA-1 and the first match (by name) is used; none opens the system error applet |
 | `sdmc:/switch/esmeralda-nx/emerald.sav`, `.rtc` | the 128 KiB flash save (GBA layout) and the clock offset |
 | `sdmc:/switch/esmeralda-nx/args.txt` | optional: the host build's options (`--press`, `--frames`, `--shot`, `--save`, `--headless`, `--replay`, `--narrow`), plus `--ff-mult N` and `--filter nearest\|sharp` |
 | `sdmc:/switch/esmeralda-nx/logs/<run>/` | `boot.log`, `frames.csv`, `stdout.log`, `stderr.log`, `crash.txt`; `replay/` for a replay (run log, screenshots, save) |
