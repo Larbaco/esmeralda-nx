@@ -1,0 +1,202 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 06:19:59 -0300
+Subject: [PATCH] include the generated catalog beside its English definitions
+
+---
+diff --git a/src/battle_main.c b/src/battle_main.c
+--- a/src/battle_main.c
++++ b/src/battle_main.c
+@@ -5272,3 +5272,7 @@
+     if (gBattleControllerExecFlags == 0)
+         gBattleScriptingCommandsTable[gBattlescriptCurrInstr[0]]();
+ }
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_battle_main_c.inc"
++#endif
+diff --git a/src/battle_message.c b/src/battle_message.c
+--- a/src/battle_message.c
++++ b/src/battle_message.c
+@@ -3112,3 +3112,7 @@
+
+     return 0;
+ }
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_battle_message_c.inc"
++#endif
+diff --git a/src/berry.c b/src/berry.c
+--- a/src/berry.c
++++ b/src/berry.c
+@@ -1349,3 +1349,7 @@
+         }
+     }
+ }
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_berry_c.inc"
++#endif
+diff --git a/src/data/items.h b/src/data/items.h
+--- a/src/data/items.h
++++ b/src/data/items.h
+@@ -4538,3 +4538,7 @@
+         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+     },
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_items_h.inc"
++#endif
+diff --git a/src/data/pokemon/pokedex_entries.h b/src/data/pokemon/pokedex_entries.h
+--- a/src/data/pokemon/pokedex_entries.h
++++ b/src/data/pokemon/pokedex_entries.h
+@@ -4644,3 +4644,7 @@
+         .trainerOffset = 2,
+     },
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_pokemon_pokedex_entries_h.inc"
++#endif
+diff --git a/src/data/pokemon/pokedex_text.h b/src/data/pokemon/pokedex_text.h
+--- a/src/data/pokemon/pokedex_text.h
++++ b/src/data/pokemon/pokedex_text.h
+@@ -2319,3 +2319,7 @@
+     "extraterrestrial virus exposed to a laser\n"
+     "beam. Its body is configured for superior\n"
+     "agility and speed.");
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_pokemon_pokedex_text_h.inc"
++#endif
+diff --git a/src/data/text/abilities.h b/src/data/text/abilities.h
+--- a/src/data/text/abilities.h
++++ b/src/data/text/abilities.h
+@@ -240,3 +240,7 @@
+     [ABILITY_CACOPHONY] = sCacophonyDescription,
+     [ABILITY_AIR_LOCK] = sAirLockDescription,
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_text_abilities_h.inc"
++#endif
+diff --git a/src/data/text/gift_ribbon_descriptions.h b/src/data/text/gift_ribbon_descriptions.h
+--- a/src/data/text/gift_ribbon_descriptions.h
++++ b/src/data/text/gift_ribbon_descriptions.h
+@@ -113,3 +113,7 @@
+     {gGiftRibbonDescriptionPart1_LovedPokemon,          gGiftRibbonDescriptionPart2_LovedPokemon},
+     {gGiftRibbonDescriptionPart1_LoveForPokemon,        gGiftRibbonDescriptionPart2_LoveForPokemon}
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_text_gift_ribbon_descriptions_h.inc"
++#endif
+diff --git a/src/data/text/item_descriptions.h b/src/data/text/item_descriptions.h
+--- a/src/data/text/item_descriptions.h
++++ b/src/data/text/item_descriptions.h
+@@ -1549,3 +1549,7 @@
+     "A faded sea chart\n"
+     "that shows the way\n"
+     "to a certain island.");
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_text_item_descriptions_h.inc"
++#endif
+diff --git a/src/data/text/move_descriptions.h b/src/data/text/move_descriptions.h
+--- a/src/data/text/move_descriptions.h
++++ b/src/data/text/move_descriptions.h
+@@ -1775,3 +1775,7 @@
+     [MOVE_DOOM_DESIRE - 1] = sDoomDesireDescription,
+     [MOVE_PSYCHO_BOOST - 1] = sPsychoBoostDescription,
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_text_move_descriptions_h.inc"
++#endif
+diff --git a/src/data/text/move_names.h b/src/data/text/move_names.h
+--- a/src/data/text/move_names.h
++++ b/src/data/text/move_names.h
+@@ -356,3 +356,7 @@
+     [MOVE_DOOM_DESIRE] = _("DOOM DESIRE"),
+     [MOVE_PSYCHO_BOOST] = _("PSYCHO BOOST"),
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_text_move_names_h.inc"
++#endif
+diff --git a/src/data/text/nature_names.h b/src/data/text/nature_names.h
+--- a/src/data/text/nature_names.h
++++ b/src/data/text/nature_names.h
+@@ -52,3 +52,7 @@
+     [NATURE_CAREFUL] = sCarefulNatureName,
+     [NATURE_QUIRKY] = sQuirkyNatureName,
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_text_nature_names_h.inc"
++#endif
+diff --git a/src/data/text/ribbon_descriptions.h b/src/data/text/ribbon_descriptions.h
+--- a/src/data/text/ribbon_descriptions.h
++++ b/src/data/text/ribbon_descriptions.h
+@@ -46,3 +46,7 @@
+     [ARTIST_RIBBON]        = {gRibbonDescriptionPart1_Artist,        gRibbonDescriptionPart2_Artist},
+     [EFFORT_RIBBON]        = {gRibbonDescriptionPart1_Effort,        gRibbonDescriptionPart2_Effort},
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_text_ribbon_descriptions_h.inc"
++#endif
+diff --git a/src/data/text/trainer_class_names.h b/src/data/text/trainer_class_names.h
+--- a/src/data/text/trainer_class_names.h
++++ b/src/data/text/trainer_class_names.h
+@@ -66,3 +66,7 @@
+     [TRAINER_CLASS_PYRAMID_KING] = _("PYRAMID KING"),
+     [TRAINER_CLASS_RS_PROTAG] = _("{PKMN} TRAINER"),
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_text_trainer_class_names_h.inc"
++#endif
+diff --git a/src/map_name_popup.c b/src/map_name_popup.c
+--- a/src/map_name_popup.c
++++ b/src/map_name_popup.c
+@@ -424,3 +424,7 @@
+         LoadPalette(sMapPopUp_PaletteTable[popUpThemeId], BG_PLTT_ID(14), sizeof(sMapPopUp_PaletteTable[0]));
+     BlitBitmapToWindow(popupWindowId, sMapPopUp_Table[popUpThemeId], 0, 0, 80, 24);
+ }
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_map_name_popup_c.inc"
++#endif
+diff --git a/src/region_map.c b/src/region_map.c
+--- a/src/region_map.c
++++ b/src/region_map.c
+@@ -2026,3 +2026,7 @@
+         break;
+     }
+ }
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_region_map_c.inc"
++#endif
+diff --git a/src/strings.c b/src/strings.c
+--- a/src/strings.c
++++ b/src/strings.c
+@@ -1819,3 +1819,7 @@
+ const u8 gText_PokeBalls[] = _("POKé BALLS");
+ const u8 gText_Berry[] = _("BERRY");
+ const u8 gText_Berries[] = _("BERRIES");
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_strings_c.inc"
++#endif
+diff --git a/data/event_scripts.s b/data/event_scripts.s
+--- a/data/event_scripts.s
++++ b/data/event_scripts.s
+@@ -1,4 +1,5 @@
+ #include "config.h"
++#include "platform/ptbr_labels.inc"
+ #include "constants/global.h"
+ #include "constants/apprentice.h"
+ #include "constants/battle.h"

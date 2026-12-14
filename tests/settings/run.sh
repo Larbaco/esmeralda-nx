@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # The port's settings file (platform/settings.h) and the OPTION menu's port
 # page (patch 0101), headless from clean starts:
-#   1. change.replay sets SCREEN to GBA on the port page and changes it in the
+#   1. change.replay toggles LANGUAGE both ways on the port page and SCREEN in the
 #      field both ways; settings.txt then holds screen=gba, keeps a line it
 #      does not know, and the field frames are 240 and 284 wide (the wide one
 #      with no undrawn margin cell, --wide-debug);
-#   2. a restart with that file starts at 240 (loaded.replay);
+#   2. a restart loads Portuguese at 240 (language.replay);
 #   3. --narrow on a file that says wide is in effect and leaves the file alone;
 #   4. no file, a binary file, a file of bad values: the defaults
 #      (defaults.replay), and no file is written;
@@ -64,6 +64,7 @@ printf '# a comment\nfuture_key=7\n' > "$FILE"
 check "1 change.replay passes" play change change --settings "$FILE" --wide-debug --trace "$OUT/change.trace"
 check "1 settings.txt says screen=gba" grep -qx 'screen=gba' "$FILE"
 check "1 settings.txt says filter=sharp (no filter on this host)" grep -qx 'filter=sharp' "$FILE"
+check "1 settings.txt says language=pt-BR" grep -qx 'language=pt-BR' "$FILE"
 check "1 settings.txt keeps the line it does not know" grep -qx 'future_key=7' "$FILE"
 check "1 settings.txt keeps the comment" grep -qx '# a comment' "$FILE"
 check "1 the field at GBA width is 240 wide" test "$(width "$OUT/change/field-gba.png")" = 240
@@ -76,8 +77,12 @@ check "1 the game's page is the same after the port page" same_center "$OUT/chan
   "$OUT/change/option-game-again.png"
 cp "$FILE" "$OUT/after-change.txt"
 
-check "2 a restart loads screen=gba" play loaded loaded --settings "$FILE"
-check "2 its frames are 240 wide" test "$(width "$OUT/loaded/title.png")" = 240
+check "2 a restart loads screen=gba" play loaded language --settings "$FILE"
+check "2 its frames are 240 wide" test "$(width "$OUT/loaded/option-game.png")" = 240
+check "2 switching to Portuguese redraws the game options" test \
+  "$(sha256sum < "$OUT/change/option-game-pt.png")" != "$(sha256sum < "$OUT/change/option-game-again.png")"
+check "2 the page after restart matches switching live" same_center "$OUT/loaded/option-game.png" \
+  "$OUT/change/option-game-pt.png"
 
 printf 'screen=wide\n' > "$FILE"
 check "3 --narrow on screen=wide: 240" play narrow loaded --settings "$FILE" --narrow
@@ -88,7 +93,7 @@ check "4 no file: the defaults" play missing defaults --settings "$FILE"
 check "4 no file is written" test ! -e "$FILE"
 head -c 4096 /dev/urandom > "$FILE"
 check "4 a binary file: the defaults" play binary defaults --settings "$FILE"
-printf 'screen=banana\nfilter\n=gba\nscreen\n' > "$FILE"
+printf 'language=unknown\nscreen=banana\nfilter\n=gba\nscreen\n' > "$FILE"
 check "4 bad values: the defaults" play bad-values defaults --settings "$FILE"
 check "4 its frames are 284 wide" test "$(width "$OUT/bad-values/title.png")" = 284
 

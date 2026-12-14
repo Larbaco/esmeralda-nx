@@ -39,6 +39,8 @@ static void apply_filter(int value)
 static const char *const kScreenNames[PORT_SCREEN_COUNT] = {"wide", "gba"};
 static const char *const kFilterNames[PORT_FILTER_COUNT] = {"sharp", "nearest"};
 
+static const char *const kLanguageNames[PORT_LANGUAGE_COUNT] = {"en", "pt-BR"};
+
 #if defined(__SWITCH__)
 #define HAS_FILTER true
 #else
@@ -48,6 +50,7 @@ static const char *const kFilterNames[PORT_FILTER_COUNT] = {"sharp", "nearest"};
 static const struct setting kSettings[PORT_SETTING_COUNT] = {
     [PORT_SETTING_SCREEN] = {"screen", kScreenNames, PORT_SCREEN_COUNT, true, apply_screen},
     [PORT_SETTING_FILTER] = {"filter", kFilterNames, PORT_FILTER_COUNT, HAS_FILTER, apply_filter},
+    [PORT_SETTING_LANGUAGE] = {"language", kLanguageNames, PORT_LANGUAGE_COUNT, true, NULL},
 };
 
 static struct {

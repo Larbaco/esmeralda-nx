@@ -26,25 +26,30 @@ endforeach()
 # ---------------------------------------------------------------------------
 set(PRET_DIR "${CMAKE_BINARY_DIR}/pret" CACHE PATH "Patched pret build copy")
 option(PRET_APPLY_PATCHES "Create PRET_DIR from the submodule and patches/" ON)
-# The game's language: `en` is pret's text; any other value names a catalog in
-# translations/<lang>/ that the build writes into its copy of pret
-# (docs/TRANSLATION.md). Use a build directory of its own for each language.
-set(ESMERALDA_LANG "en" CACHE STRING "Game language: en, or a catalog under translations/ (pt-BR)")
+if(DEFINED ESMERALDA_LANG AND NOT ESMERALDA_LANG STREQUAL "en")
+  message(WARNING "ESMERALDA_LANG is obsolete. Set language=pt-BR in settings.txt at runtime.")
+endif()
 
 if(PRET_APPLY_PATCHES)
   execute_process(
-    COMMAND "${CMAKE_SOURCE_DIR}/tools/apply_patches.sh" --lang "${ESMERALDA_LANG}" "${PRET_DIR}"
+    COMMAND "${CMAKE_SOURCE_DIR}/tools/apply_patches.sh" "${PRET_DIR}"
     RESULT_VARIABLE apply_result)
   if(NOT apply_result EQUAL 0)
     message(FATAL_ERROR "tools/apply_patches.sh failed")
   endif()
   file(GLOB patch_files CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/patches/*")
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${patch_files})
-  if(NOT ESMERALDA_LANG STREQUAL "en")
-    file(GLOB catalog_files CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/translations/${ESMERALDA_LANG}/*"
-      "${CMAKE_SOURCE_DIR}/tools/translation/*.py")
-    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${catalog_files})
-  endif()
+elseif(NOT NINTENDO_SWITCH)
+  # The developer's patch workspace has the same includes, but no copy
+  # step. Generate only the ignored headers, leaving tracked files alone.
+  execute_process(COMMAND python3 -I "${CMAKE_SOURCE_DIR}/tools/translation/apply.py"
+    "${PRET_DIR}" "${CMAKE_SOURCE_DIR}/translations/pt-BR" COMMAND_ERROR_IS_FATAL ANY)
+endif()
+if(NOT NINTENDO_SWITCH)
+  file(GLOB catalog_files CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/translations/pt-BR/*.tr"
+    "${CMAKE_SOURCE_DIR}/tools/translation/*.py")
+  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+    ${catalog_files} "${CMAKE_SOURCE_DIR}/tools/apply_patches.sh")
 endif()
 
 if(NOT EXISTS "${PRET_DIR}/Makefile")
@@ -158,6 +163,9 @@ foreach(src IN LISTS PRET_DATA_SOURCES)
     DEPENDS "${PRET_DIR}/${src}" ${PRET_ASM_INCLUDES} ${ASM_FILTER_FILES} "${OPERANDS_CHECKED}" ${PRET_PREPROC}
             ${ROM_ASSET_DEPENDS}
     COMMENT "Assembling ${src}")
+  if(src STREQUAL "data/event_scripts.s")
+    add_custom_command(OUTPUT "${obj}" APPEND DEPENDS "${PRET_DIR}/include/platform/ptbr_labels.inc")
+  endif()
   list(APPEND PRET_DATA_OBJECTS "${obj}")
 endforeach()
 

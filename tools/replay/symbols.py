@@ -66,7 +66,9 @@ def table(out, objs):
     rows = []
     for obj in objs:
         for alias, _, _, _ in defined_symbols(obj):
-            if alias.startswith(ALIAS_PREFIX):
+            # C compound literals have no source name a replay can use
+            # (thousands of them in the runtime translation tables).
+            if alias.startswith(ALIAS_PREFIX) and ".c.__compound_literal." not in alias:
                 # pret's sources are <stem>.c with no other dot in the stem.
                 rest = alias[len(ALIAS_PREFIX):]
                 cut = rest.index(".c.") + 2

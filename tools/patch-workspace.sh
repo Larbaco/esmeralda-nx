@@ -22,6 +22,9 @@ case "${1:-}" in
     if ((${#patches[@]})); then
       git -C "$WS" am -q --committer-date-is-author-date "${patches[@]}"
     fi
+    # Only this editable checkout needs a local ignore. The build copy
+    # sync must still see generated includes when the catalog changes.
+    echo '/include/platform/ptbr*.inc' >> "$WS/.git/info/exclude"
     echo "OK: $WS at $(git -C "$WS" log --oneline -1)"
     ;;
   --export)

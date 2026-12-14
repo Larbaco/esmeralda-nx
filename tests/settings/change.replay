@@ -18,10 +18,18 @@ screenshot option-port
 press RIGHT
 wait 4
 expect setting:PORT_SETTING_SCREEN=PORT_SCREEN_GBA
+# On the host FILTER is skipped, so DOWN lands on LANGUAGE.
 press DOWN
 press RIGHT
 wait 4
+expect setting:PORT_SETTING_LANGUAGE=PORT_LANGUAGE_PT_BR
 screenshot option-port-changed
+press R
+wait 4
+screenshot option-game-pt
+press R
+press LEFT
+expect setting:PORT_SETTING_LANGUAGE=PORT_LANGUAGE_EN
 expect !wide
 press R
 wait 4
@@ -55,6 +63,9 @@ press A until task:option_menu.c:Task_OptionMenuProcessInput max 600
 wait-until !fade max 600
 press R
 press RIGHT
+press DOWN
+press LEFT
+expect setting:PORT_SETTING_LANGUAGE=PORT_LANGUAGE_PT_BR
 press B until cb2=CB2_Overworld & task:Task_ShowStartMenu & !fade max 1200
 press B until field max 300
 wait 30
