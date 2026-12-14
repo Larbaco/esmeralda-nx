@@ -1,0 +1,9 @@
+# The windows the game prints text in. Language independent: the English text
+# must pass them too (tools/translation/fit.py --english).
+#   profile <name> font=<font> width=<dots a line holds> [lines=<a page shows>]
+#           [scroll=1] [maxchars=<n>] [var:<NAME>=<dots>]
+#   use <profile> file|key <glob>        first match wins
+# `scroll=1`: the window shows `lines` lines, further lines scroll in (\l).
+
+# The field's message box (27 tiles: the longest line pret prints in it is 208).
+profile field font=normal width=208 lines=2 scroll=1 var:PLAYER=36 var:RIVAL=36
