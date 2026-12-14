@@ -50,7 +50,12 @@ QoL are not.
   - **W1:** instant text (a 4th speed kept in the port's settings file, not
     the save), HP/EXP bar speed, hold A/B to advance text, run indoors,
     B toggles running, the repel "use another?" prompt, B drops a held
-    Pokémon in the PC, and the modern Exp. Share.
+    Pokémon in the PC, the modern Exp. Share, and L/R turn the bag's pocket
+    (Items → Poké Balls → TMs & HMs → Berries → Key Items, as LEFT/RIGHT do
+    today). L/R pockets were added on 2026-12-14 and placed in W1: they are
+    small, touch no save data, and use the same bag code as the Y shortcut.
+    With BUTTON MODE L=A, L is A as everywhere else, so only R turns the
+    pocket. The pocket keys follow the remapping.
   - **W2:** reusable TMs, trade evolutions without trading, forget HMs
     anywhere.
   - **W3** (approved 2026-12-14): the 16 features below, from the research.
@@ -167,6 +172,14 @@ to `DrawPortOptionValues`. A setting with no menu row (a remapped button
 until remapping has its screen) needs only the first two. A QoL toggle the
 game reads is the same three rows, `PlatformSettingGet` at the place it
 changes the game.
+
+## Queued fixes
+
+- **Page 1 of OPTION shows that page 2 exists** (owner, 2026-12-14, not
+  urgent). Use a small icon, for example an "L/R" or arrow glyph in the
+  header, instead of text. This changes page 1's pixels, so the menus
+  replay's OPTION screenshots are regenerated on purpose. It is done with
+  step 2 (controls), which adds port options anyway.
 
 ## Still open
 
