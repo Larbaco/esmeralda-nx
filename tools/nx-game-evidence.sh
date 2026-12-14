@@ -15,7 +15,7 @@
 # usage: tools/nx-game-evidence.sh [handheld|docked]...   (default: both)
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-NRO="$ROOT/build/nx-game/esmeralda-nx.nro"
+NRO="$ROOT/build/nx-game/esmeraldanx.nro"
 EV="$HOME/.cache/esmeralda-nx/ryu-evidence"
 OUT="$ROOT/docs/evidence/nx-game"
 SD="${RYU_ROOT:-/tmp/esmeralda-ryu}/sdcard/switch/esmeralda-nx"

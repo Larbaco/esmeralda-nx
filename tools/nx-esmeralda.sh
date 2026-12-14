@@ -17,7 +17,7 @@
 # $NX_OUT (default: a temporary directory, removed afterwards).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-NRO="${NX_NRO:-$ROOT/build/nx-game/esmeralda-nx.nro}"
+NRO="${NX_NRO:-$ROOT/build/nx-game/esmeraldanx.nro}"
 SD="${RYU_ROOT:-/tmp/esmeralda-ryu}/sdcard/switch/esmeralda-nx"
 GUEST=sdmc:/switch/esmeralda-nx
 [[ -f "$NRO" ]] || { echo "nx-esmeralda.sh: no NRO at $NRO; run tools/build-nx.sh" >&2; exit 1; }

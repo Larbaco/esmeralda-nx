@@ -10,7 +10,7 @@
 #   --nro FILE   default build/nx-skeleton/esmeralda-nx-skeleton.nro
 #   --flags S    written to sdmc:/switch/esmeralda-nx/skeleton-flags.txt
 #                (removed when not given)
-#   --args S     the game's options (esmeralda-nx.nro), written to
+#   --args S     the game's options (esmeraldanx.nro), written to
 #                sdmc:/switch/esmeralda-nx/args.txt (removed when not given)
 #   --out DIR    evidence dir; default ~/.cache/esmeralda-nx/ryu-evidence/<label>
 #   <seconds>    wall-clock limit counted from launch; the run also ends when

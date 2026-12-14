@@ -44,7 +44,7 @@ done
 [[ $# -eq 1 ]] || { sed -n '2,22p' "$0" >&2; exit 2; }
 label=$1
 out="${out:-$HOME/.cache/esmeralda-nx/ryu-evidence/$label}"
-[[ " ${run_args[*]} " == *" --nro "* ]] || run_args+=(--nro "$ROOT/build/nx-game/esmeralda-nx.nro")
+[[ " ${run_args[*]} " == *" --nro "* ]] || run_args+=(--nro "$ROOT/build/nx-game/esmeraldanx.nro")
 [[ -f "$SD/rom.gba" ]] || { echo "no ROM at $SD/rom.gba" >&2; exit 1; }
 
 rm -f "$SD"/emerald.sav* "$SD/g2-trace.txt"

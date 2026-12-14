@@ -6,7 +6,7 @@
 #   tools/check-saves.sh [BUILD_DIR]       (default build/dev)
 #   tools/check-saves.sh --nro             the Switch NRO under Ryujinx
 #
-# --nro runs every native side in build/nx-game/esmeralda-nx.nro under
+# --nro runs every native side in build/nx-game/esmeraldanx.nro under
 # Ryujinx (tools/nx-esmeralda.sh, the ROM in the isolated root's SD) and
 # writes docs/evidence/g4-nx/. It skips d and e, which kill and move the
 # Linux process.

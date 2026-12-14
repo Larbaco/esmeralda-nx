@@ -248,14 +248,17 @@ if(NINTENDO_SWITCH)
   # nx_game.c times m4a's SoundMain for frames.csv.
   target_link_options(esmeralda PRIVATE -Wl,--wrap=SoundMain)
   set_target_properties(esmeralda PROPERTIES SUFFIX ".elf")
+  # The icon is the official box art (owner's exception to rule 1, for the
+  # hbmenu entry and a HOME forwarder; CLAUDE.md).
   nx_generate_nacp(
-    OUTPUT "${CMAKE_BINARY_DIR}/esmeralda-nx.nacp"
-    NAME "Pokemon Emerald (esmeralda-nx)"
+    OUTPUT "${CMAKE_BINARY_DIR}/esmeraldanx.nacp"
+    NAME "Pokémon Emerald NX"
     AUTHOR "esmeralda-nx"
     VERSION "0.1.0")
   nx_create_nro(esmeralda
-    OUTPUT "${CMAKE_BINARY_DIR}/esmeralda-nx.nro"
-    NACP "${CMAKE_BINARY_DIR}/esmeralda-nx.nacp")
+    OUTPUT "${CMAKE_BINARY_DIR}/esmeraldanx.nro"
+    ICON "${CMAKE_SOURCE_DIR}/platform/switch/icon.jpg"
+    NACP "${CMAKE_BINARY_DIR}/esmeraldanx.nacp")
 else()
   target_link_options(esmeralda PRIVATE -pie -Wl,-z,noexecstack -rdynamic)
 endif()

@@ -18,7 +18,7 @@ if [[ "${1:-}" == --evidence ]]; then
   evidence=1
   shift
 fi
-NRO="${1:-$ROOT/build/nx-game/esmeralda-nx.nro}"
+NRO="${1:-$ROOT/build/nx-game/esmeraldanx.nro}"
 OUT="${2:-$ROOT/build/route-nx}"
 REF="${3:-$ROOT/build/route/run1}"
 SD="${RYU_ROOT:-/tmp/esmeralda-ryu}/sdcard/switch/esmeralda-nx"

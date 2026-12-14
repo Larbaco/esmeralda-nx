@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the game as a Switch NRO: build/nx-game/esmeralda-nx.nro.
+# Build the game as a Switch NRO: build/nx-game/esmeraldanx.nro.
 #
 # 1. On the host: copy pret and apply patches/ (tools/apply_patches.sh), then
 #    build pret's tools and assets with pret's own rules. They are data and
@@ -22,6 +22,6 @@ make -C "$ROOT/$B/pret" -f "$ROOT/tools/pret_assets.mk" -j"$(nproc)" native-asse
   -DCMAKE_BUILD_TYPE=Release -DPRET_DIR="/src/$B/pret" -DPRET_APPLY_PATCHES=OFF \
   -DNX_GIT_REV="$REV" >/dev/null
 "$ROOT/tools/dk.sh" cmake --build "$B/cmake" -- "$@"
-cp "$ROOT/$B/cmake/esmeralda-nx.nro" "$ROOT/$B/esmeralda-nx.nro"
-ls -l "$ROOT/$B/esmeralda-nx.nro"
-sha1sum "$ROOT/$B/esmeralda-nx.nro"
+cp "$ROOT/$B/cmake/esmeraldanx.nro" "$ROOT/$B/esmeraldanx.nro"
+ls -l "$ROOT/$B/esmeraldanx.nro"
+sha1sum "$ROOT/$B/esmeraldanx.nro"

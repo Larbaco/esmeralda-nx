@@ -50,7 +50,7 @@ jobs:
             exit 1
           fi
           find dist -type f -printf '%P %s\n' | sort
-          sha1sum dist/switch/esmeralda-nx/esmeralda-nx.nro | tee -a "$GITHUB_STEP_SUMMARY"
+          sha1sum dist/switch/esmeralda-nx/esmeraldanx.nro | tee -a "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v7
         with:

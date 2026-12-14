@@ -1,6 +1,6 @@
 # The game on the Switch
 
-`build/nx-game/esmeralda-nx.nro` is the game itself: pret's C and data
+`build/nx-game/esmeraldanx.nro` is the game itself: pret's C and data
 cross-compiled for aarch64 with the platform layer, on the host from
 `platform/switch/nx_host.h` (`docs/NX_SKELETON.md`).
 
@@ -23,7 +23,7 @@ take it from `PRET_PREPROC`, and the data is assembled with
 
 | Path | What |
 |---|---|
-| `sdmc:/switch/esmeralda-nx/esmeralda-nx.nro` | the game |
+| `sdmc:/switch/esmeralda-nx/esmeraldanx.nro` | the game |
 | `sdmc:/switch/esmeralda-nx/*.gba` | the owner's ROM under any name: each `.gba` there is checked by SHA-1 and the first match (by name) is used; none opens the system error applet |
 | `sdmc:/switch/esmeralda-nx/<rom name>.sav`, `.rtc` | the 128 KiB flash save (GBA layout) and the clock offset; the ROM's name with `.sav`, as mGBA names it, or an existing `emerald.sav` while no `<rom name>.sav` exists |
 | `sdmc:/switch/esmeralda-nx/args.txt` | optional: the host build's options (`--press`, `--frames`, `--shot`, `--save`, `--headless`, `--replay`, `--narrow`), plus `--ff-mult N` and `--filter nearest\|sharp` |
