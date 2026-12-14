@@ -10,7 +10,10 @@ grid every frame: the reference), and --narrow (the GBA's 240-wide frames).
 The trace is the wide run's --trace, which says which frames were wide.
 
 Checks, each over every frame given:
-  center      the wide frame's center 240 columns equal the narrow frame
+  center      the wide frame's center 240 columns equal the narrow frame,
+              except, in a battle, the text box's outer columns, whose
+              border moved out to the frame's edges (as
+              tools/check-battle-margins.py, which checks the battles)
   pillarbox   a narrow frame's 22-column bars are black
   undrawn     a wide frame's margins have no magenta: a cell the field
               never drew (--wide-debug draws those magenta)
@@ -29,6 +32,7 @@ Exit status 0 when every check passes.
 """
 import argparse
 import bisect
+import importlib.util
 import os
 import sys
 
@@ -43,6 +47,10 @@ SCROLL_FRAMES = 32  # two steps: a margin's dots are well inside the screen
 # costs far more (a test build that never drew the new column: down to 71%).
 SCROLL_MIN_EQUAL = 0.9
 POPUP_ROWS = 40  # the map name popup: BG0 at the top left of the GBA screen
+_spec = importlib.util.spec_from_file_location(
+    "check_battle_margins", os.path.join(os.path.dirname(os.path.abspath(__file__)), "check-battle-margins.py"))
+battle = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(battle)
 
 
 def load(path):
@@ -62,7 +70,7 @@ class Trace:
     """The wide flag of every frame, from --trace's change lines."""
 
     def __init__(self, path):
-        self.frames, self.wide, self.pos = [], [], []
+        self.frames, self.wide, self.pos, self.callback = [], [], [], []
         with open(path) as f:
             for line in f:
                 if line.startswith("#"):
@@ -71,10 +79,15 @@ class Trace:
                 self.frames.append(int(parts[0]))
                 self.wide.append(parts[-1] == "1")
                 self.pos.append(tuple(parts[2:5]))
+                self.callback.append(parts[1])
 
     def at(self, frame):
         i = bisect.bisect_right(self.frames, frame) - 1
         return (self.wide[i], self.pos[i]) if i >= 0 else (False, None)
+
+    def in_battle(self, frame):
+        i = bisect.bisect_right(self.frames, frame) - 1
+        return i >= 0 and self.callback[i] in battle.BATTLE_CALLBACKS
 
     def switches(self):
         return [f for i, f in enumerate(self.frames) if i > 0 and self.wide[i] != self.wide[i - 1]]
@@ -115,8 +128,10 @@ def main():
         margin = (width - GBA_WIDTH) // 2
         images[frame] = (width, wide)
         counted["center"] += 1
-        if columns(wide, width, margin, margin + GBA_WIDTH) != narrow or \
-                columns(check, width, margin, margin + GBA_WIDTH) != narrow:
+        in_battle = trace.in_battle(frame)
+        if battle.gba_part(columns(wide, width, margin, margin + GBA_WIDTH), in_battle) != \
+                battle.gba_part(narrow, in_battle) or columns(check, width, margin, margin + GBA_WIDTH) != \
+                columns(wide, width, margin, margin + GBA_WIDTH):
             failures["center"].append(frame)
         is_wide, _ = trace.at(frame)
         sides = columns(wide, width, 0, margin) + columns(wide, width, margin + GBA_WIDTH, width)

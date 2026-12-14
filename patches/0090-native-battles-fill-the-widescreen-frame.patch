@@ -1,0 +1,242 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 02:34:24 -0300
+Subject: [PATCH] native: battles fill the widescreen frame
+
+esmeralda-nx draws battles 284 dots wide (docs/WIDESCREEN.md). The
+battle's V-Blank handler shows the wide view for the next frame only,
+while BG0 is set up as the battle's and holds the text box (not under the
+caught Pokemon's Pokedex page, which keeps the battle's V-Blank handler).
+The first time it shows a new copy of the text box it widens it: each box
+row's two outer columns on each side move to a wide map that BG0's margins
+read, starting their tiles at the frame's edges, and the cells they leave
+take the fill of the column inside them, where no window or cursor has
+been put since. So the text box, the action menu and the move menu reach
+both edges of the frame with no tile of their border cut, and change only
+in wide frames (the evolution scene loads the same text box and stays
+narrow). BG1-BG3 draw their own maps in the margins, and BG3, after a
+catch, its platform-free half (gBattle_BG3_X 256), whose rows are one
+tile in every environment.
+
+Nothing the game logic reads depends on it. With --narrow
+(PlatformBattleViewMargin 0) the tilemap is the GBA's and no wide view is
+shown.
+---
+ include/battle_bg.h            |   3 +
+ include/platform/battle_view.h |  28 +++++++++
+ src/battle_bg.c                | 108 +++++++++++++++++++++++++++++++++
+ src/battle_main.c              |   4 ++
+ 4 files changed, 143 insertions(+)
+ create mode 100644 include/platform/battle_view.h
+
+diff --git a/include/battle_bg.h b/include/battle_bg.h
+index 167ea5cf7..c52590b22 100644
+--- a/include/battle_bg.h
++++ b/include/battle_bg.h
+@@ -9,5 +9,8 @@ void LoadBattleTextboxAndBackground(void);
+ void InitLinkBattleVsScreen(u8 taskId);
+ void DrawBattleEntryBackground(void);
+ bool8 LoadChosenBattleElement(u8 caseId);
++#ifdef PLATFORM_NATIVE
++void ShowBattleWideView(void);
++#endif
+ 
+ #endif // GUARD_BATTLE_BG_H
+diff --git a/include/platform/battle_view.h b/include/platform/battle_view.h
+new file mode 100644
+index 000000000..dc8b8be44
+--- /dev/null
++++ b/include/platform/battle_view.h
+@@ -0,0 +1,28 @@
++#ifndef GUARD_PLATFORM_BATTLE_VIEW_H
++#define GUARD_PLATFORM_BATTLE_VIEW_H
++
++// esmeralda-nx widescreen (docs/WIDESCREEN.md): a battle fills the wide
++// frame. BG1-BG3 (the scene and the animations) draw their own maps on past
++// the GBA screen's edges, and the text box and the menus on BG0 reach the
++// frame's edges. Nothing the game logic reads depends on it.
++
++// Dots the platform draws left of screen x 0 and right of x 239: 0 when
++// frames are the GBA's 240 dots (--narrow).
++int PlatformBattleViewMargin(void);
++
++// BG0's wide map: BG map entries, BATTLE_VIEW_MAP_COLUMNS across and
++// BATTLE_VIEW_MAP_ROWS down (BG0's 64 rows). BATTLE_VIEW_UNDRAWN marks a cell
++// the battle has not drawn.
++#define BATTLE_VIEW_MAP_COLUMNS 64
++#define BATTLE_VIEW_MAP_ROWS 64
++#define BATTLE_VIEW_UNDRAWN 0xFFFF
++
++// From the battle's V-Blank handler: the next frame is wide. BG0's margins
++// read its wide map, BG1-BG3's their own maps: a dot x of the left margin (-22
++// to -1) at x + BGxHOFS + bias[x][0], one of the right margin (240 to 261) at
++// x + BGxHOFS + bias[x][1], wrapping at the map's width. The platform copies
++// the map. Only the next frame: the battle shows it again from every V-Blank
++// handler while its screen is up.
++void PlatformBattleViewShow(const unsigned short *bg0, const unsigned short bias[4][2]);
++
++#endif // GUARD_PLATFORM_BATTLE_VIEW_H
+diff --git a/src/battle_bg.c b/src/battle_bg.c
+index a1ce702c5..0eda0c52d 100644
+--- a/src/battle_bg.c
++++ b/src/battle_bg.c
+@@ -24,6 +24,9 @@
+ #include "constants/rgb.h"
+ #include "constants/songs.h"
+ #include "constants/trainers.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/battle_view.h"
++#endif
+ 
+ struct BattleBackground
+ {
+@@ -710,8 +713,107 @@ static void UNUSED CB2_UnusedBattleInit(void)
+     BuildOamBuffer();
+ }
+ 
++#ifdef PLATFORM_NATIVE
++// esmeralda-nx widescreen (docs/WIDESCREEN.md): the text box and the menus
++// reach both edges of the wide frame. A box row's two outer columns on each
++// side (the border) move out to the frame's edges, 22 dots further out, and
++// the columns they leave show the fill of the column inside them. BG0's
++// margins read the moved columns from sWideTextbox: the left margin, from x
++// -22, columns WIDE_LEFT_COLUMN to +2 (the GBA's columns 0-2), the right
++// margin, to x 261, columns WIDE_RIGHT_COLUMN to +2 (the GBA's 27-29). Each
++// margin starts its tiles at its own outer edge (22 dots is not a whole
++// number of tiles), so no tile of the border is cut.
++#define WIDE_LEFT_COLUMN 61
++#define WIDE_RIGHT_COLUMN 32
++#define WIDE_MOVED_COLUMNS 3
++#define SCREEN_COLUMNS (DISPLAY_WIDTH / 8)
++#define TILEMAP_COLUMNS 32
++
++static u16 sTextbox[BATTLE_VIEW_MAP_ROWS * TILEMAP_COLUMNS]; // gBattleTextboxTilemap
++static bool8 sTextboxLoaded;
++static u16 sWideTextbox[BATTLE_VIEW_MAP_ROWS * BATTLE_VIEW_MAP_COLUMNS];
++// BG0's tilemap buffer once the text box in it is widened; NULL from the
++// battle BGs' set-up or a new copy of the text box until then.
++static const void *sWideTextboxBuffer;
++
++// Widens the text box in BG0's buffer, from the battle's V-Blank handler, so
++// the box changes only in the frames that are wide (the evolution scene
++// loads the same text box and stays narrow). Moves only the border cells
++// still in place: windows and cursors may have been put over columns 1 and
++// 28 since the box was copied. False when the buffer does not hold the box.
++static bool32 WidenTextbox(u16 *tilemap)
++{
++    u32 row, i;
++
++    if (!sTextboxLoaded)
++    {
++        LZDecompressWram(gBattleTextboxTilemap, sTextbox);
++        sTextboxLoaded = TRUE;
++    }
++    for (row = 0; row < BATTLE_VIEW_MAP_ROWS; row++)
++    {
++        const u16 *box = &sTextbox[row * TILEMAP_COLUMNS];
++        if (box[0] != 0 && tilemap[row * TILEMAP_COLUMNS] != box[0])
++            return FALSE;
++    }
++    memset(sWideTextbox, 0xFF, sizeof(sWideTextbox));
++    for (row = 0; row < BATTLE_VIEW_MAP_ROWS; row++)
++    {
++        const u16 *box = &sTextbox[row * TILEMAP_COLUMNS];
++        u16 *gba = &tilemap[row * TILEMAP_COLUMNS];
++        u16 *wide = &sWideTextbox[row * BATTLE_VIEW_MAP_COLUMNS];
++
++        memcpy(&wide[WIDE_LEFT_COLUMN], &box[0], WIDE_MOVED_COLUMNS * sizeof(u16));
++        memcpy(&wide[WIDE_RIGHT_COLUMN], &box[SCREEN_COLUMNS - WIDE_MOVED_COLUMNS], WIDE_MOVED_COLUMNS * sizeof(u16));
++        if (box[0] == 0 || box[SCREEN_COLUMNS - 1] == 0) // not a box row
++            continue;
++        for (i = 0; i < 2; i++)
++        {
++            if (gba[i] == box[i])
++                gba[i] = box[2];
++            if (gba[SCREEN_COLUMNS - 1 - i] == box[SCREEN_COLUMNS - 1 - i])
++                gba[SCREEN_COLUMNS - 1 - i] = box[SCREEN_COLUMNS - 3];
++        }
++    }
++    CopyBgTilemapBufferToVram(0); // in this V-Blank: the DMA3 queue runs after the handler
++    sWideTextboxBuffer = tilemap;
++    return TRUE;
++}
++
++// From VBlankCB_Battle: the next frame is wide while BG0 is set up as the
++// battle's and holds the text box (not, for one, under the caught Pokemon's
++// Pokedex page, which keeps the battle's V-Blank handler and has no BG0;
++// GetBgTilemapBuffer goes on returning a BG's last buffer then).
++void ShowBattleWideView(void)
++{
++    u32 margin = PlatformBattleViewMargin();
++    u16 *tilemap = GetBgTilemapBuffer(0);
++    u16 bias[NUM_BACKGROUNDS][2] = {
++        {(WIDE_LEFT_COLUMN * 8 + margin) & 511, (WIDE_RIGHT_COLUMN + WIDE_MOVED_COLUMNS) * 8 - (DISPLAY_WIDTH + margin)},
++    };
++
++    if (margin == 0 || tilemap == NULL || GetBgAttribute(0, BG_ATTR_MAPBASEINDEX) != gBattleBgTemplates[0].mapBaseIndex)
++        return;
++    if (tilemap != sWideTextboxBuffer && !WidenTextbox(tilemap))
++        return;
++    // After a catch BG3 shows its platform-free half (gBattle_BG3_X 256,
++    // Cmd_displaydexinfo); its margins read that half too, 24 dots in from
++    // the screen's edges, not the edges of the half with the platforms. Every
++    // environment's map has rows of one tile there.
++    if (gBattle_BG3_X == 256)
++    {
++        bias[3][0] = 24;
++        bias[3][1] = 512 - 24;
++    }
++    PlatformBattleViewShow(sWideTextbox, bias);
++}
++#endif
++
+ void BattleInitBgsAndWindows(void)
+ {
++#ifdef PLATFORM_NATIVE
++    sWideTextboxBuffer = NULL;
++#endif
+     ResetBgsAndClearDma3BusyFlags(0);
+     InitBgsFromTemplates(0, gBattleBgTemplates, ARRAY_COUNT(gBattleBgTemplates));
+ 
+@@ -860,6 +962,9 @@ void LoadBattleTextboxAndBackground(void)
+ {
+     LZDecompressVram(gBattleTextboxTiles, (void *)(BG_CHAR_ADDR(0)));
+     CopyToBgTilemapBuffer(0, gBattleTextboxTilemap, 0, 0);
++#ifdef PLATFORM_NATIVE
++    sWideTextboxBuffer = NULL;
++#endif
+     CopyBgTilemapBufferToVram(0);
+     LoadCompressedPalette(gBattleTextboxPalette, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
+     LoadBattleMenuWindowGfx();
+@@ -1217,6 +1322,9 @@ bool8 LoadChosenBattleElement(u8 caseId)
+         break;
+     case 1:
+         CopyToBgTilemapBuffer(0, gBattleTextboxTilemap, 0, 0);
++#ifdef PLATFORM_NATIVE
++        sWideTextboxBuffer = NULL;
++#endif
+         CopyBgTilemapBufferToVram(0);
+         break;
+     case 2:
+diff --git a/src/battle_main.c b/src/battle_main.c
+index 27314c256..6af6e9d7d 100644
+--- a/src/battle_main.c
++++ b/src/battle_main.c
+@@ -1,6 +1,7 @@
+ #include "global.h"
+ #include "battle.h"
+ #include "battle_anim.h"
++#include "battle_bg.h"
+ #include "battle_ai_script_commands.h"
+ #include "battle_arena.h"
+ #include "battle_controllers.h"
+@@ -2103,6 +2104,9 @@ void VBlankCB_Battle(void)
+     ProcessSpriteCopyRequests();
+     TransferPlttBuffer();
+     ScanlineEffect_InitHBlankDmaTransfer();
++#ifdef PLATFORM_NATIVE
++    ShowBattleWideView();
++#endif
+ }
+ 
+ void SpriteCB_VsLetterDummy(struct Sprite *sprite)
