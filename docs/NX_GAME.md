@@ -25,7 +25,9 @@ take it from `PRET_PREPROC`, and the data is assembled with
 |---|---|
 | `sdmc:/switch/esmeralda-nx/esmeraldanx.nro` | the game |
 | `sdmc:/switch/esmeralda-nx/*.gba` | the owner's ROM under any name: each `.gba` there is checked by SHA-1 and the first match (by name) is used; none opens the system error applet |
-| `sdmc:/switch/esmeralda-nx/<rom name>.sav`, `.rtc` | the 128 KiB flash save (GBA layout) and the clock offset; the ROM's name with `.sav`, as mGBA names it, or an existing `emerald.sav` while no `<rom name>.sav` exists |
+| `sdmc:/switch/esmeralda-nx/saves/<user>/<rom name>.sav`, `.sav.rtc` | the 128 KiB flash save (GBA layout) and the clock offset, one folder per Switch user (Profiles, below); the ROM's name with `.sav`, as mGBA names it, or an existing `emerald.sav` while no `<rom name>.sav` exists |
+| `sdmc:/switch/esmeralda-nx/saves/<user>/profile.txt`, `imported.txt` | the user's nickname and first day, and what was copied into the folder when it was made; for people, the game does not read them |
+| `sdmc:/switch/esmeralda-nx/<rom name>.sav`, `emerald.sav` | saves from before profiles: copied into each new user folder, never changed again |
 | `sdmc:/switch/esmeralda-nx/args.txt` | optional: the host build's options (`--press`, `--frames`, `--shot`, `--save`, `--headless`, `--replay`, `--narrow`), plus `--ff-mult N` and `--filter nearest\|sharp` |
 | `sdmc:/switch/esmeralda-nx/logs/<run>/` | `boot.log`, `frames.csv`, `stdout.log`, `stderr.log`, `crash.txt`; `replay/` for a replay (run log, screenshots, save) |
 
@@ -36,6 +38,56 @@ the PPU (`frame_skip_next_picture`).
 
 Audio: the 65536 Hz mix is resampled linearly to audren's 48 kHz
 (`platform/switch/nx_sound.c`).
+
+## Profiles
+
+Each Switch user has their own save, chosen at launch as the owner's
+dw3-switch does it (its `docs/PER_USER_SAVES.md`;
+`platform/switch/nx_profile.c`):
+
+1. `accountInitialize`. If the account service fails, the save folder is
+   `saves/shared/`.
+2. The preselected user (`accountGetPreselectedUser`): a HOME forwarder or
+   an hbmenu started over a game (title override) passes the user picked on
+   HOME, and no selector is shown.
+3. Else the only user, when the console has one.
+4. Else the system's profile selector (`pselShowUserSelector`). If the
+   player cancels it, the game does not start: nothing is written and the
+   NRO returns to where it was launched from.
+
+The user's folder is `saves/<uid>/`, the account's 32 hex digits (uid[0]
+then uid[1]), with `profile.txt` (`nickname=`, `first_seen=`) to tell the
+folders apart. Another profile cannot see it in the game, but the files are
+plain files on the SD: this separates players, it does not protect saves.
+
+**The old save.** The first time a user's folder is made, the saves in
+`sdmc:/switch/esmeralda-nx/` (`<rom name>.sav` and `emerald.sav`, each with
+its `.rtc` and any `.tmp` a stopped write left) are copied into it, and
+`imported.txt` records what was copied. They are copied, never moved: the
+originals stay as they are, and every user who starts the game for the
+first time gets a copy of them. The folder is filled under
+`saves/<uid>.tmp` and renamed, so a stop half way copies again next time.
+If the folder cannot be made, the game plays on the base folder, as before
+profiles, and logs it.
+
+The port's own settings stay one file for every user. `--save` (the
+Ryujinx tools pass `--save sdmc:/switch/esmeralda-nx/emerald.sav`) and
+`--replay` skip the whole step: no account call, no folder.
+
+boot.log has a `profile:` line for each step: the applet type, the result
+code of each call, the user count, why the user was chosen, the folder, each
+file copied or `folder exists: no copy`, the save, and `account service
+closed` at exit. The OLED's answers (preselected or not, from the Album and
+from a forwarder; the selector's result on a cancel) are not checked yet.
+
+Ryujinx (2026-12-14) starts an NRO as an Application and passes its
+last-opened user as the preselected one (`accountGetPreselectedUser rc=0x0
+valid=1`), with one user or two, so it never shows the selector and the
+cancel path cannot be run there. A plain launch made
+`saves/00000000000000010000000000000000/` (nickname RyuPlayer), copied the
+base folder's `rom.sav` into it, continued it (Teros on the CONTINUE
+screen) and saved there (counter 1 to 2), and the base `rom.sav` kept its
+sha1; the next launch logged `folder exists: no copy`.
 
 ## Replays
 
