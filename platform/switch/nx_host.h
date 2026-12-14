@@ -60,6 +60,20 @@ bool nx_host_should_quit(void);
  * most once per 60 Hz display refresh. */
 void nx_host_present(const uint16_t *gba555, int w, int h);
 
+/* The frame's own stage times, logged in frames.csv after late_ms by the
+ * next nx_host_present (0 when never set). The game's: game code, lines,
+ * PPU, V-Blank, m4a's SoundMain (inside V-Blank), sound mix. */
+#define NX_HOST_STAGES 6
+void nx_host_set_stages(const uint64_t ns[NX_HOST_STAGES]);
+
+/* Converts row y of the next picture, w dots of gba555, for the texture.
+ * Any thread may convert distinct rows at once; nx_host_present_converted
+ * then draws the picture without converting it again. */
+void nx_host_convert_row(int y, const uint16_t *gba555, int w);
+/* nx_host_present for a w x h picture whose rows nx_host_convert_row has
+ * converted since the last present. */
+void nx_host_present_converted(int w, int h);
+
 /* Whether the next nx_host_present will draw its picture: always at 1x;
  * while fast-forwarding, only when a display refresh has gone by. A caller
  * that skips rendering the frames this refuses passes NULL for them. */

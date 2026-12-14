@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 #include "audio.h"
 #include "audio_dump.h"
@@ -22,6 +23,7 @@
 #include "sound_grid.h"
 #include "sound_mix.h"
 #include "timer.h"
+#include "video.h"
 
 /* Frames of sound queued before playback starts, so the device does not
  * starve on the first frames (uehlbran's frame.c). */
@@ -36,6 +38,8 @@ static struct {
     bool check_lines; /* ESMERALDA_PPU_CHECK: deferred lines vs drawn at their moment */
     uint32_t check_failures;
     uint32_t audio_frames_queued;
+    uint64_t stage_ns[FRAME_STAGE_COUNT];
+    uint64_t hook_returned_ns; /* 0 before the first frame */
     struct sound_grid grid;
     struct sound_mix_state mix;
     uint16_t pixels[PPU_VIEW_WIDTH * FRAME_HEIGHT];
@@ -147,11 +151,14 @@ static void report_render_error(const char *what, unsigned line, int result)
 }
 
 /* A line's registers are captured at its moment in the frame and the line
- * is drawn after the last one (draw_lines). The pixels are the same: between
- * the lines only H-Blank DMA and the H-Blank and V-Count handlers run, and
- * in pret they write I/O registers only (the scanline effects, the battle
- * transitions), which the capture holds. VRAM, palette RAM and OAM change
- * at V-Blank and in game code, after the frame's lines are drawn.
+ * is drawn after the last one (draw_lines_start). The pixels are the same:
+ * between the lines only H-Blank DMA and the H-Blank and V-Count handlers
+ * run, and in pret they write I/O registers only (the scanline effects, the
+ * battle transitions), which the capture holds. VRAM, palette RAM and OAM
+ * change at V-Blank and in game code; the lines are drawn from a copy of
+ * VRAM and palette RAM taken after line 159 (ppu_draw_begin) and the OAM
+ * read at line 0, so the workers draw them while V-Blank and the sound mix
+ * run on this thread (draw_lines_finish joins them).
  * ESMERALDA_PPU_CHECK=1 also draws each line at its moment and reports a
  * frame where the two differ. */
 static void capture_line(uint16_t line)
@@ -166,13 +173,22 @@ static void capture_line(uint16_t line)
 
 static void draw_captured(unsigned line)
 {
-    report_render_error("ppu_draw_captured_line", line,
-                        ppu_draw_captured_line((uint16_t)line, &frame.pixels[(size_t)line * ppu_line_width()]));
+    uint16_t *row = &frame.pixels[(size_t)line * ppu_line_width()];
+
+    report_render_error("ppu_draw_captured_line", line, ppu_draw_captured_line((uint16_t)line, row));
+    video_line_drawn(line, row, ppu_line_width());
 }
 
-static void draw_lines(void)
+static void draw_lines_start(void)
 {
-    line_workers_run(draw_captured, LCD_VISIBLE_LINES);
+    ppu_draw_begin();
+    line_workers_start(draw_captured, LCD_VISIBLE_LINES);
+}
+
+static void draw_lines_finish(void)
+{
+    line_workers_finish();
+    ppu_draw_end();
     if (frame.check_lines
         && memcmp(frame.pixels, frame.check_pixels, sizeof frame.pixels[0] * ppu_line_width() * LCD_VISIBLE_LINES)) {
         if (frame.check_failures++ == 0)
@@ -185,8 +201,25 @@ void frame_skip_next_picture(bool skip)
     frame.skip_picture = skip;
 }
 
+static uint64_t now_ns(void)
+{
+    struct timespec ts;
+
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (uint64_t)ts.tv_sec * 1000000000u + (uint64_t)ts.tv_nsec;
+}
+
+const uint64_t *frame_stage_ns(void)
+{
+    return frame.stage_ns;
+}
+
 void frame_run(void)
 {
+    const uint64_t start = now_ns();
+    uint64_t t = start;
+
+    frame.stage_ns[FRAME_STAGE_GAME] = frame.hook_returned_ns != 0 ? start - frame.hook_returned_ns : 0;
     for (uint16_t line = 0; line < LCD_VISIBLE_LINES; line++) {
         raise_and_dispatch(lcd_status_begin_line(line));
         if (!frame.skip_picture)
@@ -195,8 +228,12 @@ void frame_run(void)
         (void)dma_run_timing(DMA_TIMING_HBLANK);
         raise_and_dispatch(hblank);
     }
+    frame.stage_ns[FRAME_STAGE_LINES] = now_ns() - t;
+    t += frame.stage_ns[FRAME_STAGE_LINES];
     if (!frame.skip_picture)
-        draw_lines();
+        draw_lines_start();
+    const uint64_t draw_start_ns = now_ns() - t;
+    t += draw_start_ns;
     timer_advance(GBA_CYCLES_PER_FRAME);
     raise_and_dispatch(0);
 
@@ -205,7 +242,14 @@ void frame_run(void)
     (void)dma_run_timing(DMA_TIMING_VBLANK);
     raise_and_dispatch(vblank);
     raise_and_dispatch(lcd_status_begin_line(LCD_LINE_GAME_LOGIC));
+    frame.stage_ns[FRAME_STAGE_VBLANK] = now_ns() - t;
+    t += frame.stage_ns[FRAME_STAGE_VBLANK];
     mix_sound();
+    frame.stage_ns[FRAME_STAGE_MIX] = now_ns() - t;
+    t += frame.stage_ns[FRAME_STAGE_MIX];
+    if (!frame.skip_picture)
+        draw_lines_finish();
+    frame.stage_ns[FRAME_STAGE_PPU] = draw_start_ns + (now_ns() - t);
 
     frame.frames++;
     if (interrupt_halted()) {
@@ -215,4 +259,5 @@ void frame_run(void)
     if (frame.host != NULL
         && !frame.host(frame.frames, frame.skip_picture ? NULL : frame.pixels, ppu_line_width()))
         frame.host = NULL;
+    frame.hook_returned_ns = now_ns();
 }

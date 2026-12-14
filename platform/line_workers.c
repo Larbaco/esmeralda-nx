@@ -4,10 +4,14 @@
  */
 #include "line_workers.h"
 
-void line_workers_run(void (*job)(unsigned i), unsigned count)
+void line_workers_start(void (*job)(unsigned i), unsigned count)
 {
     for (unsigned i = 0; i < count; i++)
         job(i);
+}
+
+void line_workers_finish(void)
+{
 }
 
 void line_workers_shutdown(void)

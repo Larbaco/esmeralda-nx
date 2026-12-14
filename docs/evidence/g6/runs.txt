@@ -1,0 +1,98 @@
+# G6 work: G2 segment runs in Ryujinx handheld (tools/nx-g2.sh, tools/nx-g2-ab.sh), in the order run.
+# One line per run: trace check | fps | dt p99 | work_ms mean and p50 | stage means (ms; frames.csv,
+# platform/frame.h; m4a runs inside vblank; render is the render thread's, off the game thread)
+# | host load (and, from ab5 on, memory pressure and Ryujinx pauses: frames over 100 ms) | G2 verdict.
+# A/B sessions interleave their NROs; only runs on an unsaturated host with no pause are compared.
+# Labels (NRO code):
+#   base     278fe85 (the baseline)            stages   8bf0697 (frames.csv stages, same code)
+#   o3       8bf0697, whole NRO at -O3 (dropped) compose  7d2e733          pc/pv  7d2e733/14a48cc + draw timers (profiling)
+#   convert  14a48cc        render  e128c34     o3p      67b9bd8          o3plto 67b9bd8 + platform LTO (dropped)
+#   tile     b8dd59a        overlap f059795     obj      f059795 + per-tile OBJ rows without vectors (folded into a557228)
+#   logfmt   6b42d37        objvec  a557228     targets  4605ff7          ptr    13de4f8
+#   prof-*   profiling builds (timers in boot.log/stderr.log), not compared
+# ab1 o3-handheld-2 ran while this agent built on the host; ab4 render-handheld-2, ab2 compose-1 and others
+# with pauses ran while the host's swap was full (memory pressure logged from ab5 on).
+
+## single runs
+base-h-0:  125.57 s, 59.727 fps  work ms p50 3.026 p95 4.821 p99 7.906 max 31.453 mean 3.348
+stages-h-0:  125.57 s, 59.727 fps  work ms p50 2.932 p95 4.562 p99 6.950 max 32.421 mean 3.226
+
+## ab1
+stages-handheld-1      trace: same | 59.727 fps | p99 16.751 | work mean 3.470 p50 3.093 | game 0.090 lines 0.072 ppu 1.871 vblank 0.092 m4a 0.042 mix 0.254 draw 0.990 | host 33% busy, 0.0 s at >=95% | PASS
+o3-handheld-1          trace: same | 59.727 fps | p99 16.750 | work mean 3.100 p50 2.794 | game 0.096 lines 0.043 ppu 1.546 vblank 0.092 m4a 0.046 mix 0.212 draw 1.006 | host 34% busy, 0.0 s at >=95% | PASS
+stages-handheld-2      trace: same | 59.727 fps | p99 16.749 | work mean 3.384 p50 3.087 | game 0.088 lines 0.071 ppu 1.775 vblank 0.091 m4a 0.041 mix 0.243 draw 1.010 | host 31% busy, 0.0 s at >=95% | PASS
+o3-handheld-2          trace: same | 58.890 fps | p99 19.886 | work mean 4.298 p50 3.427 | game 0.120 lines 0.053 ppu 2.028 vblank 0.138 m4a 0.081 mix 0.267 draw 1.552 | host 46% busy, 0.5 s at >=95% | FAIL
+
+## ab2
+stages-handheld-1      trace: same | 59.727 fps | p99 16.750 | work mean 3.526 p50 3.174 | game 0.090 lines 0.075 ppu 1.887 vblank 0.094 m4a 0.043 mix 0.261 draw 1.014 | host 41% busy, 0.0 s at >=95% | PASS
+compose-handheld-1     trace: same | 58.076 fps | p99 16.911 | work mean 3.603 p50 2.636 | game 0.296 lines 0.071 ppu 1.416 vblank 0.091 m4a 0.042 mix 0.252 draw 1.252 | host 31% busy, 0.0 s at >=95% | FAIL
+stages-handheld-2      trace: same | 59.727 fps | p99 16.747 | work mean 3.244 p50 2.976 | game 0.089 lines 0.068 ppu 1.710 vblank 0.089 m4a 0.042 mix 0.249 draw 0.942 | host 26% busy, 0.0 s at >=95% | PASS
+compose-handheld-2     trace: same | 59.727 fps | p99 16.745 | work mean 2.836 p50 2.569 | game 0.090 lines 0.069 ppu 1.305 vblank 0.087 m4a 0.040 mix 0.244 draw 0.947 | host 23% busy, 0.0 s at >=95% | PASS
+
+## prof1
+pc-handheld-1          trace: same | 59.567 fps | p99 19.182 | work mean 3.173 p50 2.560 | game 0.204 lines 0.073 ppu 1.346 vblank 0.104 m4a 0.045 mix 0.241 draw 1.086 | host 24% busy, 0.0 s at >=95% | FAIL
+pv-handheld-1          trace: same | 59.727 fps | p99 16.747 | work mean 2.744 p50 2.495 | game 0.086 lines 0.069 ppu 1.386 vblank 0.087 m4a 0.040 mix 0.239 draw 0.782 | host 23% busy, 0.0 s at >=95% | PASS
+
+## ab3
+render-handheld-1      trace: same | 59.727 fps | p99 16.746 | work mean 1.985 p50 1.762 | game 0.087 lines 0.066 ppu 1.390 vblank 0.088 m4a 0.040 mix 0.246 draw 0.012 render 0.795 | host 24% busy, 0.0 s at >=95% | PASS
+convert-handheld-1     trace: same | 59.727 fps | p99 16.744 | work mean 2.721 p50 2.475 | game 0.084 lines 0.067 ppu 1.374 vblank 0.087 m4a 0.040 mix 0.237 draw 0.776 | host 26% busy, 0.0 s at >=95% | PASS
+
+## ab4
+render-handheld-1      trace: same | 59.727 fps | p99 16.746 | work mean 2.001 p50 1.762 | game 0.087 lines 0.066 ppu 1.388 vblank 0.091 m4a 0.040 mix 0.243 draw 0.023 render 0.825 | host 23% busy, 0.0 s at >=95% | PASS
+o3p-handheld-1         trace: same | 59.727 fps | p99 16.747 | work mean 1.904 p50 1.754 | game 0.084 lines 0.041 ppu 1.369 vblank 0.089 m4a 0.045 mix 0.210 draw 0.012 render 0.801 | host 25% busy, 0.0 s at >=95% | PASS
+o3plto-handheld-1      trace: same | 58.941 fps | p99 16.908 | work mean 2.291 p50 1.769 | game 0.155 lines 0.053 ppu 1.335 vblank 0.107 m4a 0.065 mix 0.284 draw 0.206 render 1.059 | host 24% busy, 0.0 s at >=95% | FAIL
+render-handheld-2      trace: same | 57.442 fps | p99 16.747 | work mean 2.677 p50 1.765 | game 0.093 lines 0.066 ppu 1.392 vblank 0.088 m4a 0.041 mix 0.244 draw 0.698 render 1.504 | host 23% busy, 0.0 s at >=95% | FAIL
+o3p-handheld-2         trace: same | 59.727 fps | p99 16.747 | work mean 1.961 p50 1.768 | game 0.092 lines 0.042 ppu 1.414 vblank 0.089 m4a 0.045 mix 0.212 draw 0.013 render 0.809 | host 28% busy, 0.0 s at >=95% | PASS
+o3plto-handheld-2      trace: same | 59.727 fps | p99 16.745 | work mean 1.896 p50 1.721 | game 0.083 lines 0.036 ppu 1.298 vblank 0.092 m4a 0.050 mix 0.279 draw 0.012 render 0.792 | host 23% busy, 0.0 s at >=95% | PASS
+
+## ab5
+o3p-handheld-1         trace: same | 59.727 fps | p99 16.745 | work mean 1.867 p50 1.699 | game 0.084 lines 0.040 ppu 1.347 vblank 0.087 m4a 0.044 mix 0.203 draw 0.010 render 0.790 | host 22% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+tile-handheld-1        trace: same | 59.727 fps | p99 16.745 | work mean 1.812 p50 1.637 | game 0.086 lines 0.040 ppu 1.285 vblank 0.087 m4a 0.044 mix 0.207 draw 0.011 render 0.783 | host 23% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+o3p-handheld-2         trace: same | 59.727 fps | p99 16.755 | work mean 1.973 p50 1.793 | game 0.090 lines 0.044 ppu 1.420 vblank 0.092 m4a 0.045 mix 0.214 draw 0.014 render 0.819 | host 29% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+tile-handheld-2        trace: same | 59.727 fps | p99 16.745 | work mean 1.829 p50 1.635 | game 0.085 lines 0.040 ppu 1.298 vblank 0.087 m4a 0.044 mix 0.208 draw 0.013 render 0.791 | host 23% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+
+## ab6
+tile-handheld-1        trace: same | 59.727 fps | p99 16.746 | work mean 1.858 p50 1.706 | game 0.087 lines 0.041 ppu 1.319 vblank 0.089 m4a 0.045 mix 0.212 draw 0.012 render 0.799 | host 24% busy, 0.0 s at >=95%, mem pressure 0.5%, 0 pauses | PASS
+overlap-handheld-1     trace: same | 59.727 fps | p99 16.745 | work mean 1.689 p50 1.525 | game 0.088 lines 0.039 ppu 1.143 vblank 0.088 m4a 0.045 mix 0.218 draw 0.014 render 0.788 | host 23% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+tile-handheld-2        trace: same | 59.727 fps | p99 16.747 | work mean 1.820 p50 1.642 | game 0.084 lines 0.040 ppu 1.297 vblank 0.086 m4a 0.044 mix 0.204 draw 0.014 render 0.796 | host 23% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+overlap-handheld-2     trace: same | 59.727 fps | p99 16.747 | work mean 1.776 p50 1.613 | game 0.085 lines 0.043 ppu 1.214 vblank 0.091 m4a 0.047 mix 0.229 draw 0.012 render 0.810 | host 28% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+
+## ab7
+overlap-handheld-1     trace: same | 59.528 fps | p99 16.748 | work mean 1.842 p50 1.520 | game 0.144 lines 0.039 ppu 1.166 vblank 0.092 m4a 0.045 mix 0.224 draw 0.069 render 0.879 | host 24% busy, 0.2 s at >=95%, mem pressure 0.4%, 2 pauses | PASS
+obj-handheld-1         trace: same | 59.727 fps | p99 16.746 | work mean 1.730 p50 1.591 | game 0.085 lines 0.040 ppu 1.191 vblank 0.087 m4a 0.045 mix 0.221 draw 0.009 render 0.778 | host 23% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+overlap-handheld-2     trace: same | 55.541 fps | p99 17.586 | work mean 3.169 p50 1.623 | game 0.861 lines 0.041 ppu 1.255 vblank 0.110 m4a 0.048 mix 0.231 draw 0.512 render 1.537 | host 28% busy, 0.0 s at >=95%, mem pressure 0.8%, 34 pauses | FAIL
+obj-handheld-2         trace: same | 59.727 fps | p99 16.746 | work mean 1.742 p50 1.587 | game 0.084 lines 0.039 ppu 1.199 vblank 0.088 m4a 0.045 mix 0.223 draw 0.011 render 0.782 | host 23% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+
+## ab8
+overlap-handheld-1     trace: same | 59.727 fps | p99 17.539 | work mean 1.857 p50 1.576 | game 0.092 lines 0.041 ppu 1.205 vblank 0.092 m4a 0.048 mix 0.226 draw 0.078 render 0.960 | host 25% busy, 0.0 s at >=95%, mem pressure 0.3%, 0 pauses | FAIL
+logfmt-handheld-1      trace: same | 59.727 fps | p99 16.746 | work mean 1.728 p50 1.574 | game 0.085 lines 0.044 ppu 1.195 vblank 0.092 m4a 0.047 mix 0.231 draw 0.011 render 0.794 | host 28% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+objvec-handheld-1      trace: same | 59.727 fps | p99 16.745 | work mean 1.626 p50 1.467 | game 0.087 lines 0.040 ppu 1.115 vblank 0.087 m4a 0.045 mix 0.220 draw 0.010 render 0.789 | host 23% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+overlap-handheld-2     trace: same | 59.727 fps | p99 16.746 | work mean 1.688 p50 1.542 | game 0.084 lines 0.040 ppu 1.150 vblank 0.088 m4a 0.046 mix 0.215 draw 0.011 render 0.783 | host 23% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+logfmt-handheld-2      trace: same | 59.727 fps | p99 16.745 | work mean 1.655 p50 1.491 | game 0.086 lines 0.041 ppu 1.139 vblank 0.087 m4a 0.045 mix 0.220 draw 0.011 render 0.782 | host 23% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+objvec-handheld-2      trace: same | 59.727 fps | p99 16.744 | work mean 1.629 p50 1.480 | game 0.084 lines 0.040 ppu 1.122 vblank 0.087 m4a 0.045 mix 0.217 draw 0.009 render 0.779 | host 23% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+
+## ab9
+objvec-handheld-1      trace: same | 59.727 fps | p99 16.744 | work mean 1.637 p50 1.487 | game 0.085 lines 0.041 ppu 1.118 vblank 0.087 m4a 0.045 mix 0.221 draw 0.013 render 0.786 | host 27% busy, 0.0 s at >=95%, mem pressure 1.1%, 0 pauses | PASS
+targets-handheld-1     trace: same | 59.727 fps | p99 16.744 | work mean 1.595 p50 1.457 | game 0.084 lines 0.040 ppu 1.083 vblank 0.089 m4a 0.046 mix 0.219 draw 0.009 render 0.780 | host 24% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+objvec-handheld-2      trace: same | 59.727 fps | p99 16.745 | work mean 1.628 p50 1.464 | game 0.083 lines 0.040 ppu 1.118 vblank 0.088 m4a 0.045 mix 0.219 draw 0.011 render 0.780 | host 23% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+targets-handheld-2     trace: same | 59.727 fps | p99 16.746 | work mean 1.591 p50 1.451 | game 0.085 lines 0.040 ppu 1.081 vblank 0.087 m4a 0.045 mix 0.216 draw 0.011 render 0.788 | host 23% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+
+## ab10
+targets-handheld-1     trace: same | 59.727 fps | p99 16.746 | work mean 1.603 p50 1.457 | game 0.085 lines 0.040 ppu 1.090 vblank 0.088 m4a 0.045 mix 0.220 draw 0.010 render 0.779 | host 24% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+ptr-handheld-1         trace: same | 59.727 fps | p99 16.744 | work mean 1.510 p50 1.379 | game 0.085 lines 0.040 ppu 0.996 vblank 0.088 m4a 0.045 mix 0.220 draw 0.011 render 0.783 | host 23% busy, 0.0 s at >=95%, mem pressure 0.4%, 0 pauses | PASS
+targets-handheld-2     trace: same | 59.727 fps | p99 16.746 | work mean 1.591 p50 1.457 | game 0.087 lines 0.040 ppu 1.078 vblank 0.088 m4a 0.045 mix 0.218 draw 0.010 render 0.777 | host 22% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+ptr-handheld-2         trace: same | 59.727 fps | p99 16.757 | work mean 1.663 p50 1.426 | game 0.086 lines 0.042 ppu 1.098 vblank 0.092 m4a 0.047 mix 0.238 draw 0.033 render 0.869 | host 29% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+
+## g6 handheld: the G6 session, 278fe85 (base) against 13de4f8 (final), interleaved
+base-handheld-1        trace: same | 59.727 fps | p99 16.746 | work mean 3.193 p50 2.938 | draw 0.948 | host 23% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+final-handheld-1       trace: same | 59.727 fps | p99 16.745 | work mean 1.537 p50 1.389 | game 0.089 lines 0.042 ppu 1.014 vblank 0.089 m4a 0.047 mix 0.221 draw 0.011 render 0.793 | host 24% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+base-handheld-2        trace: same | 59.727 fps | p99 16.748 | work mean 3.219 p50 2.947 | draw 0.961 | host 24% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+final-handheld-2       trace: same | 59.654 fps | p99 16.745 | work mean 1.537 p50 1.375 | game 0.085 lines 0.040 ppu 1.004 vblank 0.088 m4a 0.045 mix 0.216 draw 0.035 render 0.809 | host 22% busy, 0.0 s at >=95%, mem pressure 0.0%, 1 pauses | PASS
+base-handheld-3        trace: same | 59.727 fps | p99 16.745 | work mean 3.213 p50 2.942 | draw 0.951 | host 24% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+final-handheld-3       trace: same | 59.727 fps | p99 16.746 | work mean 1.584 p50 1.422 | game 0.102 lines 0.041 ppu 1.038 vblank 0.095 m4a 0.051 mix 0.225 draw 0.014 render 0.804 | host 28% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+
+## g6 docked
+base-docked-1          trace: same | 59.727 fps | p99 16.746 | work mean 3.213 p50 2.954 | draw 0.955 | host 29% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+final-docked-1         trace: same | 59.727 fps | p99 16.745 | work mean 1.524 p50 1.388 | game 0.083 lines 0.040 ppu 1.007 vblank 0.089 m4a 0.046 mix 0.222 draw 0.012 render 0.779 | host 29% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+base-docked-2          trace: same | 59.727 fps | p99 16.746 | work mean 3.210 p50 2.948 | draw 0.953 | host 29% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+final-docked-2         trace: same | 59.727 fps | p99 16.746 | work mean 1.524 p50 1.383 | game 0.086 lines 0.039 ppu 1.004 vblank 0.088 m4a 0.046 mix 0.226 draw 0.011 render 0.790 | host 28% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS

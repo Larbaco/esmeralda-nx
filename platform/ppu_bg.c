@@ -21,9 +21,9 @@
  * map's bias; without one, and on a rotation/scaling BG, it is transparent.
  * A mosaic block's first dot decides which map it reads.
  *
- * VRAM reads go through ppu_bg_vram_byte()/ppu_bg_vram_halfword(), which read
- * 0 beyond the 64 KiB BG area (ppu_internal.h). Arithmetic on the signed
- * reference point stays within int32_t (|X| < 2^27, |PA * 239| < 2^23) and
+ * VRAM reads go through ppu_bg_vram_byte()/ppu_bg_vram_halfword() (and a tile
+ * row's four bytes, read together), which read 0 beyond the 64 KiB BG area
+ * (ppu_internal.h). Arithmetic on the signed reference point stays within int32_t (|X| < 2^27, |PA * 239| < 2^23) and
  * the 28-bit wrap is done in uint32_t; no right shift of a negative value.
  */
 #include "ppu_internal.h"
@@ -133,15 +133,18 @@ static uint32_t size_field(uint16_t bgcnt)
 }
 
 /* The colour of 8bpp dot (col, row) of tile, or PPU_TRANSPARENT for index 0. */
-static uint16_t dot_8bpp(uint32_t chars, uint32_t tile, uint32_t col, uint32_t row)
+static uint16_t dot_8bpp(const unsigned char *vram, const unsigned char *pltt, uint32_t chars, uint32_t tile,
+                         uint32_t col, uint32_t row)
 {
-    const uint8_t index = ppu_bg_vram_byte(chars + tile * PPU_TILE_BYTES_8BPP + row * PPU_TILE_ROW_BYTES_8BPP + col);
-    return index == 0 ? PPU_TRANSPARENT : ppu_palette_colour(index);
+    const uint8_t index =
+        ppu_bg_vram_byte(vram, chars + tile * PPU_TILE_BYTES_8BPP + row * PPU_TILE_ROW_BYTES_8BPP + col);
+    return index == 0 ? PPU_TRANSPARENT : ppu_palette_colour(pltt, index);
 }
 
 /* ---- text backgrounds ---- */
 
 struct text_layout {
+    const unsigned char *vram, *pltt; /* ppu_vram, ppu_pltt */
     uint32_t chars, screens;
     uint32_t width_mask, height_mask; /* map size in dots, minus 1 */
     uint32_t blocks_across;           /* screen blocks per row of the map: 1 or 2 */
@@ -154,6 +157,8 @@ static struct text_layout text_layout(uint16_t bgcnt)
     const uint32_t width = (size & TEXT_SIZE_WIDE) ? TWO_SCREEN_BLOCKS_DOTS : SCREEN_BLOCK_DOTS;
     const uint32_t height = (size & TEXT_SIZE_TALL) ? TWO_SCREEN_BLOCKS_DOTS : SCREEN_BLOCK_DOTS;
     return (struct text_layout){
+        .vram = ppu_vram,
+        .pltt = ppu_pltt,
         .chars = char_base(bgcnt),
         .screens = screen_base(bgcnt),
         .width_mask = width - 1,
@@ -174,13 +179,13 @@ static uint16_t entry_dot(const struct text_layout *bg, uint16_t entry, uint32_t
     if (entry & MAP_VFLIP)
         row = TILE_LAST_DOT - row;
     if (bg->eight_bpp) /* the entry's palette number is not used */
-        return dot_8bpp(bg->chars, tile, col, row);
-    const uint8_t pair = ppu_bg_vram_byte(bg->chars + tile * PPU_TILE_BYTES_4BPP + row * PPU_TILE_ROW_BYTES_4BPP
-                                          + col / PPU_DOTS_PER_BYTE_4BPP);
+        return dot_8bpp(bg->vram, bg->pltt, bg->chars, tile, col, row);
+    const uint8_t pair = ppu_bg_vram_byte(bg->vram, bg->chars + tile * PPU_TILE_BYTES_4BPP
+                                                        + row * PPU_TILE_ROW_BYTES_4BPP + col / PPU_DOTS_PER_BYTE_4BPP);
     const uint32_t index = ppu_4bpp_index(pair, col);
     if (index == 0)
         return PPU_TRANSPARENT;
-    return ppu_palette_colour_4bpp(PPU_BACKDROP_COLOUR_INDEX, (uint32_t)(entry >> MAP_PALETTE_SHIFT), index);
+    return ppu_palette_colour_4bpp(bg->pltt, PPU_BACKDROP_COLOUR_INDEX, (uint32_t)(entry >> MAP_PALETTE_SHIFT), index);
 }
 
 /* The colour at map dot (mx, my), or PPU_TRANSPARENT. */
@@ -189,8 +194,8 @@ static uint16_t text_dot(const struct text_layout *bg, uint32_t mx, uint32_t my)
     const uint32_t block = mx / SCREEN_BLOCK_DOTS + (my / SCREEN_BLOCK_DOTS) * bg->blocks_across;
     const uint32_t entry_index = ((my % SCREEN_BLOCK_DOTS) / PPU_TILE_SIZE) * SCREEN_BLOCK_ENTRIES_ACROSS
                                  + (mx % SCREEN_BLOCK_DOTS) / PPU_TILE_SIZE;
-    const uint16_t entry = ppu_bg_vram_halfword(bg->screens + block * SCREEN_BLOCK_BYTES
-                                                + entry_index * TEXT_ENTRY_BYTES);
+    const uint16_t entry = ppu_bg_vram_halfword(bg->vram, bg->screens + block * SCREEN_BLOCK_BYTES
+                                                              + entry_index * TEXT_ENTRY_BYTES);
     return entry_dot(bg, entry, mx, my);
 }
 
@@ -210,6 +215,29 @@ static uint16_t wide_dot(const struct text_layout *bg, const struct ppu_view *vi
     return entry_dot(bg, entry, wx, my);
 }
 
+/* A whole 4bpp tile row, the eight dots of `dots` (dot c in bits 4c-4c+3,
+ * mirrored when hflip) in palette bank `bank`, at once: entry_row's colours,
+ * looked up as a shuffle of the bank's 16 palette entries. GCC vector types:
+ * NEON on the Switch, generic code on other hosts. */
+typedef uint16_t u16x8 __attribute__((vector_size(16)));
+typedef uint32_t u32x8 __attribute__((vector_size(32)));
+
+static void tile_row_4bpp(const unsigned char *pltt, uint32_t dots, uint32_t bank, bool hflip,
+                          uint16_t out[PPU_TILE_SIZE])
+{
+    static const u32x8 shifts = {0, 4, 8, 12, 16, 20, 24, 28};
+    static const u32x8 mirrored = {28, 24, 20, 16, 12, 8, 4, 0};
+    const u32x8 nibbles = (((u32x8){0} + dots) >> (hflip ? mirrored : shifts)) & PPU_NIBBLE_MASK;
+    const u16x8 index = __builtin_convertvector(nibbles, u16x8);
+    u16x8 low, high; /* colours 0-7 and 8-15 of the bank */
+    memcpy(&low, pltt + bank * PPU_PALETTE_BANK_COLOURS * PPU_COLOUR_BYTES, sizeof low);
+    memcpy(&high, pltt + (bank * PPU_PALETTE_BANK_COLOURS + 8u) * PPU_COLOUR_BYTES, sizeof high);
+    const u16x8 colours = __builtin_shuffle(low, high, index) & PPU_COLOUR_MASK;
+    const u16x8 transparent = (u16x8)(index == 0);
+    const u16x8 dot = (colours & ~transparent) | (PPU_TRANSPARENT & transparent);
+    memcpy(out, &dot, sizeof dot);
+}
+
 /* Dots first..first+count-1 (count <= 8 - first) of the row of map entry
  * `entry` that map line my shows, into out: entry_dot for each, with the
  * tile row read once. */
@@ -224,24 +252,33 @@ static void entry_row(const struct text_layout *bg, uint16_t entry, uint32_t my,
     if (bg->eight_bpp) {
         const uint32_t base = bg->chars + tile * PPU_TILE_BYTES_8BPP + row * PPU_TILE_ROW_BYTES_8BPP;
         for (uint32_t k = 0; k < count; k++) {
-            const uint8_t index = ppu_bg_vram_byte(base + ((first + k) ^ flip));
-            out[k] = index == 0 ? PPU_TRANSPARENT : ppu_palette_colour(index);
+            const uint8_t index = ppu_bg_vram_byte(bg->vram, base + ((first + k) ^ flip));
+            out[k] = index == 0 ? PPU_TRANSPARENT : ppu_palette_colour(bg->pltt, index);
         }
         return;
     }
     const uint32_t base = bg->chars + tile * PPU_TILE_BYTES_4BPP + row * PPU_TILE_ROW_BYTES_4BPP;
-    /* The row's eight 4-bit dots, dot c in bits 4c-4c+3. */
-    const uint32_t dots = (uint32_t)ppu_bg_vram_byte(base) | (uint32_t)ppu_bg_vram_byte(base + 1) << 8
-                          | (uint32_t)ppu_bg_vram_byte(base + 2) << 16 | (uint32_t)ppu_bg_vram_byte(base + 3) << 24;
+    /* The row's eight 4-bit dots, dot c in bits 4c-4c+3: four bytes from a
+     * multiple of 4, so all inside the BG area or all beyond it (0). */
+    uint32_t dots = 0;
+    if (base < PPU_BG_VRAM_SIZE) {
+        const unsigned char *row_bytes = bg->vram + base;
+        dots = (uint32_t)row_bytes[0] | (uint32_t)row_bytes[1] << 8 | (uint32_t)row_bytes[2] << 16
+               | (uint32_t)row_bytes[3] << 24;
+    }
     if (dots == 0) {
         for (uint32_t k = 0; k < count; k++)
             out[k] = PPU_TRANSPARENT;
         return;
     }
+    if (first == 0 && count == PPU_TILE_SIZE) {
+        tile_row_4bpp(bg->pltt, dots, (uint32_t)(entry >> MAP_PALETTE_SHIFT), flip != 0, out);
+        return;
+    }
     const uint32_t palette = (uint32_t)(entry >> MAP_PALETTE_SHIFT) * PPU_PALETTE_BANK_COLOURS;
     for (uint32_t k = 0; k < count; k++) {
         const uint32_t index = (dots >> (PPU_NIBBLE_BITS * ((first + k) ^ flip))) & PPU_NIBBLE_MASK;
-        out[k] = index == 0 ? PPU_TRANSPARENT : ppu_palette_colour(palette + index);
+        out[k] = index == 0 ? PPU_TRANSPARENT : ppu_palette_colour(bg->pltt, palette + index);
     }
 }
 
@@ -255,8 +292,8 @@ static void text_run(const struct text_layout *bg, uint32_t mx, uint32_t my, uin
         mx &= bg->width_mask;
         const uint32_t block = mx / SCREEN_BLOCK_DOTS + block_row;
         const uint32_t entry_index = entry_row_index + (mx % SCREEN_BLOCK_DOTS) / PPU_TILE_SIZE;
-        const uint16_t entry = ppu_bg_vram_halfword(bg->screens + block * SCREEN_BLOCK_BYTES
-                                                    + entry_index * TEXT_ENTRY_BYTES);
+        const uint16_t entry = ppu_bg_vram_halfword(bg->vram, bg->screens + block * SCREEN_BLOCK_BYTES
+                                                                  + entry_index * TEXT_ENTRY_BYTES);
         const uint32_t first = mx % PPU_TILE_SIZE;
         const uint32_t n = count < PPU_TILE_SIZE - first ? count : PPU_TILE_SIZE - first;
         entry_row(bg, entry, my, first, n, out);
@@ -341,6 +378,7 @@ void ppu_bg_render_text(const struct ppu_regs *regs, const struct ppu_view *view
 /* ---- rotation/scaling backgrounds ---- */
 
 struct affine_layout {
+    const unsigned char *vram, *pltt; /* ppu_vram, ppu_pltt */
     uint32_t chars, screens;
     uint32_t size; /* dots per side, a power of two */
     bool wrap;
@@ -364,8 +402,9 @@ static uint16_t affine_dot(const struct affine_layout *bg, int32_t tx, int32_t t
             return PPU_TRANSPARENT;
     }
     const uint32_t tiles_across = bg->size / PPU_TILE_SIZE;
-    const uint8_t tile = ppu_bg_vram_byte(bg->screens + (my / PPU_TILE_SIZE) * tiles_across + mx / PPU_TILE_SIZE);
-    return dot_8bpp(bg->chars, tile, mx % PPU_TILE_SIZE, my % PPU_TILE_SIZE);
+    const uint8_t tile =
+        ppu_bg_vram_byte(bg->vram, bg->screens + (my / PPU_TILE_SIZE) * tiles_across + mx / PPU_TILE_SIZE);
+    return dot_8bpp(bg->vram, bg->pltt, bg->chars, tile, mx % PPU_TILE_SIZE, my % PPU_TILE_SIZE);
 }
 
 void ppu_bg_render_affine(const struct ppu_regs *regs, const struct ppu_view *view, unsigned bg,
@@ -374,6 +413,8 @@ void ppu_bg_render_affine(const struct ppu_regs *regs, const struct ppu_view *vi
     const uint16_t bgcnt = regs->bgcnt[bg];
     const struct ppu_affine_regs *params = &regs->affine[bg - PPU_AFFINE_BG_FIRST];
     const struct affine_layout layout = {
+        .vram = ppu_vram,
+        .pltt = ppu_pltt,
         .chars = char_base(bgcnt),
         .screens = screen_base(bgcnt),
         .size = AFFINE_SMALLEST_DOTS << size_field(bgcnt),

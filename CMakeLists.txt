@@ -229,6 +229,9 @@ target_include_directories(esmeralda PRIVATE "${CMAKE_SOURCE_DIR}/platform")
 target_compile_options(esmeralda PRIVATE -iquote "${PRET_DIR}/include")
 target_compile_definitions(esmeralda PRIVATE ${GAME_DEFINES})
 target_compile_options(esmeralda PRIVATE ${GAME_CHAR_FLAGS} -std=gnu17 -fno-strict-aliasing -fwrapv)
+# The platform's loops (the PPU's lines, the sound mix) gain from -O3's
+# vectorizing and unrolling; pret's game code keeps the build type's level.
+target_compile_options(esmeralda PRIVATE -O3)
 target_link_libraries(esmeralda PRIVATE ZLIB::ZLIB)
 if(SDL2_FOUND)
   target_link_libraries(esmeralda PRIVATE SDL2::SDL2)
@@ -242,6 +245,8 @@ if(NINTENDO_SWITCH)
   set(NX_GIT_REV "unknown" CACHE STRING "Source revision shown in boot.log")
   target_compile_definitions(esmeralda PRIVATE "NX_GIT_REV=\"${NX_GIT_REV}\"")
   target_link_libraries(esmeralda PRIVATE nx_host)
+  # nx_game.c times m4a's SoundMain for frames.csv.
+  target_link_options(esmeralda PRIVATE -Wl,--wrap=SoundMain)
   set_target_properties(esmeralda PROPERTIES SUFFIX ".elf")
   nx_generate_nacp(
     OUTPUT "${CMAKE_BINARY_DIR}/esmeralda-nx.nacp"

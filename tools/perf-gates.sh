@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# The host gates a performance change must pass: its pixels and behaviour
+# are the same as before (docs/NX_GAME.md, "Performance").
+#   ppu     tools/ppu-gates.sh: p1 and g3 evidence byte for byte, the
+#           first-gym route's log equal to docs/evidence/g1's, and
+#           ESMERALDA_PPU_CHECK on the G2 segment
+#   menus   tests/route/run.sh --menus --twice, the log and the screenshots
+#           equal to docs/evidence/menus/
+#   check-route, check-menus
+#           ESMERALDA_PPU_CHECK=1 on the first-gym route and the menus
+#           replay: no frame whose deferred lines differ
+#   saves   tools/check-saves.sh: 0 failed (its contact sheets in
+#           docs/evidence/g4 are put back afterwards)
+# usage: tools/perf-gates.sh [BUILD_DIR]     (needs ESMERALDA_ROM)
+# Each gate's output is in $WORK/<gate>.log.
+set -uo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+BUILD="$(realpath "${1:-$ROOT/build/dev}")"
+WORK="$(mktemp -d)"
+echo "logs in $WORK"
+
+ppu() { "$ROOT/tools/ppu-gates.sh" "$BUILD"; }
+menus() {
+  "$ROOT/tests/route/run.sh" --menus --twice "$BUILD" "$WORK/menus" || return 1
+  diff "$ROOT/docs/evidence/menus/run.log" "$WORK/menus/run1/run.log" || return 1
+  python3 -I - "$ROOT/docs/evidence/menus" "$WORK/menus/run1" <<'EOF_PY'
+import pathlib, sys
+from PIL import Image
+evidence, new = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+shots = sorted(evidence.glob("*.png"))
+bad = [e.name for e in shots
+       if list(Image.open(e).convert("RGB").getdata()) != list(Image.open(new / e.name).convert("RGB").getdata())]
+print(f"menus screenshots: {len(shots)} compared, {len(bad)} differ {bad}")
+sys.exit(1 if bad or not shots else 0)
+EOF_PY
+}
+# ESMERALDA_PPU_CHECK draws every line twice; a replay draws only the frames
+# a screenshot reads, so this checks those frames.
+check_replay() {
+  mkdir -p "$WORK/check-$1"
+  ESMERALDA_PPU_CHECK=1 "$BUILD/esmeralda" --headless --replay "$ROOT/tests/route/$1.replay" \
+    --replay-out "$WORK/check-$1" > "$WORK/check-$1.out" 2>&1
+  local status=$?
+  grep 'ESMERALDA_PPU_CHECK' "$WORK/check-$1.out"
+  [[ $status -eq 0 ]] && grep -q 'ESMERALDA_PPU_CHECK: 0 frame(s)' "$WORK/check-$1.out"
+}
+check-route() { check_replay first-gym; }
+check-menus() { check_replay menus; }
+saves() {
+  "$ROOT/tools/check-saves.sh" "$BUILD" > "$WORK/saves.out" 2>&1
+  local status=$?
+  git -C "$ROOT" checkout -q -- docs/evidence/g4
+  tail -3 "$WORK/saves.out"
+  [[ $status -eq 0 ]] && grep -q '^== 0 failed' "$WORK/saves.out"
+}
+
+gates=(ppu menus check-route check-menus saves)
+for gate in "${gates[@]}"; do
+  ( $gate > "$WORK/$gate.log" 2>&1; echo $? > "$WORK/$gate.status" ) &
+done
+wait
+fail=0
+for gate in "${gates[@]}"; do
+  if [[ "$(cat "$WORK/$gate.status")" == 0 ]]; then echo "$gate: PASS"; else echo "$gate: FAIL ($WORK/$gate.log)"; fail=1; fi
+done
+exit $fail

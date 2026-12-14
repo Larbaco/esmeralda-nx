@@ -161,8 +161,9 @@ import -display \$DISPLAY -window root "$out/end-x11.png"
 kill \$pid 2>/dev/null; sleep 3; kill -9 \$pid 2>/dev/null || true
 EOT
 chmod +x "$inner"
-# Host CPU during the run, every 0.25 s: whole-host busy % and CPU pressure
-# (PSI some avg10). Frame-time bursts in this harness line up with the host's
+# Host CPU during the run, every 0.25 s: whole-host busy %, CPU pressure
+# (PSI some avg10) and memory pressure (PSI full avg10: all tasks stalled on
+# memory, e.g. swapping). Frame-time bursts in this harness line up with the host's
 # cores saturated by other work, so each run reports it next to its numbers.
 (
   prev=($(head -1 /proc/stat))
@@ -171,7 +172,7 @@ chmod +x "$inner"
     cur=($(head -1 /proc/stat))
     idle=$(( cur[4] + cur[5] - prev[4] - prev[5] ))
     tot=0; for i in 1 2 3 4 5 6 7 8; do tot=$(( tot + cur[i] - prev[i] )); done
-    echo "$(date +%s.%N | cut -c1-14) $(( tot > 0 ? 100 * (tot - idle) / tot : 0 )) $(awk '/some/ {sub("avg10=","",$2); print $2}' /proc/pressure/cpu)"
+    echo "$(date +%s.%N | cut -c1-14) $(( tot > 0 ? 100 * (tot - idle) / tot : 0 )) $(awk '/some/ {sub("avg10=","",$2); print $2}' /proc/pressure/cpu) $(awk '/full/ {sub("avg10=","",$2); print $2}' /proc/pressure/memory)"
     prev=("${cur[@]}")
   done
 ) > "$out/host-cpu.log" 2>/dev/null &
@@ -191,9 +192,9 @@ if [[ -n "$after" && "$after" != "$before" ]]; then
 fi
 find "$logs_dir" "$HOME/.config/Ryujinx/Logs" -newer "$log_mark" -name '*.log' -exec cp {} "$out/ryujinx.log" \; 2>/dev/null || true
 rm -f "$log_mark" "$inner"
-LC_ALL=C awk '{ n++; s += $2; if ($2 >= 95) hot++; if ($3 > p) p = $3 }
-     END { if (n) printf "host cpu: mean %.0f%% busy, %.1f s at >=95%%, cpu pressure avg10 max %.1f%% (%d cpus)\n",
-           s / n, hot * 0.25, p, '"$(nproc)"' }' "$out/host-cpu.log" >> "$out/summary.txt"
+LC_ALL=C awk '{ n++; s += $2; if ($2 >= 95) hot++; if ($3 > p) p = $3; if ($4 > m) m = $4 }
+     END { if (n) printf "host cpu: mean %.0f%% busy, %.1f s at >=95%%, cpu pressure avg10 max %.1f%% (%d cpus), memory pressure full avg10 max %.1f%%\n",
+           s / n, hot * 0.25, p, '"$(nproc)"', m }' "$out/host-cpu.log" >> "$out/summary.txt"
 if [[ -f "$out/guest-logs/boot.log" ]]; then
   grep -E 'video:|audio:|exit:|ff:|pace:|crash:|heap probe|applet:|skeleton:|game:' "$out/guest-logs/boot.log" >> "$out/summary.txt" || true
 fi

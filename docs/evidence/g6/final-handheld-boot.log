@@ -1,0 +1,28 @@
+log: run dir sdmc:/switch/esmeralda-nx/logs/20261214-001823 (ok), writer thread rc=0x0
+[     3.076] boot: esmeralda-nx, applet type 0, handheld, loader 'none', memory 3285 MiB
+[     3.111] crash: handler installed, module_base=0x8500000 text_size=0x772000 report=/switch/esmeralda-nx/logs/20261214-001823/crash.txt
+[     3.443] video: handheld, window 1280x720
+[     4.437] video: renderer opengles2 on core 2, vsync off, filter sharp
+[     4.569] audio: audren 48000 Hz stereo, 4 wavebufs x 512 frames, queue cap 3072, prime 1024
+[     4.586] game: rev 13de4f801b
+[     4.593] game: 306 option(s) from sdmc:/switch/esmeralda-nx/args.txt, first: --rtc-fixed
+[     4.922] lines: 2 worker thread(s) on cores 1-2, with the game's on core 0
+[     4.980] pace: 393.9 ms behind at frame 0, resync
+[     5.349] video: game frame 284x160
+[     5.365] video: output 1280x720, scale 4.500, filter sharp
+[     5.704] pace: 707.3 ms behind at frame 1, resync
+[     6.183] pace: 429.0 ms behind at frame 4, resync
+[   156.799] exit: line worker 0 ran 521475 jobs, joined (rc=0x0) and closed (rc=0x0)
+[   156.800] exit: line worker 1 ran 535285 jobs, joined (rc=0x0) and closed (rc=0x0)
+[   156.800] exit: begin at frame 9000; 152.215 s, mean 59.127 fps, 3 resync(s); audio 3 underrun(s), 0 frame(s) dropped, 7229906 played (47498.1 Hz)
+[   156.801] heap probe (before cleanup): borrowed 0x20001c000 +0x9000 perm=0 attr=0x1
+[   156.801] heap probe (before cleanup): borrowed 0x205781000 +0x101000 perm=0 attr=0x1
+[   156.801] heap probe (before cleanup): borrowed 0x206a79000 +0x6000 perm=3 attr=0x1
+[   156.801] heap probe (before cleanup): borrowed 0x206a86000 +0x9000 perm=0 attr=0x1
+[   156.801] heap probe (before cleanup): 143 region(s) in 0x200000000 +3234 MiB, 4 borrowed (a thread stack not threadClosed; hbl fails 0xD401 on it)
+[   156.801] exit: thread audio joined (rc=0x0) and closed (rc=0x0); voice restarts 0
+[   156.866] exit: render thread joined (rc=0x0) and closed (rc=0x0)
+[   156.897] exit: SDL video closed
+exit: thread log-writer joined (rc=0x0) and closed (rc=0x0)
+[   156.900] heap probe (final): 1 region(s) in 0x200000000 +3234 MiB, 0 borrowed (a thread stack not threadClosed; hbl fails 0xD401 on it)
+[   156.900] exit: done in 99.6 ms, returning to the loader

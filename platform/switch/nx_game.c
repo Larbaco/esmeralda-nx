@@ -8,6 +8,7 @@
  */
 #include "nx_game.h"
 
+#include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -55,9 +56,42 @@ void video_shutdown(void)
     s_started = false;
 }
 
+/* m4a's SoundMain (platform/m4a), run by the game's V-Blank handler, timed
+ * for frames.csv: the link wraps it (-Wl,--wrap=SoundMain). */
+void __real_SoundMain(void);
+void __wrap_SoundMain(void);
+static uint64_t s_sound_main_ns;
+
+void __wrap_SoundMain(void)
+{
+    const uint64_t t = armGetSystemTick();
+
+    __real_SoundMain();
+    s_sound_main_ns = armTicksToNs(armGetSystemTick() - t);
+}
+
+/* Rows of the next picture converted by the line workers. */
+static atomic_uint s_rows_converted;
+
+void video_line_drawn(unsigned line, const uint16_t *row, unsigned width)
+{
+    nx_host_convert_row((int)line, row, (int)width);
+    atomic_fetch_add_explicit(&s_rows_converted, 1, memory_order_relaxed);
+}
+
 bool video_present(const uint16_t *pixels, uint16_t *held)
 {
-    nx_host_present(pixels, (int)s_width, FRAME_HEIGHT);
+    const uint64_t *stage = frame_stage_ns();
+    const uint64_t ns[NX_HOST_STAGES] = {
+        stage[FRAME_STAGE_GAME], stage[FRAME_STAGE_LINES], stage[FRAME_STAGE_PPU],
+        stage[FRAME_STAGE_VBLANK], s_sound_main_ns, stage[FRAME_STAGE_MIX],
+    };
+
+    nx_host_set_stages(ns);
+    if (pixels != NULL && atomic_exchange(&s_rows_converted, 0) == FRAME_HEIGHT)
+        nx_host_present_converted((int)s_width, FRAME_HEIGHT);
+    else
+        nx_host_present(pixels, (int)s_width, FRAME_HEIGHT);
     frame_skip_next_picture(!nx_host_picture_wanted());
     *held = nx_host_poll_input().keys;
     return !nx_host_should_quit();

@@ -200,23 +200,30 @@ static inline uint16_t ppu_read_halfword_in(const unsigned char *region, uint32_
     return value;
 }
 
+/* The VRAM and palette RAM the PPU reads: the live memory, or between
+ * ppu_draw_begin and ppu_draw_end the copy ppu_draw_begin took (ppu.c).
+ * The readers below take them as arguments, so a drawing loop holds them
+ * in registers instead of reloading the globals after every store. */
+extern const unsigned char *ppu_vram;
+extern const unsigned char *ppu_pltt;
+
 /* A byte of BG map or tile data. GBATEK does not say what a BG fetch beyond
  * the 64 KiB BG area returns (a large tile number with character base 3 can
  * reach it); it reads as 0 here, a transparent dot or tile 0, which is what
  * mGBA does. */
-static inline uint8_t ppu_bg_vram_byte(uint32_t offset)
+static inline uint8_t ppu_bg_vram_byte(const unsigned char *vram, uint32_t offset)
 {
     if (offset >= PPU_BG_VRAM_SIZE)
         return 0;
-    return ppu_read_byte_in(gPlatformVram, offset);
+    return ppu_read_byte_in(vram, offset);
 }
 
 /* A halfword of BG map data, 0 beyond the BG area as above. */
-static inline uint16_t ppu_bg_vram_halfword(uint32_t offset)
+static inline uint16_t ppu_bg_vram_halfword(const unsigned char *vram, uint32_t offset)
 {
     if (offset > PPU_BG_VRAM_SIZE - sizeof(uint16_t))
         return 0;
-    return ppu_read_halfword_in(gPlatformVram, offset);
+    return ppu_read_halfword_in(vram, offset);
 }
 
 /* A byte of OBJ tile data at an offset into the OBJ area. The OBJ unit
@@ -224,19 +231,19 @@ static inline uint16_t ppu_bg_vram_halfword(uint32_t offset)
  * number, or a big 8bpp OBJ's later tiles) wraps to its start; mGBA does the
  * same, and the CPU's view of VRAM mirrors 06010000-06017FFF at
  * 06018000-0601FFFF (GBATEK "GBA Memory Map"). */
-static inline uint8_t ppu_obj_vram_byte(uint32_t offset)
+static inline uint8_t ppu_obj_vram_byte(const unsigned char *vram, uint32_t offset)
 {
     const uint32_t wrapped = offset & (PPU_OBJ_VRAM_SIZE - 1);
-    return ppu_read_byte_in(gPlatformVram, PPU_OBJ_VRAM_BASE + wrapped);
+    return ppu_read_byte_in(vram, PPU_OBJ_VRAM_BASE + wrapped);
 }
 
 /* Palette colour index (0-255 BG, 256-511 OBJ) as BGR555, bit 15 cleared.
  * Out of range reads 0 (no caller passes one). */
-static inline uint16_t ppu_palette_colour(uint32_t index)
+static inline uint16_t ppu_palette_colour(const unsigned char *pltt, uint32_t index)
 {
     if (index >= PPU_PALETTE_COLOURS)
         return 0;
-    const uint16_t colour = ppu_read_halfword_in(gPlatformPltt, index * PPU_COLOUR_BYTES);
+    const uint16_t colour = ppu_read_halfword_in(pltt, index * PPU_COLOUR_BYTES);
     return (uint16_t)(colour & PPU_COLOUR_MASK);
 }
 
@@ -272,9 +279,10 @@ static inline uint32_t ppu_4bpp_index(uint8_t pair, uint32_t dot_x)
 
 /* Palette colour of 4bpp dot index in a palette bank (0-15), counted from
  * palette colour first (0 for BGs, PPU_OBJ_PALETTE_FIRST for OBJs). */
-static inline uint16_t ppu_palette_colour_4bpp(uint32_t first, uint32_t bank, uint32_t index)
+static inline uint16_t ppu_palette_colour_4bpp(const unsigned char *pltt, uint32_t first, uint32_t bank,
+                                               uint32_t index)
 {
-    return ppu_palette_colour(first + bank * PPU_PALETTE_BANK_COLOURS + index);
+    return ppu_palette_colour(pltt, first + bank * PPU_PALETTE_BANK_COLOURS + index);
 }
 
 /* A 16-bit two's complement value as a signed number, without relying on the
@@ -331,9 +339,10 @@ void ppu_bg_render_affine(const struct ppu_regs *regs, const struct ppu_view *vi
  * "LCD I/O Color Special Effects", The OBJ Layer) and the OBJ window mask. */
 struct ppu_obj_line {
     uint16_t colour[PPU_LINE_MAX];  /* PPU_TRANSPARENT where no OBJ is drawn */
-    uint8_t priority[PPU_LINE_MAX]; /* the drawn OBJ's priority relative to BG, 0-3 */
-    bool semi_transparent[PPU_LINE_MAX];
+    uint8_t priority[PPU_LINE_MAX]; /* the drawn OBJ's priority relative to BG, 0-3; set where colour is */
+    bool semi_transparent[PPU_LINE_MAX]; /* set where colour is */
     bool in_obj_window[PPU_LINE_MAX]; /* an OBJ window OBJ has a non-zero dot here */
+    uint8_t priorities; /* bit p: some dot holds an OBJ of priority p */
 };
 
 /* One displayed OBJ as OAM gives it. */

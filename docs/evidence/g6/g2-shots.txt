@@ -1,0 +1,12 @@
+# G2 screenshots on 13de4f8: the NRO (tools/nx-esmeralda.sh, Ryujinx handheld) and the host build
+# (build/dev, --headless) play the G2 keys with --shot at these frames; cmp of the PNGs:
+1500 same
+2040 same
+2100 same
+2600 same
+3550 same
+4000 same
+6200 same
+6400 same
+6890 same
+7500 same

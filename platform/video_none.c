@@ -23,6 +23,13 @@ bool video_present(const uint16_t *pixels, uint16_t *held)
     return true;
 }
 
+void video_line_drawn(unsigned line, const uint16_t *row, unsigned width)
+{
+    (void)line;
+    (void)row;
+    (void)width;
+}
+
 void video_pace(void)
 {
 }

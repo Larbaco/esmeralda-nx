@@ -125,3 +125,75 @@ and g3 reproduce their evidence, the first-gym route logs
 Host load decides Ryujinx runs. A run during which other jobs held the
 host at 95% busy for tens of seconds fails either way (41-57 fps); runs on
 an idle host are the ones compared. The OLED is not measured.
+
+## Per-frame work (G6)
+
+frames.csv splits each frame's `work_ms` into stages (`platform/frame.h`,
+`tools/frame-stats.py`): `game_ms` (pret's code since the last host hook),
+`lines_ms` (lines 0-159: their handlers, H-Blank DMA and the line
+captures), `ppu_ms` (the game thread's part of drawing the lines), `vblank_ms`
+(with `m4a_ms`, the m4a mixer, inside it), `mix_ms` (the frame's sound),
+`draw_ms` (the hand-over to the render thread) and `render_ms` (the render
+thread's upload, render and present, not in `work_ms`). `tools/nx-g2-ab.sh`
+runs NROs interleaved on the G2 segment and keeps the runs on an
+unsaturated host with no Ryujinx pause (a frame over 100 ms: Ryujinx
+stopped every guest thread, seen while the host's swap was full).
+`tools/perf-gates.sh` runs the host gates a change must pass.
+
+| G2 segment, Ryujinx, work_ms | handheld mean | handheld p50 | docked mean | docked p50 |
+|---|---|---|---|---|
+| 278fe85 (3 and 2 runs) | 3.213 | 2.942 | 3.212 | 2.951 |
+| 13de4f8 (2 clean of 3, and 2 runs) | 1.560 (48.6%) | 1.405 (47.8%) | 1.524 (47.4%) | 1.385 (46.9%) |
+
+Every run of both kept 59.727 fps with p99 16.745-16.748 ms (one final
+handheld run, with a pause, 59.654 fps). Mean stage times, handheld:
+
+| ms | game | lines | PPU | V-Blank (m4a) | mix | draw | other | render thread |
+|---|---|---|---|---|---|---|---|---|
+| 8bf0697 (278fe85's code, timed; 4 runs) | 0.089 | 0.072 | 1.81 | 0.092 (0.042) | 0.252 | 0.99 | 0.10 | none |
+| 13de4f8 (2 runs) | 0.096 | 0.042 | 1.03 | 0.092 (0.049) | 0.223 | 0.013 | 0.07 | 0.80 |
+
+Where it went, in the order measured (`docs/evidence/g6/runs.txt` has
+every run, the profiled ones and the dropped ones):
+
+- **The picture leaves the game thread.** The line workers convert each
+  line for the texture as they draw it, and a render thread on core 2 owns
+  the SDL renderer: the game thread hands each picture over (0.01 ms) and
+  paces while the render thread uploads (0.31 ms), renders (0.15) and
+  presents (0.31) it. Two picture buffers keep the workers and the render
+  thread apart. Work mean 2.72 to 1.99 ms in the render thread's A/B.
+- **The PPU, eight dots at a time** (GCC vector types, NEON on the Switch):
+  a line's top dots and, on lines that can blend, the pixel under them,
+  composed back to front instead of a front-to-back walk per dot; a text
+  BG's 4bpp tile row decoded with one shuffle of its palette bank; an
+  OBJ's row read a tile row at a time and merged eight dots at a time.
+  Each was checked against the code it replaces on every dot of the G2
+  segment, the first-gym route and the menus replay (0 differences).
+- **The lines are drawn while V-Blank and the sound mix run.** After line
+  159 the frame copies VRAM and palette RAM (97 KiB, 0.02 ms) and starts
+  the workers; the game thread runs V-Blank and the mix, then helps with
+  the lines left. The field's wide maps have two sets for this.
+- **Smaller:** the platform at -O3 (pret's code stays -O2), the frame log
+  row without printf, VRAM and palette bases held in registers.
+
+Dropped: -O3 for pret's code too (no gain over the platform alone), LTO
+over the platform (PPU -0.07 ms but mix +0.07 ms), the OBJ row read per
+tile without the eight-dot merge (no measurable change on its own).
+
+Uncapped (`--uncapped`, the same segment): 436 to 678 fps, 1.56x. The host
+presents at most every 16.6 ms, so uncapped the base pays its 0.95 ms
+present on one frame in seven and the render thread's share of the 1x gain
+is absent; the 1.56x is the rest (`docs/evidence/g6/uncapped.txt`).
+
+On 13de4f8 the rest still holds: the first-gym route in the NRO logs
+the same 390 lines and draws the same 12 screenshots as the host (158 s of
+guest wall time, 222 s before), 10 screenshots of the G2 segment equal the
+host's, `tools/check-saves.sh --nro` passes 23/23, and ZR runs at 179.18 fps
+(3.00x). `tools/perf-gates.sh` also runs `ESMERALDA_PPU_CHECK` on the
+first-gym route and the menus replay (0 frames differ), which before ran
+only on the G2 segment.
+
+The limit now is the PPU: 1.0 ms of the game thread's 1.5 ms, about 3 ms
+of CPU a frame over three cores (BGs about half of it, OBJs, the top
+pass and blends the rest, in a profiled run). Game code, the lines and the
+frame log are 0.2 ms the PPU cannot overlap.

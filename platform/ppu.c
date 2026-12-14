@@ -38,8 +38,9 @@
  * DEFERRED LINES (ppu.h). ppu_capture_line keeps what a line reads from the
  * registers (the register snapshot and the reference points it starts from)
  * and ppu_draw_captured_line draws it later from that copy. Drawing reads
- * only the copy, the frame's view and VRAM, palette RAM and OAM, and writes
- * only its output line, so lines can be drawn on several threads at once.
+ * only the copy, the frame's view, VRAM and palette RAM (the copy that
+ * ppu_draw_begin takes) and the OAM table read at line 0, and writes only
+ * its output line, so lines can be drawn on several threads at once.
  *
  * State: the module's only state is `ppu` below (whether it is initialised,
  * the two reference points, the captured lines, and the wide view). Every
@@ -96,7 +97,12 @@ static struct {
     bool has_map[PPU_BG_COUNT];
     uint16_t map_bgcnt[PPU_BG_COUNT];   /* BGxCNT & BGCNT_MAP_BITS when shown */
     uint16_t hofs_bias;
-    uint16_t maps[PPU_BG_COUNT][PPU_WIDE_MAP_ROWS * PPU_WIDE_MAP_COLUMNS];
+    /* Two sets: line 0 latches set `shown_set` into the frame's view, and
+     * ppu_wide_show writes the other one, so a draw of the latched set can
+     * run while the game shows the next maps. */
+    uint16_t maps[2][PPU_BG_COUNT][PPU_WIDE_MAP_ROWS * PPU_WIDE_MAP_COLUMNS];
+    unsigned shown_set;   /* the set ppu_wide_show wrote last */
+    unsigned latched_set; /* the set the frame's view reads */
     struct ppu_view frame_view;         /* this frame's, latched at line 0 */
     struct captured_line {
         struct ppu_regs regs;
@@ -104,6 +110,25 @@ static struct {
     } lines[PPU_SCREEN_HEIGHT];
     struct ppu_obj_table objs; /* OAM at this frame's line 0, for the deferred lines */
 } ppu;
+
+const unsigned char *ppu_vram = gPlatformVram;
+const unsigned char *ppu_pltt = gPlatformPltt;
+static unsigned char vram_copy[GBA_VRAM_SIZE];
+static unsigned char pltt_copy[GBA_PALETTE_RAM_SIZE];
+
+void ppu_draw_begin(void)
+{
+    memcpy(vram_copy, gPlatformVram, sizeof vram_copy);
+    memcpy(pltt_copy, gPlatformPltt, sizeof pltt_copy);
+    ppu_vram = vram_copy;
+    ppu_pltt = pltt_copy;
+}
+
+void ppu_draw_end(void)
+{
+    ppu_vram = gPlatformVram;
+    ppu_pltt = gPlatformPltt;
+}
 
 /* ---- the registers ---- */
 
@@ -194,64 +219,137 @@ static void draw_bgs(const struct captured_line *state, const struct ppu_view *v
 
 /* ---- composition ---- */
 
-/* GBATEK "LCD I/O Color Special Effects": effects look at the top-most
- * pixel (1st target) and the one directly under it (2nd target). */
-#define DOT_TARGETS 2u
+/* ---- the dots' targets ----
+ *
+ * GBATEK "LCD I/O Color Special Effects": effects look at the top-most
+ * visible pixel of a dot (1st target) and the one directly under it (2nd
+ * target), the backdrop under everything and no layer (PPU_LAYER_NONE)
+ * under the backdrop. A whole line is found at once, drawn back to front:
+ * the backdrop, then for each priority from 3 to 0 the BGs of that priority
+ * (the higher BG number first, as it is behind) and then the OBJ dots of that
+ * priority, which are in front of BGs of the same priority. A layer's dot
+ * covers what is under it where it is not transparent and its window bit is
+ * set, and what it covers becomes the pixel under it. Eight dots at a time in
+ * GCC vector types (NEON on the Switch, SSE2 on x86-64), the rest one at a
+ * time. Lines without a blend keep only the top pixels. */
+typedef uint16_t dots8 __attribute__((vector_size(16)));
+typedef uint8_t bytes8 __attribute__((vector_size(8)));
+#define DOTS8 8u
 
-/* The first two visible pixels of a dot, front to back. */
-struct dot_stack {
-    struct ppu_target pixel[DOT_TARGETS];
-    unsigned count;
+static dots8 load_dots(const uint16_t *p)
+{
+    dots8 v;
+    memcpy(&v, p, sizeof v);
+    return v;
+}
+
+static void store_dots(uint16_t *p, dots8 v)
+{
+    memcpy(p, &v, sizeof v);
+}
+
+static dots8 load_bytes(const uint8_t *p)
+{
+    bytes8 v;
+    memcpy(&v, p, sizeof v);
+    return __builtin_convertvector(v, dots8);
+}
+
+/* A line's targets: colours and layers (enum ppu_layer); below and its
+ * layers, and top_layer, are NULL when only the top colours are kept. */
+struct line_targets {
+    uint16_t *top, *top_layer;
+    uint16_t *below, *below_layer;
 };
 
-static void stack_push(struct dot_stack *stack, uint16_t colour, enum ppu_layer layer)
+static dots8 select_dots(dots8 mask, dots8 a, dots8 b)
 {
-    if (stack->count < DOT_TARGETS)
-        stack->pixel[stack->count++] = (struct ppu_target){colour, layer};
+    return (a & mask) | (b & ~mask);
 }
 
-static struct ppu_pixel_targets dot_targets(const struct line_layers *layers, unsigned x, uint16_t backdrop)
+/* Layer `layer`'s dots cover dots x..x+7 where `shows`. */
+static void cover8(const struct line_targets *t, unsigned x, dots8 shows, dots8 dot, uint16_t layer)
 {
-    const uint8_t window = layers->window[x];
-    const struct ppu_obj_line *obj = &layers->obj;
-    bool obj_pending = (window & (1u << PPU_LAYER_OBJ)) && obj->colour[x] != PPU_TRANSPARENT;
-    struct dot_stack stack = {.count = 0};
-    for (unsigned i = 0; i < layers->bg_count && stack.count < DOT_TARGETS; i++) {
-        const unsigned bg = layers->order[i];
-        if (obj_pending && obj->priority[x] <= layers->bg_priority[bg]) {
-            stack_push(&stack, obj->colour[x], PPU_LAYER_OBJ);
-            obj_pending = false;
-        }
-        const uint16_t dot = layers->bg_dots[bg][x];
-        if ((window & (1u << bg)) && dot != PPU_TRANSPARENT)
-            stack_push(&stack, dot, (enum ppu_layer)bg);
+    const dots8 top = load_dots(t->top + x);
+    if (t->below != NULL) {
+        const dots8 top_layer = load_dots(t->top_layer + x);
+        store_dots(t->below + x, select_dots(shows, top, load_dots(t->below + x)));
+        store_dots(t->below_layer + x, select_dots(shows, top_layer, load_dots(t->below_layer + x)));
+        store_dots(t->top_layer + x, select_dots(shows, (dots8){0} + layer, top_layer));
     }
-    if (obj_pending)
-        stack_push(&stack, obj->colour[x], PPU_LAYER_OBJ);
-    stack_push(&stack, backdrop, PPU_LAYER_BACKDROP);
-    stack_push(&stack, 0, PPU_LAYER_NONE);
-    return (struct ppu_pixel_targets){
-        .top = stack.pixel[0],
-        .below = stack.pixel[1],
-        .top_is_semi_transparent = stack.pixel[0].layer == PPU_LAYER_OBJ && obj->semi_transparent[x],
-    };
+    store_dots(t->top + x, select_dots(shows, dot, top));
 }
 
-/* The top-most visible pixel of dot x alone: dot_targets(...).top. */
-static uint16_t dot_top(const struct line_layers *layers, unsigned x, uint16_t backdrop)
+static void cover1(const struct line_targets *t, unsigned x, uint16_t dot, uint16_t layer)
 {
-    const uint8_t window = layers->window[x];
-    const struct ppu_obj_line *obj = &layers->obj;
-    const bool obj_shown = (window & (1u << PPU_LAYER_OBJ)) && obj->colour[x] != PPU_TRANSPARENT;
-    for (unsigned i = 0; i < layers->bg_count; i++) {
-        const unsigned bg = layers->order[i];
-        if (obj_shown && obj->priority[x] <= layers->bg_priority[bg])
-            return obj->colour[x];
-        const uint16_t dot = layers->bg_dots[bg][x];
-        if ((window & (1u << bg)) && dot != PPU_TRANSPARENT)
-            return dot;
+    if (t->below != NULL) {
+        t->below[x] = t->top[x];
+        t->below_layer[x] = t->top_layer[x];
+        t->top_layer[x] = layer;
     }
-    return obj_shown ? obj->colour[x] : backdrop;
+    t->top[x] = dot;
+}
+
+/* BG `bg`'s dots: they show where not transparent and window bit `bg` is
+ * set (every bit when the line has no window). */
+static void cover_with_bg(const struct line_targets *t, const uint16_t *dots, const uint8_t *window, bool windowed,
+                          unsigned bg, unsigned count)
+{
+    const unsigned bit = 1u << bg;
+    unsigned x = 0;
+    for (; x + DOTS8 <= count; x += DOTS8) {
+        const dots8 dot = load_dots(dots + x);
+        dots8 shows = (dots8)(dot != PPU_TRANSPARENT);
+        if (windowed)
+            shows &= (dots8)((load_bytes(window + x) & (uint16_t)bit) != 0);
+        cover8(t, x, shows, dot, (uint16_t)bg);
+    }
+    for (; x < count; x++)
+        if (dots[x] != PPU_TRANSPARENT && (window[x] & bit))
+            cover1(t, x, dots[x], (uint16_t)bg);
+}
+
+/* The OBJ dots of priority p, the same way. */
+static void cover_with_obj(const struct line_targets *t, const struct ppu_obj_line *obj, unsigned p,
+                           const uint8_t *window, bool windowed, unsigned count)
+{
+    const unsigned bit = 1u << PPU_LAYER_OBJ;
+    unsigned x = 0;
+    for (; x + DOTS8 <= count; x += DOTS8) {
+        const dots8 dot = load_dots(obj->colour + x);
+        dots8 shows = (dots8)(dot != PPU_TRANSPARENT) & (dots8)(load_bytes(obj->priority + x) == (uint16_t)p);
+        if (windowed)
+            shows &= (dots8)((load_bytes(window + x) & (uint16_t)bit) != 0);
+        cover8(t, x, shows, dot, PPU_LAYER_OBJ);
+    }
+    for (; x < count; x++)
+        if (obj->colour[x] != PPU_TRANSPARENT && obj->priority[x] == p && (window[x] & bit))
+            cover1(t, x, obj->colour[x], PPU_LAYER_OBJ);
+}
+
+static void fill(uint16_t *out, unsigned count, uint16_t colour);
+
+static void find_targets(const struct line_layers *layers, bool windowed, unsigned count, uint16_t backdrop,
+                         const struct line_targets *t)
+{
+    const struct ppu_obj_line *obj = &layers->obj;
+    fill(t->top, count, backdrop);
+    if (t->below != NULL) {
+        fill(t->top_layer, count, PPU_LAYER_BACKDROP);
+        fill(t->below, count, 0);
+        fill(t->below_layer, count, PPU_LAYER_NONE);
+    }
+    unsigned level = PPU_PRIORITY_MASK + 1;
+    for (unsigned i = layers->bg_count; i-- > 0;) {
+        const unsigned bg = layers->order[i];
+        for (; level > layers->bg_priority[bg] + 1; level--)
+            if (obj->priorities & (1u << (level - 1)))
+                cover_with_obj(t, obj, level - 1, layers->window, windowed, count);
+        cover_with_bg(t, layers->bg_dots[bg], layers->window, windowed, bg, count);
+    }
+    for (; level > 0; level--)
+        if (obj->priorities & (1u << (level - 1)))
+            cover_with_obj(t, obj, level - 1, layers->window, windowed, count);
 }
 
 /* BLDCNT bits 6-7, the effect, and 8-13, the 2nd targets. With no effect and
@@ -286,18 +384,27 @@ static int draw_line(const struct captured_line *state, const struct ppu_view *v
     else
         ppu_obj_clear_line(&layers.obj);
     ppu_window_render_line(regs, view, line, &layers.obj, layers.window);
-    const uint16_t backdrop = ppu_palette_colour(PPU_BACKDROP_COLOUR_INDEX);
+    const uint16_t backdrop = ppu_palette_colour(ppu_pltt, PPU_BACKDROP_COLOUR_INDEX);
     /* ppu_blend_pixel returns the top colour where the window turns effects
      * off, and everywhere when BLDCNT can change nothing. */
     const bool line_blends = (regs->bldcnt & (BLDCNT_EFFECT_BITS | BLDCNT_SECOND_TARGET_BITS)) != 0;
+    const bool windowed = (regs->dispcnt & (PPU_DISPCNT_WIN0_ON | PPU_DISPCNT_WIN1_ON | PPU_DISPCNT_OBJWIN_ON)) != 0;
+    if (!line_blends) {
+        find_targets(&layers, windowed, view->count, backdrop, &(struct line_targets){.top = out});
+        return PPU_OK;
+    }
+    uint16_t top_layer[PPU_LINE_MAX], below[PPU_LINE_MAX], below_layer[PPU_LINE_MAX];
+    find_targets(&layers, windowed, view->count, backdrop,
+                 &(struct line_targets){.top = out, .top_layer = top_layer, .below = below, .below_layer = below_layer});
     for (unsigned x = 0; x < view->count; x++) {
-        const bool effects = (layers.window[x] & PPU_WINDOW_EFFECTS_ENABLE) != 0;
-        if (!effects || !line_blends) {
-            out[x] = dot_top(&layers, x, backdrop);
-            continue;
+        if (layers.window[x] & PPU_WINDOW_EFFECTS_ENABLE) {
+            const struct ppu_pixel_targets targets = {
+                .top = {out[x], (enum ppu_layer)top_layer[x]},
+                .below = {below[x], (enum ppu_layer)below_layer[x]},
+                .top_is_semi_transparent = top_layer[x] == PPU_LAYER_OBJ && layers.obj.semi_transparent[x],
+            };
+            out[x] = ppu_blend_pixel(regs, &targets, true);
         }
-        const struct ppu_pixel_targets targets = dot_targets(&layers, x, backdrop);
-        out[x] = ppu_blend_pixel(regs, &targets, true);
     }
     return PPU_OK;
 }
@@ -321,7 +428,7 @@ static struct ppu_view frame_view(const struct ppu_regs *regs)
     bool any = false;
     for (unsigned bg = 0; bg < PPU_BG_COUNT; bg++) {
         if (ppu.has_map[bg] && (regs->bgcnt[bg] & BGCNT_MAP_BITS) == ppu.map_bgcnt[bg]) {
-            view.wide_map[bg] = ppu.maps[bg];
+            view.wide_map[bg] = ppu.maps[ppu.shown_set][bg];
             any = true;
         }
     }
@@ -332,6 +439,7 @@ static struct ppu_view frame_view(const struct ppu_regs *regs)
     view.obj_x_first_negative = PPU_OBJ_X_FIRST_NEGATIVE_WIDE;
     view.wide_hofs_bias = ppu.hofs_bias;
     view.wide_debug = ppu.debug;
+    ppu.latched_set = ppu.shown_set;
     return view;
 }
 
@@ -433,10 +541,11 @@ void ppu_wide_show(const uint16_t *const maps[PPU_BG_LAYERS], uint16_t hofs_bias
         ppu.has_map[bg] = maps[bg] != NULL;
         if (!ppu.has_map[bg])
             continue;
-        memcpy(ppu.maps[bg], maps[bg], sizeof ppu.maps[bg]);
+        memcpy(ppu.maps[ppu.latched_set ^ 1u][bg], maps[bg], sizeof ppu.maps[0][bg]);
         ppu.map_bgcnt[bg] = ppu_io_halfword(REG_BG0CNT + bg * REG_BGCNT_STRIDE) & BGCNT_MAP_BITS;
     }
     ppu.hofs_bias = hofs_bias;
+    ppu.shown_set = ppu.latched_set ^ 1u;
     ppu.shown = true;
 }
 

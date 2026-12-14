@@ -9,13 +9,17 @@
 #ifndef LINE_WORKERS_H
 #define LINE_WORKERS_H
 
-/* Calls job(i) once for every i in [0, count), in any order and possibly at
- * once on several threads, and returns when every call has returned. Call
- * it from one thread only. */
-void line_workers_run(void (*job)(unsigned i), unsigned count);
+/* Starts calling job(i) once for every i in [0, count), in any order and
+ * possibly at once on several threads, and returns: on the Switch at once,
+ * with the workers running the jobs; elsewhere after running them all.
+ * line_workers_finish runs the jobs not yet taken and returns when every
+ * call has returned; the caller may do other work in between. Call both
+ * from one thread only, in turn. */
+void line_workers_start(void (*job)(unsigned i), unsigned count);
+void line_workers_finish(void);
 
-/* Stops and closes the worker threads, if any. line_workers_run starts them
- * again when it is next called. */
+/* Stops and closes the worker threads, if any. line_workers_start starts
+ * them again when it is next called. */
 void line_workers_shutdown(void);
 
 #endif /* LINE_WORKERS_H */

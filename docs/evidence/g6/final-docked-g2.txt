@@ -1,0 +1,18 @@
+label: final-docked-1  mode: docked  flags: none
+nro: ~/.cache/esmeralda-nx/w4-perf/final-13de4f8.nro (e98c5cfd89e9)
+guest run: 20261214-003506 (before: 20261214-003219)
+host cpu: mean 29% busy, 0.0 s at >=95%, cpu pressure avg10 max 5.3% (16 cpus), memory pressure full avg10 max 0.0%
+pace resyncs (whole run): 4
+trace: same as tests/g2/host-trace.txt
+~/.cache/esmeralda-nx/w4-perf/g6/docked/final-docked-1/segment.csv: rows 0..7499 (warmup 0 skipped)
+GBA frame 16.7427 ms = 59.7275 fps
+1x: 7500 frames over 125.57 s, 59.727 fps
+  dt ms   p50 16.743  p95 16.743  p99 16.745  max 20.826
+  work ms p50 1.388  p95 2.112  p99 3.709  max 15.111  mean 1.524
+  draw ms p50 0.008  p95 0.015  p99 0.023  max 5.212  (7500 drawn)
+  stages ms mean/p50: game 0.083/0.034  lines 0.040/0.034  ppu 1.007/0.948  vblank 0.089/0.078  m4a 0.046/0.045  mix 0.222/0.201  draw 0.012/0.008  render 0.779/0.704  other 0.071/0.067
+  frames over 16.74 ms: 7420  over 17.5 ms: 13  over 33 ms: 0
+  late ms p50 0.000  p95 0.001  p99 0.003  max 5.884
+  over 17.5 ms: 0 with work over a frame, 13 with work under
+audio: 0 underrun(s), 0 frame(s) dropped, consumed 48001 frames/s, queue now 1576
+PASS
