@@ -24,7 +24,7 @@ FONT_ARRAYS = {
 # game puts there in the slice, in dots of the normal font. A fit profile or a
 # catalog record overrides them (`% var STR_VAR_1=70`).
 DEFAULT_VAR_WIDTHS = {
-    'PLAYER': 48, 'RIVAL': 48, 'STR_VAR_1': 78, 'STR_VAR_2': 78, 'STR_VAR_3': 78,
+    'PLAYER': 48, 'RIVAL': 48, 'STR_VAR_1': 60, 'STR_VAR_2': 60, 'STR_VAR_3': 60,
     'KUN': 0, 'VERSION': 42, 'AQUA': 48, 'MAGMA': 48, 'ARCHIE': 48, 'MAXIE': 48,
     'KYOGRE': 48, 'GROUDON': 48,
 }
@@ -103,9 +103,18 @@ def tokens(text: str):
             yield ('ch', m.group('ch'))
 
 
+_LAYOUT_ARGS = {'CLEAR_TO', 'CLEAR', 'SKIP', 'SHIFT_RIGHT', 'SHIFT_DOWN', 'PAUSE', 'MIN_LETTER_SPACING'}
+
+
 def placeholders(text: str) -> list[str]:
-    """The {CODES} of a string, in order, as written."""
-    return sorted(c for k, c in tokens(text) if k == 'code')
+    """The {CODES} of a string, sorted. Codes whose argument is a position or a
+    time (CLEAR_TO 56, PAUSE 32) count by name: a translation may move them."""
+    out = []
+    for k, c in tokens(text):
+        if k == 'code':
+            name = c.split()[0] if c else c
+            out.append(name if name in _LAYOUT_ARGS else c)
+    return sorted(out)
 
 
 @dataclass
@@ -186,7 +195,7 @@ def _battle_var_width(name: str, vw: dict[str, int]) -> int:
     if name in vw:
         return vw[name]
     if 'NAME_WITH_PREFIX' in name:
-        return BATTLE_VAR_WIDTH['NAME_WITH_PREFIX']
+        return vw.get('__PREFIXED__', BATTLE_VAR_WIDTH['NAME_WITH_PREFIX'])
     if 'MON' in name and 'NAME' in name:
         return BATTLE_VAR_WIDTH['MON']
     if 'BUFF' in name or 'COPY_VAR' in name:

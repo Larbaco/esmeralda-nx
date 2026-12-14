@@ -1,0 +1,728 @@
+# Wave 2, the playable slice: PROF. BIRCH's LAB, ROUTE 101, OLDALE TOWN.
+
+# --- ROUTE 101 --------------------------------------------------------------
+@ Route101_Text_HelpMe
+< H-help me!
+> S-socorro!
+
+@ Route101_Text_PleaseHelp
+< Hello! You over there!\n
+< Please! Help!\p
+< In my BAG!\n
+< There's a POKé BALL!
+> Olá! Você aí!\n
+> Por favor! Ajude!\p
+> Na minha MOCHILA!\n
+> Há uma POKé BOLA!
+
+@ Route101_Text_DontLeaveMe
+< Wh-Where are you going?!\n
+< Don't leave me like this!
+> A-Aonde você vai?!\n
+> Não me deixe assim!
+
+@ Route101_Text_YouSavedMe
+< PROF. BIRCH: Whew…\p
+< I was in the tall grass studying wild\n
+< POKéMON when I was jumped.\p
+< You saved me.\n
+< Thanks a lot!\p
+< Oh?\p
+< Hi, you're {PLAYER}{KUN}!\p
+< This is not the place to chat, so come\n
+< by my POKéMON LAB later, okay?
+> PROF. BIRCH: Ufa…\p
+> Eu estava estudando POKéMON selvagens\n
+> no mato alto quando fui atacado.\p
+> Você me salvou.\n
+> Muito obrigado!\p
+> Oh?\p
+> Olá, você é {PLAYER}{KUN}!\p
+> Aqui não é lugar para conversa, então\n
+> passe no meu LABORATÓRIO POKéMON\l
+> mais tarde, certo?
+
+@ Route101_Text_TakeTiredPokemonToPokeCenter
+< If POKéMON get tired, take them to\n
+< a POKéMON CENTER.\p
+< There's a POKéMON CENTER in OLDALE\n
+< TOWN right close by.
+> Se os POKéMON ficarem cansados,\n
+> leve-os a um CENTRO POKéMON.\p
+> Há um CENTRO POKéMON na VILA OLDALE,\n
+> bem pertinho daqui.
+
+@ Route101_Text_WildPokemonInTallGrass
+< Wild POKéMON will jump out at you in\n
+< tall grass.\p
+< If you want to catch POKéMON, you have\n
+< to go into the tall grass and search.
+> POKéMON selvagens saltam sobre você\n
+> no mato alto.\p
+> Se quiser capturar POKéMON, é preciso\n
+> entrar no mato alto e procurar.
+
+@ Route101_Text_RouteSign
+< ROUTE 101\n
+< {UP_ARROW} OLDALE TOWN
+> ROTA 101\n
+> {UP_ARROW} VILA OLDALE
+
+# --- PROF. BIRCH's LAB ------------------------------------------------------
+@ LittlerootTown_ProfessorBirchsLab_Text_BirchAwayOnFieldwork
+< Hunh? PROF. BIRCH?\p
+< The PROF's away on fieldwork.\n
+< Ergo, he isn't here.\p
+< Oh, let me explain what fieldwork is.\p
+< It is to study things in the natural\n
+< environment, like fields and mountains,\l
+< instead of a laboratory.\p
+< The PROF isn't one for doing desk work.\n
+< He's the type of person who would\l
+< rather go outside and experience\l
+< things than read about them here.
+> Hã? O PROF. BIRCH?\p
+> O PROF. está em trabalho de campo.\n
+> Portanto, não está aqui.\p
+> Ah, deixe-me explicar o que é\n
+> trabalho de campo.\p
+> É estudar as coisas no ambiente\n
+> natural, como campos e montanhas,\l
+> em vez de em um laboratório.\p
+> O PROF. não é de ficar atrás de mesa.\n
+> É o tipo de pessoa que prefere sair\l
+> e viver as coisas a ler sobre elas aqui.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_BirchIsntOneForDeskWork
+< The PROF isn't one for doing desk work.\n
+< He's the type of person who would\l
+< rather go outside and experience\l
+< things than read about them here.
+> O PROF. não é de ficar atrás de mesa.\n
+> É o tipo de pessoa que prefere sair\l
+> e viver as coisas a ler sobre elas aqui.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo
+< PROF. BIRCH is studying the habitats\n
+< and distribution of POKéMON.\p
+< The PROF enjoys {RIVAL}'s help, too.\n
+< There's a lot of love there.
+> O PROF. BIRCH estuda os habitats e a\n
+> distribuição dos POKéMON.\p
+> O PROF. também gosta da ajuda de\n
+> {RIVAL}. Há muito carinho ali.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon
+< PROF. BIRCH: So, {PLAYER}{KUN}.\p
+< I've heard so much about you from\n
+< your father.\p
+< I've heard that you don't have your\n
+< own POKéMON yet.\p
+< But the way you battled earlier,\n
+< you pulled it off with aplomb!\p
+< I guess you have your father's blood\n
+< in your veins after all!\p
+< Oh, yes. As thanks for rescuing me,\n
+< I'd like you to have the POKéMON you\l
+< used earlier.\p
+< {PLAYER} received the {STR_VAR_1}!
+> PROF. BIRCH: Então, {PLAYER}{KUN}.\p
+> Ouvi falar muito de você pelo\n
+> seu pai.\p
+> Me disseram que você ainda não tem\n
+> o seu próprio POKéMON.\p
+> Mas do jeito que você lutou há pouco,\n
+> saiu-se com muita segurança!\p
+> Acho que você tem o sangue do seu pai\n
+> nas veias, afinal!\p
+> Ah, sim. Como agradecimento por me\n
+> salvar, quero que fique com o POKéMON\l
+> que usou há pouco.\p
+> {PLAYER} recebeu o {STR_VAR_1}!
+
+@ LittlerootTown_ProfessorBirchsLab_Text_WhyNotGiveNicknameToMon
+< PROF. BIRCH: While you're at it, why not\n
+< give a nickname to that {STR_VAR_1}?
+> PROF. BIRCH: Aproveitando, que tal dar\n
+> um apelido a esse {STR_VAR_1}?
+
+@ LittlerootTown_ProfessorBirchsLab_Text_MightBeGoodIdeaToGoSeeRival
+< PROF. BIRCH: If you work at POKéMON\n
+< and gain experience, I think you'll make\l
+< an extremely good TRAINER.\p
+< My kid, {RIVAL}, is also studying\n
+< POKéMON while helping me out.\p
+< {PLAYER}{KUN}, don't you think it might be\n
+< a good idea to go see {RIVAL}?
+> PROF. BIRCH: Se você trabalhar com\n
+> POKéMON e ganhar experiência, acho que\l
+> será um ótimo TREINADOR.\p
+> Meu rebento, {RIVAL}, também estuda\n
+> POKéMON enquanto me ajuda.\p
+> {PLAYER}{KUN}, não acha que seria boa ideia\n
+> ir ver {RIVAL}?
+
+@ LittlerootTown_ProfessorBirchsLab_Text_GetRivalToTeachYou
+< PROF. BIRCH: Great!\n
+< {RIVAL} should be happy, too.\p
+< Get {RIVAL} to teach you what it\n
+< means to be a TRAINER.
+> PROF. BIRCH: Ótimo!\n
+> {RIVAL} vai ficar feliz também.\p
+> Peça a {RIVAL} que lhe ensine o que\n
+> é ser um TREINADOR.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_DontBeThatWay
+< PROF. BIRCH: Oh, don't be that way.\n
+< You should go meet my kid.
+> PROF. BIRCH: Ah, não seja assim.\n
+> Vá conhecer o meu rebento.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_BirchRivalGoneHome
+< PROF. BIRCH: {RIVAL}?\n
+< Gone home, I think.\p
+< Or maybe that kid's scrabbling around\n
+< in tall grass again somewhere…\p
+< If you or your POKéMON get tired,\n
+< you should get some rest at home.
+> PROF. BIRCH: {RIVAL}?\n
+> Acho que foi para casa.\p
+> Ou quem sabe está remexendo no mato\n
+> alto em algum lugar de novo…\p
+> Se você ou os seus POKéMON estiverem\n
+> cansados, descanse em casa.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex
+< PROF. BIRCH: Oh, hi, {PLAYER}{KUN}!\p
+< I heard you beat {RIVAL} on\n
+< your first try. That's excellent!\p
+< {RIVAL}'s been helping with my research\n
+< for a long time.\p
+< {RIVAL} has an extensive history as\n
+< a TRAINER already.\p
+< Here, {PLAYER}{KUN}, I ordered this for my\n
+< research, but I think you should have\l
+< this POKéDEX.
+> PROF. BIRCH: Ah, olá, {PLAYER}{KUN}!\p
+> Soube que você venceu {RIVAL} na\n
+> primeira tentativa. Excelente!\p
+> {RIVAL} me ajuda nas pesquisas há\n
+> muito tempo.\p
+> {RIVAL} já tem uma longa história como\n
+> TREINADOR.\p
+> Tome, {PLAYER}{KUN}, encomendei isto para\n
+> a minha pesquisa, mas acho que você\l
+> deve ficar com esta POKéDEX.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_ReceivedPokedex
+< {PLAYER} received the POKéDEX!
+> {PLAYER} recebeu a POKéDEX!
+
+@ LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex
+< PROF. BIRCH: The POKéDEX is a high-tech\n
+< tool that automatically makes a record\l
+< of any POKéMON you meet or catch.\p
+< My kid, {RIVAL}, goes everywhere\n
+< with it.\p
+< Whenever my kid catches a rare POKéMON\n
+< and records its data in the POKéDEX,\l
+< why, {RIVAL} looks for me while I'm out\l
+< doing fieldwork, and shows me.
+> PROF. BIRCH: A POKéDEX é uma ferramenta\n
+> de alta tecnologia que registra\l
+> automaticamente qualquer POKéMON que\l
+> você encontrar ou capturar.\p
+> Meu rebento, {RIVAL}, vai a toda\n
+> parte com uma.\p
+> Sempre que captura um POKéMON raro e\n
+> registra os dados na POKéDEX, {RIVAL}\l
+> corre para me achar no trabalho de\l
+> campo e me mostrar.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait
+< PROF. BIRCH: Countless POKéMON\n
+< await you!\p
+< Argh, I'm getting the itch to get out\n
+< and do fieldwork again!
+> PROF. BIRCH: Inúmeros POKéMON\n
+> aguardam você!\p
+> Ai, que coceira para sair\n
+> e fazer trabalho de campo de novo!
+
+@ LittlerootTown_ProfessorBirchsLab_Text_MayGotPokedexTooTakeThese
+< MAY: Oh, wow, {PLAYER}{KUN}!\n
+< You got a POKéDEX, too!\p
+< That's great! Just like me!\n
+< I've got something for you, too!
+> MAY: Ah, uau, {PLAYER}{KUN}!\n
+> Você também ganhou uma POKéDEX!\p
+> Que legal! Igual à minha!\n
+> Tenho uma coisa para você também!
+
+@ LittlerootTown_ProfessorBirchsLab_Text_CatchCutePokemonWithPokeBalls
+< MAY: It's fun if you can get a lot of\n
+< POKéMON!\p
+< I'm going to look all over the place\n
+< because I want different POKéMON.\p
+< If I find any cute POKéMON, I'll catch\n
+< them with POKé BALLS!
+> MAY: É divertido ter muitos POKéMON!\p
+> Vou procurar por todo canto porque\n
+> quero POKéMON diferentes.\p
+> Se eu achar algum POKéMON fofo, vou\n
+> capturá-lo com POKé BOLAS!
+
+@ LittlerootTown_ProfessorBirchsLab_Text_OhYourBagsFull
+< Oh? Your BAG's full.
+> Ah? A sua MOCHILA está cheia.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_MayWhereShouldIGoNext
+< MAY: I wonder where I should go look\n
+< for POKéMON next?
+> MAY: Onde será que devo ir procurar\n
+> POKéMON agora?
+
+@ LittlerootTown_ProfessorBirchsLab_Text_BrendanGotPokedexTooTakeThese
+< BRENDAN: Huh…\n
+< So you got a POKéDEX, too.\p
+< Well then, here.\n
+< I'll give you these.
+> BRENDAN: Hã…\n
+> Então você também ganhou uma POKéDEX.\p
+> Bem, então tome.\n
+> Vou lhe dar isto.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_CatchCoolPokemonWithPokeBalls
+< BRENDAN: You know it's more fun to\n
+< have a whole bunch of POKéMON.\p
+< I'm going to explore all over the place\n
+< to find different POKéMON.\p
+< If I find any cool POKéMON, you bet\n
+< I'll try to get them with POKé BALLS.
+> BRENDAN: Sabe, é mais divertido ter\n
+> um monte de POKéMON.\p
+> Vou explorar por todo canto para\n
+> achar POKéMON diferentes.\p
+> Se eu achar algum POKéMON legal, pode\n
+> apostar que vou tentar pegá-lo\l
+> com POKé BOLAS.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_HeyYourBagsFull
+< Hey, your BAG's full.
+> Ei, a sua MOCHILA está cheia.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_BrendanWhereShouldIGoNext
+< BRENDAN: Where should I look for\n
+< POKéMON next…
+> BRENDAN: Onde será que devo procurar\n
+> POKéMON agora…
+
+@ LittlerootTown_ProfessorBirchsLab_Text_SeriousLookingMachine
+< It's a serious-looking machine.\n
+< The PROF must use this for research.
+> É uma máquina de aparência séria.\n
+> O PROF. deve usá-la nas pesquisas.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_PCUsedForResearch
+< It's a PC used for research.\n
+< Better not mess around with it.
+> É um PC usado para pesquisa.\n
+> Melhor não mexer nele.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_CrammedWithBooksOnPokemon
+< It's crammed with books on POKéMON.
+> Está repleta de livros sobre POKéMON.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_BookTooHardToRead
+< It's a book that's too hard to read.
+> É um livro difícil demais de ler.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeToNational
+< PROF. BIRCH: Now…\p
+< {PLAYER}{KUN} and {RIVAL}, I've had the two\n
+< of you help me study POKéMON.\p
+< Thanks to your help, new facts\n
+< are coming to light.\p
+< It appears that in the HOENN region,\n
+< there are also POKéMON from other\l
+< regions.\p
+< It goes to show how rich and varied\n
+< the natural environments of HOENN\l
+< happen to be.\p
+< That's why I think it's necessary for\n
+< me to upgrade your POKéDEX to\l
+< the NATIONAL Mode.\p
+< Here, let me see your POKéDEX units.
+> PROF. BIRCH: Bem…\p
+> {PLAYER}{KUN} e {RIVAL}, vocês dois me\n
+> ajudaram a estudar POKéMON.\p
+> Graças à ajuda de vocês, novos fatos\n
+> estão vindo à tona.\p
+> Parece que na região de HOENN também\n
+> existem POKéMON de outras regiões.\p
+> Isso mostra como são ricos e variados\n
+> os ambientes naturais de HOENN.\p
+> Por isso acho necessário atualizar\n
+> a POKéDEX de vocês para o\l
+> Modo NACIONAL.\p
+> Aqui, deixem-me ver as suas POKéDEX.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_MayUpgradeSoCool
+< MAY: Eheheh!\p
+< It's so cool that even my POKéDEX\n
+< is getting updated!\p
+< It's because you went out and caught\n
+< so many POKéMON, {PLAYER}{KUN}!
+> MAY: Ehehe!\p
+> Que legal que até a minha POKéDEX\n
+> está sendo atualizada!\p
+> É porque você saiu por aí e capturou\n
+> tantos POKéMON, {PLAYER}{KUN}!
+
+@ LittlerootTown_ProfessorBirchsLab_Text_BrendanYouCanThankMe
+< BRENDAN: I went out all over HOENN\n
+< and checked out POKéMON.\p
+< You can thank me for getting\n
+< the NATIONAL Mode POKéDEX.\p
+< Yep, you're lucky, {PLAYER}!
+> BRENDAN: Eu percorri toda HOENN\n
+> e conferi os POKéMON.\p
+> Pode me agradecer por termos\n
+> a POKéDEX do Modo NACIONAL.\p
+> Pois é, você tem sorte, {PLAYER}!
+
+@ LittlerootTown_ProfessorBirchsLab_Text_OkayAllDone
+< PROF. BIRCH: Okay, all done!
+> PROF. BIRCH: Pronto, terminei!
+
+@ LittlerootTown_ProfessorBirchsLab_Text_PokedexUpgradedToNational
+< {PLAYER}'s POKéDEX was upgraded\n
+< to the NATIONAL Mode!
+> A POKéDEX de {PLAYER} foi atualizada\n
+> para o Modo NACIONAL!
+
+@ LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting2
+< PROF. BIRCH: But listen.\n
+< You've become the CHAMPION,\l
+< but your POKéMON journey isn't over.\p
+< There is no end to the road\n
+< that is POKéMON.\p
+< Somewhere, there is a grassy patch\n
+< that's waiting for you!
+> PROF. BIRCH: Mas escute.\n
+> Você se tornou o CAMPEÃO,\l
+> mas a sua jornada POKéMON não acabou.\p
+> A estrada dos POKéMON\n
+> não tem fim.\p
+> Em algum lugar há um trecho de mato\n
+> alto esperando por você!
+
+@ LittlerootTown_ProfessorBirchsLab_Text_MayTakeBreakFromFieldwork
+< MAY: I think I'll take a short break\n
+< from fieldwork.\p
+< I think I'll help the PROF here for\n
+< a while.
+> MAY: Acho que vou dar uma pausa no\n
+> trabalho de campo.\p
+> Acho que vou ajudar o PROF. aqui\n
+> por um tempo.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_BrendanTakeBreakFromFieldwork
+< BRENDAN: For the time being,\n
+< I'm taking a break from fieldwork.\p
+< I'll be helping out the PROF here\n
+< for a while.
+> BRENDAN: Por enquanto, vou dar uma\n
+> pausa no trabalho de campo.\p
+> Vou ajudar o PROF. aqui\n
+> por um tempo.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_CompletedDexChoosePokemon
+< PROF. BIRCH: Oh, {PLAYER}{KUN}!\n
+< Let's have a look at your POKéDEX.\p
+< … … … … … …\n
+< … … … … … …\p
+< Yes, there's no doubt about it.\p
+< You really have completed the HOENN\n
+< region's POKéDEX.\p
+< That's more than just impressive.\p
+< I have a gift for you.\p
+< Consider it my show of appreciation\n
+< for the fantastic work you've done.\p
+< My gift is a rare POKéMON only found\n
+< in another region!\p
+< You can have any one of these\n
+< three POKéMON!
+> PROF. BIRCH: Ah, {PLAYER}{KUN}!\n
+> Vamos dar uma olhada na sua POKéDEX.\p
+> … … … … … …\n
+> … … … … … …\p
+> Sim, não há dúvida.\p
+> Você realmente completou a POKéDEX\n
+> da região de HOENN.\p
+> Isso é mais que impressionante.\p
+> Tenho um presente para você.\p
+> Considere-o uma demonstração do meu\n
+> agradecimento pelo trabalho incrível.\p
+> Meu presente é um POKéMON raro, só\n
+> encontrado em outra região!\p
+> Você pode ficar com um destes\n
+> três POKéMON!
+
+@ LittlerootTown_ProfessorBirchsLab_Text_CanHaveAnyOneOfRarePokemon
+< PROF. BIRCH: These are rare POKéMON\n
+< only found in another region!\p
+< You can have any one of these\n
+< three POKéMON!
+> PROF. BIRCH: Estes são POKéMON raros,\n
+> só encontrados em outra região!\p
+> Você pode ficar com um destes\n
+> três POKéMON!
+
+@ LittlerootTown_ProfessorBirchsLab_Text_YoullTakeCyndaquil
+< PROF. BIRCH: The FIRE POKéMON\n
+< CYNDAQUIL caught your eye!\p
+< You're as sharp as ever!\p
+< So the CYNDAQUIL is your choice?
+> PROF. BIRCH: O POKéMON de FOGO\n
+> CYNDAQUIL chamou a sua atenção!\p
+> Você continua perspicaz!\p
+> Então o CYNDAQUIL é a sua escolha?
+
+@ LittlerootTown_ProfessorBirchsLab_Text_YoullTakeTotodile
+< PROF. BIRCH: The WATER POKéMON\n
+< TOTODILE is your choice!\p
+< You know how to pick a good one.\p
+< So, you'll take the TOTODILE?
+> PROF. BIRCH: O POKéMON de ÁGUA\n
+> TOTODILE é a sua escolha!\p
+> Você sabe escolher bem.\p
+> Então vai ficar com o TOTODILE?
+
+@ LittlerootTown_ProfessorBirchsLab_Text_YoullTakeChikorita
+< PROF. BIRCH: The GRASS POKéMON\n
+< CHIKORITA is your choice!\p
+< You sure know what you're doing.\p
+< So, you'll take the CHIKORITA?
+> PROF. BIRCH: O POKéMON de PLANTA\n
+> CHIKORITA é a sua escolha!\p
+> Você sabe mesmo o que está fazendo.\p
+> Então vai ficar com a CHIKORITA?
+
+@ LittlerootTown_ProfessorBirchsLab_Text_TakeYourTimeAllInvaluable
+< PROF. BIRCH: Take your time before\n
+< you decide.\p
+< They're all invaluable POKéMON.
+> PROF. BIRCH: Pense com calma antes de\n
+> decidir.\p
+> São todos POKéMON valiosíssimos.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_PickedFinePokemon
+< PROF. BIRCH: I see!\n
+< You picked a fine POKéMON!
+> PROF. BIRCH: Entendi!\n
+> Você escolheu um ótimo POKéMON!
+
+@ LittlerootTown_ProfessorBirchsLab_Text_ReceivedJohtoStarter
+< {PLAYER} received the {STR_VAR_1}\n
+< from PROF. BIRCH!
+> {PLAYER} recebeu o {STR_VAR_1}\n
+> do PROF. BIRCH!
+
+@ LittlerootTown_ProfessorBirchsLab_Text_NicknameJohtoStarter
+< Want to give a nickname to\n
+< the {STR_VAR_1} you received?
+> Quer dar um apelido ao {STR_VAR_1}\n
+> que recebeu?
+
+@ LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting
+< PROF. BIRCH: Listen, {PLAYER}{KUN}.\n
+< You've completed the HOENN POKéDEX,\l
+< but your POKéMON journey isn't over.\p
+< There is no end to the road\n
+< that is POKéMON.\p
+< Somewhere, there is a grassy patch\n
+< that's waiting for you!
+> PROF. BIRCH: Escute, {PLAYER}{KUN}.\n
+> Você completou a POKéDEX de HOENN,\l
+> mas a sua jornada POKéMON não acabou.\p
+> A estrada dos POKéMON\n
+> não tem fim.\p
+> Em algum lugar há um trecho de mato\n
+> alto esperando por você!
+
+@ LittlerootTown_ProfessorBirchsLab_Text_BetterLeaveOthersAlone
+< You received the promised POKéMON.\n
+< Better leave the others alone.
+> Você recebeu o POKéMON prometido.\n
+> É melhor deixar os outros em paz.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_DontHaveAnyRoomForPokemon
+< Oh, you don't have any room for\n
+< this POKéMON.
+> Ah, você não tem mais espaço\n
+> para este POKéMON.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_MayWhatNextImStayingHere
+< MAY: {PLAYER}{KUN}, after this…\n
+< What are you going to do?\p
+< Are you going to keep battling\n
+< and sharpening your skills?\p
+< Or are you going to try filling\n
+< the NATIONAL POKéDEX?\p
+< I'm staying here to help the PROF.
+> MAY: {PLAYER}{KUN}, e agora…\n
+> O que você vai fazer?\p
+> Vai continuar batalhando e\n
+> aprimorando as suas habilidades?\p
+> Ou vai tentar completar\n
+> a POKéDEX NACIONAL?\p
+> Eu vou ficar aqui ajudando o PROF.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_BrendanPreferCollectingSlowly
+< BRENDAN: Rather than collecting\n
+< POKéMON, I prefer slowly and \l
+< steadily raising the one I chose.
+> BRENDAN: Em vez de colecionar POKéMON,\n
+> prefiro criar com calma e constância\l
+> aquele que escolhi.
+
+@ LittlerootTown_ProfessorBirchsLab_Text_MayHaveYouGoneToBattleFrontier
+< MAY: Oh, hi, {PLAYER}{KUN}!\n
+< Have you gone to that place,\l
+< the BATTLE FRONTIER?
+> MAY: Ah, olá, {PLAYER}{KUN}!\n
+> Você já foi àquele lugar, a\l
+> FRONTEIRA DE BATALHA?
+
+@ LittlerootTown_ProfessorBirchsLab_Text_BrendanHaveYouGoneToBattleFrontier
+< BRENDAN: Hey, {PLAYER}!\n
+< Have you gone out to that place,\l
+< the BATTLE FRONTIER?
+> BRENDAN: Ei, {PLAYER}!\n
+> Você já foi àquele lugar, a\l
+> FRONTEIRA DE BATALHA?
+
+@ LittlerootTown_ProfessorBirchsLab_Text_ScottAboardSSTidalCall
+< … … … … … …\n
+< … … … … … Beep!\p
+< SCOTT: Hi, hi, {PLAYER}!\n
+< It's me, SCOTT.\p
+< I'm aboard the S.S. TIDAL now.\n
+< It feels great to be on the sea!\p
+< By the way…\p
+< There's this place that I'd like to\n
+< invite you to for a visit.\p
+< If you're interested, board a ferry\n
+< at either SLATEPORT or LILYCOVE.\p
+< I'll fill you in on the details when\n
+< we meet. I'll be waiting!\p
+< … … … … … …\n
+< … … … … … Click!
+> … … … … … …\n
+> … … … … … Bip!\p
+> SCOTT: Oi, oi, {PLAYER}!\n
+> Aqui é o SCOTT.\p
+> Estou a bordo do S.S. TIDAL agora.\n
+> É ótimo estar no mar!\p
+> A propósito…\p
+> Há um lugar que eu gostaria de convidar\n
+> você para visitar.\p
+> Se tiver interesse, pegue uma balsa em\n
+> SLATEPORT ou em LILYCOVE.\p
+> Explico os detalhes quando nos virmos.\n
+> Estarei esperando!\p
+> … … … … … …\n
+> … … … … … Clique!
+
+# --- OLDALE TOWN ------------------------------------------------------------
+@ OldaleTown_Text_SavingMyProgress
+< I want to take a rest, so I'm saving my\n
+< progress.
+> Quero descansar, então estou salvando\n
+> o meu progresso.
+
+@ OldaleTown_Text_IWorkAtPokemonMart
+< Hi!\n
+< I work at a POKéMON MART.\p
+< Can I get you to come with me?
+> Olá!\n
+> Trabalho em um POKé MART.\p
+> Pode vir comigo?
+
+@ OldaleTown_Text_ThisIsAPokemonMart
+< This is a POKéMON MART.\n
+< Just look for our blue roof.\p
+< We sell a variety of goods including\n
+< POKé BALLS for catching POKéMON.\p
+< Here, I'd like you to have this as\n
+< a promotional item.
+> Este é um POKé MART.\n
+> É só procurar o nosso telhado azul.\p
+> Vendemos uma variedade de produtos,\n
+> incluindo POKé BOLAS para capturar\l
+> POKéMON.\p
+> Tome, quero que fique com isto como\n
+> brinde promocional.
+
+@ OldaleTown_Text_PotionExplanation
+< A POTION can be used anytime, so it's\n
+< even more useful than a POKéMON CENTER\l
+< in certain situations.
+> Uma POÇÃO pode ser usada a qualquer\n
+> momento, então é até mais útil que um\l
+> CENTRO POKéMON em certas situações.
+
+@ OldaleTown_Text_WaitDontComeInHere
+< Aaaaah! Wait!\n
+< Please don't come in here.\p
+< I just discovered the footprints of\n
+< a rare POKéMON!\p
+< Wait until I finish sketching\n
+< them, okay?
+> Aaaaah! Espere!\n
+> Por favor, não entre aqui.\p
+> Acabei de descobrir as pegadas de um\n
+> POKéMON raro!\p
+> Espere eu terminar de desenhá-las, tá?
+
+@ OldaleTown_Text_DiscoveredFootprints
+< I just discovered the footprints of\n
+< a rare POKéMON!\p
+< Wait until I finish sketching\n
+< them, okay?
+> Acabei de descobrir as pegadas de um\n
+> POKéMON raro!\p
+> Espere eu terminar de desenhá-las, tá?
+
+@ OldaleTown_Text_FinishedSketchingFootprints
+< I finished sketching the footprints of\n
+< a rare POKéMON.\p
+< But it turns out they were only my\n
+< own footprints…
+> Terminei de desenhar as pegadas de um\n
+> POKéMON raro.\p
+> Mas descobri que eram só as minhas\n
+> próprias pegadas…
+
+@ OldaleTown_Text_MayLetsGoBack
+< MAY: {PLAYER}{KUN}!\n
+< Over here!\l
+< Let's hurry home!
+> MAY: {PLAYER}{KUN}!\n
+> Por aqui!\l
+> Vamos voltar logo para casa!
+
+@ OldaleTown_Text_BrendanLetsGoBack
+< BRENDAN: I'm heading back to my dad's\n
+< LAB now.\l
+< {PLAYER}, you should hustle back, too.
+> BRENDAN: Estou voltando agora ao\n
+> LABORATÓRIO do meu pai.\l
+> {PLAYER}, volte logo também.
+
+@ OldaleTown_Text_TownSign
+< OLDALE TOWN\n
+< “Where things start off scarce.”
+> VILA OLDALE\n
+> “Onde as coisas começam escassas.”

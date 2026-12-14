@@ -1,0 +1,754 @@
+# Wave 1, the playable slice: the texts of a wild battle (the first one, on
+# ROUTE 101), the type and move names it shows, the starters' categories.
+#
+# The name of a foreign POKéMON is written with a prefix (sText_WildPkmnPrefix
+# "Selvagem ", sText_FoePkmnPrefix "Inimigo "): the game puts it before the
+# name and Portuguese would put an adjective after it, so sentences that need
+# a preposition before the name ("de Selvagem ZIGZAGOON") are rewritten with
+# the name first ("Selvagem ZIGZAGOON\nATAQUE ..."). Stat messages read
+# "{name}\n{stat} {change}", the change being a participle (muito reduzido!).
+
+@ src/battle_message.c:sText_WildPkmnPrefix
+< Wild 
+> Selvagem 
+
+@ src/battle_message.c:sText_FoePkmnPrefix
+< Foe 
+> Inimigo 
+
+@ src/battle_message.c:sText_WildPkmnAppeared
+< Wild {B_OPPONENT_MON1_NAME} appeared!\p
+> Um {B_OPPONENT_MON1_NAME} selvagem apareceu!\p
+
+@ src/battle_message.c:sText_WildPkmnAppearedPause
+< Wild {B_OPPONENT_MON1_NAME} appeared!{PAUSE 127}
+> Um {B_OPPONENT_MON1_NAME} selvagem apareceu!{PAUSE 127}
+
+@ src/battle_message.c:sText_OpponentMon1Appeared
+< {B_OPPONENT_MON1_NAME} appeared!\p
+> {B_OPPONENT_MON1_NAME} apareceu!\p
+
+@ src/battle_message.c:sText_Trainer1WantsToBattle
+< {B_TRAINER1_CLASS} {B_TRAINER1_NAME}\n
+< would like to battle!\p
+> {B_TRAINER1_CLASS} {B_TRAINER1_NAME}\n
+> quer batalhar!\p
+
+@ src/battle_message.c:sText_Trainer1SentOutPkmn
+< {B_TRAINER1_CLASS} {B_TRAINER1_NAME} sent\n
+< out {B_OPPONENT_MON1_NAME}!
+> {B_TRAINER1_CLASS} {B_TRAINER1_NAME}\n
+> lançou {B_OPPONENT_MON1_NAME}!
+
+@ src/battle_message.c:sText_GoPkmn
+< Go! {B_PLAYER_MON1_NAME}!
+> Vai, {B_PLAYER_MON1_NAME}!
+
+@ src/battle_message.c:sText_DoItPkmn
+< Do it! {B_BUFF1}!
+> Vamos lá, {B_BUFF1}!
+
+@ src/battle_message.c:sText_GoForItPkmn
+< Go for it, {B_BUFF1}!
+> Com tudo, {B_BUFF1}!
+
+@ src/battle_message.c:sText_YourFoesWeakGetEmPkmn
+< Your foe's weak!\n
+< Get 'em, {B_BUFF1}!
+> O oponente está fraco!\n
+> Pegue-o, {B_BUFF1}!
+
+@ src/battle_message.c:sText_PkmnThatsEnough
+< {B_BUFF1}, that's enough!\n
+< Come back!
+> {B_BUFF1}, já chega!\n
+> Volte!
+
+@ src/battle_message.c:sText_PkmnComeBack
+< {B_BUFF1}, come back!
+> {B_BUFF1}, volte!
+
+@ src/battle_message.c:sText_PkmnOkComeBack
+< {B_BUFF1}, OK!\n
+< Come back!
+> {B_BUFF1}, certo!\n
+> Volte!
+
+@ src/battle_message.c:sText_PkmnGoodComeBack
+< {B_BUFF1}, good!\n
+< Come back!
+> {B_BUFF1}, muito bem!\n
+> Volte!
+
+@ src/battle_message.c:sText_Trainer1WithdrewPkmn
+< {B_TRAINER1_CLASS} {B_TRAINER1_NAME}\n
+< withdrew {B_BUFF1}!
+> {B_TRAINER1_CLASS} {B_TRAINER1_NAME}\n
+> recolheu {B_BUFF1}!
+
+@ src/battle_message.c:sText_EnemyAboutToSwitchPkmn
+< {B_TRAINER1_CLASS} {B_TRAINER1_NAME} is\n
+< about to use {B_BUFF2}.\p
+< Will {B_PLAYER_NAME} change\n
+< POKéMON?
+> {B_TRAINER1_CLASS} {B_TRAINER1_NAME} vai\n
+> usar {B_BUFF2}.\p
+> {B_PLAYER_NAME} vai trocar\n
+> de POKéMON?
+
+@ src/battle_message.c:sText_AttackerUsedX
+< {B_ATK_NAME_WITH_PREFIX} used\n
+< {B_BUFF2}
+> {B_ATK_NAME_WITH_PREFIX} usou\n
+> {B_BUFF2}
+
+@ src/battle_message.c:sText_PlayerUsedItem
+< {B_PLAYER_NAME} used\n
+< {B_LAST_ITEM}!
+> {B_PLAYER_NAME} usou\n
+> {B_LAST_ITEM}!
+
+@ src/battle_message.c:sText_ItemsCantBeUsedNow
+< Items can't be used now.{PAUSE 64}
+> Não é possível usar itens agora.{PAUSE 64}
+
+@ src/battle_message.c:sText_AttackMissed
+< {B_ATK_NAME_WITH_PREFIX}'s\n
+< attack missed!
+> {B_ATK_NAME_WITH_PREFIX}\n
+> errou o ataque!
+
+@ src/battle_message.c:sText_PkmnProtectedItself
+< {B_DEF_NAME_WITH_PREFIX}\n
+< protected itself!
+> {B_DEF_NAME_WITH_PREFIX}\n
+> se protegeu!
+
+@ src/battle_message.c:sText_AvoidedDamage
+< {B_DEF_NAME_WITH_PREFIX} avoided\n
+< damage with {B_DEF_ABILITY}!
+> {B_DEF_NAME_WITH_PREFIX} evitou\n
+> o dano com {B_DEF_ABILITY}!
+
+@ src/battle_message.c:sText_PkmnAvoidedAttack
+< {B_DEF_NAME_WITH_PREFIX} avoided\n
+< the attack!
+> {B_DEF_NAME_WITH_PREFIX} evitou\n
+> o ataque!
+
+@ src/battle_message.c:sText_ItDoesntAffect
+< It doesn't affect\n
+< {B_DEF_NAME_WITH_PREFIX}…
+> Não afeta\n
+> {B_DEF_NAME_WITH_PREFIX}…
+
+@ src/battle_message.c:sText_PkmnWasntAffected
+< {B_DEF_NAME_WITH_PREFIX}\n
+< wasn't affected!
+> {B_DEF_NAME_WITH_PREFIX}\n
+> não foi afetado!
+
+@ src/battle_message.c:sText_CriticalHit
+< A critical hit!
+> Golpe crítico!
+
+@ src/battle_message.c:sText_OneHitKO
+< It's a one-hit KO!
+> Nocaute em um golpe!
+
+@ src/battle_message.c:sText_NotVeryEffective
+< It's not very effective…
+> Não foi muito eficaz…
+
+@ src/battle_message.c:sText_SuperEffective
+< It's super effective!
+> Foi super eficaz!
+
+@ src/battle_message.c:sText_HitXTimes
+< Hit {B_BUFF1} time(s)!
+> Acertou {B_BUFF1} vez(es)!
+
+@ src/battle_message.c:sText_ButNothingHappened
+< But nothing happened!
+> Mas nada aconteceu!
+
+@ src/battle_message.c:sText_ButItFailed
+< But it failed!
+> Mas falhou!
+
+@ src/battle_message.c:sText_NoPPLeft
+< There's no PP left for\n
+< this move!\p
+> Não há mais PP para\n
+> este golpe!\p
+
+@ src/battle_message.c:sText_ButNoPPLeft
+< But there was no PP left\n
+< for the move!
+> Mas não havia mais PP\n
+> para o golpe!
+
+@ src/battle_message.c:sText_AttackerFainted
+< {B_ATK_NAME_WITH_PREFIX}\n
+< fainted!\p
+> {B_ATK_NAME_WITH_PREFIX}\n
+> desmaiou!\p
+
+@ src/battle_message.c:sText_TargetFainted
+< {B_DEF_NAME_WITH_PREFIX}\n
+< fainted!\p
+> {B_DEF_NAME_WITH_PREFIX}\n
+> desmaiou!\p
+
+@ src/battle_message.c:sText_PlayerGotMoney
+< {B_PLAYER_NAME} got ¥{B_BUFF1}\n
+< for winning!\p
+> {B_PLAYER_NAME} ganhou ¥{B_BUFF1}\n
+> pela vitória!\p
+
+@ src/battle_message.c:sText_PlayerWhiteout
+< {B_PLAYER_NAME} is out of\n
+< usable POKéMON!\p
+> {B_PLAYER_NAME} está sem\n
+> POKéMON em condições!\p
+
+@ src/battle_message.c:sText_PlayerWhiteout2
+< {B_PLAYER_NAME} whited out!{PAUSE_UNTIL_PRESS}
+> {B_PLAYER_NAME} apagou!{PAUSE_UNTIL_PRESS}
+
+@ src/battle_message.c:sText_PkmnGainedEXP
+< {B_BUFF1} gained{B_BUFF2}\n
+< {B_BUFF3} EXP. Points!\p
+> {B_BUFF1} ganhou{B_BUFF2}\n
+> {B_BUFF3} Pontos de EXP.!\p
+
+@ src/battle_message.c:sText_ABoosted
+<  a boosted
+>  um bônus de
+
+@ src/battle_message.c:sText_PkmnGrewToLv
+< {B_BUFF1} grew to\n
+< LV. {B_BUFF2}!{WAIT_SE}\p
+> {B_BUFF1} subiu para\n
+> NV. {B_BUFF2}!{WAIT_SE}\p
+
+@ src/battle_message.c:sText_PkmnLearnedMove
+< {B_BUFF1} learned\n
+< {B_BUFF2}!{WAIT_SE}\p
+> {B_BUFF1} aprendeu\n
+> {B_BUFF2}!{WAIT_SE}\p
+
+@ src/battle_message.c:sText_TryToLearnMove1
+< {B_BUFF1} is trying to\n
+< learn {B_BUFF2}.\p
+> {B_BUFF1} está tentando\n
+> aprender {B_BUFF2}.\p
+
+@ src/battle_message.c:sText_TryToLearnMove2
+< But, {B_BUFF1} can't learn\n
+< more than four moves.\p
+> Mas {B_BUFF1} não pode aprender\n
+> mais de quatro golpes.\p
+
+@ src/battle_message.c:sText_TryToLearnMove3
+< Delete a move to make\n
+< room for {B_BUFF2}?
+> Apagar um golpe para aprender\n
+> {B_BUFF2}?
+
+@ src/battle_message.c:sText_PkmnForgotMove
+< {B_BUFF1} forgot\n
+< {B_BUFF2}.\p
+> {B_BUFF1} esqueceu\n
+> {B_BUFF2}.\p
+
+@ src/battle_message.c:sText_StopLearningMove
+< {PAUSE 32}Stop learning\n
+< {B_BUFF2}?
+> {PAUSE 32}Desistir de aprender\n
+> {B_BUFF2}?
+
+@ src/battle_message.c:sText_DidNotLearnMove
+< {B_BUFF1} did not learn\n
+< {B_BUFF2}.\p
+> {B_BUFF1} não aprendeu\n
+> {B_BUFF2}.\p
+
+@ src/battle_message.c:sText_UseNextPkmn
+< Use next POKéMON?
+> Usar o próximo POKéMON?
+
+@ src/battle_message.c:sText_PreventsEscape
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX} prevents\n
+< escape with {B_SCR_ACTIVE_ABILITY}!\p
+> {B_SCR_ACTIVE_NAME_WITH_PREFIX} impede a\n
+> fuga com {B_SCR_ACTIVE_ABILITY}!\p
+
+@ src/battle_message.c:sText_CantEscape2
+< Can't escape!\p
+> Não é possível fugir!\p
+
+@ src/battle_message.c:sText_CantEscape
+< Can't escape!\p
+> Não é possível fugir!\p
+
+@ src/battle_message.c:sText_AttackerCantEscape
+< {B_ATK_NAME_WITH_PREFIX} can't escape!
+> {B_ATK_NAME_WITH_PREFIX} não pode fugir!
+
+@ src/battle_message.c:sText_GotAwaySafely
+< {PLAY_SE SE_FLEE}Got away safely!\p
+> {PLAY_SE SE_FLEE}Fugiu em segurança!\p
+
+@ src/battle_message.c:sText_WildPkmnFled
+< {PLAY_SE SE_FLEE}Wild {B_BUFF1} fled!
+> {PLAY_SE SE_FLEE}{B_BUFF1} selvagem fugiu!
+
+@ src/battle_message.c:sText_WildFled
+< {PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} fled!
+> {PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} fugiu!
+
+@ src/battle_message.c:sText_NoRunningFromTrainers
+< No! There's no running\n
+< from a TRAINER battle!\p
+> Não! Não dá para fugir de\n
+> uma batalha de TREINADORES!\p
+
+@ src/battle_message.c:sText_DontLeaveBirch
+< PROF. BIRCH: Don't leave me like this!\p
+> PROF. BIRCH: Não me deixe assim!\p
+
+@ src/battle_message.c:sText_StatSharply
+< sharply 
+> muito 
+
+@ src/battle_message.c:sText_StatHarshly
+< harshly 
+> muito 
+
+@ gText_StatRose
+< rose!
+> aumentado!
+
+@ src/battle_message.c:sText_StatFell
+< fell!
+> reduzido!
+
+@ src/battle_message.c:sText_AttackersStatRose
+< {B_ATK_NAME_WITH_PREFIX}'s {B_BUFF1}\n
+< {B_BUFF2}
+> {B_ATK_NAME_WITH_PREFIX}\n
+> {B_BUFF1} {B_BUFF2}
+
+@ src/battle_message.c:sText_AttackersStatFell
+< {B_ATK_NAME_WITH_PREFIX}'s {B_BUFF1}\n
+< {B_BUFF2}
+> {B_ATK_NAME_WITH_PREFIX}\n
+> {B_BUFF1} {B_BUFF2}
+
+@ src/battle_message.c:sText_DefendersStatFell
+< {B_DEF_NAME_WITH_PREFIX}'s {B_BUFF1}\n
+< {B_BUFF2}
+> {B_DEF_NAME_WITH_PREFIX}\n
+> {B_BUFF1} {B_BUFF2}
+
+@ src/battle_message.c:sText_StatsWontIncrease
+< {B_ATK_NAME_WITH_PREFIX}'s {B_BUFF1}\n
+< won't go higher!
+> {B_ATK_NAME_WITH_PREFIX}\n
+> {B_BUFF1} não sobe mais!
+
+@ src/battle_message.c:sText_StatsWontDecrease
+< {B_DEF_NAME_WITH_PREFIX}'s {B_BUFF1}\n
+< won't go lower!
+> {B_DEF_NAME_WITH_PREFIX}\n
+> {B_BUFF1} não cai mais!
+
+@ src/battle_message.c:sText_StatsWontIncrease2
+< {B_ATK_NAME_WITH_PREFIX}'s stats won't\n
+< go any higher!
+> {B_ATK_NAME_WITH_PREFIX}: os atributos\n
+> não sobem mais!
+
+@ src/battle_message.c:sText_StatsWontDecrease2
+< {B_DEF_NAME_WITH_PREFIX}'s stats won't\n
+< go any lower!
+> {B_DEF_NAME_WITH_PREFIX}: os atributos\n
+> não caem mais!
+
+@ src/battle_message.c:sText_HP2
+< HP
+> PS
+
+@ src/battle_message.c:sText_Attack2
+< ATTACK
+> ATAQUE
+
+@ src/battle_message.c:sText_Defense2
+< DEFENSE
+> DEFESA
+
+@ src/battle_message.c:sText_Speed
+< SPEED
+> VELOCIDADE
+
+@ src/battle_message.c:sText_SpAtk2
+< SP. ATK
+> AT. ESP.
+
+@ src/battle_message.c:sText_SpDef2
+< SP. DEF
+> DEF. ESP.
+
+@ src/battle_message.c:sText_Accuracy
+< accuracy
+> precisão
+
+@ src/battle_message.c:sText_Evasiveness
+< evasiveness
+> evasão
+
+@ src/battle_message.c:sText_PkmnFellAsleep
+< {B_EFF_NAME_WITH_PREFIX}\n
+< fell asleep!
+> {B_EFF_NAME_WITH_PREFIX}\n
+> adormeceu!
+
+@ src/battle_message.c:sText_PkmnAlreadyAsleep2
+< {B_ATK_NAME_WITH_PREFIX} is\n
+< already asleep!
+> {B_ATK_NAME_WITH_PREFIX}\n
+> já está dormindo!
+
+@ src/battle_message.c:sText_PkmnFastAsleep
+< {B_ATK_NAME_WITH_PREFIX} is fast\n
+< asleep.
+> {B_ATK_NAME_WITH_PREFIX} está\n
+> dormindo profundamente.
+
+@ src/battle_message.c:sText_PkmnWokeUp
+< {B_ATK_NAME_WITH_PREFIX} woke up!
+> {B_ATK_NAME_WITH_PREFIX} acordou!
+
+@ src/battle_message.c:sText_PkmnWasPoisoned
+< {B_EFF_NAME_WITH_PREFIX}\n
+< was poisoned!
+> {B_EFF_NAME_WITH_PREFIX}\n
+> foi envenenado!
+
+@ src/battle_message.c:sText_PkmnBadlyPoisoned
+< {B_EFF_NAME_WITH_PREFIX} is badly\n
+< poisoned!
+> {B_EFF_NAME_WITH_PREFIX} foi\n
+> gravemente envenenado!
+
+@ src/battle_message.c:sText_PkmnHurtByPoison
+< {B_ATK_NAME_WITH_PREFIX} is hurt\n
+< by poison!
+> {B_ATK_NAME_WITH_PREFIX} sofreu\n
+> com o veneno!
+
+@ src/battle_message.c:sText_PkmnWasBurned
+< {B_EFF_NAME_WITH_PREFIX} was burned!
+> {B_EFF_NAME_WITH_PREFIX} se queimou!
+
+@ src/battle_message.c:sText_PkmnHurtByBurn
+< {B_ATK_NAME_WITH_PREFIX} is hurt\n
+< by its burn!
+> {B_ATK_NAME_WITH_PREFIX} sofreu\n
+> com a queimadura!
+
+@ src/battle_message.c:sText_PkmnWasFrozen
+< {B_EFF_NAME_WITH_PREFIX} was\n
+< frozen solid!
+> {B_EFF_NAME_WITH_PREFIX} congelou\n
+> completamente!
+
+@ src/battle_message.c:sText_PkmnIsFrozen
+< {B_ATK_NAME_WITH_PREFIX} is\n
+< frozen solid!
+> {B_ATK_NAME_WITH_PREFIX} está\n
+> congelado!
+
+@ src/battle_message.c:sText_PkmnWasDefrosted
+< {B_DEF_NAME_WITH_PREFIX} was\n
+< defrosted!
+> {B_DEF_NAME_WITH_PREFIX}\n
+> descongelou!
+
+@ src/battle_message.c:sText_PkmnWasParalyzed
+< {B_EFF_NAME_WITH_PREFIX} is paralyzed!\n
+< It may be unable to move!
+> {B_EFF_NAME_WITH_PREFIX} foi paralisado!\n
+> Talvez não consiga se mexer!
+
+@ src/battle_message.c:sText_PkmnIsParalyzed
+< {B_ATK_NAME_WITH_PREFIX} is paralyzed!\n
+< It can't move!
+> {B_ATK_NAME_WITH_PREFIX} está paralisado!\n
+> Não consegue se mexer!
+
+@ src/battle_message.c:sText_PkmnIsConfused
+< {B_ATK_NAME_WITH_PREFIX} is\n
+< confused!
+> {B_ATK_NAME_WITH_PREFIX}\n
+> está confuso!
+
+@ src/battle_message.c:sText_PkmnHealedConfusion
+< {B_ATK_NAME_WITH_PREFIX} snapped\n
+< out of confusion!
+> {B_ATK_NAME_WITH_PREFIX} saiu\n
+> da confusão!
+
+@ src/battle_message.c:sText_PkmnWasConfused
+< {B_EFF_NAME_WITH_PREFIX} became\n
+< confused!
+> {B_EFF_NAME_WITH_PREFIX}\n
+> ficou confuso!
+
+@ src/battle_message.c:sText_PkmnFlinched
+< {B_ATK_NAME_WITH_PREFIX} flinched!
+> {B_ATK_NAME_WITH_PREFIX} se encolheu!
+
+@ src/battle_message.c:sText_PkmnRegainedHealth
+< {B_DEF_NAME_WITH_PREFIX} regained\n
+< health!
+> {B_DEF_NAME_WITH_PREFIX}\n
+> recuperou a saúde!
+
+@ src/battle_message.c:sText_PkmnHPFull
+< {B_DEF_NAME_WITH_PREFIX}'s\n
+< HP is full!
+> {B_DEF_NAME_WITH_PREFIX}\n
+> tem os PS cheios!
+
+@ src/battle_message.c:sText_PkmnHurtBy
+< {B_ATK_NAME_WITH_PREFIX} is hurt\n
+< by {B_BUFF1}!
+> {B_ATK_NAME_WITH_PREFIX} foi ferido\n
+> por {B_BUFF1}!
+
+@ src/battle_message.c:sText_PkmnIdentified
+< {B_ATK_NAME_WITH_PREFIX} identified\n
+< {B_DEF_NAME_WITH_PREFIX}!
+> {B_ATK_NAME_WITH_PREFIX} identificou\n
+> {B_DEF_NAME_WITH_PREFIX}!
+
+@ gText_PkmnIsEvolving
+< What?\n
+< {STR_VAR_1} is evolving!
+> O quê?\n
+> {STR_VAR_1} está evoluindo!
+
+@ gText_CongratsPkmnEvolved
+< Congratulations! Your {STR_VAR_1}\n
+< evolved into {STR_VAR_2}!{WAIT_SE}\p
+> Parabéns! Seu {STR_VAR_1}\n
+> evoluiu para {STR_VAR_2}!{WAIT_SE}\p
+
+@ gText_PkmnStoppedEvolving
+< Huh? {STR_VAR_1}\n
+< stopped evolving!\p
+> Hã? {STR_VAR_1}\n
+> parou de evoluir!\p
+
+@ gText_WhatWillPkmnDo
+< What will\n
+< {B_ACTIVE_NAME_WITH_PREFIX} do?
+> O que\n
+> {B_ACTIVE_NAME_WITH_PREFIX} fará?
+
+@ gText_WhatWillPkmnDo2
+< What will\n
+< {B_PLAYER_NAME} do?
+> O que\n
+> {B_PLAYER_NAME} fará?
+
+@ gText_BattleMenu
+< FIGHT{CLEAR_TO 56}BAG\n
+< POKéMON{CLEAR_TO 56}RUN
+> LUTAR{CLEAR_TO 56}BOLSA\n
+> POKéMON{CLEAR_TO 56}FUGIR
+
+@ gText_MoveInterfacePP
+< PP 
+> PP 
+
+@ gText_MoveInterfaceType
+< TYPE/
+> TIPO/
+
+@ gText_MoveInterfacePpType
+< {PALETTE 5}{COLOR_HIGHLIGHT_SHADOW DYNAMIC_COLOR4 DYNAMIC_COLOR5 DYNAMIC_COLOR6}PP\n
+< TYPE/
+> {PALETTE 5}{COLOR_HIGHLIGHT_SHADOW DYNAMIC_COLOR4 DYNAMIC_COLOR5 DYNAMIC_COLOR6}PP\n
+> TIPO/
+
+@ gText_WhichMoveToForget4
+< {PALETTE 5}{COLOR_HIGHLIGHT_SHADOW DYNAMIC_COLOR4 DYNAMIC_COLOR5 DYNAMIC_COLOR6}Which move should\n
+< be forgotten?
+> {PALETTE 5}{COLOR_HIGHLIGHT_SHADOW DYNAMIC_COLOR4 DYNAMIC_COLOR5 DYNAMIC_COLOR6}Qual golpe deve\n
+> ser esquecido?
+
+@ gText_BattleYesNoChoice
+< {PALETTE 5}{COLOR_HIGHLIGHT_SHADOW DYNAMIC_COLOR4 DYNAMIC_COLOR5 DYNAMIC_COLOR6}Yes\n
+< No
+> {PALETTE 5}{COLOR_HIGHLIGHT_SHADOW DYNAMIC_COLOR4 DYNAMIC_COLOR5 DYNAMIC_COLOR6}Sim\n
+> Não
+
+@ gText_BattleSwitchWhich
+< {PALETTE 5}{COLOR_HIGHLIGHT_SHADOW DYNAMIC_COLOR4 DYNAMIC_COLOR5 DYNAMIC_COLOR6}Switch\n
+< which?
+> {PALETTE 5}{COLOR_HIGHLIGHT_SHADOW DYNAMIC_COLOR4 DYNAMIC_COLOR5 DYNAMIC_COLOR6}Trocar\n
+> qual?
+
+@ gText_Sleep
+< sleep
+> sono
+
+@ gText_Poison
+< poison
+> veneno
+
+@ gText_Burn
+< burn
+> queimadura
+
+@ gText_Paralysis
+< paralysis
+> paralisia
+
+@ gText_Ice
+< ice
+> gelo
+
+@ gText_Confusion
+< confusion
+> confusão
+
+@ gText_Love
+< love
+> amor
+
+# --- Types: at most 6 letters (TYPE_NAME_LENGTH) ---------------------------------
+@ gTypeNames[TYPE_NORMAL]
+< NORMAL
+> NORMAL
+
+@ gTypeNames[TYPE_FIGHTING]
+< FIGHT
+> LUTA
+
+@ gTypeNames[TYPE_FLYING]
+< FLYING
+> VOADOR
+
+@ gTypeNames[TYPE_POISON]
+< POISON
+> VENENO
+
+@ gTypeNames[TYPE_GROUND]
+< GROUND
+> TERRA
+
+@ gTypeNames[TYPE_ROCK]
+< ROCK
+> PEDRA
+
+@ gTypeNames[TYPE_BUG]
+< BUG
+> INSETO
+
+@ gTypeNames[TYPE_GHOST]
+< GHOST
+> FANTAS
+
+@ gTypeNames[TYPE_STEEL]
+< STEEL
+> AÇO
+
+@ gTypeNames[TYPE_FIRE]
+< FIRE
+> FOGO
+
+@ gTypeNames[TYPE_WATER]
+< WATER
+> ÁGUA
+
+@ gTypeNames[TYPE_GRASS]
+< GRASS
+> PLANTA
+
+@ gTypeNames[TYPE_ELECTRIC]
+< ELECTR
+> ELÉTR.
+
+@ gTypeNames[TYPE_PSYCHIC]
+< PSYCHC
+> PSÍQ.
+
+@ gTypeNames[TYPE_ICE]
+< ICE
+> GELO
+
+@ gTypeNames[TYPE_DRAGON]
+< DRAGON
+> DRAGÃO
+
+@ gTypeNames[TYPE_DARK]
+< DARK
+> TREVAS
+
+# --- Moves of the first battles: at most 12 letters (MOVE_NAME_LENGTH) ---------------
+@ gMoveNames[MOVE_TACKLE]
+< TACKLE
+> INVESTIDA
+
+@ gMoveNames[MOVE_GROWL]
+< GROWL
+> ROSNADURA
+
+@ gMoveNames[MOVE_SCRATCH]
+< SCRATCH
+> ARRANHÃO
+
+@ gMoveNames[MOVE_POUND]
+< POUND
+> PANCADA
+
+@ gMoveNames[MOVE_LEER]
+< LEER
+> ENCARAR
+
+@ gMoveNames[MOVE_WATER_GUN]
+< WATER GUN
+> JATO D'ÁGUA
+
+@ gMoveNames[MOVE_MUD_SLAP]
+< MUD-SLAP
+> TAPA DE LAMA
+
+@ gMoveNames[MOVE_STRING_SHOT]
+< STRING SHOT
+> ESTILINGADA
+
+@ gMoveNames[MOVE_HOWL]
+< HOWL
+> UIVO
+
+@ gMoveNames[MOVE_BITE]
+< BITE
+> MORDIDA
+
+# --- Starters' Pokedex categories (shown with " POKéMON" after them) -----------------------
+@ gPokedexEntries[NATIONAL_DEX_TREECKO].categoryName
+< WOOD GECKO
+> GECO-ÁRVORE
+
+@ gPokedexEntries[NATIONAL_DEX_TORCHIC].categoryName
+< CHICK
+> PINTINHO
+
+@ gPokedexEntries[NATIONAL_DEX_MUDKIP].categoryName
+< MUD FISH
+> PEIXE-LAMA

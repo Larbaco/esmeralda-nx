@@ -11,6 +11,12 @@ wave 3 Items, moves, abilities, Pokedex, trainers
 wave 4 Everything else
 
 # --- Wave 1 ------------------------------------------------------------------
+# Text that stays as pret has it: letters of the naming screen's keyboard,
+# cursors, the rival's and the player's default names.
+keep 1 key gText_NamingScreenKeyboard_*
+keep 1 key gText_SelectorArrow*
+keep 1 key gText_ExpandedPlaceholder_*
+keep 1 key gText_DefaultName*
 1 file data/text/birch_speech.inc
 1 file data/text/save.inc
 1 file data/text/pkmn_center_nurse.inc
@@ -33,6 +39,7 @@ wave 4 Everything else
 
 # --- Wave 3 (before the story rules: a key may match both) ---------------------
 keep 3 file src/data/text/species_names.h
+keep 3 file src/data/trainers.h
 3 file src/data/items.h
 3 file src/data/text/item_descriptions.h
 3 file src/data/text/move_names.h
@@ -43,7 +50,6 @@ keep 3 file src/data/text/species_names.h
 3 file src/data/text/gift_ribbon_descriptions.h
 3 file src/data/text/trainer_class_names.h
 3 file src/data/pokemon/*
-3 file src/data/trainers.h
 3 file src/berry.c
 3 file data/text/berries.inc
 
@@ -80,3 +86,17 @@ keep 3 file src/data/text/species_names.h
 2 file src/data/region_map/*
 
 # --- The playable slice (docs/TRANSLATION.md, "First playable slice") ---------
+slice file data/maps/InsideOfTruck/scripts.inc
+slice file data/maps/LittlerootTown/scripts.inc
+slice file data/maps/LittlerootTown_BrendansHouse_1F/scripts.inc
+slice file data/maps/LittlerootTown_BrendansHouse_2F/scripts.inc
+slice file data/maps/LittlerootTown_MaysHouse_1F/scripts.inc
+slice file data/maps/LittlerootTown_MaysHouse_2F/scripts.inc
+slice file data/maps/LittlerootTown_ProfessorBirchsLab/scripts.inc
+slice file data/maps/Route101/scripts.inc
+slice file data/maps/OldaleTown/scripts.inc
+slice file data/text/birch_speech.inc
+# Strings a catalog file below names as a record are in the slice too (an
+# untranslated record there is a gap the fit checker reports).
+slice catalog w1-ui.tr
+slice catalog w1-battle.tr

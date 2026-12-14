@@ -52,6 +52,7 @@ class Profile:
 def load_profiles(path: Path):
     profiles: dict[str, Profile] = {}
     rules: list[tuple[str, str, str]] = []
+    VAR_RULES.clear()
     for n, raw in enumerate(path.read_text(encoding='utf-8').split('\n'), 1):
         line = raw.split('#', 1)[0].strip()
         if not line:
@@ -72,6 +73,8 @@ def load_profiles(path: Path):
                 else:
                     raise SystemExit(f'{path}:{n}: unknown profile field {k}')
             profiles[p.name] = p
+        elif w[0] == 'var' and len(w) >= 4:       # var file|key <glob> NAME=dots ...
+            VAR_RULES.append((w[1], w[2], {kv.split('=')[0]: int(kv.split('=')[1]) for kv in w[3:]}))
         elif w[0] == 'use' and len(w) == 4:
             rules.append((w[2], w[3], w[1]))        # use <profile> file|key <glob>
         else:
@@ -80,6 +83,18 @@ def load_profiles(path: Path):
         if name not in profiles:
             raise SystemExit(f'{path}: rule names unknown profile {name}')
     return profiles, rules
+
+
+VAR_RULES: list[tuple[str, str, dict[str, int]]] = []
+
+
+def vars_for(e: pretscan.Entry) -> dict[str, int]:
+    """Widths the profiles file gives a string's placeholders."""
+    out: dict[str, int] = {}
+    for fld, glob, v in VAR_RULES:
+        if fnmatch.fnmatchcase(e.file if fld == 'file' else e.key, glob):
+            out.update(v)
+    return out
 
 
 def profile_for(profiles, rules, e: pretscan.Entry) -> Profile | None:
@@ -138,7 +153,9 @@ def main() -> int:
     ap.add_argument('--profiles', default=str(PROFILES))
     ap.add_argument('--waves', default=str(ROOT / 'translations' / 'waves.txt'))
     ap.add_argument('--english', action='store_true', help='check pret\'s English instead of the catalog')
-    ap.add_argument('--slice', action='store_true', help='also require a profile for every slice string')
+    ap.add_argument('--slice', action='store_true',
+                    help='require a profile and a translation for every slice string '
+                         '(with --english: check only the slice\'s English)')
     ap.add_argument('-v', '--verbose', action='store_true')
     ap.add_argument('--only', help='key glob')
     a = ap.parse_args()
@@ -153,6 +170,18 @@ def main() -> int:
     by_key = {e.key: e for e in tree}
     recs = catalog.load(Path(a.catalog))
 
+    # A foreign POKéMON's name is written with a prefix ("Wild ", "Selvagem "): the
+    # widest prefix and a name of ten letters is what a {B_..._NAME_WITH_PREFIX} takes.
+    def prefix_width(key: str) -> int:
+        rec = None if a.english else recs.get(key)
+        text = rec.pt if rec is not None and rec.has_pt else by_key[key].text
+        return textlib.layout(text, 'normal', cm, wd).lines[0].width
+    prefixed = 60 + max(prefix_width('src/battle_message.c:sText_WildPkmnPrefix'),
+                        prefix_width('src/battle_message.c:sText_FoePkmnPrefix'))
+    for prof in profiles.values():
+        if prof.name.startswith('battle'):
+            prof.vars.setdefault('__PREFIXED__', prefixed)
+
     failures = 0
     checked = 0
     unprofiled = []
@@ -164,8 +193,10 @@ def main() -> int:
             prof = profile_for(profiles, rules, e)
             if prof is None or waves.classify(e)[1] != 'text':
                 continue
+            if a.slice and not waves.in_slice(e):
+                continue
             checked += 1
-            for p in check_text(e.text, prof, cm, wd, {}):
+            for p in check_text(e.text, prof, cm, wd, vars_for(e)):
                 failures += 1
                 print(f'{e.key} [{prof.name}]: {p}')
         print(f'fit (English): {checked} string(s) checked, {failures} problem(s)')
@@ -196,7 +227,7 @@ def main() -> int:
             checked += 1
             if r.opts.get('profile'):
                 prof = profiles[r.opts['profile']]
-            problems += check_text(r.pt, prof, cm, wd, r.vars)
+            problems += check_text(r.pt, prof, cm, wd, {**vars_for(e), **r.vars})
         for p in problems:
             failures += 1
             print(f'{r.file}:{r.line}: {key}: {p}')

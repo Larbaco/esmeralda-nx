@@ -7,3 +7,146 @@
 
 # The field's message box (27 tiles: the longest line pret prints in it is 208).
 profile field font=normal width=208 lines=2 scroll=1 var:PLAYER=36 var:RIVAL=36
+
+# A single-line menu entry in a 26-tile window (the main menu).
+profile main_entry font=normal width=208 lines=1
+# The main menu's error box: 26 tiles, two lines, pages with \p, no scrolling.
+profile error_box font=normal width=208 lines=2
+# CONTINUE's box: a label at x=0 and the player's name (7 letters) right-aligned at 100,
+# or a label at x=108 and the time/badge count right-aligned at 208.
+profile continue_left font=normal width=52 lines=1
+profile continue_right font=normal width=60 lines=1
+# The start menu: 7 tiles, text from x=8.
+profile start_entry font=normal width=48 lines=1
+# SAVE's info box (14 tiles): a label, and its value right-aligned.
+profile save_label font=normal width=56 lines=1
+# The option menu: labels from x=8 to the choices at x=104; a row's choices share 104..198.
+profile option_title font=normal width=208 lines=1
+profile option_label font=normal width=92 lines=1
+profile option_pick2 font=normal width=44 lines=1
+profile option_pick3 font=normal width=30 lines=1
+profile option_pick3b font=normal width=36 lines=1
+# The naming screen: the title in a 17-tile box from x=8, the key hints in a small font.
+profile naming_title font=normal width=128 lines=1 var:STR_VAR_1=60
+profile naming_hint font=small width=234 lines=1
+# A word in a menu list: CANCEL, and the noun that fills a sentence (son, daughter).
+profile menu_word font=normal width=60 lines=1
+# A two-line YES/NO list.
+profile yesno2 font=normal width=40 lines=2
+# A YES/NO menu entry.
+profile yesno font=normal width=40 lines=1
+
+use field file data/maps/*
+use field file data/text/birch_speech.inc
+use field file data/text/pkmn_center_nurse.inc
+use field file data/text/mart_clerk.inc
+use field file data/text/obtain_item.inc
+use field key gText_ThisIsAPokemon
+use field key gText_ConfirmSave
+use field key gText_AlreadySavedFile
+use field key gText_SavingDontTurnOff
+use field key gText_SavingDontTurnOffPower
+use field key gText_PlayerSavedGame
+use field key gText_DifferentSaveFile
+use field key gText_SaveError
+use main_entry key gText_MainMenuNewGame
+use main_entry key gText_MainMenuContinue
+use main_entry key gText_MainMenuOption
+use main_entry key gText_MainMenuMysteryGift
+use main_entry key gText_MainMenuMysteryGift2
+use main_entry key gText_MainMenuMysteryEvents
+use error_box key gText_WirelessNotConnected
+use error_box key gText_MysteryGiftCantUse
+use error_box key gText_MysteryEventsCantUse
+use error_box key gText_SaveFileCorrupted
+use error_box key gText_SaveFileErased
+use error_box key gText_BatteryRunDry
+use yesno key gText_BirchBoy
+use yesno key gText_BirchGirl
+use yesno key gText_Yes
+use yesno key gText_No
+use yesno key gText_Exit
+use continue_left key gText_ContinueMenuPlayer
+use continue_left key gText_ContinueMenuPokedex
+use continue_right key gText_ContinueMenuTime
+use continue_right key gText_ContinueMenuBadges
+use start_entry key gText_Menu*
+use save_label key gText_SavingPlayer
+use save_label key gText_SavingBadges
+use save_label key gText_SavingPokedex
+use save_label key gText_SavingTime
+use option_title key gText_Option
+use option_label key gText_TextSpeed
+use option_label key gText_BattleScene
+use option_label key gText_BattleStyle
+use option_label key gText_Sound
+use option_label key gText_ButtonMode
+use option_label key gText_Frame
+use option_label key gText_OptionMenuCancel
+use option_pick3 key gText_TextSpeedSlow
+use option_pick3 key gText_TextSpeedMid
+use option_pick3 key gText_TextSpeedFast
+use option_pick3b key gText_ButtonType*
+use option_pick2 key gText_BattleSceneO*
+use option_pick2 key gText_BattleStyleS*
+use option_pick2 key gText_SoundMono
+use option_pick2 key gText_SoundStereo
+use option_pick2 key gText_FrameType
+use naming_title key gText_YourName
+use naming_title key gText_BoxName
+use naming_title key gText_PkmnsNickname
+use naming_title key gText_TellHimTheWords
+use naming_hint key gText_MoveOkBack
+use menu_word key gText_Cancel
+use menu_word key gText_Son
+use menu_word key gText_Daughter
+
+# The battle's windows (src/battle_bg.c): the message box is 26 tiles, two lines; the
+# action prompt 14 tiles; the action menu 12 tiles; the move-type box 8 tiles.
+profile battle font=normal width=208 lines=2 scroll=1
+profile battle_prompt font=normal width=112 lines=2
+profile battle_menu font=normal width=96 lines=2
+profile battle_type font=normal width=66 lines=2
+profile typename font=normal width=48 lines=1 maxchars=6
+profile movename font=normal width=72 lines=1 maxchars=12
+profile category font=normal width=72 lines=1 maxchars=11
+use battle_prompt key gText_WhatWillPkmnDo
+use battle_prompt key gText_WhatWillPkmnDo2
+use battle_menu key gText_BattleMenu
+use battle_type key gText_MoveInterfaceType
+use typename key gTypeNames*
+use movename key gMoveNames*
+use category key gPokedexEntries*categoryName
+use battle key src/battle_message.c:sText_*
+use battle key gText_PkmnIsEvolving
+use battle key gText_CongratsPkmnEvolved
+use battle key gText_PkmnStoppedEvolving
+use battle key gText_StatRose
+use field key gText_BirchInTrouble
+use field key gText_ConfirmStarterChoice
+use field key gText_IsThisTheCorrectTime
+use menu_word key gText_Confirm3
+use yesno2 key gText_YesNo
+
+# What a {STR_VAR_n} holds where it is not a name of ten letters or less.
+var key RivalsHouse_1F_Text_OhYoureTheNewNeighbor STR_VAR_1=47
+var key gText_WhatWillPkmnDo B_ACTIVE_NAME_WITH_PREFIX=60
+var key gText_WhatWillPkmnDo2 B_PLAYER_NAME=42
+profile battle_misc font=normal width=112 lines=2
+use battle_misc key gText_MoveInterfacePpType
+use battle_misc key gText_WhichMoveToForget4
+use battle_misc key gText_BattleYesNoChoice
+use battle_misc key gText_BattleSwitchWhich
+use menu_word key gText_MoveInterfacePP
+use menu_word key gText_Sleep
+use menu_word key gText_Poison
+use menu_word key gText_Burn
+use menu_word key gText_Paralysis
+use menu_word key gText_Ice
+use menu_word key gText_Confusion
+use menu_word key gText_Love
+
+# The map name popup: the name centered in 80 dots, in the narrow font.
+profile mapname font=narrow width=80 lines=1
+use mapname key MAPSEC_*
+var key MAPSEC_AQUA_HIDEOUT_OLD.name AQUA=24

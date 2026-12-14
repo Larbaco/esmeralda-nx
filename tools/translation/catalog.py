@@ -160,6 +160,7 @@ class Waves:
     names: dict[int, str]
     rules: list[tuple[str, int, str, str]]    # (action, wave, field, glob)
     slice_rules: list[tuple[str, str]]
+    slice_keys: set = field(default_factory=set)
 
     def classify(self, e: pretscan.Entry) -> tuple[int, str]:
         """(wave, status) with status text | keep | skip."""
@@ -172,6 +173,8 @@ class Waves:
         return (max(self.names), 'text')
 
     def in_slice(self, e: pretscan.Entry) -> bool:
+        if e.key in self.slice_keys:
+            return True
         for fld, glob in self.slice_rules:
             target = e.file if fld == 'file' else e.key
             if fnmatch.fnmatchcase(target, glob):
@@ -194,6 +197,7 @@ def load_waves(path: Path) -> Waves:
     names: dict[int, str] = {}
     rules: list[tuple[str, int, str, str]] = []
     slice_rules: list[tuple[str, str]] = []
+    slice_catalogs: list[str] = []
     for n, raw in enumerate(path.read_text(encoding='utf-8').split('\n'), 1):
         line = raw.split('#', 1)[0].strip()
         if not line:
@@ -201,6 +205,8 @@ def load_waves(path: Path) -> Waves:
         w = line.split()
         if w[0] == 'wave':
             names[int(w[1])] = ' '.join(w[2:])
+        elif w[0] == 'slice' and w[1] == 'catalog':
+            slice_catalogs.append(w[2])
         elif w[0] == 'slice':
             slice_rules.append((w[1], w[2]))
         elif w[0] in ('keep', 'skip'):
@@ -209,4 +215,9 @@ def load_waves(path: Path) -> Waves:
             rules.append(('text', int(w[0]), w[1], w[2]))
         else:
             raise SystemExit(f'{path}:{n}: cannot read rule: {raw}')
-    return Waves(names, rules, slice_rules)
+    keys: set = set()
+    for name in slice_catalogs:
+        f = path.parent / 'pt-BR' / name
+        if f.exists():
+            keys |= {r.key for r in parse_tr(f)}
+    return Waves(names, rules, slice_rules, keys)
