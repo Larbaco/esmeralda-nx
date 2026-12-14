@@ -1,8 +1,9 @@
 # Translation: Brazilian Portuguese (pt-BR)
 
-Status (2026-12-14): the tooling, the four missing glyphs and a playable first
-slice are done. The slice is 394 strings, 4,030 words, 2.4% of the text. The
-rest is 165,000 words, 75% of them in wave 4.
+Status (2026-12-14, second run): wave 1 is done (2,246 strings, 7,391 words),
+with seven code patches (0112 to 0118) for natural Portuguese behind one predicate (section 10).
+Waves 2 and 3 follow in the next commits of this branch. The slice is unchanged
+(394 strings). Wave 4, 127,000 words, is not started.
 
 ```bash
 cmake -S . -B build/ptbr -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -261,11 +262,11 @@ Choices that cost something and are worth a look:
 
 | Where | Choice |
 |---|---|
-| battle menu | `BOLSA`, not `MOCHILA` (column of 40 dots; the cursor's window erases the dots before 56) |
+| battle menu | `MOCHILA` in the narrow font (42 dots in the normal font, a column of 40; was `BOLSA`) |
 | option menu | `VEL. DO TEXTO`, `ANIM. BATALHA`, `LENTO / MÉD. / RÁP.` (92 dots for labels, 94 for three choices) |
 | types | `FANTAS`, `ELÉTR.`, `PSÍQ.` (6 letters); `LUTA`, `VENENO`, `TERRA`, `TREVAS` are official alternates that fit |
-| foreign POKéMON | `Selvagem `/`Inimigo ` before the name; sentences rewritten so no preposition precedes it |
-| stat changes | `{name}\n{stat} {muito }aumentado!/reduzido!` |
+| foreign POKéMON | `ZIGZAGOON selvagem`, `MUDKIP inimigo`: patch 0112 puts the adjective after the name |
+| stat changes | `ATAQUE de MUDKIP aumentou muito!`: patch 0113 puts the verb before the adverb |
 | the rival's parents | `gText_Son` is `nosso filho`, `gText_Daughter` `nossa filha`: the possessive is in the noun |
 | the player's gender | nothing that addresses the player takes a gendered ending |
 
@@ -288,3 +289,37 @@ checker names the strings that lack one); the same for `--english` over the
 whole tree (`fit.py --english`: 5,909 profiled strings, 51 fail today: 21 are
 the Battle Frontier lounge's three-line box, which has no profile, and 30 hold
 a `{STR_VAR}` the profiles do not yet size).
+
+## 10. Code that differs by language
+
+The owner allowed code patches for natural Portuguese (2026-12-14). Every one is
+behind one predicate, `PORT_LANG_PTBR` (`include/platform/language.h`, patch
+0111): `0` in the file the patch carries, so each `if (PORT_LANG_PTBR)` folds
+away in the English build and its code, data and pixels are pret's
+(`tools/perf-gates.sh` passes with the series). `apply.py` rewrites the line to
+`1` when it writes the pt-BR catalog. The runtime LANGUAGE option (distribution
+phase D3) changes that one definition into a read of the setting; no call site
+changes.
+
+| Patch | What it changes in Portuguese | Why the catalog could not do it |
+|---|---|---|
+| 0112 | `ZIGZAGOON selvagem usou…`, `MUDKIP inimigo` | the code puts "Wild "/"Foe " before the name |
+| 0113 | `ATAQUE de MUDKIP aumentou muito!` | the code buffers adverb then verb |
+| 0114 | `POKéMON SEMENTE` | the code joins the category and "POKéMON" in English order |
+| 0115 | `1,7 m`, `6,9 kg` in the Pokédex | the page converts the data to feet and pounds |
+| 0116 | `FRUTAS CHERI` | the code writes "<name> BERRIES" |
+| 0117 | a berry's size in `cm` | the tag screen converts to inches |
+| 0118 | `Apelido de WURMPLE?` | the nickname screen prints the species before the title |
+
+What the catalog solved alone: `MOCHILA` in the battle menu is 2 dots too wide
+for its column, so it is printed in the narrow font
+(`{FONT_NARROW}MOCHILA{RESET_FONT}`, `% placeholders=any` in the record);
+nothing moves and the cursor keeps its place. The summary's labels that sit in
+5-tile windows (`AT.ESP.`, `DF.ESP.`, `VELOC.`) are shortened by hand.
+
+Text that stays English because it is a picture, not text: the type chips (`WATER`),
+the `Lv`, `HP` and `EXP` tags of the HUD and the summary, the summary's pane
+headers (`PROFILE`, `ABILITY`, `TRAINER MEMO`, `ITEM`, `RIBBON`, `STATS`, `EXP.`,
+`MOVES`, `DESCRIPTION`), the bag's `MONEY` label, the trainer card, the
+Pokédex's `SEEN`/`OWN`/`AREA`/`CRY`/`SIZE`, the title screen. They are art:
+a later task draws them, as patch 0110 drew the glyphs.

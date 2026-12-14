@@ -121,3 +121,39 @@ Change a term here and in the catalog (`grep -rn` the old one); `tools/translati
 | WOOD GECKO (TREECKO) | GECO-ÁRVORE | own |
 | CHICK (TORCHIC) | PINTINHO | own |
 | MUD FISH (MUDKIP) | PEIXE-LAMA | own |
+
+### Terms decided for waves 1 to 3 (2026-12-14)
+
+Bulbapedia ("In other languages", Brazilian Portuguese; BP) was read again on 2026-12-14 through the
+Shuttle browser, per move, ability, item and trainer class. Where BP has a row for the move or item, the
+first term attested for the games, GO or UNITE wins, then the TCG, then the anime, then the manga. Where
+BP has none (most of the 309 items, a tenth of the moves), the term is `own`.
+
+| English | PT-BR | Source |
+|---|---|---|
+| BERRY | FRUTA | BP "Fruta" (games, anime, manga); a berry is `FRUTA CHERI`, never `BAGA` |
+| TM / HM | MT / MO | BP "Máquina Técnica (MT)", "Máquina Oculta (MO)" |
+| move (list label) | GOLPES | own, as in BP "golpe crítico" |
+| ABILITY | HABILIDADE | BP |
+| NATURE | NATUREZA | own (BP's "Alinhamento de atributos" names no source); a nature is a feminine adjective in capitals, read after "Natureza" |
+| held item | item segurado | BP "Item de segurar" (UNITE) |
+| EGG | OVO | BP |
+| EVOLUTION | EVOLUÇÃO | BP |
+| SECRET BASE | BASE SECRETA | BP |
+| ELITE FOUR | ELITE DOS QUATRO | BP (games, anime, manga) |
+| POKéBLOCK | POKéBLOCK | the font has the word as five fixed glyphs (`{POKEBLOCK}`), so it stays; BP has "Pokébloco" (anime, manga) |
+| BERRY BLENDER | PROCESSADOR DE FRUTAS | BP |
+| PC (the storage) | PC; the boxes: CAIXA | BP "Caixa" for the storage system |
+| POKéMON DAY CARE | CRECHE POKéMON | BP "Creche Pokémon" (anime) |
+| TRAINER CARD | CARTÃO DE TREINADOR | own |
+| SUMMARY | RESUMO | own |
+| status: paralysis, poison, burn, sleep, freeze | paralisia, veneno, queimadura, sono, congelamento | BP "Paralisado, Gravemente envenenado, Queimado, Dormindo, Congelado" turned into nouns |
+| POKé DOLL, MAIL | BONECO POKé, CARTA | own |
+| Pokédex category | the word that follows `POKéMON`: `POKéMON SEMENTE` | own; patch 0114 prints `POKéMON` first |
+| a foreign POKéMON in battle | `ZIGZAGOON selvagem`, `MUDKIP inimigo` | patch 0112 appends the adjective; `sText_WildPkmnPrefix` is the suffix ` selvagem`, `sText_FoePkmnPrefix` ` inimigo` |
+| the two sides of a double battle (`{B_ATK_PREFIX2}`...) | `time aliado`, `time inimigo` | own; they follow `O` and `do` ("O time aliado foi coberto por um véu!") |
+| stat change | `ATAQUE de MUDKIP aumentou muito!` | patch 0113 puts the verb before the adverb; the stat's name has no article because the game uses one string for every sentence |
+| BATTLE FRONTIER and its facilities | FRONTEIRA DE BATALHA; TORRE, CÚPULA, PALÁCIO, ARENA, FÁBRICA, PIQUE, PIRÂMIDE DE BATALHA; PASSE DA FRONTEIRA | own (BP has none) |
+| CONTEST | CONCURSO | BP "Concurso Pokémon" (manga) |
+| the Pokédex's measures | `1,7 m`, `6,9 kg`, a berry `2,0 cm` | patches 0115 and 0117: the data is metric; the English page converts it |
+| the Pokémon's level | `NV.` in text; the game's `Lv` glyph and graphics keep `Lv` | `{LV}`, the HUD and the summary header are graphics |

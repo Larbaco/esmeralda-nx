@@ -1,0 +1,2213 @@
+# Wave 1: the rest of the battle texts (src/battle_message.c). The slice's own are in w1-battle.tr.
+# {B_..._NAME_WITH_PREFIX} is "ZIGZAGOON selvagem" / "MUDKIP inimigo" in this build (patch 0112), so a
+# name takes "de" like any noun. A stat's name has no article: it is a masculine or a feminine word
+# ("ATAQUE", "DEFESA") and the game puts the same string in every sentence.
+# Moves that the code names in capitals ("SAFEGUARD") are written as move names, see w3-moves.tr.
+
+# --- Abilities and status -------------------------------------------------------
+@ src/battle_message.c:sText_PkmnMakesGroundMiss
+< {B_DEF_NAME_WITH_PREFIX} makes GROUND\n
+< moves miss with {B_DEF_ABILITY}!
+> {B_DEF_ABILITY} de {B_DEF_NAME_WITH_PREFIX}\n
+> faz golpes TERRA errarem!
+
+@ src/battle_message.c:sText_PkmnMadeSleep
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_SCR_ACTIVE_ABILITY}\n
+< made {B_EFF_NAME_WITH_PREFIX} sleep!
+> {B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> fez {B_EFF_NAME_WITH_PREFIX} dormir!
+
+@ src/battle_message.c:sText_PkmnAlreadyAsleep
+< {B_DEF_NAME_WITH_PREFIX} is\n
+< already asleep!
+> {B_DEF_NAME_WITH_PREFIX}\n
+> já está dormindo!
+
+@ src/battle_message.c:sText_PkmnPoisonedBy
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_SCR_ACTIVE_ABILITY}\n
+< poisoned {B_EFF_NAME_WITH_PREFIX}!
+> {B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> envenenou {B_EFF_NAME_WITH_PREFIX}!
+
+@ src/battle_message.c:sText_PkmnAlreadyPoisoned
+< {B_DEF_NAME_WITH_PREFIX} is already\n
+< poisoned.
+> {B_DEF_NAME_WITH_PREFIX}\n
+> já está envenenado.
+
+@ src/battle_message.c:sText_PkmnEnergyDrained
+< {B_DEF_NAME_WITH_PREFIX} had its\n
+< energy drained!
+> {B_DEF_NAME_WITH_PREFIX} teve\n
+> a energia drenada!
+
+@ src/battle_message.c:sText_PkmnBurnedBy
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_SCR_ACTIVE_ABILITY}\n
+< burned {B_EFF_NAME_WITH_PREFIX}!
+> {B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> queimou {B_EFF_NAME_WITH_PREFIX}!
+
+@ src/battle_message.c:sText_PkmnAlreadyHasBurn
+< {B_DEF_NAME_WITH_PREFIX} already\n
+< has a burn.
+> {B_DEF_NAME_WITH_PREFIX}\n
+> já está queimado.
+
+@ src/battle_message.c:sText_PkmnFrozenBy
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_SCR_ACTIVE_ABILITY}\n
+< froze {B_EFF_NAME_WITH_PREFIX} solid!
+> {B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> congelou {B_EFF_NAME_WITH_PREFIX}!
+
+@ src/battle_message.c:sText_PkmnWasDefrosted2
+< {B_ATK_NAME_WITH_PREFIX} was\n
+< defrosted!
+> {B_ATK_NAME_WITH_PREFIX}\n
+> descongelou!
+
+@ src/battle_message.c:sText_PkmnWasDefrostedBy
+< {B_ATK_NAME_WITH_PREFIX} was\n
+< defrosted by {B_CURRENT_MOVE}!
+> {B_ATK_NAME_WITH_PREFIX} descongelou\n
+> com {B_CURRENT_MOVE}!
+
+@ src/battle_message.c:sText_PkmnWasParalyzedBy
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_SCR_ACTIVE_ABILITY}\n
+< paralyzed {B_EFF_NAME_WITH_PREFIX}!\l
+< It may be unable to move!
+> {B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> paralisou {B_EFF_NAME_WITH_PREFIX}!\l
+> Talvez não consiga se mexer!
+
+@ src/battle_message.c:sText_PkmnIsAlreadyParalyzed
+< {B_DEF_NAME_WITH_PREFIX} is\n
+< already paralyzed!
+> {B_DEF_NAME_WITH_PREFIX}\n
+> já está paralisado!
+
+@ src/battle_message.c:sText_PkmnHealedParalysis
+< {B_DEF_NAME_WITH_PREFIX} was\n
+< healed of paralysis!
+> {B_DEF_NAME_WITH_PREFIX} se\n
+> curou da paralisia!
+
+@ src/battle_message.c:sText_PkmnDreamEaten
+< {B_DEF_NAME_WITH_PREFIX}'s\n
+< dream was eaten!
+> O sonho de {B_DEF_NAME_WITH_PREFIX}\n
+> foi devorado!
+
+@ src/battle_message.c:sText_PkmnAlreadyConfused
+< {B_DEF_NAME_WITH_PREFIX} is\n
+< already confused!
+> {B_DEF_NAME_WITH_PREFIX}\n
+> já está confuso!
+
+@ src/battle_message.c:sText_PkmnFellInLove
+< {B_DEF_NAME_WITH_PREFIX}\n
+< fell in love!
+> {B_DEF_NAME_WITH_PREFIX}\n
+> se apaixonou!
+
+@ src/battle_message.c:sText_PkmnInLove
+< {B_ATK_NAME_WITH_PREFIX} is in love\n
+< with {B_SCR_ACTIVE_NAME_WITH_PREFIX}!
+> {B_ATK_NAME_WITH_PREFIX} está\n
+> apaixonado por {B_SCR_ACTIVE_NAME_WITH_PREFIX}!
+
+@ src/battle_message.c:sText_PkmnImmobilizedByLove
+< {B_ATK_NAME_WITH_PREFIX} is\n
+< immobilized by love!
+> {B_ATK_NAME_WITH_PREFIX} está\n
+> imóvel de tanto amor!
+
+@ src/battle_message.c:sText_PkmnBlownAway
+< {B_DEF_NAME_WITH_PREFIX} was\n
+< blown away!
+> {B_DEF_NAME_WITH_PREFIX}\n
+> foi arremessado para longe!
+
+@ src/battle_message.c:sText_PkmnChangedType
+< {B_ATK_NAME_WITH_PREFIX} transformed\n
+< into the {B_BUFF1} type!
+> {B_ATK_NAME_WITH_PREFIX} se transformou\n
+> no tipo {B_BUFF1}!
+
+# --- Teams and sides --------------------------------------------------------------
+# The prefixes are the words a side is called: "time aliado", "time inimigo". They follow
+# "do" and "O" in the sentences below, and start a sentence in "O time ... ficou envolto em NÉVOA!".
+@ src/battle_message.c:sText_AllyPkmnPrefix
+< Ally
+> time aliado
+
+@ src/battle_message.c:sText_FoePkmnPrefix2
+< Foe
+> time inimigo
+
+@ src/battle_message.c:sText_AllyPkmnPrefix2
+< Ally
+> time aliado
+
+@ src/battle_message.c:sText_FoePkmnPrefix3
+< Foe
+> time inimigo
+
+@ src/battle_message.c:sText_AllyPkmnPrefix3
+< Ally
+> time aliado
+
+@ src/battle_message.c:sText_FoePkmnPrefix4
+< Foe
+> time inimigo
+
+@ src/battle_message.c:sText_PkmnRaisedSpDef
+< {B_ATK_PREFIX2}'s {B_CURRENT_MOVE}\n
+< raised SP. DEF!
+> {B_CURRENT_MOVE} do {B_ATK_PREFIX2}\n
+> aumentou a DEF. ESP.!
+
+@ src/battle_message.c:sText_PkmnRaisedSpDefALittle
+< {B_ATK_PREFIX2}'s {B_CURRENT_MOVE}\n
+< raised SP. DEF a little!
+> {B_CURRENT_MOVE} do {B_ATK_PREFIX2}\n
+> aumentou um pouco a DEF. ESP.!
+
+@ src/battle_message.c:sText_PkmnRaisedDef
+< {B_ATK_PREFIX2}'s {B_CURRENT_MOVE}\n
+< raised DEFENSE!
+> {B_CURRENT_MOVE} do {B_ATK_PREFIX2}\n
+> aumentou a DEFESA!
+
+@ src/battle_message.c:sText_PkmnRaisedDefALittle
+< {B_ATK_PREFIX2}'s {B_CURRENT_MOVE}\n
+< raised DEFENSE a little!
+> {B_CURRENT_MOVE} do {B_ATK_PREFIX2}\n
+> aumentou um pouco a DEFESA!
+
+@ src/battle_message.c:sText_PkmnCoveredByVeil
+< {B_ATK_PREFIX2}'s party is covered\n
+< by a veil!
+> O {B_ATK_PREFIX2} foi\n
+> coberto por um véu!
+
+@ src/battle_message.c:sText_TeamStoppedWorking
+< Your team's {B_BUFF1}\n
+< stopped working!
+> {B_BUFF1} do seu time\n
+> parou de fazer efeito!
+
+@ src/battle_message.c:sText_FoeStoppedWorking
+< The foe's {B_BUFF1}\n
+< stopped working!
+> {B_BUFF1} do time inimigo\n
+> parou de fazer efeito!
+
+@ src/battle_message.c:sText_PkmnsXWoreOff
+< {B_ATK_PREFIX1}'s {B_BUFF1}\n
+< wore off!
+> {B_BUFF1} do {B_ATK_PREFIX1}\n
+> acabou!
+
+# --- Moves of the field -----------------------------------------------------------
+@ src/battle_message.c:sText_PkmnWentToSleep
+< {B_ATK_NAME_WITH_PREFIX} went\n
+< to sleep!
+> {B_ATK_NAME_WITH_PREFIX}\n
+> foi dormir!
+
+@ src/battle_message.c:sText_PkmnSleptHealthy
+< {B_ATK_NAME_WITH_PREFIX} slept and\n
+< became healthy!
+> {B_ATK_NAME_WITH_PREFIX} dormiu\n
+> e ficou saudável!
+
+@ src/battle_message.c:sText_PkmnWhippedWhirlwind
+< {B_ATK_NAME_WITH_PREFIX} whipped\n
+< up a whirlwind!
+> {B_ATK_NAME_WITH_PREFIX} criou\n
+> um redemoinho!
+
+@ src/battle_message.c:sText_PkmnTookSunlight
+< {B_ATK_NAME_WITH_PREFIX} took\n
+< in sunlight!
+> {B_ATK_NAME_WITH_PREFIX} absorveu\n
+> a luz do sol!
+
+@ src/battle_message.c:sText_PkmnLoweredHead
+< {B_ATK_NAME_WITH_PREFIX} lowered\n
+< its head!
+> {B_ATK_NAME_WITH_PREFIX} baixou\n
+> a cabeça!
+
+@ src/battle_message.c:sText_PkmnIsGlowing
+< {B_ATK_NAME_WITH_PREFIX} is glowing!
+> {B_ATK_NAME_WITH_PREFIX} está brilhando!
+
+@ src/battle_message.c:sText_PkmnFlewHigh
+< {B_ATK_NAME_WITH_PREFIX} flew\n
+< up high!
+> {B_ATK_NAME_WITH_PREFIX}\n
+> voou alto!
+
+@ src/battle_message.c:sText_PkmnDugHole
+< {B_ATK_NAME_WITH_PREFIX} dug a hole!
+> {B_ATK_NAME_WITH_PREFIX} cavou um buraco!
+
+@ src/battle_message.c:sText_PkmnHidUnderwater
+< {B_ATK_NAME_WITH_PREFIX} hid\n
+< underwater!
+> {B_ATK_NAME_WITH_PREFIX} se\n
+> escondeu debaixo d'água!
+
+@ src/battle_message.c:sText_PkmnSprangUp
+< {B_ATK_NAME_WITH_PREFIX} sprang up!
+> {B_ATK_NAME_WITH_PREFIX} saltou!
+
+@ src/battle_message.c:sText_PkmnTrappedInVortex
+< {B_DEF_NAME_WITH_PREFIX} was trapped\n
+< in the vortex!
+> {B_DEF_NAME_WITH_PREFIX} foi\n
+> preso no redemoinho!
+
+@ src/battle_message.c:sText_PkmnFreedFrom
+< {B_ATK_NAME_WITH_PREFIX} was freed\n
+< from {B_BUFF1}!
+> {B_ATK_NAME_WITH_PREFIX} se livrou\n
+> de {B_BUFF1}!
+
+@ src/battle_message.c:sText_PkmnCrashed
+< {B_ATK_NAME_WITH_PREFIX} kept going\n
+< and crashed!
+> {B_ATK_NAME_WITH_PREFIX} insistiu\n
+> e se esborrachou!
+
+@ gText_PkmnGettingPumped
+< {B_ATK_NAME_WITH_PREFIX} is getting\n
+< pumped!
+> {B_ATK_NAME_WITH_PREFIX} está\n
+> se animando!
+
+@ src/battle_message.c:sText_PkmnHitWithRecoil
+< {B_ATK_NAME_WITH_PREFIX} is hit\n
+< with recoil!
+> {B_ATK_NAME_WITH_PREFIX} sofreu\n
+> o impacto do golpe!
+
+@ src/battle_message.c:sText_PkmnProtectedItself2
+< {B_ATK_NAME_WITH_PREFIX} protected\n
+< itself!
+> {B_ATK_NAME_WITH_PREFIX}\n
+> se protegeu!
+
+@ src/battle_message.c:sText_PkmnBuffetedBySandstorm
+< {B_ATK_NAME_WITH_PREFIX} is buffeted\n
+< by the sandstorm!
+> {B_ATK_NAME_WITH_PREFIX} é castigado\n
+> pela tempestade de areia!
+
+@ src/battle_message.c:sText_PkmnSeeded
+< {B_DEF_NAME_WITH_PREFIX} was seeded!
+> {B_DEF_NAME_WITH_PREFIX} foi semeado!
+
+@ src/battle_message.c:sText_PkmnEvadedAttack
+< {B_DEF_NAME_WITH_PREFIX} evaded\n
+< the attack!
+> {B_DEF_NAME_WITH_PREFIX}\n
+> esquivou-se do ataque!
+
+@ src/battle_message.c:sText_PkmnCalmedDown
+< {B_ATK_NAME_WITH_PREFIX} calmed down.
+> {B_ATK_NAME_WITH_PREFIX} se acalmou.
+
+@ src/battle_message.c:sText_PkmnStayedAwakeUsing
+< {B_DEF_NAME_WITH_PREFIX} stayed awake\n
+< using its {B_DEF_ABILITY}!
+> {B_DEF_NAME_WITH_PREFIX} ficou acordado\n
+> graças a {B_DEF_ABILITY}!
+
+@ src/battle_message.c:sText_PkmnStoringEnergy
+< {B_ATK_NAME_WITH_PREFIX} is storing\n
+< energy!
+> {B_ATK_NAME_WITH_PREFIX} está\n
+> armazenando energia!
+
+@ src/battle_message.c:sText_PkmnUnleashedEnergy
+< {B_ATK_NAME_WITH_PREFIX} unleashed\n
+< energy!
+> {B_ATK_NAME_WITH_PREFIX} liberou\n
+> a energia!
+
+@ src/battle_message.c:sText_PkmnFatigueConfusion
+< {B_ATK_NAME_WITH_PREFIX} became\n
+< confused due to fatigue!
+> {B_ATK_NAME_WITH_PREFIX} ficou confuso\n
+> de cansaço!
+
+@ src/battle_message.c:sText_PlayerPickedUpMoney
+< {B_PLAYER_NAME} picked up\n
+< ¥{B_BUFF1}!\p
+> {B_PLAYER_NAME} pegou\n
+> ¥{B_BUFF1}!\p
+
+@ src/battle_message.c:sText_PkmnUnaffected
+< {B_DEF_NAME_WITH_PREFIX} is\n
+< unaffected!
+> {B_DEF_NAME_WITH_PREFIX} não\n
+> foi afetado!
+
+@ src/battle_message.c:sText_PkmnTransformedInto
+< {B_ATK_NAME_WITH_PREFIX} transformed\n
+< into {B_BUFF1}!
+> {B_ATK_NAME_WITH_PREFIX} se\n
+> transformou em {B_BUFF1}!
+
+@ src/battle_message.c:sText_PkmnMustRecharge
+< {B_ATK_NAME_WITH_PREFIX} must\n
+< recharge!
+> {B_ATK_NAME_WITH_PREFIX} precisa\n
+> recarregar!
+
+@ src/battle_message.c:sText_PkmnMoveWasDisabled
+< {B_DEF_NAME_WITH_PREFIX}'s {B_BUFF1}\n
+< was disabled!
+> {B_BUFF1} de {B_DEF_NAME_WITH_PREFIX}\n
+> foi desativado!
+
+@ src/battle_message.c:sText_PkmnMoveDisabledNoMore
+< {B_ATK_NAME_WITH_PREFIX} is disabled\n
+< no more!
+> {B_ATK_NAME_WITH_PREFIX} não está\n
+> mais desativado!
+
+@ src/battle_message.c:sText_PkmnTookAim
+< {B_ATK_NAME_WITH_PREFIX} took aim\n
+< at {B_DEF_NAME_WITH_PREFIX}!
+> {B_ATK_NAME_WITH_PREFIX} mirou\n
+> em {B_DEF_NAME_WITH_PREFIX}!
+
+@ src/battle_message.c:sText_PkmnTryingToTakeFoe
+< {B_ATK_NAME_WITH_PREFIX} is trying\n
+< to take its foe with it!
+> {B_ATK_NAME_WITH_PREFIX} quer levar\n
+> o adversário junto!
+
+@ src/battle_message.c:sText_PkmnTookFoe
+< {B_DEF_NAME_WITH_PREFIX} took\n
+< {B_ATK_NAME_WITH_PREFIX} with it!
+> {B_DEF_NAME_WITH_PREFIX} levou\n
+> {B_ATK_NAME_WITH_PREFIX} junto!
+
+@ src/battle_message.c:sText_PkmnReducedPP
+< Reduced {B_DEF_NAME_WITH_PREFIX}'s\n
+< {B_BUFF1} by {B_BUFF2}!
+> {B_BUFF1} de {B_DEF_NAME_WITH_PREFIX}\n
+> perdeu {B_BUFF2} PP!
+
+@ src/battle_message.c:sText_PkmnStoleItem
+< {B_ATK_NAME_WITH_PREFIX} stole\n
+< {B_DEF_NAME_WITH_PREFIX}'s {B_LAST_ITEM}!
+> {B_ATK_NAME_WITH_PREFIX} roubou\n
+> {B_LAST_ITEM} de\l
+> {B_DEF_NAME_WITH_PREFIX}!
+
+@ src/battle_message.c:sText_TargetCantEscapeNow
+< {B_DEF_NAME_WITH_PREFIX} can't\n
+< escape now!
+> {B_DEF_NAME_WITH_PREFIX} não\n
+> pode fugir agora!
+
+@ src/battle_message.c:sText_PkmnBracedItself
+< {B_ATK_NAME_WITH_PREFIX} braced\n
+< itself!
+> {B_ATK_NAME_WITH_PREFIX}\n
+> se preparou!
+
+@ src/battle_message.c:sText_PkmnCutHPMaxedAttack
+< {B_ATK_NAME_WITH_PREFIX} cut its own HP\n
+< and maximized ATTACK!
+> {B_ATK_NAME_WITH_PREFIX} perdeu PS\n
+> e foi ao máximo em ATAQUE!
+
+@ src/battle_message.c:sText_PkmnCopiedStatChanges
+< {B_ATK_NAME_WITH_PREFIX} copied\n
+< {B_DEF_NAME_WITH_PREFIX}'s stat changes!
+> {B_ATK_NAME_WITH_PREFIX} copiou os\n
+> atributos de {B_DEF_NAME_WITH_PREFIX}!
+
+@ src/battle_message.c:sText_PkmnGotFree
+< {B_ATK_NAME_WITH_PREFIX} got free of\n
+< {B_DEF_NAME_WITH_PREFIX}'s {B_BUFF1}!
+> {B_ATK_NAME_WITH_PREFIX} se livrou\n
+> de {B_BUFF1} de\l
+> {B_DEF_NAME_WITH_PREFIX}!
+
+@ src/battle_message.c:sText_PkmnFledFromBattle
+< {B_ATK_NAME_WITH_PREFIX} fled from\n
+< battle!
+> {B_ATK_NAME_WITH_PREFIX} fugiu\n
+> da batalha!
+
+@ src/battle_message.c:sText_PkmnForesawAttack
+< {B_ATK_NAME_WITH_PREFIX} foresaw\n
+< an attack!
+> {B_ATK_NAME_WITH_PREFIX} previu\n
+> um ataque!
+
+@ src/battle_message.c:sText_PkmnTookAttack
+< {B_DEF_NAME_WITH_PREFIX} took the\n
+< {B_BUFF1} attack!
+> {B_DEF_NAME_WITH_PREFIX} recebeu\n
+> o ataque {B_BUFF1}!
+
+@ src/battle_message.c:sText_PkmnChoseXAsDestiny
+< {B_ATK_NAME_WITH_PREFIX} chose\n
+< {B_CURRENT_MOVE} as its destiny!
+> {B_ATK_NAME_WITH_PREFIX} escolheu\n
+> {B_CURRENT_MOVE} como destino!
+
+@ src/battle_message.c:sText_PkmnAttack
+< {B_BUFF1}'s attack!
+> Ataque de {B_BUFF1}!
+
+@ src/battle_message.c:sText_PkmnCenterAttention
+< {B_ATK_NAME_WITH_PREFIX} became the\n
+< center of attention!
+> {B_ATK_NAME_WITH_PREFIX} virou o\n
+> centro das atenções!
+
+@ src/battle_message.c:sText_PkmnChargingPower
+< {B_ATK_NAME_WITH_PREFIX} began\n
+< charging power!
+> {B_ATK_NAME_WITH_PREFIX} começou\n
+> a acumular energia!
+
+@ src/battle_message.c:sText_NaturePowerTurnedInto
+< NATURE POWER turned into\n
+< {B_CURRENT_MOVE}!
+> {B_CURRENT_MOVE}!
+
+@ src/battle_message.c:sText_PkmnStatusNormal
+< {B_ATK_NAME_WITH_PREFIX}'s status\n
+< returned to normal!
+> O estado de {B_ATK_NAME_WITH_PREFIX}\n
+> voltou ao normal!
+
+@ src/battle_message.c:sText_PkmnTighteningFocus
+< {B_ATK_NAME_WITH_PREFIX} is tightening\n
+< its focus!
+> {B_ATK_NAME_WITH_PREFIX} está\n
+> se concentrando!
+
+@ src/battle_message.c:sText_PkmnReadyToHelp
+< {B_ATK_NAME_WITH_PREFIX} is ready to\n
+< help {B_DEF_NAME_WITH_PREFIX}!
+> {B_ATK_NAME_WITH_PREFIX} está pronto\n
+> para ajudar {B_DEF_NAME_WITH_PREFIX}!
+
+@ src/battle_message.c:sText_PkmnSwitchedItems
+< {B_ATK_NAME_WITH_PREFIX} switched\n
+< items with its opponent!
+> {B_ATK_NAME_WITH_PREFIX} trocou de\n
+> itens com o oponente!
+
+@ src/battle_message.c:sText_PkmnObtainedX
+< {B_ATK_NAME_WITH_PREFIX} obtained\n
+< {B_BUFF1}.
+> {B_ATK_NAME_WITH_PREFIX} obteve\n
+> {B_BUFF1}.
+
+@ src/battle_message.c:sText_PkmnObtainedX2
+< {B_DEF_NAME_WITH_PREFIX} obtained\n
+< {B_BUFF2}.
+> {B_DEF_NAME_WITH_PREFIX} obteve\n
+> {B_BUFF2}.
+
+@ src/battle_message.c:sText_PkmnObtainedXYObtainedZ
+< {B_ATK_NAME_WITH_PREFIX} obtained\n
+< {B_BUFF1}.\p
+< {B_DEF_NAME_WITH_PREFIX} obtained\n
+< {B_BUFF2}.
+> {B_ATK_NAME_WITH_PREFIX} obteve\n
+> {B_BUFF1}.\p
+> {B_DEF_NAME_WITH_PREFIX} obteve\n
+> {B_BUFF2}.
+
+@ src/battle_message.c:sText_PkmnCopiedFoe
+< {B_ATK_NAME_WITH_PREFIX} copied\n
+< {B_DEF_NAME_WITH_PREFIX}'s {B_DEF_ABILITY}!
+> {B_ATK_NAME_WITH_PREFIX} copiou\n
+> {B_DEF_ABILITY} de\l
+> {B_DEF_NAME_WITH_PREFIX}!
+
+@ src/battle_message.c:sText_PkmnPlantedRoots
+< {B_ATK_NAME_WITH_PREFIX} planted its roots!
+> {B_ATK_NAME_WITH_PREFIX} fincou as raízes!
+
+@ src/battle_message.c:sText_PkmnAbsorbedNutrients
+< {B_ATK_NAME_WITH_PREFIX} absorbed\n
+< nutrients with its roots!
+> {B_ATK_NAME_WITH_PREFIX} absorveu\n
+> nutrientes pelas raízes!
+
+@ src/battle_message.c:sText_PkmnAnchoredItself
+< {B_DEF_NAME_WITH_PREFIX} anchored\n
+< itself with its roots!
+> {B_DEF_NAME_WITH_PREFIX} se prendeu\n
+> ao chão com as raízes!
+
+@ src/battle_message.c:sText_PkmnWasMadeDrowsy
+< {B_ATK_NAME_WITH_PREFIX} made\n
+< {B_DEF_NAME_WITH_PREFIX} drowsy!
+> {B_ATK_NAME_WITH_PREFIX} deixou\n
+> {B_DEF_NAME_WITH_PREFIX} sonolento!
+
+@ src/battle_message.c:sText_PkmnKnockedOff
+< {B_ATK_NAME_WITH_PREFIX} knocked off\n
+< {B_DEF_NAME_WITH_PREFIX}'s {B_LAST_ITEM}!
+> {B_ATK_NAME_WITH_PREFIX} derrubou\n
+> {B_LAST_ITEM} de\l
+> {B_DEF_NAME_WITH_PREFIX}!
+
+@ src/battle_message.c:sText_PkmnSwappedAbilities
+< {B_ATK_NAME_WITH_PREFIX} swapped abilities\n
+< with its opponent!
+> {B_ATK_NAME_WITH_PREFIX} trocou de\n
+> habilidades com o oponente!
+
+@ src/battle_message.c:sText_PkmnSealedOpponentMove
+< {B_ATK_NAME_WITH_PREFIX} sealed the\n
+< opponent's move(s)!
+> {B_ATK_NAME_WITH_PREFIX} selou os golpes\n
+> do oponente!
+
+@ src/battle_message.c:sText_PkmnShroudedItself
+< {B_ATK_NAME_WITH_PREFIX} shrouded\n
+< itself in {B_CURRENT_MOVE}!
+> {B_ATK_NAME_WITH_PREFIX} se envolveu\n
+> em {B_CURRENT_MOVE}!
+
+@ src/battle_message.c:sText_PkmnWaitsForTarget
+< {B_ATK_NAME_WITH_PREFIX} waits for a target\n
+< to make a move!
+> {B_ATK_NAME_WITH_PREFIX} espera um alvo\n
+> para agir!
+
+@ src/battle_message.c:sText_ElectricityWeakened
+< Electricity's power was\n
+< weakened!
+> O poder da eletricidade\n
+> foi enfraquecido!
+
+@ src/battle_message.c:sText_FireWeakened
+< Fire's power was\n
+< weakened!
+> O poder do fogo\n
+> foi enfraquecido!
+
+@ src/battle_message.c:sText_XFoundOneY
+< {B_ATK_NAME_WITH_PREFIX} found\n
+< one {B_LAST_ITEM}!
+> {B_ATK_NAME_WITH_PREFIX} encontrou\n
+> um(a) {B_LAST_ITEM}!
+
+@ src/battle_message.c:sText_SoothingAroma
+< A soothing aroma wafted\n
+< through the area!
+> Um aroma suave\n
+> se espalhou pelo ar!
+
+@ src/battle_message.c:sText_ForXCommaYZ
+< For {B_SCR_ACTIVE_NAME_WITH_PREFIX},\n
+< {B_LAST_ITEM} {B_BUFF1}
+> Para {B_SCR_ACTIVE_NAME_WITH_PREFIX},\n
+> {B_LAST_ITEM} {B_BUFF1}
+
+@ src/battle_message.c:sText_PkmnUsedXToGetPumped
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX} used\n
+< {B_LAST_ITEM} to get pumped!
+> {B_SCR_ACTIVE_NAME_WITH_PREFIX} usou\n
+> {B_LAST_ITEM} para se animar!
+
+@ src/battle_message.c:sText_PkmnLostFocus
+< {B_ATK_NAME_WITH_PREFIX} lost its\n
+< focus and couldn't move!
+> {B_ATK_NAME_WITH_PREFIX} perdeu a\n
+> concentração e não agiu!
+
+@ src/battle_message.c:sText_PkmnWasDraggedOut
+< {B_DEF_NAME_WITH_PREFIX} was\n
+< dragged out!\p
+> {B_DEF_NAME_WITH_PREFIX}\n
+> foi arrastado para fora!\p
+
+@ src/battle_message.c:sText_TheWallShattered
+< The wall shattered!
+> A parede se quebrou!
+
+@ src/battle_message.c:sText_ButNoEffect
+< But it had no effect!
+> Mas não surtiu efeito!
+
+@ src/battle_message.c:sText_PkmnHasNoMovesLeft
+< {B_ACTIVE_NAME_WITH_PREFIX} has no\n
+< moves left!\p
+> {B_ACTIVE_NAME_WITH_PREFIX} não\n
+> tem mais golpes!\p
+
+@ src/battle_message.c:sText_PkmnMoveIsDisabled
+< {B_ACTIVE_NAME_WITH_PREFIX}'s {B_CURRENT_MOVE}\n
+< is disabled!\p
+> {B_CURRENT_MOVE} de {B_ACTIVE_NAME_WITH_PREFIX}\n
+> está desativado!\p
+
+@ src/battle_message.c:sText_PkmnCantUseMoveSealed
+< {B_ACTIVE_NAME_WITH_PREFIX} can't use the\n
+< sealed {B_CURRENT_MOVE}!\p
+> {B_ACTIVE_NAME_WITH_PREFIX} não pode usar\n
+> {B_CURRENT_MOVE}, que está selado!\p
+
+# --- Abilities --------------------------------------------------------------------
+@ src/battle_message.c:sText_PkmnMadeItRain
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_SCR_ACTIVE_ABILITY}\n
+< made it rain!
+> {B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> fez chover!
+
+@ src/battle_message.c:sText_PkmnRaisedSpeed
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_SCR_ACTIVE_ABILITY}\n
+< raised its SPEED!
+> {B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> aumentou a VELOCIDADE!
+
+@ src/battle_message.c:sText_PkmnProtectedBy
+< {B_DEF_NAME_WITH_PREFIX} was protected\n
+< by {B_DEF_ABILITY}!
+> {B_DEF_NAME_WITH_PREFIX} foi protegido\n
+> por {B_DEF_ABILITY}!
+
+@ src/battle_message.c:sText_PkmnPreventsUsage
+< {B_DEF_NAME_WITH_PREFIX}'s {B_DEF_ABILITY}\n
+< prevents {B_ATK_NAME_WITH_PREFIX}\l
+< from using {B_CURRENT_MOVE}!
+> {B_DEF_ABILITY} de {B_DEF_NAME_WITH_PREFIX}\n
+> impede {B_ATK_NAME_WITH_PREFIX}\l
+> de usar {B_CURRENT_MOVE}!
+
+@ src/battle_message.c:sText_PkmnRestoredHPUsing
+< {B_DEF_NAME_WITH_PREFIX} restored HP\n
+< using its {B_DEF_ABILITY}!
+> {B_DEF_NAME_WITH_PREFIX} recuperou PS\n
+> com {B_DEF_ABILITY}!
+
+@ src/battle_message.c:sText_PkmnsXMadeYUseless
+< {B_DEF_NAME_WITH_PREFIX}'s {B_DEF_ABILITY}\n
+< made {B_CURRENT_MOVE} useless!
+> {B_DEF_ABILITY} de {B_DEF_NAME_WITH_PREFIX}\n
+> tornou {B_CURRENT_MOVE} inútil!
+
+@ src/battle_message.c:sText_PkmnChangedTypeWith
+< {B_DEF_NAME_WITH_PREFIX}'s {B_DEF_ABILITY}\n
+< made it the {B_BUFF1} type!
+> {B_DEF_ABILITY} de {B_DEF_NAME_WITH_PREFIX}\n
+> o tornou do tipo {B_BUFF1}!
+
+@ src/battle_message.c:sText_PkmnPreventsParalysisWith
+< {B_EFF_NAME_WITH_PREFIX}'s {B_DEF_ABILITY}\n
+< prevents paralysis!
+> {B_DEF_ABILITY} de {B_EFF_NAME_WITH_PREFIX}\n
+> impede a paralisia!
+
+@ src/battle_message.c:sText_PkmnPreventsRomanceWith
+< {B_DEF_NAME_WITH_PREFIX}'s {B_DEF_ABILITY}\n
+< prevents romance!
+> {B_DEF_ABILITY} de {B_DEF_NAME_WITH_PREFIX}\n
+> impede o romance!
+
+@ src/battle_message.c:sText_PkmnPreventsPoisoningWith
+< {B_EFF_NAME_WITH_PREFIX}'s {B_DEF_ABILITY}\n
+< prevents poisoning!
+> {B_DEF_ABILITY} de {B_EFF_NAME_WITH_PREFIX}\n
+> impede o envenenamento!
+
+@ src/battle_message.c:sText_PkmnPreventsConfusionWith
+< {B_DEF_NAME_WITH_PREFIX}'s {B_DEF_ABILITY}\n
+< prevents confusion!
+> {B_DEF_ABILITY} de {B_DEF_NAME_WITH_PREFIX}\n
+> impede a confusão!
+
+@ src/battle_message.c:sText_PkmnRaisedFirePowerWith
+< {B_DEF_NAME_WITH_PREFIX}'s {B_DEF_ABILITY}\n
+< raised its FIRE power!
+> {B_DEF_ABILITY} de {B_DEF_NAME_WITH_PREFIX}\n
+> aumentou seu poder de FOGO!
+
+@ src/battle_message.c:sText_PkmnAnchorsItselfWith
+< {B_DEF_NAME_WITH_PREFIX} anchors\n
+< itself with {B_DEF_ABILITY}!
+> {B_DEF_NAME_WITH_PREFIX} se prende\n
+> ao chão com {B_DEF_ABILITY}!
+
+@ src/battle_message.c:sText_PkmnCutsAttackWith
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_SCR_ACTIVE_ABILITY}\n
+< cuts {B_DEF_NAME_WITH_PREFIX}'s ATTACK!
+> {B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> reduz o ATAQUE de {B_DEF_NAME_WITH_PREFIX}!
+
+@ src/battle_message.c:sText_PkmnPreventsStatLossWith
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_SCR_ACTIVE_ABILITY}\n
+< prevents stat loss!
+> {B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> impede a perda de atributos!
+
+@ src/battle_message.c:sText_PkmnHurtsWith
+< {B_DEF_NAME_WITH_PREFIX}'s {B_DEF_ABILITY}\n
+< hurt {B_ATK_NAME_WITH_PREFIX}!
+> {B_DEF_ABILITY} de {B_DEF_NAME_WITH_PREFIX}\n
+> feriu {B_ATK_NAME_WITH_PREFIX}!
+
+@ src/battle_message.c:sText_PkmnsXPreventsBurns
+< {B_EFF_NAME_WITH_PREFIX}'s {B_EFF_ABILITY}\n
+< prevents burns!
+> {B_EFF_ABILITY} de {B_EFF_NAME_WITH_PREFIX}\n
+> impede queimaduras!
+
+@ src/battle_message.c:sText_PkmnsXBlocksY
+< {B_DEF_NAME_WITH_PREFIX}'s {B_DEF_ABILITY}\n
+< blocks {B_CURRENT_MOVE}!
+> {B_DEF_ABILITY} de {B_DEF_NAME_WITH_PREFIX}\n
+> bloqueia {B_CURRENT_MOVE}!
+
+@ src/battle_message.c:sText_PkmnsXBlocksY2
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_SCR_ACTIVE_ABILITY}\n
+< blocks {B_CURRENT_MOVE}!
+> {B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> bloqueia {B_CURRENT_MOVE}!
+
+@ src/battle_message.c:sText_PkmnsXRestoredHPALittle2
+< {B_ATK_NAME_WITH_PREFIX}'s {B_ATK_ABILITY}\n
+< restored its HP a little!
+> {B_ATK_ABILITY} de {B_ATK_NAME_WITH_PREFIX}\n
+> restaurou um pouco dos PS!
+
+@ src/battle_message.c:sText_PkmnsXWhippedUpSandstorm
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_SCR_ACTIVE_ABILITY}\n
+< whipped up a sandstorm!
+> {B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> levantou uma tempestade de areia!
+
+@ src/battle_message.c:sText_PkmnsXIntensifiedSun
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_SCR_ACTIVE_ABILITY}\n
+< intensified the sun's rays!
+> {B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> intensificou os raios do sol!
+
+@ src/battle_message.c:sText_PkmnsXPreventsYLoss
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_SCR_ACTIVE_ABILITY}\n
+< prevents {B_BUFF1} loss!
+> {B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> impede a perda de {B_BUFF1}!
+
+@ src/battle_message.c:sText_PkmnsXInfatuatedY
+< {B_DEF_NAME_WITH_PREFIX}'s {B_DEF_ABILITY}\n
+< infatuated {B_ATK_NAME_WITH_PREFIX}!
+> {B_DEF_ABILITY} de {B_DEF_NAME_WITH_PREFIX}\n
+> apaixonou {B_ATK_NAME_WITH_PREFIX}!
+
+@ src/battle_message.c:sText_PkmnsXMadeYIneffective
+< {B_DEF_NAME_WITH_PREFIX}'s {B_DEF_ABILITY}\n
+< made {B_CURRENT_MOVE} ineffective!
+> {B_DEF_ABILITY} de {B_DEF_NAME_WITH_PREFIX}\n
+> deixou {B_CURRENT_MOVE} sem efeito!
+
+@ src/battle_message.c:sText_PkmnsXCuredYProblem
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_SCR_ACTIVE_ABILITY}\n
+< cured its {B_BUFF1} problem!
+> {B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> curou seu problema de {B_BUFF1}!
+
+@ src/battle_message.c:sText_PkmnTransformed
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX} transformed!
+> {B_SCR_ACTIVE_NAME_WITH_PREFIX} se transformou!
+
+@ src/battle_message.c:sText_PkmnsXTookAttack
+< {B_DEF_NAME_WITH_PREFIX}'s {B_DEF_ABILITY}\n
+< took the attack!
+> {B_DEF_ABILITY} de {B_DEF_NAME_WITH_PREFIX}\n
+> absorveu o ataque!
+
+@ gText_PkmnsXPreventsSwitching
+< {B_BUFF1}'s {B_LAST_ABILITY}\n
+< prevents switching!\p
+> {B_LAST_ABILITY} de {B_BUFF1}\n
+> impede a troca!\p
+
+@ src/battle_message.c:sText_PreventedFromWorking
+< {B_DEF_NAME_WITH_PREFIX}'s {B_DEF_ABILITY}\n
+< prevented {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s\l
+< {B_BUFF1} from working!
+> {B_DEF_ABILITY} de {B_DEF_NAME_WITH_PREFIX}\n
+> impediu {B_BUFF1} de\l
+> {B_SCR_ACTIVE_NAME_WITH_PREFIX} de funcionar!
+
+@ src/battle_message.c:sText_PkmnsXMadeItIneffective
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_SCR_ACTIVE_ABILITY}\n
+< made it ineffective!
+> {B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> anulou o golpe!
+
+@ src/battle_message.c:sText_PkmnsXPreventsFlinching
+< {B_EFF_NAME_WITH_PREFIX}'s {B_EFF_ABILITY}\n
+< prevents flinching!
+> {B_EFF_ABILITY} de {B_EFF_NAME_WITH_PREFIX}\n
+> impede o medo!
+
+@ src/battle_message.c:sText_PkmnsXPreventsYsZ
+< {B_ATK_NAME_WITH_PREFIX}'s {B_ATK_ABILITY}\n
+< prevents {B_DEF_NAME_WITH_PREFIX}'s\l
+< {B_DEF_ABILITY} from working!
+> {B_ATK_ABILITY} de {B_ATK_NAME_WITH_PREFIX}\n
+> impede {B_DEF_ABILITY}\l
+> de {B_DEF_NAME_WITH_PREFIX} de funcionar!
+
+@ src/battle_message.c:sText_PkmnsXCuredItsYProblem
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_SCR_ACTIVE_ABILITY}\n
+< cured its {B_BUFF1} problem!
+> {B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> curou seu problema de {B_BUFF1}!
+
+@ src/battle_message.c:sText_PkmnsXHadNoEffectOnY
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_SCR_ACTIVE_ABILITY}\n
+< had no effect on {B_EFF_NAME_WITH_PREFIX}!
+> {B_SCR_ACTIVE_ABILITY} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> não afetou {B_EFF_NAME_WITH_PREFIX}!
+
+
+
+
+
+
+@ gText_DefendersStatRose
+% var B_BUFF2=96
+< {B_DEF_NAME_WITH_PREFIX}'s {B_BUFF1}\n
+< {B_BUFF2}
+> {B_BUFF1} de {B_DEF_NAME_WITH_PREFIX}\n
+> {B_BUFF2}!
+
+@ src/battle_message.c:sText_UsingItemTheStatOfPkmnRose
+% var B_BUFF2=96
+< Using {B_LAST_ITEM}, the {B_BUFF1}\n
+< of {B_SCR_ACTIVE_NAME_WITH_PREFIX} {B_BUFF2}
+> Com {B_LAST_ITEM}, {B_BUFF1}\n
+> de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\l
+> {B_BUFF2}!
+
+
+
+
+
+
+
+# --- Weather -------------------------------------------------------------------------
+@ src/battle_message.c:sText_StartedToRain
+< It started to rain!
+> Começou a chover!
+
+@ src/battle_message.c:sText_DownpourStarted
+< A downpour started!
+> Começou um temporal!
+
+@ src/battle_message.c:sText_RainContinues
+< Rain continues to fall.
+> A chuva continua a cair.
+
+@ src/battle_message.c:sText_DownpourContinues
+< The downpour continues.
+> O temporal continua.
+
+@ src/battle_message.c:sText_RainStopped
+< The rain stopped.
+> A chuva parou.
+
+@ src/battle_message.c:sText_SandstormBrewed
+< A sandstorm brewed!
+> Uma tempestade de areia se formou!
+
+@ src/battle_message.c:sText_SandstormRages
+< The sandstorm rages.
+> A tempestade de areia ruge.
+
+@ src/battle_message.c:sText_SandstormSubsided
+< The sandstorm subsided.
+> A tempestade de areia diminuiu.
+
+@ src/battle_message.c:sText_SunlightGotBright
+< The sunlight got bright!
+> A luz do sol ficou intensa!
+
+@ src/battle_message.c:sText_SunlightStrong
+< The sunlight is strong.
+> A luz do sol está forte.
+
+@ src/battle_message.c:sText_SunlightFaded
+< The sunlight faded.
+> A luz do sol enfraqueceu.
+
+@ src/battle_message.c:sText_StartedHail
+< It started to hail!
+> Começou a cair granizo!
+
+@ src/battle_message.c:sText_HailContinues
+< Hail continues to fall.
+> O granizo continua a cair.
+
+@ src/battle_message.c:sText_HailStopped
+< The hail stopped.
+> O granizo parou.
+
+@ src/battle_message.c:sText_PkmnPeltedByHail
+< {B_ATK_NAME_WITH_PREFIX} is pelted\n
+< by HAIL!
+> {B_ATK_NAME_WITH_PREFIX} é\n
+> atingido pelo granizo!
+
+@ src/battle_message.c:sText_ItIsRaining
+< It is raining.
+> Está chovendo.
+
+@ src/battle_message.c:sText_SandstormIsRaging
+< A sandstorm is raging.
+> Há uma tempestade de areia.
+
+# --- The field ---------------------------------------------------------------------------
+@ src/battle_message.c:sText_123Poof
+< {PAUSE 32}1, {PAUSE 15}2, and{PAUSE 15}… {PAUSE 15}… {PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}Poof!\p
+> {PAUSE 32}1, {PAUSE 15}2 e{PAUSE 15}… {PAUSE 15}… {PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}Puf!\p
+
+@ src/battle_message.c:sText_AndEllipsis
+< And…\p
+> E…\p
+
+@ src/battle_message.c:sText_HMMovesCantBeForgotten
+< HM moves can't be\n
+< forgotten now.\p
+> Golpes de MO não podem\n
+> ser esquecidos agora.\p
+
+@ src/battle_message.c:sText_PkmnFledUsingIts
+< {PLAY_SE SE_FLEE}{B_ATK_NAME_WITH_PREFIX} fled\n
+< using its {B_LAST_ITEM}!\p
+> {PLAY_SE SE_FLEE}{B_ATK_NAME_WITH_PREFIX} fugiu\n
+> usando {B_LAST_ITEM}!\p
+
+@ src/battle_message.c:sText_PkmnFledUsing
+< {PLAY_SE SE_FLEE}{B_ATK_NAME_WITH_PREFIX} fled\n
+< using {B_ATK_ABILITY}!\p
+> {PLAY_SE SE_FLEE}{B_ATK_NAME_WITH_PREFIX} fugiu\n
+> usando {B_ATK_ABILITY}!\p
+
+@ src/battle_message.c:sText_PlayerDefeatedLinkTrainer
+< Player defeated\n
+< {B_LINK_OPPONENT1_NAME}!
+> O jogador derrotou\n
+> {B_LINK_OPPONENT1_NAME}!
+
+@ src/battle_message.c:sText_TwoLinkTrainersDefeated
+< Player beat {B_LINK_OPPONENT1_NAME}\n
+< and {B_LINK_OPPONENT2_NAME}!
+> O jogador derrotou {B_LINK_OPPONENT1_NAME}\n
+> e {B_LINK_OPPONENT2_NAME}!
+
+@ src/battle_message.c:sText_PlayerLostAgainstLinkTrainer
+< Player lost against\n
+< {B_LINK_OPPONENT1_NAME}!
+> O jogador perdeu para\n
+> {B_LINK_OPPONENT1_NAME}!
+
+@ src/battle_message.c:sText_PlayerLostToTwo
+< Player lost to {B_LINK_OPPONENT1_NAME}\n
+< and {B_LINK_OPPONENT2_NAME}!
+> O jogador perdeu para {B_LINK_OPPONENT1_NAME}\n
+> e {B_LINK_OPPONENT2_NAME}!
+
+@ src/battle_message.c:sText_PlayerBattledToDrawLinkTrainer
+< Player battled to a draw against\n
+< {B_LINK_OPPONENT1_NAME}!
+> O jogador empatou com\n
+> {B_LINK_OPPONENT1_NAME}!
+
+@ src/battle_message.c:sText_PlayerBattledToDrawVsTwo
+< Player battled to a draw against\n
+< {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}!
+> O jogador empatou com\n
+> {B_LINK_OPPONENT1_NAME} e {B_LINK_OPPONENT2_NAME}!
+
+@ src/battle_message.c:sText_TwoWildFled
+< {PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} and\n
+< {B_LINK_OPPONENT2_NAME} fled!
+> {PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} e\n
+> {B_LINK_OPPONENT2_NAME} fugiram!
+
+@ src/battle_message.c:sText_ItHurtConfusion
+< It hurt itself in its\n
+< confusion!
+> Machucou-se na\n
+> própria confusão!
+
+@ src/battle_message.c:sText_StatChangesGone
+< All stat changes were\n
+< eliminated!
+> Todas as mudanças de\n
+> atributos foram eliminadas!
+
+@ src/battle_message.c:sText_CoinsScattered
+< Coins scattered everywhere!
+> Moedas se espalharam por todo lado!
+
+@ src/battle_message.c:sText_SharedPain
+< The battlers shared\n
+< their pain!
+> Os combatentes dividiram\n
+> a dor!
+
+@ src/battle_message.c:sText_BellChimed
+< A bell chimed!
+> Um sino tocou!
+
+@ src/battle_message.c:sText_FaintInThree
+< All affected POKéMON will\n
+< faint in three turns!
+> Todos os POKéMON afetados\n
+> desmaiarão em três turnos!
+
+@ src/battle_message.c:sText_PkmnIgnoresAsleep
+< {B_ATK_NAME_WITH_PREFIX} ignored\n
+< orders while asleep!
+> {B_ATK_NAME_WITH_PREFIX} ignorou as\n
+> ordens enquanto dormia!
+
+@ src/battle_message.c:sText_PkmnIgnoredOrders
+< {B_ATK_NAME_WITH_PREFIX} ignored\n
+< orders!
+> {B_ATK_NAME_WITH_PREFIX} ignorou\n
+> as ordens!
+
+@ src/battle_message.c:sText_PkmnBeganToNap
+< {B_ATK_NAME_WITH_PREFIX} began to nap!
+> {B_ATK_NAME_WITH_PREFIX} começou\n
+> a cochilar!
+
+@ src/battle_message.c:sText_PkmnLoafing
+< {B_ATK_NAME_WITH_PREFIX} is\n
+< loafing around!
+> {B_ATK_NAME_WITH_PREFIX} está\n
+> de corpo mole!
+
+@ src/battle_message.c:sText_PkmnWontObey
+< {B_ATK_NAME_WITH_PREFIX} won't\n
+< obey!
+> {B_ATK_NAME_WITH_PREFIX} não\n
+> obedece!
+
+@ src/battle_message.c:sText_PkmnTurnedAway
+< {B_ATK_NAME_WITH_PREFIX} turned away!
+> {B_ATK_NAME_WITH_PREFIX} olhou\n
+> para o outro lado!
+
+@ src/battle_message.c:sText_PkmnPretendNotNotice
+< {B_ATK_NAME_WITH_PREFIX} pretended\n
+< not to notice!
+> {B_ATK_NAME_WITH_PREFIX} fingiu\n
+> não perceber!
+
+@ src/battle_message.c:sText_PkmnLearnedMove2
+< {B_ATK_NAME_WITH_PREFIX} learned\n
+< {B_BUFF1}!
+> {B_ATK_NAME_WITH_PREFIX} aprendeu\n
+> {B_BUFF1}!
+
+@ src/battle_message.c:sText_PlayerDefeatedLinkTrainerTrainer1
+< Player defeated\n
+< {B_TRAINER1_CLASS} {B_TRAINER1_NAME}!\p
+> O jogador derrotou\n
+> {B_TRAINER1_CLASS} {B_TRAINER1_NAME}!\p
+
+# --- The SAFARI ZONE -----------------------------------------------------------------------
+@ src/battle_message.c:sText_CreptCloser
+< {B_PLAYER_NAME} crept closer to\n
+< {B_OPPONENT_MON1_NAME}!
+> {B_PLAYER_NAME} se aproximou\n
+> de {B_OPPONENT_MON1_NAME}!
+
+@ src/battle_message.c:sText_CantGetCloser
+< {B_PLAYER_NAME} can't get any closer!
+> {B_PLAYER_NAME} não consegue\n
+> chegar mais perto!
+
+@ src/battle_message.c:sText_PkmnWatchingCarefully
+< {B_OPPONENT_MON1_NAME} is watching\n
+< carefully!
+> {B_OPPONENT_MON1_NAME} está\n
+> observando com atenção!
+
+@ src/battle_message.c:sText_PkmnCuriousAboutX
+< {B_OPPONENT_MON1_NAME} is curious about\n
+< the {B_BUFF1}!
+> {B_OPPONENT_MON1_NAME} está curioso\n
+> com {B_BUFF1}!
+
+@ src/battle_message.c:sText_PkmnEnthralledByX
+< {B_OPPONENT_MON1_NAME} is enthralled by\n
+< the {B_BUFF1}!
+> {B_OPPONENT_MON1_NAME} está encantado\n
+> com {B_BUFF1}!
+
+@ src/battle_message.c:sText_PkmnIgnoredX
+< {B_OPPONENT_MON1_NAME} completely ignored\n
+< the {B_BUFF1}!
+> {B_OPPONENT_MON1_NAME} ignorou\n
+> {B_BUFF1} por completo!
+
+@ src/battle_message.c:sText_ThrewPokeblockAtPkmn
+< {B_PLAYER_NAME} threw a {POKEBLOCK}\n
+< at the {B_OPPONENT_MON1_NAME}!
+> {B_PLAYER_NAME} jogou um {POKEBLOCK}\n
+> em {B_OPPONENT_MON1_NAME}!
+
+@ src/battle_message.c:sText_OutOfSafariBalls
+< {PLAY_SE SE_DING_DONG}ANNOUNCER: You're out of\n
+< SAFARI BALLS! Game over!\p
+> {PLAY_SE SE_DING_DONG}LOCUTOR: Acabaram as\n
+> BOLAS SAFÁRI! Fim de jogo!\p
+
+@ gText_SafariZoneMenu
+< BALL{CLEAR_TO 56}{POKEBLOCK}\n
+< GO NEAR{CLEAR_TO 56}RUN
+> BOLA{CLEAR_TO 56}{POKEBLOCK}\n
+> ACHEGAR{CLEAR_TO 56}FUGIR
+
+@ gText_SafariBalls
+< {HIGHLIGHT DARK_GRAY}SAFARI BALLS
+> {HIGHLIGHT DARK_GRAY}BOLAS SAFÁRI
+
+@ gText_SafariBallLeft
+< {HIGHLIGHT DARK_GRAY}Left: ${HIGHLIGHT DARK_GRAY}
+> {HIGHLIGHT DARK_GRAY}Bolas: ${HIGHLIGHT DARK_GRAY}
+
+# --- Wild and trainer battles ------------------------------------------------------------------
+@ src/battle_message.c:sText_LegendaryPkmnAppeared
+< Wild {B_OPPONENT_MON1_NAME} appeared!\p
+> Um {B_OPPONENT_MON1_NAME} selvagem apareceu!\p
+
+@ src/battle_message.c:sText_TwoWildPkmnAppeared
+< Wild {B_OPPONENT_MON1_NAME} and\n
+< {B_OPPONENT_MON2_NAME} appeared!\p
+> {B_OPPONENT_MON1_NAME} e {B_OPPONENT_MON2_NAME}\n
+> selvagens apareceram!\p
+
+@ src/battle_message.c:sText_LinkTrainerWantsToBattle
+< {B_LINK_OPPONENT1_NAME}\n
+< wants to battle!
+> {B_LINK_OPPONENT1_NAME}\n
+> quer batalhar!
+
+@ src/battle_message.c:sText_TwoLinkTrainersWantToBattle
+< {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}\n
+< want to battle!
+> {B_LINK_OPPONENT1_NAME} e {B_LINK_OPPONENT2_NAME}\n
+> querem batalhar!
+
+@ src/battle_message.c:sText_Trainer1SentOutTwoPkmn
+< {B_TRAINER1_CLASS} {B_TRAINER1_NAME} sent\n
+< out {B_OPPONENT_MON1_NAME} and {B_OPPONENT_MON2_NAME}!
+> {B_TRAINER1_CLASS} {B_TRAINER1_NAME}\n
+> lançou {B_OPPONENT_MON1_NAME} e {B_OPPONENT_MON2_NAME}!
+
+@ src/battle_message.c:sText_Trainer1SentOutPkmn2
+< {B_TRAINER1_CLASS} {B_TRAINER1_NAME} sent\n
+< out {B_BUFF1}!
+> {B_TRAINER1_CLASS} {B_TRAINER1_NAME}\n
+> lançou {B_BUFF1}!
+
+@ src/battle_message.c:sText_LinkTrainerSentOutPkmn
+< {B_LINK_OPPONENT1_NAME} sent out\n
+< {B_OPPONENT_MON1_NAME}!
+> {B_LINK_OPPONENT1_NAME} lançou\n
+> {B_OPPONENT_MON1_NAME}!
+
+@ src/battle_message.c:sText_LinkTrainerSentOutTwoPkmn
+< {B_LINK_OPPONENT1_NAME} sent out\n
+< {B_OPPONENT_MON1_NAME} and {B_OPPONENT_MON2_NAME}!
+> {B_LINK_OPPONENT1_NAME} lançou\n
+> {B_OPPONENT_MON1_NAME} e {B_OPPONENT_MON2_NAME}!
+
+@ src/battle_message.c:sText_TwoLinkTrainersSentOutPkmn
+< {B_LINK_OPPONENT1_NAME} sent out {B_LINK_OPPONENT_MON1_NAME}!\n
+< {B_LINK_OPPONENT2_NAME} sent out {B_LINK_OPPONENT_MON2_NAME}!
+> {B_LINK_OPPONENT1_NAME} lançou {B_LINK_OPPONENT_MON1_NAME}!\n
+> {B_LINK_OPPONENT2_NAME} lançou {B_LINK_OPPONENT_MON2_NAME}!
+
+@ src/battle_message.c:sText_LinkTrainerSentOutPkmn2
+< {B_LINK_OPPONENT1_NAME} sent out\n
+< {B_BUFF1}!
+> {B_LINK_OPPONENT1_NAME} lançou\n
+> {B_BUFF1}!
+
+@ src/battle_message.c:sText_LinkTrainerMultiSentOutPkmn
+< {B_LINK_SCR_TRAINER_NAME} sent out\n
+< {B_BUFF1}!
+> {B_LINK_SCR_TRAINER_NAME} lançou\n
+> {B_BUFF1}!
+
+@ src/battle_message.c:sText_GoTwoPkmn
+< Go! {B_PLAYER_MON1_NAME} and\n
+< {B_PLAYER_MON2_NAME}!
+> Vão, {B_PLAYER_MON1_NAME} e\n
+> {B_PLAYER_MON2_NAME}!
+
+@ src/battle_message.c:sText_GoPkmn2
+< Go! {B_BUFF1}!
+> Vai, {B_BUFF1}!
+
+@ src/battle_message.c:sText_LinkPartnerSentOutPkmnGoPkmn
+< {B_LINK_PARTNER_NAME} sent out {B_LINK_PLAYER_MON2_NAME}!\n
+< Go! {B_LINK_PLAYER_MON1_NAME}!
+> {B_LINK_PARTNER_NAME} lançou {B_LINK_PLAYER_MON2_NAME}!\n
+> Vai, {B_LINK_PLAYER_MON1_NAME}!
+
+@ src/battle_message.c:sText_LinkTrainer1WithdrewPkmn
+< {B_LINK_OPPONENT1_NAME} withdrew\n
+< {B_BUFF1}!
+> {B_LINK_OPPONENT1_NAME} recolheu\n
+> {B_BUFF1}!
+
+@ src/battle_message.c:sText_LinkTrainer2WithdrewPkmn
+< {B_LINK_SCR_TRAINER_NAME} withdrew\n
+< {B_BUFF1}!
+> {B_LINK_SCR_TRAINER_NAME} recolheu\n
+> {B_BUFF1}!
+
+@ src/battle_message.c:sText_TwoTrainersSentPkmn
+< {B_TRAINER1_CLASS} {B_TRAINER1_NAME} sent\n
+< out {B_OPPONENT_MON1_NAME}!\p
+< {B_TRAINER2_CLASS} {B_TRAINER2_NAME} sent\n
+< out {B_OPPONENT_MON2_NAME}!
+> {B_TRAINER1_CLASS} {B_TRAINER1_NAME}\n
+> lançou {B_OPPONENT_MON1_NAME}!\p
+> {B_TRAINER2_CLASS} {B_TRAINER2_NAME}\n
+> lançou {B_OPPONENT_MON2_NAME}!
+
+@ src/battle_message.c:sText_Trainer2SentOutPkmn
+< {B_TRAINER2_CLASS} {B_TRAINER2_NAME} sent\n
+< out {B_BUFF1}!
+> {B_TRAINER2_CLASS} {B_TRAINER2_NAME}\n
+> lançou {B_BUFF1}!
+
+@ src/battle_message.c:sText_TwoTrainersWantToBattle
+< {B_TRAINER1_CLASS} {B_TRAINER1_NAME} and\n
+< {B_TRAINER2_CLASS} {B_TRAINER2_NAME}\l
+< want to battle!\p
+> {B_TRAINER1_CLASS} {B_TRAINER1_NAME} e\n
+> {B_TRAINER2_CLASS} {B_TRAINER2_NAME}\l
+> querem batalhar!\p
+
+@ src/battle_message.c:sText_InGamePartnerSentOutZGoN
+< {B_PARTNER_CLASS} {B_PARTNER_NAME} sent\n
+< out {B_PLAYER_MON2_NAME}!\l
+< Go, {B_PLAYER_MON1_NAME}!
+> {B_PARTNER_CLASS} {B_PARTNER_NAME} lançou\n
+> {B_PLAYER_MON2_NAME}!\l
+> Vai, {B_PLAYER_MON1_NAME}!
+
+@ src/battle_message.c:sText_TwoInGameTrainersDefeated
+< {B_TRAINER1_CLASS} {B_TRAINER1_NAME} and\n
+< {B_TRAINER2_CLASS} {B_TRAINER2_NAME}\l
+< were defeated!\p
+> {B_TRAINER1_CLASS} {B_TRAINER1_NAME} e\n
+> {B_TRAINER2_CLASS} {B_TRAINER2_NAME}\l
+> foram derrotados!\p
+
+@ src/battle_message.c:sText_Trainer1Fled
+< {PLAY_SE SE_FLEE}{B_TRAINER1_CLASS} {B_TRAINER1_NAME} fled!
+> {PLAY_SE SE_FLEE}{B_TRAINER1_CLASS} {B_TRAINER1_NAME} fugiu!
+
+@ src/battle_message.c:sText_PlayerLostAgainstTrainer1
+< Player lost against\n
+< {B_TRAINER1_CLASS} {B_TRAINER1_NAME}!
+> O jogador perdeu para\n
+> {B_TRAINER1_CLASS} {B_TRAINER1_NAME}!
+
+@ src/battle_message.c:sText_PlayerBattledToDrawTrainer1
+< Player battled to a draw against\n
+< {B_TRAINER1_CLASS} {B_TRAINER1_NAME}!
+> O jogador empatou com\n
+> {B_TRAINER1_CLASS} {B_TRAINER1_NAME}!
+
+@ src/battle_message.c:sText_LinkTrainerWantsToBattlePause
+< {B_LINK_OPPONENT1_NAME}\n
+< wants to battle!{PAUSE 49}
+> {B_LINK_OPPONENT1_NAME}\n
+> quer batalhar!{PAUSE 49}
+
+@ src/battle_message.c:sText_TwoLinkTrainersWantToBattlePause
+< {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}\n
+< want to battle!{PAUSE 49}
+> {B_LINK_OPPONENT1_NAME} e {B_LINK_OPPONENT2_NAME}\n
+> querem batalhar!{PAUSE 49}
+
+# --- Items, the ball, catching ------------------------------------------------------------------
+@ src/battle_message.c:sText_PokeblockWasTooSpicy
+< was too spicy!
+> tinha sabor picante demais!
+
+@ src/battle_message.c:sText_PokeblockWasTooDry
+< was too dry!
+> tinha sabor seco demais!
+
+@ src/battle_message.c:sText_PokeblockWasTooSweet
+< was too sweet!
+> tinha sabor doce demais!
+
+@ src/battle_message.c:sText_PokeblockWasTooBitter
+< was too bitter!
+> tinha sabor amargo demais!
+
+@ src/battle_message.c:sText_PokeblockWasTooSour
+< was too sour!
+> tinha sabor azedo demais!
+
+@ src/battle_message.c:sText_WallyUsedItem
+< WALLY used\n
+< {B_LAST_ITEM}!
+> WALLY usou\n
+> {B_LAST_ITEM}!
+
+@ src/battle_message.c:sText_Trainer1UsedItem
+< {B_TRAINER1_CLASS} {B_TRAINER1_NAME}\n
+< used {B_LAST_ITEM}!
+> {B_TRAINER1_CLASS} {B_TRAINER1_NAME}\n
+> usou {B_LAST_ITEM}!
+
+@ src/battle_message.c:sText_TrainerBlockedBall
+< The TRAINER blocked the BALL!
+> O TREINADOR bloqueou a BOLA!
+
+@ src/battle_message.c:sText_DontBeAThief
+< Don't be a thief!
+> Não roube!
+
+@ src/battle_message.c:sText_ItDodgedBall
+< It dodged the thrown BALL!\n
+< This POKéMON can't be caught!
+> Ele desviou da BOLA!\n
+> Este POKéMON não pode ser capturado!
+
+@ src/battle_message.c:sText_YouMissedPkmn
+< You missed the POKéMON!
+> Você errou o POKéMON!
+
+@ src/battle_message.c:sText_PkmnBrokeFree
+< Oh, no!\n
+< The POKéMON broke free!
+> Ah, não!\n
+> O POKéMON escapou!
+
+@ src/battle_message.c:sText_ItAppearedCaught
+< Aww!\n
+< It appeared to be caught!
+> Aaah!\n
+> Parecia que tinha sido capturado!
+
+@ src/battle_message.c:sText_AarghAlmostHadIt
+< Aargh!\n
+< Almost had it!
+> Argh!\n
+> Quase!
+
+@ src/battle_message.c:sText_ShootSoClose
+< Shoot!\n
+< It was so close, too!
+> Poxa!\n
+> Foi por pouco!
+
+@ src/battle_message.c:sText_GotchaPkmnCaughtPlayer
+< Gotcha!\n
+< {B_OPPONENT_MON1_NAME} was caught!{WAIT_SE}{PLAY_BGM MUS_CAUGHT}\p
+> Peguei!\n
+> {B_OPPONENT_MON1_NAME} foi capturado!{WAIT_SE}{PLAY_BGM MUS_CAUGHT}\p
+
+@ src/battle_message.c:sText_GotchaPkmnCaughtWally
+< Gotcha!\n
+< {B_OPPONENT_MON1_NAME} was caught!{WAIT_SE}{PLAY_BGM MUS_CAUGHT}{PAUSE 127}
+> Conseguiu!\n
+> {B_OPPONENT_MON1_NAME} foi capturado!{WAIT_SE}{PLAY_BGM MUS_CAUGHT}{PAUSE 127}
+
+@ src/battle_message.c:sText_GiveNicknameCaptured
+< Give a nickname to the\n
+< captured {B_OPPONENT_MON1_NAME}?
+> Dar um apelido a\n
+> {B_OPPONENT_MON1_NAME}?
+
+@ src/battle_message.c:sText_PkmnSentToPC
+< {B_OPPONENT_MON1_NAME} was sent to\n
+< {B_PC_CREATOR_NAME} PC.
+> {B_OPPONENT_MON1_NAME} foi enviado\n
+> para o PC {B_PC_CREATOR_NAME}.
+
+@ src/battle_message.c:sText_Someones
+< someone's
+> de alguém
+
+@ src/battle_message.c:sText_Lanettes
+< LANETTE's
+> da LANETTE
+
+@ src/battle_message.c:sText_PkmnDataAddedToDex
+< {B_OPPONENT_MON1_NAME}'s data was\n
+< added to the POKéDEX.\p
+> Os dados de {B_OPPONENT_MON1_NAME}\n
+> foram adicionados à POKéDEX.\p
+
+@ src/battle_message.c:sText_BoxIsFull
+< The BOX is full!\n
+< You can't catch any more!\p
+> A CAIXA está cheia!\n
+> Você não pode capturar mais!\p
+
+@ src/battle_message.c:sText_EnigmaBerry
+< ENIGMA BERRY
+> FRUTA ENIGMA
+
+@ src/battle_message.c:sText_BerrySuffix
+<  BERRY
+> FRUTA 
+
+@ src/battle_message.c:sText_PkmnsItemCuredParalysis
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_LAST_ITEM}\n
+< cured paralysis!
+> {B_LAST_ITEM} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> curou a paralisia!
+
+@ src/battle_message.c:sText_PkmnsItemCuredPoison
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_LAST_ITEM}\n
+< cured poison!
+> {B_LAST_ITEM} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> curou o veneno!
+
+@ src/battle_message.c:sText_PkmnsItemHealedBurn
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_LAST_ITEM}\n
+< healed its burn!
+> {B_LAST_ITEM} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> curou a queimadura!
+
+@ src/battle_message.c:sText_PkmnsItemDefrostedIt
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_LAST_ITEM}\n
+< defrosted it!
+> {B_LAST_ITEM} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> o descongelou!
+
+@ src/battle_message.c:sText_PkmnsItemWokeIt
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_LAST_ITEM}\n
+< woke it from its sleep!
+> {B_LAST_ITEM} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> o acordou!
+
+@ src/battle_message.c:sText_PkmnsItemSnappedOut
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_LAST_ITEM}\n
+< snapped it out of confusion!
+> {B_LAST_ITEM} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> o tirou da confusão!
+
+@ src/battle_message.c:sText_PkmnsItemCuredProblem
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_LAST_ITEM}\n
+< cured its {B_BUFF1} problem!
+> {B_LAST_ITEM} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> curou seu problema de {B_BUFF1}!
+
+@ src/battle_message.c:sText_PkmnsItemNormalizedStatus
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_LAST_ITEM}\n
+< normalized its status!
+> {B_LAST_ITEM} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> normalizou seu estado!
+
+@ src/battle_message.c:sText_PkmnsItemRestoredHealth
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_LAST_ITEM}\n
+< restored health!
+> {B_LAST_ITEM} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> restaurou a saúde!
+
+@ src/battle_message.c:sText_PkmnsItemRestoredPP
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_LAST_ITEM}\n
+< restored {B_BUFF1}'s PP!
+> {B_LAST_ITEM} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> restaurou os PP de {B_BUFF1}!
+
+@ src/battle_message.c:sText_PkmnsItemRestoredStatus
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_LAST_ITEM}\n
+< restored its status!
+> {B_LAST_ITEM} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> restaurou seu estado!
+
+@ src/battle_message.c:sText_PkmnsItemRestoredHPALittle
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s {B_LAST_ITEM}\n
+< restored its HP a little!
+> {B_LAST_ITEM} de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> restaurou um pouco dos PS!
+
+@ src/battle_message.c:sText_ItemAllowsOnlyYMove
+< {B_LAST_ITEM} allows the\n
+< use of only {B_CURRENT_MOVE}!\p
+> {B_LAST_ITEM} permite usar\n
+> apenas {B_CURRENT_MOVE}!\p
+
+@ src/battle_message.c:sText_PkmnHungOnWithX
+< {B_DEF_NAME_WITH_PREFIX} hung on\n
+< using its {B_LAST_ITEM}!
+> {B_DEF_NAME_WITH_PREFIX} resistiu\n
+> usando {B_LAST_ITEM}!
+
+@ src/battle_message.c:sText_YouThrowABallNowRight
+< You throw a BALL now, right?\n
+< I… I'll do my best!
+> Você joga uma BOLA agora, certo?\n
+> E-eu vou me esforçar!
+
+@ gText_WhatWillWallyDo
+< What will\n
+< WALLY do?
+> O que\n
+> WALLY fará?
+
+@ gText_LinkStandby
+< {PAUSE 16}Link standby…
+> {PAUSE 16}Aguardando conexão…
+
+@ src/battle_message.c:sText_HP
+< HP
+> PS
+
+@ src/battle_message.c:sText_Attack
+< ATTACK
+> ATAQUE
+
+@ src/battle_message.c:sText_Defense
+< DEFENSE
+> DEFESA
+
+@ src/battle_message.c:sText_SpAtk
+< SP. ATK
+> AT. ESP.
+
+@ src/battle_message.c:sText_SpDef
+< SP. DEF
+> DEF. ESP.
+
+@ gText_SpaceAndSpace
+<  and 
+>  e 
+
+@ gText_Are
+< are
+> são
+
+@ gText_Are2
+< are
+> são
+
+@ gText_BadEgg
+< Bad EGG
+> OVO ruim
+
+@ gText_BattleWallyName
+< WALLY
+> WALLY
+
+@ gText_Win
+< {HIGHLIGHT TRANSPARENT}Win
+> {HIGHLIGHT TRANSPARENT}Vitória
+
+@ gText_Loss
+< {HIGHLIGHT TRANSPARENT}Loss
+> {HIGHLIGHT TRANSPARENT}Derrota
+
+@ gText_Draw
+< {HIGHLIGHT TRANSPARENT}Draw
+> {HIGHLIGHT TRANSPARENT}Empate
+
+# --- "a ... move": the type that NATURE POWER and friends report ----------------------------------
+@ src/battle_message.c:sATypeMove_Table[TYPE_NORMAL]
+< a NORMAL move
+> um golpe NORMAL
+
+@ src/battle_message.c:sATypeMove_Table[TYPE_FIGHTING]
+< a FIGHTING move
+> um golpe de LUTA
+
+@ src/battle_message.c:sATypeMove_Table[TYPE_FLYING]
+< a FLYING move
+> um golpe VOADOR
+
+@ src/battle_message.c:sATypeMove_Table[TYPE_POISON]
+< a POISON move
+> um golpe de VENENO
+
+@ src/battle_message.c:sATypeMove_Table[TYPE_GROUND]
+< a GROUND move
+> um golpe de TERRA
+
+@ src/battle_message.c:sATypeMove_Table[TYPE_ROCK]
+< a ROCK move
+> um golpe de PEDRA
+
+@ src/battle_message.c:sATypeMove_Table[TYPE_BUG]
+< a BUG move
+> um golpe de INSETO
+
+@ src/battle_message.c:sATypeMove_Table[TYPE_GHOST]
+< a GHOST move
+> um golpe FANTASMA
+
+@ src/battle_message.c:sATypeMove_Table[TYPE_STEEL]
+< a STEEL move
+> um golpe de AÇO
+
+@ src/battle_message.c:sATypeMove_Table[TYPE_MYSTERY]
+< a ??? move
+> um golpe ???
+
+@ src/battle_message.c:sATypeMove_Table[TYPE_FIRE]
+< a FIRE move
+> um golpe de FOGO
+
+@ src/battle_message.c:sATypeMove_Table[TYPE_WATER]
+< a WATER move
+> um golpe de ÁGUA
+
+@ src/battle_message.c:sATypeMove_Table[TYPE_GRASS]
+< a GRASS move
+> um golpe de PLANTA
+
+@ src/battle_message.c:sATypeMove_Table[TYPE_ELECTRIC]
+< an ELECTRIC move
+> um golpe ELÉTRICO
+
+@ src/battle_message.c:sATypeMove_Table[TYPE_PSYCHIC]
+< a PSYCHIC move
+> um golpe PSÍQUICO
+
+@ src/battle_message.c:sATypeMove_Table[TYPE_ICE]
+< an ICE move
+> um golpe de GELO
+
+@ src/battle_message.c:sATypeMove_Table[TYPE_DRAGON]
+< a DRAGON move
+> um golpe de DRAGÃO
+
+@ src/battle_message.c:sATypeMove_Table[TYPE_DARK]
+< a DARK move
+> um golpe de TREVAS
+
+# --- The Battle Frontier's Dome and Arena ----------------------------------------------------------
+@ gText_BattleTourney
+< BATTLE TOURNEY
+> TORNEIO DE BATALHA
+
+@ src/battle_message.c:sText_Round1
+< Round 1
+> Rodada 1
+
+@ src/battle_message.c:sText_Round2
+< Round 2
+> Rodada 2
+
+@ src/battle_message.c:sText_Semifinal
+< Semifinal
+> Semifinal
+
+@ src/battle_message.c:sText_Final
+< Final
+> Final
+
+@ gText_TheGreatNewHope
+< The great new hope!\p
+> A grande esperança!\p
+
+@ gText_WillChampionshipDreamComeTrue
+< Will the championship dream come true?!\p
+> O sonho do título vai se realizar?!\p
+
+@ gText_AFormerChampion
+< A former CHAMPION!\p
+> Um ex-CAMPEÃO!\p
+
+@ gText_ThePreviousChampion
+< The previous CHAMPION!\p
+> O CAMPEÃO anterior!\p
+
+@ gText_TheUnbeatenChampion
+< The unbeaten CHAMPION!\p
+> O CAMPEÃO invicto!\p
+
+@ gText_Vs
+< VS
+> VS
+
+@ gText_Mind
+< Mind
+> Mente
+
+@ gText_Skill
+< Skill
+> Técnica
+
+@ gText_Body
+< Body
+> Corpo
+
+@ gText_Judgment
+< {B_BUFF1}{CLEAR 13}Judgment{CLEAR 13}{B_BUFF2}
+> {B_BUFF1}{CLEAR 13}Decisão{CLEAR 13}{B_BUFF2}
+
+@ src/battle_message.c:sText_PkmnIncapableOfPower
+< {B_ATK_NAME_WITH_PREFIX} appears incapable\n
+< of using its power!
+> {B_ATK_NAME_WITH_PREFIX} parece incapaz\n
+> de usar seu poder!
+
+@ src/battle_message.c:sText_GlintAppearsInEye
+< A glint appears in\n
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s eyes!
+> Um brilho surge nos\n
+> olhos de {B_SCR_ACTIVE_NAME_WITH_PREFIX}!
+
+@ src/battle_message.c:sText_PkmnGettingIntoPosition
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX} is getting into\n
+< position!
+> {B_SCR_ACTIVE_NAME_WITH_PREFIX} está\n
+> se posicionando!
+
+@ src/battle_message.c:sText_PkmnBeganGrowlingDeeply
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX} began growling deeply!
+> {B_SCR_ACTIVE_NAME_WITH_PREFIX} começou\n
+> a rosnar fundo!
+
+@ src/battle_message.c:sText_PkmnEagerForMore
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX} is eager for more!
+> {B_SCR_ACTIVE_NAME_WITH_PREFIX} quer mais!
+
+@ src/battle_message.c:sText_RefIfNothingIsDecided
+< REFEREE: If nothing is decided in\n
+< 3 turns, we will go to judging!
+> JUIZ: Se nada for decidido em\n
+> 3 turnos, iremos ao julgamento!
+
+@ src/battle_message.c:sText_RefThatsIt
+< REFEREE: That's it! We will now go to\n
+< judging to determine the winner!
+> JUIZ: É isso! Iremos ao julgamento\n
+> para decidir o vencedor!
+
+@ src/battle_message.c:sText_RefJudgeMind
+< REFEREE: Judging category 1, Mind!\n
+< The POKéMON showing the most guts!\p
+> JUIZ: Categoria 1, Mente!\n
+> O POKéMON que mostrou mais coragem!\p
+
+@ src/battle_message.c:sText_RefJudgeSkill
+< REFEREE: Judging category 2, Skill!\n
+< The POKéMON using moves the best!\p
+> JUIZ: Categoria 2, Técnica!\n
+> O POKéMON que usou melhor os golpes!\p
+
+@ src/battle_message.c:sText_RefJudgeBody
+< REFEREE: Judging category 3, Body!\n
+< The POKéMON with the most vitality!\p
+> JUIZ: Categoria 3, Corpo!\n
+> O POKéMON com mais vitalidade!\p
+
+@ src/battle_message.c:sText_RefPlayerWon
+< REFEREE: Judgment: {B_BUFF1} to {B_BUFF2}!\n
+< The winner is {B_PLAYER_NAME}'s {B_PLAYER_MON1_NAME}!\p
+> JUIZ: Decisão: {B_BUFF1} a {B_BUFF2}!\n
+> O vencedor é {B_PLAYER_MON1_NAME},\l
+> de {B_PLAYER_NAME}!\p
+
+@ src/battle_message.c:sText_RefOpponentWon
+< REFEREE: Judgment: {B_BUFF1} to {B_BUFF2}!\n
+< The winner is {B_TRAINER1_NAME}'s {B_OPPONENT_MON1_NAME}!\p
+> JUIZ: Decisão: {B_BUFF1} a {B_BUFF2}!\n
+> O vencedor é {B_OPPONENT_MON1_NAME},\l
+> de {B_TRAINER1_NAME}!\p
+
+@ src/battle_message.c:sText_RefDraw
+< REFEREE: Judgment: 3 to 3!\n
+< We have a draw!\p
+> JUIZ: Decisão: 3 a 3!\n
+> Foi um empate!\p
+
+@ src/battle_message.c:sText_DefeatedOpponentByReferee
+< {B_PLAYER_MON1_NAME} defeated the opponent\n
+< {B_OPPONENT_MON1_NAME} in a REFEREE's decision!
+> {B_PLAYER_MON1_NAME} derrotou o oponente\n
+> {B_OPPONENT_MON1_NAME} por decisão do JUIZ!
+
+@ src/battle_message.c:sText_LostToOpponentByReferee
+< {B_PLAYER_MON1_NAME} lost to the opponent\n
+< {B_OPPONENT_MON1_NAME} in a REFEREE's decision!
+> {B_PLAYER_MON1_NAME} perdeu para o oponente\n
+> {B_OPPONENT_MON1_NAME} por decisão do JUIZ!
+
+@ src/battle_message.c:sText_TiedOpponentByReferee
+< {B_PLAYER_MON1_NAME} tied the opponent\n
+< {B_OPPONENT_MON1_NAME} in a REFEREE's decision!
+> {B_PLAYER_MON1_NAME} empatou com o oponente\n
+> {B_OPPONENT_MON1_NAME} por decisão do JUIZ!
+
+@ src/battle_message.c:sText_RefCommenceBattle
+< REFEREE: {B_PLAYER_MON1_NAME} VS {B_OPPONENT_MON1_NAME}!\n
+< Commence battling!
+> JUIZ: {B_PLAYER_MON1_NAME} VS {B_OPPONENT_MON1_NAME}!\n
+> Podem começar!
+
+@ src/battle_message.c:sText_QuestionForfeitMatch
+< Would you like to forfeit the match\n
+< and quit now?
+> Deseja desistir da partida\n
+> e sair agora?
+
+@ src/battle_message.c:sText_ForfeitedMatch
+< {B_PLAYER_NAME} forfeited the match!
+> {B_PLAYER_NAME} desistiu da partida!
+
+@ gText_RecordBattleToPass
+< Would you like to record your battle\n
+< on your FRONTIER PASS?
+> Deseja registrar sua batalha\n
+> no seu PASSE DA FRONTEIRA?
+
+@ gText_BattleRecordedOnPass
+< {B_PLAYER_NAME}'s battle result was recorded\n
+< on the FRONTIER PASS.
+> O resultado da batalha de {B_PLAYER_NAME}\n
+> foi registrado no PASSE DA FRONTEIRA.
+
+# --- Texts that name a move in capitals (names as in w3-moves.tr) -------------------------------------
+@ src/battle_message.c:sText_PkmnUsedSafeguard
+< {B_DEF_NAME_WITH_PREFIX}'s party is protected\n
+< by SAFEGUARD!
+> O time de {B_DEF_NAME_WITH_PREFIX}\n
+> está protegido por SALVAGUARDA!
+
+@ src/battle_message.c:sText_PkmnSafeguardExpired
+< {B_ATK_PREFIX3}'s party is no longer\n
+< protected by SAFEGUARD!
+> O {B_ATK_PREFIX3} não está mais\n
+> protegido por SALVAGUARDA!
+
+@ src/battle_message.c:sText_PkmnSqueezedByBind
+< {B_DEF_NAME_WITH_PREFIX} was squeezed by\n
+< {B_ATK_NAME_WITH_PREFIX}'s BIND!
+> {B_DEF_NAME_WITH_PREFIX} foi apertado por\n
+> LIGAÇÃO de {B_ATK_NAME_WITH_PREFIX}!
+
+@ src/battle_message.c:sText_PkmnTrappedBySandTomb
+< {B_DEF_NAME_WITH_PREFIX} was trapped\n
+< by SAND TOMB!
+> {B_DEF_NAME_WITH_PREFIX} foi preso\n
+> por FOSSO AREIA!
+
+@ src/battle_message.c:sText_PkmnWrappedBy
+< {B_DEF_NAME_WITH_PREFIX} was WRAPPED by\n
+< {B_ATK_NAME_WITH_PREFIX}!
+> {B_DEF_NAME_WITH_PREFIX} foi preso por\n
+> EMBRULHO de {B_ATK_NAME_WITH_PREFIX}!
+
+@ src/battle_message.c:sText_PkmnClamped
+< {B_ATK_NAME_WITH_PREFIX} CLAMPED\n
+< {B_DEF_NAME_WITH_PREFIX}!
+> {B_ATK_NAME_WITH_PREFIX} prendeu\n
+> {B_DEF_NAME_WITH_PREFIX} com CAPTURAR!
+
+@ gText_PkmnShroudedInMist
+< {B_ATK_PREFIX2} became\n
+< shrouded in MIST!
+> O {B_ATK_PREFIX2} ficou envolto\n
+> em NÉVOA!
+
+@ src/battle_message.c:sText_PkmnProtectedByMist
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX} is protected\n
+< by MIST!
+> {B_SCR_ACTIVE_NAME_WITH_PREFIX} está\n
+> protegido por NÉVOA!
+
+@ src/battle_message.c:sText_PkmnSappedByLeechSeed
+< {B_ATK_NAME_WITH_PREFIX}'s health is\n
+< sapped by LEECH SEED!
+> A saúde de {B_ATK_NAME_WITH_PREFIX}\n
+> é sugada por SANGUESSUGA!
+
+@ src/battle_message.c:sText_PkmnUproarKeptAwake
+< But {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s UPROAR\n
+< kept it awake!
+> Mas o TUMULTO de {B_SCR_ACTIVE_NAME_WITH_PREFIX}\n
+> o manteve acordado!
+
+@ src/battle_message.c:sText_PkmnWokeUpInUproar
+< {B_ATK_NAME_WITH_PREFIX} woke up\n
+< in the UPROAR!
+> {B_ATK_NAME_WITH_PREFIX} acordou\n
+> com o TUMULTO!
+
+@ src/battle_message.c:sText_PkmnCausedUproar
+< {B_ATK_NAME_WITH_PREFIX} caused\n
+< an UPROAR!
+> {B_ATK_NAME_WITH_PREFIX} causou\n
+> um TUMULTO!
+
+@ src/battle_message.c:sText_PkmnMakingUproar
+< {B_ATK_NAME_WITH_PREFIX} is making\n
+< an UPROAR!
+> {B_ATK_NAME_WITH_PREFIX} está fazendo\n
+> um TUMULTO!
+
+@ src/battle_message.c:sText_PkmnCantSleepInUproar
+< But {B_DEF_NAME_WITH_PREFIX} can't\n
+< sleep in an UPROAR!
+> Mas {B_DEF_NAME_WITH_PREFIX} não\n
+> consegue dormir com TUMULTO!
+
+@ src/battle_message.c:sText_PkmnStockpiled
+< {B_ATK_NAME_WITH_PREFIX} STOCKPILED\n
+< {B_BUFF1}!
+> {B_ATK_NAME_WITH_PREFIX} acumulou\n
+> {B_BUFF1} com ESTOCAGEM!
+
+@ src/battle_message.c:sText_PkmnCantStockpile
+< {B_ATK_NAME_WITH_PREFIX} can't\n
+< STOCKPILE any more!
+> {B_ATK_NAME_WITH_PREFIX} não pode\n
+> fazer mais ESTOCAGEM!
+
+@ src/battle_message.c:sText_PkmnCantSleepInUproar2
+< But {B_DEF_NAME_WITH_PREFIX} can't\n
+< sleep in an UPROAR!
+> Mas {B_DEF_NAME_WITH_PREFIX} não\n
+> consegue dormir com TUMULTO!
+
+@ src/battle_message.c:sText_UproarKeptPkmnAwake
+< But the UPROAR kept\n
+< {B_DEF_NAME_WITH_PREFIX} awake!
+> Mas o TUMULTO manteve\n
+> {B_DEF_NAME_WITH_PREFIX} acordado!
+
+@ src/battle_message.c:sText_PkmnMadeSubstitute
+< {B_ATK_NAME_WITH_PREFIX} made\n
+< a SUBSTITUTE!
+> {B_ATK_NAME_WITH_PREFIX} criou\n
+> um SUBSTITUTO!
+
+@ src/battle_message.c:sText_PkmnHasSubstitute
+< {B_ATK_NAME_WITH_PREFIX} already\n
+< has a SUBSTITUTE!
+> {B_ATK_NAME_WITH_PREFIX} já\n
+> tem um SUBSTITUTO!
+
+@ src/battle_message.c:sText_SubstituteDamaged
+< The SUBSTITUTE took damage\n
+< for {B_DEF_NAME_WITH_PREFIX}!\p
+> O SUBSTITUTO sofreu o dano\n
+> no lugar de {B_DEF_NAME_WITH_PREFIX}!\p
+
+@ src/battle_message.c:sText_PkmnSubstituteFaded
+< {B_DEF_NAME_WITH_PREFIX}'s\n
+< SUBSTITUTE faded!\p
+> O SUBSTITUTO de {B_DEF_NAME_WITH_PREFIX}\n
+> se desfez!\p
+
+@ src/battle_message.c:sText_TooWeakForSubstitute
+< It was too weak to make\n
+< a SUBSTITUTE!
+> Estava fraco demais para\n
+> criar um SUBSTITUTO!
+
+@ src/battle_message.c:sText_PkmnRageBuilding
+< {B_DEF_NAME_WITH_PREFIX}'s RAGE\n
+< is building!
+> A IRA de {B_DEF_NAME_WITH_PREFIX}\n
+> está crescendo!
+
+@ src/battle_message.c:sText_PkmnGotEncore
+< {B_DEF_NAME_WITH_PREFIX} got\n
+< an ENCORE!
+> {B_DEF_NAME_WITH_PREFIX} recebeu\n
+> um BIS!
+
+@ src/battle_message.c:sText_PkmnEncoreEnded
+< {B_ATK_NAME_WITH_PREFIX}'s ENCORE\n
+< ended!
+> O BIS de {B_ATK_NAME_WITH_PREFIX}\n
+> acabou!
+
+@ src/battle_message.c:sText_PkmnSketchedMove
+< {B_ATK_NAME_WITH_PREFIX} SKETCHED\n
+< {B_BUFF1}!
+> {B_ATK_NAME_WITH_PREFIX} copiou\n
+> {B_BUFF1} com RASCUNHO!
+
+@ src/battle_message.c:sText_PkmnFellIntoNightmare
+< {B_DEF_NAME_WITH_PREFIX} fell into\n
+< a NIGHTMARE!
+> {B_DEF_NAME_WITH_PREFIX} caiu\n
+> em um PESADELO!
+
+@ src/battle_message.c:sText_PkmnLockedInNightmare
+< {B_ATK_NAME_WITH_PREFIX} is locked\n
+< in a NIGHTMARE!
+> {B_ATK_NAME_WITH_PREFIX} está preso\n
+> em um PESADELO!
+
+@ src/battle_message.c:sText_PkmnLaidCurse
+< {B_ATK_NAME_WITH_PREFIX} cut its own HP and\n
+< laid a CURSE on {B_DEF_NAME_WITH_PREFIX}!
+> {B_ATK_NAME_WITH_PREFIX} perdeu PS e lançou\n
+> uma MALDIÇÃO em {B_DEF_NAME_WITH_PREFIX}!
+
+@ src/battle_message.c:sText_PkmnAfflictedByCurse
+< {B_ATK_NAME_WITH_PREFIX} is afflicted\n
+< by the CURSE!
+> {B_ATK_NAME_WITH_PREFIX} sofre\n
+> com a MALDIÇÃO!
+
+@ src/battle_message.c:sText_SpikesScattered
+< SPIKES were scattered all around\n
+< the opponent's side!
+> ESPINHOS se espalharam pelo\n
+> lado do oponente!
+
+@ src/battle_message.c:sText_PkmnHurtBySpikes
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX} is hurt\n
+< by SPIKES!
+> {B_SCR_ACTIVE_NAME_WITH_PREFIX} foi\n
+> ferido por ESPINHOS!
+
+@ src/battle_message.c:sText_PkmnPerishCountFell
+% var B_BUFF1=12
+< {B_ATK_NAME_WITH_PREFIX}'s PERISH count\n
+< fell to {B_BUFF1}!
+> A contagem de CANÇÃO FATAL de\n
+> {B_ATK_NAME_WITH_PREFIX} caiu para {B_BUFF1}!
+
+@ src/battle_message.c:sText_PkmnEnduredHit
+< {B_DEF_NAME_WITH_PREFIX} ENDURED\n
+< the hit!
+> {B_DEF_NAME_WITH_PREFIX} resistiu\n
+> ao golpe!
+
+@ src/battle_message.c:sText_MagnitudeStrength
+< MAGNITUDE {B_BUFF1}!
+> MAGNITUDE {B_BUFF1}!
+
+@ src/battle_message.c:sText_PkmnShedLeechSeed
+< {B_ATK_NAME_WITH_PREFIX} shed\n
+< LEECH SEED!
+> {B_ATK_NAME_WITH_PREFIX} se livrou\n
+> de SANGUESSUGA!
+
+@ src/battle_message.c:sText_PkmnBlewAwaySpikes
+< {B_ATK_NAME_WITH_PREFIX} blew away\n
+< SPIKES!
+> {B_ATK_NAME_WITH_PREFIX} afastou\n
+> os ESPINHOS!
+
+@ src/battle_message.c:sText_PkmnSubjectedToTorment
+< {B_DEF_NAME_WITH_PREFIX} was subjected\n
+< to TORMENT!
+> {B_DEF_NAME_WITH_PREFIX}\n
+> foi atormentado!
+
+@ src/battle_message.c:sText_PkmnFellForTaunt
+< {B_DEF_NAME_WITH_PREFIX} fell for\n
+< the TAUNT!
+> {B_DEF_NAME_WITH_PREFIX} caiu\n
+> no INSULTO!
+
+@ src/battle_message.c:sText_PkmnMadeWish
+< {B_ATK_NAME_WITH_PREFIX} made a WISH!
+> {B_ATK_NAME_WITH_PREFIX} fez um DESEJO!
+
+@ src/battle_message.c:sText_PkmnWishCameTrue
+< {B_BUFF1}'s WISH\n
+< came true!
+> O DESEJO de {B_BUFF1}\n
+> se realizou!
+
+@ src/battle_message.c:sText_PkmnWantsGrudge
+< {B_ATK_NAME_WITH_PREFIX} wants the\n
+< opponent to bear a GRUDGE!
+> {B_ATK_NAME_WITH_PREFIX} quer que o\n
+> oponente guarde RANCOR!
+
+@ src/battle_message.c:sText_PkmnLostPPGrudge
+< {B_ATK_NAME_WITH_PREFIX}'s {B_BUFF1} lost\n
+< all its PP due to the GRUDGE!
+> {B_BUFF1} de {B_ATK_NAME_WITH_PREFIX}\n
+> perdeu todos os PP\l
+> por causa do RANCOR!
+
+@ src/battle_message.c:sText_PkmnMoveBounced
+< {B_ATK_NAME_WITH_PREFIX}'s {B_CURRENT_MOVE}\n
+< was bounced back by MAGIC COAT!
+> {B_CURRENT_MOVE} de {B_ATK_NAME_WITH_PREFIX}\n
+> foi refletido por CAPA MÁGICA!
+
+@ src/battle_message.c:sText_PkmnSnatchedMove
+< {B_DEF_NAME_WITH_PREFIX} SNATCHED\n
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX}'s move!
+> {B_DEF_NAME_WITH_PREFIX} arrebatou o\n
+> golpe de {B_SCR_ACTIVE_NAME_WITH_PREFIX}!
+
+@ src/battle_message.c:sText_PkmnCantUseMoveTorment
+< {B_ACTIVE_NAME_WITH_PREFIX} can't use the same\n
+< move in a row due to the TORMENT!\p
+> {B_ACTIVE_NAME_WITH_PREFIX} não pode\n
+> usar o mesmo golpe em sequência\l
+> por causa do tormento!\p
+
+@ src/battle_message.c:sText_PkmnCantUseMoveTaunt
+< {B_ACTIVE_NAME_WITH_PREFIX} can't use\n
+< {B_CURRENT_MOVE} after the TAUNT!\p
+> {B_ACTIVE_NAME_WITH_PREFIX} não pode usar\n
+> {B_CURRENT_MOVE} depois do INSULTO!\p
+
+@ src/battle_message.c:sText_PkmnTraced
+< {B_SCR_ACTIVE_NAME_WITH_PREFIX} TRACED\n
+< {B_BUFF1}'s {B_BUFF2}!
+> {B_SCR_ACTIVE_NAME_WITH_PREFIX} copiou\n
+> {B_BUFF2} de {B_BUFF1}!
+
+@ src/battle_message.c:sText_ItSuckedLiquidOoze
+< It sucked up the\n
+< LIQUID OOZE!
+> Ele sugou\n
+> LODO LÍQUIDO!
+
+@ src/battle_message.c:sText_MirrorMoveFailed
+< The MIRROR MOVE failed!
+> ESPELHAMENTO falhou!
+
+@ src/battle_message.c:sText_FailedToSpitUp
+< But it failed to SPIT UP\n
+< a thing!
+> Mas não havia nada\n
+> para CUSPIR!
+
+@ src/battle_message.c:sText_FailedToSwallow
+< But it failed to SWALLOW\n
+< a thing!
+> Mas não havia nada\n
+> para ENGOLIR!
+
+@ src/battle_message.c:sText_WindBecameHeatWave
+< The wind turned into a\n
+< HEAT WAVE!
+> O vento virou\n
+> uma onda de calor!

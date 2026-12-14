@@ -1,20 +1,17 @@
 # Wave 1, the playable slice: the texts of a wild battle (the first one, on
 # ROUTE 101), the type and move names it shows, the starters' categories.
 #
-# The name of a foreign POKéMON is written with a prefix (sText_WildPkmnPrefix
-# "Selvagem ", sText_FoePkmnPrefix "Inimigo "): the game puts it before the
-# name and Portuguese would put an adjective after it, so sentences that need
-# a preposition before the name ("de Selvagem ZIGZAGOON") are rewritten with
-# the name first ("Selvagem ZIGZAGOON\nATAQUE ..."). Stat messages read
-# "{name}\n{stat} {change}", the change being a participle (muito reduzido!).
+# The name of a foreign POKéMON takes an adjective: sText_WildPkmnPrefix and
+# sText_FoePkmnPrefix are the words " selvagem" and " inimigo", and patch 0112 puts
+# them after the name ("ZIGZAGOON selvagem"), as Portuguese does.
 
 @ src/battle_message.c:sText_WildPkmnPrefix
 < Wild 
-> Selvagem 
+>  selvagem
 
 @ src/battle_message.c:sText_FoePkmnPrefix
 < Foe 
-> Inimigo 
+>  inimigo
 
 @ src/battle_message.c:sText_WildPkmnAppeared
 < Wild {B_OPPONENT_MON1_NAME} appeared!\p
@@ -318,64 +315,6 @@
 < PROF. BIRCH: Don't leave me like this!\p
 > PROF. BIRCH: Não me deixe assim!\p
 
-@ src/battle_message.c:sText_StatSharply
-< sharply 
-> muito 
-
-@ src/battle_message.c:sText_StatHarshly
-< harshly 
-> muito 
-
-@ gText_StatRose
-< rose!
-> aumentado!
-
-@ src/battle_message.c:sText_StatFell
-< fell!
-> reduzido!
-
-@ src/battle_message.c:sText_AttackersStatRose
-< {B_ATK_NAME_WITH_PREFIX}'s {B_BUFF1}\n
-< {B_BUFF2}
-> {B_ATK_NAME_WITH_PREFIX}\n
-> {B_BUFF1} {B_BUFF2}
-
-@ src/battle_message.c:sText_AttackersStatFell
-< {B_ATK_NAME_WITH_PREFIX}'s {B_BUFF1}\n
-< {B_BUFF2}
-> {B_ATK_NAME_WITH_PREFIX}\n
-> {B_BUFF1} {B_BUFF2}
-
-@ src/battle_message.c:sText_DefendersStatFell
-< {B_DEF_NAME_WITH_PREFIX}'s {B_BUFF1}\n
-< {B_BUFF2}
-> {B_DEF_NAME_WITH_PREFIX}\n
-> {B_BUFF1} {B_BUFF2}
-
-@ src/battle_message.c:sText_StatsWontIncrease
-< {B_ATK_NAME_WITH_PREFIX}'s {B_BUFF1}\n
-< won't go higher!
-> {B_ATK_NAME_WITH_PREFIX}\n
-> {B_BUFF1} não sobe mais!
-
-@ src/battle_message.c:sText_StatsWontDecrease
-< {B_DEF_NAME_WITH_PREFIX}'s {B_BUFF1}\n
-< won't go lower!
-> {B_DEF_NAME_WITH_PREFIX}\n
-> {B_BUFF1} não cai mais!
-
-@ src/battle_message.c:sText_StatsWontIncrease2
-< {B_ATK_NAME_WITH_PREFIX}'s stats won't\n
-< go any higher!
-> {B_ATK_NAME_WITH_PREFIX}: os atributos\n
-> não sobem mais!
-
-@ src/battle_message.c:sText_StatsWontDecrease2
-< {B_DEF_NAME_WITH_PREFIX}'s stats won't\n
-< go any lower!
-> {B_DEF_NAME_WITH_PREFIX}: os atributos\n
-> não caem mais!
-
 @ src/battle_message.c:sText_HP2
 < HP
 > PS
@@ -567,7 +506,8 @@
 @ gText_BattleMenu
 < FIGHT{CLEAR_TO 56}BAG\n
 < POKéMON{CLEAR_TO 56}RUN
-> LUTAR{CLEAR_TO 56}BOLSA\n
+% placeholders=any
+> LUTAR{CLEAR_TO 56}{FONT_NARROW}MOCHILA{RESET_FONT}\n
 > POKéMON{CLEAR_TO 56}FUGIR
 
 @ gText_MoveInterfacePP
@@ -752,3 +692,66 @@
 @ gPokedexEntries[NATIONAL_DEX_MUDKIP].categoryName
 < MUD FISH
 > PEIXE-LAMA
+
+# Stat changes (patch 0113 appends the verb before the adverb): "ATAQUE de X aumentou muito!". The two
+# strings the code buffers are verb and adverb; the exclamation mark is the sentence's.
+@ src/battle_message.c:sText_StatSharply
+< sharply 
+>  muito
+
+@ src/battle_message.c:sText_StatHarshly
+< harshly 
+>  muito
+
+@ gText_StatRose
+< rose!
+> aumentou
+
+@ src/battle_message.c:sText_StatFell
+< fell!
+> diminuiu
+
+@ src/battle_message.c:sText_AttackersStatRose
+% var B_BUFF2=96
+< {B_ATK_NAME_WITH_PREFIX}'s {B_BUFF1}\n
+< {B_BUFF2}
+> {B_BUFF1} de {B_ATK_NAME_WITH_PREFIX}\n
+> {B_BUFF2}!
+
+@ src/battle_message.c:sText_AttackersStatFell
+% var B_BUFF2=96
+< {B_ATK_NAME_WITH_PREFIX}'s {B_BUFF1}\n
+< {B_BUFF2}
+> {B_BUFF1} de {B_ATK_NAME_WITH_PREFIX}\n
+> {B_BUFF2}!
+
+@ src/battle_message.c:sText_DefendersStatFell
+% var B_BUFF2=96
+< {B_DEF_NAME_WITH_PREFIX}'s {B_BUFF1}\n
+< {B_BUFF2}
+> {B_BUFF1} de {B_DEF_NAME_WITH_PREFIX}\n
+> {B_BUFF2}!
+
+@ src/battle_message.c:sText_StatsWontIncrease
+< {B_ATK_NAME_WITH_PREFIX}'s {B_BUFF1}\n
+< won't go higher!
+> {B_BUFF1} de {B_ATK_NAME_WITH_PREFIX}\n
+> não aumenta mais!
+
+@ src/battle_message.c:sText_StatsWontDecrease
+< {B_DEF_NAME_WITH_PREFIX}'s {B_BUFF1}\n
+< won't go lower!
+> {B_BUFF1} de {B_DEF_NAME_WITH_PREFIX}\n
+> não diminui mais!
+
+@ src/battle_message.c:sText_StatsWontIncrease2
+< {B_ATK_NAME_WITH_PREFIX}'s stats won't\n
+< go any higher!
+> Os atributos de {B_ATK_NAME_WITH_PREFIX}\n
+> não aumentam mais!
+
+@ src/battle_message.c:sText_StatsWontDecrease2
+< {B_DEF_NAME_WITH_PREFIX}'s stats won't\n
+< go any lower!
+> Os atributos de {B_DEF_NAME_WITH_PREFIX}\n
+> não diminuem mais!

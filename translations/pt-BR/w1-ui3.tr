@@ -1,0 +1,145 @@
+# Wave 1: PC and storage messages, SURF, the Battle Pyramid's floors, the DAY CARE's remarks.
+# The popup's 80 dots of the narrow font hold "PIRÂMIDE AND. 1".
+
+@ Text_BootUpPC
+< {PLAYER} booted up the PC.
+> {PLAYER} ligou o PC.
+
+@ gText_WhichPCShouldBeAccessed
+< Which PC should be accessed?
+> Qual PC deve ser acessado?
+
+@ gText_AccessedSomeonesPC
+< Accessed SOMEONE'S PC.
+> Acessou o PC DE ALGUÉM.
+
+@ gText_StorageSystemOpened
+< POKéMON Storage System opened.
+> Sistema de Armazenamento de\n
+> POKéMON aberto.
+
+@ gText_AccessedPlayersPC
+< Accessed {PLAYER}'s PC.
+> Acessou o PC de {PLAYER}.
+
+@ gText_AccessedLanettesPC
+< Accessed LANETTE's PC.
+> Acessou o PC da LANETTE.
+
+@ gText_PkmnTransferredSomeonesPC
+< {STR_VAR_2} was transferred to\n
+< SOMEONE'S PC.\p
+< It was placed in \n
+< BOX “{STR_VAR_1}.”
+> {STR_VAR_2} foi transferido para\n
+> o PC DE ALGUÉM.\p
+> Foi colocado na\n
+> CAIXA “{STR_VAR_1}.”
+
+@ gText_PkmnTransferredLanettesPC
+< {STR_VAR_2} was transferred to\n
+< LANETTE'S PC.\p
+< It was placed in \n
+< BOX “{STR_VAR_1}.”
+> {STR_VAR_2} foi transferido para\n
+> o PC DA LANETTE.\p
+> Foi colocado na\n
+> CAIXA “{STR_VAR_1}.”
+
+@ gText_PkmnTransferredSomeonesPCBoxFull
+< BOX “{STR_VAR_3}” on\n
+< SOMEONE'S PC was full.\p
+< {STR_VAR_2} was transferred to\n
+< BOX “{STR_VAR_1}.”
+> A CAIXA “{STR_VAR_3}” do\n
+> PC DE ALGUÉM estava cheia.\p
+> {STR_VAR_2} foi transferido para\n
+> a CAIXA “{STR_VAR_1}.”
+
+@ gText_PkmnTransferredLanettesPCBoxFull
+< BOX “{STR_VAR_3}” on\n
+< LANETTE'S PC was full.\p
+< {STR_VAR_2} was transferred to\n
+< BOX “{STR_VAR_1}.”
+> A CAIXA “{STR_VAR_3}” do\n
+> PC DA LANETTE estava cheia.\p
+> {STR_VAR_2} foi transferido para\n
+> a CAIXA “{STR_VAR_1}.”
+
+@ gText_NoMoreRoomForPokemon
+< There's no more room for POKéMON!\p
+< The POKéMON BOXES are full and\n
+< can't accept any more!
+> Não há mais espaço para POKéMON!\p
+> As CAIXAS de POKéMON estão cheias\n
+> e não aceitam mais nenhum!
+
+@ gText_NicknameThisPokemon
+< Do you want to give a nickname to\n
+< this {STR_VAR_1}?
+> Quer dar um apelido para\n
+> este {STR_VAR_1}?
+
+@ gText_WantToUseSurf
+< The water is dyed a deep blue…\n
+< Would you like to SURF?
+> A água tem um azul profundo…\n
+> Quer usar SURFAR?
+
+@ gText_PlayerUsedSurf
+< {STR_VAR_1} used SURF!
+> {STR_VAR_1} usou SURFAR!
+
+@ src/map_name_popup.c:sText_PyramidFloor1
+< PYRAMID FLOOR 1
+> PIRÂMIDE AND. 1
+
+@ src/map_name_popup.c:sText_PyramidFloor2
+< PYRAMID FLOOR 2
+> PIRÂMIDE AND. 2
+
+@ src/map_name_popup.c:sText_PyramidFloor3
+< PYRAMID FLOOR 3
+> PIRÂMIDE AND. 3
+
+@ src/map_name_popup.c:sText_PyramidFloor4
+< PYRAMID FLOOR 4
+> PIRÂMIDE AND. 4
+
+@ src/map_name_popup.c:sText_PyramidFloor5
+< PYRAMID FLOOR 5
+> PIRÂMIDE AND. 5
+
+@ src/map_name_popup.c:sText_PyramidFloor6
+< PYRAMID FLOOR 6
+> PIRÂMIDE AND. 6
+
+@ src/map_name_popup.c:sText_PyramidFloor7
+< PYRAMID FLOOR 7
+> PIRÂMIDE AND. 7
+
+@ src/map_name_popup.c:sText_Pyramid
+< PYRAMID
+> PIRÂMIDE
+
+@ gDaycareText_GetAlongVeryWell
+< The two seem to get along\n
+< very well.
+> Os dois parecem se dar\n
+> muito bem.
+
+@ gDaycareText_GetAlong
+< The two seem to get along.
+> Os dois parecem se dar bem.
+
+@ gDaycareText_DontLikeOther
+< The two don't seem to like\n
+< each other much.
+> Os dois parecem não gostar\n
+> muito um do outro.
+
+@ gDaycareText_PlayOther
+< The two prefer to play with other\n
+< POKéMON than each other.
+> Os dois preferem brincar com outros\n
+> POKéMON do que um com o outro.

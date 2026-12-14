@@ -169,7 +169,7 @@ def selected(a, waves: catalog.Waves, e: pretscan.Entry) -> bool:
 def cmd_todo(a) -> None:
     waves = catalog.load_waves(Path(a.waves))
     entries = load_all(Path(a.pret))
-    done = catalog.load(Path(a.catalog)) if a.catalog and Path(a.catalog).is_dir() else {}
+    done = catalog.load(*[Path(c) for c in a.catalog if Path(c).exists()])
     n = 0
     for e in entries:
         if not selected(a, waves, e):
@@ -184,7 +184,7 @@ def cmd_todo(a) -> None:
 def cmd_show(a) -> None:
     waves = catalog.load_waves(Path(a.waves))
     entries = load_all(Path(a.pret))
-    done = catalog.load(Path(a.catalog)) if a.catalog and Path(a.catalog).is_dir() else {}
+    done = catalog.load(*[Path(c) for c in a.catalog if Path(c).exists()])
     for e in entries:
         if not selected(a, waves, e):
             continue
@@ -212,17 +212,23 @@ def main() -> None:
     p.add_argument('-o')
     p.set_defaults(fn=cmd_dump)
     p = sub.add_parser('todo')
-    p.add_argument('--catalog', default=str(ROOT / 'translations' / 'pt-BR'))
+    p.add_argument('--catalog', action='append', default=None,
+                   help='a catalog directory or .tr file; repeat to add more '
+                        '(default: translations/pt-BR)')
     p.add_argument('selector', nargs='+')
     p.set_defaults(fn=cmd_todo)
     p = sub.add_parser('show')
-    p.add_argument('--catalog', default=str(ROOT / 'translations' / 'pt-BR'))
+    p.add_argument('--catalog', action='append', default=None,
+                   help='a catalog directory or .tr file; repeat to add more '
+                        '(default: translations/pt-BR)')
     p.add_argument('selector', nargs='+')
     p.set_defaults(fn=cmd_show)
     p = sub.add_parser('fill')
     p.add_argument('files', nargs='+')
     p.set_defaults(fn=cmd_fill)
     a = ap.parse_args()
+    if getattr(a, 'catalog', 1) is None:
+        a.catalog = [str(ROOT / 'translations' / 'pt-BR')]
     a.fn(a)
 
 

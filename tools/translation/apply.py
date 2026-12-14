@@ -66,7 +66,29 @@ def main() -> int:
         return 1
     n = pretscan.apply_text(root, replacements)
     print(f'apply.py: {n} string(s) written into {root}')
+    set_language(root, cat_dir.name)
     return 0
+
+
+# The patched tree's language predicates (patch 0111, include/platform/language.h):
+# each language's catalog turns its own to 1. A catalog directory with no
+# predicate (a language the code does not special-case) leaves the file as is.
+LANGUAGE_PREDICATES = {'pt-BR': 'PORT_LANG_PTBR'}
+
+
+def set_language(root: Path, lang: str) -> None:
+    macro = LANGUAGE_PREDICATES.get(lang)
+    if macro is None:
+        return
+    header = root / 'include' / 'platform' / 'language.h'
+    if not header.exists():
+        raise SystemExit(f'apply.py: {header} is missing (patch 0111, the language predicate)')
+    text = header.read_text(encoding='utf-8')
+    line = f'#define {macro} 0'
+    if line not in text:
+        raise SystemExit(f'apply.py: {header} has no `{line}`')
+    header.write_text(text.replace(line, f'#define {macro} 1'), encoding='utf-8')
+    print(f'apply.py: {macro} is 1 in {header.relative_to(root)}')
 
 
 if __name__ == '__main__':

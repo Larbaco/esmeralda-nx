@@ -149,13 +149,17 @@ def find_pret(arg: str | None) -> Path:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--pret')
-    ap.add_argument('--catalog', default=str(ROOT / 'translations' / 'pt-BR'))
+    ap.add_argument('--catalog', action='append', default=None,
+                    help='a catalog directory or .tr file; repeat to add more (default: translations/pt-BR)')
     ap.add_argument('--profiles', default=str(PROFILES))
     ap.add_argument('--waves', default=str(ROOT / 'translations' / 'waves.txt'))
     ap.add_argument('--english', action='store_true', help='check pret\'s English instead of the catalog')
     ap.add_argument('--slice', action='store_true',
                     help='require a profile and a translation for every slice string '
                          '(with --english: check only the slice\'s English)')
+    ap.add_argument('--lint-width', action='store_true',
+                    help='for strings with no window profile, list those whose widest line is more than '
+                         '30%% (and 12 dots) wider than the English line: a hint for windows nobody sized')
     ap.add_argument('-v', '--verbose', action='store_true')
     ap.add_argument('--only', help='key glob')
     a = ap.parse_args()
@@ -168,7 +172,7 @@ def main() -> int:
     tree = pretscan.scan(pret)
     pretscan.check_unique(tree)
     by_key = {e.key: e for e in tree}
-    recs = catalog.load(Path(a.catalog))
+    recs = catalog.load(*[Path(c) for c in (a.catalog or [ROOT / 'translations' / 'pt-BR'])])
 
     # A foreign POKéMON's name is written with a prefix ("Wild ", "Selvagem "): the
     # widest prefix and a name of ten letters is what a {B_..._NAME_WITH_PREFIX} takes.
@@ -223,6 +227,11 @@ def main() -> int:
         prof = profile_for(profiles, rules, e)
         if prof is None:
             unprofiled.append(key)
+            if a.lint_width:
+                en_w = max((ln.width for ln in textlib.layout(e.text, 'normal', cm, wd, {**vars_for(e), **r.vars}).lines), default=0)
+                pt_w = max((ln.width for ln in textlib.layout(r.pt, 'normal', cm, wd, {**vars_for(e), **r.vars}).lines), default=0)
+                if pt_w > en_w * 1.3 + 12:
+                    print(f'{r.file}:{r.line}: {key}: wider than the English: {pt_w} dots against {en_w}')
         else:
             checked += 1
             if r.opts.get('profile'):

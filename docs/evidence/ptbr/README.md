@@ -27,5 +27,26 @@ turn numbers differ because the RNG advances with the frames text takes).
 | s17-lab, s18-nickname-yes-no | PROF. BIRCH's lab and the nickname question |
 | s19-oldale | `VILA OLDALE` |
 
-Not translated yet (waves 1-3): the party, bag and Pokédex screens, items,
-most move names, and every map past OLDALE TOWN.
+## Wave 1 (2026-12-14, second run)
+
+`tests/route/run.sh --menus build/ptbr OUT` plays `tests/route/menus.replay` in the PT-BR build (PASS) and
+`w1-*.png` are copies of its screenshots, 284x160. They are taken with the wave 1 catalog only: item, move and
+ability names and the Pokédex's entries are wave 3, so they are still English here (see `w3-*.png`).
+
+| File | Shows |
+|---|---|
+| w1-battle | `O que MUDKIP fará?`; LUTAR, MOCHILA (narrow font), POKéMON, FUGIR |
+| w1-battle-bag, w1-battle-party | `POKé BOLAS`, `FECHAR MOCHILA`; `Escolha POKéMON ou CANCELAR.` |
+| w1-bag | ITENS pocket, `FECHAR MOCHILA` |
+| w1-party, w1-party-menu | `Que fazer com este POKéMON?`, RESUMO / ITEM / CANCELAR |
+| w1-summary-info, -skills, -moves, -move-detail | `INFO POKéMON`, `Natureza RELAXADA, encontrado no Nv.5, ROTA 101.`; `HABILIDADES` with `AT.ESP.`, `DF.ESP.`, `VELOC.`; `GOLPES BATALHA`, `PODER`, `PRECISÃO` |
+| w1-pokedex, w1-dex-entry, w1-dex-size | the list, `POKéMON PEIXE-LAMA`, `ALT. 0,4 m`, `PESO 7,6 kg` (patches 0114 and 0115), `TAMANHO COMPARADO A` |
+| w1-mart | COMPRAR / VENDER / SAIR and the buy list |
+| w1-option, w1-save | `OPÇÕES`; `CIDADE PETALBURG`, `JOGADOR`, `INSÍGNIAS`, `TEMPO` |
+| w1-storage, w1-nickname | `RETIRAR POKéMON`...; `Apelido de WURMPLE?` (patch 0118) |
+| w1-berry-tag, w1-trainer-card | `TAM. / 3,5 cm`, `TEXT. / Duríssima` (patch 0117); the card is art |
+
+What stays English on these screens is art, not text: the type chips, `Lv`/`HP`/`EXP`, the summary's pane headers
+(`PROFILE`, `ABILITY`, `TRAINER MEMO`, `ITEM`, `RIBBON`, `STATS`, `MOVES`, `DESCRIPTION`), the bag's `MONEY`, the
+card, the Pokédex's `SEEN`/`OWN`/`AREA`/`CRY`/`SIZE`.
+

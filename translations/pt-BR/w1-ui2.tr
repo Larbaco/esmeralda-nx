@@ -1,0 +1,2012 @@
+# Wave 1: the rest of src/strings.c's first part (labels and messages of the Pokedex, the bag, the party,
+# the mart, the summary screen, the PC and the decorations). The first hour's strings are in w1-ui.tr.
+# `{STR_VAR_n}` holds a name or a number the code writes: no preposition contracts with it, and a count
+# is "unidade(s)" because the game does not know the gender of the item.
+
+# --- Names and labels ----------------------------------------------------------
+@ gText_EggNickname
+< EGG
+> OVO
+
+@ gText_Pokemon
+< POKéMON
+> POKéMON
+
+@ gText_ProfBirchMatchCallName
+< PROF. BIRCH
+> PROF. BIRCH
+
+@ gText_UpdatingSaveExternalData
+< Updating save file using external\n
+< data. Please wait.
+> Atualizando o jogo salvo com\n
+> dados externos. Aguarde.
+
+@ gText_SaveFileUpdated
+< The save file has been updated.
+> O jogo salvo foi atualizado.
+
+@ gText_Player
+< PLAYER
+> JOGADOR
+
+@ gText_Pokedex
+< POKéDEX
+> POKéDEX
+
+@ gText_Time
+< TIME
+> TEMPO
+
+@ gText_Badges
+< BADGES
+> INSÍGNIAS
+
+@ gText_AButton
+< A Button
+> Botão A
+
+@ gText_BButton
+< B Button
+> Botão B
+
+@ gText_RButton
+< R Button
+> Botão R
+
+@ gText_LButton
+< L Button
+> Botão L
+
+@ gText_Start
+< START
+> START
+
+@ gText_Select
+< SELECT
+> SELECT
+
+@ gText_ControlPad
+< + Control Pad
+> Direcional +
+
+@ gText_LButtonRButton
+< L Button  R Button
+> Botões L e R
+
+@ gText_Controls
+< CONTROLS
+> CONTROLES
+
+@ gText_PickOk
+< {DPAD_UPDOWN}PICK {A_BUTTON}OK
+> {DPAD_UPDOWN}ESCOLHER {A_BUTTON}OK
+
+@ gText_Next
+< {A_BUTTON}NEXT
+> {A_BUTTON}AVANÇAR
+
+@ gText_NextBack
+< {A_BUTTON}NEXT {B_BUTTON}BACK
+> {A_BUTTON}AVANÇAR {B_BUTTON}VOLTAR
+
+@ gText_PickNextCancel
+< {DPAD_UPDOWN}PICK {A_BUTTON}NEXT {B_BUTTON}CANCEL
+> {DPAD_UPDOWN}ESCOLHER {A_BUTTON}AVANÇAR {B_BUTTON}CANCELAR
+
+@ gText_PickCancel
+< {DPAD_UPDOWN}PICK {A_BUTTON}{B_BUTTON}CANCEL
+> {DPAD_UPDOWN}ESCOLHER {A_BUTTON}{B_BUTTON}CANCELAR
+
+@ gText_AButtonExit
+< {A_BUTTON}EXIT
+> {A_BUTTON}SAIR
+
+# --- The POKéDEX -----------------------------------------------------------------------
+@ gText_5MarksPokemon
+< ????? POKéMON
+> POKéMON ?????
+
+@ gText_UnkWeight
+< ????.? lbs.
+> ???,? kg
+
+@ gText_EmptyPkmnCategory
+<                        POKéMON
+> POKéMON
+
+@ gText_EmptyWeight
+<         .   lbs.
+>         ,   kg
+
+@ gText_CryOf
+< CRY OF
+> GRITO DE
+
+@ gText_SizeComparedTo
+< SIZE COMPARED TO 
+> TAMANHO COMPARADO A
+
+@ gText_PokedexRegistration
+< POKéDEX registration completed.
+> Registro na POKéDEX concluído.
+
+@ gText_HTHeight
+< HT
+> ALT.
+
+@ gText_WTWeight
+< WT
+> PESO
+
+@ gText_SearchingPleaseWait
+< Searching…\n
+< Please wait.
+> Buscando…\n
+> Aguarde.
+
+@ gText_SearchCompleted
+< Search completed.
+> Busca concluída.
+
+@ gText_NoMatchingPkmnWereFound
+< No matching POKéMON were found.
+> Nenhum POKéMON encontrado.
+
+@ gText_SearchForPkmnBasedOnParameters
+< Search for POKéMON based on\n
+< selected parameters.
+> Busca POKéMON de acordo com\n
+> os parâmetros escolhidos.
+
+@ gText_SwitchPokedexListings
+< Switch POKéDEX listings.
+> Muda a lista da POKéDEX.
+
+@ gText_ReturnToPokedex
+< Return to the POKéDEX.
+> Volta para a POKéDEX.
+
+@ gText_SelectPokedexMode
+< Select the POKéDEX mode.
+> Escolha o modo da POKéDEX.
+
+@ gText_SelectPokedexListingMode
+< Select the POKéDEX listing mode.
+> Escolha o modo de lista da POKéDEX.
+
+@ gText_ListByFirstLetter
+< List by the first letter in the name.\n
+< Spotted POKéMON only.
+> Lista pela primeira letra do nome.\n
+> Só POKéMON vistos.
+
+@ gText_ListByBodyColor
+< List by body color.\n
+< Spotted POKéMON only.
+> Lista pela cor do corpo.\n
+> Só POKéMON vistos.
+
+@ gText_ListByType
+< List by type.\n
+< Owned POKéMON only.
+> Lista pelo tipo.\n
+> Só POKéMON capturados.
+
+@ gText_ExecuteSearchSwitch
+< Execute search/switch.
+> Executa a busca ou a troca.
+
+@ gText_DexHoennTitle
+< HOENN DEX
+> DEX HOENN
+
+@ gText_DexNatTitle
+< NATIONAL DEX
+> DEX NACIONAL
+
+@ gText_DexSortNumericalTitle
+< NUMERICAL MODE
+> MODO NUMÉRICO
+
+@ gText_DexSortAtoZTitle
+< A TO Z MODE
+> MODO A A Z
+
+@ gText_DexSortHeaviestTitle
+< HEAVIEST MODE
+> MAIS PESADOS
+
+@ gText_DexSortLightestTitle
+< LIGHTEST MODE
+> MAIS LEVES
+
+@ gText_DexSortTallestTitle
+< TALLEST MODE
+> MAIS ALTOS
+
+@ gText_DexSortSmallestTitle
+< SMALLEST MODE
+> MAIS BAIXOS
+
+@ gText_DexSearchAlphaABC
+< ABC
+> ABC
+
+@ gText_DexSearchAlphaDEF
+< DEF
+> DEF
+
+@ gText_DexSearchAlphaGHI
+< GHI
+> GHI
+
+@ gText_DexSearchAlphaJKL
+< JKL
+> JKL
+
+@ gText_DexSearchAlphaMNO
+< MNO
+> MNO
+
+@ gText_DexSearchAlphaPQR
+< PQR
+> PQR
+
+@ gText_DexSearchAlphaSTU
+< STU
+> STU
+
+@ gText_DexSearchAlphaVWX
+< VWX
+> VWX
+
+@ gText_DexSearchAlphaYZ
+< YZ
+> YZ
+
+@ gText_DexSearchColorRed
+< RED
+> VERMELHO
+
+@ gText_DexSearchColorBlue
+< BLUE
+> AZUL
+
+@ gText_DexSearchColorYellow
+< YELLOW
+> AMARELO
+
+@ gText_DexSearchColorGreen
+< GREEN
+> VERDE
+
+@ gText_DexSearchColorBlack
+< BLACK
+> PRETO
+
+@ gText_DexSearchColorBrown
+< BROWN
+> MARROM
+
+@ gText_DexSearchColorPurple
+< PURPLE
+> ROXO
+
+@ gText_DexSearchColorGray
+< GRAY
+> CINZA
+
+@ gText_DexSearchColorWhite
+< WHITE
+> BRANCO
+
+@ gText_DexSearchColorPink
+< PINK
+> ROSA
+
+@ gText_DexHoennDescription
+< HOENN region's POKéDEX
+> POKéDEX da região de Hoenn
+
+@ gText_DexNatDescription
+< National edition POKéDEX
+> POKéDEX da edição nacional
+
+@ gText_DexSortNumericalDescription
+< POKéMON are listed according to their\n
+< number.
+> Os POKéMON são listados\n
+> por número.
+
+@ gText_DexSortAtoZDescription
+< Spotted and owned POKéMON are listed\n
+< alphabetically.
+> Os POKéMON vistos e capturados são\n
+> listados em ordem alfabética.
+
+@ gText_DexSortHeaviestDescription
+< Owned POKéMON are listed from the\n
+< heaviest to the lightest.
+> Os POKéMON capturados são listados\n
+> do mais pesado ao mais leve.
+
+@ gText_DexSortLightestDescription
+< Owned POKéMON are listed from the\n
+< lightest to the heaviest.
+> Os POKéMON capturados são listados\n
+> do mais leve ao mais pesado.
+
+@ gText_DexSortTallestDescription
+< Owned POKéMON are listed from the\n
+< tallest to the smallest.
+> Os POKéMON capturados são listados\n
+> do mais alto ao mais baixo.
+
+@ gText_DexSortSmallestDescription
+< Owned POKéMON are listed from the\n
+< smallest to the tallest.
+> Os POKéMON capturados são listados\n
+> do mais baixo ao mais alto.
+
+@ gText_DexSearchDontSpecify
+< DON'T SPECIFY.
+> NÃO ESPECIFICAR.
+
+@ gText_DexSearchTypeNone
+< NONE
+> NENHUM
+
+# --- The HALL OF FAME --------------------------------------------------------------------
+@ gText_WelcomeToHOF
+< Welcome to the HALL OF FAME!
+> Boas-vindas ao SALÃO DA FAMA!
+
+@ gText_HOFDexRating
+< Spotted POKéMON: {STR_VAR_1}!\n
+< Owned POKéMON: {STR_VAR_2}!\p
+< PROF. BIRCH's POKéDEX rating!\p
+< PROF. BIRCH: Let's see…\p
+> POKéMON vistos: {STR_VAR_1}!\n
+> POKéMON capturados: {STR_VAR_2}!\p
+> Avaliação da POKéDEX do PROF. BIRCH!\p
+> PROF. BIRCH: Vejamos…\p
+
+@ gText_HOFDexSaving
+< SAVING…\n
+< DON'T TURN OFF THE POWER.
+> SALVANDO…\n
+> NÃO DESLIGUE O APARELHO.
+
+@ gText_HOFCorrupted
+< The HALL OF FAME data is corrupted.
+> Os dados do SALÃO DA FAMA\n
+> estão corrompidos.
+
+@ gText_HOFNumber
+< HALL OF FAME No. {STR_VAR_1}
+> SALÃO DA FAMA N.º {STR_VAR_1}
+
+@ gText_LeagueChamp
+< LEAGUE CHAMPION!\n
+< CONGRATULATIONS!
+> CAMPEÃO DA LIGA!\n
+> PARABÉNS!
+
+@ gText_Number
+< No. 
+> N.º
+
+@ gText_Level
+< Lv. 
+> Nv.
+
+@ gText_IdNumberSlash
+< IDNo. /
+> IDNo. /
+
+@ gText_Name
+< NAME
+> NOME
+
+@ gText_IDNumber
+< IDNo.
+> IDNo.
+
+@ gText_Pokemon4
+< POKéMON
+> POKéMON
+
+@ gText_FlyToWhere
+< FLY to where?
+> Voar para onde?
+
+# --- Bag, party and item menus -----------------------------------------------------------------
+@ gMenuText_Use
+< USE
+> USAR
+
+@ gMenuText_Toss
+< TOSS
+> JOGAR
+
+@ gMenuText_Register
+< REGISTER
+> REGISTRAR
+
+@ gMenuText_Give
+< GIVE
+> DAR
+
+@ gMenuText_CheckTag
+< CHECK TAG
+> VER ETIQUETA
+
+@ gMenuText_Confirm
+< CONFIRM
+> CONFIRMAR
+
+@ gMenuText_Walk
+< WALK
+> ANDAR
+
+@ gText_Cancel2
+< CANCEL
+> CANCELAR
+
+@ gMenuText_Show
+< SHOW
+> MOSTRAR
+
+@ gText_Cancel7
+< CANCEL
+> CANCELAR
+
+@ gText_Item
+< ITEM
+> ITEM
+
+@ gText_Mail
+< MAIL
+> CARTA
+
+@ gText_Take
+< TAKE
+> PEGAR
+
+@ gText_Store
+< STORE
+> GUARDAR
+
+@ gMenuText_Check
+< CHECK
+> VER
+
+@ gText_None
+< NONE
+> NADA
+
+@ gMenuText_Deselect
+< DESELECT
+> DESMARCAR
+
+@ gText_GoBackPrevMenu
+< Go back to the\n
+< previous menu.
+> Volta ao\n
+> menu anterior.
+
+@ gText_WhatWouldYouLike
+< What would you like to do?
+> O que você quer fazer?
+
+@ gMenuText_Give2
+< GIVE
+> DAR
+
+@ gText_Berry2
+<  BERRY
+>  FRUTA
+
+@ gText_Coins
+< {STR_VAR_1} COINS
+> {STR_VAR_1} MOEDAS
+
+@ gText_CloseBag
+< CLOSE BAG
+> FECHAR MOCHILA
+
+@ gText_Var1IsSelected
+< {STR_VAR_1} is\n
+< selected.
+> Selecionado:\n
+> {STR_VAR_1}.
+
+@ gText_CantWriteMail
+< You can't write\n
+< MAIL here.
+> Não dá para escrever\n
+> CARTA aqui.
+
+@ gText_NoPokemon
+< There is no\n
+< POKéMON.
+> Não há nenhum\n
+> POKéMON.
+
+@ gText_MoveVar1Where
+< Move the\n
+< {STR_VAR_1}\n
+< where?
+> Mover {STR_VAR_1}\n
+> para onde?
+
+@ gText_Var1CantBeHeld
+< The {STR_VAR_1} can't be held.
+> Não é possível segurar\n
+> {STR_VAR_1}.
+
+@ gText_Var1CantBeHeldHere
+< The {STR_VAR_1} can't be held\n
+< here.
+> Não é possível segurar\n
+> {STR_VAR_1} aqui.
+
+@ gText_DepositHowManyVar1
+< Deposit how many\n
+< {STR_VAR_1}(s)?
+> Depositar quantas unidades\n
+> de {STR_VAR_1}?
+
+@ gText_DepositedVar2Var1s
+< Deposited {STR_VAR_2}\n
+< {STR_VAR_1}(s).
+> Depositou {STR_VAR_2} unidade(s)\n
+> de {STR_VAR_1}.
+
+@ gText_NoRoomForItems
+< There's no room to\n
+< store items.
+> Não há espaço para\n
+> guardar itens.
+
+@ gText_CantStoreImportantItems
+< Important items\n
+< can't be stored in\n
+< the PC!
+> Itens importantes\n
+> não podem ser guardados\l
+> no PC!
+
+@ gText_TooImportantToToss
+< That's much too\n
+< important to toss\n
+< out!
+> Isso é importante demais\n
+> para ser jogado fora!
+
+@ gText_TossHowManyVar1s
+< Toss out how many\n
+< {STR_VAR_1}(s)?
+> Jogar fora quantas unidades\n
+> de {STR_VAR_1}?
+
+@ gText_ThrewAwayVar2Var1s
+< Threw away {STR_VAR_2}\n
+< {STR_VAR_1}(s).
+> Jogou fora {STR_VAR_2} unidade(s)\n
+> de {STR_VAR_1}.
+
+@ gText_ConfirmTossItems
+< Is it okay to\n
+< throw away {STR_VAR_2}\n
+< {STR_VAR_1}(s)?
+> Tem certeza de que quer jogar\n
+> fora {STR_VAR_2} unidade(s)\l
+> de {STR_VAR_1}?
+
+@ gText_DadsAdvice
+< DAD's advice…\n
+< {PLAYER}, there's a time and place for\l
+< everything!{PAUSE_UNTIL_PRESS}
+> Conselho do PAI…\n
+> {PLAYER}, tudo tem a sua hora\l
+> e o seu lugar!{PAUSE_UNTIL_PRESS}
+
+@ gText_CantDismountBike
+< You can't dismount your BIKE here.{PAUSE_UNTIL_PRESS}
+> Você não pode descer da\n
+> BICICLETA aqui.{PAUSE_UNTIL_PRESS}
+
+@ gText_ItemFinderNearby
+< Huh?\n
+< The ITEMFINDER's responding!\p
+< There's an item buried around here!{PAUSE_UNTIL_PRESS}
+> Hã?\n
+> O LOCALIZADOR está reagindo!\p
+> Há um item enterrado por aqui!{PAUSE_UNTIL_PRESS}
+
+@ gText_ItemFinderOnTop
+< Oh!\n
+< The ITEMFINDER's shaking wildly!{PAUSE_UNTIL_PRESS}
+> Ah!\n
+> O LOCALIZADOR está tremendo muito!{PAUSE_UNTIL_PRESS}
+
+@ gText_ItemFinderNothing
+< … … … …Nope!\n
+< There's no response.{PAUSE_UNTIL_PRESS}
+> … … … …Nada!\n
+> Não há resposta.{PAUSE_UNTIL_PRESS}
+
+@ gText_CoinCase
+< Your COINS:\n
+< {STR_VAR_1}{PAUSE_UNTIL_PRESS}
+> Suas MOEDAS:\n
+> {STR_VAR_1}{PAUSE_UNTIL_PRESS}
+
+@ gText_BootedUpTM
+< Booted up a TM.
+> Ligou uma MT.
+
+@ gText_BootedUpHM
+< Booted up an HM.
+> Ligou uma MO.
+
+@ gText_TMHMContainedVar1
+< It contained\n
+< {STR_VAR_1}.\p
+< Teach {STR_VAR_1}\n
+< to a POKéMON?
+> Ela continha\n
+> {STR_VAR_1}.\p
+> Ensinar {STR_VAR_1}\n
+> a um POKéMON?
+
+@ gText_PlayerUsedVar2
+< {PLAYER} used the\n
+< {STR_VAR_2}.{PAUSE_UNTIL_PRESS}
+> {PLAYER} usou\n
+> {STR_VAR_2}.{PAUSE_UNTIL_PRESS}
+
+@ gText_RepelEffectsLingered
+< But the effects of a REPEL\n
+< lingered from earlier.{PAUSE_UNTIL_PRESS}
+> Mas o efeito do REPELENTE de antes\n
+> ainda estava ativo.{PAUSE_UNTIL_PRESS}
+
+@ gText_UsedVar2WildLured
+< {PLAYER} used the\n
+< {STR_VAR_2}.\p
+< Wild POKéMON will be lured.{PAUSE_UNTIL_PRESS}
+> {PLAYER} usou\n
+> {STR_VAR_2}.\p
+> POKéMON selvagens serão atraídos.{PAUSE_UNTIL_PRESS}
+
+@ gText_UsedVar2WildRepelled
+< {PLAYER} used the\n
+< {STR_VAR_2}.\p
+< Wild POKéMON will be repelled.{PAUSE_UNTIL_PRESS}
+> {PLAYER} usou\n
+> {STR_VAR_2}.\p
+> POKéMON selvagens serão repelidos.{PAUSE_UNTIL_PRESS}
+
+@ gText_BoxFull
+< The BOX is full.{PAUSE_UNTIL_PRESS}
+> A CAIXA está cheia.{PAUSE_UNTIL_PRESS}
+
+@ gText_PowderQty
+< POWDER QTY: {STR_VAR_1}{PAUSE_UNTIL_PRESS}
+> PÓ: {STR_VAR_1}{PAUSE_UNTIL_PRESS}
+
+@ gText_TheField
+< the field
+> o campo
+
+@ gText_TheBattle
+< the battle
+> a batalha
+
+@ gText_ThePokemonList
+< the POKéMON LIST
+> a lista de POKéMON
+
+@ gText_TheShop
+< the shop
+> a loja
+
+@ gText_ThePC
+< the PC
+> o PC
+
+@ gText_ReturnToVar1
+< Return to\n
+< {STR_VAR_1}.
+> Voltar para\n
+> {STR_VAR_1}.
+
+@ gText_ItemsPocket
+< ITEMS
+> ITENS
+
+@ gText_PokeBallsPocket
+< POKé BALLS
+> POKé BOLAS
+
+@ gText_TMHMPocket
+< TMs & HMs
+> MTs e MOs
+
+@ gText_BerriesPocket
+< BERRIES
+> FRUTAS
+
+@ gText_KeyItemsPocket
+< KEY ITEMS
+> ITENS-CHAVE
+
+@ gText_SizeSlash
+< SIZE /
+> TAM. /
+
+@ gText_FirmSlash
+< FIRM /
+> TEXT. /
+
+@ gBerryFirmnessString_VerySoft
+< Very soft
+> Muito macia
+
+@ gBerryFirmnessString_Soft
+< Soft
+> Macia
+
+@ gBerryFirmnessString_Hard
+< Hard
+> Dura
+
+@ gBerryFirmnessString_VeryHard
+< Very hard
+> Muito dura
+
+@ gBerryFirmnessString_SuperHard
+< Super hard
+> Duríssima
+
+@ gText_BerryTag
+< BERRY TAG
+> ETIQUETA
+
+@ gText_RedPokeblock
+< RED {POKEBLOCK}
+> {POKEBLOCK} VERMELHO
+
+@ gText_BluePokeblock
+< BLUE {POKEBLOCK}
+> {POKEBLOCK} AZUL
+
+@ gText_PinkPokeblock
+< PINK {POKEBLOCK}
+> {POKEBLOCK} ROSA
+
+@ gText_GreenPokeblock
+< GREEN {POKEBLOCK}
+> {POKEBLOCK} VERDE
+
+@ gText_YellowPokeblock
+< YELLOW {POKEBLOCK}
+> {POKEBLOCK} AMARELO
+
+@ gText_PurplePokeblock
+< PURPLE {POKEBLOCK}
+> {POKEBLOCK} ROXO
+
+@ gText_IndigoPokeblock
+< INDIGO {POKEBLOCK}
+> {POKEBLOCK} ÍNDIGO
+
+@ gText_BrownPokeblock
+< BROWN {POKEBLOCK}
+> {POKEBLOCK} MARROM
+
+@ gText_LiteBluePokeblock
+< LITEBLUE {POKEBLOCK}
+> {POKEBLOCK} AZUL-CLARO
+
+@ gText_OlivePokeblock
+< OLIVE {POKEBLOCK}
+> {POKEBLOCK} OLIVA
+
+@ gText_GrayPokeblock
+< GRAY {POKEBLOCK}
+> {POKEBLOCK} CINZA
+
+@ gText_BlackPokeblock
+< BLACK {POKEBLOCK}
+> {POKEBLOCK} PRETO
+
+@ gText_WhitePokeblock
+< WHITE {POKEBLOCK}
+> {POKEBLOCK} BRANCO
+
+@ gText_GoldPokeblock
+< GOLD {POKEBLOCK}
+> {POKEBLOCK} DOURADO
+
+@ gText_Spicy
+< SPICY
+> PICANTE
+
+@ gText_Dry
+< DRY
+> SECO
+
+@ gText_Sweet
+< SWEET
+> DOCE
+
+@ gText_Bitter
+< BITTER
+> AMARGO
+
+@ gText_Sour
+< SOUR
+> AZEDO
+
+@ gText_Tasty
+< TASTY
+> GOSTOSO
+
+@ gText_Feel
+< FEEL
+> TEXTURA
+
+@ gText_StowCase
+< Stow CASE.
+> Guardar o ESTOJO.
+
+@ gText_ThrowAwayVar1
+< Throw away this\n
+< {STR_VAR_1}?
+> Jogar fora\n
+> {STR_VAR_1}?
+
+@ gText_Var1ThrownAway
+< The {STR_VAR_1}\n
+< was thrown away.
+> {STR_VAR_1}\n
+> foi jogado fora.
+
+@ gText_Var1AteTheVar2
+< {STR_VAR_1} ate the\n
+< {STR_VAR_2}.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} comeu\n
+> {STR_VAR_2}.{PAUSE_UNTIL_PRESS}
+
+@ gText_Var1HappilyAteVar2
+< {STR_VAR_1} happily ate the\n
+< {STR_VAR_2}.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} comeu {STR_VAR_2}\n
+> com alegria.{PAUSE_UNTIL_PRESS}
+
+@ gText_Var1DisdainfullyAteVar2
+< {STR_VAR_1} disdainfully ate the\n
+< {STR_VAR_2}.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} comeu {STR_VAR_2}\n
+> com desdém.{PAUSE_UNTIL_PRESS}
+
+# --- The mart --------------------------------------------------------------------------------------
+@ gText_ShopBuy
+< BUY
+> COMPRAR
+
+@ gText_ShopSell
+< SELL
+> VENDER
+
+@ gText_ShopQuit
+< QUIT
+> SAIR
+
+@ gText_InBagVar1
+< IN BAG: {STR_VAR_1}
+> NA MOCHILA: {STR_VAR_1}
+
+@ gText_QuitShopping
+< Quit shopping.
+> Sair das compras.
+
+@ gText_Var1CertainlyHowMany
+< {STR_VAR_1}? Certainly.\n
+< How many would you like?
+> {STR_VAR_1}? Pois não.\n
+> Quantas você quer?
+
+@ gText_Var1CertainlyHowMany2
+< {STR_VAR_1}? Certainly.\n
+< How many would you like?
+> {STR_VAR_1}? Pois não.\n
+> Quantas você quer?
+
+@ gText_Var1AndYouWantedVar2
+< {STR_VAR_1}? And you wanted {STR_VAR_2}?\n
+< That will be ¥{STR_VAR_3}.
+> {STR_VAR_1}? E você quer {STR_VAR_2}?\n
+> Fica ¥{STR_VAR_3}.
+
+@ gText_Var1IsItThatllBeVar2
+< {STR_VAR_1}, is it?\n
+< That'll be ¥{STR_VAR_2}. Do you want it?
+> {STR_VAR_1}, certo?\n
+> São ¥{STR_VAR_2}. Quer levar?
+
+@ gText_YouWantedVar1ThatllBeVar2
+< You wanted {STR_VAR_1}?\n
+< That'll be ¥{STR_VAR_2}. Will that be okay?
+> Você quer {STR_VAR_1}?\n
+> São ¥{STR_VAR_2}. Pode ser?
+
+@ gText_HereYouGoThankYou
+< Here you go!\n
+< Thank you very much.
+> Aqui está!\n
+> Agradecemos a preferência.
+
+@ gText_ThankYouIllSendItHome
+< Thank you!\n
+< I'll send it to your home PC.
+> Agradecemos a preferência!\n
+> Vou enviar ao seu PC em casa.
+
+@ gText_ThanksIllSendItHome
+< Thanks!\n
+< I'll send it to your PC at home.
+> Agradecemos a preferência!\n
+> Vou enviar ao seu PC em casa.
+
+@ gText_YouDontHaveMoney
+< You don't have enough money.{PAUSE_UNTIL_PRESS}
+> Você não tem dinheiro suficiente.{PAUSE_UNTIL_PRESS}
+
+@ gText_NoMoreRoomForThis
+< You have no more room for this\n
+< item.{PAUSE_UNTIL_PRESS}
+> Você não tem mais espaço para\n
+> este item.{PAUSE_UNTIL_PRESS}
+
+@ gText_SpaceForVar1Full
+< The space for {STR_VAR_1} is full.{PAUSE_UNTIL_PRESS}
+> O espaço para {STR_VAR_1} está cheio.{PAUSE_UNTIL_PRESS}
+
+@ gText_AnythingElseICanHelp
+< Is there anything else I can help\n
+< you with?
+> Posso ajudar em mais alguma coisa?
+
+@ gText_CanIHelpWithAnythingElse
+< Can I help you with anything else?
+> Posso ajudar em mais alguma coisa?
+
+@ gText_ThrowInPremierBall
+< I'll throw in a PREMIER BALL, too.{PAUSE_UNTIL_PRESS}
+> Vou incluir uma BOLA PREMIER também.{PAUSE_UNTIL_PRESS}
+
+@ gText_CantBuyKeyItem
+< {STR_VAR_2}? Oh, no.\n
+< I can't buy that.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_2}? Ah, não.\n
+> Isso eu não posso comprar.{PAUSE_UNTIL_PRESS}
+
+@ gText_HowManyToSell
+< {STR_VAR_2}?\n
+< How many would you like to sell?
+> {STR_VAR_2}?\n
+> Quantas você quer vender?
+
+@ gText_ICanPayVar1
+< I can pay ¥{STR_VAR_1}.\n
+< Would that be okay?
+> Posso pagar ¥{STR_VAR_1}.\n
+> Tudo bem?
+
+@ gText_TurnedOverVar1ForVar2
+< Turned over the {STR_VAR_2}\n
+< and received ¥{STR_VAR_1}.
+> Vendeu {STR_VAR_2}\n
+> e recebeu ¥{STR_VAR_1}.
+
+# --- The party menu -----------------------------------------------------------------------------------
+@ gText_Shift
+< SHIFT
+> TROCAR
+
+@ gText_SendOut
+< SEND OUT
+> ENVIAR
+
+@ gText_Switch2
+< SWITCH
+> MUDAR
+
+@ gText_Summary5
+< SUMMARY
+> RESUMO
+
+@ gText_Moves
+< MOVES
+> GOLPES
+
+@ gText_Enter
+< ENTER
+> ENTRAR
+
+@ gText_NoEntry
+< NO ENTRY
+> RETIRAR
+
+@ gText_Take2
+< TAKE
+> PEGAR
+
+@ gText_Read2
+< READ
+> LER
+
+@ gText_Trade4
+< TRADE
+> TROCA
+
+@ gText_HP3
+< HP
+> PS
+
+@ gText_SpAtk3
+< SP. ATK
+> AT.ESP.
+
+@ gText_SpDef3
+< SP. DEF
+> DF.ESP.
+
+@ gText_WontHaveEffect
+< It won't have any effect.{PAUSE_UNTIL_PRESS}
+> Não terá nenhum efeito.{PAUSE_UNTIL_PRESS}
+
+@ gText_CantBeUsedOnPkmn
+< This can't be used on\n
+< that POKéMON.{PAUSE_UNTIL_PRESS}
+> Isto não pode ser usado\n
+> nesse POKéMON.{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnCantSwitchOut
+< {STR_VAR_1} can't be switched\n
+< out!{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} não pode ser\n
+> trocado!{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnAlreadyInBattle
+< {STR_VAR_1} is already\n
+< in battle!{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} já está\n
+> em batalha!{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnAlreadySelected
+< {STR_VAR_1} has already been\n
+< selected.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} já foi\n
+> escolhido.{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnHasNoEnergy
+< {STR_VAR_1} has no energy\n
+< left to battle!{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} não tem mais energia\n
+> para batalhar!{PAUSE_UNTIL_PRESS}
+
+@ gText_CantSwitchWithAlly
+< You can't switch {STR_VAR_1}'s\n
+< POKéMON with one of yours!{PAUSE_UNTIL_PRESS}
+> Você não pode trocar o POKéMON de\n
+> {STR_VAR_1} por um dos seus!{PAUSE_UNTIL_PRESS}
+
+@ gText_EggCantBattle
+< An EGG can't battle!{PAUSE_UNTIL_PRESS}
+> Um OVO não pode batalhar!{PAUSE_UNTIL_PRESS}
+
+@ gText_CantUseUntilNewBadge
+< This can't be used until a new\n
+< BADGE is obtained.{PAUSE_UNTIL_PRESS}
+> Isto não pode ser usado até\n
+> você obter uma nova INSÍGNIA.{PAUSE_UNTIL_PRESS}
+
+@ gText_NoMoreThanVar1Pkmn
+< No more than {STR_VAR_1} POKéMON\n
+< may enter.{PAUSE_UNTIL_PRESS}
+> No máximo {STR_VAR_1} POKéMON\n
+> podem entrar.{PAUSE_UNTIL_PRESS}
+
+@ gText_SendMailToPC
+< Send the removed MAIL to\n
+< your PC?
+> Enviar a CARTA retirada\n
+> para o seu PC?
+
+@ gText_MailSentToPC
+< The MAIL was sent to your PC.{PAUSE_UNTIL_PRESS}
+> A CARTA foi enviada ao seu PC.{PAUSE_UNTIL_PRESS}
+
+@ gText_PCMailboxFull
+< Your PC's MAILBOX is full.{PAUSE_UNTIL_PRESS}
+> A CAIXA DE CARTAS do seu PC está cheia.{PAUSE_UNTIL_PRESS}
+
+@ gText_MailMessageWillBeLost
+< If the MAIL is removed, the\n
+< message will be lost. Okay?
+> Se a CARTA for retirada, a\n
+> mensagem será perdida. Tudo bem?
+
+@ gText_RemoveMailBeforeItem
+< MAIL must be removed before\n
+< holding an item.{PAUSE_UNTIL_PRESS}
+> A CARTA deve ser retirada\n
+> antes de segurar um item.{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnWasGivenItem
+< {STR_VAR_1} was given the\n
+< {STR_VAR_2} to hold.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} recebeu\n
+> {STR_VAR_2} para segurar.{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnAlreadyHoldingItemSwitch
+< {STR_VAR_1} is already holding\n
+< one {STR_VAR_2}.\p
+< Would you like to switch the\n
+< two items?
+> {STR_VAR_1} já está segurando\n
+> {STR_VAR_2}.\p
+> Quer trocar os dois itens?
+
+@ gText_PkmnNotHolding
+< {STR_VAR_1} isn't holding\n
+< anything.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} não está segurando\n
+> nada.{PAUSE_UNTIL_PRESS}
+
+@ gText_ReceivedItemFromPkmn
+< Received the {STR_VAR_2}\n
+< from {STR_VAR_1}.{PAUSE_UNTIL_PRESS}
+> Recebeu {STR_VAR_2}\n
+> de {STR_VAR_1}.{PAUSE_UNTIL_PRESS}
+
+@ gText_MailTakenFromPkmn
+< MAIL was taken from the\n
+< POKéMON.{PAUSE_UNTIL_PRESS}
+> A CARTA foi retirada do\n
+> POKéMON.{PAUSE_UNTIL_PRESS}
+
+@ gText_SwitchedPkmnItem
+< The {STR_VAR_2} was taken and\n
+< replaced with the {STR_VAR_1}.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_2} foi retirado e\n
+> trocado por {STR_VAR_1}.{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnHoldingItemCantHoldMail
+< This POKéMON is holding an\n
+< item. It cannot hold MAIL.{PAUSE_UNTIL_PRESS}
+> Este POKéMON está segurando um\n
+> item. Não pode segurar CARTA.{PAUSE_UNTIL_PRESS}
+
+@ gText_MailTransferredFromMailbox
+< MAIL was transferred from\n
+< the MAILBOX.{PAUSE_UNTIL_PRESS}
+> A CARTA foi transferida da\n
+> CAIXA DE CARTAS.{PAUSE_UNTIL_PRESS}
+
+@ gText_BagFullCouldNotRemoveItem
+< The BAG is full. The POKéMON's\n
+< item could not be removed.{PAUSE_UNTIL_PRESS}
+> A MOCHILA está cheia. Não foi possível\n
+> retirar o item do POKéMON.{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnLearnedMove3
+< {STR_VAR_1} learned\n
+< {STR_VAR_2}!
+> {STR_VAR_1} aprendeu\n
+> {STR_VAR_2}!
+
+@ gText_PkmnCantLearnMove
+< {STR_VAR_1} and {STR_VAR_2}\n
+< are not compatible.\p
+< {STR_VAR_2} can't be\n
+< learned.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} e {STR_VAR_2}\n
+> não são compatíveis.\p
+> {STR_VAR_2} não pode\n
+> ser aprendido.{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnNeedsToReplaceMove
+< {STR_VAR_1} wants to learn the\n
+< move {STR_VAR_2}.\p
+< However, {STR_VAR_1} already\n
+< knows four moves.\p
+< Should a move be deleted and\n
+< replaced with {STR_VAR_2}?
+> {STR_VAR_1} quer aprender o\n
+> golpe {STR_VAR_2}.\p
+> Mas {STR_VAR_1} já conhece\n
+> quatro golpes.\p
+> Esquecer um golpe e\n
+> aprender {STR_VAR_2}?
+
+@ gText_StopLearningMove2
+< Stop trying to teach\n
+< {STR_VAR_2}?
+> Desistir de ensinar\n
+> {STR_VAR_2}?
+
+@ gText_MoveNotLearned
+< {STR_VAR_1} did not learn the\n
+< move {STR_VAR_2}.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} não aprendeu o\n
+> golpe {STR_VAR_2}.{PAUSE_UNTIL_PRESS}
+
+@ gText_WhichMoveToForget
+< Which move should be forgotten?{PAUSE_UNTIL_PRESS}
+> Qual golpe deve ser esquecido?{PAUSE_UNTIL_PRESS}
+
+@ gText_12PoofForgotMove
+< 1, {PAUSE 15}2, and{PAUSE 15}… {PAUSE 15}… {PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}Poof!\p
+< {STR_VAR_1} forgot how to\n
+< use {STR_VAR_2}.\p
+< And…{PAUSE_UNTIL_PRESS}
+> 1, {PAUSE 15}2 e{PAUSE 15}… {PAUSE 15}… {PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}Puf!\p
+> {STR_VAR_1} esqueceu como\n
+> usar {STR_VAR_2}.\p
+> E…{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnAlreadyKnows
+< {STR_VAR_1} already knows\n
+< {STR_VAR_2}.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} já conhece\n
+> {STR_VAR_2}.{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnHPRestoredByVar2
+< {STR_VAR_1}'s HP was restored\n
+< by {STR_VAR_2} point(s).{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} recuperou {STR_VAR_2}\n
+> ponto(s) de PS.{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnCuredOfPoison
+< {STR_VAR_1} was cured of its\n
+< poisoning.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} se curou do\n
+> envenenamento.{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnCuredOfParalysis
+< {STR_VAR_1} was cured of\n
+< paralysis.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} se curou da\n
+> paralisia.{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnWokeUp2
+< {STR_VAR_1} woke up.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} acordou.{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnBurnHealed
+< {STR_VAR_1}'s burn was healed.{PAUSE_UNTIL_PRESS}
+> A queimadura de {STR_VAR_1} sarou.{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnThawedOut
+< {STR_VAR_1} was thawed out.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} descongelou.{PAUSE_UNTIL_PRESS}
+
+@ gText_PPWasRestored
+< PP was restored.{PAUSE_UNTIL_PRESS}
+> Os PP foram restaurados.{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnRegainhedHealth
+< {STR_VAR_1} regained health.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} recuperou a saúde.{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnBecameHealthy
+< {STR_VAR_1} became healthy.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} ficou saudável.{PAUSE_UNTIL_PRESS}
+
+@ gText_MovesPPIncreased
+< {STR_VAR_1}'s PP increased.{PAUSE_UNTIL_PRESS}
+> Os PP de {STR_VAR_1} aumentaram.{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnElevatedToLvVar2
+< {STR_VAR_1} was elevated to\n
+< Lv. {STR_VAR_2}.
+> {STR_VAR_1} subiu para\n
+> Nv. {STR_VAR_2}.
+
+@ gText_PkmnBaseVar2StatIncreased
+< {STR_VAR_1}'s base {STR_VAR_2}\n
+< stat was raised.{PAUSE_UNTIL_PRESS}
+> O atributo-base {STR_VAR_2}\n
+> de {STR_VAR_1} aumentou.{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnFriendlyBaseVar2Fell
+< {STR_VAR_1} turned friendly.\n
+< The base {STR_VAR_2} fell!{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} ficou amigável.\n
+> O atributo-base {STR_VAR_2} caiu!{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnAdoresBaseVar2Fell
+< {STR_VAR_1} adores you!\n
+< The base {STR_VAR_2} fell!{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} adora você!\n
+> O atributo-base {STR_VAR_2} caiu!{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnFriendlyBaseVar2CantFall
+< {STR_VAR_1} turned friendly.\n
+< The base {STR_VAR_2} can't fall!{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} ficou amigável.\n
+> O atributo-base {STR_VAR_2}\l
+> não pode cair!{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnSnappedOutOfConfusion
+< {STR_VAR_1} snapped out of its\n
+< confusion.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} saiu\n
+> da confusão.{PAUSE_UNTIL_PRESS}
+
+@ gText_PkmnGotOverInfatuation
+< {STR_VAR_1} got over its\n
+< infatuation.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} superou\n
+> a paixão.{PAUSE_UNTIL_PRESS}
+
+@ gText_ThrowAwayItem
+< Throw away this\n
+< {STR_VAR_1}?
+> Jogar fora\n
+> {STR_VAR_1}?
+
+@ gText_ItemThrownAway
+< The {STR_VAR_1}\n
+< was thrown away.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1}\n
+> foi jogado fora.{PAUSE_UNTIL_PRESS}
+
+@ gText_TeachWhichPokemon2
+< Teach which POKéMON?
+> Ensinar a qual POKéMON?
+
+@ gText_ChoosePokemon
+< Choose a POKéMON.
+> Escolha um POKéMON.
+
+@ gText_MoveToWhere
+< Move to where?
+> Mover para onde?
+
+@ gText_TeachWhichPokemon
+< Teach which POKéMON?
+> Ensinar a qual POKéMON?
+
+@ gText_UseOnWhichPokemon
+< Use on which POKéMON?
+> Usar em qual POKéMON?
+
+@ gText_GiveToWhichPokemon
+< Give to which POKéMON?
+> Dar a qual POKéMON?
+
+@ gText_DoWhatWithPokemon
+< Do what with this {PKMN}?
+> Que fazer com este {PKMN}?
+
+@ gText_NothingToCut
+< There's nothing to CUT.
+> Não há nada para CORTAR.
+
+@ gText_CantSurfHere
+< You can't SURF here.
+> Você não pode usar SURFAR aqui.
+
+@ gText_AlreadySurfing
+< You're already SURFING.
+> Você já está SURFANDO.
+
+@ gText_CantUseHere
+< Can't use that here.
+> Não dá para usar aqui.
+
+@ gText_RestoreWhichMove
+< Restore which move?
+> Restaurar qual golpe?
+
+@ gText_BoostPp
+< Boost PP of which move?
+> Aumentar PP de qual?
+
+@ gText_DoWhatWithItem
+< Do what with an item?
+> Fazer o quê com um item?
+
+@ gText_NoPokemonForBattle
+< No POKéMON for battle!
+> Sem POKéMON para a batalha!
+
+@ gText_ChoosePokemon2
+< Choose a POKéMON.
+> Escolha um POKéMON.
+
+@ gText_NotEnoughHp
+< Not enough HP…
+> PS insuficientes…
+
+@ gText_PokemonAreNeeded
+< {STR_VAR_1} POKéMON are needed.
+> São necessários {STR_VAR_1} POKéMON.
+
+@ gText_PokemonCantBeSame
+< POKéMON can't be the same.
+> POKéMON não podem ser iguais.
+
+@ gText_NoIdenticalHoldItems
+< No identical hold items.
+> Sem itens iguais para segurar.
+
+@ gText_CurrentIsTooFast
+< The current is much too fast!
+> A correnteza é forte demais!
+
+@ gText_DoWhatWithMail
+< Do what with the MAIL?
+> Fazer o quê com a CARTA?
+
+@ gText_ChoosePokemonCancel
+< Choose POKéMON or CANCEL.
+> Escolha POKéMON ou CANCELAR.
+
+@ gText_ChoosePokemonConfirm
+< Choose POKéMON and confirm.
+> Escolha POKéMON e confirme.
+
+@ gText_EnjoyCycling
+< Let's enjoy cycling!
+> Vamos curtir o ciclismo!
+
+@ gText_InUseAlready_PM
+< This is in use already.
+> Isto já está em uso.
+
+@ gText_AlreadyHoldingOne
+< {STR_VAR_1} is already holding\n
+< one {STR_VAR_2}.
+> {STR_VAR_1} já está segurando\n
+> {STR_VAR_2}.
+
+@ gText_NoUse
+< No use.
+> Sem uso.
+
+@ gText_Able
+< ABLE
+> PODE
+
+@ gText_First_PM
+< FIRST
+> PRIMEIRO
+
+@ gText_Second_PM
+< SECOND
+> SEGUNDO
+
+@ gText_Third_PM
+< THIRD
+> TERCEIRO
+
+@ gText_Able2
+< ABLE
+> PODE
+
+@ gText_NotAble
+< NOT ABLE
+> NÃO PODE
+
+@ gText_Able3
+< ABLE!
+> PODE!
+
+@ gText_NotAble2
+< NOT ABLE!
+> NÃO PODE!
+
+@ gText_Learned
+< LEARNED
+> JÁ SABE
+
+@ gText_Have
+< HAVE
+> TEM
+
+@ gText_DontHave
+< DON'T HAVE
+> NÃO TEM
+
+@ gText_Fourth
+< FOURTH
+> QUARTO
+
+@ gText_PkmnCantParticipate
+< That POKéMON can't participate.{PAUSE_UNTIL_PRESS}
+> Esse POKéMON não pode participar.{PAUSE_UNTIL_PRESS}
+
+@ gText_CancelParticipation
+< Cancel participation?
+> Cancelar a participação?
+
+@ gText_CancelBattle
+< Cancel the battle?
+> Cancelar a batalha?
+
+@ gText_ReturnToWaitingRoom
+< Return to the WAITING ROOM?
+> Voltar à SALA DE ESPERA?
+
+@ gText_CancelChallenge
+< Cancel the challenge?
+> Cancelar o desafio?
+
+@ gText_EscapeFromHere
+< Want to escape from here and return\n
+< to {STR_VAR_1}?
+> Quer sair daqui e voltar\n
+> para {STR_VAR_1}?
+
+@ gText_ReturnToHealingSpot
+< Want to return to the healing spot\n
+< used last in {STR_VAR_1}?
+> Quer voltar ao último local de cura\n
+> usado em {STR_VAR_1}?
+
+@ gText_OnlyPkmnForBattle
+< That's your only\n
+< POKéMON for battle.
+> Esse é o seu único\n
+> POKéMON para batalha.
+
+@ gText_PkmnCantBeTradedNow
+< That POKéMON can't be traded\n
+< now.
+> Esse POKéMON não pode ser\n
+> trocado agora.
+
+@ gText_EggCantBeTradedNow
+< An EGG can't be traded now.
+> Um OVO não pode ser trocado agora.
+
+@ gText_OtherTrainersPkmnCantBeTraded
+< The other TRAINER's POKéMON\n
+< can't be traded now.
+> O POKéMON do outro TREINADOR\n
+> não pode ser trocado agora.
+
+@ gText_OtherTrainerCantAcceptPkmn
+< The other TRAINER can't accept\n
+< that POKéMON now.
+> O outro TREINADOR não pode aceitar\n
+> esse POKéMON agora.
+
+@ gText_CantTradeWithTrainer
+< You can't trade with that\n
+< TRAINER now.
+> Você não pode trocar com esse\n
+> TREINADOR agora.
+
+@ gText_NotPkmnOtherTrainerWants
+< That isn't the type of POKéMON\n
+< that the other TRAINER wants.
+> Esse não é o tipo de POKéMON\n
+> que o outro TREINADOR quer.
+
+@ gText_ThatIsntAnEgg
+< That isn't an EGG.
+> Isso não é um OVO.
+
+@ gText_Register
+< REGISTER
+> REGISTRAR
+
+@ gText_Attack3
+< ATTACK
+> ATAQUE
+
+@ gText_Defense3
+< DEFENSE
+> DEFESA
+
+@ gText_SpAtk4
+< SP. ATK
+> AT.ESP.
+
+@ gText_SpDef4
+< SP. DEF
+> DF.ESP.
+
+@ gText_Speed2
+< SPEED
+> VELOC.
+
+@ gText_HP4
+< HP
+> PS
+
+@ gText_OTSlash
+< OT/
+> TO/
+
+@ gText_RentalPkmn
+< RENTAL POKéMON
+> POKéMON ALUGADO
+
+@ gText_TypeSlash
+< TYPE/
+> TIPO/
+
+@ gText_Power
+< POWER
+> PODER
+
+@ gText_Accuracy2
+< ACCURACY
+> PRECISÃO
+
+@ gText_Appeal
+< APPEAL
+> APELO
+
+@ gText_Jam
+< JAM
+> BLOQ.
+
+@ gText_Status
+< STATUS
+> ESTADO
+
+@ gText_ExpPoints
+< EXP. POINTS
+> PONTOS DE EXP.
+
+@ gText_NextLv
+< NEXT LV.
+> PRÓX. NV.
+
+@ gText_RibbonsVar1
+< RIBBONS: {STR_VAR_1}
+> FITAS: {STR_VAR_1}
+
+@ gText_Events
+< EVENTS
+> EVENTOS
+
+@ gText_Switch
+< SWITCH
+> MUDAR
+
+@ gText_PkmnInfo
+< POKéMON INFO
+> INFO POKéMON
+
+@ gText_PkmnSkills
+< POKéMON SKILLS
+> HABILIDADES
+
+@ gText_BattleMoves
+< BATTLE MOVES
+> GOLPES BATALHA
+
+@ gText_ContestMoves
+< C0NTEST MOVES
+> GOLPES CONC.
+
+@ gText_Info
+< INFO
+> INFO
+
+@ gText_EggWillTakeALongTime
+< It looks like this EGG will\n
+< take a long time to hatch.
+> Parece que este OVO vai\n
+> demorar muito para chocar.
+
+@ gText_EggWillTakeSomeTime
+< What will hatch from this?\n
+< It will take some time.
+> O que vai nascer daqui?\n
+> Vai demorar um pouco.
+
+@ gText_EggWillHatchSoon
+< It moves occasionally.\n
+< It should hatch soon.
+> Ele se mexe de vez em quando.\n
+> Deve chocar em breve.
+
+@ gText_EggAboutToHatch
+< It's making sounds.\n
+< It's about to hatch!
+> Está fazendo barulho.\n
+> Está prestes a chocar!
+
+@ gText_HMMovesCantBeForgotten2
+< HM moves can't be\n
+< forgotten now.
+> Golpes de MO não podem\n
+> ser esquecidos agora.
+
+@ gText_XNatureMetAtYZ
+< {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5} nature,\n
+< met at {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1},\n
+< {DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}.
+> Natureza {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\n
+> encontrado no {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1},\n
+> {DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}.
+
+@ gText_XNatureHatchedAtYZ
+< {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5} nature,\n
+< hatched at {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1},\n
+< {DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}.
+> Natureza {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\n
+> chocado no {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1},\n
+> {DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}.
+
+@ gText_XNatureObtainedInTrade
+< {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5} nature,\n
+< obtained in a trade.
+> Natureza {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\n
+> obtido em uma troca.
+
+@ gText_XNatureFatefulEncounter
+< {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5} nature,\n
+< obtained in a fateful\n
+< encounter at {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1}.
+> Natureza {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\n
+> obtido em um encontro do\l
+> destino no {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1}.
+
+@ gText_XNatureProbablyMetAt
+< {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5} nature,\n
+< probably met at {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1},\n
+< {DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}.
+> Natureza {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\n
+> provável encontro no {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1},\n
+> {DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}.
+
+@ gText_XNature
+< {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5} nature
+> Natureza {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5}
+
+@ gText_XNatureMetSomewhereAt
+< {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5} nature,\n
+< met somewhere at {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1}.
+> Natureza {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\n
+> encontrado em algum\l
+> lugar no {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1}.
+
+@ gText_XNatureHatchedSomewhereAt
+< {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5} nature,\n
+< hatched somewhere at {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1}.
+> Natureza {DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5},\n
+> chocado em algum\l
+> lugar no {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1}.
+
+@ gText_OddEggFoundByCouple
+< An odd POKéMON EGG found\n
+< by the DAY CARE couple.
+> Um OVO de POKéMON estranho achado\n
+> pelo casal da CRECHE.
+
+@ gText_PeculiarEggNicePlace
+< A peculiar POKéMON EGG\n
+< obtained at the nice place.
+> Um OVO de POKéMON peculiar\n
+> obtido em um lugar bonito.
+
+@ gText_PeculiarEggTrade
+< A peculiar POKéMON EGG\n
+< obtained in a trade.
+> Um OVO de POKéMON peculiar\n
+> obtido em uma troca.
+
+@ gText_EggFromHotSprings
+< A POKéMON EGG obtained\n
+< at the hot springs.
+> Um OVO de POKéMON obtido\n
+> nas fontes termais.
+
+@ gText_EggFromTraveler
+< An odd POKéMON EGG\n
+< obtained from a traveler.
+> Um OVO de POKéMON estranho\n
+> obtido de um viajante.
+
+@ gText_ApostropheSBase
+< 's BASE
+>  - BASE
+
+@ gText_OkayToDeleteFromRegistry
+< Is it okay to delete {STR_VAR_1}\n
+< from the REGISTRY?
+> Tudo bem apagar {STR_VAR_1}\n
+> do REGISTRO?
+
+@ gText_RegisteredDataDeleted
+< The registered data was deleted.{PAUSE_UNTIL_PRESS}
+> Os dados registrados foram apagados.{PAUSE_UNTIL_PRESS}
+
+@ gText_NoRegistry
+< There is no REGISTRY.{PAUSE_UNTIL_PRESS}
+> Não há REGISTRO.{PAUSE_UNTIL_PRESS}
+
+@ gText_DelRegist
+< DEL REGIST.
+> APAG. REG.
+
+@ gText_Decorate
+< DECORATE
+> DECORAR
+
+@ gText_PutAway
+< PUT AWAY
+> GUARDAR
+
+@ gText_Toss2
+< TOSS
+> JOGAR
+
+@ gText_PutOutSelectedDecorItem
+< Put out the selected decoration item.
+> Coloca para fora a decoração escolhida.
+
+@ gText_StoreChosenDecorInPC
+< Store the chosen decoration in the PC.
+> Guarda a decoração escolhida no PC.
+
+@ gText_ThrowAwayUnwantedDecors
+< Throw away unwanted decorations.
+> Joga fora decorações indesejadas.
+
+@ gText_NoDecorations
+< There are no decorations.{PAUSE_UNTIL_PRESS}
+> Não há decorações.{PAUSE_UNTIL_PRESS}
+
+@ gText_Desk
+< DESK
+> MESA
+
+@ gText_Chair
+< CHAIR
+> CADEIRA
+
+@ gText_Plant
+< PLANT
+> PLANTA
+
+@ gText_Ornament
+< ORNAMENT
+> ENFEITE
+
+@ gText_Mat
+< MAT
+> TAPETE
+
+@ gText_Poster
+< POSTER
+> PÔSTER
+
+@ gText_Doll
+< DOLL
+> BONECO
+
+@ gText_Cushion
+< CUSHION
+> ALMOFADA
+
+@ gText_Gold
+< GOLD
+> OURO
+
+@ gText_Silver
+< SILVER
+> PRATA
+
+@ gText_PlaceItHere
+< Place it here?
+> Colocar aqui?
+
+@ gText_CantBePlacedHere
+< It can't be placed here.
+> Não pode ser colocado aqui.
+
+@ gText_CancelDecorating
+< Cancel decorating?
+> Cancelar a decoração?
+
+@ gText_InUseAlready
+< This is in use already.
+> Isto já está em uso.
+
+@ gText_NoMoreDecorations
+< No more decorations can be placed.\n
+< The most that can be placed are {STR_VAR_1}.
+> Não cabem mais decorações.\n
+> O máximo que cabe é {STR_VAR_1}.
+
+@ gText_NoMoreDecorations2
+< No more decorations can be placed.\n
+< The most that can be placed are {STR_VAR_1}.
+> Não cabem mais decorações.\n
+> O máximo que cabe é {STR_VAR_1}.
+
+@ gText_MustBePlacedOnDesk
+< This can't be placed here.\n
+< It must be on a DESK, etc.
+> Não pode ser colocado aqui.\n
+> Tem de ficar em uma MESA, etc.
+
+@ gText_CantPlaceInRoom
+< This decoration can't be placed in\n
+< your own room.
+> Esta decoração não pode ser\n
+> colocada no seu próprio quarto.
+
+@ gText_CantThrowAwayInUse
+< This decoration is in use.\n
+< It can't be thrown away.
+> Esta decoração está em uso.\n
+> Não pode ser jogada fora.
+
+@ gText_DecorationWillBeDiscarded
+< This {STR_VAR_1} will be discarded.\n
+< Is that okay?
+> {STR_VAR_1} será descartado.\n
+> Tudo bem?
+
+@ gText_DecorationThrownAway
+< The decoration item was thrown away.
+> A decoração foi jogada fora.
+
+@ gText_StopPuttingAwayDecorations
+< Stop putting away decorations?
+> Parar de guardar decorações?
+
+@ gText_NoDecorationHere
+< There is no decoration item here.
+> Não há decoração aqui.
+
+@ gText_ReturnDecorationToPC
+< Return this decoration to the PC?
+> Devolver esta decoração ao PC?
+
+@ gText_DecorationReturnedToPC
+< The decoration was returned to the PC.
+> A decoração voltou para o PC.
+
+@ gText_NoDecorationsInUse
+< There are no decorations in use.{PAUSE_UNTIL_PRESS}
+> Não há decorações em uso.{PAUSE_UNTIL_PRESS}
+
+@ gText_Tristan
+< TRISTAN
+> TRISTAN
+
+@ gText_Philip
+< PHILIP
+> PHILIP
+
+@ gText_Dennis
+< DENNIS
+> DENNIS
+
+@ gText_Roberto
+< ROBERTO
+> ROBERTO
+
+# A berry's size on its tag: the code gives centimeters and tenths (patch 0117); the string has no letter, so
+# the word lists skip it, and it still has to say "cm".
+@ gText_Var1DotVar2
+< {STR_VAR_1}.{STR_VAR_2}”
+> {STR_VAR_1},{STR_VAR_2} cm
