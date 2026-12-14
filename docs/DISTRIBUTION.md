@@ -128,6 +128,12 @@ found more than once (a palette two screens share, a sample and its
 bytes. A file not found fails the run. Rerun it after a pret bump or a patch
 that changes an asset.
 
+An asset our patches change or add, such as a PT-BR font, is not in the ROM,
+so the table cannot list it and the from-ROM build fails on it. Such a file
+is our own content: list it in `platform/dist/own_assets.txt` and the
+from-ROM build keeps it compiled in, `gen-rom-table.py` skips it, and
+`leak-check.py` does not count it as an INCBIN leak. The list is empty today.
+
 ### The build option
 
 `-DESMERALDA_ASSETS_FROM_ROM=ON` (`cmake/dist.cmake`) gives `tools/pretcc`
@@ -170,3 +176,58 @@ The NRO is always a from-ROM build: the option defaults to ON for the
 Switch, since the NRO is what gets distributed. The host build defaults to
 OFF and keeps the assets compiled in. The host gates run against a from-ROM
 host build (`build/dev-rom`).
+
+### Cost
+
+Measured on the NRO built from this branch, in Ryujinx:
+
+| | Before (`feb08ef`) | From the ROM |
+|---|---:|---:|
+| NRO file | 23,429,151 bytes | 19,824,671 bytes |
+| Image in memory (ELF load segments) | 46.68 MiB | 31.68 MiB |
+| Of it, the ROM gate's buffer | 16 MiB, static, for the whole run | none: 16 MiB from the heap, freed after the copy |
+| Peak at boot | 46.68 MiB | 47.68 MiB (image plus the ROM image) |
+| ROM read and SHA-1 | unchanged | 357 to 379 ms in Ryujinx (`stderr.log` in the run's log folder) |
+| Asset copy | none | 9,364 assets, 7,872,743 bytes, 2.8 to 3.3 ms |
+
+The stderr line is `esmeralda: ROM checked in N ms; 9364 assets (7872743
+bytes) copied from it in N ms`. Only one ROM image is held at a time: the
+gate reads into a heap buffer, the copy reads from it, and it is freed
+before the hardware modules start. The steady state is 15 MiB smaller than
+before, because the old static 16 MiB buffer is gone. The copied assets
+still take the RAM they took as `.rodata`. The sound samples and map blocks
+are `.space` in `.data`, so they still take file bytes, as zeros: about
+3 MB of the NRO.
+
+### Gates
+
+| Gate | Result |
+|---|---|
+| `tools/perf-gates.sh build/dev-rom` (from-ROM host build): p1 (`--narrow` byte for byte with the mGBA evidence), g3, g1 route log, menus twice, `ESMERALDA_PPU_CHECK` on route and menus, saves, settings | all PASS; check-saves 32 passed, 0 failed |
+| `tools/perf-gates.sh build/dev` (the default host build, assets compiled in) | all PASS |
+| `tests/route/run-nx.sh` (from-ROM NRO, Ryujinx) | run log equal to `docs/evidence/g1/run.log` (390 lines), 12 screenshots equal to the host run's |
+| `tools/check-saves.sh --nro` | 23 passed, 0 failed |
+| G2 (`tools/nx-g2-ab.sh --rounds 3`, base = the `feb08ef` NRO, rom = this branch's) | rom: 3 of 3 PASS, 59.69 to 59.73 fps, p99 16.746 to 16.751 ms, trace the same as the host's; base: 2 of 3 PASS (one p99 17.565). Median work per frame 0.653 ms (rom) and 0.712 ms (base). `docs/evidence/d1/g2-ab-runs.txt` |
+| `leak-check.py NRO --pret --fail-on-incbin` | 0 bytes (was 7,579,666) |
+
+### What the NRO still carries (D2-D4)
+
+`leak-check.py NRO --rom ROM --elf ELF` on the from-ROM NRO:
+
+| Category | Bytes equal to the ROM | Phase |
+|---|---:|---|
+| songs (`mus_*`, `se_*`, `ph_*` sequence data) | 587,068 | D2 |
+| text (`*Text*`, `gSpeciesNames`, `gMoveNames`, ...) | 824,416 | D3 |
+| other: tables kept in the GBA layout (learnsets, experience tables, egg moves, trainer hill floors, apprentices, ...) | 139,043 | D4 |
+| INCBIN categories | 60 | run edges: a table's 64-byte run that ends inside an asset's ROM range, such as a 32-byte counting table equal to `frontier_squares.bin` |
+| **total** | **1,550,587 (7.8%)** | |
+
+The categories come from symbol names (`leak-check.py`, `symbol_category`)
+and are approximate. A struct with pointers is laid out differently from the
+ROM natively, so the `--rom` count misses those parts. They are still
+Nintendo content, and the ROM-mode count is a lower bound for D3 and D4.
+
+G2 is sensitive to the host's load. Single runs earlier the same day, while
+other agents loaded the host (CPU pressure up to 50%), failed for both NROs.
+The baseline control got 55.97 fps, and the from-ROM NRO got 37 to 59.65
+fps. The interleaved A/B above ran once the host was quieter.
