@@ -25,20 +25,27 @@ g3() {
 }
 # docs/evidence/g1's screenshots are the GBA's 240 columns (taken before the
 # widescreen frames): each new screenshot's center 240 columns must equal
-# them (docs/WIDESCREEN.md, the invariant), and with G1_REF=DIR (a reference
-# build's route output, DIR/run1/*.png) the whole 284-column picture too.
+# them (docs/WIDESCREEN.md, the invariant; in a battle, all but the text
+# box's outer columns, tools/check-battle-margins.py), and with G1_REF=DIR (a
+# reference build's route output, DIR/run1/*.png) the whole 284-column
+# picture too.
 g1() {
   "$ROOT/tests/route/run.sh" "$BUILD" "$WORK/route" || return 1
   diff "$ROOT/docs/evidence/g1/run.log" "$WORK/route/run1/run.log" || return 1
-  python3 -I - "$ROOT/docs/evidence/g1" "$WORK/route/run1" "${G1_REF:-}" <<'EOF_PY'
-import pathlib, sys
+  python3 -I - "$ROOT/docs/evidence/g1" "$WORK/route/run1" "${G1_REF:-}" "$ROOT/tools" <<'EOF_PY'
+import importlib.util, pathlib, sys
 from PIL import Image
 evidence, new, ref = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), sys.argv[3]
+spec = importlib.util.spec_from_file_location("battle", pathlib.Path(sys.argv[4]) / "check-battle-margins.py")
+battle = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(battle)
 bad = 0
 for e in sorted(evidence.glob("*.png")):
     n = Image.open(new / e.name).convert("RGB")
     left = (n.width - 240) // 2
-    if list(n.crop((left, 0, left + 240, 160)).getdata()) != list(Image.open(e).convert("RGB").getdata()):
+    gba = Image.open(e).convert("RGB").tobytes()
+    in_battle = battle.shows_box(gba)
+    if battle.gba_part(n.crop((left, 0, left + 240, 160)).tobytes(), in_battle) != battle.gba_part(gba, in_battle):
         print(f"{e.name}: center 240 columns differ from the evidence"); bad += 1
     if ref and list(n.getdata()) != list(Image.open(pathlib.Path(ref) / "run1" / e.name).convert("RGB").getdata()):
         print(f"{e.name}: differs from {ref}"); bad += 1

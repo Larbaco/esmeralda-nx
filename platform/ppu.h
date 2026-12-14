@@ -68,7 +68,8 @@ void ppu_shutdown(void);
  * (the registers are plain memory): rewriting the value already there is not
  * a re-copy, as it is on hardware. The game never does that mid-frame; a
  * future H-Blank effect that needs it wants a write hook in the I/O write
- * path (DMA to 0x04000028-0x0400003C), not this comparison. */
+ * path (DMA to 0x04000028-0x0400003C), not this comparison. A wide view
+ * shown until V-Blank ends here (ppu_wide_show). */
 void ppu_latch_vblank(void);
 
 /* Renders one line (0..159) into out[ppu_line_width()] as BGR555 with bit 15
@@ -109,31 +110,37 @@ void ppu_draw_begin(void);
  * nearest even width (160 * 16 / 9 = 284.4), and scales to 1278 x 720 on a
  * 1280 x 720 panel.
  *
- * A frame is wide when, at its line 0, the game has shown a set of wide BG
- * maps (ppu_wide_show, the field's) that has not been hidden since, the BG
- * mode is 0, and at least one of those BGs still has the screen base and
- * size it had when shown. In a wide frame the margins are drawn as the
- * screen is: a text BG with a wide map reads its margin dots from it, every
- * other BG is transparent there, OBJs are drawn across the whole line, and
- * each window covers a margin dot if it covers the nearest screen edge dot.
- * Any other frame is narrow: the 240 dots the GBA draws, between black bars.
+ * A frame is wide when, at its line 0, the game has shown a wide view
+ * (ppu_wide_show) that has not been hidden or run out since, the BG mode is
+ * 0, and every BG with a wide map still has the screen base and size it had
+ * when shown. In a wide frame the margins are drawn as the screen is: each
+ * text BG draws in them what the view gives it (enum ppu_margin), OBJs are
+ * drawn across the whole line, and each window covers a margin dot if it
+ * covers the nearest screen edge dot. Any other frame is narrow: the 240 dots
+ * the GBA draws, between black bars.
  *
  * Either way, screen dots 0-239 are exactly what the GBA draws: the OBJ
  * cycle budget is counted as on a 240-dot line, and an OAM X of 256 or more
  * that the wide frame reads as a right margin position draws nothing on the
  * GBA's screen in either reading (ppu_obj.c).
  *
- * A wide map is the text BG's map made PPU_WIDE_MAP_COLUMNS wide: a margin
- * dot reads entry ((x + BGxHOFS + hofs_bias) mod 512) / 8 of row
- * ((line + BGxVOFS) mod 256) / 8, so the BG's H-Blank scroll effects carry
- * into the margins. An entry of PPU_WIDE_MAP_UNDRAWN is a cell the game has
- * not drawn: transparent, or magenta with ppu_set_wide_debug.
+ * A wide map is PPU_WIDE_MAP_COLUMNS entries across and as many rows as its
+ * BG's map (32 or 64). A left margin dot x (-22 to -1) reads its entry
+ * ((x + BGxHOFS + hofs_bias[bg][0]) mod 512) / 8 of row ((line + BGxVOFS) mod
+ * the BG's height) / 8, a right margin dot (240 to 261) the same with
+ * hofs_bias[bg][1], so the BG's H-Blank scroll effects carry into the
+ * margins. Two biases let each margin start its tiles at its own outer edge:
+ * 22 dots is not a whole number of tiles. An entry of PPU_WIDE_MAP_UNDRAWN is
+ * a cell the game has not drawn: transparent, or magenta with
+ * ppu_set_wide_debug. A BG drawing its own map in the margins reads it at
+ * x + BGxHOFS + its bias too, wrapping at the map's width.
  */
 #define PPU_VIEW_MARGIN 22
 #define PPU_VIEW_WIDTH (PPU_SCREEN_WIDTH + 2 * PPU_VIEW_MARGIN)
 #define PPU_BG_LAYERS 4
 #define PPU_WIDE_MAP_COLUMNS 64
-#define PPU_WIDE_MAP_ROWS 32
+#define PPU_WIDE_MAP_ROWS 32      /* a 256-dot-tall BG's */
+#define PPU_WIDE_MAP_ROWS_MAX 64  /* a 512-dot-tall BG's */
 #define PPU_WIDE_MAP_UNDRAWN 0xFFFFu
 #define PPU_WIDE_DEBUG_COLOUR 0x7C1Fu /* magenta */
 
@@ -144,11 +151,29 @@ void ppu_set_widescreen(bool on);
 /* The dots ppu_render_line writes: PPU_VIEW_WIDTH or PPU_SCREEN_WIDTH. */
 unsigned ppu_line_width(void);
 
-/* Copies the wide maps (maps[bg] is PPU_WIDE_MAP_COLUMNS x PPU_WIDE_MAP_ROWS
- * entries, or NULL for a BG without one) and their scroll bias, and notes
- * each mapped BG's screen base and size. Call between frames (the game calls
- * it from its V-Blank handler, where it updates the BG scroll registers). */
-void ppu_wide_show(const uint16_t *const maps[PPU_BG_LAYERS], uint16_t hofs_bias);
+/* What a text BG draws in a wide frame's margins. */
+enum ppu_margin {
+    PPU_MARGIN_NONE = 0, /* nothing: transparent */
+    PPU_MARGIN_WIDE_MAP, /* its wide map */
+    PPU_MARGIN_OWN_MAP,  /* its own map in VRAM, read on past the screen's edges as
+                          * the GBA reads it across the screen, wrapping at the
+                          * map's width */
+};
+
+/* A wide view: what each BG draws in the margins, and how long it lasts. */
+struct ppu_wide_view {
+    enum ppu_margin margin[PPU_BG_LAYERS];
+    const uint16_t *map[PPU_BG_LAYERS]; /* the PPU_MARGIN_WIDE_MAP BGs' wide maps */
+    uint16_t hofs_bias[PPU_BG_LAYERS][2]; /* each BG's: the left margin's, the right margin's */
+    /* Off: until ppu_wide_hide. On: until the next V-Blank (ppu_latch_vblank),
+     * for a screen that shows it again from each of its V-Blank handlers. */
+    bool until_vblank;
+};
+
+/* Copies the view and its wide maps, and notes each wide-mapped BG's screen
+ * base and size. Call between frames (the game calls it from its V-Blank
+ * handler, where it updates the BG scroll registers). */
+void ppu_wide_show(const struct ppu_wide_view *view);
 
 /* No wide maps: frames are narrow until the next ppu_wide_show. */
 void ppu_wide_hide(void);

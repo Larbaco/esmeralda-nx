@@ -1,9 +1,11 @@
-# Widescreen (G3)
+# Widescreen (G3, G7)
 
 Frames are 284 x 160. The overworld fills all of it: real map tiles and NPCs
-in a 22-dot margin on each side of the GBA's 240 columns. Every other screen
-(intro, title, menus, bag, party, summary, battle) is the GBA's 240 x 160
-between black bars. SCREEN = GBA in the OPTION menu's port page
+in a 22-dot margin on each side of the GBA's 240 columns. Battles fill it
+too: the scene goes on into the margins and the text box and the menus reach
+both edges (Battles, below). Every other screen (intro, title, menus, bag,
+party, summary, the Pokedex page after a catch, evolution) is the GBA's 240
+x 160 between black bars. SCREEN = GBA in the OPTION menu's port page
 (`docs/NEXT.md`), or `--narrow` for one run, gives the GBA's 240 x 160
 frames; a change in the menu takes effect from the next frame.
 
@@ -20,7 +22,9 @@ tighter fit wins.
 
 Columns 0-239 of every frame are exactly the GBA's frame: the center crop of
 a wide frame equals the `--narrow` frame of the same run at the same frame
-number. Widescreen is presentation only. The RNG, object events and timing
+number. One exception, by design: in a battle, the text box's border moves
+out to the frame's edges, so the box's outer columns (rows 112-159, columns
+0-15 and 224-239) show its fill instead. Widescreen is presentation only. The RNG, object events and timing
 do not depend on it, so an input replay plays the same game at either
 width.
 
@@ -29,13 +33,18 @@ width.
 The PPU draws a line of `ppu_line_width()` dots. Line 0 of each frame decides
 whether the frame is wide (`ppu.h`, "The wide view"):
 
-- **Wide**: the game has shown wide BG maps (`ppu_wide_show`) and not hidden
-  them since, the BG mode is 0, and a mapped BG still has the screen base it
-  had when shown. The margins go through the same layer, window and blend
-  steps as the screen:
-  - a text BG with a wide map reads its margin dots from it, scrolled by the
-    BG's own HOFS/VOFS plus a bias, so H-Blank scroll effects (battle
-    transitions) carry into the margins; every other BG is transparent there;
+- **Wide**: the game has shown a wide view (`ppu_wide_show`) that has not
+  been hidden or run out since, the BG mode is 0, and a BG still draws
+  margins (a BG with a wide map draws none once its screen base or size has
+  changed). The margins go through the same layer, window and blend steps
+  as the screen:
+  - each text BG draws in them what the view says: its wide map, or its own
+    map in VRAM read on past the screen's edges (wrapping at the map's width,
+    as the GBA reads it across the screen), or nothing (transparent). Either
+    map is scrolled by the BG's own HOFS/VOFS plus a bias per BG and margin,
+    so H-Blank scroll effects (battle transitions, the battle intro) carry
+    into the margins, and each margin can start its tiles at its own outer
+    edge;
   - OBJs are drawn across the whole line; OAM X from 262 up reads as
     negative instead of from 256 (an OBJ at 256-261 is in the right margin,
     and draws nothing on the GBA's 240 dots in either reading);
@@ -46,10 +55,12 @@ whether the frame is wide (`ppu.h`, "The wide view"):
     a battle transition's bars that reach the edge go on into the margin.
 - **Narrow**: the GBA's 240 dots between black bars.
 
-A frame never switches mid-frame. The game hides the wide maps when the field
-is torn down (`CleanupOverworldWindowsAndTilemaps`, every exit to a menu or a
-battle) and when it is set up again; it shows them from the field's V-Blank
-handler. Those happen behind a fade to black, so the switch between widths
+A frame never switches mid-frame. The game hides the field's wide maps when
+the field is torn down (`CleanupOverworldWindowsAndTilemaps`, every exit to
+a menu or a battle) and when it is set up again; it shows them from the
+field's V-Blank handler. A battle shows its view from its V-Blank handler
+for the next frame only (`until_vblank`), so it ends with the battle's
+screen. Those happen behind a fade to black, so the switch between widths
 is a black frame either way. SoftReset hides them too.
 
 ## The field (patch 0020)
@@ -85,6 +96,52 @@ on into a margin instead of vanishing at the GBA screen's edge. Object
 events still spawn and despawn over the GBA's map range, since a spawned
 NPC runs its movement and uses the RNG.
 
+## Battles (patch 0090)
+
+The battle's V-Blank handler (`VBlankCB_Battle`) shows the wide view for the
+next frame while BG0 is still set up as the battle's and holds the text
+box (`ShowBattleWideView`, `platform/battle_view.c`). The Pokedex page
+after a catch keeps the battle's V-Blank handler but sets up its own BGs
+without BG0, so it stays pillarboxed; so do the bag, the party, the summary
+and the naming screen, which have their own handlers. Every switch is on a
+black frame, or on a faded one whose margins are black.
+
+- **The scene** (BG1-BG3: the environment, the intro's grass, the move
+  animations' backgrounds, the level-up box) reads its own maps in the
+  margins. The environment's map is 64 tiles across: the platforms' half and
+  a half of plain rows (one tile a row in every environment's map), which
+  the intro slides through. So the platforms slide in through the margins
+  during the intro, and at rest the margins show the rows' own tiles. After
+  a catch the battle scrolls BG3 to its plain half (`gBattle_BG3_X` 256);
+  read on past the screen, the margins would show the platforms' tips
+  (column 29 rows 6-9, column 0 rows 12-13), so there they read the plain
+  half 24 dots in from the screen's edges.
+- **The text box and the menus** (BG0) reach both edges. The first time
+  the battle's V-Blank handler shows a new copy of the box in BG0's buffer,
+  each box row's two outer columns on each side (the border: the message
+  box's two border tiles, the action and move menus' one plus a column of
+  fill) move out to a wide map, and the cells they leave take the fill of
+  the column inside them, unless a window or a cursor has been put there
+  since. The buffer goes to VRAM in the same V-Blank, so the box changes
+  only in wide frames: the evolution scene loads the same box and stays
+  narrow, with the GBA's box. The left
+  margin reads the moved columns from x -22, the right margin to x 261:
+  284 is 35.5 tiles, so each margin has its own bias (left 510, right 18)
+  that starts its tiles at the frame's outer edge, and the half tile falls
+  inside the box's fill, where a tile row is one colour across. No tile of
+  the border is cut. The windows (text, menu items, cursors) stay where the
+  GBA puts them: the text starts 38 dots from the box's left edge instead
+  of 16.
+- **Healthboxes, Pokemon and trainers** stay where the GBA puts them, in the
+  center 240 columns, so the GBA's picture is unchanged and the boxes are
+  as readable as on the GBA. OBJs are drawn across the whole line, so what
+  slides in from off screen (the wild Pokemon and the platforms in the
+  intro, the player's healthbox, the trainer's party balls, the player and
+  the trainer leaving) is seen in the margins on its way.
+
+The battle transitions run on the field, whose view is the field's: their
+H-Blank scroll and window effects carry into the margins as before (G3).
+
 ## Checking it
 
 `tools/evidence/g3.sh` plays `tools/evidence/g3_route.py` (a new game to
@@ -93,21 +150,53 @@ grass, Oldale, the start menu, Oldale's west edge; 29,600 frames) four
 times: once with `--trace`, then the default run with `--wide-debug`, a
 reference run with `--wide-check` (the field redraws its whole wide view
 from the map grid every frame) and a `--narrow` run. It captures every
-second frame of every walk and every frame around each width change (2,396
+second frame of every walk and every frame around each width change (2,413
 frames), runs `tools/check-margins.py` on them and copies 27 checkpoint
 frames to `docs/evidence/g3/`. The checks:
 
 | Check | Pass when | Result |
 |---|---|---|
-| center | the wide frame's center 240 columns equal the `--narrow` frame | 2396/2396 |
+| center | the wide frame's center 240 columns equal the `--narrow` frame (in a battle, but for the box's outer columns) | 2413/2413 |
 | pillarbox | a narrow frame's bars are black | 63/63 |
-| undrawn | a wide frame's margins have no cell the field never drew | 2333/2333 |
-| garbage | a wide frame's margins equal the reference run's | 2333/2333 |
-| switch | at each width change, one side is a black frame | 29/29 |
+| undrawn | a wide frame's margins have no cell the field never drew | 2350/2350 |
+| garbage | a wide frame's margins equal the reference run's | 2350/2350 |
+| switch | at each width change, one side is a black frame | 33/33 |
 | scroll | walking sideways, a margin shows what the GBA's own columns show once the camera gets there | 1280/1280, lowest 0.926 equal |
 
 `garbage` and `scroll` fail on a build whose ring keeps stale columns (a test
 build that never drew the new right-hand column: 573 and 68 failures).
+
+### Battles (G7)
+
+`tools/evidence/g7.sh` plays both replays: `tests/route/menus.replay` (21
+battles: the first one, wild ones with the bag, a catch and its nickname, a
+party switch, running away, the rival) and `tests/route/first-gym.replay`
+(55 battles to Roxanne, an evolution among them). A `--trace` run finds the
+battles, from 160 frames before `CB2_InitBattle` (the transition on the
+field) to the return to the field, and every width change; a default run
+with `--wide-debug` and a `--narrow` run capture every second battle frame
+of the menus replay and every sixth of the route, and every frame within 3
+of a width change. `tools/check-battle-margins.py` checks them, and the
+checkpoints in `tools/evidence/g7_checkpoints.txt` go to
+`docs/evidence/g7/`, the wide frame beside the narrow one
+(`docs/evidence/g7/ryujinx/`: the same frames drawn by the NRO in
+Ryujinx, equal to the host's byte for byte).
+
+| Check | Pass when | menus | first gym |
+|---|---|---|---|
+| center | the center 240 columns equal `--narrow` (in a battle, outside the box's outer columns) | 21028/21028 | 21665/21665 |
+| pillarbox | a narrow frame's bars are black | 618/618 | 524/524 |
+| wide | a battle frame showing the text box is wide | 17201/17201 | 17764/17764 |
+| undrawn | no magenta (an undrawn wide map cell) in a wide frame's margins | 20410/20410 | 21141/21141 |
+| border | the box's outermost tiles are the GBA's, whole at the frame's edges, and not also at the GBA's edges | 17201/17201 | 17764/17764 |
+| switch | at each width change, one side is black or the wide side's margins are | 181/181 | 299/299 |
+
+The checks found one fault on the way: widening the text box as it was
+loaded also widened the evolution scene's box, which stays narrow, so the
+route's evolution lost its border (`center`, 2 frames). The box is now
+widened from the battle's V-Blank handler, only in wide frames. A box
+faded to black does not count as shown: after a catch the battle turns
+wide while its BGs are still black, with black margins.
 
 ## Cost
 
@@ -128,7 +217,43 @@ ring's own work (a few dozen metatiles per step, a 12 KiB copy per frame)
 is below the noise. The Switch pays the same 18% of PPU time on field
 frames (P9 measures it).
 
+### Battles
+
+A battle frame draws 284 dots instead of 240, as a field frame does: the
+PPU's work on it is about 18% more. The G2 segment is 72% battle frames
+(5439 of 7500), so its PPU work grows by about 13%. Host, headless G2
+segment with every frame drawn (`--trace`), user CPU of 077fa1b against
+374d456 in interleaved pairs on a loaded host: 3.14 against 3.50 s and
+3.27 against 3.93 s in the two quietest pairs (0.35 to 0.39-0.44 ms a
+frame).
+
+Performance: measured by the owner on the Switch OLED (59.726 fps, no
+frame over 17.5 ms, line workers 1.97 ms a frame against 1.69-1.72 ms
+before). Ryujinx, handheld, the one clean interleaved pair
+(`docs/evidence/g7/perf-ryujinx.txt`, with the host-loaded runs): 077fa1b
+59.684 fps, p99 17.273 ms, work mean 0.823 ms, CPU 6.406 ms a frame;
+374d456 59.691 fps, p99 16.757 ms, work mean 0.684 ms, CPU 5.813 ms a frame.
+One pair on a shared host cannot resolve a difference of this size; the
+other agents' builds kept every other run saturated.
+
 ## Gaps
+
+Battles:
+
+- Screens opened from a battle stay pillarboxed: the bag, the party and
+  the summary, the Pokedex page after a catch, the naming screen, and the
+  evolution scene after a battle (with the GBA's text box).
+- Checked on the two replays only: wild and trainer battles in grass,
+  Petalburg Woods and Roxanne's gym, the moves those Pokemon use. Double,
+  link, Battle Frontier and safari battles, the trade evolution and move
+  animations with a BG background beyond the route's are not run; their BGs
+  draw their own maps in the margins, which shows what lies past the GBA's
+  edge of each map.
+- A window that reaches the GBA's right edge on BG1 or BG2 (the level-up
+  banner, columns 18-29 of BG2) ends there; the route's battles never show
+  it.
+
+Field:
 
 - An NPC in the map column 3 left of the camera despawns as a step to the
   right starts, while up to 6 dots of it (14 of a 32-dot sprite) are still

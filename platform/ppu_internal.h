@@ -160,14 +160,15 @@ struct ppu_regs {
 
 /* Which dots a line draws, and what the wide view adds (ppu.h). Index i of
  * every line buffer is screen x = x0 + i. A GBA line (narrow frames, and
- * every frame with widescreen off) is x0 = 0, count = 240, no wide maps and
+ * every frame with widescreen off) is x0 = 0, count = 240, no margins and
  * OAM X read as the GBA reads it. */
 struct ppu_view {
     int32_t x0;                          /* 0, or -PPU_VIEW_MARGIN in a wide frame */
     uint32_t count;                      /* PPU_SCREEN_WIDTH or PPU_VIEW_WIDTH */
     int32_t obj_x_first_negative;        /* OAM X from here on is X - 512 */
-    const uint16_t *wide_map[PPU_BG_COUNT]; /* a text BG's margin map, or NULL: transparent there */
-    uint16_t wide_hofs_bias;
+    uint8_t margin[PPU_BG_COUNT];        /* enum ppu_margin: what a text BG draws in the margins */
+    const uint16_t *wide_map[PPU_BG_COUNT]; /* a PPU_MARGIN_WIDE_MAP BG's wide map */
+    uint16_t wide_hofs_bias[PPU_BG_COUNT][2]; /* each BG's: the left margin's, the right margin's */
     bool wide_debug;                     /* undrawn wide cells are PPU_WIDE_DEBUG_COLOUR */
     /* The VRAM and palette RAM drawn from: the live memory, or a frame's
      * copy (ppu_draw_begin). The readers below take them as arguments, so a
