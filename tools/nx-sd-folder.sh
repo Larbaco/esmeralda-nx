@@ -30,11 +30,23 @@ NRO sha1 $sha, revisao $(git -C "$ROOT" rev-parse --short=10 HEAD)
 
 Controles: A, B, L, R; + = Start; - = Select; direcional ou analogico
 esquerdo. Segurar ZR = avanco rapido (3x). HOME sai normalmente.
-Salvar pelo menu do jogo grava o save com o nome do ROM, como no mGBA:
-<nome>.gba salva em sd:/switch/esmeralda-nx/<nome>.sav, no formato .sav do
-GBA (abre no mGBA; o par .gba + .sav de um emulador pode ser copiado como
-esta). Um emerald.sav antigo continua sendo usado enquanto nao houver
-<nome>.sav.
+Perfis: cada usuario do Switch tem o seu save. Ao abrir, o jogo usa o
+perfil escolhido no HOME (forwarder na tela inicial ou hbmenu aberto por
+cima de um jogo); se nao houver, usa o unico usuario do console; se houver
+varios, mostra o seletor de perfil do Switch. Cancelar o seletor fecha o
+jogo sem gravar nada.
+Saves: salvar pelo menu do jogo grava em
+sd:/switch/esmeralda-nx/saves/<usuario>/<nome>.sav (e <nome>.sav.rtc, o
+relogio), com o nome do ROM, como no mGBA: <nome>.gba salva <nome>.sav, no
+formato .sav do GBA (abre no mGBA; o par .gba + .sav de um emulador pode
+ser copiado como esta). <usuario> e o codigo da conta em 32 digitos; o
+profile.txt dentro da pasta diz o apelido. Um emerald.sav antigo continua
+sendo usado enquanto nao houver <nome>.sav.
+O save antigo: na primeira vez de cada usuario, os saves que estavam em
+sd:/switch/esmeralda-nx/ (<nome>.sav, emerald.sav e os .rtc) sao COPIADOS
+para a pasta dele. Os originais ficam onde estao e nao mudam mais; cada
+usuario novo recebe a sua copia. As opcoes do port valem para todos os
+usuarios.
 Logs de cada execucao: sd:/switch/esmeralda-nx/logs/<data-hora>/
 (boot.log, frames.csv, stderr.log; crash.txt se travar).
 EOF

@@ -43,7 +43,10 @@ only their expression of it.
 ## dw3-switch (the owner), MIT
 
 `tools/apply_patches.sh` is adapted from dw3-switch's
-`tools/apply_patches.sh`. License: `third_party/licenses/dw3-switch.LICENSE`.
+`tools/apply_patches.sh`. `platform/switch/nx_profile.c` (the Switch user
+and their save folder) is adapted from dw3-switch's
+`platforms/switch/source/user_switch.c` and `port/saves/user_saves.c`; its
+header says what changed. License: `third_party/licenses/dw3-switch.LICENSE`.
 
 ## pret/pokeemerald
 
