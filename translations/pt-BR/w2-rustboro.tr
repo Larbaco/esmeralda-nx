@@ -1,0 +1,1960 @@
+# Wave 2: RUSTBORO CITY, its GYM (ROXANNE), the POKéMON TRAINER'S SCHOOL,
+# DEVON CORPORATION's three floors, the flats, the houses, CENTER and MART.
+# Style: see glossary.md. The player may be a boy or a girl, so nothing that
+# addresses the player takes a gendered ending.
+
+# --- RUSTBORO CITY ----------------------------------------------------------
+@ RustboroCity_Text_WeShortenItToDevon
+< The DEVON CORPORATION…\n
+< We all just shorten it to DEVON.\p
+< That company makes all sorts of\n
+< convenient products.
+> A DEVON CORPORATION…\n
+> Todo mundo chama só de DEVON.\p
+> Essa empresa fabrica todo tipo de\n
+> produto prático.
+
+@ RustboroCity_Text_SneakyLookingManWentAroundCorner
+< Hm? A sneaky-looking man?\p
+< Come to think of it, yes, a shady-\n
+< looking guy went around the corner.
+> Hum? Um homem com cara de suspeito?\p
+> Pensando bem, sim, um sujeito de\n
+> aparência duvidosa virou a esquina.
+
+@ RustboroCity_Text_HaveYouChallengedGym
+< Have you taken the POKéMON GYM\n
+< challenge?\p
+< When you get that shiny GYM BADGE\n
+< in hand, I guess TRAINERS begin to\l
+< realize what is required of them.
+> Você já enfrentou o desafio do\n
+> GINÁSIO POKéMON?\p
+> Acho que, quando têm nas mãos aquela\n
+> INSÍGNIA de GINÁSIO brilhante, os\l
+> TREINADORES começam a entender o que\l
+> se espera deles.
+
+@ RustboroCity_Text_HeyThatsRustborosGymBadge
+< Hey, that's RUSTBORO's GYM BADGE!\p
+< Out of all the POKéMON GYM BADGES,\n
+< RUSTBORO's is the coolest, I'd say.
+> Ei, essa é a INSÍGNIA do GINÁSIO de\n
+> RUSTBORO!\p
+> De todas as INSÍGNIAS de GINÁSIO\n
+> POKéMON, a de RUSTBORO é a mais\l
+> bonita, na minha opinião.
+
+@ RustboroCity_Text_YoureNewAroundHere
+< Oh? Who might you be?\n
+< You're a new face around these parts.\p
+< Have you just transferred into the\n
+< POKéMON TRAINER'S SCHOOL?
+> Hum? E você, quem é?\n
+> É um rosto novo por estas bandas.\p
+> Acabou de se transferir para a ESCOLA\n
+> DE TREINADORES POKéMON?
+
+@ RustboroCity_Text_GymLeaderIsntEasyWithFire
+< I challenged the GYM LEADER, but…\p
+< It's not going to be easy winning with\n
+< my FIRE-type POKéMON…\p
+< FIRE-type POKéMON don't match up\n
+< well against ROCK-type POKéMON…
+> Desafiei a LÍDER DE GINÁSIO, mas…\p
+> Não vai ser fácil vencer com os meus\n
+> POKéMON do tipo FOGO…\p
+> POKéMON do tipo FOGO não se dão bem\n
+> contra POKéMON do tipo PEDRA…
+
+@ RustboroCity_Text_MrBrineyWalksInTheTunnel
+< The old sailor MR. BRINEY lives in\n
+< a cottage by the sea.\p
+< He goes for walks in the tunnel every\n
+< so often.
+> O velho marinheiro SR. BRINEY mora\n
+> numa casinha à beira-mar.\p
+> De vez em quando, ele vem passear\n
+> no túnel.
+
+@ RustboroCity_Text_MrBrineyLovesPeeko
+< The old sailor MR. BRINEY lives in\n
+< a cottage by the sea.\p
+< He said he was going shopping in\n
+< SLATEPORT for his pet, PEEKO.\p
+< That old sea dog, he must really love\n
+< that PEEKO.
+> O velho marinheiro SR. BRINEY mora\n
+> numa casinha à beira-mar.\p
+> Ele disse que ia a SLATEPORT fazer\n
+> compras para a mascote dele, PEEKO.\p
+> Aquele velho lobo do mar deve amar\n
+> muito a PEEKO.
+
+@ RustboroCity_Text_WowYouHavePokemon
+< Wow, you have POKéMON with you, too.\p
+< When I get bigger, I'm going to go\n
+< places with POKéMON, too.
+> Uau, você também anda com POKéMON.\p
+> Quando eu crescer, também vou viajar\n
+> por aí com POKéMON.
+
+@ RustboroCity_Text_CatchRarePokemonIfIGoToSchool
+< POKéMON TRAINER'S SCHOOL!\p
+< If I go to this school, will I be able\n
+< to catch rare POKéMON easily?
+> ESCOLA DE TREINADORES POKéMON!\p
+> Se eu estudar nessa escola, vou\n
+> conseguir capturar POKéMON raros\l
+> com facilidade?
+
+@ RustboroCity_Text_PokemonCanChangeLookFromExp
+< If a POKéMON gains experience in\n
+< battles, it can sometimes change in\l
+< the way it looks.
+> Se um POKéMON ganha experiência nas\n
+> batalhas, às vezes a aparência dele\l
+> pode mudar.
+
+@ RustboroCity_Text_PokemonChangeShape
+< A POKéMON changes shape?\n
+< If one did that, I would be shocked!
+> Um POKéMON muda de forma?\n
+> Se um fizesse isso, eu levaria um susto!
+
+@ RustboroCity_Text_TradePokemonGrowFast
+< A POKéMON you get in a trade from\n
+< someone grows fast.\p
+< But if you don't have certain GYM\n
+< BADGES, it may not obey you…
+> Um POKéMON que você recebe numa troca\n
+> cresce rápido.\p
+> Mas, se você não tiver certas\n
+> INSÍGNIAS de GINÁSIO, talvez ele não\l
+> obedeça…
+
+@ RustboroCity_Text_OutOfTheWay
+< Get out!\n
+< Out of the way!
+> Sai!\n
+> Sai da frente!
+
+@ RustboroCity_Text_WaitDontTakeMyGoods
+< Wait! Pleeeaaase!\p
+< Don't take my GOODS!
+> Espere! Por faaaavor!\p
+> Não leve o meu ARTIGO!
+
+@ RustboroCity_Text_HelpMeIWasRobbed
+< Oh, it's you!\p
+< You're that fantastic TRAINER who\n
+< helped me in PETALBURG WOODS!\p
+< Help me! I was robbed by TEAM AQUA!\n
+< I have to get the DEVON GOODS back!\p
+< If I don't…\n
+< I'm going to be in serious trouble.
+> Ah, é você!\p
+> Você é aquele TREINADOR fantástico\n
+> que me ajudou no BOSQUE PETALBURG!\p
+> Me ajude! A EQUIPE AQUA me roubou!\n
+> Preciso recuperar o ARTIGO DEVON!\p
+> Se eu não conseguir…\n
+> Vou me meter numa encrenca séria.
+
+@ RustboroCity_Text_ShadyCharacterTookOffTowardsTunnel
+< That shady character, I think he took\n
+< off towards the tunnel over there.
+> Aquele sujeito suspeito… Acho que ele\n
+> fugiu na direção daquele túnel ali.
+
+@ RustboroCity_Text_YouGotItThankYou
+< Oh! How did it go?\n
+< The DEVON GOODS?\p
+< You did!\n
+< You got them back!\p
+< You really are a great TRAINER!\p
+< I know! As my thanks, I'll give you\n
+< another GREAT BALL!
+> Ah! Como foi?\n
+> O ARTIGO DEVON?\p
+> Conseguiu!\n
+> Você o recuperou!\p
+> Você é mesmo um grande TREINADOR!\p
+> Já sei! Como agradecimento, vou lhe\n
+> dar outra GRANDE BOLA!
+
+@ RustboroCity_Text_YoureLoadedWithItems
+< You're loaded with items.\n
+< I can't give you this GREAT BALL.
+> Você está carregando itens demais.\n
+> Não posso lhe dar esta GRANDE BOLA.
+
+@ RustboroCity_Text_PleaseComeWithMe
+< Excuse me, please!\n
+< Please come with me!
+> Com licença, por favor!\n
+> Venha comigo, por favor!
+
+@ RustboroCity_Text_MayHiLetsRegister
+< MAY: Oh, hi, {PLAYER}{KUN}!\p
+< You had a MATCH CALL feature put\n
+< on your POKéNAV!\p
+< Let's register each other so we can\n
+< contact one another anytime!\p
+< … … … … … …
+> MAY: Ah, oi, {PLAYER}{KUN}!\p
+> Puseram a função MATCH CALL\n
+> no seu POKéNAV!\p
+> Vamos nos registrar no POKéNAV, assim\n
+> a gente pode se falar a qualquer hora!\p
+> … … … … … …
+
+@ RustboroCity_Text_RegisteredMay
+< Registered MAY\n
+< in the POKéNAV.
+> MAY registrada\n
+> no POKéNAV.
+
+@ RustboroCity_Text_MayPassedBrineyWantToBattle
+< MAY: Oh, by the way, I passed\n
+< MR. BRINEY in PETALBURG WOODS.\p
+< I guess he's on his way home to his\n
+< cottage by the sea.\p
+< How's your POKéDEX coming along,\n
+< {PLAYER}{KUN}? Mine's looking pretty decent!\p
+< So…\n
+< How about a little battle?
+> MAY: Ah, aliás, eu cruzei com o\n
+> SR. BRINEY no BOSQUE PETALBURG.\p
+> Acho que ele estava voltando para a\n
+> casinha dele à beira-mar.\p
+> Como vai a sua POKéDEX, {PLAYER}{KUN}?\n
+> A minha está ficando bem boa!\p
+> Então…\n
+> Que tal uma batalhinha?
+
+@ RustboroCity_Text_MayOhHaventRaisedPokemonEnough
+< MAY: Oh, what's the matter?\p
+< Haven't you caught or raised your\n
+< POKéMON very much?\p
+< That's not very good for a TRAINER!
+> MAY: Ah, o que foi?\p
+> Você não capturou nem treinou muito\n
+> os seus POKéMON?\p
+> Isso não é nada bom para um TREINADOR!
+
+@ RustboroCity_Text_MayWantToBattle
+< MAY: So, what do you think?\n
+< How about a little battle here?
+> MAY: E então, o que acha?\n
+> Que tal uma batalhinha aqui?
+
+@ RustboroCity_Text_MayImNotGoingToLose
+< MAY: You just became a TRAINER,\n
+< {PLAYER}{KUN}. I'm not going to lose!
+> MAY: Você acabou de virar TREINADOR,\n
+> {PLAYER}{KUN}. Eu não vou perder!
+
+@ RustboroCity_Text_MayDefeat
+< Yikes!\n
+< You're better than I expected!
+> Caramba!\n
+> Você é melhor do que eu esperava!
+
+@ RustboroCity_Text_MayMrBrineyHint
+< MAY: Oh, by the way, MR. BRINEY, who\n
+< I just passed…\p
+< {PLAYER}{KUN}, you just moved here so you\n
+< might not know this, but MR. BRINEY\l
+< was once a revered seafarer.
+> MAY: Ah, aliás, o SR. BRINEY, com quem\n
+> eu acabei de cruzar…\p
+> {PLAYER}{KUN}, como você acabou de se\n
+> mudar, talvez não saiba, mas o\l
+> SR. BRINEY já foi um marinheiro\l
+> muito respeitado.
+
+@ RustboroCity_Text_BrendanHiLetsRegister
+< BRENDAN: Oh, hey, {PLAYER}!\p
+< You had a MATCH CALL feature put\n
+< on your POKéNAV! Cool!\p
+< Let's register each other so we can\n
+< get in touch anytime!\p
+< … … … … … …
+> BRENDAN: Ah, ei, {PLAYER}!\p
+> Puseram a função MATCH CALL no seu\n
+> POKéNAV! Legal!\p
+> Vamos nos registrar no POKéNAV, assim\n
+> a gente se fala a qualquer hora!\p
+> … … … … … …
+
+@ RustboroCity_Text_RegisteredBrendan
+< Registered BRENDAN\n
+< in the POKéNAV.
+> BRENDAN registrado\n
+> no POKéNAV.
+
+@ RustboroCity_Text_BrendanPassedBrineyWantToBattle
+< BRENDAN: By the way, {PLAYER}, I walked\n
+< by MR. BRINEY in PETALBURG WOODS.\p
+< I bet he was on his way home to his\n
+< cottage by the sea.\p
+< {PLAYER}, how's your POKéDEX?\n
+< Have you filled in any pages yet?\p
+< Mine rules.\p
+< Want to have a battle to test how\n
+< far you've progressed?
+> BRENDAN: Aliás, {PLAYER}, eu passei pelo\n
+> SR. BRINEY no BOSQUE PETALBURG.\p
+> Aposto que ele estava voltando para a\n
+> casinha dele à beira-mar.\p
+> {PLAYER}, como vai a sua POKéDEX?\n
+> Já preencheu alguma página?\p
+> A minha está demais.\p
+> Quer uma batalha para ver quanto\n
+> você progrediu?
+
+@ RustboroCity_Text_BrendanNoConfidenceInPokemon
+< BRENDAN: What's the matter? Don't have\n
+< any confidence in your POKéMON?
+> BRENDAN: O que foi? Não confia nos\n
+> seus POKéMON?
+
+@ RustboroCity_Text_BrendanWantToBattle
+< BRENDAN: What's up?\n
+< Want to have a battle with me?
+> BRENDAN: E aí?\n
+> Quer uma batalha comigo?
+
+@ RustboroCity_Text_BrendanIWontGoEasy
+< BRENDAN: I know you just became\n
+< a TRAINER, but I won't go easy!
+> BRENDAN: Sei que você acabou de virar\n
+> TREINADOR, mas não vou pegar leve!
+
+@ RustboroCity_Text_BrendanDefeat
+< Hmm…\n
+< You're pretty good.
+> Hum…\n
+> Você manda bem.
+
+@ RustboroCity_Text_BrendanMrBrineyHint
+< BRENDAN: By the way, you know\n
+< MR. BRINEY? The guy I just passed?\p
+< I bet you didn't know this, since you\n
+< just moved here, {PLAYER}, but\l
+< MR. BRINEY was once a great sailor.
+> BRENDAN: Aliás, sabe o SR. BRINEY?\n
+> O cara por quem eu acabei de passar?\p
+> Aposto que você não sabia, já que\n
+> acabou de se mudar, {PLAYER}, mas o\l
+> SR. BRINEY já foi um grande marinheiro.
+
+@ RustboroCity_Text_TunnelNearingCompletion
+< “Timesaving tunnel nearing\n
+< completion!”\p
+< …Is what it says on the sign, but\n
+< there's also a big “X” splashed\l
+< across it in red paint…
+> “Túnel que poupa tempo quase\n
+> pronto!”\p
+> …É o que diz a placa, mas também há\n
+> um grande “X” pintado por cima dela\l
+> com tinta vermelha…
+
+@ RustboroCity_Text_DevonCorpSign
+< DEVON CORPORATION\p
+< “For all your living needs, we make\n
+< it all.”
+> DEVON CORPORATION\p
+> “Tudo o que a sua vida precisa,\n
+> nós fazemos.”
+
+@ RustboroCity_Text_GymSign
+< RUSTBORO CITY POKéMON GYM\n
+< LEADER: ROXANNE\p
+< “The ROCK-loving honors student!”
+> GINÁSIO POKéMON DA CIDADE RUSTBORO\n
+> LÍDER: ROXANNE\p
+> “A aluna exemplar que adora PEDRAS!”
+
+@ RustboroCity_Text_DevonCorpBranchOfficeSign
+< DEVON CORP. BRANCH OFFICE\p
+< “Access limited to DEVON employees\n
+< and authorized personnel.”
+> FILIAL DA DEVON CORP.\p
+> “Acesso restrito a funcionários da\n
+> DEVON e pessoal autorizado.”
+
+@ RustboroCity_Text_CitySign
+< RUSTBORO CITY\p
+< “The city probing the integration of\n
+< nature and science.”
+> CIDADE RUSTBORO\p
+> “A cidade que busca a união entre\n
+> a natureza e a ciência.”
+
+@ RustboroCity_Text_TrainersSchoolSign
+< POKéMON TRAINER'S SCHOOL\p
+< “We'll teach you anything about\n
+< POKéMON!”
+> ESCOLA DE TREINADORES POKéMON\p
+> “Ensinamos tudo sobre POKéMON!”
+
+@ RustboroCity_Text_CuttersHouse
+< CUTTER'S HOUSE
+> CASA DO CORTADOR
+
+@ RustboroCity_Text_DevelopedNewPokenavFeature
+< I've been developing an added feature\n
+< for the POKéNAV…\p
+< And it turned out great!\p
+< {PLAYER}, may I see that POKéNAV?\n
+< The one our PRESIDENT gave you?
+> Estive desenvolvendo uma função extra\n
+> para o POKéNAV…\p
+> E ficou ótima!\p
+> {PLAYER}, posso ver esse POKéNAV?\n
+> Aquele que o nosso PRESIDENTE lhe deu?
+
+@ RustboroCity_Text_AddedMatchCallPleaseCallMrStone
+< There you go, {PLAYER}!\p
+< I added a new feature named\n
+< MATCH CALL to your POKéNAV.\p
+< Using the MATCH CALL feature,\n
+< you can chat with people who have\l
+< been registered in your POKéNAV.\p
+< {PLAYER}, our PRESIDENT STONE should\n
+< be registered in your POKéNAV.\p
+< Test it out.\n
+< Please give our PRESIDENT a call.
+> Pronto, {PLAYER}!\p
+> Coloquei uma função nova chamada\n
+> MATCH CALL no seu POKéNAV.\p
+> Com a função MATCH CALL, você pode\n
+> conversar com as pessoas que estão\l
+> registradas no seu POKéNAV.\p
+> {PLAYER}, o nosso PRESIDENTE STONE\n
+> deve estar registrado no seu POKéNAV.\p
+> Experimente.\n
+> Por favor, ligue para o PRESIDENTE.
+
+@ RustboroCity_Text_PleaseSelectPokenav
+< Please select the POKéNAV.
+> Por favor, selecione o POKéNAV.
+
+@ RustboroCity_Text_IdBetterGetBackToWork
+< Okay, I'd better get back to work.\n
+< Please take care, {PLAYER}!
+> Bem, é melhor eu voltar ao trabalho.\n
+> Cuide-se, {PLAYER}!
+
+@ RustboroCity_Text_YouCanHave2On2Battle
+< Did you know this?\p
+< You can have a 2-on-2 battle even\n
+< if you're not with another TRAINER.\p
+< If you catch the eyes of two TRAINERS\n
+< when you have two or more POKéMON,\l
+< they'll both challenge you.\p
+< Don't you think it'd be cool if you\n
+< could beat two TRAINERS by yourself?
+> Sabia disso?\p
+> Você pode ter uma batalha 2 contra 2\n
+> mesmo sem estar com outro TREINADOR.\p
+> Se dois TREINADORES virem você quando\n
+> tiver dois ou mais POKéMON, os dois\l
+> vão desafiar você.\p
+> Não acha que seria demais vencer\n
+> dois TREINADORES sem ajuda de ninguém?
+
+# --- CUTTER'S HOUSE ---------------------------------------------------------
+@ RustboroCity_CuttersHouse_Text_YouCanPutThisHMToGoodUse
+< That determined expression…\n
+< That limber way you move…\l
+< And your well-trained POKéMON…\p
+< You're obviously a skilled TRAINER!\p
+< No, wait, don't say a word.\n
+< I can tell just by looking at you.\p
+< I'm sure that you can put this\n
+< HIDDEN MACHINE to good use.\p
+< No need to be modest or shy.\n
+< Go on, take it!
+> Essa expressão determinada…\n
+> Esse jeito ágil de se mover…\l
+> E os seus POKéMON bem treinados…\p
+> Você é, sem dúvida, um TREINADOR de\n
+> talento!\p
+> Não, espere, não diga nada.\n
+> Basta olhar para você para saber.\p
+> Tenho certeza de que você vai fazer\n
+> bom uso desta MÁQUINA OCULTA.\p
+> Nada de modéstia ou timidez.\n
+> Vamos, pegue!
+
+@ RustboroCity_CuttersHouse_Text_ExplainCut
+< That HIDDEN MACHINE, or HM for\n
+< short, is CUT.\p
+< An HM move is one that can be used\n
+< by POKéMON outside of battle.\p
+< Any POKéMON that's learned CUT can\n
+< chop down thin trees if the TRAINER\l
+< has earned the STONE BADGE.\p
+< And, unlike a TM, an HM can be used\n
+< more than once.
+> Essa MÁQUINA OCULTA, ou MO, para\n
+> abreviar, contém CORTAR.\p
+> Um golpe de MO é um golpe que os\n
+> POKéMON podem usar fora da batalha.\p
+> Um POKéMON que aprendeu CORTAR pode\n
+> derrubar árvores finas se o TREINADOR\l
+> tiver conquistado a INSÍGNIA PEDRA.\p
+> E, ao contrário de uma MT, uma MO pode\n
+> ser usada mais de uma vez.
+
+@ RustboroCity_CuttersHouse_Text_DadHelpedClearLandOfTrees
+< When they were expanding the city of\n
+< RUSTBORO, my dad helped out.\p
+< He made his POKéMON use CUT to clear\n
+< the land of trees.
+> Quando estavam expandindo a cidade de\n
+> RUSTBORO, o meu pai ajudou.\p
+> Ele fez os POKéMON dele usarem CORTAR\n
+> para tirar as árvores do terreno.
+
+# --- DEVON CORPORATION, 1F --------------------------------------------------
+@ RustboroCity_DevonCorp_1F_Text_WelcomeToDevonCorp
+< Hello and welcome to the DEVON\n
+< CORPORATION.\p
+< We're proud producers of items and\n
+< medicine that enhance your life.
+> Olá, boas-vindas à DEVON\n
+> CORPORATION.\p
+> Temos orgulho de fabricar itens e\n
+> remédios que melhoram a sua vida.
+
+@ RustboroCity_DevonCorp_1F_Text_StaffGotRobbed
+< One of our research staff stupidly\n
+< got robbed of an important parcel.
+> Um dos nossos pesquisadores, feito\n
+> um bobo, deixou que roubassem um\l
+> pacote importante.
+
+@ RustboroCity_DevonCorp_1F_Text_ThoseShoesAreOurProduct
+< Hey, those RUNNING SHOES!\n
+< They're one of our products!\p
+< It makes me happy when I see someone\n
+< using something we made.
+> Ei, esses TÊNIS DE CORRIDA!\n
+> São um dos nossos produtos!\p
+> Fico feliz quando vejo alguém usando\n
+> algo que nós fizemos.
+
+@ RustboroCity_DevonCorp_1F_Text_RobberWasntVeryBright
+< That stolen parcel…\p
+< Well, sure it's important, but it's not\n
+< anything that anyone can use.\p
+< In my estimation, that robber must not\n
+< have been very bright.
+> Aquele pacote roubado…\p
+> Bem, é importante, claro, mas não é\n
+> algo que qualquer um possa usar.\p
+> Na minha opinião, aquele ladrão não\n
+> devia ser muito esperto.
+
+@ RustboroCity_DevonCorp_1F_Text_SoundsLikeStolenGoodsRecovered
+< It sounds like they've recovered\n
+< the ripped-off DEVON GOODS.
+> Parece que recuperaram o\n
+> ARTIGO DEVON roubado.
+
+@ RustboroCity_DevonCorp_1F_Text_OnlyAuthorizedPeopleEnter
+< I'm sorry, only authorized people\n
+< are allowed to enter here.
+> Sinto muito, só pessoas autorizadas\n
+> podem entrar aqui.
+
+@ RustboroCity_DevonCorp_1F_Text_HowCouldWeGetRobbed
+< It's beyond stupid.\n
+< How could we get robbed?
+> Que coisa mais tola.\n
+> Como foram nos roubar?
+
+@ RustboroCity_DevonCorp_1F_Text_YoureAlwaysWelcomeHere
+< Hi, there!\n
+< You're always welcome here!
+> Olá!\n
+> As nossas portas estão sempre abertas!
+
+@ RustboroCity_DevonCorp_1F_Text_RocksMetalDisplay
+< Samples of rocks and metal are\n
+< displayed in the glass case.\p
+< There's a panel with some writing\n
+< on it…\p
+< “DEVON CORPORATION got its start as\n
+< a producer of stones from quarries.\p
+< “The company also produced iron from\n
+< filings in the sand.\p
+< “From that humble start as a producer\n
+< of raw materials, DEVON developed.\p
+< “DEVON is now a manufacturer of a wide\n
+< range of industrial products.”
+> Amostras de pedras e metais estão\n
+> expostas na vitrine.\p
+> Há uma placa com algo escrito…\p
+> “A DEVON CORPORATION começou como\n
+> produtora de pedras de pedreiras.\p
+> “A empresa também produzia ferro a\n
+> partir de limalha da areia.\p
+> “Desse começo humilde como produtora\n
+> de matéria-prima, a DEVON cresceu.\p
+> “Hoje, a DEVON fabrica uma grande\n
+> variedade de produtos industriais.”
+
+@ RustboroCity_DevonCorp_1F_Text_ProductDisplay
+< Prototypes and test products fill\n
+< the glass display case.\p
+< There's a panel with a description…\p
+< “In addition to industrial products,\n
+< DEVON now markets sundries and\l
+< pharmaceuticals for better lifestyles.\p
+< “Recently, DEVON has begun marketing\n
+< tools for POKéMON TRAINERS, including\l
+< POKé BALLS and POKéNAV systems.”
+> Protótipos e produtos em teste enchem\n
+> a vitrine.\p
+> Há uma placa com uma descrição…\p
+> “Além de produtos industriais, hoje a\n
+> DEVON vende artigos variados e\l
+> remédios para uma vida melhor.\p
+> “Há pouco tempo, a DEVON passou a\n
+> vender ferramentas para TREINADORES\l
+> POKéMON, como POKé BOLAS e o POKéNAV.”
+
+# --- DEVON CORPORATION, 2F --------------------------------------------------
+@ RustboroCity_DevonCorp_2F_Text_DeviceForTalkingToPokemon
+< We're developing a device for talking\n
+< with POKéMON.\p
+< But we haven't had much success…
+> Estamos criando um aparelho para\n
+> conversar com POKéMON.\p
+> Mas ainda não tivemos muito sucesso…
+
+@ RustboroCity_DevonCorp_2F_Text_DevelopingNewBalls
+< I'm developing new kinds of\n
+< POKé BALLS…\p
+< But I haven't made much headway…
+> Estou desenvolvendo novos tipos de\n
+> POKé BOLA…\p
+> Mas não avancei muito…
+
+@ RustboroCity_DevonCorp_2F_Text_WeFinallyMadeNewBalls
+< We finally made new kinds of\n
+< POKé BALLS!\p
+< The REPEAT BALL makes it easier to\n
+< catch POKéMON you've caught before.\p
+< The TIMER BALL gets better at catching\n
+< POKéMON the longer a battle runs.\p
+< Both are proudly developed by\n
+< the DEVON CORPORATION.\p
+< Please give them a try!
+> Finalmente criamos novos tipos de\n
+> POKé BOLA!\p
+> A BOLA REPRISE facilita a captura de\n
+> POKéMON que você já capturou antes.\p
+> A BOLA TEMPO captura melhor os\n
+> POKéMON quanto mais a batalha dura.\p
+> As duas foram desenvolvidas com\n
+> orgulho pela DEVON CORPORATION.\p
+> Experimente as duas!
+
+@ RustboroCity_DevonCorp_2F_Text_IMadePokenav
+< I made the POKéNAV!\p
+< As an engineer, I feel blessed to have\n
+< made something so great!
+> Fui eu que fiz o POKéNAV!\p
+> Como engenheiro, eu me sinto abençoado\n
+> por ter criado algo tão incrível!
+
+@ RustboroCity_DevonCorp_2F_Text_WowThatsAPokenav
+< Oh, wow!\n
+< That's a POKéNAV!\p
+< It came about as a result of our\n
+< PRESIDENT's desire to learn about\l
+< the feelings of POKéMON.\p
+< Would you like me to describe its\n
+< features in detail?\p
+< No, no. I think you'll find out just by\n
+< trying the POKéNAV out.
+> Ah, uau!\n
+> Isso é um POKéNAV!\p
+> Ele nasceu do desejo do nosso\n
+> PRESIDENTE de entender os sentimentos\l
+> dos POKéMON.\p
+> Quer que eu descreva as funções\n
+> dele em detalhes?\p
+> Não, não. Acho que você vai descobrir\n
+> tudo só de experimentar o POKéNAV.
+
+@ RustboroCity_DevonCorp_2F_Text_DeviceToVisualizePokemonDreams
+< I'm trying to develop a device that\n
+< visually reproduces the dreams of\l
+< POKéMON…\p
+< But it's not going well.
+> Estou tentando criar um aparelho que\n
+> mostra em imagens os sonhos dos\l
+> POKéMON…\p
+> Mas não está indo nada bem.
+
+@ RustboroCity_DevonCorp_2F_Text_DevelopDeviceToResurrectFossils
+< I've been trying to develop a device\n
+< that resurrects POKéMON from fossils…\p
+< And, it's working!
+> Estou tentando criar um aparelho que\n
+> traz POKéMON de volta à vida a partir\l
+> de fósseis…\p
+> E está funcionando!
+
+@ RustboroCity_DevonCorp_2F_Text_WantToBringFossilBackToLife
+< Wait! That thing you have there…\n
+< Is that a POKéMON fossil?\p
+< Would you like to bring that POKéMON\n
+< back to life?\p
+< I can with my newly developed\n
+< FOSSIL REGENERATOR.
+> Espere! Isso que você tem aí…\n
+> É um fóssil de POKéMON?\p
+> Quer trazer esse POKéMON de volta\n
+> à vida?\p
+> Eu consigo, com o meu recém-criado\n
+> REGENERADOR DE FÓSSEIS.
+
+@ RustboroCity_DevonCorp_2F_Text_OhIsThatSo
+< Oh, is that so?\p
+< DEVON's technological expertise\n
+< is outstanding, I tell you.
+> Ah, é mesmo?\p
+> O conhecimento tecnológico da DEVON\n
+> é excepcional, isso eu garanto.
+
+@ RustboroCity_DevonCorp_2F_Text_TwoFossilsPickOne
+< Oh, now that's a surprise!\n
+< You have not one, but two, fossils?\p
+< Unfortunately, my machine can only\n
+< regenerate one POKéMON at a time.\p
+< Would you like to pick one of your\n
+< fossils for regeneration?
+> Ora, que surpresa!\n
+> Você tem não um, mas dois fósseis?\p
+> Infelizmente, a minha máquina só\n
+> regenera um POKéMON de cada vez.\p
+> Quer escolher um dos seus fósseis\n
+> para a regeneração?
+
+@ RustboroCity_DevonCorp_2F_Text_HandedFossilToResearcher
+< Excellent!\n
+< Let's do this right away.\p
+< {PLAYER} handed the {STR_VAR_1} to\n
+< the DEVON RESEARCHER.
+> Excelente!\n
+> Vamos fazer isso agora mesmo.\p
+> {PLAYER} entregou o item {STR_VAR_1}\n
+> ao PESQUISADOR da DEVON.
+
+@ RustboroCity_DevonCorp_2F_Text_FossilRegeneratorTakesTime
+< The FOSSIL REGENERATOR, which I made,\n
+< is incredible.\p
+< But it has one drawback--it takes\n
+< a long time to work.\p
+< So, uh… How about you go for a stroll\n
+< and look around for a while?
+> O REGENERADOR DE FÓSSEIS, que eu\n
+> criei, é incrível.\p
+> Mas ele tem um defeito: leva muito\n
+> tempo para funcionar.\p
+> Então, hã… Que tal você dar uma volta\n
+> e passear um pouco por aí?
+
+@ RustboroCity_DevonCorp_2F_Text_FossilizedMonBroughtBackToLife
+< Thanks for waiting!\p
+< Your fossilized POKéMON has been\n
+< brought back to life!\p
+< The fossil was an ancient POKéMON.\n
+< {STR_VAR_2}, it was!
+> Obrigado por esperar!\p
+> O seu POKéMON fossilizado voltou\n
+> à vida!\p
+> O fóssil era de um POKéMON antigo.\n
+> Era um {STR_VAR_2}!
+
+@ RustboroCity_DevonCorp_2F_Text_ReceivedMonFromResearcher
+< {PLAYER} received {STR_VAR_2} from\n
+< the DEVON RESEARCHER.
+> {PLAYER} recebeu {STR_VAR_2} do\n
+> PESQUISADOR da DEVON.
+
+@ RustboroCity_DevonCorp_2F_Text_TooManyPokemon
+< Uh-oh, you've got too many POKéMON.\n
+< You have no room for this one.
+> Ih, você tem POKéMON demais.\n
+> Não há espaço para este aqui.
+
+@ RustboroCity_DevonCorp_2F_Text_DevelopNewPokenavFeature
+< I'm trying to develop a new feature\n
+< for the POKéNAV…\p
+< But it's not going well.
+> Estou tentando desenvolver uma nova\n
+> função para o POKéNAV…\p
+> Mas não está indo nada bem.
+
+@ RustboroCity_DevonCorp_2F_Text_WhatToWorkOnNext
+< Well, now what shall I work on\n
+< developing next?\p
+< Our company allows us to make our\n
+< inspirations into reality.\p
+< One couldn't ask for a better\n
+< environment as an engineer.
+> Bem, e agora, o que será que eu vou\n
+> desenvolver?\p
+> A nossa empresa permite que a gente\n
+> transforme as nossas ideias em\l
+> realidade.\p
+> Um engenheiro não poderia pedir um\n
+> ambiente melhor.
+
+# --- DEVON CORPORATION, 3F --------------------------------------------------
+@ RustboroCity_DevonCorp_3F_Text_MrStoneIHaveFavor
+< I'm MR. STONE, the PRESIDENT of\n
+< the DEVON CORPORATION.\p
+< I'd just got word about you!\p
+< You saved our staff not just once,\n
+< but twice!\p
+< I have a favor to ask of an amazing\n
+< person like you.\p
+< I understand that you're delivering\n
+< a package to SLATEPORT's SHIPYARD.\p
+< Well, on the way, could you stop off in\n
+< DEWFORD TOWN?\p
+< I was hoping that you'd deliver a\n
+< LETTER to STEVEN in DEWFORD.
+> Eu sou o SR. STONE, PRESIDENTE da\n
+> DEVON CORPORATION.\p
+> Acabei de saber de você!\p
+> Você salvou o nosso funcionário não\n
+> uma, mas duas vezes!\p
+> Tenho um favor a pedir a uma pessoa\n
+> tão incrível como você.\p
+> Soube que você vai entregar um pacote\n
+> no ESTALEIRO de SLATEPORT.\p
+> Bem, no caminho, poderia passar\n
+> na VILA DEWFORD?\p
+> Eu esperava que você entregasse\n
+> um ENVELOPE a STEVEN em DEWFORD.
+
+@ RustboroCity_DevonCorp_3F_Text_MrStoneWantYouToHaveThis
+< MR. STONE: Now, you should know that\n
+< I am a great PRESIDENT.\p
+< So, I'd never be so cheap as to ask\n
+< a favor for nothing in return.\p
+< That's why I want you to have this!
+> SR. STONE: Saiba que eu sou um grande\n
+> PRESIDENTE.\p
+> Eu jamais seria tão sovina a ponto de\n
+> pedir um favor sem dar nada em troca.\p
+> Por isso, quero que fique com isto!
+
+@ RustboroCity_DevonCorp_3F_Text_ReceivedPokenav
+< {PLAYER} received a POKéNAV.
+> {PLAYER} recebeu um POKéNAV.
+
+@ RustboroCity_DevonCorp_3F_Text_MrStoneExplainPokenavRestUp
+< MR. STONE: That device…\p
+< It's a POKéMON NAVIGATOR, or POKéNAV\n
+< for short.\p
+< It's an indispensable tool for any\n
+< TRAINER on an adventure.\p
+< It has a map of the HOENN region.\p
+< You can check the locations of\n
+< DEWFORD and SLATEPORT easily!\p
+< By the way, I've heard that sinister\n
+< criminals--MAGMA and AQUA, I believe--\l
+< have been making trouble far and wide.\p
+< I think it would be best if you rested\n
+< up before you go on your way.
+> SR. STONE: Esse aparelho…\p
+> É um NAVEGADOR POKéMON, ou POKéNAV,\n
+> para abreviar.\p
+> É uma ferramenta indispensável para\n
+> qualquer TREINADOR em uma aventura.\p
+> Ele tem um mapa da região de HOENN.\p
+> Você pode ver onde ficam DEWFORD e\n
+> SLATEPORT com facilidade!\p
+> Aliás, ouvi dizer que uns criminosos\n
+> perigosos, MAGMA e AQUA, se não me\l
+> engano, andam causando problemas\l
+> por toda parte.\p
+> Acho melhor você descansar um pouco\n
+> antes de seguir viagem.
+
+@ RustboroCity_DevonCorp_3F_Text_MrStoneGoWithCautionAndCare
+< MR. STONE: Well, then, {PLAYER}{KUN},\n
+< go with caution and care!
+> SR. STONE: Bem, então, {PLAYER}{KUN},\n
+> vá com cautela e cuidado!
+
+@ RustboroCity_DevonCorp_3F_Text_CountingOnYou
+< MR. STONE: I'm counting on you!
+> SR. STONE: Conto com você!
+
+@ RustboroCity_DevonCorp_3F_Text_ThankYouForDeliveringLetter
+< MR. STONE: You delivered my LETTER?\n
+< Thank you kindly!\p
+< This is my way of thanking you.\n
+< It should help you, a TRAINER.
+> SR. STONE: Você entregou o meu\n
+> ENVELOPE? Muito obrigado!\p
+> Esta é a minha forma de agradecer.\n
+> Deve ajudar você, que é TREINADOR.
+
+@ RustboroCity_DevonCorp_3F_Text_ExplainExpShare
+< MR. STONE: A POKéMON holding that\n
+< EXP. SHARE will be given some of the\l
+< EXP Points from battle.\p
+< It will get EXP Points even if it didn't\n
+< actually battle.\p
+< I would say EXP. SHARE is quite useful\n
+< for raising weak POKéMON.
+> SR. STONE: Um POKéMON que segura esse\n
+> COMPART. EXP. recebe parte dos\l
+> Pontos de EXP. das batalhas.\p
+> Ele recebe Pontos de EXP. mesmo que\n
+> não tenha lutado de verdade.\p
+> Eu diria que o COMPART. EXP. é muito\n
+> útil para treinar POKéMON fracos.
+
+@ RustboroCity_DevonCorp_3F_Text_NotFamiliarWithTrends
+< MR. STONE: Since my youth, I've immersed\n
+< myself in work.\p
+< Consequently, I'm not familiar with\n
+< trends and that sort of thing.\p
+< But do young people all want to be\n
+< TRAINERS in the POKéMON LEAGUE?
+> SR. STONE: Desde jovem, eu me dediquei\n
+> de corpo e alma ao trabalho.\p
+> Por isso, não entendo de modas e\n
+> coisas do tipo.\p
+> Mas será que todos os jovens querem\n
+> ser TREINADORES da LIGA POKéMON?
+
+@ RustboroCity_DevonCorp_3F_Text_ThisIs3rdFloorWaitHere
+< This is the DEVON CORPORATION's\n
+< third floor.\p
+< Our PRESIDENT's OFFICE is on\n
+< this floor.\p
+< Anyway, I can't tell you how much I'm\n
+< grateful for what you've done.\p
+< Um… By the way, that parcel\n
+< you got back for us…\p
+< Could I get you to deliver that to\n
+< the SHIPYARD in SLATEPORT?\p
+< It would be awful if those robbers\n
+< tried to take it again.\p
+< Uh… Hehehe, so, uh, could I count\n
+< on you to do that for me?\p
+< Oh, that's right.\n
+< Could you wait here a second?
+> Este é o terceiro andar da\n
+> DEVON CORPORATION.\p
+> O ESCRITÓRIO do nosso PRESIDENTE fica\n
+> neste andar.\p
+> Enfim, não tenho palavras para dizer\n
+> o quanto sou grato pelo que você fez.\p
+> Hum… Aliás, aquele pacote que você\n
+> recuperou para nós…\p
+> Será que você poderia entregá-lo no\n
+> ESTALEIRO de SLATEPORT?\p
+> Seria terrível se aqueles ladrões\n
+> tentassem roubá-lo de novo.\p
+> Hã… Hehehe, então, hã, posso contar\n
+> com você para fazer isso por mim?\p
+> Ah, é verdade.\n
+> Pode esperar aqui um segundo?
+
+@ RustboroCity_DevonCorp_3F_Text_WordWithPresidentComeWithMe
+< Our PRESIDENT would like to have\n
+< a word with you.\p
+< Please come with me.
+> O nosso PRESIDENTE gostaria de\n
+> falar com você.\p
+> Venha comigo, por favor.
+
+@ RustboroCity_DevonCorp_3F_Text_PleaseGoAhead
+< Please, go ahead.
+> Por favor, pode entrar.
+
+@ RustboroCity_DevonCorp_3F_Text_VisitCaptSternShipyard
+< If you visit the SHIPYARD in SLATEPORT,\n
+< you should go see CAPT. STERN.
+> Se for ao ESTALEIRO de SLATEPORT,\n
+> procure o CAP. STERN.
+
+@ RustboroCity_DevonCorp_3F_Text_RepeatAndTimerHugelyPopular
+< DEVON's new products, the REPEAT BALL\n
+< and TIMER BALL, have become hugely\l
+< popular among TRAINERS.
+> Os novos produtos da DEVON, a\n
+> BOLA REPRISE e a BOLA TEMPO, fazem\l
+> o maior sucesso entre os TREINADORES.
+
+@ RustboroCity_DevonCorp_3F_Text_RareRocksDisplay
+< It's a collection of rare rocks and\n
+< stones assembled by the PRESIDENT.
+> É uma coleção de rochas e pedras\n
+> raras reunida pelo PRESIDENTE.
+
+# --- The flats ---------------------------------------------------------------
+@ RustboroCity_Flat1_1F_Text_EveryPokemonHasAbility
+< Every POKéMON has a special ability\n
+< that it can use.
+> Todo POKéMON tem uma habilidade\n
+> especial que pode usar.
+
+@ RustboroCity_Flat1_1F_Text_PokemonStrange
+< POKéMON are such strange creatures.
+> Os POKéMON são criaturas tão curiosas.
+
+@ RustboroCity_Flat1_2F_Text_ComingUpWithMealsIsHard
+< Oh, it's so hard every day…\p
+< What's hard?\n
+< You need to ask?\p
+< It's trying to figure out what to\n
+< make for meals every day.\p
+< It really isn't easy coming up with\n
+< meals every day.
+> Ai, como é difícil todo dia…\p
+> O que é difícil?\n
+> Ainda pergunta?\p
+> É decidir o que fazer para comer\n
+> todo santo dia.\p
+> Não é nada fácil inventar as\n
+> refeições de cada dia.
+
+@ RustboroCity_Flat1_2F_Text_HelloDoYouKnowFunnyPhrase
+< Oh, hello!\n
+< Welcome to the PEPPER household.\p
+< I have a question for you.\n
+< Have you ever baby-sat?\p
+< You see, I'm a new father, so raising\n
+< a child is all new to me.\p
+< And I have a problem. My daughter\n
+< WALDA doesn't laugh enough.\p
+< I think she'd laugh for me if I told\n
+< her something funny.\p
+< Do you know of a funny word or\n
+< phrase you can tell me?
+> Ah, olá!\n
+> Boas-vindas à casa da família PEPPER.\p
+> Tenho uma pergunta para você.\n
+> Já cuidou de um bebê?\p
+> Sabe, eu sou pai de primeira viagem,\n
+> então criar uma filha é novidade.\p
+> E tenho um problema. A minha filha,\n
+> WALDA, não ri muito.\p
+> Acho que ela riria se eu dissesse\n
+> algo engraçado.\p
+> Você conhece alguma palavra ou frase\n
+> engraçada para me ensinar?
+
+@ RustboroCity_Flat1_2F_Text_BeenSayingXDoYouKnowBetterPhrase
+< I've been saying “{STR_VAR_1}”\n
+< to amuse her lately.\p
+< Do you know of a better word or\n
+< a phrase that might work?
+> Ultimamente, tenho dito “{STR_VAR_1}”\n
+> para diverti-la.\p
+> Você conhece alguma palavra ou frase\n
+> melhor, que possa funcionar?
+
+@ RustboroCity_Flat1_2F_Text_WonderfulLetsHearSuggestion
+< Oh, that's wonderful.\n
+< So, let's hear it, your suggestion.
+> Ah, que maravilha.\n
+> Então, vamos ouvir a sua sugestão.
+
+@ RustboroCity_Flat1_2F_Text_OhIsThatRight
+< Oh, is that right?\p
+< Well, if you come up with a good\n
+< suggestion, I'm all ears.
+> Ah, é mesmo?\p
+> Bem, se você tiver uma boa sugestão,\n
+> sou todo ouvidos.
+
+@ RustboroCity_Flat1_2F_Text_LetsGiveItATry2
+< Ah, I see.\n
+< Well, let's give it a try, shall we?
+> Ah, entendi.\n
+> Bem, vamos experimentar, que tal?
+
+@ RustboroCity_Flat1_2F_Text_OhShesLaughing
+< {STR_VAR_1}.\n
+< {STR_VAR_1}.\p
+< Oh, yes! She's laughing!\n
+< Oh, I am as delighted as she!
+> {STR_VAR_1}.\n
+> {STR_VAR_1}.\p
+> Ah, sim! Ela está rindo!\n
+> Ah, estou tão feliz quanto ela!
+
+@ RustboroCity_Flat1_2F_Text_LetsGiveItATry
+< Ah, I see.\n
+< Well, let's give it a try, shall we?
+> Ah, entendi.\n
+> Bem, vamos experimentar, que tal?
+
+@ RustboroCity_Flat1_2F_Text_ShesNotSmilingAtAll
+< {STR_VAR_1}.\n
+< {STR_VAR_1}.\p
+< Hmmm… She's not smiling at all.\n
+< Maybe WALDA is one serious child…
+> {STR_VAR_1}.\n
+> {STR_VAR_1}.\p
+> Hum… Ela não sorriu nem um pouco.\n
+> Vai ver a WALDA é uma criança séria…
+
+@ RustboroCity_Flat1_2F_Text_ThinkOfMyOwnPhrase
+< Oh, so you don't know any good words.\n
+< I'd better think for myself, then.\p
+< Hmm…\n
+< How about “{STR_VAR_1}”?\l
+< Let's see if that will work.
+> Ah, então você não conhece nenhuma\n
+> palavra boa. Eu mesmo penso, então.\p
+> Hum…\n
+> Que tal “{STR_VAR_1}”?\l
+> Vamos ver se funciona.
+
+@ RustboroCity_Flat1_2F_Text_ShesNotSmilingAtAll2
+< {STR_VAR_1}.\n
+< {STR_VAR_1}.\p
+< Hmmm… She's not smiling at all.\n
+< Maybe WALDA is one serious child…
+> {STR_VAR_1}.\n
+> {STR_VAR_1}.\p
+> Hum… Ela não sorriu nem um pouco.\n
+> Vai ver a WALDA é uma criança séria…
+
+@ RustboroCity_Flat1_2F_Text_OhYouDontKnowAny
+< Oh, so you don't know any good words.\n
+< I guess I'll try to amuse her with\l
+< the saying I used before.\p
+< Anyways, if you have a good suggestion,\n
+< don't hesitate in telling me, okay?
+> Ah, então você não conhece nenhuma\n
+> palavra boa. Acho que vou tentar\l
+> diverti-la com o que eu dizia antes.\p
+> De qualquer forma, se tiver uma boa\n
+> sugestão, é só me dizer, está bem?
+
+@ RustboroCity_Flat1_2F_Text_ThankYouIllGiveYouWallpaper
+< Thank you!\p
+< Thanks to you, my darling WALDA\n
+< laughed for me!\p
+< Actually, I may not look all that\n
+< special, but I'm one of DEVON\l
+< CORPORATION's top researchers.\p
+< So, how about I do something in return\n
+< for you?\p
+< I know, I'll add some new wallpaper\n
+< patterns for the BOXES in the PC\l
+< POKéMON Storage System.\p
+< In the wallpaper pattern menu,\n
+< select “FRIENDS.”\p
+< That will give you access to the new\n
+< wallpaper patterns.
+> Obrigado!\p
+> Graças a você, a minha querida WALDA\n
+> riu para mim!\p
+> Na verdade, posso não parecer grande\n
+> coisa, mas sou um dos melhores\l
+> pesquisadores da DEVON CORPORATION.\p
+> Então, que tal eu retribuir\n
+> o favor?\p
+> Já sei, vou acrescentar novos papéis\n
+> de parede para as CAIXAS do Sistema\l
+> de Armazenamento POKéMON do PC.\p
+> No menu de papéis de parede,\n
+> selecione “AMIGOS”.\p
+> Assim você terá acesso aos novos\n
+> papéis de parede.
+
+@ RustboroCity_Flat1_2F_Text_ItsAPokemonPlushDoll
+< It's a POKéMON plush DOLL!
+> É um BONECO de pelúcia de POKéMON!
+
+@ RustboroCity_Flat2_1F_Text_DevonWorkersLiveHere
+< DEVON CORPORATION's workers live in\n
+< this building.
+> Os funcionários da DEVON CORPORATION\n
+> moram neste prédio.
+
+@ RustboroCity_Flat2_1F_Text_Skitty
+< SKITTY: Gyaaaah!
+> SKITTY: Gyaaaah!
+
+@ RustboroCity_Flat2_2F_Text_DevonWasTinyInOldDays
+< Way back in the old days, DEVON was just\n
+< a teeny, tiny company.
+> Antigamente, lá nos velhos tempos,\n
+> a DEVON era uma empresa pequenininha.
+
+@ RustboroCity_Flat2_2F_Text_MyDaddyMadeThisYouCanHaveIt
+< My daddy's working at the CORPORATION.\p
+< My daddy made this!\n
+< But I can't use it, so you can have it.
+> O meu papai trabalha na DEVON.\p
+> Foi o meu papai que fez isto!\n
+> Mas eu não sei usar, então é seu.
+
+@ RustboroCity_Flat2_2F_Text_GoingToWorkAtDevonToo
+< My daddy's working at the CORPORATION.\p
+< When I grow up, I'm going to work for\n
+< DEVON, too.
+> O meu papai trabalha na DEVON.\p
+> Quando eu crescer, também vou\n
+> trabalhar na DEVON.
+
+@ RustboroCity_Flat2_3F_Text_PresidentCollectsRareStones
+< DEVON's PRESIDENT likes to collect\n
+< rare stones.
+> O PRESIDENTE da DEVON gosta de\n
+> colecionar pedras raras.
+
+@ RustboroCity_Flat2_3F_Text_PresidentsSonAlsoCollectsRareStones
+< I think the PRESIDENT's son also\n
+< collects rare stones.
+> Acho que o filho do PRESIDENTE também\n
+> coleciona pedras raras.
+
+# --- RUSTBORO GYM -----------------------------------------------------------
+@ RustboroCity_Gym_Text_GymGuideAdvice
+< Yo, how's it going?\p
+< Listen, my friend!\n
+< Would you like to become the CHAMPION?\p
+< I'm no TRAINER, not me, but I can\n
+< sure give you winning advice.\p
+< That's settled, then! We'll aim for the\n
+< POKéMON CHAMPIONSHIP together!\p
+< It's your job as a TRAINER to collect\n
+< GYM BADGES, am I right?\p
+< But GYM LEADERS aren't pushovers!\p
+< And that's where I come in!\n
+< I'm here to provide expert advice!\p
+< ROXANNE, the GYM LEADER, is a user\n
+< of ROCK-type POKéMON.\p
+< The ROCK type is very durable, but\n
+< it can't stand WATER-type and\l
+< GRASS-type moves.\p
+< Come see me afterwards, if you beat\n
+< the GYM LEADER.\p
+< Well, go for it!
+> E aí, tudo certo?\p
+> Escute só!\n
+> Quer conquistar o título de CAMPEÃO?\p
+> Eu não sou TREINADOR, de jeito nenhum,\n
+> mas sei dar dicas para vencer.\p
+> Então está combinado! Vamos rumo ao\n
+> CAMPEONATO POKéMON juntos!\p
+> O seu trabalho como TREINADOR é\n
+> juntar INSÍGNIAS de GINÁSIO, certo?\p
+> Mas os LÍDERES DE GINÁSIO não são\n
+> moleza!\p
+> E é aí que eu entro!\n
+> Estou aqui para dar dicas de mestre!\p
+> ROXANNE, a LÍDER DE GINÁSIO, usa\n
+> POKéMON do tipo PEDRA.\p
+> O tipo PEDRA é muito resistente, mas\n
+> não aguenta golpes dos tipos ÁGUA\l
+> e PLANTA.\p
+> Venha me ver depois, se vencer\n
+> a LÍDER DE GINÁSIO.\p
+> Bem, vá com tudo!
+
+@ RustboroCity_Gym_Text_GymGuidePostVictory
+< Whoa! What a breathtaking victory!\n
+< My cheering must've worked!\p
+< Great!\n
+< Check your TRAINER CARD.\p
+< The STONE BADGE you got should be\n
+< properly recorded on it.\p
+< In other words…\p
+< You've climbed the first step on\n
+< the stairs to the CHAMPIONSHIP!\p
+< That's got to feel awesome!
+> Uau! Que vitória de tirar o fôlego!\n
+> A minha torcida deve ter funcionado!\p
+> Ótimo!\n
+> Confira o seu CARTÃO DE TREINADOR.\p
+> A INSÍGNIA PEDRA que você ganhou\n
+> deve estar registrada nele.\p
+> Em outras palavras…\p
+> Você subiu o primeiro degrau da\n
+> escada rumo ao CAMPEONATO!\p
+> Isso deve dar uma sensação incrível!
+
+@ RustboroCity_Gym_Text_JoshIntro
+< Don't take us GYM TRAINERS lightly!\n
+< I'll show you why we're better!
+> Não subestime os TREINADORES do\n
+> GINÁSIO! Somos melhores, vou provar!
+
+@ RustboroCity_Gym_Text_JoshDefeat
+< You were too good for me…
+> Você foi demais para mim…
+
+@ RustboroCity_Gym_Text_JoshPostBattle
+< You haven't seen anything of the ROCK\n
+< type's terrifying power!
+> Você ainda não viu nada do poder\n
+> terrível do tipo PEDRA!
+
+@ RustboroCity_Gym_Text_TommyIntro
+< If you can't beat me, you won't stand\n
+< a chance against ROXANNE!
+> Se não conseguir me vencer, não terá\n
+> a menor chance contra a ROXANNE!
+
+@ RustboroCity_Gym_Text_TommyDefeat
+< Wow! You've got some potential!
+> Uau! Você tem potencial!
+
+@ RustboroCity_Gym_Text_TommyPostBattle
+< ROXANNE is stronger than me by\n
+< several times.\p
+< You'd better be on your guard!
+> A ROXANNE é várias vezes mais forte\n
+> do que eu.\p
+> É melhor ficar de guarda!
+
+@ RustboroCity_Gym_Text_MarcIntro
+< We might be in the middle of town,\n
+< but so what?\p
+< My ROCK POKéMON need room to\n
+< rampage!
+> Podemos estar no meio da cidade,\n
+> mas e daí?\p
+> Os meus POKéMON de PEDRA precisam de\n
+> espaço para causar!
+
+@ RustboroCity_Gym_Text_MarcDefeat
+< Oh, man oh man!\n
+< Our challenger is one feisty customer!
+> Puxa vida, puxa vida!\n
+> Quem nos desafia é osso duro de roer!
+
+@ RustboroCity_Gym_Text_MarcPostBattle
+< I have to hand it to our LEADER.\p
+< It took smarts and sense for her to\n
+< pick the ROCK type at her young age.
+> Tenho que dar o braço a torcer\n
+> para a nossa LÍDER.\p
+> Foi preciso inteligência e bom senso\n
+> para escolher o tipo PEDRA tão jovem.
+
+@ RustboroCity_Gym_Text_RoxanneIntro
+< Hello, I am ROXANNE, the RUSTBORO\n
+< POKéMON GYM LEADER.\p
+< I became a GYM LEADER so that I might\n
+< apply what I learned at the POKéMON\l
+< TRAINER'S SCHOOL in battle.\p
+< Would you kindly demonstrate how you\n
+< battle, and with which POKéMON?
+> Olá, eu sou ROXANNE, a LÍDER DO\n
+> GINÁSIO POKéMON de RUSTBORO.\p
+> Tornei-me LÍDER DE GINÁSIO para pôr\n
+> em prática nas batalhas o que aprendi\l
+> na ESCOLA DE TREINADORES POKéMON.\p
+> Poderia, por gentileza, demonstrar\n
+> como batalha, e com quais POKéMON?
+
+@ RustboroCity_Gym_Text_RoxanneDefeat
+< So…\n
+< I lost…\p
+< It seems that I still have much more\n
+< to learn…\p
+< I understand.\p
+< The POKéMON LEAGUE's rules state\n
+< that TRAINERS are to be given this\l
+< if they defeat a GYM LEADER.\p
+< Please accept the official POKéMON\n
+< LEAGUE STONE BADGE.
+> Então…\n
+> Eu perdi…\p
+> Parece que ainda tenho muito\n
+> a aprender…\p
+> Compreendo.\p
+> As regras da LIGA POKéMON dizem que\n
+> os TREINADORES devem receber isto\l
+> se derrotarem um LÍDER DE GINÁSIO.\p
+> Por favor, aceite a INSÍGNIA PEDRA\n
+> oficial da LIGA POKéMON.
+
+@ RustboroCity_Gym_Text_ReceivedStoneBadge
+< {PLAYER} received the STONE BADGE\n
+< from ROXANNE.
+> {PLAYER} recebeu a INSÍGNIA PEDRA\n
+> de ROXANNE.
+
+@ RustboroCity_Gym_Text_StoneBadgeInfoTakeThis
+< The STONE BADGE heightens the ATTACK\n
+< power of your POKéMON.\p
+< It also enables them to use the HM move\n
+< CUT outside of battle.\p
+< Please take this with you, too.
+> A INSÍGNIA PEDRA aumenta o ATAQUE\n
+> dos seus POKéMON.\p
+> Ela também permite que eles usem o\n
+> golpe de MO CORTAR fora da batalha.\p
+> Por favor, leve isto também.
+
+@ RustboroCity_Gym_Text_ExplainRockTomb
+< That TECHNICAL MACHINE, TM39,\n
+< contains ROCK TOMB.\p
+< It not only inflicts damage by dropping\n
+< rocks, it also lowers SPEED.\p
+< If you use a TM, it instantly teaches\n
+< the move to a POKéMON.\p
+< Remember, a TM can be used only once,\n
+< so think before you use it.
+> Essa MÁQUINA TÉCNICA, a MT39,\n
+> contém TUMBA ROCHAS.\p
+> O golpe causa dano derrubando pedras\n
+> e também reduz a VELOCIDADE.\p
+> Ao usar uma MT, ela ensina o golpe\n
+> na hora a um POKéMON.\p
+> Lembre-se: uma MT só pode ser usada\n
+> uma vez, então pense antes de usar.
+
+@ RustboroCity_Gym_Text_RoxannePostBattle
+< Since you are so strong, you should\n
+< challenge other GYM LEADERS.\p
+< By battling many TRAINERS, you should\n
+< learn many things.
+> Já que você é tão forte, deveria\n
+> desafiar outros LÍDERES DE GINÁSIO.\p
+> Batalhando com muitos TREINADORES,\n
+> você deve aprender muitas coisas.
+
+@ RustboroCity_Gym_Text_GymStatue
+< RUSTBORO CITY POKéMON GYM
+> GINÁSIO POKéMON DA CIDADE RUSTBORO
+
+@ RustboroCity_Gym_Text_GymStatueCertified
+< RUSTBORO CITY POKéMON GYM\p
+< ROXANNE'S CERTIFIED TRAINERS:\n
+< {PLAYER}
+> GINÁSIO POKéMON DA CIDADE RUSTBORO\p
+> TREINADORES APROVADOS POR ROXANNE:\n
+> {PLAYER}
+
+@ RustboroCity_Gym_Text_RoxanneRegisterCall
+< … … … … … …\n
+< … … … … … Beep!\p
+< ROXANNE: Oh, hello, {PLAYER}?\n
+< This is ROXANNE of RUSTBORO CITY.\p
+< I heard from BRAWLY that you're\n
+< moving up through the ranks of\l
+< TRAINERS at an incredible clip.\p
+< Well, I'd rather not think that\n
+< I can't beat you.\p
+< I promise, I will shape up my GYM\n
+< so that you may challenge us again.\p
+< I hope you'll be looking forward to\n
+< that occasion as much as me!\p
+< … … … … … …\n
+< … … … … … Click!
+> … … … … … …\n
+> … … … … … Bipe!\p
+> ROXANNE: Ah, alô, {PLAYER}?\n
+> Aqui é ROXANNE, da CIDADE RUSTBORO.\p
+> Soube por BRAWLY que você está subindo\n
+> entre os TREINADORES num ritmo\l
+> incrível.\p
+> Bem, prefiro não pensar que não\n
+> consigo vencer você.\p
+> Prometo que vou fortalecer o meu\n
+> GINÁSIO para que você possa nos\l
+> desafiar de novo.\p
+> Espero que você aguarde esse momento\n
+> tanto quanto eu!\p
+> … … … … … …\n
+> … … … … … Clique!
+
+@ RustboroCity_Gym_Text_RegisteredRoxanne
+< Registered GYM LEADER ROXANNE\n
+< in the POKéNAV.
+> LÍDER DE GINÁSIO ROXANNE registrada\n
+> no POKéNAV.
+
+@ RustboroCity_Gym_Text_RoxannePreRematch
+< ROXANNE: I'm so glad to see you again.\n
+< I'm ROXANNE, the GYM LEADER here.\p
+< I'm sure we've both experienced many\n
+< battles since we last met.\p
+< I would like to see how much better\n
+< we've become. Let us battle!
+> ROXANNE: Que alegria ver você de novo.\n
+> Eu sou ROXANNE, a LÍDER deste GINÁSIO.\p
+> Com certeza, desde que nos vimos pela\n
+> última vez, nós travamos muitas\l
+> batalhas.\p
+> Quero ver o quanto melhoramos.\n
+> Vamos batalhar!
+
+@ RustboroCity_Gym_Text_RoxanneRematchDefeat
+< Grr…\n
+< Again, I have lost…
+> Grr…\n
+> Perdi outra vez…
+
+@ RustboroCity_Gym_Text_RoxannePostRematch
+< ROXANNE: I still have much to learn\n
+< when it comes to battling POKéMON.\p
+< That awareness makes me love battling\n
+< all that much more!
+> ROXANNE: Ainda tenho muito a aprender\n
+> sobre batalhas POKéMON.\p
+> Saber disso me faz amar as batalhas\n
+> ainda mais!
+
+@ RustboroCity_Gym_Text_RoxanneRematchNeedTwoMons
+< ROXANNE: I'm so glad to see you again.\n
+< I'm ROXANNE, the GYM LEADER here.\p
+< I'm sure we've both experienced many\n
+< battles since we last met.\p
+< I would like to see how much better\n
+< we've become…\p
+< Oh, no…\n
+< You only have one POKéMON with you?\p
+< Please return with at least one more\n
+< POKéMON.
+> ROXANNE: Que alegria ver você de novo.\n
+> Eu sou ROXANNE, a LÍDER deste GINÁSIO.\p
+> Com certeza, desde que nos vimos pela\n
+> última vez, nós travamos muitas\l
+> batalhas.\p
+> Quero ver o quanto melhoramos…\p
+> Ah, não…\n
+> Você só tem um POKéMON?\p
+> Por favor, volte com pelo menos mais\n
+> um POKéMON.
+
+# --- The houses ---------------------------------------------------------------
+@ RustboroCity_House1_Text_IllTradeIfYouWant
+< Huh? My POKéMON is cute?\n
+< Sure, I knew that.\p
+< But if you really want, I'm willing\n
+< to trade it to you.\p
+< I'll trade you my {STR_VAR_2} for\n
+< a {STR_VAR_1} if you want.
+> Hã? O meu POKéMON é fofo?\n
+> Claro, eu sei disso.\p
+> Mas, se quiser muito, posso trocá-lo\n
+> com você.\p
+> Troco o meu {STR_VAR_2} por um\n
+> {STR_VAR_1}, se você quiser.
+
+@ RustboroCity_House1_Text_PleaseBeGoodToMyPokemon
+< Eheheh…\n
+< Please be good to my POKéMON.
+> Hehehe…\n
+> Por favor, cuide bem do meu POKéMON.
+
+@ RustboroCity_House1_Text_DoesntLookLikeMonToMe
+< Huh? That doesn't look anything like\n
+< a {STR_VAR_1} to me.
+> Hã? Isso não se parece nem um pouco\n
+> com um {STR_VAR_1}.
+
+@ RustboroCity_House1_Text_YouDontWantToThatsOkay
+< Oh, if you don't want to, that's okay.\n
+< But my POKéMON is cute, you know…
+> Ah, se você não quiser, tudo bem.\n
+> Mas o meu POKéMON é fofo, viu…
+
+@ RustboroCity_House1_Text_AnyPokemonCanBeCute
+< Any POKéMON can be cute if you raise\n
+< it with care and kindness.
+> Qualquer POKéMON pode ficar fofo se\n
+> for criado com cuidado e carinho.
+
+@ RustboroCity_House1_Text_AllSortsOfPlaces
+< In all sorts of places, there are all\n
+< sorts of POKéMON and people.\p
+< I find that fascinating, so I go to all\n
+< sorts of places.
+> Em todo tipo de lugar há todo tipo\n
+> de POKéMON e de gente.\p
+> Acho isso fascinante, por isso vou\n
+> a todo tipo de lugar.
+
+@ RustboroCity_House2_Text_TrainerSchoolExcellent
+< The TRAINER'S SCHOOL is excellent.\p
+< If you study there, you could even\n
+< become a GYM LEADER.
+> A ESCOLA DE TREINADORES é excelente.\p
+> Quem estuda lá pode até virar\n
+> LÍDER DE GINÁSIO.
+
+@ RustboroCity_House2_Text_RoxanneKnowsALot
+< ROXANNE, the GYM LEADER, really knows\n
+< a lot about POKéMON.\p
+< She's really strong, too!
+> ROXANNE, a LÍDER DE GINÁSIO, entende\n
+> muito de POKéMON.\p
+> E também é muito forte!
+
+@ RustboroCity_House3_Text_IGivePerfectlySuitedNicknames
+< For my own POKéMON, I give them\n
+< perfectly suited nicknames!\p
+< It's my expression of, uh…\n
+< originality, yes, that's it!
+> Eu dou aos meus POKéMON apelidos\n
+> perfeitos para eles!\p
+> É a minha forma de expressar, hã…\n
+> originalidade, isso mesmo!
+
+@ RustboroCity_House3_Text_NamingPikachuPekachu
+< But giving the name PEKACHU to\n
+< a PIKACHU? It seems pointless.\p
+< I suppose it is good to use a name\n
+< that's easy to understand, but…
+> Mas chamar um PIKACHU de PEKACHU?\n
+> Não vejo muito sentido.\p
+> Acho que é bom usar um nome fácil\n
+> de entender, mas…
+
+@ RustboroCity_House3_Text_Pekachu
+< PEKACHU: Peka!
+> PEKACHU: Peka!
+
+# --- POKé MART and POKéMON CENTER --------------------------------------------
+@ RustboroCity_Mart_Text_BuyingHealsInCaseOfShroomish
+< I'm buying some PARLYZ HEALS and\n
+< ANTIDOTES.\p
+< Just in case I run into SHROOMISH\n
+< in PETALBURG WOODS.
+> Vou comprar CURA PARALISIA e\n
+> ANTÍDOTO.\p
+> Só por precaução, caso eu encontre\n
+> SHROOMISH no BOSQUE PETALBURG.
+
+@ RustboroCity_Mart_Text_ShouldBuySuperPotionsInstead
+< My POKéMON evolved.\n
+< It has a lot of HP now.\p
+< I should buy SUPER POTIONS for it\n
+< instead of ordinary POTIONS.
+> O meu POKéMON evoluiu.\n
+> Agora ele tem muitos PS.\p
+> Eu devia comprar SUPERPOÇÃO para ele,\n
+> em vez da POÇÃO comum.
+
+@ RustboroCity_Mart_Text_GettingEscapeRopeJustInCase
+< I'm getting an ESCAPE ROPE just in\n
+< case I get lost in a cave.\p
+< I just need to use it to get back to\n
+< the entrance.
+> Vou levar uma CORDA DE FUGA para o\n
+> caso de eu me perder numa caverna.\p
+> É só usá-la para voltar à entrada.
+
+@ RustboroCity_PokemonCenter_1F_Text_PokemonHavePersonalities
+< My POKéMON has a NAIVE nature, and my\n
+< friend's has a JOLLY nature.\p
+< It's fascinating how POKéMON have\n
+< personalities!
+> O meu POKéMON tem a natureza\n
+> INGÊNUA, e o do meu amigo, ALEGRE.\p
+> É fascinante como os POKéMON têm\n
+> personalidade!
+
+@ RustboroCity_PokemonCenter_1F_Text_MaleAndFemalePokemon
+< Just like people, there are male and\n
+< female POKéMON.\p
+< But no one seems to have any idea how\n
+< they're different.
+> Assim como as pessoas, há POKéMON\n
+> machos e fêmeas.\p
+> Mas parece que ninguém sabe dizer\n
+> no que eles são diferentes.
+
+@ RustboroCity_PokemonCenter_1F_Text_HMCutNextDoor
+< The man next door gave me an HM!\p
+< I used it to teach my POKéMON how to\n
+< CUT down skinny trees.
+> O homem da casa ao lado me deu uma MO!\p
+> Usei-a para ensinar o meu POKéMON\n
+> a CORTAR árvores finas.
+
+# --- POKéMON TRAINER'S SCHOOL -------------------------------------------------
+@ RustboroCity_PokemonSchool_Text_BlackboardListsStatusChanges
+< The blackboard lists status changes\n
+< that may affect POKéMON in battle.
+> O quadro-negro lista os problemas de\n
+> estado que afetam POKéMON em batalha.
+
+@ RustboroCity_PokemonSchool_Text_ReadWhichTopic
+< Which topic do you want to read?
+> Qual tópico você quer ler?
+
+@ RustboroCity_PokemonSchool_Text_ExplainPoison
+< If a POKéMON is poisoned, it will\n
+< steadily lose HP.\p
+< The effects of poison remain after\n
+< a battle.\p
+< A poisoned POKéMON's HP will drop\n
+< while it is traveling.\p
+< Heal a poisoning using an ANTIDOTE.
+> Um POKéMON envenenado perde PS\n
+> sem parar.\p
+> Os efeitos do veneno continuam\n
+> depois da batalha.\p
+> Os PS de um POKéMON envenenado\n
+> caem enquanto ele viaja.\p
+> Cure o veneno usando ANTÍDOTO.
+
+@ RustboroCity_PokemonSchool_Text_ExplainParalysis
+< If a POKéMON becomes paralyzed,\n
+< its SPEED drops.\p
+< It may also not be able to move while\n
+< it is in battle.\p
+< Paralysis remains after battle.\n
+< Cure it using a PARLYZ HEAL.
+> Um POKéMON com paralisia fica com\n
+> a VELOCIDADE reduzida.\p
+> Às vezes, ele também não consegue\n
+> se mover durante a batalha.\p
+> A paralisia continua após a batalha.\n
+> Cure-a usando CURA PARALIS.
+
+@ RustboroCity_PokemonSchool_Text_ExplainSleep
+< If a POKéMON falls asleep, it will be\n
+< unable to attack.\p
+< A POKéMON may wake up on its own,\n
+< but if a battle ends while it is\l
+< sleeping, it will stay asleep.\p
+< Wake it up using an AWAKENING.
+> Um POKéMON que cai no sono não\n
+> consegue atacar.\p
+> Ele pode acordar sozinho, mas, se\n
+> a batalha terminar enquanto ele dorme,\l
+> continuará dormindo.\p
+> Acorde-o usando DESPERTAR.
+
+@ RustboroCity_PokemonSchool_Text_ExplainBurn
+< A burn reduces ATTACK power, and it\n
+< steadily reduces the victim's HP.\p
+< A burn lingers after battle.\n
+< Cure a burn using a BURN HEAL.
+> Uma queimadura reduz o ATAQUE e faz\n
+> a vítima perder PS sem parar.\p
+> A queimadura continua após a batalha.\n
+> Cure-a usando CURA QUEIMA.
+
+@ RustboroCity_PokemonSchool_Text_ExplainFreeze
+< If a POKéMON is frozen, it becomes\n
+< completely helpless.\p
+< It will remain frozen after battle.\n
+< Thaw it out using an ICE HEAL.
+> Um POKéMON congelado fica\n
+> completamente indefeso.\p
+> O congelamento continua após a\n
+> batalha. Descongele-o usando\l
+> CURA GELO.
+
+@ RustboroCity_PokemonSchool_Text_StudentsWhoDontStudyGetQuickClaw
+< Students who don't study get a little\n
+< taste of my QUICK CLAW.\p
+< Whether or not you are a good student \n
+< will be evident from the way you use\l
+< this item.
+> Quem não estuda prova um pouquinho\n
+> da minha GARRA RÁPIDA.\p
+> Se você estuda direito ou não, vai\n
+> ficar claro pelo jeito como usar\l
+> este item.
+
+@ RustboroCity_PokemonSchool_Text_ExplainQuickClaw
+< A POKéMON holding the QUICK CLAW will\n
+< occasionally speed up and get to move\l
+< before its opponent.\p
+< There are many other items that are\n
+< meant to be held by POKéMON.\p
+< Just those alone will give you many\n
+< topics to study!
+> Um POKéMON que segura a GARRA RÁPIDA\n
+> às vezes fica mais veloz e age\l
+> antes do adversário.\p
+> Há muitos outros itens feitos para\n
+> os POKéMON segurarem.\p
+> Só eles já dão muitos tópicos para\n
+> você estudar!
+
+@ RustboroCity_PokemonSchool_Text_TradingRightNow
+< I'm trading POKéMON with my friend\n
+< right now.
+> Estou trocando POKéMON com o meu\n
+> amigo agora mesmo.
+
+@ RustboroCity_PokemonSchool_Text_AlwaysWantedSeedot
+< I always wanted a SEEDOT, and\n
+< I'm finally getting one!
+> Eu sempre quis um SEEDOT e\n
+> finalmente vou ganhar um!
+
+@ RustboroCity_PokemonSchool_Text_PokemontCantUseManMadeItems
+< POKéMON can hold items, but they\n
+< don't know what to do with man-made\l
+< items like POTION and ANTIDOTE.
+> Os POKéMON podem segurar itens, mas\n
+> não sabem o que fazer com itens\l
+> feitos por gente, como POÇÃO e\l
+> ANTÍDOTO.
+
+@ RustboroCity_PokemonSchool_Text_ConfusedPokemonAttacksItself
+< You know how some POKéMON moves can\n
+< confuse a POKéMON?\p
+< A confused POKéMON will sometimes\n
+< attack itself without meaning to.\p
+< But once it leaves battle, it will\n
+< return to normal.
+> Sabe como alguns golpes de POKéMON\n
+> podem deixar um POKéMON confuso?\p
+> Um POKéMON confuso às vezes ataca\n
+> a si mesmo sem querer.\p
+> Mas, quando sai da batalha, ele\n
+> volta ao normal.
+
+@ RustboroCity_PokemonSchool_Text_PokemonHealItselfWithBerry
+< A POKéMON holding a BERRY will heal\n
+< itself…\p
+< There are many kinds of items that\n
+< POKéMON can hold…\p
+< Boy, it sure is hard taking notes\n
+< down…
+> Um POKéMON que segura uma FRUTA se\n
+> cura sozinho…\p
+> Há muitos tipos de itens que os\n
+> POKéMON podem segurar…\p
+> Puxa, como é difícil fazer\n
+> anotações…
+
+@ RustboroCity_PokemonSchool_Text_StudentsNotes
+< It's this student's notebook…\p
+< POKéMON are to be caught using\n
+< POKé BALLS.\p
+< Up to six POKéMON can accompany\n
+< a TRAINER.\p
+< A TRAINER is someone who catches\n
+< POKéMON, raises them, and battles\l
+< with them.\p
+< A TRAINER's mission is to defeat\n
+< the strong TRAINERS who await\l
+< challengers in POKéMON GYMS.
+> É o caderno deste aluno…\p
+> POKéMON devem ser capturados com\n
+> POKé BOLAS.\p
+> Até seis POKéMON podem acompanhar\n
+> um TREINADOR.\p
+> TREINADOR é quem captura POKéMON,\n
+> cria esses POKéMON e batalha\l
+> com eles.\p
+> A missão de um TREINADOR é derrotar\n
+> os TREINADORES fortes que aguardam\l
+> desafiantes nos GINÁSIOS POKéMON.
+
+@ RustboroCity_PokemonSchool_Text_ScottMetAlreadyCut
+< Hello? Didn't we meet before?\n
+< I think back in PETALBURG CITY.\p
+< Let me introduce myself.\n
+< My name's SCOTT.\p
+< I've been traveling everywhere in\n
+< search of outstanding TRAINERS.\p
+< More specifically, I'm looking for\n
+< POKéMON battle experts.\p
+< So, what brings you to this SCHOOL?\n
+< Are you a TRAINER, too?\p
+< The first thing you should do is to\n
+< have a POKéMON learn the move CUT.\p
+< If I remember correctly, someone in\n
+< this town has CUT.
+> Olá? Já não nos conhecemos?\n
+> Acho que foi na CIDADE PETALBURG.\p
+> Deixe-me apresentar.\n
+> Meu nome é SCOTT.\p
+> Ando viajando por toda parte em busca\n
+> de TREINADORES excepcionais.\p
+> Mais exatamente, procuro especialistas\n
+> em batalhas POKéMON.\p
+> E então, o que traz você a esta ESCOLA?\n
+> Você também é TREINADOR?\p
+> A primeira coisa que deve fazer é\n
+> ensinar o golpe CORTAR a um POKéMON.\p
+> Se não me engano, alguém nesta\n
+> cidade tem CORTAR.
+
+@ RustboroCity_PokemonSchool_Text_StudentTalentLevelUnknown
+< SCOTT: Hmm…\p
+< The talent levels of the students here\n
+< are unknown. The potential's there.
+> SCOTT: Hum…\p
+> O nível de talento dos alunos daqui é\n
+> um mistério. Potencial eles têm.
+
+@ RustboroCity_PokemonSchool_Text_ScottStoneBadge
+< SCOTT: Oh, what's that?\p
+< It's a STONE BADGE, isn't it?\n
+< That's pretty impressive, I'd say.\p
+< But, you know, I would've loved to see\n
+< you in battle.\p
+< It's hard to tell what you're like as\n
+< a TRAINER from a LEAGUE BADGE.
+> SCOTT: Ah, o que é isso?\p
+> É uma INSÍGNIA PEDRA, não é?\n
+> Isso é bem impressionante, eu diria.\p
+> Mas, sabe, eu adoraria ter visto\n
+> você em batalha.\p
+> É difícil dizer como você é como\n
+> TREINADOR só por uma INSÍGNIA da LIGA.
+
+@ RustboroCity_PokemonSchool_Text_ScottMetAlreadyStoneBadge
+< Hello? Didn't we meet before?\n
+< I think back in PETALBURG CITY.\p
+< Let me introduce myself.\n
+< My name's SCOTT.\p
+< I've been traveling everywhere in\n
+< search of outstanding TRAINERS.\p
+< More specifically, I'm looking for\n
+< POKéMON battle experts.\p
+< Oh, what's that?\n
+< It's a STONE BADGE, isn't it?\p
+< That's pretty impressive, I'd say, for\n
+< a starting TRAINER like yourself.\p
+< But, you know, I would've loved to see\n
+< you in battle.\p
+< It's hard to tell what you're like as\n
+< a TRAINER from a LEAGUE BADGE.
+> Olá? Já não nos conhecemos?\n
+> Acho que foi na CIDADE PETALBURG.\p
+> Deixe-me apresentar.\n
+> Meu nome é SCOTT.\p
+> Ando viajando por toda parte em busca\n
+> de TREINADORES excepcionais.\p
+> Mais exatamente, procuro especialistas\n
+> em batalhas POKéMON.\p
+> Ah, o que é isso?\n
+> É uma INSÍGNIA PEDRA, não é?\p
+> Isso é bem impressionante, eu diria,\n
+> para quem está começando agora.\p
+> Mas, sabe, eu adoraria ter visto\n
+> você em batalha.\p
+> É difícil dizer como você é como\n
+> TREINADOR só por uma INSÍGNIA da LIGA.

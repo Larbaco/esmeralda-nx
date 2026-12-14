@@ -1,0 +1,2098 @@
+# Wave 2: PETALBURG CITY (the city, its GYM, WALLY's house, the CENTER, the MART
+# and the houses), PETALBURG WOODS, ROUTES 102 to 105, MR. BRINEY's house,
+# DEWFORD's arrival and OLDALE TOWN's remaining houses, CENTER and MART.
+# Style: see glossary.md. NORMAN is the player's father; nothing that addresses
+# the player takes a gendered ending ("our LEADER's kid" becomes "da família do
+# nosso LÍDER", "my own child" "alguém do meu próprio sangue").
+
+# --- PETALBURG CITY ----------------------------------------------------------
+@ PetalburgCity_Text_WhereIsWally
+< Where has our WALLY gone?\p
+< We have to leave for VERDANTURF TOWN\n
+< very soon…
+> Onde será que o nosso WALLY se meteu?\p
+> Temos que partir logo para a\n
+> VILA VERDANTURF…
+
+@ PetalburgCity_Text_AreYouRookieTrainer
+< Hiya! Are you maybe…\n
+< A rookie TRAINER?\p
+< Do you know what POKéMON TRAINERS\n
+< do when they reach a new town?\p
+< They first check what kind of GYM\n
+< is in the town.
+> Oi! Por acaso você é…\n
+> Um TREINADOR iniciante?\p
+> Sabe o que os TREINADORES POKéMON\n
+> fazem quando chegam a uma vila nova?\p
+> Primeiro, eles veem que tipo de\n
+> GINÁSIO a cidade tem.
+
+@ PetalburgCity_Text_ThisIsPetalburgGym
+< See? This is PETALBURG CITY's GYM.
+> Viu? Este é o GINÁSIO da CIDADE\n
+> PETALBURG.
+
+@ PetalburgCity_Text_ThisIsGymSign
+< This is the GYM's sign. Look for it\n
+< whenever you're looking for a GYM.
+> Esta é a placa do GINÁSIO. Procure\n
+> por ela sempre que buscar um GINÁSIO.
+
+@ PetalburgCity_Text_WaterReflection
+< My face is reflected in the water.\p
+< It's a shining grin full of hope…\p
+< Or it could be a look of somber silence\n
+< struggling with fear…\p
+< What do you see reflected in your face?
+> O meu rosto se reflete na água.\p
+> É um sorriso radiante e cheio de\n
+> esperança…\p
+> Ou talvez um olhar de silêncio sombrio,\n
+> lutando contra o medo…\p
+> E você, o que vê refletido no seu rosto?
+
+@ PetalburgCity_Text_FullPartyExplanation
+< Let's say you have six POKéMON.\n
+< If you catch another one…\p
+< It is automatically sent to a STORAGE\n
+< BOX over a PC connection.
+> Digamos que você tenha seis POKéMON.\n
+> Se capturar mais um…\p
+> Ele é enviado automaticamente para\n
+> uma CAIXA pela conexão com o PC.
+
+@ PetalburgCity_Text_GymSign
+< PETALBURG CITY POKéMON GYM\n
+< LEADER: NORMAN\l
+< “A man in pursuit of power!”
+> GINÁSIO POKéMON DA CIDADE PETALBURG\n
+> LÍDER: NORMAN\l
+> “Um homem em busca de força!”
+
+@ PetalburgCity_Text_CitySign
+< PETALBURG CITY\n
+< “Where people mingle with nature.”
+> CIDADE PETALBURG\n
+> “Onde o povo convive com a natureza.”
+
+@ PetalburgCity_Text_WallyHouseSign
+< WALLY'S HOUSE
+> CASA DO WALLY
+
+@ PetalburgCity_Text_AreYouATrainer
+< Excuse me!\p
+< Let me guess, from the way you're\n
+< dressed, are you a POKéMON TRAINER?
+> Com licença!\p
+> Deixe-me adivinhar pelas suas roupas:\n
+> você é um TREINADOR POKéMON?
+
+@ PetalburgCity_Text_WellMaybeNot
+< … … … … … …\p
+< Well, maybe not.\n
+< Your clothes aren't all that dirty.\p
+< You're either a rookie TRAINER,\n
+< or maybe you're just an ordinary kid.
+> … … … … … …\p
+> Bem, talvez não.\n
+> Suas roupas nem estão tão sujas.\p
+> Ou você é um TREINADOR iniciante,\n
+> ou só uma criança comum.
+
+@ PetalburgCity_Text_ImLookingForTalentedTrainers
+< I'm roaming the land in search of\n
+< talented TRAINERS.\p
+< I'm sorry to have taken your time.
+> Estou viajando pelo mundo em busca\n
+> de TREINADORES talentosos.\p
+> Desculpe por tomar o seu tempo.
+
+# --- PETALBURG GYM -----------------------------------------------------------
+@ PetalburgCity_Gym_Text_DadYoureHereWithYourPokemon
+< DAD: Hm?\p
+< Well, if it isn't {PLAYER}!\n
+< So you're all finished moving in?\p
+< I'm surprised that you managed to\n
+< get here by yourself.\p
+< Oh, I see.\n
+< You're with your POKéMON.\p
+< Hm… Then I guess you're going to\n
+< become a TRAINER like me, {PLAYER}.\p
+< That's great news!\n
+< I'll be looking forward to it!
+> PAI: Hum?\p
+> Ora, se não é {PLAYER}!\n
+> Então a mudança já terminou?\p
+> Estou surpreso que você tenha\n
+> conseguido chegar aqui sem ajuda.\p
+> Ah, entendi.\n
+> Você está com o seu POKéMON.\p
+> Hum… Então você vai se tornar\n
+> TREINADOR como eu, {PLAYER}.\p
+> Que ótima notícia!\n
+> Mal posso esperar!
+
+@ PetalburgCity_Gym_Text_WallyIdLikeAPokemon
+< Um… I…\n
+< I'd like to get a POKéMON, please…
+> Hum… Eu…\n
+> Eu queria ter um POKéMON, por favor…
+
+@ PetalburgCity_Gym_Text_DadOhYoureWallyRight
+< DAD: Hm? You're… Uh… Oh, right.\n
+< You're WALLY, right?
+> PAI: Hum? Você é… Hã… Ah, sim.\n
+> Você é o WALLY, certo?
+
+@ PetalburgCity_Gym_Text_WallyIveNeverCaughtAPokemon
+< WALLY: I'm going to go stay with my\n
+< relatives in VERDANTURF TOWN.\p
+< I thought I would be lonely by myself,\n
+< so I wanted to take a POKéMON along.\p
+< But I've never caught a POKéMON before.\n
+< I don't know how…
+> WALLY: Eu vou ficar na casa dos meus\n
+> parentes na VILA VERDANTURF.\p
+> Achei que ia me sentir sozinho, então\n
+> queria levar um POKéMON comigo.\p
+> Mas eu nunca capturei um POKéMON.\n
+> Não sei como se faz…
+
+@ PetalburgCity_Gym_Text_DadHmISee
+< DAD: Hm. I see.
+> PAI: Hum. Entendo.
+
+@ PetalburgCity_Gym_Text_DadPlayerGoWithWally
+< DAD: {PLAYER}, you heard that,\n
+< right?\p
+< Go with WALLY and make sure that he\n
+< safely catches a POKéMON.
+> PAI: {PLAYER}, você ouviu,\n
+> não ouviu?\p
+> Vá com o WALLY e cuide para que ele\n
+> capture um POKéMON em segurança.
+
+@ PetalburgCity_Gym_Text_IllLoanYouMyZigzagoon
+< WALLY, here, I'll loan you my POKéMON.\p
+< WALLY received a ZIGZAGOON!
+> WALLY, tome, vou lhe emprestar\n
+> o meu POKéMON.\p
+> WALLY recebeu um ZIGZAGOON!
+
+@ PetalburgCity_Gym_Text_WallyThankYouAndDadGivesPokeBall
+< WALLY: Oh, wow!\n
+< A POKéMON!\p
+< DAD: Hm. I'll give you a POKé BALL, too.\n
+< Go for it!\p
+< WALLY received a POKé BALL!
+> WALLY: Nossa!\n
+> Um POKéMON!\p
+> PAI: Hum. Vou lhe dar uma POKé BOLA\n
+> também. Boa sorte!\p
+> WALLY recebeu uma POKé BOLA!
+
+@ PetalburgCity_Gym_Text_WallyOhWowThankYou
+< WALLY: Oh, wow!\n
+< Thank you!
+> WALLY: Nossa!\n
+> Obrigado!
+
+@ PetalburgCity_Gym_Text_WouldYouReallyComeWithMe
+< {PLAYER}… Would you really come\n
+< with me?
+> {PLAYER}… Você vem mesmo\n
+> comigo?
+
+@ PetalburgCity_Gym_Text_DadSoDidItWorkOut
+< DAD: So, did it work out?
+> PAI: E então, deu certo?
+
+@ PetalburgCity_Gym_Text_WallyThankYouBye
+< WALLY: Thank you, yes, it did.\n
+< Here's your POKéMON back.\p
+< {PLAYER}, thank you for coming along\n
+< with me.\p
+< You two are why I was able to catch\n
+< my POKéMON.\p
+< I promise I'll take really good\n
+< care of it.\p
+< Oh! My mom's waiting for me,\n
+< so I have to go!\p
+< Bye, {PLAYER}!
+> WALLY: Deu, sim, obrigado.\n
+> Aqui está o seu POKéMON de volta.\p
+> {PLAYER}, obrigado por ter vindo\n
+> comigo.\p
+> Foi graças a vocês dois que eu\n
+> consegui capturar o meu POKéMON.\p
+> Prometo que vou cuidar muito bem\n
+> dele.\p
+> Ah! A minha mãe está me esperando,\n
+> então tenho que ir!\p
+> Tchau, {PLAYER}!
+
+@ PetalburgCity_Gym_Text_DadGoCollectBadges
+< DAD: Now…\p
+< {PLAYER}, if you want to become a\n
+< strong TRAINER, here's my advice.\p
+< Head for RUSTBORO CITY beyond this\n
+< town.\p
+< There, you should challenge\n
+< the GYM LEADER, ROXANNE.\p
+< After her, go on to other POKéMON\n
+< GYMS and defeat their LEADERS.\p
+< Collect BADGES from them,\n
+< understood?\p
+< Of course, I'm a GYM LEADER, too.\n
+< We'll battle one day, {PLAYER}.\p
+< But that's only after you become\n
+< stronger.
+> PAI: Agora…\p
+> {PLAYER}, se quer se tornar um\n
+> TREINADOR forte, ouça o meu conselho.\p
+> Siga para a CIDADE RUSTBORO, depois\n
+> desta cidade.\p
+> Lá, você deve desafiar a\n
+> LÍDER DE GINÁSIO ROXANNE.\p
+> Depois dela, vá a outros GINÁSIOS\n
+> POKéMON e derrote os LÍDERES.\p
+> Junte as INSÍGNIAS deles,\n
+> entendeu?\p
+> É claro que eu também sou LÍDER DE\n
+> GINÁSIO. Um dia lutaremos, {PLAYER}.\p
+> Mas só depois que você ficar\n
+> mais forte.
+
+@ PetalburgCity_Gym_Text_NormanGoToRustboro
+< DAD: Hm? Aren't you going to the\n
+< POKéMON GYM in RUSTBORO CITY?\p
+< There's no challenge for me to\n
+< battle a greenhorn TRAINER.\p
+< {PLAYER}, I want you to challenge me\n
+< when you become a lot stronger.\p
+< I'll battle you, {PLAYER}, when you\n
+< can show me four GYM BADGES, okay?
+> PAI: Hum? Você não vai ao GINÁSIO\n
+> POKéMON da CIDADE RUSTBORO?\p
+> Não há desafio para mim em lutar\n
+> com um TREINADOR de primeira viagem.\p
+> {PLAYER}, quero que você me desafie\n
+> quando estiver muito mais forte.\p
+> Eu lutarei com você, {PLAYER}, quando\n
+> me mostrar quatro INSÍGNIAS, certo?
+
+@ PetalburgCity_Gym_Text_NormanGoToDewford
+< DAD: I see… So, you've beaten\n
+< the GYM LEADER in RUSTBORO CITY.\p
+< But there are many more TRAINERS\n
+< who are stronger than you, {PLAYER}.\p
+< Across the sea in DEWFORD TOWN is a\n
+< GYM LEADER named BRAWLY.\p
+< You should go challenge him.
+> PAI: Entendo… Então você venceu a\n
+> LÍDER DE GINÁSIO da CIDADE RUSTBORO.\p
+> Mas há muitos outros TREINADORES\n
+> mais fortes que você, {PLAYER}.\p
+> Do outro lado do mar, na VILA DEWFORD,\n
+> há um LÍDER DE GINÁSIO chamado BRAWLY.\p
+> Vá desafiá-lo.
+
+@ PetalburgCity_Gym_Text_YouHaveGottenStronger
+< DAD: Hm… {PLAYER}, you have gotten\n
+< stronger.\p
+< I can tell by the number of BADGES\n
+< that you've earned.
+> PAI: Hum… {PLAYER}, você ficou\n
+> mais forte.\p
+> Dá para ver pelo número de INSÍGNIAS\n
+> que você conquistou.
+
+@ PetalburgCity_Gym_Text_NormanIntro
+< DAD: Hm…\n
+< So, you did get four GYM BADGES.\p
+< Fine, as I promised, we will have\n
+< a POKéMON battle.\p
+< {PLAYER}…\p
+< I'm so happy that I can have\n
+< a real battle with my own child.\p
+< But, a battle is a battle!\p
+< I will do everything in my power as\n
+< a GYM LEADER to win.\p
+< {PLAYER}, you'd better give it your\n
+< best shot, too!
+> PAI: Hum…\n
+> Então conseguiu as quatro INSÍGNIAS.\p
+> Muito bem. Como prometi, teremos\n
+> uma batalha POKéMON.\p
+> {PLAYER}…\p
+> Fico muito feliz de poder lutar de\n
+> verdade com sangue do meu sangue.\p
+> Mas batalha é batalha!\p
+> Como LÍDER DE GINÁSIO, farei tudo\n
+> o que estiver ao meu alcance\l
+> para vencer.\p
+> {PLAYER}, é melhor você dar o seu\n
+> melhor também!
+
+@ PetalburgCity_Gym_Text_NormanDefeat
+< …\p
+< I… I can't…\p
+< I can't believe it. {PLAYER}…\p
+< I lost to {PLAYER}?\p
+< But, rules are rules!\n
+< Here, take this.
+> …\p
+> Eu… Eu não…\p
+> Não acredito. {PLAYER}…\p
+> Eu perdi para {PLAYER}?\p
+> Mas regras são regras!\n
+> Tome, fique com isto.
+
+@ PetalburgCity_Gym_Text_ReceivedBalanceBadge
+< {PLAYER} received the BALANCE BADGE\n
+< from DAD!
+> {PLAYER} recebeu do PAI a\n
+> INSÍGNIA EQUILÍBRIO!
+
+@ PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis
+< DAD: With that BADGE, the DEFENSE\n
+< of all your POKéMON will increase.\p
+< POKéMON that know the HM move SURF\n
+< will be able to travel over water.\p
+< This is my gift to you. {PLAYER}, I'm\n
+< sure you can use it correctly.
+> PAI: Com essa INSÍGNIA, a DEFESA de\n
+> todos os seus POKéMON vai aumentar.\p
+> POKéMON que conhecem o golpe de MO\n
+> SURFAR poderão viajar sobre a água.\p
+> Isto é um presente meu. {PLAYER}, sei\n
+> que você vai saber usá-lo bem.
+
+@ PetalburgCity_Gym_Text_ExplainFacade
+< DAD: TM42 contains FACADE.\p
+< It doubles the power of moves if\n
+< the POKéMON is poisoned, paralyzed,\l
+< or burned.\p
+< It might be able to turn a bad\n
+< situation into an advantage.
+> PAI: A MT42 contém FACHADA.\p
+> O poder desse golpe dobra se o\n
+> POKéMON estiver envenenado,\l
+> paralisado ou queimado.\p
+> Pode transformar uma situação ruim\n
+> em vantagem.
+
+@ PetalburgCity_Gym_Text_DadHappyAndSad
+< DAD: As the GYM LEADER, I can't\n
+< express how upset I am…\p
+< But as a father, it makes me both\n
+< happy and a little sad. It's odd…
+> PAI: Como LÍDER DE GINÁSIO, nem sei\n
+> dizer o quanto estou chateado…\p
+> Mas, como pai, isso me deixa feliz e\n
+> um pouco triste ao mesmo tempo.\l
+> É estranho…
+
+@ PetalburgCity_Gym_Text_PleaseComeWithMe
+< Ah, there you are, {PLAYER}{KUN}!\p
+< Please come with me.\n
+< I have something I want you to have.
+> Ah, aí está você, {PLAYER}{KUN}!\p
+> Venha comigo, por favor.\n
+> Tenho algo que quero lhe dar.
+
+@ PetalburgCity_Gym_Text_LetMeBorrowPlayer
+< NORMAN, you don't mind, do you?\p
+< Let me borrow your {PLAYER}{KUN} for\n
+< a minute or two.
+> NORMAN, você não se importa, não é?\p
+> Deixe-me levar {PLAYER}{KUN} comigo\n
+> por um minutinho.
+
+@ PetalburgCity_Gym_Text_DadGoingToKeepTraining
+< DAD: {PLAYER}, you should go visit\n
+< your mother every so often.\p
+< I'm going to stay here and redouble\n
+< my training.\p
+< It would bother me as a TRAINER to\n
+< not avenge my loss to you, {PLAYER}!
+> PAI: {PLAYER}, vá visitar a sua mãe\n
+> de vez em quando.\p
+> Eu vou ficar aqui e redobrar\n
+> o meu treino.\p
+> Como TREINADOR, eu não ficaria em paz\n
+> sem dar o troco por essa derrota,\l
+> {PLAYER}!
+
+@ PetalburgCity_Gym_Text_DadNoAmountOfTrainingIsEnough
+< DAD: {PLAYER}, how are things going?\p
+< The world of POKéMON is deep.\p
+< I honestly think that no amount of\n
+< training would ever be enough.
+> PAI: {PLAYER}, como vão as coisas?\p
+> O mundo dos POKéMON é profundo.\p
+> Sinceramente, acho que nenhum treino\n
+> jamais será suficiente.
+
+@ PetalburgCity_Gym_Text_GymGuideAdvice
+< Hey, how's it going, CHAMPION-\n
+< bound {PLAYER}?\p
+< The doors in this GYM open when you\n
+< beat the awaiting TRAINERS.\p
+< Whoops! The doors in this room are\n
+< already open, so don't attack me!\p
+< The TRAINERS of PETALBURG GYM\n
+< use all kinds of items.\p
+< The door at the left leads to\n
+< the SPEED ROOM.\p
+< The door at the right leads to\n
+< the ACCURACY ROOM.\p
+< The room's name will be on\n
+< the door, so choose carefully.\p
+< Once you've chosen the door…\n
+< Well, hey, go for it!
+> Ei, como vai, {PLAYER}? Rumo ao\n
+> topo da LIGA POKéMON, hein?\p
+> As portas deste GINÁSIO se abrem\n
+> quando você vence os TREINADORES.\p
+> Opa! As portas desta sala já estão\n
+> abertas, então não me ataque!\p
+> Os TREINADORES do GINÁSIO PETALBURG\n
+> usam todo tipo de item.\p
+> A porta da esquerda leva à\n
+> SALA DA VELOCIDADE.\p
+> A porta da direita leva à\n
+> SALA DA PRECISÃO.\p
+> O nome da sala está escrito na porta,\n
+> então escolha com cuidado.\p
+> Depois de escolher a porta…\n
+> Bem, ei, vá com tudo!
+
+@ PetalburgCity_Gym_Text_GymGuidePostVictory
+< {PLAYER}! Whoa! You've overcome even\n
+< your own father!\p
+< Like, whoa!\n
+< What a stunning turn of events!
+> {PLAYER}! Uau! Você superou até\n
+> o seu próprio pai!\p
+> Tipo, uau!\n
+> Que reviravolta incrível!
+
+@ PetalburgCity_Gym_Text_RandallIntro
+< The ability to attack before the\n
+< opponent…\p
+< Just that alone puts me at a great\n
+< advantage, don't you agree?
+> Poder atacar antes do adversário…\p
+> Só isso já me dá uma grande\n
+> vantagem, não acha?
+
+@ PetalburgCity_Gym_Text_RandallDefeat
+< That was a magnificent battle!
+> Que batalha magnífica!
+
+@ PetalburgCity_Gym_Text_RandallPostBattle
+< Go on to the next room where a new\n
+< challenge awaits you.\p
+< At the left is the CONFUSION ROOM.\p
+< The right door leads to the DEFENSE\n
+< ROOM.
+> Siga para a próxima sala, onde um\n
+> novo desafio espera por você.\p
+> À esquerda fica a SALA DA CONFUSÃO.\p
+> A porta da direita leva à SALA DA\n
+> DEFESA.
+
+@ PetalburgCity_Gym_Text_RandallPostBadge
+< Whomever you beat, and whomever you\n
+< may lose to, you never shirk from\l
+< training yourself and your POKéMON.\p
+< That's what I think being a\n
+< GYM LEADER is all about.
+> Não importa quem você vença nem para\n
+> quem perca: nunca se deve deixar de\l
+> treinar a si e aos seus POKéMON.\p
+> Para mim, é isso que significa ser\n
+> um LÍDER DE GINÁSIO.
+
+@ PetalburgCity_Gym_Text_ParkerIntro
+< This is the CONFUSION ROOM.\p
+< Let me see how well bonded you are\n
+< with your POKéMON!
+> Esta é a SALA DA CONFUSÃO.\p
+> Vamos ver o quanto é forte o laço\n
+> entre você e os seus POKéMON!
+
+@ PetalburgCity_Gym_Text_ParkerDefeat
+< I couldn't confuse your team enough…\n
+< You share a strong bond together.
+> Não consegui confundir a sua equipe…\n
+> Vocês têm um laço muito forte.
+
+@ PetalburgCity_Gym_Text_ParkerPostBattle
+< The next room is the STRENGTH ROOM.\n
+< Can you withstand brute force?
+> A próxima sala é a SALA DA FORÇA.\n
+> Você aguenta a força bruta?
+
+@ PetalburgCity_Gym_Text_ParkerPostBadge
+< After you beat our LEADER, the\n
+< training has become a lot tougher.
+> Depois que você venceu o nosso LÍDER,\n
+> o treino ficou bem mais puxado.
+
+@ PetalburgCity_Gym_Text_GeorgeIntro
+< Just when you think you're going to\n
+< win, your opponent restores HP…\p
+< Can you just imagine how awful that\n
+< must feel?\p
+< I'll show you exactly how awful it\n
+< feels!
+> Quando você acha que vai vencer,\n
+> o adversário recupera os PS…\p
+> Dá para imaginar como isso deve\n
+> ser horrível?\p
+> Vou mostrar exatamente o quanto é\n
+> horrível!
+
+@ PetalburgCity_Gym_Text_GeorgeDefeat
+< I couldn't restore HP enough…\n
+< What ATTACK power…
+> Não recuperei PS o bastante…\n
+> Que poder de ATAQUE…
+
+@ PetalburgCity_Gym_Text_GeorgePostBattle
+< I should have expected no less from\n
+< our LEADER's kid.\p
+< No, wait! A TRAINER's abilities are\n
+< earned only through effort.\p
+< I lost because my own efforts\n
+< weren't enough.\p
+< Go on! The ONE-HIT KO ROOM is next.
+> Eu não devia esperar menos de alguém\n
+> da família do nosso LÍDER.\p
+> Não, espere! As habilidades de um\n
+> TREINADOR só vêm com esforço.\p
+> Eu perdi porque o meu esforço não\n
+> foi suficiente.\p
+> Vá em frente! A próxima é a SALA DO\n
+> NOCAUTE DIRETO.
+
+@ PetalburgCity_Gym_Text_GeorgePostBadge
+< I'm going to keep training at GYMS.\n
+< One day, I'll become a LEADER.
+> Vou continuar treinando em GINÁSIOS.\n
+> Um dia, vou me tornar um LÍDER.
+
+@ PetalburgCity_Gym_Text_BerkeIntro
+< I'm not going to take it easy just\n
+< because you're our LEADER's kid.\p
+< I'll show you how horrid it is for\n
+< a POKéMON to take a critical hit!
+> Não vou pegar leve só porque você é\n
+> da família do nosso LÍDER.\p
+> Vou mostrar como é horrível para um\n
+> POKéMON levar um golpe crítico!
+
+@ PetalburgCity_Gym_Text_BerkeDefeat
+< Your power…\n
+< You're the real deal.
+> Que força…\n
+> Você é para valer.
+
+@ PetalburgCity_Gym_Text_BerkePostBattle
+< Your father really is strong.\n
+< He's a TRAINER worth my respect.\p
+< And, I sense the same glow coming\n
+< from you as your father.\p
+< I hope that you'll stage a terrific\n
+< battle with your father!
+> O seu pai é forte mesmo.\n
+> Um TREINADOR digno do meu respeito.\p
+> E sinto o mesmo brilho vindo de você\n
+> que vem do seu pai.\p
+> Espero que você faça uma batalha\n
+> incrível com o seu pai!
+
+@ PetalburgCity_Gym_Text_BerkePostBadge
+< Since your dad became the LEADER,\n
+< the TRAINERS of PETALBURG CITY have\l
+< become a lot tougher.
+> Desde que o seu pai virou o LÍDER,\n
+> os TREINADORES da CIDADE PETALBURG\l
+> ficaram bem mais fortes.
+
+@ PetalburgCity_Gym_Text_MaryIntro
+< Giggle…\n
+< This is the ACCURACY ROOM.\p
+< It's pretty nasty when every attack\n
+< lands without fail.
+> Hihi…\n
+> Esta é a SALA DA PRECISÃO.\p
+> É bem cruel quando todo ataque\n
+> acerta sem falhar.
+
+@ PetalburgCity_Gym_Text_MaryDefeat
+< You were a cut above me…
+> Você estava um nível acima de mim…
+
+@ PetalburgCity_Gym_Text_MaryPostBattle
+< There are some even stronger\n
+< TRAINERS waiting for you.\p
+< The left is the DEFENSE ROOM, and\n
+< the right is the RECOVERY ROOM.\p
+< Your POKéMON's ATTACK power will be\n
+< on trial either way.
+> Há TREINADORES ainda mais fortes\n
+> esperando por você.\p
+> À esquerda, a SALA DA DEFESA, e à\n
+> direita, a SALA DA RECUPERAÇÃO.\p
+> O poder de ATAQUE dos seus POKéMON\n
+> será testado em qualquer uma delas.
+
+@ PetalburgCity_Gym_Text_MaryPostBadge
+< Do you know what we're trying to\n
+< achieve as TRAINERS?\p
+< We're striving to become soul mates\n
+< with our POKéMON.
+> Sabe o que nós, TREINADORES,\n
+> tentamos alcançar?\p
+> Nós nos esforçamos para ser almas\n
+> gêmeas dos nossos POKéMON.
+
+@ PetalburgCity_Gym_Text_AlexiaIntro
+< The higher the DEFENSE, the more\n
+< reckless I can be in attack.
+> Quanto maior a DEFESA, mais\n
+> ousada eu posso ser no ataque.
+
+@ PetalburgCity_Gym_Text_AlexiaDefeat
+< Our defenses weren't enough…
+> A nossa defesa não bastou…
+
+@ PetalburgCity_Gym_Text_AlexiaPostBattle
+< I think you've taught me a valuable\n
+< lesson here.\p
+< Now, go on! The left door goes to\n
+< the STRENGTH ROOM.\p
+< The right door opens to\n
+< the ONE-HIT KO ROOM.\p
+< Both of them have TRAINERS who are\n
+< skilled at offense.
+> Acho que você me ensinou uma lição\n
+> valiosa.\p
+> Agora, vá em frente! A porta da\n
+> esquerda leva à SALA DA FORÇA.\p
+> A porta da direita se abre para\n
+> a SALA DO NOCAUTE DIRETO.\p
+> As duas têm TREINADORES que\n
+> são bons de ataque.
+
+@ PetalburgCity_Gym_Text_AlexiaPostBadge
+< Hi! Have you tried using SURF?
+> Oi! Já experimentou usar SURFAR?
+
+@ PetalburgCity_Gym_Text_JodyIntro
+< Our GYM LEADER told us to go all out\n
+< and beat you.\p
+< Even if you happen to be the\n
+< LEADER's kid!
+> O nosso LÍDER DE GINÁSIO mandou a\n
+> gente ir com tudo para vencer você.\p
+> Mesmo que você seja da família do\n
+> LÍDER!
+
+@ PetalburgCity_Gym_Text_JodyDefeat
+< But… I went all out!
+> Mas… Eu fui com tudo!
+
+@ PetalburgCity_Gym_Text_JodyPostBattle
+< The way you use your POKéMON…\n
+< It's like your father's style.\p
+< Go on through! The GYM LEADER, your\n
+< father, is waiting!
+> O jeito como você usa os POKéMON…\n
+> Lembra o estilo do seu pai.\p
+> Pode passar! O LÍDER DE GINÁSIO,\n
+> o seu pai, está esperando!
+
+@ PetalburgCity_Gym_Text_JodyPostBadge
+< Sure, it's fine to make your POKéMON\n
+< stronger.\p
+< But what decides the winner?\p
+< Why, it's the feelings TRAINERS have\n
+< for their POKéMON.
+> Claro, deixar os seus POKéMON mais\n
+> fortes é bom.\p
+> Mas o que decide quem vence?\p
+> Ora, são os sentimentos que os\n
+> TREINADORES têm pelos POKéMON.
+
+@ PetalburgCity_Gym_Text_DoorAppearsLocked
+< This door appears to be locked\n
+< right now…
+> Esta porta parece estar trancada\n
+> no momento…
+
+@ PetalburgCity_Gym_Text_EnterSpeedRoom
+< “SPEED ROOM,” the sign says.\p
+< Do you want to go through?
+> “SALA DA VELOCIDADE”, diz a placa.\p
+> Quer passar?
+
+@ PetalburgCity_Gym_Text_DoorAppearsLocked2
+< This door appears to be locked\n
+< right now…
+> Esta porta parece estar trancada\n
+> no momento…
+
+@ PetalburgCity_Gym_Text_EnterAccuracyRoom
+< “ACCURACY ROOM,” the sign says.\p
+< Do you want to go through?
+> “SALA DA PRECISÃO”, diz a placa.\p
+> Quer passar?
+
+@ PetalburgCity_Gym_Text_EnterConfusionRoom
+< “CONFUSION ROOM,” the sign says.\p
+< Do you want to go through?
+> “SALA DA CONFUSÃO”, diz a placa.\p
+> Quer passar?
+
+@ PetalburgCity_Gym_Text_EnterDefenseRoom
+< “DEFENSE ROOM,” the sign says.\p
+< Do you want to go through?
+> “SALA DA DEFESA”, diz a placa.\p
+> Quer passar?
+
+@ PetalburgCity_Gym_Text_EnterRecoveryRoom
+< “RECOVERY ROOM,” the sign says.\p
+< Do you want to go through?
+> “SALA DA RECUPERAÇÃO”, diz a placa.\p
+> Quer passar?
+
+@ PetalburgCity_Gym_Text_EnterStrengthRoom
+< “STRENGTH ROOM,” the sign says.\p
+< Do you want to go through?
+> “SALA DA FORÇA”, diz a placa.\p
+> Quer passar?
+
+@ PetalburgCity_Gym_Text_EnterOHKORoom
+< “ONE-HIT KO ROOM,” the sign says.\p
+< Do you want to go through?
+> “SALA DO NOCAUTE DIRETO”, diz a placa.\p
+> Quer passar?
+
+@ PetalburgCity_Gym_Text_EnterGymLeadersRoom
+< “GYM LEADER'S ROOM\p
+< “See for yourself what POKéMON await\n
+< you!” the sign says.\p
+< Do you want to go through?
+> “SALA DO LÍDER DE GINÁSIO\p
+> “Venha ver com os próprios olhos que\n
+> POKéMON esperam por você!”, diz a placa.\p
+> Quer passar?
+
+@ PetalburgCity_Gym_Text_GymStatue
+< PETALBURG CITY POKéMON GYM
+> GINÁSIO POKéMON DA CIDADE PETALBURG
+
+@ PetalburgCity_Gym_Text_GymStatueCertified
+< PETALBURG CITY POKéMON GYM\p
+< NORMAN'S CERTIFIED TRAINERS:\n
+< {PLAYER}
+> GINÁSIO POKéMON DA CIDADE PETALBURG\p
+> TREINADORES CERTIFICADOS POR NORMAN:\n
+> {PLAYER}
+
+@ PetalburgCity_Gym_Text_NormanPreRematch
+< DAD: {PLAYER}…\n
+< I had a feeling that you would come.\p
+< I would never refuse to accept\n
+< a challenge from you.\p
+< You do understand, don't you?\p
+< Inside a GYM, it doesn't matter that\n
+< we are a parent and child.\p
+< …No, because we are parent and child,\n
+< we owe it to each other to do the best\l
+< we can. Isn't that right, {PLAYER}?
+> PAI: {PLAYER}…\n
+> Eu sabia que você viria.\p
+> Eu nunca recusaria um desafio\n
+> vindo de você.\p
+> Você entende, não é?\p
+> Dentro de um GINÁSIO, não importa\n
+> que sejamos da mesma família.\p
+> …Não. É justamente por sermos família\n
+> que temos o dever de dar o nosso\l
+> melhor. Não é mesmo, {PLAYER}?
+
+@ PetalburgCity_Gym_Text_NormanRematchDefeat
+< Uh… Haha…\n
+< Maybe that was going too hard…
+> Ah… Haha…\n
+> Talvez eu tenha exagerado…
+
+@ PetalburgCity_Gym_Text_NormanPostRematch
+< DAD: {PLAYER}…\n
+< What is your dream?\p
+< My dream…\n
+< Hahaha…\l
+< It has already come true, actually.
+> PAI: {PLAYER}…\n
+> Qual é o seu sonho?\p
+> O meu sonho…\n
+> Hahaha…\l
+> Na verdade, ele já se realizou.
+
+@ PetalburgCity_Gym_Text_NormanRematchNeedTwoMons
+< DAD: {PLAYER}…\n
+< I had a feeling that you would come.\p
+< I would never refuse to accept\n
+< a challenge from you.\p
+< You do understand, don't you?\p
+< Inside a GYM, it doesn't matter that\n
+< we are a parent and child.\p
+< Hm? Wait a second, {PLAYER}.\p
+< Do you only have one POKéMON that is\n
+< capable of battle?\p
+< Sorry, but you'll have to come back\n
+< with at least two POKéMON.
+> PAI: {PLAYER}…\n
+> Eu sabia que você viria.\p
+> Eu nunca recusaria um desafio\n
+> vindo de você.\p
+> Você entende, não é?\p
+> Dentro de um GINÁSIO, não importa\n
+> que sejamos da mesma família.\p
+> Hum? Espere um pouco, {PLAYER}.\p
+> Você só tem um POKéMON em\n
+> condições de lutar?\p
+> Desculpe, mas você vai ter que voltar\n
+> com pelo menos dois POKéMON.
+
+# --- PETALBURG CITY: houses, MART, CENTER ------------------------------------
+@ PetalburgCity_House1_Text_TravelingIsWonderful
+< Traveling is wonderful!\p
+< When I was young, I roamed the seas\n
+< and the mountains!
+> Viajar é maravilhoso!\p
+> Quando eu era jovem, percorri os\n
+> mares e as montanhas!
+
+@ PetalburgCity_House1_Text_GoOnAdventure
+< Sigh…\p
+< I wish I could go on an adventure\n
+< with some POKéMON…\p
+< Crawl through some damp grass…\n
+< Climb rocky, rugged mountains…\p
+< Cross the raging seas…\n
+< Wander about in dark caves…\p
+< And, sometimes, even get a little\n
+< homesick…\p
+< It must be fabulous to travel!
+> Ai, ai…\p
+> Eu queria sair em uma aventura\n
+> com alguns POKéMON…\p
+> Atravessar o mato úmido…\n
+> Escalar montanhas rochosas…\p
+> Cruzar mares revoltos…\n
+> Vagar por cavernas escuras…\p
+> E, às vezes, até sentir um pouco\n
+> de saudade de casa…\p
+> Viajar deve ser fabuloso!
+
+@ PetalburgCity_House2_Text_NormanBecameGymLeader
+< NORMAN became our town's new\n
+< GYM LEADER.\p
+< I think he called his family over from\n
+< somewhere far away.
+> NORMAN é o novo LÍDER DE GINÁSIO\n
+> da nossa cidade.\p
+> Acho que ele trouxe a família de\n
+> algum lugar bem distante.
+
+@ PetalburgCity_House2_Text_BattledNormanOnce
+< I battled NORMAN once, but, whew,\n
+< he was way too strong.\p
+< How would I put it?\p
+< I just got the feeling that he\n
+< lives for POKéMON.
+> Já lutei com o NORMAN uma vez, mas,\n
+> nossa, ele era forte demais.\p
+> Como posso dizer?\p
+> Tive a impressão de que ele vive\n
+> pelos POKéMON.
+
+@ PetalburgCity_Mart_Text_WeakWillGrowStronger
+< Even if a POKéMON is weak now,\n
+< it will grow stronger.\p
+< The most important thing is love!\n
+< Love for your POKéMON!
+> Mesmo que um POKéMON seja fraco agora,\n
+> ele vai ficar mais forte.\p
+> O mais importante é o amor!\n
+> O amor pelos seus POKéMON!
+
+@ PetalburgCity_Mart_Text_RepelIsUseful
+< Do you use REPEL?\n
+< It keeps POKéMON away, so it's\l
+< useful when you're in a hurry.
+> Você usa REPELENTE?\n
+> Ele mantém os POKéMON longe, então\l
+> é útil quando você está com pressa.
+
+@ PetalburgCity_Mart_Text_TakeSomeAntidotesWithYou
+< Do you have any ANTIDOTES with\n
+< you?\p
+< If you walk around with a poisoned\n
+< POKéMON, it will lose HP until it faints.\l
+< Take some ANTIDOTES with you.
+> Você tem ANTÍDOTOS com\n
+> você?\p
+> Se andar por aí com um POKéMON\n
+> envenenado, ele perde PS até desmaiar.\l
+> Leve alguns ANTÍDOTOS com você.
+
+@ PetalburgCity_PokemonCenter_1F_Text_PCStorageSystem
+< That PC-based POKéMON Storage\n
+< System…\p
+< Whoever made it must be some kind\n
+< of a scientific wizard!
+> Esse Sistema de Armazenamento de\n
+> POKéMON no PC…\p
+> Quem o criou deve ser algum tipo\n
+> de gênio da ciência!
+
+@ PetalburgCity_PokemonCenter_1F_Text_OranBerryRegainedHP
+< When my POKéMON ate an\n
+< ORAN BERRY, it regained HP!
+> Quando o meu POKéMON comeu uma\n
+> FRUTA ORAN, ele recuperou PS!
+
+@ PetalburgCity_PokemonCenter_1F_Text_ManyTypesOfPokemon
+< There are many types of POKéMON.\p
+< All types have their strengths and\n
+< weaknesses against other types.\p
+< Depending on the types of POKéMON,\n
+< a battle could be easy or hard.
+> Há muitos tipos de POKéMON.\p
+> Todos os tipos têm pontos fortes e\n
+> fracos contra outros tipos.\p
+> Dependendo dos tipos dos POKéMON,\n
+> uma batalha pode ser fácil ou difícil.
+
+@ PetalburgCity_PokemonCenter_1F_Text_TreeckoIsGrassType
+< For example, your TREECKO\n
+< is a GRASS type.\p
+< It's strong against the WATER and\n
+< GROUND types.\p
+< But, it's weak against FIRE-type\n
+< POKéMON.
+> Por exemplo, o seu TREECKO\n
+> é do tipo PLANTA.\p
+> Ele é forte contra os tipos ÁGUA e\n
+> TERRA.\p
+> Mas é fraco contra POKéMON do tipo\n
+> FOGO.
+
+@ PetalburgCity_PokemonCenter_1F_Text_TorchicIsFireType
+< For example, your TORCHIC\n
+< is a FIRE type.\p
+< It's strong against the GRASS and\n
+< BUG types.\p
+< But, it's weak against WATER-type\n
+< POKéMON.
+> Por exemplo, o seu TORCHIC\n
+> é do tipo FOGO.\p
+> Ele é forte contra os tipos PLANTA e\n
+> INSETO.\p
+> Mas é fraco contra POKéMON do tipo\n
+> ÁGUA.
+
+@ PetalburgCity_PokemonCenter_1F_Text_MudkipIsWaterType
+< For example, your MUDKIP\n
+< is a WATER type.\p
+< It's strong against the FIRE type.\p
+< But, it's weak against GRASS-type\n
+< and ELECTRIC-type POKéMON.
+> Por exemplo, o seu MUDKIP\n
+> é do tipo ÁGUA.\p
+> Ele é forte contra o tipo FOGO.\p
+> Mas é fraco contra POKéMON dos tipos\n
+> PLANTA e ELÉTRICO.
+
+# --- WALLY'S HOUSE -----------------------------------------------------------
+@ PetalburgCity_WallysHouse_Text_ThanksForPlayingWithWally
+< You're…\n
+< Ah, you must be {PLAYER}{KUN}, right?\p
+< Thank you for playing with WALLY a\n
+< little while ago.\p
+< He's been frail and sickly ever\n
+< since he was a baby.\p
+< We've sent him to stay with my relatives\n
+< in VERDANTURF TOWN for a while.\p
+< The air is a lot cleaner there\n
+< than it is here.\p
+< What's that? Where's WALLY?\n
+< He's already left, our WALLY.\p
+< I wonder where he could have\n
+< gotten by now?
+> Você é…\n
+> Ah, deve ser {PLAYER}{KUN}, não é?\p
+> Obrigado por ter brincado com o WALLY\n
+> há pouco.\p
+> Ele é frágil e doente desde que\n
+> era bebê.\p
+> Nós o mandamos passar um tempo com\n
+> os meus parentes na VILA VERDANTURF.\p
+> O ar lá é muito mais limpo\n
+> do que aqui.\p
+> Como? Onde está o WALLY?\n
+> Ele já foi, o nosso WALLY.\p
+> Onde será que ele já está\n
+> a uma hora dessas?
+
+@ PetalburgCity_WallysHouse_Text_WonderHowWallyIsDoing
+< I wonder how our WALLY is doing?
+> Como será que o nosso WALLY está?
+
+@ PetalburgCity_WallysHouse_Text_PleaseExcuseUs
+< {PLAYER}{KUN}! Please excuse us for\n
+< dragging you here this way.\p
+< But our WALLY's become very healthy\n
+< since he went to VERDANTURF TOWN.\p
+< We owe it all to you!\p
+< When WALLY left town, you helped\n
+< him catch a POKéMON, right?\p
+< I think that made WALLY really\n
+< happy.\p
+< Actually, not just WALLY.\n
+< It made me, his father, happy too.\p
+< Happy that he's gained such a great\n
+< friend as you.\p
+< This isn't a bribe or anything, but\n
+< I'd really like you to have this.
+> {PLAYER}{KUN}! Desculpe por trazer\n
+> você até aqui desse jeito.\p
+> Mas o nosso WALLY ficou muito saudável\n
+> desde que foi para a VILA VERDANTURF.\p
+> Devemos tudo a você!\p
+> Quando o WALLY foi embora, você o\n
+> ajudou a capturar um POKéMON, não é?\p
+> Acho que isso deixou o WALLY muito\n
+> feliz.\p
+> Na verdade, não só o WALLY.\n
+> Também me deixou feliz, como pai dele.\p
+> Feliz por ele ter ganhado uma amizade\n
+> tão boa quanto a sua.\p
+> Não é suborno nem nada, mas eu\n
+> queria muito que você ficasse com isto.
+
+@ PetalburgCity_WallysHouse_Text_SurfGoAllSortsOfPlaces
+< If your POKéMON can SURF, you'll be\n
+< able to go to all sorts of places.
+> Se o seu POKéMON souber SURFAR, você\n
+> vai poder ir a todo tipo de lugar.
+
+@ PetalburgCity_WallysHouse_Text_WallyIsComingHomeSoon
+< WALLY's coming home soon.\n
+< I'm looking forward to that.
+> O WALLY vai voltar para casa em breve.\n
+> Mal posso esperar.
+
+@ PetalburgCity_WallysHouse_Text_YouMetWallyInEverGrandeCity
+< Oh? You met WALLY in\n
+< EVER GRANDE CITY?\p
+< Oh, {PLAYER}{KUN}, don't be silly.\p
+< He may have gotten healthy, but he\n
+< can't go somewhere far away like\l
+< that all by himself.
+> Ah? Você encontrou o WALLY em\n
+> EVER GRANDE?\p
+> Ah, {PLAYER}{KUN}, que bobagem.\p
+> Ele pode ter ficado saudável, mas\n
+> não conseguiria ir sozinho a um\l
+> lugar tão longe assim.
+
+@ PetalburgCity_WallysHouse_Text_WallyWasReallyHappy
+< WALLY was really happy when he told\n
+< us that he caught a POKéMON.\p
+< It's been ages since I've seen him\n
+< smile like that.
+> O WALLY ficou muito feliz quando nos\n
+> contou que capturou um POKéMON.\p
+> Fazia séculos que eu não o via\n
+> sorrir daquele jeito.
+
+@ PetalburgCity_WallysHouse_Text_WallyLeftWithoutTelling
+< I want you to keep this a secret\n
+< from my husband…\p
+< But our WALLY left VERDANTURF TOWN\n
+< without telling anyone.\p
+< You know, WALLY is frail, but\n
+< he's surprisingly strong-willed.\p
+< I'm sure that he'll come back safe\n
+< and sound one day!
+> Quero que guarde segredo disto\n
+> do meu marido…\p
+> Mas o nosso WALLY saiu da VILA\n
+> VERDANTURF sem avisar ninguém.\p
+> Sabe, o WALLY é frágil, mas tem\n
+> uma força de vontade surpreendente.\p
+> Tenho certeza de que um dia ele vai\n
+> voltar são e salvo!
+
+# --- PETALBURG WOODS ---------------------------------------------------------
+@ PetalburgWoods_Text_NotAOneToBeFound
+< Hmmm…\n
+< Not a one to be found…
+> Hummm…\n
+> Não tem nenhum por aqui…
+
+@ PetalburgWoods_Text_HaveYouSeenShroomish
+< Hello, have you seen any POKéMON\n
+< called SHROOMISH around here?\p
+< I really love that POKéMON.
+> Olá, você viu algum POKéMON\n
+> chamado SHROOMISH por aqui?\p
+> Eu adoro esse POKéMON.
+
+@ PetalburgWoods_Text_IWasGoingToAmbushYou
+< I was going to ambush you, but you\n
+< had to dawdle in PETALBURG WOODS\l
+< forever, didn't you?\p
+< I got sick of waiting, so here I am!
+> Eu ia pegar você de emboscada, mas\n
+> você ficou enrolando no BOSQUE\l
+> PETALBURG uma eternidade, não é?\p
+> Cansei de esperar, então aqui estou!
+
+@ PetalburgWoods_Text_HandOverThosePapers
+< You! DEVON RESEARCHER!\p
+< Hand over those papers!
+> Você! PESQUISADOR DA DEVON!\p
+> Passe esses documentos para cá!
+
+@ PetalburgWoods_Text_YouHaveToHelpMe
+< Aiyeeeh!\p
+< You're a POKéMON TRAINER, aren't you?\n
+< You've got to help me, please!
+> Aiiiii!\p
+> Você é TREINADOR POKéMON, não é?\n
+> Você tem que me ajudar, por favor!
+
+@ PetalburgWoods_Text_NoOneCrossesTeamAqua
+< Hunh? What do you think you're doing?\n
+< What, you're going to protect him?\p
+< No one who crosses TEAM AQUA\n
+< gets any mercy, not even a kid!\p
+< Come on and battle me!
+> Hã? O que você pensa que está fazendo?\n
+> O quê, vai proteger esse aí?\p
+> Quem se mete com a EQUIPE AQUA\n
+> não tem perdão, nem mesmo criança!\p
+> Vamos, lute comigo!
+
+@ PetalburgWoods_Text_YoureKiddingMe
+< You're kidding me! You're tough!
+> Só pode ser brincadeira! Você é fera!
+
+@ PetalburgWoods_Text_YouveGotSomeNerve
+< Grrr… You've got some nerve\n
+< meddling with TEAM AQUA!\l
+< Come on and battle me again!\p
+< I wish I could say that, but I'm out of\n
+< POKéMON…\p
+< And, hey, we of TEAM AQUA are also\n
+< after something in RUSTBORO.\p
+< I'll let you go today!
+> Grrr… Que ousadia a sua, se meter\n
+> com a EQUIPE AQUA!\l
+> Vamos, lute comigo de novo!\p
+> Eu bem que queria dizer isso, mas\n
+> fiquei sem POKéMON…\p
+> E, olha, nós da EQUIPE AQUA também\n
+> estamos atrás de algo em RUSTBORO.\p
+> Hoje eu deixo você ir!
+
+@ PetalburgWoods_Text_ThatWasAwfullyClose
+< Whew…\n
+< That was awfully close!\p
+< Thanks to you, he didn't rob me of\n
+< these important papers.\p
+< I know, I'll give you a GREAT BALL as\n
+< my thanks!
+> Ufa…\n
+> Essa foi por pouco!\p
+> Graças a você, ele não me roubou\n
+> estes documentos importantes.\p
+> Já sei, vou lhe dar uma GRANDE BOLA\n
+> como agradecimento!
+
+@ PetalburgWoods_Text_TeamAquaAfterSomethingInRustboro
+< Didn't that TEAM AQUA thug say\n
+< they were after something in\l
+< RUSTBORO, too?
+> Aquele bandido da EQUIPE AQUA não\n
+> disse que eles também estavam\l
+> atrás de algo em RUSTBORO?
+
+@ PetalburgWoods_Text_ICantBeWastingTime
+< Uh-oh! It's a crisis!\n
+< I can't be wasting time!
+> Ai, ai! É uma crise!\n
+> Não posso perder tempo!
+
+@ PetalburgWoods_Text_YoureLoadedWithItems
+< You're loaded with items.\n
+< I can't give you this GREAT BALL.
+> A sua MOCHILA está cheia de itens.\n
+> Não posso lhe dar esta GRANDE BOLA.
+
+@ PetalburgWoods_Text_GoBugPokemonTeam
+< I caught a whole bunch of POKéMON!\p
+< Go, go, go!\n
+< My BUG POKéMON team!
+> Eu capturei um montão de POKéMON!\p
+> Vai, vai, vai!\n
+> Minha equipe de POKéMON INSETO!
+
+@ PetalburgWoods_Text_ICouldntWin
+< I have all these POKéMON,\n
+< but I couldn't win…
+> Tenho todos esses POKéMON,\n
+> mas não consegui vencer…
+
+@ PetalburgWoods_Text_ImOutOfPokeBalls
+< I caught a bunch of POKéMON.\n
+< Now I'm out of POKé BALLS.
+> Capturei um montão de POKéMON.\n
+> Agora fiquei sem POKé BOLAS.
+
+@ PetalburgWoods_Text_InstantlyPopularWithBugPokemon
+< If you take BUG POKéMON to school,\n
+< you get to be instantly popular!
+> Se você levar POKéMON INSETO para a\n
+> escola, fica popular na hora!
+
+@ PetalburgWoods_Text_CantBePopularIfILose
+< I can't be popular if I lose.
+> Não dá para ser popular se eu perder.
+
+@ PetalburgWoods_Text_PeopleRespectYou
+< If you have a big BUG POKéMON,\n
+< people respect you for it.
+> Quem tem um POKéMON INSETO grande\n
+> ganha o respeito de todo mundo.
+
+@ PetalburgWoods_Text_IWantRematch1
+< I want a rematch when my BUG\n
+< POKéMON grow up!\p
+< I'm registering you in my POKéNAV!
+> Quero uma revanche quando os meus\n
+> POKéMON INSETO crescerem!\p
+> Vou registrar você no meu POKéNAV!
+
+@ PetalburgWoods_Text_IWantRematch2
+< I want a rematch when my BUG \n
+< POKéMON grow up!\p
+< I'm registering you in my POKéNAV!
+> Quero uma revanche quando os meus\n
+> POKéMON INSETO crescerem!\p
+> Vou registrar você no meu POKéNAV!
+
+@ PetalburgWoods_Text_MyPokemonHaveGrown
+< My BUG POKéMON have grown.\n
+< I'll be popular again.
+> Os meus POKéMON INSETO cresceram.\n
+> Vou ficar popular de novo.
+
+@ PetalburgWoods_Text_CantBePopularIfLose
+< I can't be popular if I lose.
+> Não dá para ser popular se eu perder.
+
+@ PetalburgWoods_Text_IveBeenTrainingHard
+< You get to be popular if you have\n
+< strong POKéMON, right?\l
+< So, I've been training hard.
+> Quem tem POKéMON fortes fica popular,\n
+> não é?\l
+> Por isso, venho treinando muito.
+
+@ PetalburgWoods_Text_StayOutOfTallGrass
+< Yo, there!\n
+< Your POKéMON doing okay?\p
+< If your POKéMON are weak and you want\n
+< to avoid battles, you should stay out\l
+< of tall grass.
+> Ei, você aí!\n
+> Os seus POKéMON estão bem?\p
+> Se os seus POKéMON estão fracos e você\n
+> quer evitar batalhas, é melhor ficar\l
+> longe do mato alto.
+
+@ PetalburgWoods_Text_HiddenItemsExplanation
+< Sometimes, there are things on the\n
+< ground even if you can't see them.\p
+< That's why I always check where I'm\n
+< walking.
+> Às vezes há coisas no chão, mesmo\n
+> que você não consiga vê-las.\p
+> Por isso eu sempre olho bem onde\n
+> estou pisando.
+
+@ PetalburgWoods_Text_TryUsingThisItem
+< Oh, neat!\n
+< That's the BADGE from RUSTBORO GYM!\p
+< You must be a TRAINER.\n
+< You should try using this item.
+> Ah, que legal! Essa é a INSÍGNIA\n
+> do GINÁSIO de RUSTBORO!\p
+> Você deve ser TREINADOR.\n
+> Experimente usar este item.
+
+@ PetalburgWoods_Text_MiracleSeedExplanation
+< It's a MIRACLE SEED.\n
+< If a POKéMON holds that item, its\l
+< GRASS-type moves become stronger.\p
+< Besides MIRACLE SEED, I think there are\n
+< other convenient items for POKéMON\l
+< to hold.
+> É uma SEMENTE VIVA.\n
+> Se um POKéMON segurar esse item,\l
+> os golpes de tipo PLANTA dele ficam\l
+> mais fortes.\p
+> Além da SEMENTE VIVA, acho que\n
+> há outros itens úteis para os POKéMON\l
+> segurarem.
+
+@ PetalburgWoods_Text_TrainerTipsExperience
+< TRAINER TIPS\p
+< Any POKéMON that appears even once\n
+< in a battle is awarded EXP Points.\p
+< To raise a weak POKéMON, put it at the\n
+< left of the team list.\p
+< As soon as a battle starts, switch it\n
+< out. It will earn EXP Points without\l
+< being exposed to any harm.
+> DICAS DE TREINADOR\p
+> Todo POKéMON que aparece em uma\n
+> batalha, nem que seja uma vez,\l
+> ganha Pontos de EXP.\p
+> Para treinar um POKéMON fraco, ponha-o\n
+> à esquerda da lista da equipe.\p
+> Assim que a batalha começar, troque-o.\n
+> Ele vai ganhar Pontos de EXP. sem\l
+> correr nenhum perigo.
+
+@ PetalburgWoods_Text_TrainerTipsPP
+< TRAINER TIPS\p
+< In addition to Hit Points (HP), POKéMON\n
+< have Power Points (PP) that are used to\l
+< make moves during battle.\p
+< If a POKéMON runs out of PP, it must be\n
+< taken to a POKéMON CENTER.
+> DICAS DE TREINADOR\p
+> Além dos Pontos de Saúde (PS), os\n
+> POKéMON têm Pontos de Poder (PP),\l
+> gastos ao usar golpes na batalha.\p
+> Se um POKéMON ficar sem PP, ele precisa\n
+> ser levado a um CENTRO POKéMON.
+
+# --- ROUTE 102 ---------------------------------------------------------------
+@ Route102_Text_WatchMeCatchPokemon
+< WALLY: {PLAYER}…\n
+< POKéMON hide in tall grass like this,\l
+< don't they?\p
+< Please watch me and see if I can\n
+< catch one properly.\p
+< …Whoa!
+> WALLY: {PLAYER}…\n
+> Os POKéMON se escondem em mato alto\l
+> assim, não é?\p
+> Por favor, fique olhando para ver se\n
+> eu consigo capturar um direitinho.\p
+> …Opa!
+
+@ Route102_Text_WallyIDidIt
+< WALLY: I did it… It's my…\n
+< My POKéMON!
+> WALLY: Consegui… É o meu…\n
+> O meu POKéMON!
+
+@ Route102_Text_LetsGoBack
+< {PLAYER}, thank you!\n
+< Let's go back to the GYM!
+> {PLAYER}, obrigado!\n
+> Vamos voltar ao GINÁSIO!
+
+@ Route102_Text_ImNotVeryTall
+< I'm…not very tall, so I sink right\n
+< into tall grass.\p
+< The grass goes up my nose and…\n
+< Fwafwafwafwafwa…\p
+< Fwatchoo!
+> Eu… não sou muito alto, então afundo\n
+> no mato alto.\p
+> O mato entra no meu nariz e…\n
+> Fuafuafuafuafua…\p
+> Atchim!
+
+@ Route102_Text_CatchWholeBunchOfPokemon
+< I'm going to catch a whole bunch of\n
+< POKéMON!
+> Vou capturar um montão de\n
+> POKéMON!
+
+@ Route102_Text_RouteSignOldale
+< ROUTE 102\n
+< {RIGHT_ARROW} OLDALE TOWN
+> ROTA 102\n
+> {RIGHT_ARROW} VILA OLDALE
+
+@ Route102_Text_RouteSignPetalburg
+< ROUTE 102\n
+< {LEFT_ARROW} PETALBURG CITY
+> ROTA 102\n
+> {LEFT_ARROW} CIDADE PETALBURG
+
+# --- ROUTE 103 ---------------------------------------------------------------
+@ Route103_Text_MayRoute103Pokemon
+< MAY: Let's see… The POKéMON found\n
+< on ROUTE 103 include…
+> MAY: Vamos ver… Os POKéMON que\n
+> vivem na ROTA 103 são…
+
+@ Route103_Text_MayLetsBattle
+< Oh, hi, {PLAYER}{KUN}!\p
+< …Oh, I see, my dad gave you\n
+< a POKéMON as a gift.\p
+< Since we're here, let's have a quick\n
+< battle!\p
+< I'll give you a taste of what being\n
+< a TRAINER is like.
+> Ah, oi, {PLAYER}{KUN}!\p
+> …Ah, entendi, o meu pai lhe deu\n
+> um POKéMON de presente.\p
+> Já que estamos aqui, vamos ter uma\n
+> batalha rapidinha!\p
+> Vou mostrar um pouquinho de como é\n
+> ser TREINADOR.
+
+@ Route103_Text_MayDefeated
+< Wow! That's great!\n
+< {PLAYER}{KUN}, you're pretty good!
+> Uau! Que demais!\n
+> {PLAYER}{KUN}, você manda muito bem!
+
+@ Route103_Text_MayTimeToHeadBack
+< MAY: I think I know why my dad has\n
+< an eye out for you now.\p
+< I mean, you just got that POKéMON,\n
+< but it already likes you.\p
+< You might be able to befriend any\n
+< kind of POKéMON easily.\p
+< Well, it's time to head back to\n
+< the LAB.
+> MAY: Acho que sei por que o meu pai\n
+> está de olho em você.\p
+> Quer dizer, você acabou de ganhar esse\n
+> POKéMON, mas ele já gosta de você.\p
+> Talvez você consiga fazer amizade\n
+> com qualquer POKéMON facilmente.\p
+> Bem, está na hora de voltar\n
+> ao LABORATÓRIO.
+
+@ Route103_Text_BrendanRoute103Pokemon
+< BRENDAN: Okay, so it's this one and\n
+< that one that live on ROUTE 103…
+> BRENDAN: Certo, então este e aquele\n
+> vivem na ROTA 103…
+
+@ Route103_Text_BrendanLetsBattle
+< Hey, it's {PLAYER}!\p
+< …Oh, yeah, Dad gave you a POKéMON.\p
+< Since we're here, how about a little\n
+< battle?\p
+< I'll teach you what being a TRAINER's\n
+< about!
+> Ei, é {PLAYER}!\p
+> …Ah, é, o papai lhe deu um POKéMON.\p
+> Já que estamos aqui, que tal uma\n
+> batalhinha?\p
+> Vou ensinar como é ser TREINADOR!
+
+@ Route103_Text_BrendanDefeated
+< Huh, {PLAYER}, you're not too shabby.
+> Hum, {PLAYER}, até que você leva jeito.
+
+@ Route103_Text_BrendanTimeToHeadBack
+< BRENDAN: I think I get it.\n
+< I think I know why my dad has his eye\l
+< out for you now.\p
+< Look, your POKéMON already likes you,\n
+< even though you just got it.\p
+< {PLAYER}, I get the feeling that you\n
+< could befriend any POKéMON with ease.\p
+< We should head back to the LAB.
+> BRENDAN: Acho que entendi.\n
+> Acho que sei por que o meu pai está\l
+> de olho em você.\p
+> Olha, o seu POKéMON já gosta de você,\n
+> e você acabou de ganhá-lo.\p
+> {PLAYER}, tenho a impressão de que\n
+> você faria amizade com qualquer\l
+> POKéMON facilmente.\p
+> É melhor voltarmos ao LABORATÓRIO.
+
+@ Route103_Text_ShouldHaveBroughtPotion
+< My POKéMON is staggeringly tired…\n
+< I should have brought a POTION…
+> O meu POKéMON está exausto…\n
+> Eu devia ter trazido uma POÇÃO…
+
+@ Route103_Text_ShortcutToOldale
+< If you cross the sea from here,\n
+< it'll be a shortcut to OLDALE TOWN.\p
+< Fufufu, that's useful, isn't it?
+> Se você atravessar o mar daqui,\n
+> é um atalho para a VILA OLDALE.\p
+> Hehehe, útil, não é?
+
+@ Route103_Text_RouteSign
+< ROUTE 103\n
+< {DOWN_ARROW} OLDALE TOWN
+> ROTA 103\n
+> {DOWN_ARROW} VILA OLDALE
+
+# --- ROUTE 104 ---------------------------------------------------------------
+@ Route104_Text_BrineyLivesInSeasideCottage
+< That seaside cottage is where\n
+< MR. BRINEY lives.\p
+< He was once a mighty sailor who never\n
+< feared the sea, however stormy.
+> Naquele chalé à beira-mar mora\n
+> o SR. BRINEY.\p
+> Ele já foi um marinheiro valente que\n
+> nunca temeu o mar, por mais bravo\l
+> que estivesse.
+
+@ Route104_Text_WhatsItLikeAtBottomOfSea
+< The sea, huh?\p
+< I wonder what it's like at the bottom\n
+< of the sea?
+> O mar, hein?\p
+> Como será lá no fundo\n
+> do mar?
+
+@ Route104_Text_ThrowBallAtWeakenedPokemon
+< If you're going to throw a POKé BALL,\n
+< weaken the wild POKéMON first.\p
+< It will be easier to catch if it's been\n
+< poisoned, burned, or lulled to sleep.
+> Se vai jogar uma POKé BOLA,\n
+> enfraqueça o POKéMON selvagem antes.\p
+> Fica mais fácil capturá-lo se ele\n
+> estiver envenenado, queimado ou\l
+> dormindo.
+
+@ Route104_Text_OnlyThrowBallAtWildPokemon
+< You're a thief if you try to steal\n
+< someone else's POKéMON.\p
+< You should throw POKé BALLS only at\n
+< wild POKéMON.
+> Tentar roubar o POKéMON dos outros\n
+> é coisa de ladrão.\p
+> Só jogue POKé BOLAS em POKéMON\n
+> selvagens.
+
+@ Route104_Text_ImNotATrainer
+< Oh, no, I'm not a TRAINER.\p
+< But that's right, if TRAINERS lock eyes,\n
+< it's a challenge to battle.\p
+< If you don't want to battle, stay out\n
+< of their sight.
+> Ah, não, eu não sou TREINADOR.\p
+> Mas é isso mesmo: se dois TREINADORES\n
+> se olham nos olhos, é um desafio\l
+> para batalhar.\p
+> Se não quiser batalhar, fique longe\n
+> da vista deles.
+
+@ Route104_Text_LikeFillingMouthWithSeedsTakeThis
+< I like filling my mouth with seeds,\n
+< then spitting them out fast!\p
+< You can have this, so you try it out!\p
+< Use it on a POKéMON, and it will learn\n
+< a move for firing seeds rapidly.
+> Adoro encher a boca de sementes e\n
+> depois cuspir todas bem rápido!\p
+> Pode ficar com isto, experimente!\p
+> Use em um POKéMON, e ele vai aprender\n
+> um golpe que dispara sementes\l
+> sem parar.
+
+@ Route104_Text_TMsAreOneTimeUse
+< A word of advice!\p
+< A TM, TECHNICAL MACHINE, is good only\n
+< for one-time use.\p
+< Once you use it, it's gone.\n
+< Think twice before using it!
+> Um conselho!\p
+> Uma MT, MÁQUINA TÉCNICA, só pode\n
+> ser usada uma vez.\p
+> Depois de usada, ela some.\n
+> Pense bem antes de usar!
+
+@ Route104_Text_DontNeedThisTakeIt
+< This FLOWER SHOP started selling\n
+< saplings recently.\p
+< It made me so happy, I went overboard\n
+< shopping.\p
+< I don't need this WHITE HERB anymore.\n
+< Would you take it, please?
+> Esta FLORICULTURA começou a vender\n
+> mudas há pouco tempo.\p
+> Fiquei tão feliz que exagerei nas\n
+> compras.\p
+> Não preciso mais desta ERVA BRANCA.\n
+> Pode ficar com ela, por favor?
+
+@ Route104_Text_FlowerShopSellingSaplings
+< This FLOWER SHOP started selling\n
+< saplings recently.\p
+< It made me so happy, I went overboard\n
+< shopping. Where should I put them?
+> Esta FLORICULTURA começou a vender\n
+> mudas há pouco tempo.\p
+> Fiquei tão feliz que exagerei nas\n
+> compras. Onde vou pôr tudo isso?
+
+@ Route104_Text_MrBrineysCottage
+< MR. BRINEY'S COTTAGE
+> CHALÉ DO SR. BRINEY
+
+@ Route104_Text_RouteSignPetalburg
+< ROUTE 1O4\n
+< {RIGHT_ARROW} PETALBURG CITY
+> ROTA 104\n
+> {RIGHT_ARROW} CIDADE PETALBURG
+
+@ Route104_Text_RouteSignRustboro
+< ROUTE 1O4\n
+< {UP_ARROW} RUSTBORO CITY
+> ROTA 104\n
+> {UP_ARROW} CIDADE RUSTBORO
+
+@ Route104_Text_PrettyPetalFlowShop
+< PRETTY PETAL FLOWER SHOP
+> FLORICULTURA PRETTY PETAL
+
+@ Route104_Text_TrainerTipsDoubleBattles
+< TRAINER TIPS\p
+< In the HOENN region there are pairs\n
+< of TRAINERS who challenge others\l
+< for 2-on-2 POKéMON battles called\l
+< DOUBLE BATTLES.\p
+< In a DOUBLE BATTLE, the TRAINER must\n
+< send out two POKéMON, the one at the\l
+< left of the list and the top one.\l
+< Watch how POKéMON are lined up.
+> DICAS DE TREINADOR\p
+> Na região de HOENN, há duplas de\n
+> TREINADORES que desafiam outros para\l
+> batalhas POKéMON de 2 contra 2,\l
+> as BATALHAS DUPLAS.\p
+> Numa BATALHA DUPLA, o TREINADOR deve\n
+> enviar dois POKéMON: o da esquerda da\l
+> lista e o de cima.\l
+> Preste atenção na ordem dos POKéMON.
+
+@ Route104_Text_MayWeShouldRegister
+< MAY: Oh, hi, {PLAYER}{KUN}!\p
+< DEVON upgraded your POKéNAV with\n
+< the MATCH CALL system, huh?\p
+< We should register each other so we\n
+< can get in contact anytime.
+> MAY: Ah, oi, {PLAYER}{KUN}!\p
+> A DEVON pôs o sistema MATCH CALL\n
+> no seu POKéNAV, é?\p
+> Vamos nos registrar para a gente\n
+> poder se falar a qualquer hora.
+
+@ Route104_Text_RegisteredMay
+< {PLAYER} registered MAY\n
+< in the POKéNAV.
+> {PLAYER} registrou MAY\n
+> no POKéNAV.
+
+@ Route104_Text_MayHowsYourPokedex
+< MAY: Oh, by the way, {PLAYER}{KUN},\n
+< how's your POKéDEX coming along?
+> MAY: Ah, aliás, {PLAYER}{KUN},\n
+> como vai a sua POKéDEX?
+
+@ Route104_Text_MayMinesDecentLetsBattle
+< Mine's looking pretty decent.\n
+< So…\l
+< How about a little battle?
+> A minha está indo bem.\n
+> Então…\l
+> Que tal uma batalhinha?
+
+@ Route104_Text_MayHaventRaisedPokemon
+< MAY: Oh, what's the matter?\p
+< Haven't you caught or raised your\n
+< POKéMON very much?\p
+< That's not very good for a TRAINER!
+> MAY: Ah, qual é o problema?\p
+> Você não capturou nem treinou\n
+> muitos POKéMON ainda?\p
+> Isso não é nada bom para um TREINADOR!
+
+@ Route104_Text_MayLetsBattle
+< MAY: So, what do you think?\n
+< How about a little battle here?
+> MAY: E então, o que acha?\n
+> Que tal uma batalhinha aqui?
+
+@ Route104_Text_MayIntro
+< MAY: You just became a TRAINER,\n
+< {PLAYER}{KUN}. I'm not going to lose!
+> MAY: Você acabou de virar TREINADOR,\n
+> {PLAYER}{KUN}. Eu não vou perder!
+
+@ Route104_Text_MayDefeat
+< Yikes!\n
+< You're better than I expected!
+> Caramba!\n
+> Você é melhor do que eu esperava!
+
+@ Route104_Text_MayPostBattle
+< MAY: I can tell you've gotten pretty\n
+< good with the way you handle POKéMON.\p
+< But instead of only making them\n
+< battle, you should be like MR. BRINEY.\p
+< It's important to become friends with\n
+< POKéMON, too.
+> MAY: Dá para ver que você já lida\n
+> muito bem com os POKéMON.\p
+> Mas, em vez de só fazê-los lutar,\n
+> você devia ser como o SR. BRINEY.\p
+> Também é importante fazer amizade\n
+> com os POKéMON.
+
+@ Route104_Text_BrendanWeShouldRegister
+< BRENDAN: Oh, hey, {PLAYER}!\p
+< Cool, you had DEVON install the MATCH\n
+< CALL system on your POKéNAV!\p
+< Let's register each other in our\n
+< POKéNAVS so we can keep in touch.
+> BRENDAN: Ah, ei, {PLAYER}!\p
+> Legal, a DEVON pôs o sistema MATCH\n
+> CALL no seu POKéNAV!\p
+> Vamos nos registrar nos nossos\n
+> POKéNAVS para manter contato.
+
+@ Route104_Text_RegisteredBrendan
+< {PLAYER} registered BRENDAN\n
+< in the POKéNAV.
+> {PLAYER} registrou BRENDAN\n
+> no POKéNAV.
+
+@ Route104_Text_BrendanHowsYourPokedex
+< BRENDAN: {PLAYER}, how's your POKéDEX?\n
+< Have you filled in any pages yet?
+> BRENDAN: {PLAYER}, e a sua POKéDEX?\n
+> Já preencheu alguma página?
+
+@ Route104_Text_BrendanDoingGreatLetsBattle
+< Me, I'm doing great!\p
+< Want to check out how good I am with\n
+< a battle?
+> Eu? Estou indo muito bem!\p
+> Quer ver o quanto eu sou bom em\n
+> uma batalha?
+
+@ Route104_Text_BrendanNoConfidence
+< BRENDAN: What's the matter? Don't have\n
+< any confidence in your POKéMON?
+> BRENDAN: Qual é o problema? Não\n
+> confia nos seus POKéMON?
+
+@ Route104_Text_BrendanLetsBattle
+< BRENDAN: What's up?\n
+< Want to have a battle with me?
+> BRENDAN: E aí?\n
+> Quer batalhar comigo?
+
+@ Route104_Text_BrendanIntro
+< BRENDAN: I know you just became\n
+< a TRAINER, but I won't go easy!
+> BRENDAN: Sei que você acabou de virar\n
+> TREINADOR, mas não vou pegar leve!
+
+@ Route104_Text_BrendanDefeat
+< Hmm…\n
+< You're pretty good.
+> Hum…\n
+> Você manda bem.
+
+@ Route104_Text_BrendanPostBattle
+< BRENDAN: You've gotten pretty decent\n
+< at handling POKéMON.\p
+< But, you know, you shouldn't just be\n
+< making POKéMON battle.\p
+< Like MR. BRINEY, it's important to\n
+< become friends with your POKéMON.
+> BRENDAN: Você está lidando bem\n
+> com os POKéMON.\p
+> Mas, sabe, você não devia só\n
+> fazer os POKéMON batalharem.\p
+> Como o SR. BRINEY, é importante\n
+> fazer amizade com os seus POKéMON.
+
+# --- MR. BRINEY'S COTTAGE and the trip to DEWFORD ---------------------------
+@ Route104_MrBrineysHouse_Text_WaitUpPeeko
+< MR. BRINEY: Hold on, lass!\n
+< Wait up, PEEKO!
+> SR. BRINEY: Calma, mocinha!\n
+> Espere, PEEKO!
+
+@ Route104_MrBrineysHouse_Text_ItsYouLetsSailToDewford
+< Hm? You're {PLAYER}{KUN}!\n
+< You saved my darling PEEKO!\l
+< We owe so much to you!\p
+< What's that?\n
+< You want to sail with me?\p
+< Hmhm…\p
+< You have a LETTER bound for DEWFORD\n
+< and a package for SLATEPORT, then?\p
+< Quite the busy life you must lead!\p
+< But, certainly, what you're asking is\n
+< no problem at all.\p
+< You've come to the right man!\n
+< We'll set sail for DEWFORD.
+> Hum? É {PLAYER}{KUN}!\n
+> Você salvou a minha querida PEEKO!\l
+> Devemos tanto a você!\p
+> Como é?\n
+> Quer navegar comigo?\p
+> Hmhm…\p
+> Então você tem um ENVELOPE para\n
+> DEWFORD e um pacote para SLATEPORT?\p
+> Que vida agitada você deve levar!\p
+> Mas, claro, o seu pedido não é\n
+> problema nenhum.\p
+> Veio falar com a pessoa certa!\n
+> Vamos zarpar para DEWFORD.
+
+@ Route104_MrBrineysHouse_Text_SetSailForDewford
+< MR. BRINEY: DEWFORD it is, then!\p
+< Anchors aweigh!\n
+< PEEKO, we're setting sail, my darling!
+> SR. BRINEY: Então é DEWFORD!\p
+> Levantar âncora!\n
+> PEEKO, vamos zarpar, minha querida!
+
+@ Route104_MrBrineysHouse_Text_DeclineDeliverySail
+< MR. BRINEY: Is that so?\n
+< Your deliveries can wait?\p
+< You just go on and tell me whenever\n
+< you want to set sail!
+> SR. BRINEY: É mesmo?\n
+> As suas entregas podem esperar?\p
+> É só me avisar quando quiser\n
+> zarpar!
+
+@ Route104_MrBrineysHouse_Text_NeedToMakeDeliveriesSailToDewford
+< MR. BRINEY: Ahoy!\n
+< I know exactly what you want to say!\p
+< You're to deliver a LETTER to DEWFORD\n
+< and a package to SLATEPORT.\p
+< What you need me to do is no problem\n
+< at all--I'm the man for the job!\p
+< First, we'll set sail for DEWFORD.
+> SR. BRINEY: Ó de bordo!\n
+> Sei exatamente o que você quer dizer!\p
+> Você precisa entregar um ENVELOPE em\n
+> DEWFORD e um pacote em SLATEPORT.\p
+> O que você me pede não é problema\n
+> nenhum. É comigo mesmo!\p
+> Primeiro, vamos zarpar para DEWFORD.
+
+@ Route104_MrBrineysHouse_Text_NeedToDeliverPackageSailToDewford
+< MR. BRINEY: Ahoy!\n
+< I know exactly what you want to say!\p
+< You're to deliver a package to\n
+< CAPT. STERN in SLATEPORT.\p
+< What you need me to do is no problem\n
+< at all--I'm the man for the job!\p
+< First, we'll set sail for DEWFORD.
+> SR. BRINEY: Ó de bordo!\n
+> Sei exatamente o que você quer dizer!\p
+> Você precisa entregar um pacote ao\n
+> CAP. STERN em SLATEPORT.\p
+> O que você me pede não é problema\n
+> nenhum. É comigo mesmo!\p
+> Primeiro, vamos zarpar para DEWFORD.
+
+@ Route104_MrBrineysHouse_Text_WhereAreWeBound
+< MR. BRINEY: Ahoy!\n
+< For you, I'll go out to sea anytime!\p
+< Now, my friend, where are we bound?
+> SR. BRINEY: Ó de bordo!\n
+> Por você, vou ao mar a qualquer hora!\p
+> Agora me diga: para onde vamos?
+
+@ Route104_MrBrineysHouse_Text_TellMeWheneverYouWantToSail
+< MR. BRINEY: Is that so?\n
+< Well, PEEKO owes her life to you.\p
+< You just go on and tell me whenever\n
+< you want to set sail!
+> SR. BRINEY: É mesmo?\n
+> Bem, a PEEKO deve a vida a você.\p
+> É só me avisar quando quiser\n
+> zarpar!
+
+@ Route104_MrBrineysHouse_Text_Peeko
+< PEEKO: Pii piihyoro!
+> PEEKO: Pii piihyoro!
+
+@ Route104_Text_DadPokenavCall
+< … … … … … …\n
+< … … … … … Beep!\p
+< DAD: Oh, {PLAYER}?\p
+< … … … … … …\n
+< Where are you now?\l
+< It sounds windy wherever you are.\p
+< I just heard from DEVON's MR. STONE\n
+< about your POKéNAV, so I decided\l
+< to give you a call.\p
+< It sounds like you're doing fine,\n
+< so that's fine with me.\p
+< You take care now.\p
+< … … … … … …\n
+< … … … … … Click!
+> … … … … … …\n
+> … … … … … Bipe!\p
+> PAI: Ah, {PLAYER}?\p
+> … … … … … …\n
+> Onde você está agora?\l
+> Parece que está ventando aí.\p
+> O SR. STONE, da DEVON, acabou de me\n
+> contar do seu POKéNAV, então\l
+> resolvi ligar para você.\p
+> Parece que você está bem,\n
+> e isso me basta.\p
+> Cuide-se.\p
+> … … … … … …\n
+> … … … … … Clique!
+
+@ Route104_Text_RegisteredDadInPokenav
+< Registered DAD NORMAN\n
+< in the POKéNAV.
+> PAI NORMAN registrado\n
+> no POKéNAV.
+
+@ Route104_Text_LandedInDewfordDeliverLetter
+< MR. BRINEY: Ahoy!\n
+< We've hit land in DEWFORD.\p
+< I suppose you're off to deliver that\n
+< LETTER to, who was it now, STEVEN!
+> SR. BRINEY: Ó de bordo!\n
+> Chegamos a DEWFORD.\p
+> Imagino que você vá entregar aquele\n
+> ENVELOPE para… quem era mesmo?\l
+> STEVEN!
+
+# --- OLDALE TOWN: houses, MART, CENTER ---------------------------------------
+@ OldaleTown_House1_Text_LeftPokemonGoesOutFirst
+< When a POKéMON battle starts, the one\n
+< at the left of the list goes out first.\p
+< So, when you get more POKéMON in your\n
+< party, try switching around the order\l
+< of your POKéMON.\p
+< It could give you an advantage.
+> Quando uma batalha POKéMON começa,\n
+> o primeiro da lista, à esquerda, entra\l
+> primeiro.\p
+> Então, quando tiver mais POKéMON na\n
+> equipe, experimente mudar a ordem\l
+> dos seus POKéMON.\p
+> Isso pode lhe dar uma vantagem.
+
+@ OldaleTown_House2_Text_PokemonLevelUp
+< When POKéMON battle, they eventually\n
+< level up and become stronger.
+> Quando os POKéMON batalham, acabam\n
+> subindo de nível e ficando mais fortes.
+
+@ OldaleTown_House2_Text_YoullGoFurtherWithStrongPokemon
+< If the POKéMON with you become\n
+< stronger, you'll be able to go farther\l
+< away from here.
+> Se os POKéMON que estão com você\n
+> ficarem mais fortes, você vai poder\l
+> ir mais longe daqui.
+
+@ OldaleTown_Mart_Text_PokeBallsAreSoldOut
+< The clerk says they're all sold out.\n
+< I can't buy any POKé BALLS.
+> O vendedor disse que esgotou tudo.\n
+> Não consigo comprar POKé BOLAS.
+
+@ OldaleTown_Mart_Text_ImGoingToBuyPokeBalls
+< I'm going to buy a bunch of POKé BALLS\n
+< and catch a bunch of POKéMON!
+> Vou comprar um montão de POKé BOLAS\n
+> e capturar um montão de POKéMON!
+
+@ OldaleTown_Mart_Text_RestoreHPWithPotion
+< If a POKéMON gets hurt and loses its HP\n
+< and faints, it won't be able to battle.\p
+< To prevent your POKéMON from fainting,\n
+< restore its HP with a POTION.
+> Se um POKéMON se machuca, perde os PS\n
+> e desmaia, ele não pode batalhar.\p
+> Para evitar que os seus POKéMON\n
+> desmaiem, recupere os PS com POÇÃO.
+
+@ OldaleTown_PokemonCenter_1F_Text_TrainersCanUsePC
+< That PC in the corner there is\n
+< for any POKéMON TRAINER to use.\p
+< Naturally, that means you're welcome\n
+< to use it, too.
+> Aquele PC no canto pode ser usado\n
+> por qualquer TREINADOR POKéMON.\p
+> Ou seja, você também pode\n
+> usá-lo à vontade.
+
+@ OldaleTown_PokemonCenter_1F_Text_PokemonCentersAreGreat
+< POKéMON CENTERS are great!\p
+< You can use their services as much\n
+< as you like, and it's all for free.\l
+< You never have to worry!
+> Os CENTROS POKéMON são ótimos!\p
+> Você pode usar os serviços quanto\n
+> quiser, e é tudo de graça.\l
+> Nunca precisa se preocupar!
+
+@ OldaleTown_PokemonCenter_1F_Text_WirelessClubNotAvailable
+< The POKéMON WIRELESS CLUB on\n
+< the second floor was built recently.\p
+< But they say they're still making\n
+< adjustments.
+> O CLUBE SEM FIO POKéMON do\n
+> segundo andar foi aberto há pouco.\p
+> Mas dizem que ainda estão fazendo\n
+> ajustes.
+
+@ OldaleTown_PokemonCenter_1F_Text_TradedInWirelessClub
+< The POKéMON WIRELESS CLUB on\n
+< the second floor was built recently.\p
+< I traded POKéMON right away.
+> O CLUBE SEM FIO POKéMON do\n
+> segundo andar foi aberto há pouco.\p
+> Eu troquei POKéMON na mesma hora.

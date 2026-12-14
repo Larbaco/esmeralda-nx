@@ -1,0 +1,125 @@
+# Wave 2: the PROFILE MAN (data/scripts/profile_man.inc). His speech is printed by tests/route/menus.replay,
+# so it belongs to the first hours although waves.txt put the file in wave 4. A profile is four Easy Chat
+# words: "perfil".
+
+@ ProfileMan_Text_CollectTrainerProfiles
+< Hello there, TRAINER!\n
+< You've got a wonderful smile, there.\p
+< I have a hobby--collecting the profiles\n
+< of POKéMON TRAINERS.
+> Olá, TREINADOR!\n
+> Que sorriso lindo você tem.\p
+> Tenho um hobby: coleciono os perfis\n
+> de TREINADORES POKéMON.
+
+@ ProfileMan_Text_MayISeeYourProfile
+< So, how about it?\n
+< May I see your profile?
+> E então?\n
+> Posso ver o seu perfil?
+
+@ ProfileMan_Text_EasyChatExplanation
+< You make your own profile by putting\n
+< together four words or phrases.\p
+< Here, I'll show you an example of a\n
+< profile using four pieces of text.\p
+< You can switch those four pieces with\n
+< other text pieces any which way you\l
+< like to make your own profile.\p
+< There are a lot of text pieces that\n
+< you can use.\p
+< They are arranged in groups like\n
+< POKéMON, lifestyles, and hobbies so\l
+< it is easier to look them up.\p
+< So, first, choose the group of text\n
+< pieces to display a list of choices.\p
+< Then, pick the choice you want.\p
+< Repeat for the remaining text choices,\n
+< and you'll have your very own profile.
+> O seu perfil é feito de quatro\n
+> palavras ou frases juntas.\p
+> Veja, vou mostrar um exemplo de\n
+> perfil com quatro pedaços de texto.\p
+> Você pode trocar esses quatro pedaços\n
+> por outros do jeito que quiser\l
+> para montar o seu próprio perfil.\p
+> Há muitos pedaços de texto para usar.\p
+> Eles ficam em grupos, como POKéMON,\n
+> estilo de vida e passatempos, para\l
+> facilitar a busca.\p
+> Primeiro, escolha o grupo de textos\n
+> para ver a lista de opções.\p
+> Depois, escolha a opção que quiser.\p
+> Repita com os outros textos e pronto:\n
+> você terá o seu próprio perfil.
+
+@ ProfileMan_Text_LetsSeeItThen
+< Yes! Thank you!\n
+< So, let's see it, then.
+> Sim! Obrigado!\n
+> Então vamos ver.
+
+@ ProfileMan_Text_ImagineYouWouldHaveWonderfulProfile
+< Oh, no, really?\p
+< I imagine someone like you would have\n
+< a wonderful profile…
+> Ah, não, sério?\p
+> Imagino que alguém como você tenha\n
+> um perfil maravilhoso…
+
+@ ProfileMan_Text_NotIntoItRightNow
+< Oh? You're not into it right now?\p
+< Well, anytime is good by me!
+> Ah? Você não está a fim agora?\p
+> Bem, para mim qualquer hora serve!
+
+@ ProfileMan_Text_YouHaveWonderfulSmile
+< Hello there, TRAINER!\n
+< You've got a wonderful smile.
+> Olá, TREINADOR!\n
+> Que sorriso lindo você tem.
+
+@ ProfileMan_Text_MayISeeYourNewProfile
+< May I see your new profile?
+> Posso ver o seu novo perfil?
+
+@ ProfileMan_Text_EvenBetterThanLastProfile
+< Yes! Thank you!\p
+< I hope it's even better than the profile\n
+< you showed me before.
+> Sim! Obrigado!\p
+> Espero que seja ainda melhor do que\n
+> o perfil que você me mostrou antes.
+
+@ ProfileMan_Text_LikeProfileWayItIs
+< Oh, you like your profile the way it is.\p
+< I don't blame you--it's a wonderful\n
+< profile the way it is now.
+> Ah, você gosta do seu perfil como está.\p
+> Não o culpo: ele é maravilhoso\n
+> do jeito que está agora.
+
+@ ProfileMan_Text_FantasticProfile
+< F-fantastic!\p
+< Your profile, it's wonderful!\n
+< It really says what you're about.\p
+< Why, anyone hearing this profile would\n
+< be captivated by you!\p
+< Thank you!
+> F-fantástico!\p
+> O seu perfil é maravilhoso!\n
+> Mostra bem quem você é.\p
+> Quem ouvir esse perfil vai\n
+> ficar encantado com você!\p
+> Obrigado!
+
+@ ProfileMan_Text_YouKnowSecretSaying
+< Oh?\n
+< You know the secret saying!\p
+< That means you're now a fellow member\n
+< of the MYSTERY EVENT CLUB!
+> Ah?\n
+> Você sabe a frase secreta!\p
+> Isso quer dizer que agora você é\n
+> membro do CLUBE DOS EVENTOS\l
+> MISTERIOSOS!

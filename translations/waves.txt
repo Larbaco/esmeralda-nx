@@ -86,6 +86,8 @@ keep 3 file src/data/trainers.h
 2 file data/scripts/field_move_scripts.inc
 2 file data/scripts/berry_tree.inc
 2 file data/scripts/repel.inc
+# The PROFILE MAN's speech is printed by tests/route/menus.replay, in the first hours.
+2 file data/scripts/profile_man.inc
 2 file data/event_scripts.s
 2 file src/data/region_map/*
 

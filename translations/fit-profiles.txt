@@ -238,6 +238,7 @@ use field file data/text/trainers.inc
 use field file data/text/berries.inc
 use field file data/scripts/*
 use field file data/event_scripts.s
+use field file data/scripts/profile_man.inc
 
 # --- The party menu's prompts (src/data/party_menu.h: window templates, 8 dots a tile) --------------
 profile party_msg font=normal width=168 lines=1

@@ -1,0 +1,265 @@
+# The first-gym route (tests/route/first-gym.replay) with extra screenshots of the story text of
+# waves 1 and 2 in the language builds (docs/TRANSLATION.md): the gym's speakers in PETALBURG CITY and
+# RUSTBORO CITY. It adds only waits and screenshots, never a key, so it plays the same route.
+# Run: tests/translation/wave2.sh BUILD_DIR OUT_DIR
+
+# New Game to the Stone Badge: the G1 route (docs/GOAL.md).
+# Language: platform/replay.h. Run: tests/route/run.sh
+
+goto start
+
+# --- Subroutines -------------------------------------------------------------
+# A Pokemon Center's 1F (every one has the same layout): from the door mat,
+# talk to the nurse (YES heals), and leave by the mat.
+label pc-heal
+walk-to 7 4
+face UP
+press A until locked max 300
+wait 200
+screenshot w2-talk1
+press A until field max 3000
+walk-to 7 8
+hold DOWN until !locked & field & map!=MAP_OLDALE_TOWN_POKEMON_CENTER_1F & map!=MAP_PETALBURG_CITY_POKEMON_CENTER_1F & map!=MAP_RUSTBORO_CITY_POKEMON_CENTER_1F max 600
+return
+
+label oldale-heal
+walk-to 6 16
+call pc-heal
+return
+
+label petalburg-heal
+walk-to 20 16
+call pc-heal
+return
+
+label rustboro-heal
+walk-to 16 38
+call pc-heal
+return
+
+label start
+# --- Title and the new-game speech -----------------------------------------
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+screenshot title
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until task:main_menu.c:Task_NewGameBirchSpeech_WaitToShowBirch max 600
+wait-until task:main_menu.c:Task_NewGameBirchSpeech_ThisIsAPokemon max 1200
+screenshot intro
+# Birch's speech, BOY, the name AAAAAAA (A types the letter under the
+# cursor; a full name moves the cursor to OK), YES, and the truck.
+press A until map=MAP_INSIDE_OF_TRUCK max 20000
+wait-until field max 1200
+dump-map truck
+
+# --- The truck, the house and the clock ------------------------------------
+# The door opens when the truck stops; the game walks the player off it and
+# into the house (LittlerootTown StepOffTruckMale), where Mom sends the
+# player upstairs (VAR_LITTLEROOT_INTRO_STATE 4).
+walk-to 3 2
+hold RIGHT until map=MAP_LITTLEROOT_TOWN max 3000
+auto until map=MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F & field max 3000
+walk-to 8 2
+expect map=MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F
+# The wall clock: A takes the time shown, the question starts on NO.
+walk-to 5 2
+face UP
+press A until task:wallclock.c:Task_SetClock_HandleInput max 600
+press A until task:wallclock.c:Task_SetClock_HandleConfirmInput max 600
+press UP
+press A until !task:wallclock.c:Task_SetClock_HandleConfirmInput max 600
+auto until flag:FLAG_SET_WALL_CLOCK & field max 3000
+expect var:VAR_LITTLEROOT_INTRO_STATE=6
+walk-to 7 1
+auto until var:VAR_LITTLEROOT_INTRO_STATE=7 & field max 6000
+
+# --- May's house: meeting her opens the way north ---------------------------
+walk-to 8 8
+hold DOWN until map=MAP_LITTLEROOT_TOWN & field max 600
+screenshot littleroot
+walk-to 14 8
+auto until map=MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F & field max 3000
+walk-to 2 2
+expect map=MAP_LITTLEROOT_TOWN_MAYS_HOUSE_2F
+walk-to 5 5
+face UP
+press A until locked max 300
+wait 200
+screenshot w2-talk2
+auto until var:VAR_LITTLEROOT_RIVAL_STATE=3 & field max 6000
+expect var:VAR_LITTLEROOT_TOWN_STATE=1
+walk-to 1 1
+walk-to 1 8
+hold DOWN until map=MAP_LITTLEROOT_TOWN & field max 600
+
+# --- Route 101: Birch, the bag, Mudkip --------------------------------------
+walk-to 11 1
+walk-to 11 0
+hold UP until map=MAP_ROUTE101 max 600
+auto until var:VAR_ROUTE101_STATE=2 & field max 3000
+dump-map route101
+walk-to 8 14
+face LEFT
+press A until task:starter_choose.c:Task_HandleStarterChooseInput max 1200
+press RIGHT
+press A until task:starter_choose.c:Task_HandleConfirmStarterInput max 300
+press A until in_battle max 600
+auto until choosing max 3000
+wait 30
+screenshot first-battle
+battle-auto
+expect species:0=SPECIES_MUDKIP
+expect var:VAR_BIRCH_LAB_STATE=2
+
+# --- The lab: no nickname, YES to seeing May ----------------------------------
+press B until task:script_menu.c:Task_HandleYesNoInput max 3000
+press B until !task:script_menu.c:Task_HandleYesNoInput max 300
+press B until task:script_menu.c:Task_HandleYesNoInput max 3000
+press A until var:VAR_BIRCH_LAB_STATE=3 max 600
+auto until field max 3000
+
+# --- Train on Route 101 before May's Treecko L5 ------------------------------
+walk-to 6 12
+hold DOWN until map=MAP_LITTLEROOT_TOWN & field max 600
+walk-to 11 0
+hold UP until map=MAP_ROUTE101 & field max 600
+label grind101
+grind 12 4 17 4 until level:0>=8 | hp_pct:0<50
+goto trained101 if level:0>=8
+walk-to 10 0
+hold UP until map=MAP_OLDALE_TOWN & field max 600
+call oldale-heal
+walk-to 10 19
+hold DOWN until map=MAP_ROUTE101 & field max 600
+goto grind101
+label trained101
+walk-to 10 0
+hold UP until map=MAP_OLDALE_TOWN & field max 600
+screenshot oldale
+call oldale-heal
+
+# --- May on Route 103 --------------------------------------------------------
+walk-to 10 0
+hold UP until map=MAP_ROUTE103 & field max 600
+walk-to 10 4
+face UP
+press A until in_battle max 1200
+battle-auto
+expect flag:FLAG_DEFEATED_RIVAL_ROUTE103
+expect var:VAR_BIRCH_LAB_STATE=4
+
+# --- Back to the lab: the Pokedex, the Poke Balls, the Running Shoes ----------
+# May waits in Oldale; the way south crosses her scene (8-10,19).
+walk-to 10 21
+hold DOWN until map=MAP_OLDALE_TOWN & field max 600
+walk-to 10 19
+hold DOWN until map=MAP_ROUTE101 & field max 600
+walk-to 10 19
+hold DOWN until map=MAP_LITTLEROOT_TOWN & field max 600
+walk-to 7 16
+auto until var:VAR_BIRCH_LAB_STATE=5 & field max 12000
+expect flag:FLAG_SYS_POKEDEX_GET
+walk-to 6 12
+hold DOWN until map=MAP_LITTLEROOT_TOWN & field max 600
+# Mom gives the Running Shoes on the way north.
+walk-to 11 0
+expect flag:FLAG_RECEIVED_RUNNING_SHOES
+hold UP until map=MAP_ROUTE101 & field max 600
+walk-to 10 0
+hold UP until map=MAP_OLDALE_TOWN & field max 600
+
+# --- Route 102 to Petalburg ----------------------------------------------------
+walk-to 0 10
+hold LEFT until map=MAP_ROUTE102 & field max 600
+dump-map route102
+walk-to 0 7
+hold LEFT until map=MAP_PETALBURG_CITY & field max 600
+call petalburg-heal
+screenshot petalburg
+
+# --- Norman, and Wally's first Pokemon ----------------------------------------
+walk-to 15 8
+auto until map=MAP_PETALBURG_CITY_GYM & field max 1200
+walk-to 4 108
+face UP
+press A until locked max 300
+wait 200
+screenshot w2-talk3
+auto until var:VAR_PETALBURG_GYM_STATE=2 & field max 20000
+expect var:VAR_PETALBURG_CITY_STATE=3
+walk-to 4 111
+hold DOWN until map=MAP_PETALBURG_CITY & field max 600
+
+# --- Route 104 and Petalburg Woods --------------------------------------------
+call petalburg-heal
+walk-to 0 12
+hold LEFT until map=MAP_ROUTE104 & field max 600
+walk-to 10 38
+hold UP until map=MAP_PETALBURG_WOODS & field max 600
+screenshot petalburg-woods
+wait 50
+screenshot w2-petalburg-woods-popup
+# The Devon researcher and the Aqua grunt stop the player at (26,23)/(27,23).
+walk-to 14 5
+hold UP until map=MAP_ROUTE104 & field max 600
+expect var:VAR_PETALBURG_WOODS_STATE=1
+walk-to 15 0
+hold UP until map=MAP_RUSTBORO_CITY & field max 600
+call rustboro-heal
+screenshot rustboro
+wait 50
+screenshot w2-rustboro-popup
+
+# --- Train on Route 116 -----------------------------------------------------------
+walk-to 39 10
+hold RIGHT until map=MAP_ROUTE116 & field max 600
+label grind116
+grind 11 9 16 9 until level:0>=16 | hp_pct:0<45
+goto trained116 if level:0>=16
+walk-to 0 10
+hold LEFT until map=MAP_RUSTBORO_CITY & field max 600
+call rustboro-heal
+walk-to 39 10
+hold RIGHT until map=MAP_ROUTE116 & field max 600
+goto grind116
+label trained116
+walk-to 0 10
+hold LEFT until map=MAP_RUSTBORO_CITY & field max 600
+call rustboro-heal
+
+# --- The gym: its trainers on the way, then Roxanne -------------------------------
+walk-to 27 19
+hold UP until map=MAP_RUSTBORO_CITY_GYM & field max 600
+screenshot gym
+wait 50
+screenshot w2-gym-popup
+walk-to 5 3
+face UP
+press A
+wait 160
+screenshot w2-roxanne-intro
+wait 200
+screenshot w2-roxanne-intro2
+press A until in_battle max 1200
+auto until choosing max 3000
+wait 30
+screenshot roxanne
+# Through the battle to the badge fanfare after it.
+auto until !in_battle & task:sound.c:Task_Fanfare max 40000
+expect outcome=B_OUTCOME_WON
+screenshot badge
+auto until flag:FLAG_BADGE01_GET & field max 6000
+expect flag:FLAG_DEFEATED_RUSTBORO_GYM
+expect flag:FLAG_BADGE01_GET
+expect flag:FLAG_RECEIVED_TM_ROCK_TOMB
+
+# --- The trainer card shows the Stone Badge ----------------------------------------
+press START until task:Task_ShowStartMenu max 300
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=3 max 300
+press A until task:trainer_card.c:Task_TrainerCard max 300
+wait 60
+wait-until !fade max 300
+screenshot trainer-card
+press B until !task:trainer_card.c:Task_TrainerCard max 600
+wait-until task:Task_ShowStartMenu & !fade max 600
+press B until !task:Task_ShowStartMenu & field max 600
+expect flag:FLAG_BADGE01_GET

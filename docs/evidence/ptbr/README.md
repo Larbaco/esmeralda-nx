@@ -50,3 +50,21 @@ What stays English on these screens is art, not text: the type chips, `Lv`/`HP`/
 (`PROFILE`, `ABILITY`, `TRAINER MEMO`, `ITEM`, `RIBBON`, `STATS`, `MOVES`, `DESCRIPTION`), the bag's `MONEY`, the
 card, the Pokédex's `SEEN`/`OWN`/`AREA`/`CRY`/`SIZE`.
 
+## Wave 2 (2026-12-14, second run)
+
+`tests/translation/wave2.sh build/ptbr OUT` plays `tests/translation/wave2.replay`, the first-gym route with extra
+waits and screenshots of the story text (no extra keys: the route is the same). `w2-*.png` are its frames, 284x160;
+`first-gym-run.log` is the log of `tests/route/first-gym.replay` in the PT-BR build with waves 1 and 2 (PASS at
+frame 175,663, `FLAG_BADGE01_GET` set; English: PASS at 191,029, `docs/evidence/g1/run.log`).
+
+| File | Shows |
+|---|---|
+| w2-petalburg | the popup `CIDADE PETALBURG` |
+| w2-petalburg-woods | the popup `BOSQUE PETALBURG` |
+| w2-rustboro | the popup `CIDADE RUSTBORO` |
+| w2-center | the nurse: `Olá, boas-vindas ao CENTRO POKéMON.` |
+| w2-norman | NORMAN at the PETALBURG GYM: `PAI: Hum?` |
+| w2-roxanne-intro, w2-roxanne | ROXANNE: `Olá, eu sou ROXANNE, a LÍDER DO GINÁSIO POKéMON de RUSTBORO.` |
+| w2-roxanne-battle | `O que MARSHTOMP fará?`, LUTAR / MOCHILA / POKéMON / FUGIR |
+| w2-badge | `… recebeu a INSÍGNIA PEDRA de ROXANNE.` |
+

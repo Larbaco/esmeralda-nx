@@ -1,0 +1,712 @@
+# Wave 2: ROUTE 116, the TUNNELER'S REST HOUSE, RUSTURF TUNNEL, and the
+# speeches of ROUTE 116's TRAINERS (data/text/trainers.inc).
+# Style: see glossary.md. The player may be a boy or a girl, so nothing that
+# addresses the player takes a gendered ending.
+
+# --- ROUTE 116 --------------------------------------------------------------
+@ Route116_Text_ScoundrelMadeOffWithPeeko
+< Ohhh, what am I to do?\p
+< We were on our walk, PEEKO and I, when\n
+< we were jumped by an odd thug…\p
+< The scoundrel made off with my\n
+< darling PEEKO!\p
+< Wrrrooooooaaaar! PEEKO!
+> Ai, ai, o que eu faço?\p
+> Estávamos passeando, eu e a PEEKO,\n
+> quando um tipo esquisito nos atacou…\p
+> O canalha levou embora a minha\n
+> querida PEEKO!\p
+> Uaaaaaaaaaaah! PEEKO!
+
+@ Route116_Text_WantToDigTunnel
+< Nnn… Roar!\p
+< I want to dig that tunnel!
+> Nnn… Uaaah!\p
+> Eu quero cavar aquele túnel!
+
+@ Route116_Text_DiggingTunnelWhenGoonOrderedMeOut
+< Nnn… Roar!\n
+< What's going on?\p
+< I was digging the tunnel without any\n
+< tools when some goon ordered me out!\p
+< That tunnel's filled with POKéMON\n
+< that react badly to loud noises.\l
+< They could cause an uproar.\p
+< That's why we stopped using heavy\n
+< equipment for tunneling…\p
+< I'm worried that the goon will do\n
+< something stupid and startle the\l
+< POKéMON into an uproar.
+> Nnn… Uaaah!\n
+> O que está acontecendo?\p
+> Eu estava cavando o túnel sem nenhuma\n
+> ferramenta quando um capanga me\l
+> mandou sair!\p
+> Aquele túnel está cheio de POKéMON\n
+> que reagem mal a barulhos altos.\l
+> Eles podem causar um tumulto.\p
+> Foi por isso que paramos de usar\n
+> máquinas pesadas para cavar…\p
+> Tenho medo de que o capanga faça\n
+> alguma besteira e assuste os POKéMON,\l
+> causando um tumulto.
+
+@ Route116_Text_GoonHightailedItOutOfTunnel
+< Nnn… Roar!\p
+< That goofy goon hightailed it out of\n
+< the tunnel! I can go back to digging!
+> Nnn… Uaaah!\p
+> Aquele capanga trapalhão saiu correndo\n
+> do túnel! Posso voltar a cavar!
+
+@ Route116_Text_ThankYouTokenOfAppreciation
+< Oh! It's you!\p
+< You're that person who not only helped\n
+< me in PETALBURG WOODS, but also got\l
+< back my stolen package and then even\l
+< graciously delivered it to SLATEPORT!\p
+< CAPT. STERN informed us that the\n
+< package arrived, too!\p
+< I thank you very, very much!\p
+< Why, if I were a rain cloud, I would\n
+< shower you with gratitude and hail\l
+< you as a hero!\p
+< For you, the most wonderful TRAINER,\n
+< I bear good news!\p
+< Recently, our company developed\n
+< a new kind of POKé BALL.\p
+< As a token of our appreciation, this\n
+< is our gift to our wonderful TRAINER!
+> Ah! É você!\p
+> Você é a pessoa que não só me ajudou\n
+> no BOSQUE PETALBURG, mas também\l
+> recuperou o meu pacote roubado e,\l
+> gentilmente, o entregou em SLATEPORT!\p
+> O CAP. STERN também nos avisou que\n
+> o pacote chegou!\p
+> Muito, muito obrigado!\p
+> Ora, se eu fosse uma nuvem, faria\n
+> chover gratidão sobre você e\l
+> trovejaria o seu heroísmo!\p
+> Para você, o mais maravilhoso dos\n
+> TREINADORES, trago boas notícias!\p
+> A nossa empresa acaba de criar\n
+> um novo tipo de POKé BOLA.\p
+> Como prova da nossa gratidão, este\n
+> é o nosso presente ao nosso\l
+> maravilhoso TREINADOR!
+
+@ Route116_Text_NewBallAvailableAtMart
+< Our new POKé BALL will be available\n
+< at the POKéMON MART in RUSTBORO.\p
+< Please do try it out!\n
+< Thank you and bye-bye!
+> A nossa nova POKé BOLA vai estar à\n
+> venda no POKé MART de RUSTBORO.\p
+> Não deixe de experimentar!\n
+> Obrigado e até mais!
+
+@ Route116_Text_BagIsJamPacked
+< Your BAG is jam-packed.\n
+< I can't give you this REPEAT BALL.
+> A sua MOCHILA está abarrotada.\n
+> Não posso lhe dar esta BOLA REPRISE.
+
+@ Route116_Text_TokenOfAppreciation
+< As a token of our appreciation for\n
+< your delivering our package, I have\l
+< a gift of a new kind of POKé BALL\l
+< for our most wonderful TRAINER!
+> Como prova da nossa gratidão pela\n
+> entrega do nosso pacote, tenho um\l
+> novo tipo de POKé BOLA de presente\l
+> para o mais maravilhoso TREINADOR!
+
+@ Route116_Text_CanYouHelpMeFindGlasses
+< I dropped my glasses…\n
+< Can you help me find them?
+> Deixei cair os meus óculos…\n
+> Pode me ajudar a encontrá-los?
+
+@ Route116_Text_MayISeeThoseGlasses
+< Those glasses!\n
+< May I see them for a second?
+> Esses óculos!\n
+> Posso vê-los um segundo?
+
+@ Route116_Text_NotWhatImLookingForMaybeTheyArentHere
+< Hmm…\n
+< These are BLACKGLASSES.\l
+< They're not what I'm looking for…\p
+< Maybe my glasses aren't around\n
+< here…
+> Hum…\n
+> Estes são ÓCULOS DE SOL.\l
+> Não são os que eu procuro…\p
+> Talvez os meus óculos não estejam\n
+> por aqui…
+
+@ Route116_Text_CantFindGlassesNotHere
+< Hmm…\n
+< I can't find my glasses anywhere…\l
+< Maybe they're not around here…
+> Hum…\n
+> Não encontro os meus óculos em lugar\l
+> nenhum… Talvez não estejam por aqui…
+
+@ Route116_Text_NotWhatImLookingFor
+< Hmm…\n
+< These are BLACKGLASSES.\l
+< They're not what I'm looking for…
+> Hum…\n
+> Estes são ÓCULOS DE SOL.\l
+> Não são os que eu procuro…
+
+@ Route116_Text_RouteSignRustboro
+< ROUTE 116\n
+< {LEFT_ARROW} RUSTBORO CITY
+> ROTA 116\n
+> {LEFT_ARROW} CIDADE RUSTBORO
+
+@ Route116_Text_RusturfTunnelSign
+< RUSTURF TUNNEL\n
+< “Linking RUSTBORO and VERDANTURF\p
+< “The tunnel project has been\n
+< canceled.”
+> TÚNEL RUSTURF\n
+> “Ligando RUSTBORO e VERDANTURF\p
+> “O projeto do túnel foi\n
+> cancelado.”
+
+@ Route116_Text_TunnelersRestHouse
+< TUNNELER'S REST HOUSE
+> CASA DE DESCANSO DOS ESCAVADORES
+
+@ Route116_Text_TrainerTipsBToStopEvolution
+< TRAINER TIPS\p
+< If you want to stop a POKéMON from\n
+< evolving, press the B Button while it\l
+< is trying to evolve.\l
+< The startled POKéMON will stop.\p
+< This is called an evolution cancel.
+> DICAS DE TREINADOR\p
+> Para impedir que um POKéMON evolua,\n
+> aperte o Botão B enquanto ele estiver\l
+> tentando evoluir.\l
+> O POKéMON vai se assustar e parar.\p
+> Isso se chama cancelar a evolução.
+
+@ Route116_Text_TrainerTipsBagHasPockets
+< TRAINER TIPS\p
+< Your BAG has several POCKETS.\p
+< Items you obtain are automatically\n
+< placed in the appropriate POCKETS.\p
+< No TRAINER can afford to be without\n
+< a BAG of their own.
+> DICAS DE TREINADOR\p
+> A sua MOCHILA tem vários BOLSOS.\p
+> Os itens que você obtém vão\n
+> automaticamente para o BOLSO certo.\p
+> Nenhum TREINADOR pode ficar sem\n
+> uma MOCHILA só sua.
+
+# --- TUNNELER'S REST HOUSE --------------------------------------------------
+@ Route116_TunnelersRestHouse_Text_WeHadToStopBoring
+< That RUSTURF TUNNEL there…\p
+< At first, we had a huge work crew boring\n
+< through rock with the latest machinery.\l
+< But, we had to stop.\p
+< It turns out that we would have had\n
+< a negative effect on wild POKéMON in\l
+< the area.\p
+< So, we've got nothing to do but loll\n
+< around here doing nothing.
+> Aquele TÚNEL RUSTURF ali…\p
+> No começo, uma equipe enorme perfurava\n
+> a rocha com as máquinas mais modernas.\l
+> Mas tivemos que parar.\p
+> Descobrimos que estaríamos\n
+> prejudicando os POKéMON selvagens\l
+> da região.\p
+> Então, não nos resta nada a fazer além\n
+> de ficar à toa aqui, sem fazer nada.
+
+@ Route116_TunnelersRestHouse_Text_ManDiggingHisWayToVerdanturf
+< There's a man digging his way to\n
+< VERDANTURF all by his lonesome.\l
+< He's desperate to get through.\p
+< He says that if he digs little by little\n
+< without using machines, he won't\l
+< disturb POKéMON, and he'll avoid\l
+< harming the natural environment.\p
+< I wonder if he made it through yet.
+> Tem um homem cavando até VERDANTURF\n
+> sozinho, sem ajuda de ninguém.\l
+> Ele está louco para chegar lá.\p
+> Ele diz que, se cavar aos pouquinhos,\n
+> sem usar máquinas, não vai perturbar\l
+> os POKéMON e vai evitar prejudicar\l
+> a natureza.\p
+> Será que ele já conseguiu passar?
+
+@ Route116_TunnelersRestHouse_Text_GetToVerdanturfWithoutTunnel
+< To get to VERDANTURF without using\n
+< this TUNNEL, you'd have to cross the\l
+< sea to DEWFORD, sail on to SLATEPORT,\l
+< then travel through MAUVILLE.
+> Para chegar a VERDANTURF sem usar\n
+> este TÚNEL, você teria que atravessar\l
+> o mar até DEWFORD, navegar até\l
+> SLATEPORT e depois cruzar MAUVILLE.
+
+@ Route116_TunnelersRestHouse_Text_TunnelHasGoneThrough
+< Did you hear? The TUNNEL to VERDANTURF\n
+< has gone through!\p
+< Sometimes, if you hope strongly enough,\n
+< dreams do come true.
+> Soube? O TÚNEL até VERDANTURF\n
+> foi concluído!\p
+> Às vezes, quando se deseja com força,\n
+> os sonhos se realizam mesmo.
+
+# --- RUSTURF TUNNEL ---------------------------------------------------------
+@ RusturfTunnel_Text_ComeAndGetSome
+< What, are you coming?\n
+< Come and get some, then!
+> O quê, vai vir?\n
+> Então venha, se tiver coragem!
+
+@ RusturfTunnel_Text_Peeko
+< PEEKO: Pii pihyoh!
+> PEEKO: Pii pihyoh!
+
+@ RusturfTunnel_Text_GruntIntro
+< Grah, keelhaul it all!\p
+< That hostage POKéMON turned out to\n
+< be worthless!\p
+< And to think I made a getaway…\n
+< In this tunnel to nowhere!\p
+< Hey! You!\n
+< So you want to battle me?
+> Grr, que vá tudo para o fundo do mar!\p
+> Aquele POKéMON refém não valia\n
+> nada, no fim das contas!\p
+> E pensar que eu fugi…\n
+> Para este túnel que não dá em nada!\p
+> Ei! Você!\n
+> Então quer batalhar comigo?
+
+@ RusturfTunnel_Text_GruntDefeat
+< Urrrggh! My career in crime comes to\n
+< a dead end!
+> Urrrggh! A minha carreira no crime\n
+> chegou a um beco sem saída!
+
+@ RusturfTunnel_Text_GruntTakePackage
+< This is plain not right…\p
+< The BOSS told me this would be a\n
+< slick-and-easy job to pull.\p
+< All I had to do was steal some package\n
+< from DEVON.\p
+< Tch!\n
+< You want it back that badly, take it!
+> Isso não está nada certo…\p
+> O CHEFE me disse que seria um\n
+> serviço fácil e tranquilo.\p
+> Era só roubar um pacote qualquer\n
+> da DEVON.\p
+> Tsc!\n
+> Se quer tanto assim, pode levar!
+
+@ RusturfTunnel_Text_PeekoGladToSeeYouSafe
+< PEEKO!\n
+< Am I glad to see you're safe!
+> PEEKO!\n
+> Que alívio ver você sã e salva!
+
+@ RusturfTunnel_Text_ThankYouLetsGoHomePeeko
+< PEEKO owes her life to you!\p
+< They call me MR. BRINEY.\n
+< And, you are?\p
+< … … … … … … … …\n
+< … … … … … … … …\p
+< Ah, so you are {PLAYER}{KUN}!\n
+< I sincerely thank you!\p
+< Now, if there's anything that troubles\n
+< you, don't hesitate to tell me!\p
+< You can usually find me in my cottage\n
+< by the sea near PETALBURG WOODS.\p
+< Come, PEEKO, we should make our way\n
+< home.\p
+< PEEKO: Pihyoh!
+> A PEEKO deve a vida a você!\p
+> Eu sou o SR. BRINEY.\n
+> E você, quem é?\p
+> … … … … … … … …\n
+> … … … … … … … …\p
+> Ah, então você é {PLAYER}{KUN}!\n
+> Do fundo do coração, obrigado!\p
+> Agora, se algo incomodar você, não\n
+> hesite em me contar!\p
+> Você costuma me encontrar na minha\n
+> casinha à beira-mar, perto do\l
+> BOSQUE PETALBURG.\p
+> Venha, PEEKO, vamos para casa.\p
+> PEEKO: Pihyoh!
+
+@ RusturfTunnel_Text_WhyCantTheyKeepDigging
+< … …\p
+< Why can't they keep digging?\n
+< Is the bedrock too hard?\p
+< My beloved awaits me in VERDANTURF\n
+< TOWN just beyond here…\p
+< If RUSTBORO and VERDANTURF were\n
+< joined by this tunnel, I could visit\l
+< her every day…\p
+< But this…\n
+< What am I to do?
+> … …\p
+> Por que não continuam cavando?\n
+> A rocha é dura demais?\p
+> A minha amada me espera na VILA\n
+> VERDANTURF, logo ali adiante…\p
+> Se RUSTBORO e VERDANTURF fossem\n
+> ligadas por este túnel, eu poderia\l
+> visitá-la todos os dias…\p
+> Mas isto…\n
+> O que é que eu faço?
+
+@ RusturfTunnel_Text_ToGetToVerdanturf
+< To get from RUSTBORO to VERDANTURF,\n
+< you need to go to DEWFORD, then pass\l
+< through SLATEPORT and MAUVILLE…
+> Para ir de RUSTBORO a VERDANTURF,\n
+> é preciso ir até DEWFORD e depois\l
+> passar por SLATEPORT e MAUVILLE…
+
+@ RusturfTunnel_Text_YouShatteredBoulderTakeHM
+< Wow! You shattered that boulder\n
+< blocking the way.\p
+< To show you how much I appreciate it,\n
+< I'd like you to have this HM.
+> Uau! Você despedaçou a rocha que\n
+> bloqueava o caminho.\p
+> Para mostrar o quanto sou grato,\n
+> quero que fique com esta MO.
+
+@ RusturfTunnel_Text_ExplainStrength
+< That HM contains STRENGTH.\p
+< If a muscular POKéMON were to learn\n
+< that, it would be able to move even\l
+< large boulders.
+> Essa MO contém FORÇA.\p
+> Se um POKéMON musculoso aprender\n
+> esse golpe, poderá mover até mesmo\l
+> rochas enormes.
+
+@ RusturfTunnel_Text_WandaReunion
+< WANDA!\n
+< Now I can see you anytime!\p
+< WANDA: That's…wonderful.\p
+< Please, take some rest at my home.
+> WANDA!\n
+> Agora posso ver você quando quiser!\p
+> WANDA: Que… maravilha.\p
+> Por favor, descanse um pouco\n
+> na minha casa.
+
+@ RusturfTunnel_Text_BoyfriendOnOtherSideOfRock
+< On the other side of this rock…\n
+< My boyfriend is there.\p
+< He… He's not just digging the tunnel\n
+< to come see me.\p
+< He works his hands raw and rough\n
+< for the benefit of everyone.
+> Do outro lado desta rocha…\n
+> O meu namorado está lá.\p
+> Ele… Ele não está cavando o túnel\n
+> só para vir me ver.\p
+> Ele trabalha até ralar as mãos\n
+> para o bem de todos.
+
+@ RusturfTunnel_Text_MikeIntro
+< What do you call a wild man up in the\n
+< mountains? A mountain man, right?\p
+< So why don't they call a POKéMON in\n
+< the mountains a mountain POKéMON?
+> Como se chama um homem que vive nas\n
+> montanhas? Montanhês, certo?\p
+> Então por que um POKéMON da montanha\n
+> não se chama POKéMON montanhês?
+
+@ RusturfTunnel_Text_MikeDefeat
+< My POKéMON…\n
+< Ran out of power…
+> Os meus POKéMON…\n
+> Ficaram sem energia…
+
+@ RusturfTunnel_Text_MikePostBattle
+< They halted development here to\n
+< protect POKéMON, right?\l
+< There's a feel-good story!
+> Pararam a obra aqui para proteger\n
+> os POKéMON, não foi?\l
+> Que história bonita!
+
+# --- ROUTE 116's TRAINERS (data/text/trainers.inc) --------------------------
+@ Route116_Text_ClarkIntro
+< If the tunnel doesn't go through, then\n
+< I'll just go over the top.
+> Se o túnel não sair, então eu\n
+> passo por cima da montanha.
+
+@ Route116_Text_ClarkDefeat
+< Gasp… Gasp…\n
+< Losing made me tired…
+> Ufa… Ufa…\n
+> Perder me deixou cansado…
+
+@ Route116_Text_ClarkPostBattle
+< It's no big deal if there's no tunnel.\n
+< To a HIKER, mountains are roads!
+> Não tem problema se não houver túnel.\n
+> Para MONTANHISTA, montanha é estrada!
+
+@ Route116_Text_JoeyIntro
+< My POKéMON rule!\n
+< Check them out!
+> Os meus POKéMON são demais!\n
+> Dê só uma olhada!
+
+@ Route116_Text_JoeyDefeat
+< Ouch! A scrape!\n
+< I have to put on a bandage!
+> Ai! Um arranhão!\n
+> Preciso pôr um curativo!
+
+@ Route116_Text_JoeyPostBattle
+< Bandages are signs of toughness!\n
+< I've got another one!
+> Curativo é sinal de valentia!\n
+> Ganhei mais um!
+
+@ Route116_Text_JoseIntro
+< My BUG POKéMON are tough!\n
+< Let's battle!
+> Os meus POKéMON INSETO são fortes!\n
+> Vamos batalhar!
+
+@ Route116_Text_JoseDefeat
+< I lost!\n
+< I thought I had you!
+> Perdi!\n
+> Achei que tinha você na mão!
+
+@ Route116_Text_JosePostBattle
+< BUG POKéMON evolve quickly.\n
+< So they get strong quickly, too.
+> Os POKéMON INSETO evoluem rápido.\n
+> Por isso, também ficam fortes rápido.
+
+@ Route116_Text_JaniceIntro
+< Let me teach you how strong my\n
+< adorable POKéMON is!
+> Vou mostrar como o meu adorável\n
+> POKéMON é forte!
+
+@ Route116_Text_JaniceDefeat
+< You're a notch above me…
+> Você está um nível acima de mim…
+
+@ Route116_Text_JanicePostBattle
+< POKéMON that possess cuteness and\n
+< power, that's ideal, I think.
+> POKéMON que têm fofura e força,\n
+> esse é o ideal, eu acho.
+
+@ Route116_Text_JerryIntro
+< We learn all sorts of things at the\n
+< TRAINER'S SCHOOL.\p
+< I want to test things out for real!
+> A gente aprende de tudo na ESCOLA\n
+> DE TREINADORES.\p
+> Quero testar tudo de verdade!
+
+@ Route116_Text_JerryDefeat
+< I slacked off in school…\n
+< That's why I lost.
+> Eu matei aula…\n
+> Por isso perdi.
+
+@ Route116_Text_JerryPostBattle
+< I'll have to redo some courses at\n
+< the TRAINER'S SCHOOL.\l
+< If I don't, ROXANNE will be steamed.
+> Vou ter que refazer umas matérias\n
+> na ESCOLA DE TREINADORES.\l
+> Senão a ROXANNE vai ficar uma fera.
+
+@ Route116_Text_JerryRegister1
+< I learned at the TRAINER'S SCHOOL\n
+< that a POKéNAV can register TRAINERS.\p
+< I don't really get what that means,\n
+< so can I just try it?
+> Aprendi na ESCOLA DE TREINADORES que\n
+> um POKéNAV registra TREINADORES.\p
+> Não entendi bem o que isso quer dizer,\n
+> então posso experimentar?
+
+@ Route116_Text_JerryRegister2
+< I learned at the TRAINER'S SCHOOL\n
+< that a POKéNAV can register TRAINERS.\p
+< I don't really get what that means,\n
+< so can I just try it?
+> Aprendi na ESCOLA DE TREINADORES que\n
+> um POKéNAV registra TREINADORES.\p
+> Não entendi bem o que isso quer dizer,\n
+> então posso experimentar?
+
+@ Route116_Text_JerryRematchIntro
+< I've been studying seriously at the\n
+< TRAINER'S SCHOOL.\l
+< I won't lose like I did last time.
+> Estou estudando a sério na ESCOLA\n
+> DE TREINADORES.\l
+> Não vou perder como da última vez.
+
+@ Route116_Text_JerryRematchDefeat
+< Hunh?\n
+< I studied diligently.
+> Hã?\n
+> Eu estudei com tanta dedicação.
+
+@ Route116_Text_JerryPostRematch
+< I'll have to redo some courses at\n
+< the TRAINER'S SCHOOL.\l
+< If I don't, ROXANNE will be steamed.
+> Vou ter que refazer umas matérias\n
+> na ESCOLA DE TREINADORES.\l
+> Senão a ROXANNE vai ficar uma fera.
+
+@ Route116_Text_KarenIntro
+< I study at school, and I study on\n
+< the way home, too!
+> Eu estudo na escola, e estudo no\n
+> caminho de casa também!
+
+@ Route116_Text_KarenDefeat
+< I'm in shock--I lost?
+> Que choque… Eu perdi?
+
+@ Route116_Text_KarenPostBattle
+< Awww, I'll never become an elegant\n
+< TRAINER like ROXANNE this way!
+> Aaah, assim eu nunca vou virar uma\n
+> TREINADORA elegante como a ROXANNE!
+
+@ Route116_Text_KarenRegister1
+< Oh, wow! Isn't that a POKéNAV?\n
+< I have one, too! Please register me!
+> Ah, uau! Isso não é um POKéNAV?\n
+> Eu também tenho! Me registre, vai!
+
+@ Route116_Text_KarenRegister2
+< Oh, wow! Isn't that a POKéNAV?\n
+< I have one, too! Please register me!
+> Ah, uau! Isso não é um POKéNAV?\n
+> Eu também tenho! Me registre, vai!
+
+@ Route116_Text_KarenRematchIntro
+< I studied a whole lot since I saw you.\n
+< You must see my achievements!
+> Estudei um montão desde que vi você.\n
+> Você precisa ver o meu progresso!
+
+@ Route116_Text_KarenRematchDefeat
+< I'm in shock.\n
+< I lost again?
+> Que choque.\n
+> Perdi de novo?
+
+@ Route116_Text_KarenPostRematch
+< You've beaten ROXANNE?\n
+< I can't beat you, then. Not yet.
+> Você venceu a ROXANNE?\n
+> Então não consigo vencer você.\l
+> Ainda não.
+
+@ Route116_Text_SarahIntro
+< Just so you know, I've never once been\n
+< bested by anyone at anything.
+> Só para que saiba: jamais fui superada\n
+> por quem quer que seja, em nada.
+
+@ Route116_Text_SarahDefeat
+< Oh, my goodness.\n
+< This is a new experience for me.
+> Ora, minha nossa.\n
+> Esta é uma experiência nova para mim.
+
+@ Route116_Text_SarahPostBattle
+< My life of luxury affords me all that\n
+< I could possibly desire.\p
+< However, when it comes to POKéMON,\n
+< my wealth has no meaning.
+> A minha vida de luxo me dá tudo o que\n
+> eu poderia desejar.\p
+> Mas, quando se trata de POKéMON,\n
+> a minha fortuna não vale nada.
+
+@ Route116_Text_DawsonIntro
+< When you lay your eyes on my POKéMON's\n
+< gorgeous fur, their beauty will render\l
+< you helpless!
+> Quando puser os olhos no lindo pelo\n
+> dos meus POKéMON, a beleza deles vai\l
+> deixar você sem reação!
+
+@ Route116_Text_DawsonDefeat
+< Oh, baby, say it isn't so!
+> Ah, não, diga que é mentira!
+
+@ Route116_Text_DawsonPostBattle
+< Oh, no, no, no!\n
+< You've mussed up my POKéMON's fur!\l
+< You've ruined my hairdo, too!\l
+< I'll have to call my stylist now!
+> Ah, não, não, não!\n
+> Você bagunçou o pelo do meu POKéMON!\l
+> E estragou o meu penteado também!\l
+> Vou ter que chamar o meu cabeleireiro!
+
+@ Route116_Text_DevanIntro
+< We'll rock you hard!
+> Prepare-se para levar pedrada!
+
+@ Route116_Text_DevanDefeat
+< Aiyiyi!\n
+< No contest at all!
+> Ai, ai, ai!\n
+> Não deu nem para o começo!
+
+@ Route116_Text_DevanPostBattle
+< I should try different POKéMON\n
+< types, that's what I ought to do.
+> Eu devia experimentar outros tipos\n
+> de POKéMON, é isso que eu devia fazer.
+
+@ Route116_Text_JohnsonIntro
+< It's a dead end up here.\n
+< I'm bored, so can we battle?
+> Aqui em cima não tem saída.\n
+> Estou entediado, vamos batalhar?
+
+@ Route116_Text_JohnsonDefeat
+< That was fun even though I lost.
+> Foi divertido, mesmo tendo perdido.
+
+@ Route116_Text_JohnsonPostBattle
+< Want to stay here and keep\n
+< me company?
+> Quer ficar aqui e me fazer\n
+> companhia?

@@ -1,9 +1,10 @@
 # Translation: Brazilian Portuguese (pt-BR)
 
-Status (2026-12-14, second run): wave 1 is done (2,246 strings, 7,391 words),
-with seven code patches (0112 to 0118) for natural Portuguese behind one predicate (section 10).
-Waves 2 and 3 follow in the next commits of this branch. The slice is unchanged
-(394 strings). Wave 4, 127,000 words, is not started.
+Status (2026-12-14, second run): waves 1 and 2 are done (3,230 strings,
+22,370 words), with seven code patches (0112 to 0118) for natural Portuguese
+behind one predicate (section 10). Wave 3 follows in the next commit of this
+branch. The slice is unchanged (394 strings). Wave 4, 127,000 words, is not
+started.
 
 ```bash
 cmake -S . -B build/ptbr -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo \
