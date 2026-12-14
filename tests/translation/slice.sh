@@ -6,4 +6,5 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 BUILD="$(realpath "$1")"; OUT="$(realpath -m "$2")"
 rm -rf "$OUT"; mkdir -p "$OUT"
-"$BUILD/esmeralda" --headless --replay "$ROOT/tests/translation/slice.replay" --replay-out "$OUT" | tail -3
+printf 'language=pt-BR\n' > "$OUT/settings.txt"
+"$BUILD/esmeralda" --headless --settings "$OUT/settings.txt" --replay "$ROOT/tests/translation/slice.replay" --replay-out "$OUT" | tail -3

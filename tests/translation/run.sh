@@ -1,12 +1,8 @@
 #!/usr/bin/env bash
 # The translation tooling's checks (docs/TRANSLATION.md).
-#   tests/translation/run.sh [EN_BUILD_DIR [PTBR_BUILD_DIR]]
-# EN_BUILD_DIR (default build/dev) is a configured English build: its patched
-# pret copy carries the glyphs and widths the fit checker reads. With
-# PTBR_BUILD_DIR (cmake -DESMERALDA_LANG=pt-BR) the slice is also played in it
-# (needs ESMERALDA_ROM), with the first-gym route, the menus route and wave2.replay, and with gdb
-# the English build's text trace is checked against the catalog: no string the slice prints is left
-# untranslated.
+#   tests/translation/run.sh [BUILD_DIR [OLD_PTBR_REFERENCE_DIR]]
+# With ESMERALDA_ROM, also drive the same executable in both languages.
+# An optional pre-overlay PT-BR build is an oracle for unchanged catalogs.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 BUILD="$(realpath "${1:-$ROOT/build/dev}")"
@@ -27,34 +23,35 @@ echo "== the catalog fits its windows, and the slice is complete"
 py "$T/fit.py" --pret "$PRET" --slice
 echo "== coverage"
 py "$T/coverage.py"
-if [[ -n "${2:-}" ]]; then
-  PT="$(realpath "$2")"
-  echo "== the slice plays in the PT-BR build"
+if [[ -n "${ESMERALDA_ROM:-}" || -n "${2:-}" ]]; then
   OUT="$(mktemp -d)"
-  "$ROOT/tests/translation/slice.sh" "$PT" "$OUT"
-  grep -q ' PASS$' "$OUT/run.log"
-  # The routes wait on game state only, but the text takes other frames in Portuguese, so the RNG
-  # takes another path: they must still reach the Stone Badge and every menu (the menus route's
-  # wild battle depends on that path: docs/TRANSLATION.md, section 11).
-  echo "== the first-gym route and the menus play in the PT-BR build"
-  "$ROOT/tests/route/run.sh" "$PT" "$OUT/gym" >/dev/null
-  grep -q ' PASS$' "$OUT/gym/run1/run.log"
-  grep -q 'expect flag:FLAG_BADGE01_GET  ok' "$OUT/gym/run1/run.log"
-  "$ROOT/tests/route/run.sh" --menus "$PT" "$OUT/menus" >/dev/null
-  grep -q ' PASS$' "$OUT/menus/run1/run.log"
-  "$ROOT/tests/translation/wave2.sh" "$PT" "$OUT/wave2" >/dev/null
-  grep -q ' PASS$' "$OUT/wave2/run.log"
-  if command -v gdb >/dev/null; then
-    echo "== no English left in what the slice prints"
-    "$T/trace-text.sh" "$BUILD" "$ROOT/tests/translation/slice.replay" "$OUT/trace-en.tsv" "$OUT/trace-en-run" >/dev/null
-    py "$T/trace-report.py" "$OUT/trace-en.tsv" | tee "$OUT/report.txt" | head -3
-    ! grep -q '^  TODO' "$OUT/report.txt"
-    echo "== no English left in what the first-gym route and the menus print"
-    for route in first-gym menus; do
-      "$T/trace-text.sh" "$BUILD" "$ROOT/tests/route/$route.replay" "$OUT/trace-$route.tsv" "$OUT/trace-$route-run" >/dev/null
-      py "$T/trace-report.py" "$OUT/trace-$route.tsv" | tee "$OUT/report-$route.txt" | head -1
-      ! grep -q '^  TODO' "$OUT/report-$route.txt"
-    done
-  fi
+  echo "== runtime Portuguese replays in $OUT"
+  printf 'language=pt-BR\n' > "$OUT/settings.txt"
+  for replay in translation/slice route/first-gym route/menus translation/wave2; do
+    name="${replay#*/}"
+    script="$ROOT/tests/$replay.replay"
+    dest="$OUT/$name"
+    mkdir -p "$dest"
+    "$BUILD/esmeralda" --headless --settings "$OUT/settings.txt" --replay "$script" --replay-out "$dest" \
+      > "$dest/stdout.log" 2> "$dest/stderr.log"
+    grep ' PASS$' "$dest/run.log"
+    if [[ -n "${2:-}" ]]; then
+      ref="$OUT/reference-$name"
+      mkdir -p "$ref"
+      "$2/esmeralda" --headless --replay "$script" --replay-out "$ref" > "$ref/stdout.log" 2> "$ref/stderr.log"
+      diff "$ref/run.log" "$dest/run.log"
+      for shot in "$ref"/*.png; do cmp "$shot" "$dest/${shot##*/}"; done
+    fi
+    if [[ "$name" != wave2 ]] && command -v gdb >/dev/null; then
+      echo "== $name English text sources covered by the catalog"
+      "$T/trace-text.sh" "$BUILD" "$script" "$OUT/$name.tsv" "$OUT/trace-$name" >/dev/null
+      grep -q ' PASS$' "$OUT/trace-$name/run.log"
+      test -s "$OUT/$name.tsv"
+      py "$T/trace-report.py" "$OUT/$name.tsv" > "$OUT/report-$name.txt"
+      head -1 "$OUT/report-$name.txt"
+      if grep '^  TODO' "$OUT/report-$name.txt"; then exit 1; fi
+    fi
+  done
+  grep -q 'expect flag:FLAG_BADGE01_GET  ok' "$OUT/first-gym/run.log"
 fi
 echo "translation checks: ok"
