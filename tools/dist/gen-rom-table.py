@@ -12,7 +12,8 @@ file, its ROM offset, size and SHA-1: facts about the ROM, never its bytes.
 A file whose bytes are found more than once (a palette two screens share,
 a file two sites name) is listed at its lowest offset: the bytes there are
 the file's bytes, so every occurrence is the same copy. A file whose bytes
-are not in the ROM fails the run, so the table always covers the build.
+are not in the ROM fails the run, so the table always covers the build,
+except the port's own files listed in own_assets.txt beside the table.
 """
 
 import hashlib
@@ -20,7 +21,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from incbin import site_files  # noqa: E402
+from incbin import load_own_assets, site_files  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEFAULT_OUT = os.path.join(ROOT, "platform", "dist", "rom_assets.tsv")
@@ -41,7 +42,8 @@ def main(argv):
         sys.stderr.write("gen-rom-table: %s has sha1 %s, not the USA ROM's %s\n" % (rom_path, rom_sha1, want))
         return 1
 
-    paths = sorted({path for _, path in site_files(pret)})
+    own = load_own_assets(os.path.join(os.path.dirname(os.path.abspath(out)), "own_assets.txt"))
+    paths = sorted({path for _, path in site_files(pret)} - own)
     rows, missing, repeated = [], [], 0
     for path in paths:
         with open(os.path.join(pret, path), "rb") as f:

@@ -51,8 +51,8 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python3 -I leaves it off
-from incbin import (INCBIN_RE, OPENERS, IncbinError, inc_call, is_inc, load_table, matching,  # noqa: E402
-                    tokens)
+from incbin import (INCBIN_RE, OPENERS, IncbinError, inc_call, is_inc, load_own_assets, load_table,  # noqa: E402
+                    matching, tokens)
 
 SITE_SECTION = "romasset_sites"
 BSS_SECTION = ".bss.romasset"
@@ -68,9 +68,17 @@ class Assets:
 
     def __init__(self, table_path, pret):
         self.table = load_table(table_path)
+        self.own = load_own_assets(os.path.join(os.path.dirname(table_path), "own_assets.txt"))
         self.table_path = table_path
         self.pret = pret
         self.checked = {}
+
+    def kept(self, files):
+        """True if an INC's files are all our own (compiled in as before)."""
+        own = [f in self.own for f in files]
+        if any(own) and not all(own):
+            raise IncbinError("one INC names both own and ROM files: %s" % files)
+        return all(own)
 
     def entry(self, path):
         """(rom offset, size) of a file the build uses."""
@@ -249,6 +257,10 @@ def transform_item(toks, first, last, assets, text, state):
     after = walk_initializer(toks, init_start, init_end, "", found)
     if after != init_end:
         raise IncbinError("%s: unexpected text after the initializer" % name)
+    # An INC of our own files stays as it is, for preproc to expand.
+    found = [(span, path) for span, path in found if not assets.kept(inc_call(toks, span[0])[1])]
+    if not found:
+        return None
     whole = len(found) == 1 and found[0][0] == (init_start, init_end)
     one_dim = bool(dims) and dims[0].text == "[" and matching(dims, 0) == len(dims) - 1
     in_inc = set(k for (i, j), _ in found for k in range(i, j))
@@ -326,6 +338,8 @@ def transform_c(text, assets):
             except IncbinError as error:
                 line = text.count("\n", 0, toks[first].start) + 1
                 raise IncbinError("line %d: %s" % (line, error))
+            if new is None:
+                continue
             start, end = toks[first].start, toks[last].end
             replacements.append((start, end, new + "\n" * text.count("\n", start, end)))
     out, cursor = [], 0
@@ -354,6 +368,9 @@ def transform_asm(lines, assets):
         match = INCBIN_RE.match(line)
         if match:
             indent, path, rest = match.groups()
+            if assets.kept([path]):
+                out.append(line)
+                continue
             if rest.strip() and not rest.strip().startswith(("@", "//")):
                 raise IncbinError(".incbin with an offset or length: %s" % line.strip())
             rom_offset, size = assets.entry(path)
@@ -434,6 +451,12 @@ def self_test():
         subprocess.run([os.environ.get("CC", "cc"), "-O2", "-fPIE", "-pie", "-o", program, source], check=True)
         if subprocess.run([program]).returncode != 0:
             sys.stderr.write("romassets: self-test: a filled object reads back wrong\n")
+            return 1
+        with open(os.path.join(work, "own_assets.txt"), "w") as f:
+            f.write("# test\nown.bin\n")
+        own = 'static const u16 sOwn[] = INCBIN_U16("own.bin");'
+        if transform_c(own, Assets(table, work)) != own:
+            sys.stderr.write("romassets: self-test: rewrote an INC of an own file\n")
             return 1
         for bad in ("static const u16 x[][4] = { 1, INCBIN_U16(\"a.bin\") };",
                     "static const u16 x[] = { INCBIN_U16(\"c.bin\") };"):

@@ -38,7 +38,7 @@ import sys
 from bisect import bisect_right
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from incbin import load_table, site_files  # noqa: E402
+from incbin import load_own_assets, load_table, site_files  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BLOCK = 32
@@ -153,7 +153,9 @@ def target_chunks(path):
 
 def pret_references(pret):
     """[(path, bytes, is an INCBIN'd file)]"""
-    incbin = {path for _, path in site_files(pret)}
+    # The port's own files (platform/dist/own_assets.txt) stay compiled in.
+    incbin = {path for _, path in site_files(pret)} - load_own_assets(
+        os.path.join(ROOT, "platform", "dist", "own_assets.txt"))
     paths = set(incbin)
     for top in ASSET_DIRS:
         for directory, _, names in os.walk(os.path.join(pret, top)):

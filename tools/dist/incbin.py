@@ -45,6 +45,16 @@ def load_table(path):
     return table
 
 
+def load_own_assets(path):
+    """platform/dist/own_assets.txt: the INCBIN'd files that are the port's
+    own (a patch changed or added them), so not in the ROM: one path per
+    line, '#' comments. A missing file is an empty list."""
+    if not os.path.exists(path):
+        return set()
+    with open(path, encoding="utf-8") as f:
+        return {line.split("#", 1)[0].strip() for line in f} - {""}
+
+
 # ---------------------------------------------------------------------------
 # C tokens and the INC macros
 # ---------------------------------------------------------------------------

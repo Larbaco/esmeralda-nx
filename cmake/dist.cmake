@@ -27,7 +27,9 @@ if(ESMERALDA_ASSETS_FROM_ROM)
   if(NOT EXISTS "${ROM_ASSET_TABLE}")
     message(FATAL_ERROR "ESMERALDA_ASSETS_FROM_ROM needs ${ROM_ASSET_TABLE} (tools/dist/gen-rom-table.py)")
   endif()
-  set(ROM_ASSET_DEPENDS "${ROM_ASSET_TABLE}" "${CMAKE_SOURCE_DIR}/tools/dist/romassets.py")
+  # own_assets.txt: INCBIN'd files our patches change or add, kept compiled in.
+  set(ROM_ASSET_DEPENDS "${ROM_ASSET_TABLE}" "${CMAKE_SOURCE_DIR}/platform/dist/own_assets.txt"
+    "${CMAKE_SOURCE_DIR}/tools/dist/romassets.py" "${CMAKE_SOURCE_DIR}/tools/dist/incbin.py")
   list(APPEND PRET_TOOL_ENV "ESMERALDA_ROM_TABLE=${ROM_ASSET_TABLE}")
   set_source_files_properties(${PRET_C_SOURCES} PROPERTIES OBJECT_DEPENDS "${ROM_ASSET_DEPENDS}")
   message(STATUS "Assets from the ROM: ${ROM_ASSET_TABLE}")

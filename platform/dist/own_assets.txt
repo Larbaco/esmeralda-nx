@@ -1,0 +1,6 @@
+# INCBIN'd files that are the port's own content, not the ROM's: a patch in
+# patches/ changed or added them, so tools/dist/gen-rom-table.py cannot find
+# them in the ROM. A from-ROM build keeps these compiled in
+# (tools/dist/romassets.py), and leak-check.py does not count them as
+# INCBIN leaks. One path per line, relative to the pret build copy, as
+# platform/dist/rom_assets.tsv names files.
