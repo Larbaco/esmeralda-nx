@@ -28,19 +28,21 @@ The owner set these goals on 2026-12-13. Nothing is implemented yet.
 - The gates still hold: same pixels and logs on the route, the menus replay
   and the saves checks while the new options are at their defaults.
 
-## Open questions for the owner
+## Decisions (owner, 2026-12-13)
 
-- **Speed range:**
-  - What are the lowest and highest speeds?
-  - Is there a speed below 1× (for example 0.5×), or is uncapped the top?
-- **Speed while playing:**
-  - Is the chosen speed shown on screen?
-  - Is it kept between sessions?
-- **Map (X):**
-  - Which map: the region map screen (in Emerald it comes from the PokéNav,
-    which the player gets in Rustboro), or a map that works from the start?
-  - What does X do before the player has the map?
-- **Bag (Y):** does it open only in the overworld, where START works, or
-  also elsewhere?
-- **Remapping:** which buttons can be remapped (GBA buttons only, or the
-  port's ZL/ZR/X/Y too)? Should there be a reset to defaults?
+- **Speed:**
+  - Every launch starts at 1×; the speed is not kept between sessions.
+  - The current speed shows in a small overlay in the top-left corner.
+  - Speeds below 1× exist only when an option in the menu turns them on.
+- **Map (X):** opens only once the player has the map; before that X does
+  nothing.
+- **Bag (Y):** opens from anywhere. What "anywhere" means in battles,
+  cutscenes and other menus is still to be worked out with the owner.
+- **Remapping:** every button can be remapped, including the port's
+  ZL/ZR/X/Y, and an option resets all of them to the defaults.
+
+## Still open
+
+- **Speed:** what is the top speed (a fixed multiple, or uncapped)? What
+  are the steps below 1×?
+- **QoL:** which features to add.
