@@ -40,9 +40,19 @@ The owner set these goals on 2026-12-13. Nothing is implemented yet.
   cutscenes and other menus is still to be worked out with the owner.
 - **Remapping:** every button can be remapped, including the port's
   ZL/ZR/X/Y, and an option resets all of them to the defaults.
+- **Speed range:** steps from 1× to 8× (step size is the "speed step"
+  option, 1× by default). Speeds below 1× are left out for now.
+- **Sound above 2×:** off. Later: a fix that keeps the music at its normal
+  speed whatever the game speed is.
+- **QoL in waves** (all toggles, off = the original game):
+  - **W1:** instant text (a 4th speed kept in the port's settings file, not
+    the save), HP/EXP bar speed, hold A/B to advance text, run indoors,
+    B toggles running, the repel "use another?" prompt, B drops a held
+    Pokémon in the PC, and the modern Exp. Share.
+  - **W2:** reusable TMs, trade evolutions without trading, forget HMs
+    anywhere.
+  - More candidates: a research list of about 15 is being gathered.
 
 ## Still open
 
-- **Speed:** what is the top speed (a fixed multiple, or uncapped)? What
-  are the steps below 1×?
 - **QoL:** which features to add.
