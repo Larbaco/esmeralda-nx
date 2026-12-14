@@ -83,6 +83,7 @@ struct press {
 static struct {
     const char *rom_path;
     const char *save_path;
+    bool save_given; /* --save on the command line */
     bool rtc_fixed;
     int64_t rtc_fixed_epoch;
     const char *screenshot_path;
@@ -118,7 +119,8 @@ static void usage(FILE *out)
                   "  --rom PATH          the owner's Pokemon Emerald (USA) ROM, checked by SHA-1\n"
                   "                      (default: $ESMERALDA_ROM, else any *.gba in " ROM_DIR " that matches)\n"
                   "  --save PATH         the 128 KiB flash save, raw GBA layout as mGBA writes it\n"
-                  "                      (default: $ESMERALDA_SAVE, else emerald.sav beside the executable)\n"
+                  "                      (default: $ESMERALDA_SAVE, else emerald.sav beside the executable;\n"
+                  "                      on the Switch, the ROM's name with .sav, or an existing emerald.sav)\n"
                   "  --rtc-fixed SECS    the cartridge clock starts at SECS (Unix time, UTC) and runs with\n"
                   "                      emulated time, not the host clock (deterministic runs)\n"
                   "  --frames N          stop after N frames\n"
@@ -279,8 +281,10 @@ static int parse_options(int argc, char **argv)
         i++;
         if (strcmp(arg, "--rom") == 0)
             options.rom_path = value;
-        else if (strcmp(arg, "--save") == 0)
+        else if (strcmp(arg, "--save") == 0) {
             options.save_path = value;
+            options.save_given = true;
+        }
         else if (strcmp(arg, "--screenshot") == 0)
             options.screenshot_path = value;
         else if (strcmp(arg, "--audio-dump") == 0)
@@ -402,6 +406,26 @@ static const char *find_rom(void)
         (void)fprintf(stderr, "esmeralda: ROM %s\n", result);
     return result;
 }
+
+#if defined(__SWITCH__)
+/* The save takes the ROM's name, as in mGBA: "<name>.gba" saves to
+ * "<name>.sav" beside it, so an emulator's ROM and save pair can be copied
+ * as they are. An emerald.sav from before this rule is still used while no
+ * "<name>.sav" exists. */
+static const char *save_beside_rom(const char *rom)
+{
+    static char path[1024];
+    const char *dot = strrchr(rom, '.');
+
+    if (dot == NULL || (size_t)(dot - rom) + sizeof ".sav" > sizeof path)
+        return NX_GAME_SAVE;
+    (void)snprintf(path, sizeof path, "%.*s.sav", (int)(dot - rom), rom);
+    if (access(path, F_OK) != 0 && access(NX_GAME_SAVE, F_OK) == 0)
+        return NX_GAME_SAVE;
+    (void)fprintf(stderr, "esmeralda: save %s\n", path);
+    return path;
+}
+#endif
 
 /* A replay runs from a clean start: no save, and a clock that starts at a
  * fixed time and advances with the frames, so the run does not depend on
@@ -643,6 +667,10 @@ int main(int argc, char **argv)
         options.rom_path = NULL;
     if (options.rom_path == NULL)
         return fail(2, "No Pokemon Emerald (USA) ROM (.gba) found.");
+#if defined(__SWITCH__)
+    if (!options.save_given)
+        options.save_path = save_beside_rom(options.rom_path);
+#endif
     if (options.replay_path != NULL && start_replay() != 0)
         return fail(2, "The replay script failed to load.");
     ppu_set_widescreen(!options.narrow);

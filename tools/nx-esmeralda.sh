@@ -5,8 +5,8 @@
 #   tools/nx-esmeralda.sh [esmeralda options...]
 #
 # --save PATH: PATH is copied to sdmc:/switch/esmeralda-nx/emerald.sav before
-# the run (or any save there is removed when PATH does not exist) and the
-# guest's emerald.sav is copied back to PATH after it. --shot FRAME:PATH
+# the run (or any save there is removed when PATH does not exist), the guest
+# runs with --save on that file, and it is copied back to PATH after. --shot FRAME:PATH
 # writes to the emulated SD and is copied to PATH. Every other option goes to
 # the guest unchanged through args.txt (tools/ryu-run.sh, root $RYU_ROOT,
 # with the ROM there as rom.gba). An $ESMERALDA_SAVE in the environment is
@@ -25,7 +25,7 @@ GUEST=sdmc:/switch/esmeralda-nx
 
 save=""
 shots=()  # "N HOSTPATH"
-args=()
+args=(--save "$GUEST/emerald.sav")
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --save) save="$2"; shift 2 ;;

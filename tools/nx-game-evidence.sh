@@ -25,7 +25,7 @@ modes=("$@")
 [[ -f "$SD/rom.gba" ]] || { echo "no ROM at $SD/rom.gba" >&2; exit 1; }
 mkdir -p "$OUT" "$SD/shots"
 
-new_game="--frames 10700 --press START@600 --press START@1150 --press A@1300"
+new_game="--save sdmc:/switch/esmeralda-nx/emerald.sav --frames 10700 --press START@600 --press START@1150 --press A@1300"
 for f in $(seq 2140 30 5950) $(seq 7400 30 9800); do new_game+=" --press A@$f"; done
 new_game+=" --press RIGHT@6900:40 --press RIGHT@7050:30"
 # START, DOWN x2 to SAVE (no party yet: BAG, <name>, SAVE), A, then YES.
