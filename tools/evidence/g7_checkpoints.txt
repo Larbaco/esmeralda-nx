@@ -1,0 +1,15 @@
+# frame name: tests/route/menus.replay frames copied to docs/evidence/g7/
+20900 transition-on-the-field
+14880 wild-intro-terrain-slides-in
+46720 trainer-intro
+15324 action-menu
+15360 move-menu
+15420 message
+15504 hp-draining
+16420 faint
+16480 exp-gain
+62044 catch
+63560 switch-out
+63640 switch-in
+64070 run-away
+64100 end-fade
