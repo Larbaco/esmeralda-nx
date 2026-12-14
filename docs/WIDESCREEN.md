@@ -215,6 +215,25 @@ ring's own work (a few dozen metatiles per step, a 12 KiB copy per frame)
 is below the noise. The Switch pays the same 18% of PPU time on field
 frames (P9 measures it).
 
+### Battles
+
+A battle frame draws 284 dots instead of 240, as a field frame does: the
+PPU's work on it is about 18% more. The G2 segment is 72% battle frames
+(5439 of 7500), so its PPU work grows by about 13%. Host, headless G2
+segment with every frame drawn (`--trace`), user CPU of 077fa1b against
+374d456 in interleaved pairs on a loaded host: 3.14 against 3.50 s and
+3.27 against 3.93 s in the two quietest pairs (0.35 to 0.39-0.44 ms a
+frame).
+
+Performance: measured by the owner on the Switch OLED (59.726 fps, no
+frame over 17.5 ms, line workers 1.97 ms a frame against 1.69-1.72 ms
+before). Ryujinx, handheld, the one clean interleaved pair
+(`docs/evidence/g7/perf-ryujinx.txt`, with the host-loaded runs): 077fa1b
+59.684 fps, p99 17.273 ms, work mean 0.823 ms, CPU 6.406 ms a frame;
+374d456 59.691 fps, p99 16.757 ms, work mean 0.684 ms, CPU 5.813 ms a frame.
+One pair on a shared host cannot resolve a difference of this size; the
+other agents' builds kept every other run saturated.
+
 ## Gaps
 
 Battles:
