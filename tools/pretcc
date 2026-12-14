@@ -16,7 +16,9 @@
 # (not cpp-output) keeps gcc's diagnostics as pret's own build shows them.
 # PRET_PREPROC names another preproc binary: the Switch build runs one built
 # in the devkitA64 image, since the host's needs a newer glibc. PRET_OBJCOPY
-# names the target's objcopy.
+# names the target's objcopy. ESMERALDA_ROM_TABLE (a from-ROM build,
+# docs/DISTRIBUTION.md D1) makes every INCBIN/INCGFX object empty storage
+# filled from the ROM at boot: tools/dist/romassets.py rewrites the cpp output.
 set -euo pipefail
 preproc="${PRET_PREPROC:-tools/preproc/preproc}"
 pret=$1; cc=$2; shift 2
@@ -34,6 +36,9 @@ done
 out=$(realpath -m "$out")
 i="$out.i"; raw="$out.cpp.i"  # preproc wants a .c or .i name
 "$cc" "${flags[@]}" "${deps[@]}" -E "$src" -o "$raw"
+if [[ -n ${ESMERALDA_ROM_TABLE:-} ]]; then
+  python3 -I "$(dirname "$0")/dist/romassets.py" c "$ESMERALDA_ROM_TABLE" "$pret" "$raw"
+fi
 (cd "$pret" && "$preproc" -g build/assets "$raw" charmap.txt) > "$i"
 rm -f "$raw"
 launcher=()

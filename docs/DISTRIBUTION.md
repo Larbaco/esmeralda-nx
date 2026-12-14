@@ -114,3 +114,59 @@ evolution, learnsets, experience, contest opponents, apprentices, and so on.
 Structs that hold pointers have a different layout natively, so they match
 the ROM only where they hold no pointers.
 
+
+## D1: INCBIN'd assets from the ROM
+
+### The table
+
+`tools/dist/gen-rom-table.py PRET ROM` looks up every file an INCBIN,
+INCGFX or `.incbin` names (9,341 files, 7,871,853 bytes) in the ROM and
+writes `platform/dist/rom_assets.tsv`: one line per file with its path in the
+build copy, ROM offset, size and SHA-1, and no ROM bytes. 1,848 files are
+found more than once (a palette two screens share, a sample and its
+`_duplicate`). Each is listed at its lowest offset, which holds the same
+bytes. A file not found fails the run. Rerun it after a pret bump or a patch
+that changes an asset.
+
+### The build option
+
+`-DESMERALDA_ASSETS_FROM_ROM=ON` (`cmake/dist.cmake`) gives `tools/pretcc`
+and `tools/asm/pretas` the table, and `tools/dist/romassets.py` rewrites each
+site before it is compiled:
+
+- **C.** The cpp output's declaration `static const u16 sFoo[] =
+  INCBIN_U16("x");` becomes non-const storage `sFoo__rom` with a zero
+  initializer of the same shape (`{[N-1] = 0}`, so `[]` keeps its size), in
+  `.bss.romasset`, plus `extern const u16 sFoo[sizeof(sFoo__rom) /
+  sizeof(sFoo__rom[0])];` and `.set sFoo, sFoo__rom` in asm. The compiler sees
+  `sFoo` as an extern with no initializer. It cannot fold a read of it to
+  zero, which it does through an `alias` attribute or a const definition
+  (checked with GCC 13 before choosing this). `sizeof`, `const` uses and an
+  `ALIGNED(n)` that pret's copy macros check with `_Alignof` stay as they
+  were. A static's alias is a local symbol, so its extern is
+  `visibility("hidden")`: through the GOT, as `-fPIC` code reaches an extern,
+  the assembler names a local symbol by its section plus an addend, and
+  AArch64 ld resolves that to the section's start (the first NRO run read the
+  first `.data.romasset` object in place of the map popup's frame). An INC
+  inside a larger initializer, such as the rows of
+  `sTextWindowPalettes[][16]`, the struct members of the trainer hill floors
+  or `[MAPPOPUP_THEME_WOOD] = ...`, is located by its designator path. Such
+  objects keep their other initializers in `.data.romasset`. A positional
+  INC beside a scalar is refused, because brace elision would move it.
+- **Assembly.** `.incbin "x"` becomes `.space N` under a local label, and a
+  file that has one moves its read-only sections to `.data`.
+- **Registry.** Each file of each site adds `{dst, rom_offset, size}` to the
+  section `romasset_sites`. That is 9,364 entries, because some files have
+  two sites. `platform/main.c` keeps the ROM image the gate read and hashed.
+  `rom_assets_fill` (`platform/rom_assets.c`) copies every entry from it,
+  and then the image is freed.
+- **Checks.** Each file's size and SHA-1 in the build copy must equal the
+  table's, or the build fails, so a stale table cannot build.
+  `romassets.py --self-test` compiles each declaration shape, fills it and
+  reads it back, and checks that `-fPIC` code reaches no static through the
+  GOT.
+
+The NRO is always a from-ROM build: the option defaults to ON for the
+Switch, since the NRO is what gets distributed. The host build defaults to
+OFF and keeps the assets compiled in. The host gates run against a from-ROM
+host build (`build/dev-rom`).

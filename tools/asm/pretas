@@ -7,13 +7,22 @@
 #
 # asm_filter.py turns ARM syntax into the host's and lays out pointers:
 # struct pointers 8 bytes, bytecode pointers slot-relative. The kind of
-# data/maps.s and data/map_events.s is mapjson's output.
+# data/maps.s and data/map_events.s is mapjson's output. With
+# ESMERALDA_ROM_TABLE (a from-ROM build, docs/DISTRIBUTION.md D1) each .incbin
+# becomes empty space filled from the ROM at boot (tools/dist/romassets.py).
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 AS="${PRET_AS:-as}"
 PREPROC="${PRET_PREPROC:-tools/preproc/preproc}"
 mode=$1; shift
 filter() { python3 -I "$here/asm_filter.py" "$@"; }
+romassets() {
+  if [[ -n ${ESMERALDA_ROM_TABLE:-} ]]; then
+    python3 -I "$here/../dist/romassets.py" asm "$ESMERALDA_ROM_TABLE" .
+  else
+    cat
+  fi
+}
 
 case $mode in
   data)
@@ -25,6 +34,7 @@ case $mode in
       | cc -E -I include "$@" - \
       | "$PREPROC" -ie "$src" charmap.txt \
       | filter --pointer-size 8 --input "$kind" --source "$src" \
+      | romassets \
       | "$AS" --noexecstack --defsym PLATFORM_NATIVE=1 -o "$out"
     ;;
   song)
