@@ -10,16 +10,20 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 BUILD="$(realpath "${1:-$ROOT/build/dev}")"
 T="$ROOT/tools/translation"
+# The build's patched pret copy: PRET_DIR in its CMake cache (build/dev uses
+# work/pret), else BUILD/pret.
+PRET="$(sed -n 's/^PRET_DIR:PATH=//p' "$BUILD/CMakeCache.txt" 2>/dev/null)"
+[[ -n "$PRET" && -d "$PRET" ]] || PRET="$BUILD/pret"
 py() { python3 -I "$@"; }
 
 echo "== keys are unique, the applier round-trips"
 py "$ROOT/tests/translation/roundtrip.py"
 echo "== the Portuguese glyphs are in the patched tree"
-py "$T/glyphs.py" check "$BUILD/pret"
+py "$T/glyphs.py" check "$PRET"
 echo "== the fit profiles are the game's: pret's English passes them (the slice's windows)"
-py "$T/fit.py" --pret "$BUILD/pret" --english --slice
+py "$T/fit.py" --pret "$PRET" --english --slice
 echo "== the catalog fits its windows, and the slice is complete"
-py "$T/fit.py" --pret "$BUILD/pret" --slice
+py "$T/fit.py" --pret "$PRET" --slice
 echo "== coverage"
 py "$T/coverage.py"
 if [[ -n "${2:-}" ]]; then

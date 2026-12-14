@@ -13,6 +13,27 @@ ESMERALDA_LANG=pt-BR tools/build-nx.sh                 # build/nx-game-pt-BR/esm
 tests/translation/run.sh build/dev build/ptbr          # the tooling's checks and the slice
 ```
 
+## Owner's decisions (2026-12-14)
+
+- **Language choice:** a LANGUAGE option in the OPTION menu, with both
+  languages in **one NRO**, switched at runtime. This supersedes section 2's
+  recommendation of one build per language. It is designed together with
+  distribution phase D3 (`docs/DISTRIBUTION.md`): when the game's text is
+  read from the player's ROM at runtime, the PT-BR catalog becomes an
+  overlay applied at runtime too, so a single NRO carries our catalog and
+  never Nintendo's text. Until then the build-time PT-BR build
+  (`-DESMERALDA_LANG=pt-BR`) stays the way to play and test the
+  translation.
+- **Code patches for natural Portuguese are allowed.** Examples are word
+  order ("ZIGZAGOON selvagem usou…"), stat messages, and boxes where a word
+  does not fit, such as MOCHILA in the battle menu. They apply to PT-BR
+  only, and the English game does not change.
+- **Terminology:** the Brazilian Portuguese of the TCG, GO, UNITE and the
+  anime, as the glossary does now. Our own translation is used where none
+  exists, and noted in the glossary.
+- **The naming screen gets no ã/õ keys.** Names keep the original game's
+  letters, so a save shows the same in mGBA.
+
 ## 1. Inventory
 
 `tools/translation/extract.py inventory` reads pret at the pin. Words are
