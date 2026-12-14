@@ -4,3 +4,11 @@
 # (tools/dist/romassets.py), and leak-check.py does not count them as
 # INCBIN leaks. One path per line, relative to the pret build copy, as
 # platform/dist/rom_assets.tsv names files.
+# Patch 0110 (PT-BR) draws Ã ã Õ õ into the five Latin fonts. TODO (D3):
+# load these fonts from the ROM and draw the four glyphs over them at boot,
+# so the Nintendo font is not compiled in.
+build/assets/graphics/fonts/latin_narrow.png.latfont
+build/assets/graphics/fonts/latin_normal.png.latfont
+build/assets/graphics/fonts/latin_short.png.latfont
+build/assets/graphics/fonts/latin_small.png.latfont
+build/assets/graphics/fonts/latin_small_narrow.png.latfont

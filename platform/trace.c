@@ -3,6 +3,13 @@
  * doing changed: the main callback (by name, replay_symbols.h), the map, the player's map position, whether field controls
  * are locked, and whether the frame was wide (ppu.h). For writing scripted
  * runs (tools/evidence/g3.sh) and checking them, without screenshots.
+ *
+ * On the Switch every run also logs a "scene:" line in boot.log whenever the
+ * main callback, the map or the frame's width changes (not the position),
+ * with or without --trace. A test on the console then shows which frames of
+ * frames.csv were a battle, a menu or the field. boot.log is written by the
+ * log thread and survives the game being closed from HOME; a buffered
+ * --trace file does not.
  */
 #include <stdio.h>
 #include <string.h>
@@ -14,10 +21,14 @@
 #include "ppu.h"
 #include "replay_symbols.h"
 #include "trace.h"
+#ifdef __SWITCH__
+#include "switch/nx_host.h"
+#endif
 
 static struct {
     FILE *out;
     char last[160];
+    char last_scene[160];
 } trace;
 
 int trace_open(const char *path)
@@ -50,8 +61,10 @@ void trace_frame(uint32_t frame)
 {
     char line[sizeof trace.last];
 
+#ifndef __SWITCH__
     if (trace.out == NULL)
         return;
+#endif
     const char *callback = "-";
     if (gMain.callback2 != NULL) {
         callback = replay_symbol_name((const void *)gMain.callback2);
@@ -64,6 +77,23 @@ void trace_frame(uint32_t frame)
         (void)snprintf(line, sizeof line, "%s %u.%u %d %d %d %d", callback, gSaveBlock1Ptr->location.mapGroup,
                        gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y,
                        ArePlayerFieldControlsLocked(), ppu_frame_is_wide());
+#ifdef __SWITCH__
+    {
+        char scene[sizeof trace.last_scene];
+
+        if (gSaveBlock1Ptr == NULL)
+            (void)snprintf(scene, sizeof scene, "%s - wide=%d", callback, ppu_frame_is_wide());
+        else
+            (void)snprintf(scene, sizeof scene, "%s map=%u.%u wide=%d", callback, gSaveBlock1Ptr->location.mapGroup,
+                           gSaveBlock1Ptr->location.mapNum, ppu_frame_is_wide());
+        if (strcmp(scene, trace.last_scene) != 0) {
+            (void)strcpy(trace.last_scene, scene);
+            nx_host_log("scene: frame %u %s", frame, scene);
+        }
+    }
+    if (trace.out == NULL)
+        return;
+#endif
     if (strcmp(line, trace.last) == 0)
         return;
     (void)strcpy(trace.last, line);
