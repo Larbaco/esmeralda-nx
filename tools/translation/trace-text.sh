@@ -7,7 +7,11 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 BUILD="$(realpath "$1")"; REPLAY="$(realpath "$2")"; OUT="$(realpath -m "$3")"
 RDIR="$(realpath -m "${4:-$OUT.run}")"
 mkdir -p "$RDIR"
-export TRACE_TEXT_OUT="$OUT" TRACE_TEXT_CHARMAP="$BUILD/pret/charmap.txt"
+# The build's patched pret copy: PRET_DIR in its CMake cache (build/dev uses
+# work/pret), else BUILD/pret.
+PRET="$(sed -n 's/^PRET_DIR:PATH=//p' "$BUILD/CMakeCache.txt" 2>/dev/null)"
+[[ -n "$PRET" && -d "$PRET" ]] || PRET="$BUILD/pret"
+export TRACE_TEXT_OUT="$OUT" TRACE_TEXT_CHARMAP="$PRET/charmap.txt"
 cd "$ROOT"
 gdb -batch -nx -ex "source $ROOT/tools/translation/trace_text.py" -ex run \
   --args "$BUILD/esmeralda" --headless --replay "$REPLAY" --replay-out "$RDIR" > "$OUT.gdb" 2>&1 || true
