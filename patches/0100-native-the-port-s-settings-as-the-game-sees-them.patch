@@ -1,0 +1,62 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 02:35:25 -0300
+Subject: [PATCH] native: the port's settings, as the game sees them
+
+esmeralda-nx keeps its own settings (the screen width, the Switch's
+filter) in settings.txt, apart from the save, so a save stays a GBA save.
+include/platform/port_settings.h numbers them and their values for the
+game's menus and the platform (platform/settings.c), and declares the
+calls the OPTION menu's port page makes.
+---
+ include/platform/port_settings.h | 41 ++++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 include/platform/port_settings.h
+
+diff --git a/include/platform/port_settings.h b/include/platform/port_settings.h
+new file mode 100644
+index 000000000..a2eec0034
+--- /dev/null
++++ b/include/platform/port_settings.h
+@@ -0,0 +1,41 @@
++#ifndef GUARD_PLATFORM_PORT_SETTINGS_H
++#define GUARD_PLATFORM_PORT_SETTINGS_H
++
++// esmeralda-nx's own settings (docs/NEXT.md): kept by the platform in
++// settings.txt, never in the save, which stays a GBA save. Each setting is
++// one of a few named values, numbered from 0; value 0 is the default and
++// the original game's behavior.
++
++enum
++{
++    PORT_SETTING_SCREEN,
++    PORT_SETTING_FILTER,
++    PORT_SETTING_COUNT,
++};
++
++// PORT_SETTING_SCREEN: the field 284 dots wide, or the GBA's 240.
++enum
++{
++    PORT_SCREEN_WIDE,
++    PORT_SCREEN_GBA,
++    PORT_SCREEN_COUNT,
++};
++
++// PORT_SETTING_FILTER: how the Switch scales the picture to its screen.
++enum
++{
++    PORT_FILTER_SHARP,
++    PORT_FILTER_NEAREST,
++    PORT_FILTER_COUNT,
++};
++
++// The setting's value now.
++int PlatformSettingGet(int setting);
++// Sets it, takes effect at once and is written to settings.txt.
++void PlatformSettingSet(int setting, int value);
++// Its number of values.
++int PlatformSettingValueCount(int setting);
++// 0 when this host has no use for it (the filter off the Switch).
++int PlatformSettingAvailable(int setting);
++
++#endif // GUARD_PLATFORM_PORT_SETTINGS_H

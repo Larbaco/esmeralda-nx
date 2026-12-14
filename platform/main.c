@@ -29,12 +29,14 @@
 #include "flash.h"
 #include "frame.h"
 #include "gba_memmap.h"
+#include "host_file.h"
 #include "input.h"
 #include "interrupt.h"
 #include "png.h"
 #include "ppu.h"
 #include "replay.h"
 #include "rtc.h"
+#include "settings.h"
 #include "sha1.h"
 #include "timer.h"
 #include "trace.h"
@@ -44,10 +46,12 @@
 #include "switch/nx_game.h"
 #define ROM_DIR NX_GAME_DIR
 #define DEFAULT_REPLAY_OUT nx_game_replay_dir()
+#define SETTINGS_PATH NX_GAME_DIR "/settings.txt"
 #else
 #define ROM_DIR "."
 #define DEFAULT_REPLAY_OUT "replay-out"
 #endif
+#define SETTINGS_NAME "settings.txt"
 
 /* pret's rom.sha1: Pokemon - Emerald Version (USA), BPEE revision 0. */
 static const char kRomSha1[] = "f3ae088181bf583e55daf962a92bb46f4f1d07b7";
@@ -84,6 +88,8 @@ static struct {
     const char *rom_path;
     const char *save_path;
     bool save_given; /* --save on the command line */
+    const char *settings_path;
+    bool settings_given; /* --settings on the command line */
     bool rtc_fixed;
     int64_t rtc_fixed_epoch;
     const char *screenshot_path;
@@ -96,6 +102,7 @@ static struct {
     bool headless;
     bool uncapped;
     bool narrow;
+    int filter; /* --filter's PORT_FILTER_*, or -1 */
     bool wide_debug;
     bool wide_check;
     struct shot shots[MAX_SHOTS];
@@ -121,6 +128,9 @@ static void usage(FILE *out)
                   "  --save PATH         the 128 KiB flash save, raw GBA layout as mGBA writes it\n"
                   "                      (default: $ESMERALDA_SAVE, else emerald.sav beside the executable;\n"
                   "                      on the Switch, the ROM's name with .sav, or an existing emerald.sav)\n"
+                  "  --settings PATH     the port's settings file, key=value lines (default: settings.txt\n"
+                  "                      beside the executable, on the Switch in its folder; a replay\n"
+                  "                      starts from the defaults in its output directory)\n"
                   "  --rtc-fixed SECS    the cartridge clock starts at SECS (Unix time, UTC) and runs with\n"
                   "                      emulated time, not the host clock (deterministic runs)\n"
                   "  --frames N          stop after N frames\n"
@@ -139,8 +149,11 @@ static void usage(FILE *out)
                   "  --headless          no window, no pacing, no sound output; the PPU draws only the\n"
                   "                      frames a screenshot reads\n"
                   "  --uncapped          no frame pacing in a window\n"
-                  "  --narrow            240x160 frames, as the GBA (default: 284x160, the field\n"
-                  "                      widescreen and the other screens pillarboxed)\n"
+                  "  --narrow            240x160 frames, as the GBA (default: the settings file's screen,\n"
+                  "                      284x160 unless it says gba: the field widescreen and the other\n"
+                  "                      screens pillarboxed); this run only, the file is unchanged\n"
+                  "  --filter MODE       the Switch's scaling, sharp or nearest (default: the settings\n"
+                  "                      file's, sharp); this run only\n"
                   "  --wide-debug        undrawn cells of the field's wide margins show magenta\n"
                   "  --wide-check        the field redraws its whole wide view every frame (the\n"
                   "                      reference for tools/check-margins.py)\n",
@@ -231,11 +244,17 @@ static bool parse_press(char *text)
 
 static int parse_options(int argc, char **argv)
 {
+    static char settings_path[HOST_FILE_PATH_SIZE];
+
     options.rom_path = getenv("ESMERALDA_ROM");
+    options.filter = -1;
 #if defined(__SWITCH__)
     options.save_path = NX_GAME_SAVE;
+    options.settings_path = SETTINGS_PATH;
 #else
     options.save_path = flash_default_path(argv[0]);
+    host_file_beside_executable(settings_path, argv[0], SETTINGS_NAME);
+    options.settings_path = settings_path;
 #endif
     for (int i = 1; i < argc; i++) {
         const char *arg = argv[i];
@@ -284,6 +303,12 @@ static int parse_options(int argc, char **argv)
         else if (strcmp(arg, "--save") == 0) {
             options.save_path = value;
             options.save_given = true;
+        } else if (strcmp(arg, "--settings") == 0) {
+            options.settings_path = value;
+            options.settings_given = true;
+        } else if (strcmp(arg, "--filter") == 0) {
+            options.filter = settings_value_named(PORT_SETTING_FILTER, value);
+            ok = options.filter >= 0;
         }
         else if (strcmp(arg, "--screenshot") == 0)
             options.screenshot_path = value;
@@ -439,6 +464,7 @@ static int64_t replay_clock(void)
 }
 
 static char replay_save_path[4096];
+static char replay_settings_path[4096];
 
 static int start_replay(void)
 {
@@ -452,6 +478,15 @@ static int start_replay(void)
         return -1;
     }
     options.save_path = replay_save_path;
+    if (!options.settings_given) {
+        (void)snprintf(replay_settings_path, sizeof replay_settings_path, "%s/%s", options.replay_out,
+                       SETTINGS_NAME);
+        if (remove(replay_settings_path) != 0 && errno != ENOENT) {
+            (void)fprintf(stderr, "esmeralda: cannot remove %s: %s\n", replay_settings_path, strerror(errno));
+            return -1;
+        }
+        options.settings_path = replay_settings_path;
+    }
     return 0;
 }
 
@@ -518,7 +553,7 @@ static bool host_frame(uint32_t frame, const uint16_t *pixels, unsigned width)
     }
     if (!options.headless) {
         uint16_t held;
-        if (!video_present(pixels, &held))
+        if (!video_present(pixels, width, &held))
             stop(0);
         keys |= held;
         if (!options.uncapped)
@@ -548,6 +583,7 @@ static bool host_frame(uint32_t frame, const uint16_t *pixels, unsigned width)
         frame_skip_next_picture(!wanted);
     if (flash_flush() != 0)
         stop(1);
+    (void)settings_flush();
     if (options.frames != 0 && frame >= options.frames) {
         if (options.screenshot_path != NULL
             && png_write_bgr555(options.screenshot_path, pixels, width, FRAME_HEIGHT) != 0)
@@ -673,7 +709,14 @@ int main(int argc, char **argv)
 #endif
     if (options.replay_path != NULL && start_replay() != 0)
         return fail(2, "The replay script failed to load.");
-    ppu_set_widescreen(!options.narrow);
+    if (settings_load(options.settings_path) != 0)
+        return fail(2, "The settings file's path is too long.");
+    if (options.narrow)
+        settings_override(PORT_SETTING_SCREEN, PORT_SCREEN_GBA);
+    if (options.filter >= 0)
+        settings_override(PORT_SETTING_FILTER, options.filter);
+    ppu_set_widescreen(PlatformSettingGet(PORT_SETTING_SCREEN) == PORT_SCREEN_WIDE);
+    video_set_sharp_filter(PlatformSettingGet(PORT_SETTING_FILTER) == PORT_FILTER_SHARP);
     ppu_set_wide_debug(options.wide_debug);
     field_view_set_check(options.wide_check);
     if (!options.headless && video_init(ppu_line_width()) != 0)
@@ -688,6 +731,7 @@ int main(int argc, char **argv)
     if (setjmp(exit_target) != 0) {
         trace_close();
         (void)flash_flush();
+        (void)settings_flush();
         if (options.replay_path != NULL) {
             report_replay_speed();
             replay_close();

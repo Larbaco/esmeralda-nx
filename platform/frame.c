@@ -39,6 +39,7 @@ static struct {
     unsigned drawn;      /* the pixels[] they are drawn into */
     bool recording;
     bool check_lines; /* ESMERALDA_PPU_CHECK: deferred lines vs drawn at their moment */
+    int widescreen_next; /* frame_set_widescreen's, -1 when none is waiting */
     uint32_t check_failures;
     uint32_t audio_frames_queued;
     uint64_t stage_ns[FRAME_STAGE_COUNT];
@@ -60,6 +61,7 @@ int frame_init(frame_host_hook host, bool audio_to_device, const char *audio_dum
     frame.audio_frames_queued = 0;
     frame.check_lines = getenv("ESMERALDA_PPU_CHECK") != NULL;
     frame.sync_picture = true; /* until the host says what it reads */
+    frame.widescreen_next = -1;
     if (psg_init(FRAME_AUDIO_RATE_HZ) != PSG_OK) {
         (void)fprintf(stderr, "frame: psg_init failed\n");
         return -1;
@@ -223,6 +225,11 @@ void frame_sync_next_picture(bool sync)
     frame.sync_picture = sync;
 }
 
+void frame_set_widescreen(bool on)
+{
+    frame.widescreen_next = on;
+}
+
 static uint64_t now_ns(void)
 {
     struct timespec ts;
@@ -242,6 +249,11 @@ void frame_run(void)
     uint64_t t = start;
 
     frame.stage_ns[FRAME_STAGE_GAME] = frame.hook_returned_ns != 0 ? start - frame.hook_returned_ns : 0;
+    if (frame.widescreen_next >= 0) {
+        draw_lines_finish();
+        ppu_set_widescreen(frame.widescreen_next);
+        frame.widescreen_next = -1;
+    }
     for (uint16_t line = 0; line < LCD_VISIBLE_LINES; line++) {
         raise_and_dispatch(lcd_status_begin_line(line));
         if (!frame.skip_picture)
