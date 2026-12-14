@@ -117,3 +117,78 @@ int host_file_close(int descriptor)
 {
     return close(descriptor) == 0 ? 0 : -1;
 }
+
+static void temp_path(char *out, size_t size, const char *path)
+{
+    (void)snprintf(out, size, "%s.tmp", path);
+}
+
+int host_file_replace(const char *path, const void *bytes, size_t size, void (*step)(const char *name))
+{
+    char temp[HOST_FILE_PATH_SIZE + sizeof ".tmp"];
+    int fd;
+
+    temp_path(temp, sizeof temp, path);
+    fd = host_file_open(temp, O_WRONLY | O_CREAT | O_TRUNC);
+    if (fd < 0 || host_file_write_all(fd, bytes, size) != 0 || host_file_sync(fd) != 0) {
+        if (fd >= 0)
+            (void)close(fd);
+        (void)fprintf(stderr, "host_file: could not write %s\n", temp);
+        return -1;
+    }
+    (void)close(fd);
+    if (step != NULL)
+        step("temp-written");
+    if (host_file_remove(path) != 0) {
+        (void)fprintf(stderr, "host_file: could not remove %s to replace it\n", path);
+        return -1;
+    }
+    if (step != NULL)
+        step("old-removed");
+    if (host_file_rename(temp, path) != 0) {
+        (void)fprintf(stderr, "host_file: could not rename %s to %s\n", temp, path);
+        return -1;
+    }
+    (void)host_file_sync_directory_of(path);
+    return 0;
+}
+
+int host_file_recover(const char *path, bool (*whole)(const char *temp))
+{
+    char temp[HOST_FILE_PATH_SIZE + sizeof ".tmp"];
+    uint64_t size;
+
+    temp_path(temp, sizeof temp, path);
+    if (host_file_size(temp, &size) != 0)
+        return 0;
+    if (host_file_size(path, &size) != 0 && errno == ENOENT && whole(temp)) {
+        (void)fprintf(stderr, "host_file: recovering %s from an interrupted write\n", temp);
+        if (host_file_rename(temp, path) != 0)
+            return -1;
+        (void)host_file_sync_directory_of(path);
+        return 0;
+    }
+    (void)fprintf(stderr, "host_file: dropping %s left by an interrupted write\n", temp);
+    return host_file_remove(temp);
+}
+
+void host_file_beside_executable(char out[HOST_FILE_PATH_SIZE], const char *argv0, const char *name)
+{
+    const char *slash;
+    ptrdiff_t length = -1;
+
+#if defined(__linux__)
+    length = readlink("/proc/self/exe", out, HOST_FILE_PATH_SIZE - 1);
+    if (length >= 0)
+        out[length] = '\0';
+#endif
+    if (length < 0 && argv0 != NULL && strlen(argv0) < HOST_FILE_PATH_SIZE)
+        strcpy(out, argv0);
+    else if (length < 0)
+        out[0] = '\0';
+    slash = strrchr(out, '/');
+    length = slash == NULL ? 0 : slash - out + 1;
+    if ((size_t)length + strlen(name) + 1 > HOST_FILE_PATH_SIZE)
+        length = 0;
+    strcpy(out + length, name);
+}
