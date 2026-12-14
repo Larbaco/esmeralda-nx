@@ -121,36 +121,13 @@ u32 ProgramFlashSectorAndVerify(u16 sectorNum, u8 *src)
     return memcmp(sector_bytes(sectorNum), src, SECTOR_SIZE_BYTES) == 0 ? 0 : 1;
 }
 
-/* path's temporary file: path plus ".tmp". */
-static void temp_path(char *out, size_t size, const char *path)
+/* A save left in path.tmp is whole when it is a full image: a first save
+ * that stopped while writing it leaves a short one. */
+static bool whole_save(const char *temp)
 {
-    (void)snprintf(out, size, "%s.tmp", path);
-}
-
-/* A flush that stopped part way leaves path.tmp (flash_flush). With path
- * still there, the crash came before the old file was removed: path is the
- * last complete save and the temporary is dropped. Without path, the crash
- * came between the remove and the rename, after the temporary was synced:
- * it is the newest save and becomes path. Only a whole image counts, since a
- * first save that stopped while writing it leaves a short temporary. */
-static int recover_interrupted_flush(const char *path)
-{
-    char temp[HOST_FILE_PATH_SIZE + sizeof ".tmp"];
     uint64_t size;
 
-    temp_path(temp, sizeof temp, path);
-    if (host_file_size(temp, &size) != 0)
-        return 0;
-    if (host_file_size(path, &size) != 0 && errno == ENOENT && host_file_size(temp, &size) == 0
-        && size == GBA_SRAM_SIZE) {
-        (void)fprintf(stderr, "flash: recovering %s from an interrupted save\n", temp);
-        if (host_file_rename(temp, path) != 0)
-            return -1;
-        (void)host_file_sync_directory_of(path);
-        return 0;
-    }
-    (void)fprintf(stderr, "flash: dropping %s left by an interrupted save\n", temp);
-    return host_file_remove(temp);
+    return host_file_size(temp, &size) == 0 && size == GBA_SRAM_SIZE;
 }
 
 int flash_init(const char *path)
@@ -169,7 +146,7 @@ int flash_init(const char *path)
         return -1;
     }
     strcpy(chip.path, path);
-    if (recover_interrupted_flush(path) != 0) {
+    if (host_file_recover(path, whole_save) != 0) {
         (void)fprintf(stderr, "flash: could not clean up after an interrupted save of %s: %s\n", path,
                       strerror(errno));
         return -1;
@@ -193,37 +170,14 @@ int flash_init(const char *path)
     return 0;
 }
 
-/* Atomic on a FAT volume too, where rename cannot replace a file: the image
- * goes to path.tmp and is synced, then path is removed and path.tmp renamed
- * to it. A crash at any step leaves a whole save, path or path.tmp, which
+/* host_file_replace: a crash at any step leaves a whole save, which
  * flash_init recovers. */
 int flash_flush(void)
 {
-    char temp[HOST_FILE_PATH_SIZE + sizeof ".tmp"];
-    int fd;
-
     if (!chip.dirty || chip.path[0] == '\0')
         return 0;
-    temp_path(temp, sizeof temp, chip.path);
-    fd = host_file_open(temp, O_WRONLY | O_CREAT | O_TRUNC);
-    if (fd < 0 || host_file_write_all(fd, gPlatformFlash, GBA_SRAM_SIZE) != 0 || host_file_sync(fd) != 0) {
-        if (fd >= 0)
-            (void)close(fd);
-        (void)fprintf(stderr, "flash: could not write %s\n", temp);
+    if (host_file_replace(chip.path, gPlatformFlash, GBA_SRAM_SIZE, fault_point) != 0)
         return -1;
-    }
-    (void)close(fd);
-    fault_point("temp-written");
-    if (host_file_remove(chip.path) != 0) {
-        (void)fprintf(stderr, "flash: could not remove %s to replace it\n", chip.path);
-        return -1;
-    }
-    fault_point("old-removed");
-    if (host_file_rename(temp, chip.path) != 0) {
-        (void)fprintf(stderr, "flash: could not rename %s to %s\n", temp, chip.path);
-        return -1;
-    }
-    (void)host_file_sync_directory_of(chip.path);
     chip.dirty = false;
     return 0;
 }
@@ -232,26 +186,9 @@ const char *flash_default_path(const char *argv0)
 {
     static char path[HOST_FILE_PATH_SIZE];
     const char *env = getenv("ESMERALDA_SAVE");
-    const char *slash;
-    ptrdiff_t length = -1;
 
     if (env != NULL && env[0] != '\0')
         return env;
-#if defined(__linux__)
-    length = readlink("/proc/self/exe", path, sizeof path - 1);
-    if (length >= 0)
-        path[length] = '\0';
-#endif
-    if (length < 0 && argv0 != NULL && strlen(argv0) < sizeof path)
-        strcpy(path, argv0);
-    else if (length < 0)
-        path[0] = '\0';
-    slash = strrchr(path, '/');
-    if (slash == NULL)
-        return "emerald.sav";
-    length = slash - path + 1;
-    if ((size_t)length + sizeof "emerald.sav" > sizeof path)
-        return "emerald.sav";
-    strcpy(path + length, "emerald.sav");
+    host_file_beside_executable(path, argv0, "emerald.sav");
     return path;
 }

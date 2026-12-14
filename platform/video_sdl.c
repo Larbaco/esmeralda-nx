@@ -81,7 +81,24 @@ static uint16_t keyboard_keys(void)
     return keys;
 }
 
-bool video_present(const uint16_t *pixels, uint16_t *held)
+/* A frame of another width: a texture of that width, shown at the same
+ * scale (the window keeps its size). */
+static void resize(int width)
+{
+    SDL_Texture *texture = SDL_CreateTexture(video.renderer, SDL_PIXELFORMAT_XBGR1555, SDL_TEXTUREACCESS_STREAMING,
+                                             width, HEIGHT);
+
+    if (texture == NULL) {
+        (void)fprintf(stderr, "video: %s\n", SDL_GetError());
+        return;
+    }
+    SDL_DestroyTexture(video.texture);
+    video.texture = texture;
+    video.width = width;
+    (void)SDL_RenderSetLogicalSize(video.renderer, video.width, HEIGHT);
+}
+
+bool video_present(const uint16_t *pixels, unsigned width, uint16_t *held)
 {
     SDL_Event event;
 
@@ -89,12 +106,20 @@ bool video_present(const uint16_t *pixels, uint16_t *held)
         if (event.type == SDL_QUIT)
             return false;
     }
-    (void)SDL_UpdateTexture(video.texture, NULL, pixels, video.width * (int)sizeof pixels[0]);
+    if ((int)width != video.width)
+        resize((int)width);
+    if ((int)width == video.width)
+        (void)SDL_UpdateTexture(video.texture, NULL, pixels, video.width * (int)sizeof pixels[0]);
     (void)SDL_RenderClear(video.renderer);
     (void)SDL_RenderCopy(video.renderer, video.texture, NULL, NULL);
     SDL_RenderPresent(video.renderer);
     *held = keyboard_keys();
     return true;
+}
+
+void video_set_sharp_filter(bool sharp)
+{
+    (void)sharp;
 }
 
 void video_picture_start(void)

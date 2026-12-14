@@ -34,6 +34,8 @@
 #include "constants/moves.h"
 
 #include "frame.h"
+#include "platform/port_settings.h"
+#include "ppu.h"
 #include "replay_game.h"
 #include "replay_names.h"
 #include "replay_symbols.h"
@@ -297,6 +299,17 @@ static long fact_foe_hp(long arg)
     return gMain.inBattle ? gBattleMons[1].hp : 0;
 }
 
+static long fact_setting(long setting)
+{
+    return PlatformSettingGet((int)setting);
+}
+
+static long fact_wide(long arg)
+{
+    (void)arg;
+    return ppu_line_width() == PPU_VIEW_WIDTH;
+}
+
 const struct rg_fact rg_facts[] = {
     {"frame", RG_NONE, RG_NUMBER, "frames run since power-on", fact_frame},
     {"map", RG_NONE, RG_NUMBER, "the current map, a MAP_* constant", fact_map},
@@ -326,6 +339,9 @@ const struct rg_fact rg_facts[] = {
     {"fade", RG_NONE, RG_NUMBER, "1 while a palette fade runs", fact_fade},
     {"foe_species", RG_NONE, RG_NUMBER, "the opposing Pokemon in a battle", fact_foe_species},
     {"foe_hp", RG_NONE, RG_NUMBER, "its HP", fact_foe_hp},
+    {"setting", RG_NUMBER, RG_NUMBER, "setting:PORT_SETTING_*, a port setting's value (PORT_SCREEN_*, ...)",
+     fact_setting},
+    {"wide", RG_NONE, RG_NUMBER, "1 while frames are 284 wide (widescreen on), 0 at 240", fact_wide},
     {NULL, RG_NONE, RG_NONE, NULL, NULL},
 };
 

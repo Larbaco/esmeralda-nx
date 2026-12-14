@@ -47,6 +47,9 @@ sd:/switch/esmeralda-nx/ (<nome>.sav, emerald.sav e os .rtc) sao COPIADOS
 para a pasta dele. Os originais ficam onde estao e nao mudam mais; cada
 usuario novo recebe a sua copia. As opcoes do port valem para todos os
 usuarios.
+Opcoes do port: no menu OPTION do jogo, L ou R abre a segunda pagina
+(SCREEN: WIDE ou GBA; FILTER: SHARP ou NEAREST). Ficam em
+sd:/switch/esmeralda-nx/settings.txt, separadas do save.
 Logs de cada execucao: sd:/switch/esmeralda-nx/logs/<data-hora>/
 (boot.log, frames.csv, stderr.log; crash.txt se travar).
 EOF

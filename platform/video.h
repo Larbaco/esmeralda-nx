@@ -14,10 +14,14 @@
 int video_init(unsigned width);
 void video_shutdown(void);
 
-/* Shows a BGR555 frame of video_init's size and reads the keyboard: held
- * gets the GBA keys down (input.h bits). False when the user closed the
- * window. */
-bool video_present(const uint16_t *pixels, uint16_t *held);
+/* Shows a BGR555 frame, width x 160 (video_init's width, or another after
+ * frame_set_widescreen), and reads the keyboard: held gets the GBA keys
+ * down (input.h bits). False when the user closed the window. */
+bool video_present(const uint16_t *pixels, unsigned width, uint16_t *held);
+
+/* The Switch scales the picture sharp (integer, then bilinear) or nearest;
+ * other hosts have no choice and ignore it. */
+void video_set_sharp_filter(bool sharp);
 /* The pixels may still be being drawn when video_present is called (frame.h,
  * frame_sync_next_picture), on a host whose video_line_drawn takes the lines
  * as they come (the Switch's); a host that reads pixels itself has every line

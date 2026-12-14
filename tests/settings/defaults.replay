@@ -1,0 +1,8 @@
+# A start without a usable settings.txt: every port setting at its default,
+# frames 284 wide. Run: tests/settings/run.sh
+expect setting:PORT_SETTING_SCREEN=PORT_SCREEN_WIDE
+expect setting:PORT_SETTING_FILTER=PORT_FILTER_SHARP
+wait 2
+expect wide
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+screenshot title

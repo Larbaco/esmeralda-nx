@@ -53,6 +53,10 @@ void frame_skip_next_picture(bool skip);
  * are done. */
 void frame_sync_next_picture(bool sync);
 
+/* Widescreen on or off (ppu_set_widescreen) from the next frame on. The
+ * frame being drawn keeps its width: the change waits for its lines. */
+void frame_set_widescreen(bool on);
+
 /* One frame (bios_control.c's frame hook). */
 void frame_run(void);
 

@@ -1,0 +1,22 @@
+NRO 74d1dafb97, sha1 15bb47cecd8204e4869ddc9fa15a5abbdafd4921, Ryujinx handheld, isolated root (copy of esmeralda-ryu), 2026-12-14.
+
+Run 1: args.txt --headless --replay sdmc:/switch/esmeralda-nx/change.replay --settings sdmc:/switch/esmeralda-nx/settings.txt
+(no settings.txt on the SD before; tests/settings/change.replay)
+settings: sdmc:/switch/esmeralda-nx/settings.txt: screen=wide filter=sharp
+replay: 4891 frames (113 drawn) in 5.5 s of wall time (882 frames/s)
+[    15.468] video: renderer opengles2 on core 2, vsync off, filter sharp
+[    19.575] video: filter nearest
+    4891  PASS
+settings.txt on the SD afterwards:
+    # esmeralda-nx settings: the OPTION menu, page 2 (L or R). The save is not here.
+    screen=gba
+    filter=nearest
+Screenshots nx-*.png: the replay's; equal to the Linux run's but nx-option-port*.png (FILTER is live on the Switch, faded on Linux: host-option-port-changed.png).
+
+Run 2 (restart, a window, no --settings): args.txt --frames 900 --shot 880:...
+settings: sdmc:/switch/esmeralda-nx/settings.txt: screen=gba filter=nearest
+[     8.636] video: filter nearest
+[     9.917] video: game frame 240x160
+[     9.950] video: output 1280x720, scale 4.500, filter nearest
+The --shot PNG was 240 x 160. nx-restart-screen.png: Ryujinx's F8 at 1280x720, the 240 x 160 frame at 4.5x with nearest scaling.
+check-saves --nro on this NRO, same root, with that settings.txt (screen=gba) still on the SD: 23 passed, 0 failed (its runs are --headless, which keep the defaults).

@@ -16,11 +16,17 @@ void video_shutdown(void)
 {
 }
 
-bool video_present(const uint16_t *pixels, uint16_t *held)
+bool video_present(const uint16_t *pixels, unsigned width, uint16_t *held)
 {
     (void)pixels;
+    (void)width;
     *held = 0;
     return true;
+}
+
+void video_set_sharp_filter(bool sharp)
+{
+    (void)sharp;
 }
 
 void video_picture_start(void)

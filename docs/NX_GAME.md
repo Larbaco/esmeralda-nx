@@ -28,7 +28,8 @@ take it from `PRET_PREPROC`, and the data is assembled with
 | `sdmc:/switch/esmeralda-nx/saves/<user>/<rom name>.sav`, `.sav.rtc` | the 128 KiB flash save (GBA layout) and the clock offset, one folder per Switch user (Profiles, below); the ROM's name with `.sav`, as mGBA names it, or an existing `emerald.sav` while no `<rom name>.sav` exists |
 | `sdmc:/switch/esmeralda-nx/saves/<user>/profile.txt`, `imported.txt` | the user's nickname and first day, and what was copied into the folder when it was made; for people, the game does not read them |
 | `sdmc:/switch/esmeralda-nx/<rom name>.sav`, `emerald.sav` | saves from before profiles: copied into each new user folder, never changed again |
-| `sdmc:/switch/esmeralda-nx/args.txt` | optional: the host build's options (`--press`, `--frames`, `--shot`, `--save`, `--headless`, `--replay`, `--narrow`), plus `--ff-mult N` and `--filter nearest\|sharp` |
+| `sdmc:/switch/esmeralda-nx/settings.txt` | the port's settings (SCREEN, FILTER), set in the game's OPTION menu, page 2 (`docs/NEXT.md`); written when one changes, apart from the save |
+| `sdmc:/switch/esmeralda-nx/args.txt` | optional: the host build's options (`--press`, `--frames`, `--shot`, `--save`, `--settings`, `--headless`, `--replay`, `--narrow`, `--filter nearest\|sharp`; the last two for one run, over `settings.txt`), plus `--ff-mult N` |
 | `sdmc:/switch/esmeralda-nx/logs/<run>/` | `boot.log`, `frames.csv`, `stdout.log`, `stderr.log`, `crash.txt`; `replay/` for a replay (run log, screenshots, save) |
 
 Pad: A, B, L, R, Plus = Start, Minus = Select, D-pad or left stick. ZR held

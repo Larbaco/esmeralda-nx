@@ -1,6 +1,8 @@
-# Next iteration: controls and port settings (not started)
+# Next iteration: controls and port settings
 
-The owner set these goals on 2026-12-13. Nothing is implemented yet.
+The owner set these goals on 2026-12-13. The base for the port's settings
+is built (below, "The settings base"); the controls, speed, remapping and
+QoL are not.
 
 ## Goals
 
@@ -83,6 +85,88 @@ The owner set these goals on 2026-12-13. Nothing is implemented yet.
     Rejected: DexNav (new save data), a bigger bag (changes the save layout),
     EV/IV editors and mints, pocket heal/mart, level caps, type hints
     (difficulty or legality).
+
+## The settings base (built 2026-12-14)
+
+**Where:** the game's OPTION menu has a second page, PORT OPTION. **L or R
+turns the page** and turns it back. A row past FRAME was the other way in;
+it would move CANCEL and change the first page, which must stay the game's.
+L and R do nothing in the original menu, so the first page keeps its six
+options, CANCEL, positions, keys and pixels (the menus replay's screenshots
+are unchanged). The first page shows no hint, for the same reason; the port
+page's header says `L/R: PAGE`. With BUTTON MODE L=A, L is A, as everywhere
+in the game, and R turns the page. B, or A on CANCEL, leaves from either
+page. Each page keeps its own cursor.
+
+| Page 2 row | Values | Takes effect |
+|---|---|---|
+| SCREEN | WIDE (default), GBA | at once: the next frame is 284 or 240 wide (`--narrow` is GBA for one run) |
+| FILTER | SHARP (default), NEAREST | at once; Switch only, drawn faded and skipped by the cursor elsewhere (`--filter` for one run) |
+
+Screenshots: `docs/evidence/settings/`: both pages in the NRO under
+Ryujinx (`nx-option-game.png`, `nx-option-port.png`,
+`nx-option-port-changed.png`), the port page on Linux with FILTER faded
+(`host-option-port-changed.png`), the field after each change, and a
+restart that loaded SCREEN = GBA and NEAREST from the SD
+(`nx-restart-screen.png`, 240 x 160 at 4.5x); `runs.txt` has the runs.
+
+**The file:** `settings.txt`, in `sdmc:/switch/esmeralda-nx/` on the Switch
+and beside the executable elsewhere, or `--settings PATH`. Text, one setting
+a line, the value by name:
+
+```
+# esmeralda-nx settings: the OPTION menu, page 2 (L or R). The save is not here.
+screen=gba
+filter=sharp
+```
+
+A missing file, a missing key, a value it does not know (`screen=banana`),
+binary bytes or a file over 16 KiB give the default. A write keeps every
+line that is not one of its settings, comments and keys from a newer build
+included, and is the save's write (`host_file_replace`: a temporary, then
+remove, then rename; a crash leaves a whole file). The file is written when
+a setting changes, never in the save. A replay starts from the defaults in
+its output folder, and a `--headless` run keeps the defaults and writes
+nothing, unless `--settings` names a file: test runs never read a player's
+file.
+
+**The code:**
+
+- `include/platform/port_settings.h` (patch 0100): the settings and their
+  values as numbers, value 0 the default and the original game; the calls
+  the game makes (`PlatformSettingGet`, `PlatformSettingSet`, ...).
+- `platform/settings.c`: one table row per setting (its key, its values'
+  names, whether the host uses it, what changes at once when it is set),
+  the file, and the command-line values that last one run.
+- `src/option_menu.c` (patch 0101): one row per setting on the port page,
+  with the setting's name and its values' text in the game's charmap.
+- Replays read them: `setting:PORT_SETTING_SCREEN=PORT_SCREEN_GBA`, and
+  `wide` (frames 284 wide).
+- `tests/settings/run.sh` (a gate of `tools/perf-gates.sh`): the page, the
+  file, a restart, a missing or corrupt file and an interrupted write.
+
+**Adding a setting** is three rows, here the speed step (1x to 8x):
+
+```c
+// include/platform/port_settings.h (patch 0100): its number and values
+    PORT_SETTING_SPEED_STEP,          // before PORT_SETTING_COUNT
+enum { PORT_SPEED_STEP_1, PORT_SPEED_STEP_2, PORT_SPEED_STEP_4, PORT_SPEED_STEP_COUNT };
+
+// platform/settings.c: its key and value names, read where it is used
+static const char *const kSpeedStepNames[PORT_SPEED_STEP_COUNT] = {"1", "2", "4"};
+    [PORT_SETTING_SPEED_STEP] = {"speed_step", kSpeedStepNames, PORT_SPEED_STEP_COUNT, true, NULL},
+
+// src/option_menu.c (patch 0101): its row on the port page
+    {PORT_SETTING_SPEED_STEP, sText_SpeedStep, {...}},
+```
+
+The ZL/ZR code then reads `PlatformSettingGet(PORT_SETTING_SPEED_STEP)`.
+The port page draws two values a row, as the game's ON/OFF rows; a row of
+three (TEXT SPEED's layout) or of more (FRAME's `TYPE n`) adds that drawing
+to `DrawPortOptionValues`. A setting with no menu row (a remapped button
+until remapping has its screen) needs only the first two. A QoL toggle the
+game reads is the same three rows, `PlatformSettingGet` at the place it
+changes the game.
 
 ## Still open
 

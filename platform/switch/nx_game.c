@@ -33,13 +33,12 @@ _Static_assert(NX_KEY_A == INPUT_A && NX_KEY_B == INPUT_B && NX_KEY_SELECT == IN
                "nx_host's key bits are KEYINPUT's");
 
 static bool s_started;
-static unsigned s_width = PPU_SCREEN_WIDTH;
 
 /* nx_game_start opens the window before the options are read; main's call
- * then gives the PPU's width. */
+ * finds it open. Each picture comes with its width. */
 int video_init(unsigned width)
 {
-    s_width = width;
+    (void)width;
     if (s_started)
         return 0;
     if (!nx_host_init("esmeralda-nx")) {
@@ -95,7 +94,12 @@ void video_line_drawn(unsigned line, const uint16_t *row, unsigned width)
         nx_host_convert_row(s_drawn_buffer, (int)line, row, (int)width);
 }
 
-bool video_present(const uint16_t *pixels, uint16_t *held)
+void video_set_sharp_filter(bool sharp)
+{
+    nx_host_set_filter(sharp ? NX_FILTER_SHARP : NX_FILTER_NEAREST);
+}
+
+bool video_present(const uint16_t *pixels, unsigned width, uint16_t *held)
 {
     const uint64_t *stage = frame_stage_ns();
     const uint64_t ns[NX_HOST_STAGES] = {
@@ -106,9 +110,9 @@ bool video_present(const uint16_t *pixels, uint16_t *held)
     nx_host_set_stages(ns);
     /* The pixels may still be being drawn: only the converted rows are read. */
     if (pixels != NULL && s_present_converted)
-        nx_host_present_picture(s_drawn_buffer, (int)s_width, FRAME_HEIGHT);
+        nx_host_present_picture(s_drawn_buffer, (int)width, FRAME_HEIGHT);
     else
-        nx_host_present(NULL, (int)s_width, FRAME_HEIGHT);
+        nx_host_present(NULL, (int)width, FRAME_HEIGHT);
     s_present_converted = false;
     frame_skip_next_picture(!nx_host_picture_wanted());
     *held = nx_host_poll_input().keys;
@@ -126,10 +130,6 @@ static int host_option(char **args, int i, int count)
 
     if (strcmp(args[i], "--ff-mult") == 0 && value != NULL) {
         nx_host_set_ff_multiplier(atoi(value));
-        return 2;
-    }
-    if (strcmp(args[i], "--filter") == 0 && value != NULL) {
-        nx_host_set_filter(strcmp(value, "nearest") == 0 ? NX_FILTER_NEAREST : NX_FILTER_SHARP);
         return 2;
     }
     if (strcmp(args[i], "--pace-spin-us") == 0 && value != NULL) {
