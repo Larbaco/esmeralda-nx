@@ -64,6 +64,7 @@ printf '# a comment\nfuture_key=7\n' > "$FILE"
 check "1 change.replay passes" play change change --settings "$FILE" --wide-debug --trace "$OUT/change.trace"
 check "1 settings.txt says screen=gba" grep -qx 'screen=gba' "$FILE"
 check "1 settings.txt says filter=sharp (no filter on this host)" grep -qx 'filter=sharp' "$FILE"
+check "1 settings.txt says language=pt-BR" grep -qx 'language=pt-BR' "$FILE"
 check "1 settings.txt keeps the line it does not know" grep -qx 'future_key=7' "$FILE"
 check "1 settings.txt keeps the comment" grep -qx '# a comment' "$FILE"
 check "1 the field at GBA width is 240 wide" test "$(width "$OUT/change/field-gba.png")" = 240
@@ -76,7 +77,7 @@ check "1 the game's page is the same after the port page" same_center "$OUT/chan
   "$OUT/change/option-game-again.png"
 cp "$FILE" "$OUT/after-change.txt"
 
-check "2 a restart loads screen=gba" play loaded loaded --settings "$FILE"
+check "2 a restart loads screen=gba" play loaded language --settings "$FILE"
 check "2 its frames are 240 wide" test "$(width "$OUT/loaded/title.png")" = 240
 
 printf 'screen=wide\n' > "$FILE"
@@ -88,7 +89,7 @@ check "4 no file: the defaults" play missing defaults --settings "$FILE"
 check "4 no file is written" test ! -e "$FILE"
 head -c 4096 /dev/urandom > "$FILE"
 check "4 a binary file: the defaults" play binary defaults --settings "$FILE"
-printf 'screen=banana\nfilter\n=gba\nscreen\n' > "$FILE"
+printf 'language=unknown\nscreen=banana\nfilter\n=gba\nscreen\n' > "$FILE"
 check "4 bad values: the defaults" play bad-values defaults --settings "$FILE"
 check "4 its frames are 284 wide" test "$(width "$OUT/bad-values/title.png")" = 284
 
