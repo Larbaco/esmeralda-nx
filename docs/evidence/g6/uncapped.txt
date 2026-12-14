@@ -1,0 +1,10 @@
+# Uncapped throughput cross-check: tools/nx-g2.sh --args "--uncapped", Ryujinx handheld, interleaved.
+# The same keys and frames 1400-8899; no pacing, so the frame rate is the game thread's throughput.
+# --trace makes the PPU draw every frame; the host presents at most one frame per 16.6 ms, so here
+# the base (278fe85) does its upload+render+present on about 1 frame in 7, and the render thread's
+# share of the 1x gain is absent: this measures the game thread's other work.
+base-1   7500 frames over 17.14 s = 437.6 fps | work mean 2.285 p50 1.963 ms | trace same | host mean 28% busy, 0.0 s at >=95%
+final-1  7500 frames over 11.03 s = 680.0 fps | work mean 1.470 p50 1.302 ms | trace same | host mean 27% busy, 0.0 s at >=95%
+base-2   7500 frames over 17.23 s = 435.2 fps | work mean 2.298 p50 1.988 ms | trace same | host mean 27% busy, 0.0 s at >=95%
+final-2  7500 frames over 11.08 s = 676.7 fps | work mean 1.478 p50 1.296 ms | trace same | host mean 29% busy, 0.0 s at >=95%
+# final / base: 678 / 436 fps = 1.56x

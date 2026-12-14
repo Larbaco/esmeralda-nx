@@ -1,0 +1,30 @@
+# G4 on 13de4f8: tools/check-saves.sh --nro (RYU_ROOT=/tmp/esmeralda-ryu-perf)
+== a. real saves continue natively as in mGBA
+PASS a teros: CONTINUE box identical to mGBA (0 px differ)
+PASS a teros: same map and spot as mGBA
+PASS a teros: continuing leaves the file as it was
+PASS a baco: CONTINUE box identical to mGBA (0 px differ)
+PASS a baco: same map and spot as mGBA
+PASS a baco: continuing leaves the file as it was
+== b. a native save continues in mGBA
+PASS b: continue and save changes the same bytes natively (A) as in mGBA (B)
+PASS b: counter 1 -> 2
+PASS b: position [7, 17] -> [10, 17], 3 tiles right
+PASS b: play time 0:05:13 -> 0:06:11, past a minute
+PASS b: mGBA continues the native save on the new spot
+PASS b: mGBA's overworld moved from the old save's (22364 px differ)
+PASS b: mGBA's CONTINUE time changed (13 px differ)
+== c. a new game saved natively continues in mGBA
+PASS c: the native new game saved in Littleroot
+PASS c: the player's name
+PASS c: mGBA's CONTINUE box identical to native (0 px differ)
+PASS c: mGBA continues in the house, where native does
+== d, e: skipped (--nro)
+== f. the cartridge clock drives the time-based events as in mGBA
+PASS f teros: continue and save changes the same bytes natively (A) as in mGBA (B)
+PASS f teros: time-based events ran natively (clock 0d12:09:00 -> 20d10:25:43)
+PASS f teros: native clock 20d10:25:43, mGBA 20d10:26:38: 55 s apart
+PASS f baco: continue and save changes the same bytes natively (A) as in mGBA (B)
+PASS f baco: time-based events ran natively (clock 1d00:04:50 -> 21d00:02:21)
+PASS f baco: native clock 21d00:02:21, mGBA 21d00:03:16: 55 s apart
+== 0 failed

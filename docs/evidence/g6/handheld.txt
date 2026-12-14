@@ -1,0 +1,8 @@
+base-handheld-1        trace: same | 59.727 fps | p99 16.746 | work mean 3.193 p50 2.938 | draw 0.948 | host 23% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+final-handheld-1       trace: same | 59.727 fps | p99 16.745 | work mean 1.537 p50 1.389 | game 0.089 lines 0.042 ppu 1.014 vblank 0.089 m4a 0.047 mix 0.221 draw 0.011 render 0.793 | host 24% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+base-handheld-2        trace: same | 59.727 fps | p99 16.748 | work mean 3.219 p50 2.947 | draw 0.961 | host 24% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+final-handheld-2       trace: same | 59.654 fps | p99 16.745 | work mean 1.537 p50 1.375 | game 0.085 lines 0.040 ppu 1.004 vblank 0.088 m4a 0.045 mix 0.216 draw 0.035 render 0.809 | host 22% busy, 0.0 s at >=95%, mem pressure 0.0%, 1 pauses | PASS
+base-handheld-3        trace: same | 59.727 fps | p99 16.745 | work mean 3.213 p50 2.942 | draw 0.951 | host 24% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+final-handheld-3       trace: same | 59.727 fps | p99 16.746 | work mean 1.584 p50 1.422 | game 0.102 lines 0.041 ppu 1.038 vblank 0.095 m4a 0.051 mix 0.225 draw 0.014 render 0.804 | host 28% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+base handheld: 3 clean of 3 runs, median work mean 3.213 ms, p50 2.942 ms
+final handheld: 2 clean of 3 runs, median work mean 1.560 ms, p50 1.405 ms
