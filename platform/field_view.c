@@ -24,8 +24,12 @@ int PlatformFieldViewMargin(void)
 void PlatformFieldViewShow(const unsigned short *bg1, const unsigned short *bg2, const unsigned short *bg3,
                            unsigned short hofsBias)
 {
-    const uint16_t *const maps[PPU_BG_LAYERS] = {NULL, bg1, bg2, bg3};
-    ppu_wide_show(maps, hofsBias);
+    const struct ppu_wide_view view = {
+        .margin = {PPU_MARGIN_NONE, PPU_MARGIN_WIDE_MAP, PPU_MARGIN_WIDE_MAP, PPU_MARGIN_WIDE_MAP},
+        .map = {NULL, bg1, bg2, bg3},
+        .hofs_bias = {{hofsBias, hofsBias}, {hofsBias, hofsBias}, {hofsBias, hofsBias}, {hofsBias, hofsBias}},
+    };
+    ppu_wide_show(&view);
 }
 
 void PlatformFieldViewHide(void)

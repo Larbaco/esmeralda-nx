@@ -17,9 +17,10 @@
  * the screen. Clean room from GBATEK.
  *
  * esmeralda-nx wide view (ppu.h): a text BG's dot outside the GBA screen
- * reads the BG's wide map, scrolled by the same BGxHOFS/BGxVOFS plus the
- * map's bias; without one, and on a rotation/scaling BG, it is transparent.
- * A mosaic block's first dot decides which map it reads.
+ * reads the BG's wide map, scrolled by the same BGxHOFS/BGxVOFS plus its
+ * margin's bias, or the BG's own map as a dot of the screen would, or is
+ * transparent, as the view says; on a rotation/scaling BG it is
+ * transparent. A mosaic block's first dot decides which map it reads.
  *
  * VRAM reads go through ppu_bg_vram_byte()/ppu_bg_vram_halfword() (and a tile
  * row's four bytes, read together), which read 0 beyond the 64 KiB BG area
@@ -199,21 +200,8 @@ static uint16_t text_dot(const struct text_layout *bg, uint32_t mx, uint32_t my)
     return entry_dot(bg, entry, mx, my);
 }
 
-/* esmeralda-nx wide view (ppu.h): the colour of a margin dot at wide map
- * dot (wx, my), the BG's tiles and colours as in its VRAM map. */
+/* esmeralda-nx wide view (ppu.h): a wide map's width in dots, minus 1. */
 #define WIDE_MAP_WIDTH_MASK (PPU_WIDE_MAP_COLUMNS * PPU_TILE_SIZE - 1u)
-#define WIDE_MAP_HEIGHT_MASK (PPU_WIDE_MAP_ROWS * PPU_TILE_SIZE - 1u)
-
-static uint16_t wide_dot(const struct text_layout *bg, const struct ppu_view *view, const uint16_t *map, uint32_t wx,
-                         uint32_t my)
-{
-    wx &= WIDE_MAP_WIDTH_MASK;
-    my &= WIDE_MAP_HEIGHT_MASK;
-    const uint16_t entry = map[(my / PPU_TILE_SIZE) * PPU_WIDE_MAP_COLUMNS + wx / PPU_TILE_SIZE];
-    if (entry == PPU_WIDE_MAP_UNDRAWN)
-        return view->wide_debug ? PPU_WIDE_DEBUG_COLOUR : PPU_TRANSPARENT;
-    return entry_dot(bg, entry, wx, my);
-}
 
 /* A whole 4bpp tile row, the eight dots of `dots` (dot c in bits 4c-4c+3,
  * mirrored when hflip) in palette bank `bank`, at once: entry_row's colours,
@@ -336,12 +324,13 @@ static bool text_run(const struct text_layout *bg, uint32_t mx, uint32_t my, uin
     return any;
 }
 
-/* count margin dots from wide map dot (wx, my): wide_dot for each, an entry
- * at a time. False when all are transparent. */
+/* count margin dots from wide map dot (wx, my), my within the BG's height (a
+ * wide map has as many rows as its BG): the BG's tiles and colours, an entry
+ * at a time; an undrawn entry is transparent, or PPU_WIDE_DEBUG_COLOUR. False
+ * when all are transparent. */
 static bool wide_run(const struct text_layout *bg, const struct ppu_view *view, const uint16_t *map, uint32_t wx,
                      uint32_t my, uint32_t count, uint16_t *out)
 {
-    my &= WIDE_MAP_HEIGHT_MASK;
     const uint16_t *map_row = &map[(my / PPU_TILE_SIZE) * PPU_WIDE_MAP_COLUMNS];
     bool any = false;
     while (count > 0) {
@@ -365,6 +354,26 @@ static bool wide_run(const struct text_layout *bg, const struct ppu_view *view, 
     return any;
 }
 
+/* count margin dots of BG bg from screen x (outside the GBA screen), as the
+ * view says: its wide map or its own map at x + hofs + the margin's bias, or
+ * nothing. False when all are transparent. */
+static bool margin_run(const struct text_layout *bg_layout, const struct ppu_view *view, unsigned bg, int32_t x,
+                       uint32_t hofs, uint32_t my, uint32_t count, uint16_t *out)
+{
+    const uint32_t mx = (uint32_t)x + hofs + view->wide_hofs_bias[bg][x >= 0];
+    switch ((enum ppu_margin)view->margin[bg]) {
+    case PPU_MARGIN_WIDE_MAP:
+        return wide_run(bg_layout, view, view->wide_map[bg], mx, my, count, out);
+    case PPU_MARGIN_OWN_MAP:
+        return text_run(bg_layout, mx, my, count, out);
+    case PPU_MARGIN_NONE:
+        break;
+    }
+    for (uint32_t i = 0; i < count; i++)
+        out[i] = PPU_TRANSPARENT;
+    return false;
+}
+
 bool ppu_bg_render_text(const struct ppu_regs *regs, const struct ppu_view *view, unsigned bg, uint16_t line,
                         uint16_t out[PPU_LINE_MAX])
 {
@@ -375,30 +384,17 @@ bool ppu_bg_render_text(const struct ppu_regs *regs, const struct ppu_view *view
     const uint32_t hofs = regs->hofs[bg] & SCROLL_MASK, vofs = regs->vofs[bg] & SCROLL_MASK;
     const uint32_t screen_y = line - line % mosaic_h;
     const uint32_t my = (screen_y + vofs) & layout.height_mask;
-    const uint16_t *wide = view->wide_map[bg];
     if (mosaic_w == 1) {
         /* No horizontal mosaic: the view is a left margin, the screen and a
          * right margin, each drawn a tile at a time. */
         const uint32_t left = view->x0 < 0 ? (uint32_t)-view->x0 : 0;
         const uint32_t right = view->count - left - PPU_SCREEN_WIDTH;
         bool any = false;
-        if (left > 0) {
-            if (wide != NULL)
-                any |= wide_run(&layout, view, wide, (uint32_t)view->x0 + hofs + view->wide_hofs_bias,
-                                screen_y + vofs, left, out);
-            else
-                for (uint32_t i = 0; i < left; i++)
-                    out[i] = PPU_TRANSPARENT;
-        }
+        if (left > 0)
+            any |= margin_run(&layout, view, bg, view->x0, hofs, my, left, out);
         any |= text_run(&layout, hofs, my, PPU_SCREEN_WIDTH, out + left);
-        if (right > 0) {
-            if (wide != NULL)
-                any |= wide_run(&layout, view, wide, PPU_SCREEN_WIDTH + hofs + view->wide_hofs_bias,
-                                screen_y + vofs, right, out + left + PPU_SCREEN_WIDTH);
-            else
-                for (uint32_t i = 0; i < right; i++)
-                    out[left + PPU_SCREEN_WIDTH + i] = PPU_TRANSPARENT;
-        }
+        if (right > 0)
+            any |= margin_run(&layout, view, bg, PPU_SCREEN_WIDTH, hofs, my, right, out + left + PPU_SCREEN_WIDTH);
         return any;
     }
     for (uint32_t i = 0; i < view->count; i++) {
@@ -406,11 +402,8 @@ bool ppu_bg_render_text(const struct ppu_regs *regs, const struct ppu_view *view
         const int32_t screen_x = x - ppu_floor_mod(x, mosaic_w);
         if (ppu_on_gba_screen(screen_x))
             out[i] = text_dot(&layout, ((uint32_t)screen_x + hofs) & layout.width_mask, my);
-        else if (wide != NULL)
-            out[i] = wide_dot(&layout, view, wide, (uint32_t)screen_x + hofs + view->wide_hofs_bias,
-                              screen_y + vofs);
         else
-            out[i] = PPU_TRANSPARENT;
+            (void)margin_run(&layout, view, bg, screen_x, hofs, my, 1, &out[i]);
     }
     return true;
 }

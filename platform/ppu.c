@@ -86,6 +86,8 @@ enum bg_mode { MODE_0 = 0, MODE_1 = 1 }; /* the modes drawn; 2-7 are not */
 
 /* BGxCNT bits 8-12 (screen base) and 14-15 (size): which map a BG shows. */
 #define BGCNT_MAP_BITS 0xDF00u
+#define BGCNT_SIZE_SHIFT 14u
+#define BGCNT_SIZE_TALL 0x2u /* sizes 2 and 3 are 512 dots tall */
 /* The bars beside a narrow frame's 240 dots. */
 #define PILLARBOX_COLOUR 0x0000u
 
@@ -95,14 +97,15 @@ static struct {
     /* The wide view. */
     bool widescreen;
     bool debug;
-    bool shown;                         /* wide maps shown and not hidden since */
-    bool has_map[PPU_BG_COUNT];
-    uint16_t map_bgcnt[PPU_BG_COUNT];   /* BGxCNT & BGCNT_MAP_BITS when shown */
-    uint16_t hofs_bias;
+    bool shown;                         /* a wide view shown and not hidden or run out since */
+    bool until_vblank;                  /* it runs out at the next ppu_latch_vblank */
+    enum ppu_margin margin[PPU_BG_COUNT];
+    uint16_t map_bgcnt[PPU_BG_COUNT];   /* a wide-mapped BG's BGxCNT & BGCNT_MAP_BITS when shown */
+    uint16_t hofs_bias[PPU_BG_COUNT][2];
     /* Two sets: line 0 latches set `shown_set` into the frame's view, and
      * ppu_wide_show writes the other one, so a draw of the latched set can
      * run while the game shows the next maps. */
-    uint16_t maps[2][PPU_BG_COUNT][PPU_WIDE_MAP_ROWS * PPU_WIDE_MAP_COLUMNS];
+    uint16_t maps[2][PPU_BG_COUNT][PPU_WIDE_MAP_ROWS_MAX * PPU_WIDE_MAP_COLUMNS];
     unsigned shown_set;   /* the set ppu_wide_show wrote last */
     unsigned latched_set; /* the set the frame's view reads */
     struct ppu_view frame_view;         /* this frame's, latched at line 0, live memory */
@@ -425,9 +428,10 @@ static const struct ppu_view gba_view = {
     .pltt = gPlatformPltt,
 };
 
-/* The view of the frame line 0 starts: wide if the game's wide maps are
- * shown, the BG mode is 0 (the field's) and a mapped BG still shows the map
- * it showed then. */
+/* The view of the frame line 0 starts: wide if the game's wide view is
+ * shown, the BG mode is 0 (the only one with margins) and a BG still draws
+ * margins. A wide-mapped BG whose screen base or size has changed since
+ * draws none. */
 static struct ppu_view frame_view(const struct ppu_regs *regs)
 {
     struct ppu_view view = gba_view;
@@ -435,17 +439,20 @@ static struct ppu_view frame_view(const struct ppu_regs *regs)
         return view;
     bool any = false;
     for (unsigned bg = 0; bg < PPU_BG_COUNT; bg++) {
-        if (ppu.has_map[bg] && (regs->bgcnt[bg] & BGCNT_MAP_BITS) == ppu.map_bgcnt[bg]) {
+        if (ppu.margin[bg] == PPU_MARGIN_WIDE_MAP) {
+            if ((regs->bgcnt[bg] & BGCNT_MAP_BITS) != ppu.map_bgcnt[bg])
+                continue;
             view.wide_map[bg] = ppu.maps[ppu.shown_set][bg];
-            any = true;
         }
+        view.margin[bg] = ppu.margin[bg];
+        any |= ppu.margin[bg] != PPU_MARGIN_NONE;
     }
     if (!any)
         return gba_view;
     view.x0 = -PPU_VIEW_MARGIN;
     view.count = PPU_VIEW_WIDTH;
     view.obj_x_first_negative = PPU_OBJ_X_FIRST_NEGATIVE_WIDE;
-    view.wide_hofs_bias = ppu.hofs_bias;
+    memcpy(view.wide_hofs_bias, ppu.hofs_bias, sizeof view.wide_hofs_bias);
     view.wide_debug = ppu.debug;
     ppu.latched_set = ppu.shown_set;
     return view;
@@ -487,6 +494,8 @@ void ppu_latch_vblank(void)
     read_regs(&regs);
     for (unsigned i = 0; i < PPU_AFFINE_BG_COUNT; i++)
         ppu_affine_reference_latch(&ppu.reference[i], &regs.affine[i]);
+    if (ppu.until_vblank)
+        ppu.shown = false;
 }
 
 int ppu_capture_line(uint16_t line)
@@ -544,17 +553,21 @@ unsigned ppu_line_width(void)
     return ppu.widescreen ? PPU_VIEW_WIDTH : PPU_SCREEN_WIDTH;
 }
 
-void ppu_wide_show(const uint16_t *const maps[PPU_BG_LAYERS], uint16_t hofs_bias)
+void ppu_wide_show(const struct ppu_wide_view *view)
 {
+    const unsigned set = ppu.latched_set ^ 1u;
     for (unsigned bg = 0; bg < PPU_BG_COUNT; bg++) {
-        ppu.has_map[bg] = maps[bg] != NULL;
-        if (!ppu.has_map[bg])
+        ppu.margin[bg] = view->margin[bg];
+        if (view->margin[bg] != PPU_MARGIN_WIDE_MAP)
             continue;
-        memcpy(ppu.maps[ppu.latched_set ^ 1u][bg], maps[bg], sizeof ppu.maps[0][bg]);
-        ppu.map_bgcnt[bg] = ppu_io_halfword(REG_BG0CNT + bg * REG_BGCNT_STRIDE) & BGCNT_MAP_BITS;
+        const uint16_t bgcnt = ppu_io_halfword(REG_BG0CNT + bg * REG_BGCNT_STRIDE);
+        const unsigned rows = (bgcnt >> BGCNT_SIZE_SHIFT) & BGCNT_SIZE_TALL ? PPU_WIDE_MAP_ROWS_MAX : PPU_WIDE_MAP_ROWS;
+        memcpy(ppu.maps[set][bg], view->map[bg], sizeof ppu.maps[set][bg][0] * rows * PPU_WIDE_MAP_COLUMNS);
+        ppu.map_bgcnt[bg] = bgcnt & BGCNT_MAP_BITS;
     }
-    ppu.hofs_bias = hofs_bias;
-    ppu.shown_set = ppu.latched_set ^ 1u;
+    memcpy(ppu.hofs_bias, view->hofs_bias, sizeof ppu.hofs_bias);
+    ppu.until_vblank = view->until_vblank;
+    ppu.shown_set = set;
     ppu.shown = true;
 }
 
