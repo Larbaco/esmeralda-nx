@@ -1,4 +1,4 @@
-# G2 screenshots on 13de4f8: the NRO (tools/nx-esmeralda.sh, Ryujinx handheld) and the host build
+# G2 screenshots on 421fbd6: the NRO (tools/nx-esmeralda.sh, Ryujinx handheld) and the host build
 # (build/dev, --headless) play the G2 keys with --shot at these frames; cmp of the PNGs:
 1500 same
 2040 same

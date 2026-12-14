@@ -1,0 +1,7 @@
+# 1x latency on 421fbd6: shown_ms (frames.csv), a shown frame's start to the end of its present,
+# segment frames 1400-8899. Before (13de4f8) the game thread presented after drawing:
+# work_ms + render_ms of a frame, about 2.14 ms p50, 3.32 p95, 5.52 p99 (handheld run 1).
+handheld/final-handheld-1: shown ms p50 2.353 p95 3.984 p99 13.592 max 112.7; 7500 of 7500 frames shown
+handheld/final-handheld-2: shown ms p50 2.418 p95 4.345 p99 9.090 max 37.3; 7500 of 7500 frames shown
+docked/final-docked-1: shown ms p50 2.377 p95 3.789 p99 6.215 max 34.3; 7500 of 7500 frames shown
+docked/final-docked-2: shown ms p50 2.371 p95 3.707 p99 6.045 max 33.2; 7500 of 7500 frames shown

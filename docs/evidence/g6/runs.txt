@@ -96,3 +96,72 @@ base-docked-1          trace: same | 59.727 fps | p99 16.746 | work mean 3.213 p
 final-docked-1         trace: same | 59.727 fps | p99 16.745 | work mean 1.524 p50 1.388 | game 0.083 lines 0.040 ppu 1.007 vblank 0.089 m4a 0.046 mix 0.222 draw 0.012 render 0.779 | host 29% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
 base-docked-2          trace: same | 59.727 fps | p99 16.746 | work mean 3.210 p50 2.948 | draw 0.953 | host 29% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
 final-docked-2         trace: same | 59.727 fps | p99 16.746 | work mean 1.524 p50 1.383 | game 0.086 lines 0.039 ppu 1.004 vblank 0.088 m4a 0.046 mix 0.226 draw 0.011 render 0.790 | host 28% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+
+# ---- Phase 2 (G6b, uncapped throughput) ----
+# Labels: workers 8dfb9d5 + workers_ms column; prof profiling build; pipe 3312462 (frames pipelined);
+#   pipe2 da03ffc (cheaper OBJ/BG per-line overheads); pipe3 da03ffc + 128-bit tile nibbles (dropped);
+#   emptybg 421fbd6 (BG lines with no visible dot left out); base 278fe85; base_instr 278fe85's code
+#   (8bf0697) + workers_ms (measurement build); final 421fbd6. cpu/frame = work + workers + render (amortized).
+
+## unc1 (uncapped)
+workers-handheld-1     trace: same | 602.630 fps | p99 4.172 | work mean 1.659 p50 1.476 | game 0.072 lines 0.041 ppu 1.193 vblank 0.084 m4a 0.046 mix 0.231 draw 0.010 workers 2.723 render 0.627 | cpu/frame 5.010 | host 45% busy, 0.0 s at >=95%, mem pressure 1.1%, 0 pauses | uncapped
+prof-handheld-1        trace: same | 645.591 fps | p99 3.303 | work mean 1.549 p50 1.409 | game 0.064 lines 0.038 ppu 1.134 vblank 0.071 m4a 0.036 mix 0.213 draw 0.003 workers 2.643 render 0.566 | cpu/frame 4.757 | host 29% busy, 0.0 s at >=95%, mem pressure 0.6%, 0 pauses | uncapped
+
+## unc2 (uncapped)
+workers-handheld-1     trace: same | 655.318 fps | p99 3.738 | work mean 1.526 p50 1.348 | game 0.067 lines 0.041 ppu 1.096 vblank 0.074 m4a 0.038 mix 0.216 draw 0.004 workers 2.529 render 0.559 | cpu/frame 4.614 | host 33% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+pipe-handheld-1        trace: same | 387.635 fps | p99 16.511 | work mean 2.580 p50 1.171 | game 1.168 lines 0.040 ppu 0.957 vblank 0.082 m4a 0.036 mix 0.211 draw 0.097 workers 2.416 render 1.009 | cpu/frame 6.005 | host 25% busy, 0.0 s at >=95%, mem pressure 0.0%, 35 pauses | uncapped
+workers-handheld-2     trace: same | 680.265 fps | p99 3.428 | work mean 1.470 p50 1.318 | game 0.065 lines 0.039 ppu 1.051 vblank 0.070 m4a 0.036 mix 0.217 draw 0.003 workers 2.475 render 0.513 | cpu/frame 4.458 | host 29% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+pipe-handheld-2        trace: same | 769.902 fps | p99 2.776 | work mean 1.299 p50 1.180 | game 0.062 lines 0.040 ppu 0.891 vblank 0.071 m4a 0.036 mix 0.208 draw 0.006 workers 2.355 render 0.651 | cpu/frame 4.305 | host 26% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+
+## unc3 (uncapped)
+pipe-handheld-1        trace: same | 737.336 fps | p99 3.039 | work mean 1.356 p50 1.220 | game 0.063 lines 0.043 ppu 0.926 vblank 0.075 m4a 0.038 mix 0.215 draw 0.008 workers 2.435 render 0.702 | cpu/frame 4.493 | host 33% busy, 0.0 s at >=95%, mem pressure 0.7%, 0 pauses | uncapped
+pipe2-handheld-1       trace: same | 775.364 fps | p99 2.610 | work mean 1.290 p50 1.181 | game 0.062 lines 0.041 ppu 0.875 vblank 0.072 m4a 0.036 mix 0.212 draw 0.005 workers 2.332 render 0.644 | cpu/frame 4.265 | host 27% busy, 0.0 s at >=95%, mem pressure 0.1%, 0 pauses | uncapped
+pipe-handheld-2        trace: same | 755.643 fps | p99 2.780 | work mean 1.323 p50 1.194 | game 0.065 lines 0.041 ppu 0.902 vblank 0.074 m4a 0.038 mix 0.212 draw 0.005 workers 2.387 render 0.661 | cpu/frame 4.371 | host 28% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+pipe2-handheld-2       trace: same | 781.894 fps | p99 2.761 | work mean 1.279 p50 1.166 | game 0.061 lines 0.040 ppu 0.864 vblank 0.071 m4a 0.036 mix 0.213 draw 0.006 workers 2.306 render 0.629 | cpu/frame 4.214 | host 27% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+
+## unc4 (uncapped)
+pipe2-handheld-1       trace: same | 767.351 fps | p99 3.000 | work mean 1.303 p50 1.166 | game 0.065 lines 0.039 ppu 0.882 vblank 0.074 m4a 0.038 mix 0.206 draw 0.014 workers 2.324 render 0.662 | cpu/frame 4.289 | host 27% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+pipe3-handheld-1       trace: same | 682.976 fps | p99 3.159 | work mean 1.464 p50 1.223 | game 0.105 lines 0.041 ppu 0.956 vblank 0.073 m4a 0.037 mix 0.216 draw 0.007 workers 2.449 render 0.721 | cpu/frame 4.634 | host 29% busy, 0.0 s at >=95%, mem pressure 1.4%, 3 pauses | uncapped
+pipe2-handheld-2       trace: same | 706.603 fps | p99 3.575 | work mean 1.415 p50 1.279 | game 0.067 lines 0.045 ppu 0.965 vblank 0.076 m4a 0.039 mix 0.225 draw 0.013 workers 2.513 render 0.753 | cpu/frame 4.681 | host 44% busy, 0.0 s at >=95%, mem pressure 0.8%, 0 pauses | uncapped
+pipe3-handheld-2       trace: same | 691.839 fps | p99 3.129 | work mean 1.445 p50 1.318 | game 0.071 lines 0.044 ppu 0.995 vblank 0.077 m4a 0.039 mix 0.226 draw 0.007 workers 2.590 render 0.779 | cpu/frame 4.814 | host 43% busy, 0.0 s at >=95%, mem pressure 0.3%, 0 pauses | uncapped
+
+## unc5 (uncapped)
+pipe2-handheld-1       trace: same | 778.106 fps | p99 2.757 | work mean 1.285 p50 1.173 | game 0.065 lines 0.040 ppu 0.864 vblank 0.072 m4a 0.036 mix 0.211 draw 0.010 workers 2.315 render 0.636 | cpu/frame 4.236 | host 27% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+pipe3-handheld-1       trace: same | 749.416 fps | p99 2.874 | work mean 1.334 p50 1.217 | game 0.065 lines 0.041 ppu 0.913 vblank 0.073 m4a 0.037 mix 0.211 draw 0.006 workers 2.410 render 0.686 | cpu/frame 4.430 | host 32% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+pipe2-handheld-2       trace: same | 782.795 fps | p99 2.784 | work mean 1.277 p50 1.164 | game 0.063 lines 0.039 ppu 0.867 vblank 0.071 m4a 0.036 mix 0.209 draw 0.005 workers 2.301 render 0.632 | cpu/frame 4.210 | host 25% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+pipe3-handheld-2       trace: same | 744.954 fps | p99 2.894 | work mean 1.342 p50 1.220 | game 0.064 lines 0.042 ppu 0.921 vblank 0.073 m4a 0.037 mix 0.212 draw 0.006 workers 2.421 render 0.699 | cpu/frame 4.462 | host 29% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+pipe2-handheld-3       trace: same | 788.849 fps | p99 2.616 | work mean 1.268 p50 1.165 | game 0.061 lines 0.040 ppu 0.865 vblank 0.069 m4a 0.035 mix 0.205 draw 0.005 workers 2.300 render 0.621 | cpu/frame 4.189 | host 27% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+pipe3-handheld-3       trace: same | 752.697 fps | p99 2.920 | work mean 1.328 p50 1.212 | game 0.064 lines 0.040 ppu 0.913 vblank 0.073 m4a 0.036 mix 0.210 draw 0.005 workers 2.394 render 0.680 | cpu/frame 4.403 | host 29% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+
+## unc6 (uncapped)
+pipe2-handheld-1       trace: same | 757.110 fps | p99 2.862 | work mean 1.321 p50 1.193 | game 0.065 lines 0.041 ppu 0.898 vblank 0.073 m4a 0.037 mix 0.214 draw 0.006 workers 2.372 render 0.668 | cpu/frame 4.360 | host 30% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+emptybg-handheld-1     trace: same | 889.422 fps | p99 2.526 | work mean 1.124 p50 1.024 | game 0.061 lines 0.039 ppu 0.720 vblank 0.069 m4a 0.035 mix 0.210 draw 0.004 workers 2.010 render 0.496 | cpu/frame 3.630 | host 25% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+pipe2-handheld-2       trace: same | 792.131 fps | p99 2.640 | work mean 1.262 p50 1.164 | game 0.063 lines 0.039 ppu 0.861 vblank 0.070 m4a 0.035 mix 0.202 draw 0.006 workers 2.284 render 0.620 | cpu/frame 4.167 | host 30% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+emptybg-handheld-2     trace: same | 895.919 fps | p99 2.432 | work mean 1.116 p50 1.019 | game 0.062 lines 0.040 ppu 0.707 vblank 0.069 m4a 0.035 mix 0.212 draw 0.004 workers 1.998 render 0.490 | cpu/frame 3.604 | host 25% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+pipe2-handheld-3       trace: same | 720.976 fps | p99 3.697 | work mean 1.387 p50 1.218 | game 0.066 lines 0.043 ppu 0.940 vblank 0.077 m4a 0.039 mix 0.222 draw 0.010 workers 2.450 render 0.735 | cpu/frame 4.572 | host 33% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+emptybg-handheld-3     trace: same | 880.119 fps | p99 2.441 | work mean 1.136 p50 1.028 | game 0.062 lines 0.040 ppu 0.727 vblank 0.071 m4a 0.036 mix 0.211 draw 0.005 workers 2.029 render 0.502 | cpu/frame 3.667 | host 26% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+
+## g6b uncapped: the G6b session, interleaved
+base-handheld-1        trace: same | 430.579 fps | p99 4.975 | work mean 2.322 p50 2.011 | draw 0.125 | host 28% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+base_instr-handheld-1  trace: same | 421.616 fps | p99 4.732 | work mean 2.371 p50 2.058 | game 0.066 lines 0.063 ppu 1.743 vblank 0.079 m4a 0.037 mix 0.243 draw 0.127 workers 3.358 | cpu/frame 5.730 | host 30% busy, 0.0 s at >=95%, mem pressure 0.9%, 0 pauses | uncapped
+final-handheld-1       trace: same | 886.181 fps | p99 2.396 | work mean 1.128 p50 1.025 | game 0.064 lines 0.040 ppu 0.721 vblank 0.069 m4a 0.035 mix 0.209 draw 0.004 workers 2.018 render 0.503 | cpu/frame 3.649 | host 27% busy, 0.0 s at >=95%, mem pressure 0.1%, 0 pauses | uncapped
+base-handheld-2        trace: same | 413.393 fps | p99 5.484 | work mean 2.419 p50 2.004 | draw 0.135 | host 30% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+base_instr-handheld-2  trace: same | 419.323 fps | p99 4.925 | work mean 2.384 p50 2.080 | game 0.067 lines 0.064 ppu 1.761 vblank 0.079 m4a 0.037 mix 0.235 draw 0.128 workers 3.388 | cpu/frame 5.773 | host 32% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+final-handheld-2       trace: same | 817.393 fps | p99 2.876 | work mean 1.223 p50 1.108 | game 0.064 lines 0.043 ppu 0.794 vblank 0.074 m4a 0.038 mix 0.220 draw 0.006 workers 2.165 render 0.568 | cpu/frame 3.956 | host 46% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+base-handheld-3        trace: same | 415.145 fps | p99 5.761 | work mean 2.408 p50 2.061 | draw 0.136 | host 37% busy, 0.0 s at >=95%, mem pressure 0.6%, 0 pauses | uncapped
+base_instr-handheld-3  trace: same | 415.127 fps | p99 4.778 | work mean 2.409 p50 2.116 | game 0.068 lines 0.064 ppu 1.772 vblank 0.079 m4a 0.037 mix 0.245 draw 0.128 workers 3.411 | cpu/frame 5.819 | host 34% busy, 0.0 s at >=95%, mem pressure 0.1%, 0 pauses | uncapped
+final-handheld-3       trace: same | 886.530 fps | p99 2.497 | work mean 1.128 p50 1.025 | game 0.060 lines 0.040 ppu 0.725 vblank 0.070 m4a 0.036 mix 0.206 draw 0.004 workers 2.018 render 0.500 | cpu/frame 3.645 | host 31% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | uncapped
+
+## g6b handheld 1x
+base-handheld-1        trace: same | 59.727 fps | p99 16.745 | work mean 3.217 p50 2.953 | draw 0.957 | host 25% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+base_instr-handheld-1  trace: same | 59.588 fps | p99 16.746 | work mean 3.320 p50 3.003 | game 0.112 lines 0.066 ppu 1.736 vblank 0.088 m4a 0.041 mix 0.242 draw 0.977 workers 3.293 | cpu/frame 6.613 | host 25% busy, 0.0 s at >=95%, mem pressure 0.2%, 2 pauses | PASS
+final-handheld-1       trace: same | 59.647 fps | p99 16.773 | work mean 0.775 p50 0.468 | game 0.181 lines 0.049 ppu 0.074 vblank 0.104 m4a 0.060 mix 0.233 draw 0.043 workers 2.972 render 0.876 | cpu/frame 4.623 | host 24% busy, 0.0 s at >=95%, mem pressure 2.2%, 0 pauses | PASS
+base-handheld-2        trace: same | 59.727 fps | p99 16.745 | work mean 3.232 p50 2.962 | draw 0.960 | host 26% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+base_instr-handheld-2  trace: same | 59.727 fps | p99 16.746 | work mean 3.315 p50 3.025 | game 0.087 lines 0.068 ppu 1.779 vblank 0.090 m4a 0.041 mix 0.244 draw 0.948 workers 3.353 | cpu/frame 6.668 | host 28% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+final-handheld-2       trace: same | 59.727 fps | p99 16.759 | work mean 0.640 p50 0.487 | game 0.089 lines 0.047 ppu 0.053 vblank 0.096 m4a 0.050 mix 0.246 draw 0.034 workers 3.119 render 0.882 | cpu/frame 4.641 | host 35% busy, 0.0 s at >=95%, mem pressure 0.4%, 0 pauses | PASS
+
+## g6b docked 1x
+base-docked-1          trace: same | 59.727 fps | p99 16.748 | work mean 3.336 p50 3.043 | draw 0.977 | host 34% busy, 0.0 s at >=95%, mem pressure 0.7%, 0 pauses | PASS
+final-docked-1         trace: same | 59.727 fps | p99 16.750 | work mean 0.591 p50 0.474 | game 0.086 lines 0.045 ppu 0.046 vblank 0.094 m4a 0.049 mix 0.234 draw 0.013 workers 3.011 render 0.799 | cpu/frame 4.401 | host 32% busy, 0.0 s at >=95%, mem pressure 0.2%, 0 pauses | PASS
+base-docked-2          trace: same | 59.727 fps | p99 16.748 | work mean 3.310 p50 3.028 | draw 0.975 | host 33% busy, 0.0 s at >=95%, mem pressure 0.2%, 0 pauses | PASS
+final-docked-2         trace: same | 59.727 fps | p99 16.746 | work mean 0.580 p50 0.473 | game 0.087 lines 0.044 ppu 0.044 vblank 0.092 m4a 0.048 mix 0.233 draw 0.008 workers 2.969 render 0.792 | cpu/frame 4.340 | host 31% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
