@@ -103,7 +103,12 @@ page. Each page keeps its own cursor.
 | SCREEN | WIDE (default), GBA | at once: the next frame is 284 or 240 wide (`--narrow` is GBA for one run) |
 | FILTER | SHARP (default), NEAREST | at once; Switch only, drawn faded and skipped by the cursor elsewhere (`--filter` for one run) |
 
-Screenshots: `docs/evidence/settings/` (the NRO in Ryujinx).
+Screenshots: `docs/evidence/settings/`: both pages in the NRO under
+Ryujinx (`nx-option-game.png`, `nx-option-port.png`,
+`nx-option-port-changed.png`), the port page on Linux with FILTER faded
+(`host-option-port-changed.png`), the field after each change, and a
+restart that loaded SCREEN = GBA and NEAREST from the SD
+(`nx-restart-screen.png`, 240 x 160 at 4.5x); `runs.txt` has the runs.
 
 **The file:** `settings.txt`, in `sdmc:/switch/esmeralda-nx/` on the Switch
 and beside the executable elsewhere, or `--settings PATH`. Text, one setting
