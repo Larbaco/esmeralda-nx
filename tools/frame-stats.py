@@ -10,7 +10,9 @@ part of drawing, included in work_ms: upload + render + present in older
 logs, the hand-over to the render thread since it has one), audio columns,
 keys, late_ms (the boundary minus its pacing deadline; absent in older
 logs), the game's stage times (game_ms, lines_ms, ppu_ms, vblank_ms, m4a_ms,
-mix_ms; absent in older logs: platform/frame.h), and render_ms, the render
+mix_ms; absent in older logs: platform/frame.h), workers_ms (the line
+workers' CPU time, on their own threads; absent in older logs) and
+render_ms, the render
 thread's upload + render + present of the last picture it finished (absent
 in older logs; not part of work_ms). work_ms minus the stages and draw_ms
 is "other": the host hook, the frame log and the pad.
@@ -59,7 +61,7 @@ def describe(name, rows):
         cols = ["game_ms", "lines_ms", "ppu_ms", "vblank_ms", "m4a_ms", "mix_ms", "draw_ms"]
         other = sorted(float(r["work_ms"]) - sum(float(r[c]) for c in cols if c != "m4a_ms") for r in rows)
         parts = []
-        for c in cols + (["render_ms"] if "render_ms" in rows[0] else []):
+        for c in cols + [c for c in ("workers_ms", "render_ms") if c in rows[0]]:
             v = sorted(float(r[c]) for r in rows)
             parts.append(f"{c[:-3]} {sum(v) / len(v):.3f}/{pct(v, 50):.3f}")
         parts.append(f"other {sum(other) / len(other):.3f}/{pct(other, 50):.3f}")
