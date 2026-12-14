@@ -49,3 +49,68 @@ offsets and hashes are facts about the ROM, not its content.
 - Saves stay GBA-layout (rule 5). Nothing about saves changes.
 - An asset whose bytes are not found in the ROM fails the table generation,
   so the table is always complete.
+
+## D0: what the NRO carried (2026-12-14, main `feb08ef`)
+
+`tools/dist/leak-check.py TARGET --pret PRET` counts the bytes of an NRO (or
+an ELF's allocated sections) that lie in a run of 64 or more bytes equal to
+a run of one of pret's asset files: every file an INCBIN, INCGFX or
+`.incbin` names (`tools/dist/incbin.py`) and the other binary assets in the
+build copy. It needs no ROM, so CI runs it. `--rom ROM` compares with the
+whole ROM instead, so songs, text and tables count too; a byte takes the
+category of the asset-table range it matches, or else of the ELF symbol it
+is in (`--elf`; an NRO's offsets are its ELF's addresses). Two limits: a
+file shorter than 64 bytes (most palettes) is found only with `--rom`, where
+its neighbours make one run; and anchor blocks that ordinary tables hold
+too (under 4 distinct bytes, mostly one value, or counting sequences such
+as runs of tile numbers) are not indexed, so the tool does not report
+those as leaks.
+
+### How INCBIN became data
+
+- **C.** `tools/pretcc` runs pret's `tools/preproc` on the cpp output, as
+  pret's Makefile does. preproc expands `INCBIN_U8/16/32("file", ...)` and
+  `INCGFX_U8/16/32("source", ".ext"[, "args"])` (the converted file
+  `build/assets/<source><args><ext>`) into initializer lists such as
+  `{12u,34u,...}`. The arrays are `const`, so they land in `.rodata`.
+- **Assembly.** `tools/asm/pretas data` runs preproc, which inlines every
+  `.include`, so the generated `data/layouts/layouts.inc` reaches
+  `data/maps.s`. The host assembler then reads each `.incbin` file itself.
+  `asm_filter.py` moves `.rodata` to `.data.rel.ro`, so the sound samples
+  and map blocks landed there.
+
+### Sites
+
+| Kind | Sites | Where |
+|---|---|---|
+| `INCGFX_U32` / `_U16` / `_U8` | 4,671 / 1,890 / 1,047 | `src/*.c` and `src/data/**/*.h` |
+| `INCBIN_U16` / `_U8` / `_U32` | 219 / 32 / 14 | the same |
+| `.incbin` | 1,454 | 882 map layouts (`data/layouts/layouts.inc`, generated), 544 direct sound samples and 25 programmable waves (`sound/*.inc` in `data/sound_data.s`), 3 multiboot images |
+
+The 7,873 C sites name 7,910 files. Counting the assembly, the sites name
+9,341 distinct files, 7,871,853 bytes in all.
+
+### The baseline NRO
+
+The NRO from `feb08ef` was 23,429,151 bytes.
+
+| Category | Equal to pret's files | Equal to the ROM |
+|---|---:|---:|
+| graphics | 3,439,281 | 3,441,081 |
+| palettes | 14,832 | 33,167 |
+| tilemaps | 226,891 | 236,092 |
+| tilesets | 701,356 | 725,061 |
+| map layouts and blocks | 648,683 | 649,135 |
+| sound samples and cries | 2,384,107 | 2,384,507 |
+| songs | (no files) | 587,069 |
+| text | (no files) | 824,502 |
+| other | 191,700 | 339,297 |
+| **total** | **7,606,850 (32.5%)** | **9,219,911 (39.4%)** |
+| of them INCBIN'd files | 7,579,666 | 7,660,746 |
+
+"Other" against pret's files is the three multiboot images (`.gba`).
+Against the ROM, it is the data tables that keep the GBA layout:
+evolution, learnsets, experience, contest opponents, apprentices, and so on.
+Structs that hold pointers have a different layout natively, so they match
+the ROM only where they hold no pointers.
+
