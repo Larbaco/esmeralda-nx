@@ -51,8 +51,9 @@ The owner set these goals on 2026-12-13. Nothing is implemented yet.
     Pokémon in the PC, and the modern Exp. Share.
   - **W2:** reusable TMs, trade evolutions without trading, forget HMs
     anywhere.
-  - **More candidates** (research 2026-12-14, not yet assigned to a
-    wave). Ranked, with how many Emerald QoL hacks have each. The pret
+  - **W3** (approved 2026-12-14): the 16 features below, from the research.
+    Not in W3: the items listed as rejected, and item 14's second
+    registered item. Ranked, with how many Emerald QoL hacks have each. The pret
     wiki pages named are under https://github.com/pret/pokeemerald/wiki/.
     1. HMs usable from the bag with the badge, no Pokémon needs to know
        them (many; wiki `Use-HMs-Without-Any-Pokemon-in-your-Party-Knowing-Them`).
