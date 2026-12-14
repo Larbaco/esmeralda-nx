@@ -2,8 +2,9 @@
  * main.c: power-on for the native build.
  *
  * Checks the owner's ROM (CLAUDE.md rule 1: the game runs only beside the
- * USA ROM whose SHA-1 pret's build matches; the ROM is read and hashed,
- * never used: the game's code and data come from pret), starts the
+ * USA ROM whose SHA-1 pret's build matches), copies the binary assets a
+ * from-ROM build leaves out from it (rom_assets.c; otherwise the game's code
+ * and data all come from pret), starts the
  * hardware modules, and enters pret's AgbMain, which never returns. The
  * frames run inside the game's VBlankIntrWait (bios_control.c, frame.c);
  * after each one, host_frame here captures screenshots, applies scripted
@@ -35,6 +36,7 @@
 #include "png.h"
 #include "ppu.h"
 #include "replay.h"
+#include "rom_assets.h"
 #include "rtc.h"
 #include "settings.h"
 #include "sha1.h"
@@ -347,14 +349,17 @@ static int parse_options(int argc, char **argv)
     return 0;
 }
 
+/* The accepted ROM's bytes, from the gate until load_rom_assets. */
+static unsigned char *rom_image;
+
 /* The ROM gate: the file must be the USA ROM pret's build reproduces.
  * `report` says why a file is refused; the folder search stays quiet. */
 static int check_rom(const char *path, bool report)
 {
-    static unsigned char rom[ROM_SIZE + 1];
     char hex[41];
     uint8_t digest[20];
     size_t size;
+    unsigned char *rom;
     FILE *f = fopen(path, "rb");
 
     if (f == NULL) {
@@ -362,11 +367,17 @@ static int check_rom(const char *path, bool report)
             (void)fprintf(stderr, "esmeralda: cannot open the ROM %s (%s)\n", path, strerror(errno));
         return -1;
     }
-    size = fread(rom, 1, sizeof rom, f);
+    if ((rom = malloc(ROM_SIZE + 1)) == NULL) {
+        (void)fclose(f);
+        (void)fprintf(stderr, "esmeralda: no memory to read the ROM\n");
+        return -1;
+    }
+    size = fread(rom, 1, ROM_SIZE + 1, f);
     (void)fclose(f);
     if (size != ROM_SIZE) {
         if (report)
             (void)fprintf(stderr, "esmeralda: %s is not Pokemon Emerald (USA): %zu bytes\n", path, size);
+        free(rom);
         return -1;
     }
     sha1(rom, size, digest);
@@ -376,8 +387,41 @@ static int check_rom(const char *path, bool report)
         if (report)
             (void)fprintf(stderr, "esmeralda: %s is not Pokemon Emerald (USA): sha1 %s, expected %s\n", path, hex,
                           kRomSha1);
+        free(rom);
         return -1;
     }
+    free(rom_image);
+    rom_image = rom;
+    return 0;
+}
+
+static double ms_since(const struct timespec *start)
+{
+    struct timespec now;
+
+    (void)clock_gettime(CLOCK_MONOTONIC, &now);
+    return (double)(now.tv_sec - start->tv_sec) * 1e3 + (double)(now.tv_nsec - start->tv_nsec) / 1e6;
+}
+
+/* Copies the from-ROM build's assets out of the checked ROM, then lets the
+ * image go (docs/DISTRIBUTION.md, D1). */
+static int load_rom_assets(const struct timespec *gate_started)
+{
+    double gate_ms = ms_since(gate_started);
+    struct timespec started;
+    size_t bytes;
+    int count;
+
+    (void)clock_gettime(CLOCK_MONOTONIC, &started);
+    count = rom_assets_fill(rom_image, ROM_SIZE, &bytes);
+    free(rom_image);
+    rom_image = NULL;
+    if (count < 0) {
+        (void)fprintf(stderr, "esmeralda: an asset lies outside the ROM\n");
+        return -1;
+    }
+    (void)fprintf(stderr, "esmeralda: ROM checked in %.1f ms; %d assets (%zu bytes) copied from it in %.1f ms\n",
+                  gate_ms, count, bytes, ms_since(&started));
     return 0;
 }
 
@@ -679,12 +723,16 @@ int main(int argc, char **argv)
 #endif
     if (parse_options(argc, argv) != 0)
         return fail(2, "Bad option in args.txt.");
+    struct timespec gate_started;
+    (void)clock_gettime(CLOCK_MONOTONIC, &gate_started);
     if (options.rom_path == NULL)
         options.rom_path = find_rom();
     else if (check_rom(options.rom_path, true) != 0)
         options.rom_path = NULL;
     if (options.rom_path == NULL)
         return fail(2, "No Pokemon Emerald (USA) ROM (.gba) found.");
+    if (load_rom_assets(&gate_started) != 0)
+        return fail(2, "The ROM asset table does not match the ROM.");
 #if defined(__SWITCH__)
     if (!options.save_given && options.replay_path == NULL
         && (options.save_path = nx_profile_save_path(options.rom_path)) == NULL) {

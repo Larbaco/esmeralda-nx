@@ -3,7 +3,10 @@
 # (switch/esmeralda-nx/: the NRO and a README, no ROM) plus the unstripped
 # ELF for symbolizing a crash.txt.
 #
-# The NRO holds graphics and sound built from pret's files, so it stays a
+# The NRO copies its INCBIN'd assets (graphics, palettes, tilemaps, map
+# blocks, sound samples) from the player's ROM at boot, and the leak check
+# below fails the job if any of their bytes are in it (docs/DISTRIBUTION.md,
+# D1). Songs, text and tables are still built in (D2-D4), so it stays a
 # private artifact of this private repo: no Release, nothing public
 # (CLAUDE.md rule 1, PLAN.md "Assets"). The build needs no ROM; the game
 # checks the owner's rom.gba on the SD card when it starts.
@@ -36,8 +39,16 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends libpng-dev
 
+      - name: From-ROM declarations compile and fill (tools/dist/romassets.py)
+        run: python3 -I tools/dist/romassets.py --self-test
+
       - name: Build the NRO (pinned devkitA64 image, tools/dk.sh)
         run: tools/build-nx.sh
+
+      - name: Leak check, no INCBIN'd asset bytes in the NRO (tools/dist/leak-check.py)
+        run: |
+          python3 -I tools/dist/leak-check.py build/nx-game/esmeraldanx.nro \
+            --pret build/nx-game/pret --fail-on-incbin | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Lay out the SD folder
         run: |

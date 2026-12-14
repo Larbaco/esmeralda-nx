@@ -19,6 +19,10 @@ needs glibc 2.38 and the image has 2.36; `tools/pretcc` and `tools/asm/pretas`
 take it from `PRET_PREPROC`, and the data is assembled with
 `aarch64-none-elf-as` (`PRET_AS`). libnx's specs link a PIE NRO.
 
+The NRO is a from-ROM build (`ESMERALDA_ASSETS_FROM_ROM`, on by default for
+the Switch): it carries none of the INCBIN'd assets' bytes and copies them
+from the checked ROM at boot (`docs/DISTRIBUTION.md`, D1).
+
 ## On the SD card
 
 | Path | What |

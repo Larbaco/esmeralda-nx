@@ -87,6 +87,7 @@ endif()
 # Game code: pret's src/*.c, compiled for the host
 # ---------------------------------------------------------------------------
 file(GLOB PRET_C_SOURCES "${PRET_DIR}/src/*.c")
+include("${CMAKE_SOURCE_DIR}/cmake/dist.cmake")
 
 # Flags that decide the meaning of pret's code (shared with any platform file
 # that includes pret's headers).
@@ -155,6 +156,7 @@ foreach(src IN LISTS PRET_DATA_SOURCES)
   add_custom_command(OUTPUT "${obj}"
     COMMAND ${PRET_TOOL_ENV} "${PRETAS}" data "${PRET_DIR}" "${src}" "${obj}"
     DEPENDS "${PRET_DIR}/${src}" ${PRET_ASM_INCLUDES} ${ASM_FILTER_FILES} "${OPERANDS_CHECKED}" ${PRET_PREPROC}
+            ${ROM_ASSET_DEPENDS}
     COMMENT "Assembling ${src}")
   list(APPEND PRET_DATA_OBJECTS "${obj}")
 endforeach()
