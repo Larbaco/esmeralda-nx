@@ -1,31 +1,34 @@
 # Translation: Brazilian Portuguese (pt-BR)
 
-Status (2026-12-14, second run): waves 1 to 3 are done: 7,051 strings and
-43,300 words, 25% of the text (the slice's 394 strings are inside them). Eight
-patches (0111 to 0118) make the code say natural Portuguese behind one predicate
-(section 10). Wave 4, 127,000 words, is not started. Nothing here has been read by
-a native speaker.
+English and Brazilian Portuguese ship in one executable. Open OPTION, press
+L or R, then select LANGUAGE and press LEFT or RIGHT. The page redraws
+immediately. In Portuguese the row is IDIOMA. Both choices always read
+ENGLISH and PORTUGUÊS. The default is English.
+
+Waves 1–3 cover 43,332 source words (25.4%). Of 7,051 covered strings,
+5,750 have a catalog entry and the others intentionally keep their original
+text. Wave 4 and native-speaker review remain open.
 
 ```bash
-cmake -S . -B build/ptbr -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo \
-  -DCMAKE_PREFIX_PATH=$HOME/.cache/emeraldrecomp/sdl2-2.32.10 -DESMERALDA_LANG=pt-BR
-ninja -C build/ptbr
-build/ptbr/esmeralda                                   # the game, in Portuguese
-ESMERALDA_LANG=pt-BR tools/build-nx.sh                 # build/nx-game-pt-BR/esmeraldanx.nro (not built in this task)
-tests/translation/run.sh build/dev build/ptbr          # the tooling's checks and the slice
+cmake -S . -B build/dev -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+  -DCMAKE_PREFIX_PATH=$HOME/.cache/emeraldrecomp/sdl2-2.32.10 -DPRET_APPLY_PATCHES=ON
+ninja -C build/dev
+tools/build-nx.sh                      # build/nx-game/esmeraldanx.nro
+# Set ESMERALDA_ROM to the owner's USA ROM for all replays.
+tests/translation/run.sh build/dev
+tools/perf-gates.sh build/dev
 ```
+
+The former `-DESMERALDA_LANG=pt-BR` build and `apply_patches.sh --lang`
+were retired. For a headless run pass `--settings PATH` with a line
+`language=pt-BR`. The usual settings file also accepts `language=en`.
+Replays otherwise start with the defaults.
 
 ## Owner's decisions (2026-12-14)
 
-- **Language choice:** a LANGUAGE option in the OPTION menu, with both
-  languages in **one NRO**, switched at runtime. This supersedes section 2's
-  recommendation of one build per language. It is designed together with
-  distribution phase D3 (`docs/DISTRIBUTION.md`): when the game's text is
-  read from the player's ROM at runtime, the PT-BR catalog becomes an
-  overlay applied at runtime too, so a single NRO carries our catalog and
-  never Nintendo's text. Until then the build-time PT-BR build
-  (`-DESMERALDA_LANG=pt-BR`) stays the way to play and test the
-  translation.
+- **Language choice** is a runtime option. The NRO still contains the
+  English text. Distribution phase D3 will supply those bytes from the
+  verified ROM and retain the runtime overlay.
 - **Code patches for natural Portuguese are allowed.** Examples are word
   order ("ZIGZAGOON selvagem usou…"), stat messages, and boxes where a word
   does not fit, such as MOCHILA in the battle menu. They apply to PT-BR
@@ -67,55 +70,66 @@ trainer and default names, the keyboard's letters).
 For scale, 169,000 words is a long novel's length. 46% of it is in the maps'
 scripts, 19% more is trainer, Match Call and apprentice speech.
 
-## 2. Approach
+## 2. Runtime overlay
 
-**Recommendation: a build-time catalog. The build copy of pret gets the
-catalog's text after the patches, and the result is a separate PT-BR build
-(`-DESMERALDA_LANG=pt-BR`, or `ESMERALDA_LANG=pt-BR tools/build-nx.sh` for a
-separate NRO).** The English build does not run the step: its pret copy is
-pin plus patches, as before.
+`tools/apply_patches.sh` applies the series and runs `tools/translation/apply.py`
+in the build copy. Changes to the catalog invalidate its stamp. In an editable
+patch workspace CMake generates the same ignored includes on configure.
+Patches 0150–0153 leave pret's English strings and fixed-size arrays intact.
+The existing 0110 fonts work for either selection.
 
-Why it beats a runtime language switch here:
+- **C** — 4,673 records. Each defining source or header includes a generated
+  table at the end, where even file-local symbols are visible. The compiler
+  resolves expressions such as `gMoveNames[MOVE_TACKLE]`,
+  `gItems[ITEM_POTION].name`, ability and type names, trainer classes,
+  berries and Pokédex categories with each target's real strides and offsets.
+  The PT-BR side is an independent, terminated byte array encoded by pret's
+  preprocessor. This also avoids truncating longer battle phrases to the
+  English 17-byte type-move rows. Patch 0154 gives the scratch buffer for
+  the phrase, exclamation mark and terminator 32 bytes. Testing all 18
+  types took at most 20 bytes in Portuguese and 18 in English. Each
+  `BattleMsgData` packet stays 64 bytes. A new source file needs a matching include
+  as in 0153. The generator diagnoses a missing include.
+- **Scripts** — 865 records. A generated list of `.global` declarations
+  exposes the labels to the table in `strings.c`. No script operand changes.
+  `message` and `ShowFieldMessage` already feed the resolved pointer to
+  `StringExpandPlaceholders`.
+- **Places** — 212 records. The key is the name pointer in
+  `gRegionMapEntries[MAPSEC_…]`. jsonproc shares some names. All 16 duplicate
+  addresses currently resolve to the same Portuguese bytes as their peers.
 
-| | Build-time catalog (chosen) | Runtime switch |
-|---|---|---|
-| What it needs | one script step; pret's text is replaced in the copy | both string sets in one binary and a pointer indirection at every reader |
-| Why that is big | none | `.string` labels are named by bytecode (D1 slot-relative pointers, `msgbox Label`); `gMoveNames[]`, `gItems[].name`, `gTypeNames[]` are arrays of fixed-size arrays, not pointers; each reader (`ShowFieldMessage`, the bag, battle strings, 20 more) would take a language, and each table would be two tables |
-| Replay and route gates | English unchanged: same bytes, same logs. The PT-BR build plays the same replays (they wait on game state), but its log cannot equal the English evidence (below) | a switch in every pointer read; each gate would have to be rerun for the switch itself, and the D1 `-Werror` casts re-audited |
-| `--narrow` and mGBA comparisons | English only, as today: the PT-BR text has no oracle; mGBA runs the owner's English ROM | same, plus the risk that the indirection changes an English pixel |
-| Saves | identical layout (rule 5). Text in a save is only what the player typed; the new glyphs (below) show as a blank gap in mGBA | the same |
-| A language option in the OPTION menu | not as a runtime setting. Option: the port's settings file names the language and, at boot, the NRO chain-loads the other one (`envSetNextLoad`); two NROs, one setting | native |
-| A pret bump | the catalog's `<` lines no longer equal pret's: `apply.py` refuses the stale record and says which | the same, in two places |
+`platform/language.c` returns the source pointer unchanged in English. The
+first PT-BR lookup builds a 16,384-slot index (128 KiB of BSS on both 64-bit
+targets). The game thread hashes a `uintptr_t` and probes linearly, comparing
+full addresses. A miss passes through, including RAM buffers, user text and
+already translated pointers. Both sets have process lifetime. The setting
+changes only the next read. Existing pixels and buffered strings can remain
+until redrawn. Save layout and the naming keyboard stay unchanged. As in the
+former PT-BR build, the game can initialize editable strings such as new PC
+box names in the chosen language. Switching never rewrites existing names.
 
-The route log differs because the RNG advances once per V-Blank and the
-Portuguese text takes other frame counts: `first-gym.replay` in the PT-BR
-build logs the same 390 lines, 129 of them with other numbers (HP, battle
-turns), and passes at frame 191,459 (English: 191,029). A byte-for-byte
-comparison against `docs/evidence/g1/` is an English-build gate.
+The menus replay under a temporary host linker wrapper measured 5,754 calls
+in 93,087 frames, 1,934 of them hits. A lookup happens once per input string
+or substituted fragment, outside the glyph loop.
 
-**Owner's decision points**
+| Reader | Calls | Hits |
+|---|---:|---:|
+| AddTextPrinter (all parameterized printers) | 2,686 | 514 |
+| StringCopy (also StringAppend) | 1,327 | 617 |
+| BattleStringExpandPlaceholders (template and substitutions) | 687 | 275 |
+| StringExpandPlaceholders | 611 | 275 |
+| GetStringWidth (alignment and layout) | 321 | 191 |
+| StringLength | 55 | 15 |
+| DrawOptionMenuChoice (copies and recolors a private buffer) | 42 | 39 |
+| DynamicPlaceholderTextUtil_ExpandPlaceholders | 14 | 8 |
+| StringCopyPadded | 11 | 0 |
 
-1. Build-time with one NRO per language, or the settings option
-   (chain-load now, a real runtime switch later). Cost of the switch: most of
-   `docs/PATCHES.md` touches again.
-2. Terminology. Bulbapedia lists no Brazilian Portuguese for the main series
-   (including Scarlet/Violet). Official terms come from the products it
-   cites (UNITE, TCG, anime, manga) and from your brief; the rest is ours
-   (`translations/pt-BR/glossary.md`, source per term). Say if another source
-   should win.
-3. Place names: `VILA` for Town, `CIDADE` for City, `ROTA` for Route; proper
-   names stay. No official Hoenn names exist in Portuguese.
-4. Code changes for language. The slice needed none, at a cost:
-   `Selvagem ZIGZAGOON usou…` because the game puts the "Wild "/"Foe " prefix
-   before the name in code, stat messages as `ATAQUE muito reduzido!`
-   because the code joins an adverb and a verb in English order, `BOLSA` in
-   the battle menu because `MOCHILA` is 2 dots too wide for its column. A
-   patch could change the order; it would touch `battle_message.c` (battle
-   work is on w5). Not done.
-5. Names with `ã õ` cannot be typed: the naming screen's keyboard has no
-   such keys. Adding keys changes the keyboard layout only in the PT-BR build.
-   Not done.
-6. A native speaker's review before anything ships.
+The audit also covered player-name and multibyte helpers, the Battle Dome's
+direct class-name loop, Bad Egg and the Mystery Event's fixed-count copy.
+No measurement on the Switch is implied by the host counts. An exhaustive
+host probe switched EN → PT-BR → EN across all 5,750 rows, checked English
+pointer identity and PT-BR bytes, and confirmed a second lookup leaves
+translated pointers alone.
 
 ## 3. Catalog
 
@@ -142,10 +156,9 @@ comparison against `docs/evidence/g1/` is an English-build gate.
 - `% var NAME=dots` gives the fit checker the width of a placeholder;
   `% profile=NAME` picks another window; `% placeholders=any` allows another
   set of `{CODES}`.
-- The applier replaces text in the build copy (`.string` lines are rewritten
-  one per `\n \l \p`, `_("...")` in place). It refuses a character the patched
-  charmap cannot print and a `{CODE}` the English has and the translation
-  lacks. Codes that carry a position or a time (`CLEAR_TO 56`, `PAUSE 32`) are
+- The generator rejects a character the patched charmap cannot print and
+  a `{CODE}` the English has and the translation lacks. Codes that carry
+  a position or a time (`CLEAR_TO 56`, `PAUSE 32`) are
   compared by name, so a translation can move them.
 - `translations/waves.txt` assigns strings to waves, `keep` marks text that
   stays, `slice` marks what the playable slice needs (files, or the records of
@@ -176,7 +189,7 @@ with the patch in the default build.
 
 A name or nickname with one of them shows as a blank gap in mGBA and in an
 unpatched build (the codes are blank glyphs there). The save layout does not
-change. The keyboard cannot type them yet (decision 5).
+change. The keyboard intentionally omits them.
 
 ## 5. Fit
 
@@ -202,7 +215,7 @@ foreign POKéMON's name is the widest prefix plus ten letters.
 **The profiles are checked against pret.** `fit.py --english --slice` runs the
 English text of the slice through the same profiles: 394 of 394 pass. A
 profile that failed pret's own text would be wrong. The translation passes the
-same profiles (498 translated strings, 0 problems).
+same profiles (5,750 catalog records, 0 reported problems, including the unprofiled records described below).
 
 ## 6. Waves
 
@@ -239,12 +252,12 @@ has the 376 `use`/`var` rules, many sized this run).
 | Tool | What |
 |---|---|
 | `extract.py inventory\|dump\|show\|todo\|fill` | the extractor: every string with its key; what to translate; the English lines |
-| `apply.py` | the applier (run by `apply_patches.sh --lang`) |
+| `apply.py` | validates the catalog and generates the runtime tables |
 | `fit.py [--english] [--slice]` | the fit checker; exit 1 on a failure |
 | `coverage.py` | the share translated per wave and for the slice |
 | `glyphs.py write\|check\|show` | the font glyphs of patch 0110 |
 | `trace-text.sh`, `trace-report.py` | gdb logs every string a replay prints; the report says which are not in the catalog |
-| `tests/translation/run.sh` | all of the above, and the slice in the PT-BR build |
+| `tests/translation/run.sh` | tool checks, Portuguese replays and English source traces |
 
 ## 8. First playable slice
 
@@ -263,16 +276,14 @@ lines, item pickup lines, and the 104 Hoenn place names.
   menu (`OPÇÕES`), ROUTE 101, the starter bag, the first battle and its menus.
   `õ` is in the speech's last page (`investigações`), `ã` in `MÃE`, `Ã Õ` in
   `OPÇÕES`.
-- The English build still passes `tools/perf-gates.sh`.
-- The PT-BR build plays `tests/route/first-gym.replay` to the Stone Badge
-  (PASS, frame 191,459, 390 log lines) and `tests/route/menus.replay` (PASS,
-  89,336 frames, 65 screenshots). No replay command reads text, so none
-  depends on English; they depend on the number of frames text takes only
-  through the RNG.
-- `trace-report.py`: of the 85 sources the slice's run prints, 74 are in the
-  catalog and 11 are not pret strings (the player's name, numbers, buffers).
-  The menus replay's other screens (the bag, the Pokédex, the party) are still
-  English: waves 1 and 3.
+- With the integrated waves, the runtime replay matches the former static
+  PT-BR build byte for byte for all 21 slice screenshots, 65 menu screenshots
+  12 first-gym screenshots and 21 wave 2 screenshots, plus all four logs.
+  The earlier images in `docs/evidence/ptbr` predate some translations and wide battles.
+- `tools/perf-gates.sh` checks the English route against the original
+  evidence. The English text traces for the slice, first gym and menus
+  reported zero untranslated catalog candidates. These traces classify
+  source symbols. Screenshot comparisons test what the player sees.
 
 Choices that cost something and are worth a look:
 
@@ -297,7 +308,7 @@ guide the later work follows.
 
 Work that is not text:
 - the art with English words (section 10): type chips, `Lv`/`HP`/`EXP`, the summary's pane headers, the
-  trainer card, the Pokédex's tabs, the title screen. They need new graphics in the PT-BR build;
+  trainer card, the Pokédex's tabs, the title screen. They need localized graphics;
 - fit profiles for the 1,306 strings that have none;
 - the berries' bare names (`CHERI`) and the Mossdeep scripts that print a Lotad's size in inches
   (`gSpecialVar` in inches) and the Berry Powder/Contest "inches" texts are wave 4's code;
@@ -305,14 +316,9 @@ Work that is not text:
 
 ## 10. Code that differs by language
 
-The owner allowed code patches for natural Portuguese (2026-12-14). Every one is
-behind one predicate, `PORT_LANG_PTBR` (`include/platform/language.h`, patch
-0111): `0` in the file the patch carries, so each `if (PORT_LANG_PTBR)` folds
-away in the English build and its code, data and pixels are pret's
-(`tools/perf-gates.sh` passes with the series). `apply.py` rewrites the line to
-`1` when it writes the pt-BR catalog. The runtime LANGUAGE option (distribution
-phase D3) changes that one definition into a read of the setting; no call site
-changes.
+Patch 0151 puts every language-specific branch in 0112–0118 behind
+`PortLanguageIsPtBr()` in `include/platform/language.h`. It reads the same
+`PORT_SETTING_LANGUAGE` as the text lookup and the port page.
 
 | Patch | What it changes in Portuguese | Why the catalog could not do it |
 |---|---|---|
@@ -337,16 +343,25 @@ headers (`PROFILE`, `ABILITY`, `TRAINER MEMO`, `ITEM`, `RIBBON`, `STATS`, `EXP.`
 Pokédex's `SEEN`/`OWN`/`AREA`/`CRY`/`SIZE`, the title screen. They are art:
 a later task draws them, as patch 0110 drew the glyphs.
 
-## 11. The routes in the PT-BR build
+## 11. The routes in Portuguese
 
-`tests/route/first-gym.replay` and `menus.replay` wait on game state, never on text, so they play in any
-language; but a language takes other frames to print its text and the RNG advances once a frame. In the
-PT-BR build the first-gym route passes at another frame (175,663 on this branch, English 191,029) and the
-menus route's wild battle takes another path. That path is not always a good one: with the finished catalog
-the menus route's RUN loop failed (the lead fainted while the route kept trying to escape and the replay
+The route waits on game state. Each V-Blank advances the RNG, so changing the
+number of frames spent printing text can change the battle outcomes. On the
+integrated catalog the first-gym replay passed at frame 185,763 in Portuguese
+and 191,029 in English. The Portuguese menus replay passed at 93,087.
+During catalog work the menus route's RUN loop failed (the lead fainted while the route kept trying to escape and the replay
 pressed A on a party menu that had no one left), and a one-word change in the mart clerk's greeting
 (`Pois não.` to `Claro.`) made it pass again. Neither word is better. If a catalog change makes
 `menus.replay` fail, look at its RUN loop first; try an equivalent wording earlier in the route
 before suspecting a translation. `tests/translation/run.sh` plays both routes and `wave2.replay`
 (`tests/translation/wave2.sh`: the first-gym route with extra screenshots of the story text, waits and
 screenshots only) after the slice.
+
+With `ESMERALDA_ROM` set, `tests/translation/run.sh build/dev` selects
+Portuguese via a temporary settings file and traces English on the same
+executable if gdb is available. An optional second directory containing
+a prior static PT-BR executable compares logs and every PNG on all four
+replays. Use the same catalog and game patches in that reference.
+`tests/settings/run.sh` also switches both ways with the menu, compares
+the original English page after switching back, and checks that restarting
+in Portuguese draws the same page as switching live.
