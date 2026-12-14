@@ -339,7 +339,8 @@ struct ppu_obj_line {
     uint8_t priority[PPU_LINE_MAX]; /* the drawn OBJ's priority relative to BG, 0-3; set where colour is */
     bool semi_transparent[PPU_LINE_MAX]; /* set where colour is */
     bool in_obj_window[PPU_LINE_MAX]; /* an OBJ window OBJ has a non-zero dot here */
-    uint8_t priorities; /* bit p: some dot holds an OBJ of priority p */
+    uint8_t priorities; /* bit p: some dot may hold an OBJ of priority p; with none set,
+                         * colour is not filled in */
 };
 
 /* One displayed OBJ as OAM gives it. */

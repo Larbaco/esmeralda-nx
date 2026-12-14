@@ -123,15 +123,15 @@ static const uint8_t obj_dimensions[OBJ_SHAPES][OBJ_SIZES][DIMENSION_COUNT] = {
 
 /* An OBJ on the current line and how many columns of its area to draw. */
 struct line_obj {
-    struct ppu_obj obj;
+    const struct ppu_obj *obj; /* in the frame's table */
     int32_t columns;
 };
 
-/* priority and semi_transparent are read only where colour holds a dot. */
+/* colour is read only for the priorities set, priority and
+ * semi_transparent only where colour holds a dot: no OBJ dot needs none
+ * of them cleared. */
 void ppu_obj_clear_line(struct ppu_obj_line *out)
 {
-    for (unsigned x = 0; x < PPU_LINE_MAX; x++)
-        out->colour[x] = PPU_TRANSPARENT;
     memset(out->in_obj_window, 0, sizeof out->in_obj_window);
     out->priorities = 0;
 }
@@ -216,17 +216,17 @@ static unsigned collect_line_objs(uint16_t dispcnt, const struct ppu_view *view,
     const int32_t view_end = view->x0 + (int32_t)view->count;
     unsigned count = 0;
     for (unsigned i = 0; i < table->count && cycles > 0; i++) {
-        const struct ppu_obj obj = table->objs[i];
-        if (line < obj.y || line >= obj.y + obj.area_height)
+        const struct ppu_obj *obj = &table->objs[i];
+        if (line < obj->y || line >= obj->y + obj->area_height)
             continue;
         /* esmeralda-nx: as mGBA (see the file header). */
-        if (obj.x >= view_end || obj.x + obj.area_width <= view->x0)
+        if (obj->x >= view_end || obj->x + obj->area_width <= view->x0)
             continue;
         list[count].obj = obj;
-        list[count].columns = obj.area_width;
+        list[count].columns = obj->area_width;
         count++;
-        if (covers_gba_screen(obj.x, obj.x + obj.area_width))
-            cycles -= cycle_cost(&obj);
+        if (covers_gba_screen(obj->x, obj->x + obj->area_width))
+            cycles -= cycle_cost(obj);
     }
     return count;
 }
@@ -401,7 +401,7 @@ static void draw_obj(const struct ppu_regs *regs, const struct ppu_view *view, c
 {
     const unsigned char *const vram = view->vram, *const pltt = view->pltt;
     const int32_t view_end = view->x0 + (int32_t)view->count;
-    const struct ppu_obj *obj = &entry->obj;
+    const struct ppu_obj *obj = entry->obj;
     const enum obj_mapping mapping = (regs->dispcnt & PPU_DISPCNT_OBJ_1D) ? OBJ_MAPPING_1D : OBJ_MAPPING_2D;
     const int32_t mosaic_w = mosaic_size(obj, regs->mosaic, PPU_MOSAIC_OBJ_H_SHIFT);
     const int32_t mosaic_h = mosaic_size(obj, regs->mosaic, PPU_MOSAIC_OBJ_V_SHIFT);
@@ -442,6 +442,10 @@ void ppu_obj_render_line(const struct ppu_regs *regs, const struct ppu_view *vie
     }
     const unsigned count = collect_line_objs(regs->dispcnt, view, line, table, list);
     ppu_obj_clear_line(out);
+    if (count == 0)
+        return;
+    for (unsigned x = 0; x < PPU_LINE_MAX; x++)
+        out->colour[x] = PPU_TRANSPARENT;
     for (unsigned i = 0; i < count; i++)
         draw_obj(regs, view, &list[i], line, out);
 }

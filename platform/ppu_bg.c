@@ -222,8 +222,9 @@ static uint16_t wide_dot(const struct text_layout *bg, const struct ppu_view *vi
 typedef uint16_t u16x8 __attribute__((vector_size(16)));
 typedef uint32_t u32x8 __attribute__((vector_size(32)));
 
-static void tile_row_4bpp(const unsigned char *pltt, uint32_t dots, uint32_t bank, bool hflip,
-                          uint16_t out[PPU_TILE_SIZE])
+static inline __attribute__((always_inline)) void tile_row_4bpp(const unsigned char *pltt, uint32_t dots,
+                                                                 uint32_t bank, bool hflip,
+                                                                 uint16_t out[PPU_TILE_SIZE])
 {
     static const u32x8 shifts = {0, 4, 8, 12, 16, 20, 24, 28};
     static const u32x8 mirrored = {28, 24, 20, 16, 12, 8, 4, 0};
@@ -282,6 +283,29 @@ static void entry_row(const struct text_layout *bg, uint16_t entry, uint32_t my,
     }
 }
 
+/* entry_row for a whole row of a 4bpp tile (first 0, count 8), inlined in
+ * the runs below: most of a line's tiles are whole. */
+static inline __attribute__((always_inline)) void whole_row_4bpp(const struct text_layout *bg, uint16_t entry,
+                                                                  uint32_t my, uint16_t out[PPU_TILE_SIZE])
+{
+    uint32_t row = my % PPU_TILE_SIZE;
+    if (entry & MAP_VFLIP)
+        row = TILE_LAST_DOT - row;
+    const uint32_t base = bg->chars + (entry & MAP_TILE_MASK) * PPU_TILE_BYTES_4BPP + row * PPU_TILE_ROW_BYTES_4BPP;
+    uint32_t dots = 0;
+    if (base < PPU_BG_VRAM_SIZE) {
+        const unsigned char *row_bytes = bg->vram + base;
+        dots = (uint32_t)row_bytes[0] | (uint32_t)row_bytes[1] << 8 | (uint32_t)row_bytes[2] << 16
+               | (uint32_t)row_bytes[3] << 24;
+    }
+    if (dots == 0) {
+        for (uint32_t k = 0; k < PPU_TILE_SIZE; k++)
+            out[k] = PPU_TRANSPARENT;
+        return;
+    }
+    tile_row_4bpp(bg->pltt, dots, (uint32_t)(entry >> MAP_PALETTE_SHIFT), (entry & MAP_HFLIP) != 0, out);
+}
+
 /* count dots of the screen from map dot (mx, my), mx wrapping: text_dot for
  * each, a map entry and a tile row at a time. */
 static void text_run(const struct text_layout *bg, uint32_t mx, uint32_t my, uint32_t count, uint16_t *out)
@@ -296,7 +320,10 @@ static void text_run(const struct text_layout *bg, uint32_t mx, uint32_t my, uin
                                                                   + entry_index * TEXT_ENTRY_BYTES);
         const uint32_t first = mx % PPU_TILE_SIZE;
         const uint32_t n = count < PPU_TILE_SIZE - first ? count : PPU_TILE_SIZE - first;
-        entry_row(bg, entry, my, first, n, out);
+        if (n == PPU_TILE_SIZE && !bg->eight_bpp)
+            whole_row_4bpp(bg, entry, my, out);
+        else
+            entry_row(bg, entry, my, first, n, out);
         out += n;
         mx += n;
         count -= n;
@@ -318,6 +345,8 @@ static void wide_run(const struct text_layout *bg, const struct ppu_view *view, 
         if (entry == PPU_WIDE_MAP_UNDRAWN) {
             for (uint32_t k = 0; k < n; k++)
                 out[k] = view->wide_debug ? PPU_WIDE_DEBUG_COLOUR : PPU_TRANSPARENT;
+        } else if (n == PPU_TILE_SIZE && !bg->eight_bpp) {
+            whole_row_4bpp(bg, entry, my, out);
         } else {
             entry_row(bg, entry, my, first, n, out);
         }
