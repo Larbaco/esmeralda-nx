@@ -34,3 +34,4 @@ Those projects, and the ports in `docs/PRIOR_ART.md`, are reference only.
 - `docs/DW3_LESSONS.md`: what to copy or learn from the owner's dw3-switch (MIT, same owner, copying allowed).
 - `docs/DECISIONS.md`: settled decisions with their evidence.
 - `tools/port-inventory.sh <pret>`: counts what must change for 64-bit.
+- `docs/TRANSLATION.md`: the Portuguese (pt-BR) translation: approach, catalog, fonts, fit checker, waves, the playable slice (`translations/`, `tools/translation/`, patch 0110).
