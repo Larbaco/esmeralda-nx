@@ -6,16 +6,20 @@ Subject: [PATCH] native: the sound engine runs on the port's sound clock
 At speed N (ZL/ZR) the game runs N frames for each one shown. The V-Count
 and V-Blank handlers run m4aSoundVSync and m4aSoundMain in one of those N
 frames (PlatformSoundEngineRuns), so songs, cries and sound effects keep
-the GBA's tempo and pitch, and the fanfare counters count the engine's
-frames so a fanfare is heard whole. The other frames step only the music
-players' fades (m4aSoundFadesOnly), so a warp that waits for its music to
-fade takes the game's frames. At 1x every frame runs the engine.
+the GBA's tempo and pitch. The counters that time a sound count those
+frames: the fanfare counters, so a fanfare is heard whole, and the battle
+animations' and health boxes' sound-effect timeouts, so an effect is not
+stopped early. The other frames step only the music players' fades
+(m4aSoundFadesOnly), so a warp that waits for its music to fade takes the
+game's frames. At 1x every frame runs the engine.
 ---
  include/platform/port_sound.h | 19 +++++++++++++++++++
+ src/battle_anim.c             | 12 ++++++++++++
+ src/battle_gfx_sfx_util.c     |  7 +++++++
  src/m4a.c                     | 22 ++++++++++++++++++++++
  src/main.c                    | 13 +++++++++++++
  src/sound.c                   | 10 ++++++++++
- 4 files changed, 64 insertions(+)
+ 6 files changed, 83 insertions(+)
  create mode 100644 include/platform/port_sound.h
 
 diff --git a/include/platform/port_sound.h b/include/platform/port_sound.h
@@ -43,6 +47,70 @@ index 000000000..fedc7587c
 +void m4aSoundFadesOnly(void);
 +
 +#endif // GUARD_PLATFORM_PORT_SOUND_H
+diff --git a/src/battle_anim.c b/src/battle_anim.c
+index c34b2d55e..b325c985a 100644
+--- a/src/battle_anim.c
++++ b/src/battle_anim.c
+@@ -17,6 +17,9 @@
+ #include "sprite.h"
+ #include "task.h"
+ #include "constants/battle_anim.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/port_sound.h"
++#endif
+ 
+ /*
+     This file handles the commands for the macros defined in
+@@ -490,7 +493,12 @@ static void Cmd_end(void)
+     // Finish the sound effects.
+     if (IsSEPlaying())
+     {
++#ifdef PLATFORM_NATIVE
++        // The 90 frames are the engine's (include/platform/port_sound.h).
++        if (!PlatformSoundEngineRuns() || ++sSoundAnimFramesToWait <= 90)
++#else
+         if (++sSoundAnimFramesToWait <= 90) // Wait 90 frames, then halt the sound effect.
++#endif
+         {
+             sAnimFramesToWait = 1;
+             return;
+@@ -1641,7 +1649,11 @@ static void Cmd_waitsound(void)
+     }
+     else if (IsSEPlaying())
+     {
++#ifdef PLATFORM_NATIVE
++        if (PlatformSoundEngineRuns() && ++sSoundAnimFramesToWait > 90)
++#else
+         if (++sSoundAnimFramesToWait > 90)
++#endif
+         {
+             m4aMPlayStop(&gMPlayInfo_SE1);
+             m4aMPlayStop(&gMPlayInfo_SE2);
+diff --git a/src/battle_gfx_sfx_util.c b/src/battle_gfx_sfx_util.c
+index 16464a883..ab1b29e28 100644
+--- a/src/battle_gfx_sfx_util.c
++++ b/src/battle_gfx_sfx_util.c
+@@ -25,6 +25,9 @@
+ #include "constants/songs.h"
+ #include "constants/rgb.h"
+ #include "constants/battle_palace.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/port_sound.h"
++#endif
+ 
+ extern const u8 gBattlePalaceNatureToMoveTarget[];
+ extern const u8 *const gBattleAnims_General[];
+@@ -557,6 +560,10 @@ bool8 IsBattleSEPlaying(u8 battler)
+ 
+     if (IsSEPlaying())
+     {
++#ifdef PLATFORM_NATIVE
++        // 30 of the engine's frames (include/platform/port_sound.h).
++        if (PlatformSoundEngineRuns())
++#endif
+         gBattleSpritesDataPtr->healthBoxesData[battler].soundTimer++;
+         if (gBattleSpritesDataPtr->healthBoxesData[gActiveBattler].soundTimer < 30)
+             return TRUE;
 diff --git a/src/m4a.c b/src/m4a.c
 index 9a212e7ef..6c9d25183 100644
 --- a/src/m4a.c
