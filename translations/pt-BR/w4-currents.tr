@@ -1,0 +1,758 @@
+@ Route129_Text_ChaseIntro
+< This is my first triathlon.\n
+< I'm all tense and nervous!
+> É meu primeiro triatlo. Estou com os\n
+> nervos à flor da pele!
+
+@ Route129_Text_ChaseDefeat
+< Wroooaaar!\n
+< I failed to win!
+> Uaaaah! Não consegui ganhar!
+
+@ Route129_Text_ChasePostBattle
+< If I'm all tensed up, I won't be able to\n
+< give it my all.
+> Com tanta tensão, não consigo dar o\n
+> melhor de mim.
+
+@ Route129_Text_AllisonIntro
+< I'm in the middle of a triathlon,\n
+< but, sure, why don't we battle?
+> Estou no meio de um triatlo, mas, claro,\n
+> por que não batalhar?
+
+@ Route129_Text_AllisonDefeat
+< I was sure I'd win!
+> Tinha certeza de que ia ganhar!
+
+@ Route129_Text_AllisonPostBattle
+< Do you know what's the greatest thing\n
+< about triathlons?\p
+< Testing the limits of your own\n
+< strength and endurance against\l
+< Mother Nature!
+> Sabe o que o triatlo tem de melhor?\p
+> Testar os limites da própria força e\n
+> resistência contra a mãe natureza!
+
+@ Route129_Text_ReedIntro
+< Say hey, hey!\n
+< Let's get on with it!
+> Ei, ei, ei! Vamos nessa!
+
+@ Route129_Text_ReedDefeat
+< Beat, I'm beaten.\n
+< That's it, done!
+> Perdi, já era. Acabou!
+
+@ Route129_Text_ReedPostBattle
+< There's nothing for a loser.\n
+< Time for me to beat it home.
+> Quem perde não leva nada. Hora de bater\n
+> em retirada e ir pra casa.
+
+@ Route129_Text_TishaIntro
+< What's the hurry?\n
+< Let's take it slow and easy.
+> Pra que a pressa? Vamos com calma.
+
+@ Route129_Text_TishaDefeat
+< Oh, my.\n
+< I wanted to relax a little more…
+> Ah, que pena. Queria relaxar mais um\n
+> pouco…
+
+@ Route129_Text_TishaPostBattle
+< Don't you hate making mistakes when\n
+< you're in a rush?\p
+< That's why I try to take things\n
+< slowly.
+> Não detesta quando a pressa faz você\n
+> errar?\p
+> Por isso tento fazer tudo com calma.
+
+@ Route129_Text_ClarenceIntro
+< Surfing isn't as easy as it seems,\n
+< isn't that right?
+> Surfar não é tão fácil quanto parece,\n
+> né?
+
+@ Route129_Text_ClarenceDefeat
+< Winning sure isn't easy.
+> Ganhar também não é nada fácil.
+
+@ Route129_Text_ClarencePostBattle
+< You have your sights on the POKéMON\n
+< LEAGUE? Keep at it!
+> Está de olho na LIGA POKéMON? Continue\n
+> firme!
+
+@ Route130_Text_RodneyIntro
+< What a surprise! I didn't expect to\n
+< see a TRAINER out in the sea.\p
+< I think we should battle!
+> Que surpresa! Não esperava ver um\n
+> TREINADOR em alto-mar.\p
+> Acho que a gente devia batalhar!
+
+@ Route130_Text_RodneyDefeat
+< This kid's awfully tough…
+> Que criança forte…
+
+@ Route130_Text_RodneyPostBattle
+< Your eyes have that look of someone\n
+< who's experienced harsh challenges\l
+< and won. It suits you well!
+> Você tem o olhar de quem enfrentou\n
+> grandes desafios e venceu. Combina com\l
+> você!
+
+@ Route130_Text_KatieIntro
+< In the deep blue sea,\n
+< my shattered blue heart finds\l
+< comfort among waves.
+> No azul do mar,\n
+> meu coração em pedaços\l
+> se acalma nas ondas.
+
+@ Route130_Text_KatieDefeat
+< Like the vast blue sea,\n
+< the world of POKéMON spans\l
+< depths beyond belief.
+> Como o mar azul,\n
+> o mundo dos POKéMON\l
+> não tem fim nem fundo.
+
+@ Route130_Text_KatiePostBattle
+< The world's children dream\n
+< of one day becoming\l
+< the POKéMON CHAMPION.
+> Toda criança sonha\n
+> um dia conquistar\l
+> o título de CAMPEÃO POKéMON.
+
+@ Route130_Text_SantiagoIntro
+< Floating on the open sea like this…\n
+< It's peaceful.
+> Que paz ficar boiando assim em\n
+> alto-mar…
+
+@ Route130_Text_SantiagoDefeat
+< I needed to be a little less peaceful!
+> Acho que relaxei até demais!
+
+@ Route130_Text_SantiagoPostBattle
+< Swimming and battling like this…\n
+< I'm one happy guy…
+> Nadar e batalhar assim… Sou um cara\n
+> feliz…
+
+@ Route131_Text_RichardIntro
+< The sea is teeming with POKéMON.\n
+< It's not easy swimming, I tell you.
+> O mar está cheio de POKéMON. Vou te\n
+> contar, não é fácil nadar.
+
+@ Route131_Text_RichardDefeat
+< POKéMON raised by TRAINERS are\n
+< seriously tough…
+> Os POKéMON criados por TREINADORES\n
+> são fortes pra valer…
+
+@ Route131_Text_RichardPostBattle
+< Gasp… Gasp…\n
+< I'm wiped out…\p
+< The going's easy. It's the leaving\n
+< that's the hard part.\p
+< Will I have any energy left to make\n
+< the return trip?
+> Arf… Arf… Estou sem forças…\p
+> Na ida é fácil. O problema é ir embora.\p
+> Será que vou ter energia pra fazer o\n
+> caminho de volta?
+
+@ Route131_Text_HermanIntro
+< The sea… The sea… The sea…\n
+< The sea as far as these eyes can see!\l
+< I'm sick and tired of the sea!
+> Mar… Mar… Mar… Só se vê mar até onde a\n
+> vista alcança! Não aguento mais o mar!
+
+@ Route131_Text_HermanDefeat
+< Bleah!
+> Bleh!
+
+@ Route131_Text_HermanPostBattle
+< Bored I am by the sea, but swim I must.\p
+< I'm a born swimmer!\n
+< That's what I am.
+> Do mar já me cansei, mas nadar é preciso.\p
+> Nasci pra nadar! É isso que eu sou.
+
+@ Route131_Text_SusieIntro
+< Hi, sweetie, wait!\n
+< We should battle, you and I!
+> Ei, meu bem, espere! Que tal uma batalha\n
+> entre nós dois?
+
+@ Route131_Text_SusieDefeat
+< You're tough in spite of the way\n
+< you look!
+> Quem vê essa sua cara nem imagina que\n
+> você tem tanta força!
+
+@ Route131_Text_SusiePostBattle
+< Did you see a guy over there who whines\n
+< that he's bored of the sea?\p
+< That's all talk.\n
+< He's hopelessly in love with the sea!
+> Viu um cara ali reclamando que cansou\n
+> do mar?\p
+> É só conversa. Ele é completamente\n
+> apaixonado pelo mar!
+
+@ Route131_Text_KaraIntro
+< Why do men love bathing suits so much?\p
+< They all ogle me!
+> Por que os homens gostam tanto de\n
+> maiô?\p
+> Ficam todos de olho em mim!
+
+@ Route131_Text_KaraDefeat
+< I'm out of my depth!
+> Isso é demais pra mim!
+
+@ Route131_Text_KaraPostBattle
+< Maybe it's not my bathing suit that\n
+< makes men look. It must be my beauty!
+> Talvez nem seja o maiô que chame a\n
+> atenção dos homens. Deve ser a minha\l
+> beleza!
+
+@ Route131_Text_ReliIntro
+< RELI: We'll work together as siblings\n
+< to take you on!
+> RELI: Vamos unir nossas forças de\n
+> irmãos pra enfrentar você!
+
+@ Route131_Text_ReliDefeat
+< RELI: We couldn't win even though we\n
+< worked together…
+> RELI: Mesmo unindo nossas forças, não\n
+> conseguimos vencer…
+
+@ Route131_Text_ReliPostBattle
+< RELI: The people of PACIFIDLOG are\n
+< together with the sea and POKéMON from\l
+< the time they are born.
+> RELI: O povo de PACIFIDLOG vive junto\n
+> do mar e dos POKéMON desde o\l
+> nascimento.
+
+@ Route131_Text_ReliNotEnoughMons
+< RELI: You don't have two POKéMON?\n
+< We can't enjoy a battle, then.
+> RELI: Não tem dois POKéMON? Assim a\n
+> batalha não tem graça.
+
+@ Route131_Text_IanIntro
+< IAN: I'm doing my best together with\n
+< my sis!
+> IAN: Estou dando o meu melhor junto com\n
+> a minha irmã!
+
+@ Route131_Text_IanDefeat
+< IAN: I did my best with my sis,\n
+< but we still couldn't win…
+> IAN: Eu e minha irmã fizemos de tudo,\n
+> mas não conseguimos ganhar…
+
+@ Route131_Text_IanPostBattle
+< IAN: You know how PACIFIDLOG is\n
+< a floating town?\p
+< So, wherever there is the sea,\n
+< that's a part of PACIFIDLOG!
+> IAN: Sabe que PACIFIDLOG é uma vila\n
+> flutuante?\p
+> Então, onde tem mar, tem um pedacinho\n
+> de PACIFIDLOG!
+
+@ Route131_Text_IanNotEnoughMons
+< IAN: If you have two POKéMON,\n
+< we'll take you on!
+> IAN: Se tiver dois POKéMON, a gente\n
+> enfrenta você!
+
+@ Route131_Text_TaliaIntro
+< If you can beat me, I'll give you some\n
+< great information!
+> Se me vencer, vou dar uma dica das boas!
+
+@ Route131_Text_TaliaDefeat
+< Oh?\n
+< Did I lose?
+> Ué? Eu perdi?
+
+@ Route131_Text_TaliaPostBattle
+< There is an odd place nearby.\n
+< There's a huge tower there.\l
+< Why don't you go take a look?
+> Tem um lugar estranho aqui perto, com\n
+> uma torre enorme. Que tal ir dar uma\l
+> olhada?
+
+@ Route131_Text_KevinIntro
+< The people of PACIFIDLOG are\n
+< a peaceful bunch.\p
+< They never get angry.\n
+< That goes for me, too.
+> O pessoal de PACIFIDLOG é muito\n
+> tranquilo.\p
+> Ninguém lá se irrita. Eu também não.
+
+@ Route131_Text_KevinDefeat
+< Oops!
+> Ops!
+
+@ Route131_Text_KevinPostBattle
+< Tch! …Oh, wait.\n
+< I'm not angry. Honestly!\p
+< But, boy, you're strong!\n
+< Hahaha!
+> Tsc! …Ah, espere. Não estou com raiva.\n
+> Juro!\p
+> Mas, puxa, você é forte! Hahaha!
+
+@ Route132_Text_GilbertIntro
+< I used to catch colds all the time as\n
+< a kid, but I became totally fit after\l
+< I started swimming.
+> Quando era criança, eu vivia pegando\n
+> resfriado. Foi só começar a nadar que\l
+> fiquei com a saúde de ferro.
+
+@ Route132_Text_GilbertDefeat
+< I crave more power…
+> Quero mais força…
+
+@ Route132_Text_GilbertPostBattle
+< TRAINERS travel the fields and\n
+< mountains, so they must be fit, too.
+> Os TREINADORES viajam por campos e\n
+> montanhas, então também devem estar\l
+> em forma.
+
+@ Route132_Text_DanaIntro
+< I try not to swim where the currents\n
+< are too strong.
+> Evito nadar onde a correnteza é muito\n
+> forte.
+
+@ Route132_Text_DanaDefeat
+< Oh, please, no!
+> Ah, por favor, não!
+
+@ Route132_Text_DanaPostBattle
+< If I get swept away, I'll lose all my\n
+< sense of place…
+> Se a correnteza me levar, vou perder a\n
+> noção de onde estou…
+
+@ Route132_Text_RonaldIntro
+< Win or lose, you'll never know until\n
+< you try!
+> Vai ganhar ou perder? Só tem um jeito de\n
+> descobrir!
+
+@ Route132_Text_RonaldDefeat
+< Waah!\n
+< I sank in defeat!
+> Uaaaah! Afundei na derrota!
+
+@ Route132_Text_RonaldPostBattle
+< I never battle when I know I'll win.\n
+< I like to battle at the razor's edge of\l
+< victory and defeat!
+> Nunca batalho se sei que vou vencer.\n
+> Gosto é de batalhar no limite entre a\l
+> vitória e a derrota!
+
+@ Route132_Text_KiyoIntro
+< I contemplate POKéMON 24 hours a day.\n
+< How could you possibly beat me?
+> Penso em POKéMON 24 horas por dia. Como\n
+> é que você vai me vencer?
+
+@ Route132_Text_KiyoDefeat
+< I lose.\n
+< I will concede defeat.
+> Perdi. Admito a derrota.
+
+@ Route132_Text_KiyoPostBattle
+< Urggh…\n
+< You're a POKéMON fanatic, aren't you?\p
+< You must contemplate POKéMON 24 hours\n
+< a day, don't you?
+> Argh… Você também tem mania de\n
+> POKéMON, né?\p
+> Aposto que pensa em POKéMON 24 horas\n
+> por dia!
+
+@ Route132_Text_MakaylaIntro
+< I'm always with my husband,\n
+< but I can win even without him.
+> Estou sempre com meu marido, mas\n
+> consigo ganhar mesmo sem ele.
+
+@ Route132_Text_MakaylaDefeat
+< Oh, I guess I wasn't good enough.
+> Ah, acho que me faltou talento.
+
+@ Route132_Text_MakaylaPostBattle
+< That young man over there looks just\n
+< like my husband when he was young.\p
+< He's making me blush!
+> Aquele rapaz ali é a cara do meu marido\n
+> quando era jovem.\p
+> Até fico vermelha!
+
+@ Route132_Text_JonathanIntro
+< Someone's been watching me intently.\n
+< Was it you?
+> Tem alguém me olhando fixamente. Era\n
+> você?
+
+@ Route132_Text_JonathanDefeat
+< Wow!\n
+< That's pretty strong, all right!
+> Uau! Que força, hein!
+
+@ Route132_Text_JonathanPostBattle
+< I can't shake this feeling that\n
+< someone's watching me.\p
+< I can't concentrate!
+> Não consigo me livrar da sensação de\n
+> que alguém está me olhando.\p
+> Assim não dá pra me concentrar!
+
+@ Route132_Text_PaxtonIntro
+< Now where could my wife have gone?\n
+< I'm always with her.\l
+< I wonder if I can win on my own.
+> Onde será que minha esposa foi parar?\n
+> Estou sempre com ela. Será que consigo\l
+> vencer sozinho?
+
+@ Route132_Text_PaxtonDefeat
+< Ah, I see that I couldn't manage\n
+< to win on my own after all.
+> Ah, pelo jeito não dei conta de vencer\n
+> sozinho mesmo.
+
+@ Route132_Text_PaxtonPostBattle
+< My wife must be looking for me.\n
+< I'd best go find her right away.
+> Minha esposa deve estar me procurando.\n
+> Melhor ir atrás dela agora mesmo.
+
+@ Route132_Text_DarcyIntro
+< I liked training here by myself.\n
+< It's awful that all these people came!
+> Eu gostava de treinar aqui sem ninguém\n
+> por perto. Que droga, veio esse povo\l
+> todo!
+
+@ Route132_Text_DarcyDefeat
+< Okay! I won't complain about other\n
+< people being here.
+> Está bem! Não vou mais reclamar de ter\n
+> gente aqui.
+
+@ Route132_Text_DarcyPostBattle
+< I suppose I can partner up with that\n
+< old man and challenge that other team.
+> Acho que posso fazer dupla com aquele\n
+> senhor e desafiar a outra equipe.
+
+@ Route133_Text_FranklinIntro
+< Did the currents carry you here, too?\n
+< This must have been fated.\l
+< Let's battle!
+> A correnteza trouxe você pra cá\n
+> também? Deve ser o destino. Vamos\l
+> batalhar!
+
+@ Route133_Text_FranklinDefeat
+< Strong!\n
+< Too much so!
+> Que força! Até demais!
+
+@ Route133_Text_FranklinPostBattle
+< It's just my luck that a tough TRAINER\n
+< like you would drift here…\l
+< I must be cursed…
+> Que sorte a minha, justo um TREINADOR\n
+> forte como você veio parar aqui… Só\l
+> pode ser maldição…
+
+@ Route133_Text_DebraIntro
+< I've led a life of woe and misery…\n
+< I've been cast away, and this is where\l
+< I've drifted…
+> Minha vida tem sido só tristeza e\n
+> sofrimento… Naufraguei e vim parar\l
+> aqui…
+
+@ Route133_Text_DebraDefeat
+< Another loss…
+> Mais uma derrota…
+
+@ Route133_Text_DebraPostBattle
+< A life adrift…\n
+< I don't want it anymore!
+> Viver à deriva… Não quero mais isso pra\n
+> mim!
+
+@ Route133_Text_LindaIntro
+< Welcome!\n
+< I've been expecting you!
+> Boas-vindas! Estava esperando você!
+
+@ Route133_Text_LindaDefeat
+< No! Please!
+> Não! Por favor!
+
+@ Route133_Text_LindaPostBattle
+< A strong child TRAINER…\n
+< That's so annoying!
+> Uma criança que treina tão bem… Que\n
+> irritante!
+
+@ Route133_Text_WarrenIntro
+< I want to win like everyone else, but I\n
+< won't raise POKéMON like everyone else.
+> Como todo mundo, quero vencer. Mas não\n
+> vou criar meus POKéMON igual a todo\l
+> mundo.
+
+@ Route133_Text_WarrenDefeat
+< Darn it!\n
+< My way is still too slack!
+> Droga! Meu treino ainda está muito leve!
+
+@ Route133_Text_WarrenPostBattle
+< It's way more fun to do things the way\n
+< I want than to be like everybody else.\l
+< I mean, that's obvious!
+> É muito mais divertido fazer as coisas\n
+> do meu jeito do que seguir todo mundo. É\l
+> óbvio!
+
+@ Route133_Text_BeckIntro
+< I came all the way out here with my\n
+< BIRD POKéMON.
+> Vim até aqui com meus POKéMON AVE.
+
+@ Route133_Text_BeckDefeat
+< You…\n
+< You're stunningly cool!
+> Você… Você é demais!
+
+@ Route133_Text_BeckPostBattle
+< I'd like to go back to FORTREE,\n
+< but I've grown to like this place, too.
+> Quero voltar pra FORTREE, mas também\n
+> peguei gosto por este lugar.
+
+@ Route133_Text_MollieIntro
+< I must have battled thousands\n
+< of times. I've lost count.
+> Já devo ter batalhado milhares de\n
+> vezes. Perdi a conta.
+
+@ Route133_Text_MollieDefeat
+< I may have lost thousands of times,\n
+< but a loss still stings.
+> Mesmo depois de milhares de derrotas,\n
+> perder ainda dói.
+
+@ Route133_Text_MolliePostBattle
+< Keep at this, youngster. So you can\n
+< become like my husband and me.
+> Continue firme, jovem. Assim, um dia vai\n
+> ser como eu e meu marido.
+
+@ Route133_Text_ConorIntro
+< Young people are too happy to go with\n
+< the flow. They're without direction.
+> Os jovens se deixam levar pela\n
+> correnteza com muita facilidade. Não\l
+> têm rumo.
+
+@ Route133_Text_ConorDefeat
+< You have a firm sense of purpose.
+> Você sabe muito bem aonde quer chegar.
+
+@ Route133_Text_ConorPostBattle
+< Don't let others lead you astray.\n
+< Don't lose direction as you grow older.
+> Não deixe que os outros desviem você do\n
+> caminho. Não perca o rumo com o passar\l
+> dos anos.
+
+@ Route134_Text_JackIntro
+< Even those POKéMON that can swim are\n
+< carried along by the rapid currents.
+> Até os POKéMON que sabem nadar são\n
+> arrastados pela correnteza forte.
+
+@ Route134_Text_JackDefeat
+< Aiyeeeeh!
+> Aaaai!
+
+@ Route134_Text_JackPostBattle
+< I think POKéMON enjoy the fast-running\n
+< currents around these parts.
+> Acho que os POKéMON se divertem com a\n
+> correnteza forte daqui.
+
+@ Route134_Text_LaurelIntro
+< My LUVDISC are looking for a fun\n
+< match. Will you join us?
+> Meus LUVDISC querem uma batalha\n
+> divertida. Quer participar?
+
+@ Route134_Text_LaurelDefeat
+< Oopsie!
+> Opa!
+
+@ Route134_Text_LaurelPostBattle
+< There's a collector who's after\n
+< the SCALES of LUVDISC.
+> Tem um colecionador atrás das ESCAMAS\n
+> de LUVDISC.
+
+@ Route134_Text_AlexIntro
+< Okeydokey! That's enough rest, gang!\n
+< It's time for a match!
+> Muito bem! Chega de descanso, turma!\n
+> Hora de batalhar!
+
+@ Route134_Text_AlexDefeat
+< Tuckered out again…
+> Sem forças de novo…
+
+@ Route134_Text_AlexPostBattle
+< My BIRD POKéMON get tired quickly after\n
+< a long flight…
+> Meus POKéMON AVE se cansam rápido\n
+> depois de um voo longo…
+
+@ Route134_Text_HitoshiIntro
+< You're a POKéMON TRAINER.\n
+< No need for words. We battle now.
+> Você treina POKéMON. Não precisamos de\n
+> palavras. Vamos batalhar.
+
+@ Route134_Text_HitoshiPostBattle
+< It was I who challenged you, and yet\n
+< I lost. I am deeply shamed…
+> Fui eu que fiz o desafio e acabei\n
+> perdendo. Que vergonha…
+
+@ Route134_Text_AaronIntro
+< The savage tide in this area serves to\n
+< make us stronger than ever.
+> A correnteza violenta daqui nos deixa\n
+> mais fortes do que nunca.
+
+@ Route134_Text_AaronDefeat
+< I willingly concede defeat.
+> Admito a derrota de bom grado.
+
+@ Route134_Text_AaronPostBattle
+< We will return for more training at\n
+< METEOR FALLS.\p
+< If you'd like, you should go, too.\n
+< It will definitely toughen you up!
+> Vamos voltar às QUEDAS METEORO pra\n
+> treinar mais.\p
+> Se quiser, vá também. Você vai ganhar\n
+> muita força!
+
+@ Route134_Text_KelvinIntro
+< O-our boat!\n
+< The tide carried it away!
+> N-nosso barco! A correnteza levou\n
+> nosso barco!
+
+@ Route134_Text_KelvinDefeat
+< Awawawawah!\n
+< Please, stop! Please!
+> Aiaiaiai! Pare, por favor! Por favor!
+
+@ Route134_Text_KelvinPostBattle
+< If we can't SURF, how are we supposed\n
+< to get home?\p
+< Actually, I know a fainted POKéMON\n
+< can still SURF, but it feels wrong.
+> Sem poder SURFAR, como vamos voltar pra\n
+> casa?\p
+> Sei que até um POKéMON desmaiado pode\n
+> SURFAR, mas não acho certo.
+
+@ Route134_Text_MarleyIntro
+< Can your POKéMON dodge our\n
+< lightning-quick attacks?
+> Seus POKéMON conseguem desviar dos\n
+> nossos ataques rápidos como um raio?
+
+@ Route134_Text_MarleyDefeat
+< I never knew such a technique existed!\n
+< You've defeated us thoroughly.
+> Nem sabia que existia uma técnica\n
+> assim! Você nos venceu de ponta a\l
+> ponta.
+
+@ Route134_Text_MarleyPostBattle
+< I haven't lost my passion for speed.\n
+< I will try harder.
+> Não perdi a paixão pela velocidade. Vou\n
+> me esforçar mais.
+
+@ Route134_Text_ReynaIntro
+< My POKéMON can't be taken down\n
+< easily!
+> Não é fácil derrubar meus POKéMON!
+
+@ Route134_Text_ReynaDefeat
+< You're kidding!\n
+< Explain how I lost!
+> É brincadeira! Me explique como foi que\n
+> eu perdi!
+
+@ Route134_Text_ReynaPostBattle
+< Haha!\n
+< You won, all right!\p
+< I'll work my way back up by taking on\n
+< TRAINERS I happen to meet!
+> Haha! Você ganhou mesmo!\p
+> Vou recuperar minha forma enfrentando\n
+> os TREINADORES que encontrar por aí!
+
+@ Route134_Text_HudsonIntro
+< Listen, have you seen another SAILOR\n
+< around here?
+> Ei, viu outro MARINHEIRO por aqui?
+
+@ Route134_Text_HudsonDefeat
+< Now, that's something!
+> Isso é que é talento!
+
+@ Route134_Text_HudsonPostBattle
+< Our boat drifted out to sea.\p
+< My buddy's a timid fellow, so I'm\n
+< worried about him.
+> Nosso barco foi levado pro alto-mar.\p
+> Meu colega é meio medroso. Estou\n
+> preocupado com ele.
