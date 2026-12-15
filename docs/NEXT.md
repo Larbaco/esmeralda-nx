@@ -17,7 +17,7 @@ used by one agent at a time.
 | Track | Order |
 |---|---|
 | **A. Distribution** (critical path) | D0+D1 (binary assets) and D2 (530 songs) were completed on 2026-12-14. D3 (English text and Latin fonts) was completed on 2026-12-15. It removed 1,013,189 ROM-matching bytes, including all 824,417 bytes of text, and the NRO lost 856,064 bytes. D4 (data tables) was completed on 2026-12-15 under the owner's option C, hybrid: the 112,992 bytes the NRO still held equal to the ROM now load from it (4,067 ranges, 171,145 bytes), and the decompiled structs with native pointers stay code. 192 bytes remain, all budgeted GCC literal pools and newlib's month table (`docs/DISTRIBUTION.md`, D4). D5 was completed on 2026-12-15: the history was audited and rewritten (the Gmail address, the Switch user ID, the LAN address and the machine paths are gone; SHAs from before then map through `docs/evidence/d5/commit-map.txt`), the old Actions runs and artifacts were deleted, the repository is public, and `v0.1.0-preview.1` is released: https://github.com/Larbaco/esmeralda-nx/releases/tag/v0.1.0-preview.1 (`docs/DISTRIBUTION.md`, D5). **Next:** releases from `main` as features land (`docs/RELEASES.md`); keep the leak check at 0 unbudgeted bytes at each pret bump. |
-| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15, below; still untested: double, Frontier and Safari battles, move animations with their own background). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (done 2026-12-15, "Music at every speed" below). 5. QoL W2. 6. QoL W3. 7. The map zoom-out, last. |
+| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15, below; still untested: double, Frontier and Safari battles, move animations with their own background). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (done 2026-12-15, "Music at every speed" below). 5. QoL W2. 6. QoL W3 (items 9-16 done 2026-12-15, below; items 1-8 on their own branch). 7. The map zoom-out, last. |
 | **C. Translation** | Waves 1 to 3 of `docs/TRANSLATION.md` are done (2026-12-14, branch `w11-ptbr-waves`): 43,300 words, 25% of the text, and patches 0111 to 0118 for natural Portuguese behind `PortLanguageIsPtBr()`. Patches 0150–0153 add the runtime LANGUAGE setting and the catalog overlay. A native speaker's review comes next, then the art with English words (type chips, `Lv`/`HP`), then wave 4 (127,000 words, after the release or when the owner asks). D3 verified all 5,750 catalog pairs against both host builds. |
 | **Owner** | Test on the OLED: profiles, the forwarder, and the `boot.log` `profile:` lines read over FTP. D4 decided 2026-12-15 (option C). D5 keeps the box-art icon. Left from D5: turn on "Keep my email address private" and "Block command line pushes that expose my email" (GitHub → Settings → Emails; the `gh` token lacks the `user` scope), and optionally ask GitHub Support to purge the pre-rewrite commits, which GitHub still serves by SHA. |
 
@@ -582,6 +582,21 @@ HP, berry trees on Route 104, a continue-game warp to Lilycove's Contest
 lobby with a POKéBLOCK CASE, CALVIN registered, a full ITEMS pocket), with
 every W3 toggle on, and written off. Evidence: `docs/evidence/qol-w3b/`
 (`tools/evidence/qol-w3b.sh`).
+
+Gates (branch `qol-w3b` merged with music at every speed, 2026-12-15):
+`tools/perf-gates.sh` passed all nine groups on both host builds
+(compiled in and from the ROM; menus 65 screenshots equal, saves 32
+passed and 0 failed, settings 62, qol-ui 41, qol 63, qol-w3b 81 checks,
+both `ESMERALDA_PPU_CHECK` runs 0 frames); `tests/translation/run.sh`
+passed on both; `tests/dist/` catalog (5,750 rows), fonts (5), songs (530)
+and tables (4,067 ranges) passed; `tools/dist/leak-check.py` found 0 bytes
+with all five `--fail-on` flags and `--elf`; `tests/route/run-nx.sh`
+matched all 390 log lines and 12 screenshots in Ryujinx;
+`tools/check-saves.sh --nro`, 23 passed, 0 failed; `tools/evidence/g7.sh`
+passed every check, its evidence unchanged. Under Ryujinx the NRO played
+`tests/qol-w3b/party.replay` with every W3 toggle on, `relearn.replay` and
+`berries.replay` to the host's run logs, pictures and `qol:` lines
+(`docs/evidence/qol-w3b/nx-boot-qol.txt`).
 
 ## Still open
 

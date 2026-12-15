@@ -13,6 +13,7 @@
 #   frames.txt    the frames each timed scenario took, off and on
 #   qol-lines.txt every "qol" line of the runs
 #   gate.txt      the gate's output
+#   nx-boot-qol.txt  the NRO's boot.log lines under Ryujinx (kept; made by hand)
 #   tools/evidence/qol-w3b.sh [BUILD_DIR]   (needs ESMERALDA_ROM)
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -22,8 +23,8 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
 "$ROOT/tests/qol-w3b/run.sh" "$BUILD" "$WORK/run" > "$WORK/gate.txt"
-rm -rf "$OUT"
 mkdir -p "$OUT"
+find "$OUT" -mindepth 1 ! -name nx-boot-qol.txt -delete
 R="$WORK/run"
 cp "$WORK/gate.txt" "$OUT/gate.txt"
 cp "$R/page/w3b-rows-on.png" "$OUT/page-on.png"
