@@ -1,0 +1,420 @@
+@ Route123_Text_LoveGrassMonsHaveAny
+< I love GRASS-type POKéMON!\p
+< Do you have any GRASS-type POKéMON?
+> Adoro POKéMON do tipo PLANTA!\p
+> Você tem algum POKéMON do tipo PLANTA?
+
+@ Route123_Text_YouLikeGrassMonsTooHaveThis
+< Oh?\p
+< You like GRASS-type POKéMON, too,\n
+< don't you?\p
+< I'm so happy, you can have this!\n
+< It's a token of our friendship.
+> Ah!\p
+> Você também gosta de POKéMON do tipo\n
+> PLANTA, não é?\p
+> Fiquei tão feliz que vou dar isto a\n
+> você! É um símbolo da nossa amizade.
+
+@ Route123_Text_CheckTreesWithMyGrassMon
+< I check trees with my GRASS-type\n
+< POKéMON. I'm like a tree doctor.
+> Examino as árvores com meus POKéMON do\n
+> tipo PLANTA. É como se eu fosse médico\l
+> das árvores.
+
+@ Route123_Text_RouteSign
+< {RIGHT_ARROW} ROUTE 123\n
+< {LEFT_ARROW} ROUTE 118
+> {RIGHT_ARROW} ROTA 123\n
+> {LEFT_ARROW} ROTA 118
+
+@ Route123_Text_RouteSignMtPyre
+< {UP_ARROW} MT. PYRE\n
+< “Forbidden to the faint of heart.”
+> {UP_ARROW} MONTE PYRE\n
+> “Só para quem tem o coração forte.”
+
+@ Route123_Text_BerryMastersHouse
+< BERRY MASTER'S HOUSE
+> CASA DO MESTRE DAS FRUTAS
+
+@ Route123_Text_WendyIntro
+< Want to determine how strong you are?\n
+< I'll be the test!
+> Quer medir sua força? Faça o teste\n
+> comigo!
+
+@ Route123_Text_WendyDefeat
+< You passed with flying colors!
+> Você passou com louvor!
+
+@ Route123_Text_WendyPostBattle
+< To best even me…\n
+< Your strength is marvelous!
+> Vencer até a mim… Que força\n
+> maravilhosa!
+
+@ Route123_Text_BraxtonIntro
+< You seem to have a big collection\n
+< of GYM BADGES.\p
+< Let me see if you're actually worthy of\n
+< those BADGES!
+> Parece que você tem uma bela coleção de\n
+> INSÍGNIAS DE GINÁSIO.\p
+> Quero ver se fez por merecer essas\n
+> INSÍGNIAS!
+
+@ Route123_Text_BraxtonDefeat
+< Oh, you're worthy, all right!
+> Ah, mereceu sim!
+
+@ Route123_Text_BraxtonPostBattle
+< You did your BADGES proud in that\n
+< match!
+> Nessa batalha você fez jus às suas\n
+> INSÍGNIAS!
+
+@ Route123_Text_VioletIntro
+< They say that good times are filled\n
+< with good aromas.
+> Dizem que os bons momentos vêm cheios\n
+> de bons aromas.
+
+@ Route123_Text_VioletDefeat
+< Oh…\n
+< I smell the bitter scent of misery…
+> Ah… Sinto o cheiro amargo da tristeza…
+
+@ Route123_Text_VioletPostBattle
+< The BERRY MASTER's garden is filled\n
+< with uplifting fragrances.
+> O jardim do MESTRE DAS FRUTAS é cheio\n
+> de perfumes que levantam o astral.
+
+@ Route123_Text_CameronIntro
+< Being a psychic is about willpower.\p
+< I've willed myself not to lose to\n
+< anyone. That makes me strong!
+> O segredo de um MÉDIUM é a força de\n
+> vontade.\p
+> Decidi que não vou perder pra ninguém. É\n
+> isso que me dá força!
+
+@ Route123_Text_CameronDefeat
+< I feel sad…
+> Que tristeza…
+
+@ Route123_Text_CameronPostBattle
+< Being a psychic is about willpower.\n
+< I thought I wouldn't lose to you…
+> O segredo de um MÉDIUM é a força de\n
+> vontade. Achei que não ia perder pra\l
+> você…
+
+@ Route123_Text_CameronRegister
+< I sense it!\n
+< You and I shall battle again!\l
+< I can't tell if I'll win, though…\p
+< Let's see your POKéNAV.
+> Estou sentindo! Nós vamos batalhar de\n
+> novo! Só não sei se vou ganhar…\p
+> Deixe eu ver seu POKéNAV.
+
+@ Route123_Text_CameronRematchIntro
+< I've convinced myself that I won't\n
+< lose anymore. That makes me strong!
+> Agora tenho certeza de que não vou\n
+> mais perder. É isso que me dá força!
+
+@ Route123_Text_CameronRematchDefeat
+< I feel sad…
+> Que tristeza…
+
+@ Route123_Text_CameronPostRematch
+< I should train at MT. PYRE…\n
+< I'll never beat you this way…
+> Preciso treinar no MONTE PYRE… Desse\n
+> jeito nunca vou vencer você…
+
+@ Route123_Text_JackiIntro
+< Don't be too happy if your POKéMON\n
+< develop psychic powers.\p
+< You need to refine those powers to\n
+< make them really useful.
+> Não comemore cedo demais se seus\n
+> POKéMON desenvolverem poderes\l
+> psíquicos.\p
+> É preciso aperfeiçoar esses poderes\n
+> pra que sejam úteis de verdade.
+
+@ Route123_Text_JackiDefeat
+< Overwhelmed!
+> Que surra!
+
+@ Route123_Text_JackiPostBattle
+< We all have psychic powers.\n
+< We've just forgotten how to use them.
+> Todos nós temos poderes psíquicos. Só\n
+> esquecemos como usá-los.
+
+@ Route123_Text_JackiRegister
+< I would like to face you again.\n
+< Is that okay with you?
+> Gostaria de enfrentar você outra vez.\n
+> Tudo bem?
+
+@ Route123_Text_JackiRematchIntro
+< Have you awoken the psychic powers\n
+< within you?
+> Já despertou os poderes psíquicos que\n
+> há em você?
+
+@ Route123_Text_JackiRematchDefeat
+< Astounding!
+> Impressionante!
+
+@ Route123_Text_JackiPostRematch
+< Your power with POKéMON…\n
+< That could be a psychic power, too.
+> Sua habilidade com os POKéMON… Talvez\n
+> também seja um poder psíquico.
+
+@ Route123_Text_MiuIntro
+< MIU: Hello, TRAINER. I hope your\n
+< POKéMON won't cry when they lose.
+> MIU: Oi, TREINADOR. Espero que seus\n
+> POKéMON não chorem quando perderem.
+
+@ Route123_Text_MiuDefeat
+< MIU: Uh-oh, we lost.
+> MIU: Ih, perdemos.
+
+@ Route123_Text_MiuPostBattle
+< MIU: TRAINER, your POKéMON are\n
+< strong because you are friends.
+> MIU: TREINADOR, seus POKéMON são\n
+> fortes porque vocês são amigos.
+
+@ Route123_Text_MiuNotEnoughMons
+< MIU: It's no fun to battle if you\n
+< don't have two POKéMON.
+> MIU: Se você não tiver dois POKéMON, a\n
+> batalha não tem graça.
+
+@ Route123_Text_YukiIntro
+< YUKI: Okay!\n
+< We're beating the TRAINER's POKéMON!
+> YUKI: Isso! Vamos vencer os POKéMON do\n
+> TREINADOR!
+
+@ Route123_Text_YukiDefeat
+< YUKI: Uh-oh, we lost.
+> YUKI: Ih, perdemos.
+
+@ Route123_Text_YukiPostBattle
+< YUKI: Why are you so strong?\n
+< We've never lost before.
+> YUKI: Por que você é tão forte? A gente\n
+> nunca tinha perdido.
+
+@ Route123_Text_YukiNotEnoughMons
+< YUKI: It's no fun to battle if you\n
+< don't have two POKéMON.
+> YUKI: Se você não tiver dois POKéMON, a\n
+> batalha não tem graça.
+
+@ Route123_Text_KindraIntro
+< MT. PYRE…\n
+< Where the spirits of POKéMON sleep…\l
+< Will your POKéMON sleep?
+> MONTE PYRE… Onde os espíritos dos\n
+> POKéMON dormem… Será que seus POKéMON\l
+> vão dormir?
+
+@ Route123_Text_KindraDefeat
+< Overflowing with vitality…
+> Quanta vitalidade…
+
+@ Route123_Text_KindraPostBattle
+< MT. PYRE…\n
+< Where the spirits of POKéMON sleep…\p
+< It must overflow with a power that\n
+< soothes spirits…
+> MONTE PYRE… Onde os espíritos dos\n
+> POKéMON dormem…\p
+> Deve transbordar de uma energia que\n
+> acalma os espíritos…
+
+@ Route123_Text_FernandoIntro
+< I'll turn your lights out while\n
+< I rip through this tune!
+> Vou apagar sua luz enquanto mando ver\n
+> nesta música!
+
+@ Route123_Text_FernandoDefeat
+< Hey, hold it!\n
+< I was still playing the intro!
+> Ei, espere! Eu ainda estava tocando a\n
+> introdução!
+
+@ Route123_Text_FernandoPostBattle
+< You're rock steady.\n
+< I'd like to write a tune about you.
+> Você tem a firmeza de uma rocha. Quero\n
+> fazer uma música sobre você.
+
+@ Route123_Text_FernandoRegister
+< The next time, lend your ears to\n
+< the full tune, will you?
+> Da próxima vez, escute a música até o\n
+> fim, combinado?
+
+@ Route123_Text_FernandoRematchIntro
+< Today's the day I'm going to do it!\n
+< I'll turn out your lights before\l
+< I finish singing my song!
+> Hoje é o dia! Vou apagar sua luz antes\n
+> de terminar de cantar!
+
+@ Route123_Text_FernandoRematchDefeat
+< Hey, hold it!\n
+< I haven't even hit the chorus!
+> Ei, espere! Nem cheguei ao refrão!
+
+@ Route123_Text_FernandoPostRematch
+< I thought you'd be so enthralled\n
+< by my tune, you'd lose.
+> Achei que a minha música ia encantar\n
+> você a ponto de perder a batalha.
+
+@ Route123_Text_DavisIntro
+< This is my awesome BUG POKéMON!\n
+< My big brother got it for me.
+> Olha só meu incrível POKéMON INSETO!\n
+> Ganhei do meu irmão mais velho.
+
+@ Route123_Text_DavisDefeat
+< Waaaah!\n
+< You meanie!
+> Buááá! Que maldade!
+
+@ Route123_Text_DavisPostBattle
+< Don't tell my brother I lost.\n
+< You have to keep it a secret!
+> Não conte pro meu irmão que eu perdi. É\n
+> segredo!
+
+@ Route123_Text_JazmynIntro
+< My confidence will get a boost by\n
+< beating someone obviously strong!
+> Vencer alguém que dá pra ver que é\n
+> forte vai me encher de confiança!
+
+@ Route123_Text_JazmynDefeat
+< There goes my confidence…
+> Lá se foi minha confiança…
+
+@ Route123_Text_JazmynPostBattle
+< They say that you can't judge a person\n
+< by their appearance.\p
+< But often, their looks don't lie…
+> Dizem que não se julga uma pessoa pela\n
+> aparência.\p
+> Mas muitas vezes a aparência não\n
+> engana…
+
+@ Route123_Text_FrederickIntro
+< Hello, child!\n
+< Can you spare some time?
+> Olá, criança! Tem um tempinho?
+
+@ Route123_Text_FrederickDefeat
+< Ah, a mighty capable child!\n
+< Let me contribute to your allowance.
+> Ah, que criança talentosa! Vou dar uma\n
+> ajuda na sua mesada.
+
+@ Route123_Text_FrederickPostBattle
+< Contribute to your allowance?\n
+< Wasn't the prize money enough?
+> Ajudar na sua mesada? O dinheiro do\n
+> prêmio não foi suficiente?
+
+@ Route123_Text_AlbertoIntro
+< I have to tell you, BIRD POKéMON\n
+< are my obsession!\p
+< Birds are cool!\n
+< They're the best!
+> Preciso confessar, sou louco por\n
+> POKéMON AVE!\p
+> As aves são incríveis! São as melhores!
+
+@ Route123_Text_AlbertoDefeat
+< Even in defeat, BIRD POKéMON are cool!
+> Até na derrota os POKéMON AVE são\n
+> incríveis!
+
+@ Route123_Text_AlbertoPostBattle
+< I gather BIRD POKéMON feathers that\n
+< scatter during battles.\p
+< I'm going to make a hat with\n
+< BIRD POKéMON feathers.
+> Recolho as penas de POKéMON AVE que\n
+> caem durante as batalhas.\p
+> Vou fazer um chapéu com as penas dos\n
+> POKéMON AVE.
+
+@ Route123_Text_EdIntro
+< When there are no TRAINERS around,\n
+< I let my POKéMON battle each other.\l
+< I watch them.
+> Quando não há TREINADORES por perto,\n
+> deixo meus POKéMON batalharem entre si.\l
+> Fico só observando.
+
+@ Route123_Text_EdDefeat
+< I kind of like your POKéMON.
+> Até que gostei dos seus POKéMON.
+
+@ Route123_Text_EdPostBattle
+< Hehe, I'm swiping your battling ideas!\n
+< I think they'll make me better.
+> Hehe, vou copiar suas ideias de batalha!\n
+> Acho que vou melhorar com elas.
+
+@ Route123_Text_JonasIntro
+< I lay in ambush, and a TRAINER has\n
+< landed in my trap!
+> Fiquei de tocaia e um TREINADOR caiu na\n
+> minha armadilha!
+
+@ Route123_Text_JonasDefeat
+< If you don't lose, how am I supposed\n
+< to have fun playing ninja?
+> Se você não perder, como é que eu vou me\n
+> divertir brincando de ninja?
+
+@ Route123_Text_JonasPostBattle
+< I'm going to ambush a weaker-looking\n
+< TRAINER next time.
+> Da próxima vez, vou armar uma emboscada\n
+> pra um TREINADOR com cara de mais\l
+> fraco.
+
+@ Route123_Text_KayleyIntro
+< I just bought this parasol.\n
+< My cuteness should be up by a third!
+> Acabei de comprar esta sombrinha. Devo\n
+> estar um terço mais fofa!
+
+@ Route123_Text_KayleyDefeat
+< You're better than me by about\n
+< five times!
+> Você é umas cinco vezes melhor que eu!
+
+@ Route123_Text_KayleyPostBattle
+< Using accessories effectively is\n
+< the secret behind fashion appeal.
+> O segredo de um visual de sucesso é\n
+> saber usar os acessórios.
