@@ -107,8 +107,8 @@ and the naming screen, which have their own handlers. Every switch is on a
 black frame, or on a faded one whose margins are black.
 
 - **The scene** (BG1-BG3: the environment, the intro's grass, the move
-  animations' backgrounds, the level-up box) reads its own maps in the
-  margins. The environment's map is 64 tiles across: the platforms' half and
+  animations' backgrounds, the level-up banner) reads its own maps in the
+  margins; BG1 draws nothing there while the level-up box is up (Gaps). The environment's map is 64 tiles across: the platforms' half and
   a half of plain rows (one tile a row in every environment's map), which
   the intro slides through. So the platforms slide in through the margins
   during the intro, and at rest the margins show the rows' own tiles. After
@@ -249,9 +249,15 @@ Battles:
   animations with a BG background beyond the route's are not run; their BGs
   draw their own maps in the margins, which shows what lies past the GBA's
   edge of each map.
-- A window that reaches the GBA's right edge on BG1 or BG2 (the level-up
-  banner, columns 18-29 of BG2) ends there; the route's battles never show
-  it.
+- A window that reaches the GBA's right edge on BG1 or BG2 ends there, as
+  the GBA puts it: the level-up box (BG1 columns 18-29) and the level-up
+  banner (BG2 columns 18-29) have the scene beside them in the right
+  margin. BG1's map is 256 dots across, so read on past the screen's edges
+  its left margin would show the box's right border again; while the box is
+  up BG1 draws nothing in the margins (patch 0091). BG2's map is 512 dots
+  across and does not wrap in the frame. Both are checked by
+  `tools/evidence/widescreen-fixes.sh` (the banner with gdb: no replay
+  levels up a Pokemon that is not sent out).
 
 Field:
 
