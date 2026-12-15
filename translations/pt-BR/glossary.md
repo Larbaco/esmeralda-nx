@@ -197,3 +197,6 @@ authority for every name; this lists the rules that built them.
 | DYNAMO BADGE | INSÍGNIA DÍNAMO | own |
 | MOVE TUTOR | TUTOR DE GOLPES | own |
 | FOSSIL MANIAC | MANÍACO POR FÓSSEIS | own |
+| HEAT BADGE / FEATHER BADGE | INSÍGNIA CALOR / INSÍGNIA PENA | own |
+| WEATHER INSTITUTE | INSTITUTO DO CLIMA | own |
+| MIMIC CIRCLE | CÍRCULO DA MÍMICA | own |
