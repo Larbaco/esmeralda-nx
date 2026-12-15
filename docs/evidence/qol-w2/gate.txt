@@ -1,0 +1,33 @@
+PASS page: page.replay passes
+PASS page: settings.txt says qol_reusable_tms=on
+PASS page: qol_reusable_tms=on logged
+PASS page: settings.txt says qol_trade_evolutions=on
+PASS page: qol_trade_evolutions=on logged
+PASS page: settings.txt says qol_forget_hms=on
+PASS page: qol_forget_hms=on logged
+PASS page: Portuguese labels
+PASS tm off: passes (STRENGTH kept, TACKLE forgotten, TM06 used up)
+PASS tm off: no qol line
+PASS reusable TMs: passes (TM06 kept)
+PASS reusable TMs: the Mart refused it
+PASS reusable TMs: teaching kept it
+PASS reusable TMs: the bag shows no quantity
+PASS reusable TMs: the clerk's answer differs
+PASS forget HMs: passes (STRENGTH forgotten)
+PASS forget HMs: logged
+PASS forget HMs: no "can't be forgotten" box
+PASS tm both on: passes
+PASS evo off: passes (METAL COAT not usable, KADABRA at 4)
+PASS evo off: no qol line
+PASS no-trade evos: passes (STEELIX, ALAKAZAM)
+PASS no-trade evos: METAL COAT logged
+PASS no-trade evos: level-up logged
+PASS off: tm with every W2 toggle written off passes
+PASS off: the same tm run as with none
+PASS off: evo with every W2 toggle written off passes
+PASS off: the same evo run as with none
+PASS other: tm with NO-TRADE EVOS on passes
+PASS other: the same tm run as with none
+PASS other: evo with REUSABLE TMS and FORGET HMS on passes
+PASS other: the same evo run as with none
+== qol-w2: all passed
