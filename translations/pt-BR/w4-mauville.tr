@@ -1,0 +1,1246 @@
+@ MauvilleCity_Text_UncleHesTooPeppy
+< UNCLE: It's because of POKéMON that\n
+< this boy's got more pep, I suppose…\l
+< But he's become a bit too peppy…
+> TIO: Acho que os POKéMON deram mais\n
+> ânimo a esse menino… Até demais…
+
+@ MauvilleCity_Text_WallyWantToChallengeGym
+< WALLY: Aww, UNCLE, please?\p
+< I want to challenge this GYM and see\n
+< how much better I've become.\p
+< Please? May I, please?
+> WALLY: Ah, TIO, por favor!\p
+> Quero desafiar este GINÁSIO pra ver\n
+> quanto melhorei.\p
+> Posso? Por favorzinho!
+
+@ MauvilleCity_Text_UncleYourePushingIt
+< UNCLE: Now hold on, WALLY.\p
+< Since you started living with POKéMON,\n
+< you have grown quite a lot stronger.\p
+< But don't you think you're pushing it\n
+< to suddenly challenge a GYM?
+> TIO: Calma aí, WALLY.\p
+> Desde que começou a conviver com\n
+> POKéMON, você ficou bem mais forte.\p
+> Mas não acha que desafiar um GINÁSIO\n
+> assim de repente é exagero?
+
+@ MauvilleCity_Text_WallyWeCanBeatAnyone
+< WALLY: I'm not pushing it.\p
+< If I combine forces with RALTS,\n
+< we can beat anyone!
+> WALLY: Não é exagero.\p
+> Se eu juntar forças com RALTS, a gente\n
+> vence qualquer um!
+
+@ MauvilleCity_Text_WallyWillYouBattleMe
+< WALLY: Oh! Hi, {PLAYER}!\p
+< I've gotten a lot stronger since\n
+< we met.\p
+< {PLAYER}, I want you and my UNCLE to\n
+< understand that.\p
+< {PLAYER}, please, will you have\n
+< a battle with me?
+> WALLY: Ah! Oi, {PLAYER}!\p
+> Fiquei bem mais forte desde que a gente\n
+> se conheceu.\p
+> {PLAYER}, quero que você e meu TIO\n
+> entendam isso.\p
+> {PLAYER}, pode batalhar comigo, por\n
+> favor?
+
+@ MauvilleCity_Text_WallyMyUncleWontKnowImStrong
+< WALLY: Oh… If you won't battle me,\n
+< {PLAYER}, my UNCLE won't know that I've\l
+< become really strong.
+> WALLY: Ah… Se você não batalhar comigo,\n
+> {PLAYER}, meu TIO não vai saber como\l
+> fiquei forte de verdade.
+
+@ MauvilleCity_Text_UncleCanYouBattleWally
+< UNCLE: {PLAYER}{KUN}, was it?\n
+< On WALLY's behalf, can I ask you to\l
+< battle with him just this once?\p
+< I don't think he's going to listen to\n
+< any reason the way he is now.
+> TIO: É {PLAYER}{KUN}, não é? Pelo WALLY,\n
+> posso te pedir pra batalhar com ele só\l
+> desta vez?\p
+> Do jeito que ele está, acho que não vai\n
+> dar ouvidos a ninguém.
+
+@ MauvilleCity_Text_WallyPleaseBattleMe
+< WALLY: {PLAYER}, please!\n
+< Battle with me, please.
+> WALLY: {PLAYER}, por favor! Batalhe\n
+> comigo, por favor!
+
+@ MauvilleCity_Text_WallyHereICome
+< WALLY: {PLAYER}, thank you.\p
+< Okay… Here I come!
+> WALLY: Obrigado, {PLAYER}.\p
+> Tudo bem… Lá vou eu!
+
+@ MauvilleCity_Text_WallyDefeat
+< WALLY: … … … … … … …\p
+< … … … … … … … …\p
+< I lost…
+> WALLY: … … … … … … …\p
+> … … … … … … … …\p
+> Eu perdi…
+
+@ MauvilleCity_Text_WallyIllGoBackToVerdanturf
+< WALLY: UNCLE…\n
+< I'll go back to VERDANTURF…
+> WALLY: TIO… Vou voltar pra VERDANTURF…
+
+@ MauvilleCity_Text_ThankYouNotEnoughToBattle
+< {PLAYER}, thank you.\n
+< Being a TRAINER is tough, isn't it?\p
+< It's not enough just to have POKéMON\n
+< and make them battle. That isn't what\l
+< being a real TRAINER is about.
+> Obrigado, {PLAYER}. Ser TREINADOR é\n
+> difícil, né?\p
+> Não basta ter POKéMON e fazer com que\n
+> batalhem. Ser TREINADOR de verdade\l
+> exige mais que isso.
+
+@ MauvilleCity_Text_UncleNoNeedToBeDown
+< UNCLE: WALLY, there's no need to be so\n
+< down on yourself.\p
+< Why, what's keeping you from becoming\n
+< stronger and stronger?\p
+< Come on, let's go home.\n
+< Everyone's waiting for you.
+> TIO: WALLY, não precisa ficar tão\n
+> chateado.\p
+> O que te impede de ficar cada vez mais\n
+> forte?\p
+> Vamos pra casa. Está todo mundo te\n
+> esperando.
+
+@ MauvilleCity_Text_UncleVisitUsSometime
+< UNCLE: {PLAYER}{KUN}, it just dawned on me\n
+< that you must be the TRAINER who kept\l
+< an eye out for WALLY when he caught\l
+< his POKéMON.\p
+< Why don't you visit us in VERDANTURF\n
+< sometime?\l
+< I'm sure WALLY would enjoy it.
+> TIO: {PLAYER}{KUN}, só agora me dei conta de\n
+> que foi você que acompanhou o WALLY\l
+> quando ele pegou o POKéMON dele.\p
+> Que tal nos visitar em VERDANTURF\n
+> qualquer dia? O WALLY vai adorar.
+
+@ MauvilleCity_Text_WallyPokenavCall
+< … … … … … …\n
+< … … … … … Beep!\p
+< WALLY: Oh, hello, {PLAYER}!\p
+< I just wanted to tell you that\n
+< my uncle bought me a POKéNAV!\p
+< Now I can get in touch with you\n
+< anytime, {PLAYER}!\p
+< … … … … … …\n
+< … … … … … Click!
+> … … … … … …\n
+> … … … … … Bipe!\p
+> WALLY: Ah, oi, {PLAYER}!\p
+> Só liguei pra contar que meu tio comprou\n
+> um POKéNAV pra mim!\p
+> Agora posso falar com você a qualquer\n
+> hora, {PLAYER}!\p
+> … … … … … …\n
+> … … … … … Clique!
+
+@ MauvilleCity_Text_RegisteredWally
+< Registered WALLY\n
+< in the POKéNAV.
+> WALLY foi registrado no POKéNAV.
+
+@ MauvilleCity_Text_ScottYouDidntHoldBack
+< SCOTT: Hehe…\n
+< I was watching that match!\p
+< You're friends with that boy WALLY,\n
+< aren't you?\p
+< But you didn't hold anything back\n
+< and beat him impressively.\p
+< Yeah! That's what a real POKéMON\n
+< battle is all about!\p
+< I idolize TRAINERS like that!\p
+< … … … … … …\n
+< I'll be cheering for you!
+> SCOTT: Hehe… Eu vi a batalha!\p
+> Você e aquele garoto, o WALLY, são\n
+> amigos, né?\p
+> Mesmo assim, você não pegou leve e\n
+> conseguiu uma vitória impressionante.\p
+> Isso sim é uma batalha POKéMON de\n
+> verdade!\p
+> Sou fã de TREINADORES assim!\p
+> … … … … … …\n
+> Vou torcer por você!
+
+@ MauvilleCity_Text_WattsonNeedFavorTakeKey
+< WATTSON: Oh, {PLAYER}{KUN}!\n
+< You look like you have a lot of zip!\l
+< That's a good thing, wahahahaha!\p
+< Fine! I've decided!\n
+< I need a favor, {PLAYER}{KUN}!\p
+< MAUVILLE CITY has an underground\n
+< sector called NEW MAUVILLE.\p
+< {PLAYER}{KUN}, I'd like you to go there and\n
+< switch off the GENERATOR.\p
+< The GENERATOR has been running a bit\n
+< haywire. It's getting unsafe.\p
+< Here, this is the KEY to get into\n
+< NEW MAUVILLE.
+> WATTSON: Ah, {PLAYER}{KUN}! Você está com a\n
+> energia toda! Que bom! Uahahaha!\p
+> Já decidi! Preciso de um favor,\n
+> {PLAYER}{KUN}!\p
+> Existe uma área subterrânea na CIDADE\n
+> MAUVILLE chamada NOVA MAUVILLE.\p
+> {PLAYER}{KUN}, quero que vá até lá e\n
+> desligue o GERADOR.\p
+> O GERADOR anda meio descontrolado.\n
+> Está ficando perigoso.\p
+> Tome, aqui está a CHAVE para entrar em\n
+> NOVA MAUVILLE.
+
+@ MauvilleCity_Text_WattsonWontBeChallenge
+< WATTSON: Don't you worry about it.\n
+< It won't be a challenge to you.\p
+< The entrance to NEW MAUVILLE is just\n
+< a short SURF away from ROUTE 110.\p
+< That's it, then, you have my trust!\n
+< Wahahahaha!
+> WATTSON: Não se preocupe. Pra você vai\n
+> ser moleza.\p
+> É só usar SURFAR na ROTA 110 e logo vai\n
+> chegar à entrada de NOVA MAUVILLE.\p
+> É isso, conto com você! Uahahaha!
+
+@ MauvilleCity_Text_WattsonThanksTakeTM
+< WATTSON: Wahahahaha!\p
+< I knew it, {PLAYER}{KUN}! I knew I'd made\n
+< the right choice asking you!\p
+< This is my thanks--a TM containing\n
+< THUNDERBOLT!\p
+< Go on, you've earned it!
+> WATTSON: Uahahaha!\p
+> Eu sabia, {PLAYER}{KUN}! Sabia que tinha\n
+> feito a escolha certa ao pedir sua\l
+> ajuda!\p
+> Como agradecimento, aqui vai uma MT com\n
+> RELÂMPAGO!\p
+> Vamos, aceite! Você mereceu!
+
+@ MauvilleCity_Text_WattsonYoungTakeCharge
+< WATTSON: Wahahahaha!\p
+< It pleases me to no end to see\n
+< the young step up and take charge!
+> WATTSON: Uahahaha!\p
+> Fico feliz da vida quando vejo a\n
+> juventude tomar a iniciativa!
+
+@ MauvilleCity_Text_NurseHurtMonBackToHealth
+< You know, it's cool to have POKéMON\n
+< battles and stuff…\p
+< But if your POKéMON gets hurt,\n
+< you have to nurse it back to health.
+> Sabe, é legal batalhar com POKéMON e\n
+> tudo mais…\p
+> Mas, se um POKéMON se machucar, você\n
+> tem que cuidar dele até ele melhorar.
+
+@ MauvilleCity_Text_AllSortsOfPeopleComeThrough
+< The roads of this town stretch north\n
+< and south, and east and west.\p
+< Because of that, we get all sorts of\n
+< people coming through.
+> As estradas desta cidade vão de norte\n
+> a sul e de leste a oeste.\p
+> Por isso passa todo tipo de gente por\n
+> aqui.
+
+@ MauvilleCity_Text_RydelVeryGenerous
+< Have you been to RYDEL'S CYCLES yet?\p
+< RYDEL, the owner, is a very generous\n
+< man.
+> Já foi à LOJA DE BICICLETAS DO RYDEL?\p
+> O dono, RYDEL, é um homem muito\n
+> generoso.
+
+@ MauvilleCity_Text_PokemonCanJumpYouOnBike
+< Even if you're riding a BIKE,\n
+< wild POKéMON could jump you.
+> Mesmo andando de BICICLETA, você pode\n
+> levar um susto de um POKéMON selvagem.
+
+@ MauvilleCity_Text_CitySign
+< MAUVILLE CITY\n
+< “The bright and shiny city of fun!”
+> CIDADE MAUVILLE\n
+> “Onde a diversão brilha sem parar!”
+
+@ MauvilleCity_Text_GymSign
+< MAUVILLE CITY POKéMON GYM\n
+< LEADER: WATTSON\l
+< “The cheerfully electrifying man!”
+> GINÁSIO POKéMON DA CIDADE MAUVILLE\n
+> LÍDER: WATTSON\l
+> “Uma alegria eletrizante!”
+
+@ MauvilleCity_Text_BikeShopSign
+< “Ride in gravel and shake up your\n
+< soul!”\l
+< RYDEL'S CYCLES
+> “Pedale no cascalho e sacuda a alma!”\n
+> LOJA DE BICICLETAS DO RYDEL
+
+@ MauvilleCity_Text_GameCornerSign
+< “The play spot for all!”\n
+< MAUVILLE GAME CORNER
+> “Diversão para todos!”\n
+> SALÃO DE JOGOS DE MAUVILLE
+
+@ MauvilleCity_Text_ExplainTV
+< Hi, do you check out TV at all?\p
+< They've added a bunch of cool new\n
+< shows recently.\p
+< TV is so cool. I've seen my friends on\n
+< TV just out of the blue.\p
+< And, sometimes, they even put you on TV\n
+< without telling you.\p
+< I wish I would be on TV sometime.\p
+< That's why I think you should check\n
+< out TVs whenever you can.
+> Oi, você costuma assistir à TV?\p
+> De uns tempos pra cá, estrearam vários\n
+> programas bem legais.\p
+> A TV é demais. Já vi amigos meus\n
+> aparecerem do nada na telinha.\p
+> Às vezes colocam até você na TV sem\n
+> avisar.\p
+> Queria aparecer na TV um dia.\p
+> Por isso acho que você devia dar uma\n
+> olhada nas TVs sempre que puder.
+
+@ MauvilleCity_Text_BeenCheckingOutTV
+< Hi, have you been checking out TVs?
+> Oi, anda de olho nas TVs?
+
+@ MauvilleCity_BikeShop_Text_RydelGreeting
+< Well, well, what have we here?\n
+< A most energetic customer!\p
+< Me? You may call me RYDEL.\n
+< I'm the owner of this cycle shop.
+> Ora, ora, quem temos aqui? Que cliente\n
+> cheio de energia!\p
+> Eu? Pode me chamar de RYDEL. Sou o dono\n
+> desta loja de bicicletas.
+
+@ MauvilleCity_BikeShop_Text_DidYouComeFromFarAway
+< RYDEL: Your RUNNING SHOES…\n
+< They're awfully filthy.\p
+< Did you come from far away?
+> RYDEL: Seus TÊNIS DE CORRIDA… Estão\n
+> imundos!\p
+> Você veio de longe?
+
+@ MauvilleCity_BikeShop_Text_GuessYouDontNeedBike
+< RYDEL: Is that right?\p
+< Then, I guess you have no need for\n
+< any of my BIKES.
+> RYDEL: Ah, é?\p
+> Então acho que não precisa de nenhuma\n
+> das minhas BICICLETAS.
+
+@ MauvilleCity_BikeShop_Text_ExplainBikesChooseWhichOne
+< RYDEL: Hm, hm… … … … …\p
+< You're saying that you came all this\n
+< way from LITTLEROOT?\p
+< My goodness!\n
+< That's ridiculously far!\p
+< If you had one of my BIKES, you could\n
+< go anywhere easily while feeling the\l
+< gentle caress of the wind!\p
+< I'll tell you what!\n
+< I'll give you a BIKE!\p
+< Oh, wait a second!\p
+< I forgot to tell you that there are\n
+< two kinds of BIKES!\p
+< They are the MACH BIKE and\n
+< the ACRO BIKE!\p
+< The MACH BIKE is for cyclists who want\n
+< to feel the wind with their bodies!\p
+< And an ACRO BIKE is for those who\n
+< prefer technical rides!\p
+< I'm a real sweetheart, so you can\n
+< have whichever one you like!\p
+< Which one will you choose?
+> RYDEL: Hum, hum… … … … …\p
+> Você veio até aqui desde LITTLEROOT?\p
+> Minha nossa! É longe demais!\p
+> Com uma das minhas BICICLETAS, você\n
+> iria a qualquer lugar sem esforço,\l
+> sentindo o carinho da brisa!\p
+> Já sei! Vou te dar uma BICICLETA!\p
+> Ah, espere um pouco!\p
+> Esqueci de dizer que há dois tipos de\n
+> BICICLETA!\p
+> A BIKE MACH e a BIKE ACRO!\p
+> A BIKE MACH é pra quem quer sentir o\n
+> vento no corpo todo!\p
+> Já a BIKE ACRO é pra quem prefere fazer\n
+> manobras!\p
+> Sou um amor de pessoa, então pode levar\n
+> a que quiser!\p
+> Qual você escolhe?
+
+@ MauvilleCity_BikeShop_Text_ChoseMachBike
+< {PLAYER} chose the MACH BIKE.
+> {PLAYER} escolheu a BIKE MACH.
+
+@ MauvilleCity_BikeShop_Text_ChoseAcroBike
+< {PLAYER} chose the ACRO BIKE.
+> {PLAYER} escolheu a BIKE ACRO.
+
+@ MauvilleCity_BikeShop_Text_ComeBackToSwitchBikes
+< RYDEL: If you get the urge to switch\n
+< BIKES, just come see me!
+> RYDEL: Se der vontade de trocar de\n
+> BICICLETA, venha falar comigo!
+
+@ MauvilleCity_BikeShop_Text_WantToSwitchBikes
+< RYDEL: Oh? Were you thinking about\n
+< switching BIKES?
+> RYDEL: Ah, está pensando em trocar de\n
+> BICICLETA?
+
+@ MauvilleCity_BikeShop_Text_IllSwitchBikes
+< RYDEL: Okay, no problem!\n
+< I'll switch BIKES for you!
+> RYDEL: Claro, sem problema! Vou trocar\n
+> sua BICICLETA!
+
+@ MauvilleCity_BikeShop_Text_ExchangedMachForAcro
+< {PLAYER} got the MACH BIKE exchanged\n
+< for an ACRO BIKE.
+> {PLAYER} trocou a BIKE MACH por uma\n
+> BIKE ACRO.
+
+@ MauvilleCity_BikeShop_Text_ExchangedAcroForMach
+< {PLAYER} got the ACRO BIKE exchanged\n
+< for a MACH BIKE.
+> {PLAYER} trocou a BIKE ACRO por uma\n
+> BIKE MACH.
+
+@ MauvilleCity_BikeShop_Text_HappyYouLikeIt
+< RYDEL: Good, good!\n
+< I'm happy that you like it!
+> RYDEL: Ótimo, ótimo! Que bom que você\n
+> gostou!
+
+@ MauvilleCity_BikeShop_Text_OhYourBikeIsInPC
+< Oh? What happened to that BIKE\n
+< I gave you?\p
+< Oh, I get it, you stored it using your PC.\p
+< Well, take it out of PC storage,\n
+< and I'll be happy to exchange it!\p
+< May the wind always be at your back\n
+< on your adventure!
+> Ué, cadê a BICICLETA que eu te dei?\p
+> Ah, entendi. Você guardou no PC.\p
+> É só retirar do PC e terei prazer em\n
+> fazer a troca!\p
+> Que o vento sopre sempre a seu favor\n
+> nesta aventura!
+
+@ MauvilleCity_BikeShop_Text_HandbooksAreInBack
+< I'm learning about BIKES while\n
+< I work here.\p
+< If you need advice on how to ride your\n
+< BIKE, there're a couple handbooks in\l
+< the back.
+> Estou aprendendo sobre BICICLETAS\n
+> enquanto trabalho aqui.\p
+> Se precisar de dicas pra andar de\n
+> BICICLETA, há dois manuais lá no fundo.
+
+@ MauvilleCity_BikeShop_Text_MachHandbookWhichPage
+< It's a handbook on the MACH BIKE.\p
+< Which page do you want to read?
+> É o manual da BIKE MACH.\p
+> Que página quer ler?
+
+@ MauvilleCity_BikeShop_Text_HowToRideMachBike
+< A BIKE moves in the direction that\n
+< the + Control Pad is pressed.\p
+< It will speed up once it gets rolling.\p
+< To stop, release the + Control Pad.\n
+< The BIKE will slow to a stop.\p
+< Want to read a different page?
+> A BICICLETA segue a direção que você\n
+> aperta no Direcional +.\p
+> Ela ganha velocidade assim que começa a\n
+> andar.\p
+> Para parar, solte o Direcional +. A\n
+> BICICLETA vai desacelerar até parar.\p
+> Quer ler outra página?
+
+@ MauvilleCity_BikeShop_Text_HowToTurnMachBike
+< A MACH BIKE is speedy, but it can't\n
+< stop very quickly.\p
+< It gets a little tricky to get around\n
+< a corner.\p
+< Release the + Control Pad a little\n
+< before the corner and slow down.\p
+< Want to read a different page?
+> A BIKE MACH é veloz, mas demora para\n
+> parar.\p
+> Por isso, fazer curvas exige um pouco\n
+> de jeito.\p
+> Solte o Direcional + um pouco antes da\n
+> curva para reduzir a velocidade.\p
+> Quer ler outra página?
+
+@ MauvilleCity_BikeShop_Text_SandySlopes
+< There are small sandy slopes\n
+< throughout the HOENN region.\p
+< The loose, crumbly sand makes it\n
+< impossible to climb normally.\p
+< But if you have a MACH BIKE, you can\n
+< zip up a sandy slope.\p
+< Want to read a different page?
+> Há pequenas ladeiras de areia por toda\n
+> a região de HOENN.\p
+> A areia solta cede sob os pés e impede a\n
+> subida normal.\p
+> Mas, com a BIKE MACH, você sobe a\n
+> ladeira num instante.\p
+> Quer ler outra página?
+
+@ MauvilleCity_BikeShop_Text_AcroHandbookWhichPage
+< It's a handbook on the ACRO BIKE.\p
+< Which page do you want to read?
+> É o manual da BIKE ACRO.\p
+> Que página quer ler?
+
+@ MauvilleCity_BikeShop_Text_Wheelies
+< Press the B Button while riding,\n
+< and the front wheel lifts up.\p
+< You can zip around with the front\n
+< wheel up using the + Control Pad.\p
+< This technique is called a wheelie.\p
+< Want to read a different page?
+> Aperte o Botão B enquanto pedala para\n
+> levantar a roda da frente.\p
+> Use o Direcional + para andar com a roda\n
+> da frente no ar.\p
+> Essa manobra se chama empinar.\p
+> Quer ler outra página?
+
+@ MauvilleCity_BikeShop_Text_BunnyHops
+< Keeping the B Button pressed,\n
+< your BIKE can hop on the spot.\p
+< This technique is called a bunny hop.\p
+< You can ride while hopping, too.\p
+< Want to read a different page?
+> Segure o Botão B para fazer a\n
+> BICICLETA saltar sem sair do lugar.\p
+> É o chamado salto de coelho.\p
+> Também dá para andar aos pulos.\p
+> Quer ler outra página?
+
+@ MauvilleCity_BikeShop_Text_Jumps
+< Press the B Button and the + Control\n
+< Pad at the same time to jump.\p
+< Press the + Control Pad to the side\n
+< to jump sideways.\p
+< Press it backwards to make the BIKE\n
+< change directions while jumping.\p
+< Want to read a different page?
+> Aperte o Botão B e o Direcional + ao\n
+> mesmo tempo para saltar.\p
+> Aperte o Direcional + para o lado para\n
+> dar um salto lateral.\p
+> Aperte para trás para mudar a direção\n
+> da BICICLETA no ar.\p
+> Quer ler outra página?
+
+@ MauvilleCity_GameCorner_Text_ThisIsMauvilleGameCorner
+< This is MAUVILLE GAME CORNER.
+> Este é o SALÃO DE JOGOS DE MAUVILLE.
+
+@ MauvilleCity_GameCorner_Text_NeedCoinCaseForCoins
+< Okay, you wanted some COINS for\n
+< the games?\p
+< But you don't have a COIN CASE for\n
+< stowing the COINS.
+> Ah, você queria MOEDAS para jogar?\p
+> Mas você não tem um PORTA-MOEDAS para\n
+> guardá-las.
+
+@ MauvilleCity_GameCorner_Text_WereYouLookingForCoins
+< Were you looking for COINS?\p
+< It's ¥1000 for 50 COINS.\n
+< Would you like some?
+> Está procurando MOEDAS?\p
+> São ¥1.000 por 50 MOEDAS. Quer comprar?
+
+@ MauvilleCity_GameCorner_Text_ThankYouHereAreYourCoins
+< Thank you very much!\n
+< Here are your COINS!
+> Muito obrigado! Aqui estão suas MOEDAS!
+
+@ MauvilleCity_GameCorner_Text_DontHaveEnoughMoney
+< Um… You don't appear to have\n
+< enough money…
+> Hum… Parece que você não tem dinheiro\n
+> suficiente…
+
+@ MauvilleCity_GameCorner_Text_CoinCaseIsFull
+< Oh?\n
+< Your COIN CASE is full.
+> Oh! Seu PORTA-MOEDAS está cheio.
+
+@ MauvilleCity_GameCorner_Text_DontNeedCoinsThen
+< Oh… You don't need COINS, then?\n
+< Good luck on your adventure!
+> Ah… Então não precisa de MOEDAS? Boa\n
+> sorte na sua aventura!
+
+@ MauvilleCity_GameCorner_Text_ExchangeCoinsForPrizes
+< Welcome.\p
+< You can exchange your COINS for\n
+< prizes here.
+> Boas-vindas!\p
+> Aqui você pode trocar MOEDAS por\n
+> prêmios.
+
+@ MauvilleCity_GameCorner_Text_WhichPrize
+< Which prize would you like?
+> Qual prêmio deseja?
+
+@ MauvilleCity_GameCorner_Text_SoYourChoiceIsTheTMX
+< So your choice is\n
+< the {STR_VAR_1} {STR_VAR_2}?
+> Então você escolheu a\n
+> {STR_VAR_1} {STR_VAR_2}?
+
+@ MauvilleCity_GameCorner_Text_SendToYourHomePC
+< Thank you!\n
+< We'll send it to your PC at home.
+> Agradecemos! Vamos enviar o prêmio\n
+> para o PC da sua casa.
+
+@ MauvilleCity_GameCorner_Text_NotEnoughCoins
+< You don't have enough COINS.
+> Você não tem MOEDAS suficientes.
+
+@ MauvilleCity_GameCorner_Text_NoRoomForPlacingDecor
+< There isn't any room available for\n
+< placing {STR_VAR_1}.
+> Não há espaço para guardar\n
+> {STR_VAR_1}.
+
+@ MauvilleCity_GameCorner_Text_OhIsThatSo
+< Oh, is that so? \n
+< You need to save some COINS before\l
+< coming back here.
+> Ah, é? Junte mais MOEDAS antes de\n
+> voltar aqui.
+
+@ MauvilleCity_GameCorner_Text_SoYourChoiceIsX
+< So your choice is {STR_VAR_1}?
+> Então você escolheu\n
+> {STR_VAR_1}?
+
+@ MauvilleCity_GameCorner_Text_HereYouGo
+< Here you go!
+> Aqui está!
+
+@ MauvilleCity_GameCorner_Text_CantCarryAnyMore
+< Oh, you can't carry any more than that.
+> Ah, você não pode carregar mais que\n
+> isso.
+
+@ MauvilleCity_GameCorner_Text_GotTwoOfSameDollWantOne
+< I made a mistake and got two of\n
+< the same DOLLS.\p
+< Would you like one of them?
+> Me enganei e peguei dois BONECOS\n
+> iguais.\p
+> Quer um deles?
+
+@ MauvilleCity_GameCorner_Text_HereYouGo2
+< Here you go!
+> Aqui está!
+
+@ MauvilleCity_GameCorner_Text_YouWantItButNotNow
+< Huh?\n
+< You want it, but not right now?
+> Ué? Você quer, mas agora não?
+
+@ MauvilleCity_GameCorner_Text_DontBeNegative
+< Oh, don't be so negative!\n
+< You can have this!
+> Ah, nada de pessimismo! Pode ficar com\n
+> isto!
+
+@ MauvilleCity_GameCorner_Text_CantWinJackpot
+< There's a prize I want, but I can't win\n
+< the jackpot.
+> Tem um prêmio que eu quero, mas não\n
+> consigo tirar a sorte grande.
+
+@ MauvilleCity_GameCorner_Text_NeedCoinCaseGoNextDoor
+< Hey, kid, if you want to play here,\n
+< you need a COIN CASE.\p
+< I think the young lady next door\n
+< had one. Go see her!
+> Ei, pra jogar aqui você precisa de um\n
+> PORTA-MOEDAS.\p
+> Acho que a moça aqui do lado tinha um.\n
+> Vá falar com ela!
+
+@ MauvilleCity_GameCorner_Text_LuckOnlyLastSoLongTakeCoins
+< My luck can only last so long.\n
+< This is too much for me.\l
+< Here, take some COINS!
+> Essa sorte toda não vai durar pra\n
+> sempre. Já ganhei demais. Tome umas\l
+> MOEDAS!
+
+@ MauvilleCity_GameCorner_Text_MauvilleSomethingForEveryone
+< MAUVILLE has something for\n
+< everyone.\p
+< For me, it's the GAME CORNER.
+> MAUVILLE tem algo pra cada um.\p
+> Pra mim, é o SALÃO DE JOGOS.
+
+@ MauvilleCity_GameCorner_Text_RouletteTablesDifferentRates
+< The ROULETTE tables have different\n
+< rates.\p
+< Check your COINS if you're going to\n
+< pick a table.
+> As mesas de ROLETA têm apostas\n
+> diferentes.\p
+> Confira quantas MOEDAS tem antes de\n
+> escolher uma mesa.
+
+@ MauvilleCity_GameCorner_Text_EasyToLoseTrackOfTime
+< It's easy to lose track of time in here. \n
+< I should get back to work.
+> É fácil perder a noção do tempo aqui.\n
+> Melhor eu voltar ao trabalho.
+
+@ MauvilleCity_GameCorner_Text_CoinsAreNeededToPlay
+< COINS are needed to play here\n
+< in the GAME CORNER.
+> Para jogar aqui no SALÃO DE JOGOS, você\n
+> precisa de MOEDAS.
+
+@ MauvilleCity_GameCorner_Text_RouletteOnlyLuck
+< This ROULETTE thing…\n
+< It's rather demanding.\p
+< Win or lose, it's only by luck.
+> Essa tal de ROLETA… Dá trabalho.\p
+> Ganhar ou perder é pura sorte.
+
+@ MauvilleCity_GameCorner_Text_UpTo3CoinsCanBeUsed
+< Up to three COINS can be used to play\n
+< the SLOTS.
+> Dá para apostar até três MOEDAS no\n
+> CAÇA-NÍQUEIS.
+
+@ MauvilleCity_GameCorner_Text_DifficultToStopOn7
+< It's very difficult to make it stop\n
+< right on “7.”\p
+< If it stops on “7” during the REEL TIME\n
+< bonus game, you'll receive extra COINS.
+> É muito difícil fazer o rolo parar bem no\n
+> “7”.\p
+> Se parar no “7” durante a rodada bônus\n
+> HORA DOS ROLOS, você ganha MOEDAS\l
+> extras.
+
+@ MauvilleCity_GameCorner_Text_HeresSomeSlotsInfo
+< Here's some information for you\n
+< about the SLOTS.\p
+< The more lightning bolts you stock,\n
+< the more REEL TIME chances you get.\p
+< In a game with the maximum five\n
+< REEL TIME chances…\p
+< It is possible to receive four regular\n
+< bonuses, then a big bonus.\p
+< That would total 660 COINS, but it's\n
+< very difficult to get.
+> Uma dica sobre o CAÇA-NÍQUEIS.\p
+> Quanto mais raios acumular, mais\n
+> chances terá na HORA DOS ROLOS.\p
+> Com o máximo de cinco chances na HORA\n
+> DOS ROLOS…\p
+> Dá para ganhar quatro bônus comuns e\n
+> depois um bônus grande.\p
+> São 660 MOEDAS no total, mas é muito\n
+> difícil conseguir.
+
+@ MauvilleCity_GameCorner_Text_CantPlayWithNoCoinCase
+< You can't play if you don't have\n
+< a COIN CASE.
+> Sem um PORTA-MOEDAS, não dá pra jogar.
+
+@ MauvilleCity_Gym_Text_GymGuideAdvice
+< Hey, how's it going, CHAMPION-\n
+< bound {PLAYER}?\p
+< WATTSON, the LEADER of MAUVILLE\n
+< GYM, uses ELECTRIC-type POKéMON.\p
+< If you challenge him with WATER-type\n
+< POKéMON, he'll zap them! Bzzt!\p
+< And, he's put in switch-controlled\n
+< doors all over his GYM! Eccentric!\p
+< Hey, go for it!
+> E aí, {PLAYER}? A caminho do título de\n
+> CAMPEÃO?\p
+> WATTSON, o LÍDER DO GINÁSIO de\n
+> MAUVILLE, usa POKéMON do tipo\l
+> ELÉTRICO.\p
+> Se desafiar o WATTSON com POKéMON do\n
+> tipo ÁGUA, vai levar um choque! Bzzzt!\p
+> E ele encheu o GINÁSIO de portas\n
+> controladas por interruptores! Que\l
+> figura!\p
+> Vamos lá! Mande ver!
+
+@ MauvilleCity_Gym_Text_GymGuidePostVictory
+< Whoa, you're electrifying!\n
+< You've powered the door open!
+> Uau, que energia! Sua força até abriu a\n
+> porta!
+
+@ MauvilleCity_Gym_Text_KirkIntro
+< My electric soul, it'll shatter your\n
+< dreams whole, whoa-yeahah!
+> Minha alma é elétrica, seus sonhos vão\n
+> virar pó! Ô, iê!
+
+@ MauvilleCity_Gym_Text_KirkDefeat
+< That was plugged in, amped up,\n
+< over-driven electric, man!
+> Que som, cara! Na tomada, amplificado,\n
+> com distorção e tudo!
+
+@ MauvilleCity_Gym_Text_KirkPostBattle
+< POKéMON and rock, it's all about heart,\n
+< whoa-yeah!
+> POKéMON e rock têm que vir do coração!\n
+> Ô, iê!
+
+@ MauvilleCity_Gym_Text_ShawnIntro
+< I trained under WATTSON!\n
+< There ain't no way I'll lose easily!
+> Treinei com o WATTSON! Não vou perder\n
+> assim tão fácil!
+
+@ MauvilleCity_Gym_Text_ShawnDefeat
+< Unplugged and turned off…
+> Fora da tomada… Sem energia…
+
+@ MauvilleCity_Gym_Text_ShawnPostBattle
+< WATTSON, our GYM LEADER, has been\n
+< around for a long, long time.\p
+< He was battling even before your\n
+< daddy was born, that tough coot.
+> WATTSON, nosso LÍDER DE GINÁSIO, é das\n
+> antigas.\p
+> Esse velho durão já batalhava antes\n
+> mesmo de seu pai nascer.
+
+@ MauvilleCity_Gym_Text_BenIntro
+< This GYM's got puzzles!\n
+< Isn't it fun?
+> Este GINÁSIO tem enigmas! Não é\n
+> divertido?
+
+@ MauvilleCity_Gym_Text_BenDefeat
+< It's no fun to lose…
+> Perder não tem graça…
+
+@ MauvilleCity_Gym_Text_BenPostBattle
+< WATTSON says he likes setting up\n
+< little traps with switches.
+> WATTSON diz que adora armar pequenas\n
+> ciladas com interruptores.
+
+@ MauvilleCity_Gym_Text_VivianIntro
+< With my charm and my POKéMON's moves,\n
+< you'll be shocked!
+> Com meu charme e os golpes dos meus\n
+> POKéMON, você vai levar um choque!
+
+@ MauvilleCity_Gym_Text_VivianDefeat
+< I'm shocked by your power!
+> Sua força me deixou em choque!
+
+@ MauvilleCity_Gym_Text_VivianPostBattle
+< I've heard that MAUVILLE was founded\n
+< by WATTSON.\p
+< He was a TRAINER long before we\n
+< became TRAINERS.\l
+< He must know all sorts of things!
+> Ouvi dizer que foi o WATTSON quem\n
+> fundou MAUVILLE.\p
+> Ele já era TREINADOR muito antes de\n
+> nós. Deve saber um monte de coisas!
+
+@ MauvilleCity_Gym_Text_AngeloIntro
+< I love shiny things!
+> Adoro coisas brilhantes!
+
+@ MauvilleCity_Gym_Text_AngeloDefeat
+< Oh…\n
+< My eyes are frazzled…
+> Ah… Meus olhos estão ardendo…
+
+@ MauvilleCity_Gym_Text_AngeloPostBattle
+< MAUVILLE GYM's WATTSON has a shiny\n
+< forehead. It makes me happy!
+> A testa do WATTSON, do GINÁSIO de\n
+> MAUVILLE, brilha tanto! Isso me deixa\l
+> feliz!
+
+@ MauvilleCity_Gym_Text_WattsonIntro
+< I've given up on my plans to convert\n
+< the city, I have.\p
+< And so, I put my time into making\n
+< door traps in my GYM.\p
+< Oh? Now, what are you doing here?\p
+< What's that? You say you've gotten\n
+< past all my rigged doors?\p
+< Wahahahah!\n
+< Now, that is amusing!\p
+< Then, I, WATTSON, the LEADER of\n
+< MAUVILLE GYM, shall electrify you!
+> Desisti dos meus planos de reformar a\n
+> cidade, pois é.\p
+> Agora passo o tempo preparando\n
+> armadilhas nas portas do meu GINÁSIO.\p
+> Ué? O que você faz aqui?\p
+> Como? Quer dizer que passou por todas\n
+> as minhas portas com armadilhas?\p
+> Uahahaha! Essa é boa!\p
+> Então eu, WATTSON, LÍDER DO GINÁSIO de\n
+> MAUVILLE, vou te dar um choque!
+
+@ MauvilleCity_Gym_Text_WattsonDefeat
+< Wahahahah!\n
+< Fine, I lost!\p
+< You ended up giving me a thrill!\n
+< Take this BADGE!
+> Uahahaha! Está bem, eu perdi!\p
+> Você me deu uma descarga de emoção!\n
+> Tome esta INSÍGNIA!
+
+@ MauvilleCity_Gym_Text_ReceivedDynamoBadge
+< {PLAYER} received the DYNAMO BADGE\n
+< from WATTSON.
+> {PLAYER} recebeu a INSÍGNIA DÍNAMO de\n
+> WATTSON.
+
+@ MauvilleCity_Gym_Text_ExplainDynamoBadgeTakeThis
+< With the DYNAMO BADGE, POKéMON can\n
+< use ROCK SMASH out of battle.\p
+< And, it will make your POKéMON a little\n
+< bit faster, too.\p
+< Hmm…\n
+< You should take this, too!
+> Com a INSÍGNIA DÍNAMO, seus POKéMON\n
+> podem usar ESMAGA-PEDRA fora das\l
+> batalhas.\p
+> Ela também deixa seus POKéMON um pouco\n
+> mais rápidos.\p
+> Hum… Leve isto também!
+
+@ MauvilleCity_Gym_Text_ExplainShockWave
+< That TM34 there contains SHOCK WAVE.\p
+< It's a trustworthy move that never\n
+< misses! You can count on it!\p
+< … … … … … …
+> Essa MT34 contém ONDA CHOQUE.\p
+> É um golpe de confiança que nunca erra!\n
+> Pode contar com ele!\p
+> … … … … … …
+
+@ MauvilleCity_Gym_Text_RegisteredWattson
+< Registered GYM LEADER WATTSON\n
+< in the POKéNAV.
+> O LÍDER DE GINÁSIO WATTSON foi\n
+> registrado no POKéNAV.
+
+@ MauvilleCity_Gym_Text_WattsonPostBattle
+< I swell with optimism, seeing a promising\n
+< young TRAINER like you!
+> Ver um talento jovem e promissor como\n
+> você me enche de otimismo!
+
+@ MauvilleCity_Gym_Text_WattsonGoForthAndEndeavor
+< Wahahahah!\n
+< Go forth and endeavor, youngster!
+> Uahahaha! Vá em frente e dê o melhor de\n
+> si!
+
+@ MauvilleCity_Gym_Text_GymStatue
+< MAUVILLE CITY POKéMON GYM
+> GINÁSIO POKéMON DA CIDADE MAUVILLE
+
+@ MauvilleCity_Gym_Text_GymStatueCertified
+< MAUVILLE CITY POKéMON GYM\p
+< WATTSON'S CERTIFIED TRAINERS:\n
+< {PLAYER}
+> GINÁSIO POKéMON DA CIDADE MAUVILLE\p
+> TREINADORES APROVADOS POR WATTSON:\n
+> {PLAYER}
+
+@ MauvilleCity_Gym_Text_WattsonPreRematch
+< WATTSON: Ah-ha! Here at last!\n
+< I know what you want.\l
+< You want to battle my POKéMON!\p
+< Wahahahaha!\p
+< I'll make sparks fly from you!\n
+< Don't say I didn't warn you!
+> WATTSON: Ahá! Chegou enfim! Já sei o que\n
+> você quer. Quer enfrentar meus\l
+> POKéMON!\p
+> Uahahaha!\p
+> Vou fazer você soltar faíscas! Não diga\n
+> que não avisei!
+
+@ MauvilleCity_Gym_Text_WattsonRematchDefeat
+< Oof…\n
+< Our batteries ran dry…
+> Ufa… Nossas baterias acabaram…
+
+@ MauvilleCity_Gym_Text_WattsonPostRematch
+< WATTSON: We'll have to recharge our\n
+< batteries again.\p
+< When we're fully charged up, we'll\n
+< gladly accept your challenge.\p
+< So, come back again sometime,\n
+< won't you?
+> WATTSON: Vamos ter que recarregar as\n
+> baterias.\p
+> Quando a carga estiver completa, será\n
+> um prazer aceitar seu desafio.\p
+> Então volte qualquer dia, combinado?
+
+@ MauvilleCity_Gym_Text_WattsonRematchNeedTwoMons
+< WATTSON: Ah-ha! Here at last!\n
+< I know what you want.\l
+< You want to battle my POKéMON!\p
+< Wahahahaha!\p
+< Oops! Wait!\n
+< You've only one POKéMON with you!\p
+< Come see me with two or more\n
+< POKéMON, all right?
+> WATTSON: Ahá! Chegou enfim! Já sei o que\n
+> você quer. Quer enfrentar meus\l
+> POKéMON!\p
+> Uahahaha!\p
+> Opa! Espere! Você só tem um POKéMON!\p
+> Volte com dois ou mais POKéMON,\n
+> combinado?
+
+@ MauvilleCity_House1_Text_ImRockSmashDudeTakeThis
+< Woohoo!\p
+< I hear people call me the ROCK SMASH\n
+< GUY, but I find that sort of degrading.\p
+< I think I deserve a bit more respect,\n
+< like maybe the ROCK SMASH DUDE.\p
+< Woohoo!\p
+< Anyways, your POKéMON look pretty\n
+< strong.\p
+< I like that!\n
+< Here, take this HIDDEN MACHINE!
+> Uhuu!\p
+> Ouvi dizer que me chamam de CARA DO\n
+> ESMAGA-PEDRA, mas acho meio sem graça.\p
+> Mereço um pouco mais de respeito. Que\n
+> tal o MESTRE DO ESMAGA-PEDRA?\p
+> Uhuu!\p
+> Bom, seus POKéMON parecem bem fortes.\p
+> Gostei! Tome esta MÁQUINA OCULTA!
+
+@ MauvilleCity_House1_Text_ExplainRockSmash
+< That HM contains ROCK SMASH.\p
+< If you come across large boulders\n
+< that block your path…\p
+< Well, use that HM move and smash\n
+< them right out of your way!\p
+< Yes, sir! Smash rocks aside, I say!\n
+< Woohoo!
+> Essa MO contém ESMAGA-PEDRA.\p
+> Se encontrar rochas grandes\n
+> bloqueando o caminho…\p
+> Use o golpe dessa MO e quebre tudo pra\n
+> abrir passagem!\p
+> Isso aí! Mande as pedras pelos ares!\n
+> Uhuu!
+
+@ MauvilleCity_House1_Text_MonCanFlyOutOfSmashedRock
+< Oh, yes, if you smash a rock, a POKéMON\n
+< could come flying out of hiding.\p
+< Woohoo!
+> Ah, sim! Quando você quebra uma pedra,\n
+> pode saltar um POKéMON do esconderijo.\p
+> Uhuu!
+
+@ MauvilleCity_House2_Text_BuyHarborMailAtSlateport
+< If I had a BIKE, it'd be easy to cycle to\n
+< SLATEPORT for some shopping.\p
+< I'd be able to buy HARBOR MAIL at the\n
+< POKéMON MART in SLATEPORT…
+> Se eu tivesse uma BICICLETA, seria\n
+> fácil ir pedalando até SLATEPORT fazer\l
+> compras.\p
+> Eu poderia comprar uma CARTA PORTO no\n
+> POKé MART de SLATEPORT…
+
+@ MauvilleCity_House2_Text_TradeHarborMailForCoinCase
+< Oh! You have HARBOR MAIL?\n
+< Will you trade it for a COIN CASE?
+> Ah! Você tem uma CARTA PORTO? Quer\n
+> trocar por um PORTA-MOEDAS?
+
+@ MauvilleCity_House2_Text_IllTradeYouCoinCase
+< Oh, I'm so happy!\n
+< Okay, I'll trade you a COIN CASE!
+> Ah, que felicidade! Aqui está o\n
+> PORTA-MOEDAS em troca!
+
+@ MauvilleCity_House2_Text_UseCoinCaseAtGameCorner
+< That COIN CASE can be used\n
+< at the GAME CORNER.
+> Dá pra usar esse PORTA-MOEDAS no SALÃO\n
+> DE JOGOS.
+
+@ MauvilleCity_House2_Text_ThatsDisappointing
+< Oh, that's disappointing.\p
+< A COIN CASE is needed for the\n
+< GAME CORNER.
+> Ah, que pena.\p
+> É preciso ter um PORTA-MOEDAS pra\n
+> jogar no SALÃO DE JOGOS.
+
+@ MauvilleCity_Mart_Text_ItemsToTemporarilyElevateStats
+< There are items that temporarily\n
+< elevate the stats of POKéMON.\p
+< The ones I know you use in battle\n
+< are X ATTACK and X DEFEND…\p
+< I do believe that there are others\n
+< like them.
+> Há itens que aumentam os atributos dos\n
+> POKéMON por algum tempo.\p
+> Sei de dois que se usam em batalha, o\n
+> ATAQUE X e a DEFESA X…\p
+> Acho que há outros parecidos.
+
+@ MauvilleCity_Mart_Text_DecisionsDetermineBattle
+< Use a certain move, or use an item\n
+< instead…\p
+< The TRAINER's decisions determine how\n
+< battles turn out, I think.
+> Usar um golpe ou um item…\p
+> Acho que as decisões do TREINADOR\n
+> definem o rumo das batalhas.
+
+@ MauvilleCity_PokemonCenter_1F_Text_ManOverThereSaysWeirdThings
+< That man over there, he says weird\n
+< things!\p
+< He's funny in a weird way.\n
+< I doubt I'll forget about him!
+> Aquele homem ali fala cada coisa\n
+> estranha!\p
+> Ele é engraçado de um jeito esquisito.\n
+> Difícil esquecer uma figura dessas!
+
+@ MauvilleCity_PokemonCenter_1F_Text_MyDataUpdatedFromRecordCorner
+< When I accessed the RECORD CORNER,\n
+< the data for what's hot in DEWFORD\l
+< got updated.\p
+< Now that bit of data is the same\n
+< as my friend's!
+> Quando entrei no CANTO DOS RECORDES,\n
+> os dados sobre a moda em DEWFORD foram\l
+> atualizados.\p
+> Agora a moda é a mesma no meu jogo e no\n
+> do meu amigo!
+
+@ MauvilleCity_PokemonCenter_1F_Text_RecordCornerSoundsFun
+< A RECORD CORNER opened upstairs in\n
+< the POKéMON CENTER.\p
+< I don't know what it's about, but it\n
+< sounds fun. I'll go check it out!
+> Abriu um CANTO DOS RECORDES no andar\n
+> de cima do CENTRO POKéMON.\p
+> Não sei o que é, mas parece divertido.\n
+> Vou lá conferir!
+
+@ MauvilleCity_PokemonCenter_2F_Text_Youngster
+< Did you know that you can link battle\n
+< at the COLOSSEUM here?\p
+< They put up your record on the wall\n
+< for everyone to see.\p
+< It's embarrassing if you lose more\n
+< often than you win…
+> Sabia que dá pra fazer batalhas por\n
+> conexão aqui no COLISEU?\p
+> Eles põem seu histórico na parede pra\n
+> todo mundo ver.\p
+> Que vergonha quando a gente perde mais\n
+> do que ganha…
+
+@ NewMauville_Entrance_Text_DoorIsLocked
+< The door is locked.
+> A porta está trancada.
+
+@ NewMauville_Entrance_Text_UseBasementKey
+< Use the BASEMENT KEY?
+> Usar a CHAVE PORÃO?
+
+@ NewMauville_Entrance_Text_UsedBasementKey
+< {PLAYER} used the BASEMENT KEY.\p
+< The door opened!
+> {PLAYER} usou a CHAVE PORÃO.\p
+> A porta se abriu!
+
+@ NewMauville_Inside_Text_GeneratorRadiatingHeat
+< The generator is radiating heat that\n
+< can be felt even at a distance.\p
+< It looks like it should be turned off\n
+< as soon as possible.
+> Dá pra sentir de longe o calor que vem\n
+> do gerador.\p
+> É melhor desligá-lo o quanto antes.
+
+@ NewMauville_Inside_Text_GeneratorQuietedDown
+< The generator quieted down.
+> O gerador ficou em silêncio.
+
+@ NewMauville_Inside_Text_SteppedOnSwitchGeneratorStopped
+< {PLAYER} stepped on the switch.\p
+< Click…\p
+< … … … … … … … …\n
+< … … … … … … … …\p
+< The generator appears to have\n
+< stopped…
+> {PLAYER} pisou no interruptor.\p
+> Clique…\p
+> … … … … … … … …\n
+> … … … … … … … …\p
+> O gerador parece ter parado…
