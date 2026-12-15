@@ -12,11 +12,11 @@
 #      has a qol line for each icon (all five kinds), and the move menu against
 #      a TAILLOW (no effect), a LOTAD (not very effective) and Roxanne's
 #      GEODUDE (super effective) shows the icons (frames found from the log).
-# usage: tests/qol/run.sh [BUILD_DIR] [OUT_DIR]   (needs ESMERALDA_ROM)
+# usage: tests/qol-ui/run.sh [BUILD_DIR] [OUT_DIR]   (needs ESMERALDA_ROM)
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 BUILD="$(realpath "${1:-$ROOT/build/dev}")"
-OUT="${2:-$ROOT/build/qol}"
+OUT="${2:-$ROOT/build/qol-ui}"
 rm -rf "$OUT"
 mkdir -p "$OUT"
 failed=0
@@ -26,7 +26,7 @@ check() { # check NAME COMMAND...
 }
 play() { # play NAME SCRIPT [OPTIONS...]: the replay passes
   mkdir -p "$OUT/$1"
-  "$BUILD/esmeralda" --headless --replay "$ROOT/tests/qol/$2.replay" --replay-out "$OUT/$1" "${@:3}" \
+  "$BUILD/esmeralda" --headless --replay "$ROOT/tests/qol-ui/$2.replay" --replay-out "$OUT/$1" "${@:3}" \
     > "$OUT/$1/stdout.log" 2> "$OUT/$1/stderr.log"
 }
 same() { cmp -s "$1" "$2"; }
@@ -159,5 +159,5 @@ EOF_PY
 check "5 OFF at the same frames: ON changes only the move names' windows" only_icons
 check "5 OFF logs no icon" test "$(qol_lines route-off-pass2 effectiveness)" = 0
 
-if ((failed)); then echo "== qol: FAILED (logs in $OUT)"; exit 1; fi
-echo "== qol: all passed"
+if ((failed)); then echo "== qol-ui: FAILED (logs in $OUT)"; exit 1; fi
+echo "== qol-ui: all passed"

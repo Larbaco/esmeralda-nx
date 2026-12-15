@@ -1,7 +1,7 @@
 # L and R in the bag (QOL "L/R BAG POCKET"), from the truck's empty bag. ON:
 # R and L turn the pocket like RIGHT and LEFT. OFF: they do nothing, as in
 # the original game. Then BUTTON MODE L=A: R still turns, L is A (A on the
-# empty pocket's CLOSE BAG closes it). Run: tests/qol/run.sh
+# empty pocket's CLOSE BAG closes it). Run: tests/qol-ui/run.sh
 goto start
 
 label open-bag

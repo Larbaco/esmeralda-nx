@@ -14,8 +14,8 @@
 #   settings
 #           tests/settings/run.sh: the OPTION menu's port page and the
 #           settings file
-#   qol     tests/qol/run.sh: the QOL page's toggles ON (the bag's L/R
-#           pockets, the move effectiveness icons) and OFF
+#   qol-ui  tests/qol-ui/run.sh: the QOL page's UI toggles ON (the bag's
+#           L/R pockets, the move effectiveness icons) and OFF
 # usage: tools/perf-gates.sh [BUILD_DIR]     (needs ESMERALDA_ROM)
 # Each gate's output is in $WORK/<gate>.log.
 set -uo pipefail
@@ -60,9 +60,9 @@ saves() {
 }
 
 settings() { "$ROOT/tests/settings/run.sh" "$BUILD" "$WORK/settings"; }
-qol() { "$ROOT/tests/qol/run.sh" "$BUILD" "$WORK/qol"; }
+qol-ui() { "$ROOT/tests/qol-ui/run.sh" "$BUILD" "$WORK/qol-ui"; }
 
-gates=(ppu menus check-route check-menus saves settings qol)
+gates=(ppu menus check-route check-menus saves settings qol-ui)
 for gate in "${gates[@]}"; do
   ( $gate > "$WORK/$gate.log" 2>&1; echo $? > "$WORK/$gate.status" ) &
 done

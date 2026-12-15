@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# QoL wave 1, the UI part (docs/NEXT.md): runs tests/qol/run.sh and keeps its
+# QoL wave 1, the UI part (docs/NEXT.md): runs tests/qol-ui/run.sh and keeps its
 # pictures and the boot.log lines that show each toggle's decisions in
 # docs/evidence/qol-w1/:
 #   qol-page*.png        the QOL page OFF, ON, and ON in Portuguese
@@ -19,7 +19,7 @@ WORK="$(mktemp -d)"
 CHECKS="$(mktemp)"
 trap 'rm -rf "$WORK" "$CHECKS"' EXIT
 
-"$ROOT/tests/qol/run.sh" "$BUILD" "$WORK" > "$CHECKS"
+"$ROOT/tests/qol-ui/run.sh" "$BUILD" "$WORK" > "$CHECKS"
 rm -rf "$OUT"
 mkdir -p "$OUT"
 cp "$WORK/option/qol-page.png" "$OUT/qol-page.png"

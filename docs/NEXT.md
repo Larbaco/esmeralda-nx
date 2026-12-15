@@ -322,7 +322,7 @@ colors 7-10 of the move windows' palette, black and unused there.
   types=ROCK,GROUND -> super at frame N`, each L/R turn `qol: bag pocket R
   from pocket 0 at frame N`, and each toggle `scene: qol_move_effectiveness=on`.
 
-`tests/qol/run.sh` (a gate of `tools/perf-gates.sh`): the QOL page and its
+`tests/qol-ui/run.sh` (a gate of `tools/perf-gates.sh`): the QOL page and its
 file lines; the bag ON, OFF, with L=A and with X bound to R; the first-gym
 route with EFFECTIVENESS ON in English wide, English GBA and Portuguese,
 whose run log stays the G1 evidence's, with every kind of icon logged and

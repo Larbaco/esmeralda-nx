@@ -1,6 +1,6 @@
 # L/R BAG POCKET follows the button remapping: run with bind_x=r and
 # bind_r=x, so the physical X is R and turns the pocket, and the physical R
-# (now X) does not. Run: tests/qol/run.sh
+# (now X) does not. Run: tests/qol-ui/run.sh
 press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
 press START until task:main_menu.c:Task_HandleMainMenuInput max 600
 press A until task:main_menu.c:Task_NewGameBirchSpeech_WaitToShowBirch max 600
