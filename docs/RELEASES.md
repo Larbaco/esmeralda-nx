@@ -68,3 +68,14 @@ the tag at the chosen commit.
 
 Locally, after `NX_APP_VERSION=0.1.0-preview.1 tools/build-nx.sh`:
 `python3 -I tools/dist/release.py pack v0.1.0-preview.1 dist`.
+
+## The D5 dry run (2026-12-15)
+
+Run 49472167900 (Actions → release, tag `v0.1.0-preview.1`, publish unticked,
+on `9977417`) passed every step and skipped the publishing step. Its three
+files hold only the NRO and README in the SD zip, and the ELF and
+`BUILD_ID.txt` in the ELF zip. The NRO is SHA-1
+`d4034b5dbec206e4661bf638f65cba9835947dfd`, with build ID `04158a56…` (equal
+to the ELF's) and hbmenu version `0.1.0-preview.1`. Its CI leak check found
+0 bytes. Locally, `leak-check.py --rom --fail-on-rom` on the same NRO found
+0 unbudgeted bytes. No tag and no release were created.
