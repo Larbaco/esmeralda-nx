@@ -22,6 +22,67 @@ struct romasset_site {
 extern const struct romasset_site __start_romasset_sites[] __attribute__((weak, visibility("hidden")));
 extern const struct romasset_site __stop_romasset_sites[] __attribute__((weak, visibility("hidden")));
 
+/* tools/dist/romsongs.py: tracks followed by an 8-aligned SongHeader.
+ * Slots are the offsets of the .word operands in the tracks, never opcodes
+ * guessed from the byte stream. Both supported targets are little-endian. */
+struct romsong_site {
+    uint8_t *dst;
+    const void *voice;
+    const uint16_t *slots;
+    uint32_t offset, voice_offset;
+    uint16_t track_size, slot_count, track_count, padding;
+};
+
+_Static_assert(sizeof(struct romsong_site) == 40, "romsongs.py site layout");
+extern const struct romsong_site __start_romsong_sites[] __attribute__((weak, visibility("hidden")));
+extern const struct romsong_site __stop_romsong_sites[] __attribute__((weak, visibility("hidden")));
+
+#define GBA_ROM_BASE 0x08000000u
+
+static uint32_t read_word(const uint8_t *p)
+{
+    uint32_t value;
+    memcpy(&value, p, sizeof(value)); /* a track operand can be unaligned */
+    return value;
+}
+
+static int fill_song(const struct romsong_site *site, const uint8_t *rom, size_t rom_size)
+{
+    size_t size = site->track_size + 8u + 4u * site->track_count;
+    if (site->offset > rom_size || size > rom_size - site->offset)
+        return -1;
+    const uint8_t *src = rom + site->offset;
+    const uint8_t *header = src + site->track_size;
+    if (header[0] != site->track_count || read_word(header + 4) != GBA_ROM_BASE + site->voice_offset)
+        return -1;
+
+    uint8_t *tracks = site->dst;
+    uint32_t base = GBA_ROM_BASE + site->offset;
+    memcpy(tracks, src, site->track_size);
+    for (unsigned i = 0; i < site->slot_count; i++) {
+        unsigned pos = site->slots[i];
+        if (pos + 4 > site->track_size)
+            return -1;
+        uint32_t target = read_word(src + pos) - base;
+        if (target >= site->track_size)
+            return -1;
+        uint32_t relative = target - pos; /* ReadSlotPtr, including backward jumps */
+        memcpy(tracks + pos, &relative, sizeof(relative));
+    }
+
+    uint8_t *dst = tracks + ((site->track_size + 7u) & ~7u);
+    memcpy(dst, header, 4);
+    memcpy(dst + 8, &site->voice, sizeof(site->voice));
+    for (unsigned i = 0; i < site->track_count; i++) {
+        uint32_t target = read_word(header + 8 + 4 * i) - base;
+        if (target >= site->track_size)
+            return -1;
+        uint8_t *part = tracks + target;
+        memcpy(dst + 16 + 8 * i, &part, sizeof(part));
+    }
+    return (int)size;
+}
+
 int rom_assets_fill(const uint8_t *rom, size_t rom_size, size_t *bytes)
 {
     int count = 0;
@@ -34,6 +95,13 @@ int rom_assets_fill(const uint8_t *rom, size_t rom_size, size_t *bytes)
             return -1;
         memcpy((void *)site->dst, rom + site->rom_offset, site->size);
         *bytes += site->size;
+        count++;
+    }
+    for (const struct romsong_site *site = __start_romsong_sites; site < __stop_romsong_sites; site++) {
+        int size = fill_song(site, rom, rom_size);
+        if (size < 0)
+            return -1;
+        *bytes += (size_t)size;
         count++;
     }
     return count;
