@@ -40,7 +40,8 @@ Os atalhos funcionam durante a exploração normal, quando você tem controle
 do personagem. B volta ao campo.
 ZR aumenta a velocidade e ZL diminui, um passo por toque. O jogo sempre
 abre em 1x. O limite é 8x. Acima de 1x, o canto superior esquerdo mostra
-a velocidade. Acima de 2x, o som fica desligado.
+a velocidade. A música e os sons tocam no ritmo normal em qualquer
+velocidade.
 Para sair, salve o jogo e abra START. Mova o cursor para ver QUIT GAME
 (SAIR DO JOGO) depois de EXIT. Da primeira opção, pressione ↑ para ir
 direto até lá. Confirme com YES (SIM). Você perde o progresso desde o

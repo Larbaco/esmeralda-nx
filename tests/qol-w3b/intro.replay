@@ -1,0 +1,13 @@
+# SKIP INTRO (tests/qol-w3b/run.sh), from power-on with no key pressed: with
+# the toggle the title screen comes after the set-up frame; without it after
+# the copyright screen and the whole intro. Then the main menu as usual.
+wait-until cb2=title_screen.c:MainCB2 max 6000
+goto skip if setting:PORT_SETTING_QOL_SKIP_INTRO=PORT_QOL_ON
+expect frame>1000
+goto title
+label skip
+expect frame<60
+label title
+screenshot title
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600

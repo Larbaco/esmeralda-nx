@@ -17,7 +17,7 @@ used by one agent at a time.
 | Track | Order |
 |---|---|
 | **A. Distribution** (critical path) | D0+D1 (binary assets) and D2 (530 songs) were completed on 2026-12-14. D3 (English text and Latin fonts) was completed on 2026-12-15. It removed 1,013,189 ROM-matching bytes, including all 824,417 bytes of text, and the NRO lost 856,064 bytes. D4 (data tables) was completed on 2026-12-15 under the owner's option C, hybrid: the 112,992 bytes the NRO still held equal to the ROM now load from it (4,067 ranges, 171,145 bytes), and the decompiled structs with native pointers stay code. 192 bytes remain, all budgeted GCC literal pools and newlib's month table (`docs/DISTRIBUTION.md`, D4). D5 was completed on 2026-12-15: the history was audited and rewritten (the Gmail address, the Switch user ID, the LAN address and the machine paths are gone; SHAs from before then map through `docs/evidence/d5/commit-map.txt`), the old Actions runs and artifacts were deleted, the repository is public, and `v0.1.0-preview.1` is released: https://github.com/Larbaco/esmeralda-nx/releases/tag/v0.1.0-preview.1 (`docs/DISTRIBUTION.md`, D5). **Next:** releases from `main` as features land (`docs/RELEASES.md`); keep the leak check at 0 unbudgeted bytes at each pret bump. |
-| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15, below; still untested: double, Frontier and Safari battles, move animations with their own background). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (after controls, so fast-forward has sound). 5. QoL W2 (done 2026-12-15, below): reusable TMs, trade evolutions without trading, forget HMs. 6. QoL W3. 7. The map zoom-out, last. |
+| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15, below; still untested: double, Frontier and Safari battles, move animations with their own background). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (done 2026-12-15, "Music at every speed" below). 5. QoL W2 (done 2026-12-15, below): reusable TMs, trade evolutions without trading, forget HMs. 6. QoL W3 (items 9-16 done 2026-12-15, below; items 1-8 on their own branch). 7. The map zoom-out, last. |
 | **C. Translation** | Waves 1 to 3 of `docs/TRANSLATION.md` are done (2026-12-14, branch `w11-ptbr-waves`): 43,300 words, 25% of the text, and patches 0111 to 0118 for natural Portuguese behind `PortLanguageIsPtBr()`. Patches 0150–0153 add the runtime LANGUAGE setting and the catalog overlay. A native speaker's review comes next, then the art with English words (type chips, `Lv`/`HP`), then wave 4 (127,000 words, after the release or when the owner asks). D3 verified all 5,750 catalog pairs against both host builds. |
 | **Owner** | Test on the OLED: profiles, the forwarder, and the `boot.log` `profile:` lines read over FTP. D4 decided 2026-12-15 (option C). D5 keeps the box-art icon. Left from D5: turn on "Keep my email address private" and "Block command line pushes that expose my email" (GitHub → Settings → Emails; the `gh` token lacks the `user` scope), and optionally ask GitHub Support to purge the pre-rewrite commits, which GitHub still serves by SHA. |
 
@@ -28,8 +28,8 @@ Why this order:
   and the D4 budget are in `docs/DISTRIBUTION.md`.
   Controls come before QoL because QoL W1 adds options to the same OPTION page and the bag shortcut
   shares the bag code.
-- **Music after controls:** the sound-off-above-2× rule makes fast-forward
-  usable meanwhile.
+- **Music after controls:** done 2026-12-15; fast-forward keeps its sound
+  at normal tempo ("Music at every speed").
 
 ## Goals
 
@@ -72,8 +72,9 @@ Why this order:
   ZL/ZR/X/Y, and an option resets all of them to the defaults.
 - **Speed range:** steps from 1× to 8× (step size is the "speed step"
   option, 1× by default). Speeds below 1× are left out for now.
-- **Sound above 2×:** off. Later: a fix that keeps the music at its normal
-  speed whatever the game speed is.
+- **Sound at every speed** (2026-12-15, replaces "off above 2×"): the
+  music and the sounds keep their normal tempo and pitch at every speed
+  ("Music at every speed").
 - **QoL in waves** (all toggles, off = the original game):
   - **W1:** instant text (a 4th speed kept in the port's settings file, not
     the save), HP/EXP bar speed, hold A/B to advance text, run indoors,
@@ -254,8 +255,8 @@ three tables, and the place it acts:
 - Each ZR press adds one step and ZL subtracts one. Holding either makes
   a single change. The result is clamped to 1×–8×. Launch always starts
   at 1×. Above 1× SDL draws the multiplier after scaling, outside the GBA
-  frame. Above 2× the mixer keeps running but outputs silence. Normal-speed
-  music during fast-forward remains B4. The host keyboard uses C/V for
+  frame. The sound keeps its normal tempo at every speed ("Music at every
+  speed", 2026-12-15). The host keyboard uses C/V for
   X/Y and Q/O for ZL/ZR.
 - X opens the field's Hoenn region map once the player has the PokéNav
   (`FLAG_SYS_POKENAV_GET`). Y opens the field bag. Both return directly
@@ -278,8 +279,8 @@ three tables, and the place it acts:
   The settings gate checks the English and pt-BR prompts, a replay
   without the map, then a disposable copy of its save with the game's
   PokéNav flag set. No fixture is shipped. It also tests
-  all 91 two-button swaps, reset, held triggers, limits and the mixed PCM
-  at 2×, 3× and 2×.
+  all 91 two-button swaps, reset, held triggers, limits, and the sound
+  at 2×, 3× and 2×, which must be the 1× sound sample for sample.
 
 ## Widescreen fixes (2026-12-15)
 
@@ -434,10 +435,174 @@ passed every check, its evidence unchanged. Under Ryujinx the NRO played
 `tests/qol/repel.replay` to the host's run log, pictures and `qol:` lines,
 and `tests/qol/page.replay` the same up to its host-only LANGUAGE step.
 
+## Music at every speed (B4, 2026-12-15)
+
+The music, the cries and the sound effects keep the GBA's tempo and pitch
+at every speed from 1× to 8×. This replaces "sound off above 2×".
+
+**How.** At speed N the game runs N frames for each one shown. The sound
+engine runs in the first of each N: the V-Count handler's `m4aSoundVSync`,
+the V-Blank handler's `m4aSoundMain` and the frame's mix
+(`PlatformSoundEngineRuns`, the sound clock in `platform/frame.c`; patch
+0180). The engine therefore runs 59.7275 times a second of real time,
+whatever the speed. A sound the game starts in a frame without the engine
+starts at the next engine frame. Two starts on the same player in one
+group of N leave the later one, as on the GBA when both land in one frame.
+A speed change starts a new group at once. It logs
+`audio: tempo locked at speed Nx at frame F` (stderr, `boot.log` on the
+Switch) after the `scene: ZR speed Nx` line. At 1× every frame runs the
+engine, as before.
+
+**Waits.** The game waits on its sounds in two ways, and each follows the
+sound it waits on:
+
+- **Real time:** a cry (`IsCryPlaying`), a sound effect (`IsSEPlaying`,
+  battle animations' `waitsound`) or a fanfare. The fanfare counters
+  (`Task_Fanfare`, `WaitFanfare`) count engine frames, so the music resumes
+  after the fanfare is heard whole. So do the battle animations' and health
+  boxes' caps on a sound effect (90 and 30 frames, then the game stops it),
+  so an effect is not cut at an eighth of its length at 8×. Fast-forward
+  slows to real time during these waits, because on the GBA the game waits
+  for the sound to end. A run above 1× therefore takes more game frames
+  than at 1×, and what depends on the frame count, such as the random
+  numbers, differs. Before, the game ran the same frames at every speed.
+- **Game frames:** a music fade. Frames without the engine still step the
+  players' fades (`m4aSoundFadesOnly`), so a warp that waits for its music
+  to fade out takes as many game frames as at 1×. The fade itself sounds N
+  times shorter.
+
+The alternative, waits in game frames with the music in real time, needs a
+second sound engine: one at the game's pace that answers the game, and one
+in real time that is heard. Fanfares would then be cut short, and the
+engine's state would have to be kept twice. It is left for the owner to
+ask for, if fast-forward through battles should not wait for the sounds.
+
+**No option.** At 1× nothing changes, byte for byte. Above 1× the sound
+plays and the waits above follow it. If the owner wants the old
+fast-forward back (silent, no waits), it would be one row on the QOL page.
+
+**Evidence** (`docs/evidence/music-speed/`, `tools/evidence/music-speed.sh`):
+
+- At 1×, the sound is byte for byte the build before's: the title run
+  (10,972,544-byte WAV) and the whole first-gym route (838,426,324 bytes,
+  191,029 frames), same SHA-256.
+- At 2×, 4× and 8× from frame 700, the recorded sound is the 1× run's,
+  sample for sample, and one GBA frame of sound per engine frame: 1,600
+  frames at 8× (13,500 game frames) give 38.6 s of sound, as at 1×. The
+  settings gate checks the same at 2×, 3× and 2× (check 8).
+- `first-gym.replay` at 8× (ZR seven times before the title) passes: every
+  cry, sound effect, fanfare and fade wait on the way to the Stone Badge
+  resolves. It takes 292,649 game frames and 612.6 s of real time (the
+  sound recorded). At 1× the route is 191,029 frames, 3,198.3 s. The build
+  before at 8× (silent above 2×) took the same 191,029 frames, 399.8 s.
+  Waiting for the sounds makes this route 53% longer at 8×, an effective
+  5.2× instead of 8×. With the battle sound-effect caps still in game
+  frames (the first commit) it took 255,337 frames and 534.5 s (6.0×), but
+  an effect was stopped at 90 game frames, 0.19 s at 8×.
+- Its 30 fanfares (level-up, item, TM, heal, badge) each resumed the music
+  after their length in engine frames (80, 160, 220 or 340; one 160 ended
+  at 159), 8 game frames per engine frame. At 1× the same fanfares took
+  their length, or 161 for the heal fanfare.
+
+**Cost.** At 8× the sound engine and the mix now run in one game frame of
+eight. G2 at 8× in Ryujinx, handheld, on the merged NRO (`g2-8x.txt`, the
+trace differs because the game waits for its sounds): 7.97×, 0.519 ms of
+work per game frame (m4a 0.007 ms, mix 0.029 ms), 4.2 ms of each 16.7 ms
+display frame, 3 underruns over 7 pace resyncs. Interleaved with the NRO
+before (`g2-8x-ab.txt`, the clean runs' medians): 0.538 ms at 7.93× against
+1.101 ms (m4a 0.053 ms, mix 0.306 ms), 8.8 ms of each display frame, at
+7.90×. The NRO before mixed every frame and dropped what the device could
+not take. At 1× G2 passed on the merged NRO (`g2-1x.txt`): 59.727 fps, p99
+16.760 ms, mean work 0.677 ms (m4a 0.050 ms, mix 0.245 ms), 0 underruns,
+the trace the same as the host's. Before the merge three attempts failed
+while other agents' gates loaded the host (54.9 to 58.9 fps,
+`g2-1x-failed-attempts.txt`), and a fourth passed at 59.694 fps. The NRO's
+`boot.log` has the seven `audio: tempo locked` lines (`nx-boot-8x.txt`).
+
+**Gates** (merged with QoL W1, NRO rev 5c49c85ad8): `tools/perf-gates.sh`
+passed all eight groups on both host builds; `tests/translation/run.sh`
+passed on both; `tests/dist/songs.py` verified 530 songs, and `fonts.py`,
+`catalog.py` and `tables.py` passed; `tools/dist/leak-check.py` found 0
+bytes with all five `--fail-on` flags and `--elf`; `tests/route/run-nx.sh`
+matched all 390 log lines and 12 screenshots; `tools/check-saves.sh
+--nro`, 0 failed; `tools/evidence/music-speed.sh` passed, its numbers
+unchanged by the merge.
+
+## QoL W3, items 9-16 (2026-12-15)
+
+Items 9 to 16 of W3: nine more rows of the QOL page and an EVENT TICKETS
+action, after the earlier rows. All nine toggles are OFF by default and
+kept in `settings.txt`, never in the save. Patches 0230-0233;
+`src/port_qol_w3b.c` holds the tickets, the full bag's fallback and the
+party menu's new words, `data/scripts/port_qol_berry.inc` the berry tree's
+short script.
+
+| Item | Page 3 row (Portuguese) | `settings.txt` | ON |
+|---|---|---|---|
+| 9 | PARTY/PC MENUS (MENUS EQUIPE/PC) | `qol_party_pc_shortcuts` | in the field's party menu SELECT starts SWITCH on the Pokemon under the cursor and a second SELECT swaps; NICKNAME after ITEM for a Pokemon the Name Rater would rename (the player's own, not an Egg); MOVE POKéMON first in the PC's menu |
+| 10 | SKIP INTRO (PULAR ABERTURA) | `qol_skip_intro` | the title screen at frame 38 instead of about 3200: the copyright screen's set-up frame, the save loaded, then the intro's end |
+| 10 | QUICK SAVE (SALVAR DIRETO) | `qol_quick_save` | saving over the same file does not ask "There is already a saved file"; a different file still asks |
+| 10 | FAST WARPS (PASSAGEM RÁPIDA) | `qol_fast_warps` | a warp's fade takes 2 steps each way instead of 8, and the old map's music fades in 16 frames instead of 32 or 64: a door in and a mat out take 222 frames, not 310 |
+| 11 | POISON: 1 HP (VENENO: 1 HP) | `qol_poison_survive` | the field poison takes no HP below 1 and does not flash for a Pokemon at 1, which stays poisoned |
+| 12 | QUICK BERRIES (FRUTAS RÁPIDAS) | `qol_quick_berries` | a tree's berries are picked with one message and no question; an empty patch opens the bag's BERRIES at once (B plants nothing); with the WAILMER PAIL a growing plant is watered with no message; in the BERRY BLENDER every berry goes in at once (124 frames sooner with three players) |
+| 13 | REMATCH CALLS (SÓ REVANCHES) | `qol_rematch_calls_only` | a registered trainer calls only to ask for a rematch (the pret wiki's `Get-Match-Calls-Only-If-Caller-Wants-a-Rematch`) |
+| 14 | FULL BAG TO PC (EXCESSO P/ O PC) | `qol_full_bag_to_pc` | an item a script gives or the player finds, with no room in its pocket, goes to the PC's item storage: "The BAG is full, so the POTION went to the PC." Not Key Items, not in the Battle Pyramid, not shop purchases |
+| 15 | PARTY RELEARN (RELEMBRAR GOLPE) | `qol_party_relearn` | RELEARN in the field's party menu while the bag has a HEART SCALE and the Pokemon a move to relearn: the Move Relearner, then back to the party; a move learned costs one HEART SCALE |
+| 16 | EVENT TICKETS (BILHETES EVENTO) | none: an action | A asks "GET THE EVENT TICKETS?" in the header and NO/YES in the row, NO first; YES gives the EON TICKET, AURORA TICKET, MYSTIC TICKET and OLD SEA MAP with their ship and "received" flags, as the Mystery Gift scripts do. A ticket the player has, was given, or whose Pokemon was met is skipped. Only with a game loaded (OPTION from START); from the title screen the row is faded. The flags and items go in the save when the player saves: the save stays valid and holds event content |
+
+boot.log lines: `scene: qol_skip_intro=on` for each change, and
+`qol: party select: switch from slot 0`, `qol: party nickname, slot 0`,
+`qol: pc menu: MOVE POKEMON first`, `qol: skip intro`, `qol: quick save`,
+`qol: fast warp: fade out` / `fade in`, `qol: poison left slot 0 at 1 HP`,
+`qol: quick berries: tree 11`, `qol: quick berries: 3 berries thrown at
+once`, `qol: match call skipped, trainer 318` or `rematch`, `qol: full bag:
+item 13 sent to the PC`, `qol: party relearn: learned, HEART SCALE paid,
+slot 0`, `qol: event tickets: asked`, `declined`, `gave item 275`, `4
+given`.
+
+Choices the owner may revisit:
+- Item 10 is three rows: skipping the intro, the second save question and
+  the warp fades are separate preferences, and SKIP INTRO changes the boot
+  frames.
+- The party menu's action window holds nine entries. A Pokemon with four
+  field moves shows NICKNAME and not RELEARN.
+- NICKNAME follows the Name Rater's rule (the player's own Pokemon) but
+  airs no Name Rater TV show.
+- FULL BAG TO PC covers what scripts give and items found, not shop
+  purchases, which still say the bag is full.
+- QUICK BERRIES waters at once even a plant already watered at this
+  stage, so its growth message shows only without the WAILMER PAIL.
+- SKIP INTRO skips only the boot's intro; the title screen's idle replay
+  of the intro is unchanged.
+
+`tests/qol-w3b/run.sh` (the `qol-w3b` group of `tools/perf-gates.sh`) plays
+the page from START and from the title screen, then each scenario off and
+on, from the menus replay's save or a fixture `tests/qol-w3b/fixture.py`
+makes from it (a HEART SCALE and a forgotten GROWL, a poisoned Mudkip at 2
+HP, berry trees on Route 104, a continue-game warp to Lilycove's Contest
+lobby with a POKéBLOCK CASE, CALVIN registered, a full ITEMS pocket), with
+every W3 toggle on, and written off. Evidence: `docs/evidence/qol-w3b/`
+(`tools/evidence/qol-w3b.sh`).
+
+Gates (branch `qol-w3b` merged with music at every speed, 2026-12-15):
+`tools/perf-gates.sh` passed all nine groups on both host builds
+(compiled in and from the ROM; menus 65 screenshots equal, saves 32
+passed and 0 failed, settings 62, qol-ui 41, qol 63, qol-w3b 81 checks,
+both `ESMERALDA_PPU_CHECK` runs 0 frames); `tests/translation/run.sh`
+passed on both; `tests/dist/` catalog (5,750 rows), fonts (5), songs (530)
+and tables (4,067 ranges) passed; `tools/dist/leak-check.py` found 0 bytes
+with all five `--fail-on` flags and `--elf`; `tests/route/run-nx.sh`
+matched all 390 log lines and 12 screenshots in Ryujinx;
+`tools/check-saves.sh --nro`, 23 passed, 0 failed; `tools/evidence/g7.sh`
+passed every check, its evidence unchanged. Under Ryujinx the NRO played
+`tests/qol-w3b/party.replay` with every W3 toggle on, `relearn.replay` and
+`berries.replay` to the host's run logs, pictures and `qol:` lines
+(`docs/evidence/qol-w3b/nx-boot-qol.txt`).
+
 ## QoL W2: reusable TMs, trade evolutions, forget HMs (2026-12-15)
 
-Three more rows of the QOL page, after W1's ten, OFF by default, kept in
-`settings.txt` and never in the save. Patches 0210-0213;
+Three more rows of the QOL page, after W1's ten and W3's rows 9-16, OFF by default, kept in
+`settings.txt` and never in the save. Patches 0240-0243;
 `src/port_qol_moves.c` holds what they share.
 
 | Page 3 row (Portuguese) | `settings.txt` | ON |

@@ -55,7 +55,7 @@ index 99d0ee2e5..42b6f3dd0 100755
          CopyItemName(gSpecialVar_ItemId, gStringVar2);
          StringExpandPlaceholders(gStringVar4, gText_CantBuyKeyItem);
 diff --git a/src/party_menu.c b/src/party_menu.c
-index 1f6e06eb1..52abcd1bb 100755
+index 9d1719ed7..fde5369e9 100755
 --- a/src/party_menu.c
 +++ b/src/party_menu.c
 @@ -1,5 +1,8 @@
@@ -67,7 +67,7 @@ index 1f6e06eb1..52abcd1bb 100755
  #include "battle.h"
  #include "battle_anim.h"
  #include "battle_controllers.h"
-@@ -4776,7 +4779,11 @@ static void Task_LearnedMove(u8 taskId)
+@@ -4919,7 +4922,11 @@ static void Task_LearnedMove(u8 taskId)
      if (move[1] == 0)
      {
          AdjustFriendship(mon, FRIENDSHIP_EVENT_LEARN_TMHM);

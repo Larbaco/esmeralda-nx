@@ -4,8 +4,9 @@
  * The resampler is linear interpolation at the fixed ratio 65536 / 48000.
  * The host paces frames at the GBA's 59.7275 Hz, so one frame of input
  * (about 1097 samples) becomes about 804 output samples, what audren plays
- * in that time. Under fast-forward the producer outruns the device and
- * nx_audio drops the excess (counted).
+ * in that time. At speed N only one frame in N makes sound (frame.c's
+ * sound clock), so the producer keeps the device's pace at every speed;
+ * when it outruns the device anyway nx_audio drops the excess (counted).
  *
  * The device starts as soon as nx_audio has enough queued, so pause only
  * gates queuing; frame.c unpauses after its pre-roll frames.

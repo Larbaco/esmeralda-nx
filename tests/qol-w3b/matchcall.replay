@@ -1,0 +1,23 @@
+# REMATCH CALLS (tests/qol-w3b/run.sh), from a fixture of the menus replay's
+# save: Match Call and CALVIN of Route 102 registered, no rematch due. One
+# step at a time along Petalburg's main street: without the toggle CALVIN
+# calls to chat; with it his calls are dropped (logged) and none comes.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field & !fade max 600
+expect flag:FLAG_HAS_MATCH_CALL
+label walk
+hold LEFT 16
+goto called if task:match_call.c:ExecuteMatchCall
+hold RIGHT 16
+goto called if task:match_call.c:ExecuteMatchCall
+goto walk if frame<80000
+expect setting:PORT_SETTING_QOL_REMATCH_CALLS=PORT_QOL_ON
+goto done
+label called
+expect setting:PORT_SETTING_QOL_REMATCH_CALLS=PORT_QOL_OFF
+wait 120
+screenshot match-call
+press A until !task:match_call.c:ExecuteMatchCall & field max 3000
+label done

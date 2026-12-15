@@ -76,10 +76,10 @@ index be0f8ab54..bba6d158f 100755
  }
  
 diff --git a/src/party_menu.c b/src/party_menu.c
-index 52abcd1bb..201e0c422 100755
+index fde5369e9..31111ded5 100755
 --- a/src/party_menu.c
 +++ b/src/party_menu.c
-@@ -5255,6 +5255,36 @@ void ItemUseCB_EvolutionStone(u8 taskId, TaskFunc task)
+@@ -5398,6 +5398,36 @@ void ItemUseCB_EvolutionStone(u8 taskId, TaskFunc task)
      }
  }
  

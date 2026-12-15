@@ -59,7 +59,7 @@ If no ROM matches, the Switch shows an error that names the folder.
 | D-pad or left stick | move |
 | A, B, L, R | the GBA's A, B, L, R |
 | + / − | START / SELECT |
-| ZR / ZL | speed up / down, one step per press (1× to 8×; the sound is off above 2×) |
+| ZR / ZL | speed up / down, one step per press (1× to 8×; the music keeps its normal tempo) |
 | X | Hoenn map (after you get the PokéNav) |
 | Y | bag |
 

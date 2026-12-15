@@ -22,7 +22,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  create mode 100644 src/port_qol_moves.c
 
 diff --git a/include/platform/port_settings.h b/include/platform/port_settings.h
-index 288796535..59176ad03 100644
+index e4cfaf7a0..fa326decb 100644
 --- a/include/platform/port_settings.h
 +++ b/include/platform/port_settings.h
 @@ -22,6 +22,9 @@ enum
@@ -32,10 +32,10 @@ index 288796535..59176ad03 100644
 +    PORT_SETTING_QOL_REUSABLE_TMS,
 +    PORT_SETTING_QOL_TRADE_EVOS,
 +    PORT_SETTING_QOL_FORGET_HMS,
-     PORT_BIND_A,
-     PORT_BIND_B,
-     PORT_BIND_SELECT,
-@@ -96,6 +99,9 @@ void PlatformQolBagPocket(int key, int fromPocket);
+     PORT_SETTING_QOL_PARTY_SHORTCUTS,
+     PORT_SETTING_QOL_SKIP_INTRO,
+     PORT_SETTING_QOL_QUICK_SAVE,
+@@ -105,6 +108,9 @@ void PlatformQolBagPocket(int key, int fromPocket);
  void PlatformQolMoveEffect(int move, int type1, int type2, int effect);
  // A QoL action that fired: "qol: " and format with value.
  void PlatformQolEvent(const char *format, int value);
@@ -72,10 +72,10 @@ index 000000000..76f8dcfe0
 +
 +#endif // GUARD_PORT_QOL_MOVES_H
 diff --git a/src/option_menu.c b/src/option_menu.c
-index cab003497..b20cbd5dd 100644
+index a209a4c88..95c87eacb 100644
 --- a/src/option_menu.c
 +++ b/src/option_menu.c
-@@ -1062,6 +1062,12 @@ static const u8 sText_QolPcBDrop[] = _("PC: B DROPS");
+@@ -1063,6 +1063,12 @@ static const u8 sText_QolPcBDrop[] = _("PC: B DROPS");
  static const u8 sText_QolPcBDropPt[] = _("PC: B SOLTA");
  static const u8 sText_QolExpShareAll[] = _("EXP. SHARE ALL");
  static const u8 sText_QolExpShareAllPt[] = _("EXP. P/ TODOS");
@@ -85,19 +85,19 @@ index cab003497..b20cbd5dd 100644
 +static const u8 sText_QolTradeEvosPt[] = _("EVOL. SEM TROCA");
 +static const u8 sText_QolForgetHms[] = _("FORGET HMs");
 +static const u8 sText_QolForgetHmsPt[] = _("ESQUECER MO");
- static const u8 sText_QolInstant[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}INSTANT");
- static const u8 sText_QolInstantPt[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}IMEDIATA");
- static const u8 sText_QolScrollUp[] = _("{UP_ARROW}");
-@@ -1086,6 +1092,9 @@ static const struct PortOptionRow sQolOptionRows[] =
+ static const u8 sText_QolPartyShortcuts[] = _("PARTY/PC MENUS");
+ static const u8 sText_QolPartyShortcutsPt[] = _("MENUS EQUIPE/PC");
+ static const u8 sText_QolSkipIntro[] = _("SKIP INTRO");
+@@ -1148,6 +1154,9 @@ static const struct PortOptionRow sQolOptionRows[] =
      QOL_TOGGLE(PORT_SETTING_QOL_REPEL_PROMPT, sText_QolRepelPrompt),
      QOL_TOGGLE(PORT_SETTING_QOL_PC_B_DROP, sText_QolPcBDrop),
      QOL_TOGGLE(PORT_SETTING_QOL_EXP_SHARE_ALL, sText_QolExpShareAll),
 +    QOL_TOGGLE(PORT_SETTING_QOL_REUSABLE_TMS, sText_QolReusableTms),
 +    QOL_TOGGLE(PORT_SETTING_QOL_TRADE_EVOS, sText_QolTradeEvos),
 +    QOL_TOGGLE(PORT_SETTING_QOL_FORGET_HMS, sText_QolForgetHms),
- };
- 
- #define QOL_ROW_CANCEL ARRAY_COUNT(sQolOptionRows)
+     QOL_TOGGLE(PORT_SETTING_QOL_PARTY_SHORTCUTS, sText_QolPartyShortcuts),
+     QOL_TOGGLE(PORT_SETTING_QOL_SKIP_INTRO, sText_QolSkipIntro),
+     QOL_TOGGLE(PORT_SETTING_QOL_QUICK_SAVE, sText_QolQuickSave),
 diff --git a/src/port_qol_moves.c b/src/port_qol_moves.c
 new file mode 100644
 index 000000000..2f809aa69

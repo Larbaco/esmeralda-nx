@@ -1,0 +1,409 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 12:56:52 -0300
+Subject: [PATCH] native: QoL W3 rows 9-16 on the QOL page, and EVENT TICKETS
+
+---
+ include/platform/port_settings.h |   9 ++
+ include/port_qol_w3b.h           |  27 ++++++
+ src/option_menu.c                | 127 +++++++++++++++++++++++++--
+ src/port_qol_w3b.c               | 145 +++++++++++++++++++++++++++++++
+ 4 files changed, 302 insertions(+), 6 deletions(-)
+ create mode 100644 include/port_qol_w3b.h
+ create mode 100644 src/port_qol_w3b.c
+
+diff --git a/include/platform/port_settings.h b/include/platform/port_settings.h
+index 288796535..e4cfaf7a0 100644
+--- a/include/platform/port_settings.h
++++ b/include/platform/port_settings.h
+@@ -22,6 +22,15 @@ enum
+     PORT_SETTING_QOL_REPEL_PROMPT,
+     PORT_SETTING_QOL_PC_B_DROP,
+     PORT_SETTING_QOL_EXP_SHARE_ALL,
++    PORT_SETTING_QOL_PARTY_SHORTCUTS,
++    PORT_SETTING_QOL_SKIP_INTRO,
++    PORT_SETTING_QOL_QUICK_SAVE,
++    PORT_SETTING_QOL_FAST_WARPS,
++    PORT_SETTING_QOL_POISON_SURVIVE,
++    PORT_SETTING_QOL_QUICK_BERRIES,
++    PORT_SETTING_QOL_REMATCH_CALLS,
++    PORT_SETTING_QOL_BAG_TO_PC,
++    PORT_SETTING_QOL_PARTY_RELEARN,
+     PORT_BIND_A,
+     PORT_BIND_B,
+     PORT_BIND_SELECT,
+diff --git a/include/port_qol_w3b.h b/include/port_qol_w3b.h
+new file mode 100644
+index 000000000..a66fab826
+--- /dev/null
++++ b/include/port_qol_w3b.h
+@@ -0,0 +1,27 @@
++#ifndef GUARD_PORT_QOL_W3B_H
++#define GUARD_PORT_QOL_W3B_H
++
++// esmeralda-nx's QoL W3 actions, items 9-16 of docs/NEXT.md (the toggles are
++// in include/platform/port_settings.h). Native only.
++
++// EVENT TICKETS on the QOL page: only with a game loaded (OPTION opened from
++// START). Gives each ticket the game's Mystery Gift scripts would, with
++// their flags; returns how many were given.
++bool8 QolEventTicketsAvailable(void);
++u8 QolGiveEventTickets(void);
++
++// FULL BAG TO PC: the bag's check and add, falling back to the PC's item
++// storage (not for Key Items, not in the Battle Pyramid).
++bool8 QolCheckItemSpace(u16 itemId, u16 count);
++bool8 QolAddItem(u16 itemId, u16 count);
++// The message a script shows: "put away in the POCKET" becomes "sent to the
++// PC" right after QolAddItem used the PC.
++const u8 *QolItemMessage(const u8 *message);
++
++// The party menu's NICKNAME and RELEARN entries.
++extern const u8 gText_QolNickname[];
++extern const u8 gText_QolRelearn[];
++// The text a party menu entry prints, in the language in effect.
++const u8 *QolPartyMenuText(const u8 *text);
++
++#endif // GUARD_PORT_QOL_W3B_H
+diff --git a/src/option_menu.c b/src/option_menu.c
+index cab003497..a209a4c88 100644
+--- a/src/option_menu.c
++++ b/src/option_menu.c
+@@ -18,6 +18,7 @@
+ #include "constants/rgb.h"
+ #ifdef PLATFORM_NATIVE
+ #include "platform/port_settings.h"
++#include "port_qol_w3b.h"
+ #include "sound.h"
+ #include "constants/songs.h"
+ #include "constants/characters.h"
+@@ -1062,6 +1063,34 @@ static const u8 sText_QolPcBDrop[] = _("PC: B DROPS");
+ static const u8 sText_QolPcBDropPt[] = _("PC: B SOLTA");
+ static const u8 sText_QolExpShareAll[] = _("EXP. SHARE ALL");
+ static const u8 sText_QolExpShareAllPt[] = _("EXP. P/ TODOS");
++static const u8 sText_QolPartyShortcuts[] = _("PARTY/PC MENUS");
++static const u8 sText_QolPartyShortcutsPt[] = _("MENUS EQUIPE/PC");
++static const u8 sText_QolSkipIntro[] = _("SKIP INTRO");
++static const u8 sText_QolSkipIntroPt[] = _("PULAR ABERTURA");
++static const u8 sText_QolQuickSave[] = _("QUICK SAVE");
++static const u8 sText_QolQuickSavePt[] = _("SALVAR DIRETO");
++static const u8 sText_QolFastWarps[] = _("FAST WARPS");
++static const u8 sText_QolFastWarpsPt[] = _("PASSAGEM RÁPIDA");
++static const u8 sText_QolPoisonSurvive[] = _("POISON: 1 HP");
++static const u8 sText_QolPoisonSurvivePt[] = _("VENENO: 1 HP");
++static const u8 sText_QolQuickBerries[] = _("QUICK BERRIES");
++static const u8 sText_QolQuickBerriesPt[] = _("FRUTAS RÁPIDAS");
++static const u8 sText_QolRematchCalls[] = _("REMATCH CALLS");
++static const u8 sText_QolRematchCallsPt[] = _("SÓ REVANCHES");
++static const u8 sText_QolBagToPc[] = _("FULL BAG TO PC");
++static const u8 sText_QolBagToPcPt[] = _("EXCESSO P/ O PC");
++static const u8 sText_QolPartyRelearn[] = _("PARTY RELEARN");
++static const u8 sText_QolPartyRelearnPt[] = _("RELEMBRAR GOLPE");
++static const u8 sText_QolEventTickets[] = _("EVENT TICKETS");
++static const u8 sText_QolEventTicketsPt[] = _("BILHETES EVENTO");
++static const u8 sText_QolTicketsGet[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}GET");
++static const u8 sText_QolTicketsGetPt[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}PEGAR");
++static const u8 sText_QolTicketsNo[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}NO");
++static const u8 sText_QolTicketsNoPt[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}NÃO");
++static const u8 sText_QolTicketsYes[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}YES");
++static const u8 sText_QolTicketsYesPt[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SIM");
++static const u8 sText_QolTicketsAsk[] = _("GET THE EVENT TICKETS?");
++static const u8 sText_QolTicketsAskPt[] = _("PEGAR OS BILHETES DE EVENTO?");
+ static const u8 sText_QolInstant[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}INSTANT");
+ static const u8 sText_QolInstantPt[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}IMEDIATA");
+ static const u8 sText_QolScrollUp[] = _("{UP_ARROW}");
+@@ -1073,6 +1102,39 @@ static const u8 *const sQolBarSpeedsPt[PORT_BAR_SPEED_COUNT] = {gText_ButtonType
+ 
+ #define QOL_OFF_ON {gText_BattleSceneOff, gText_BattleSceneOn}
+ #define QOL_TOGGLE(setting, name) {setting, name, QOL_OFF_ON, name##Pt, QOL_OFF_ON}
++// EVENT TICKETS is an action, not a setting: A asks YES or NO (default NO)
++// in the row and the header, and YES gives the tickets.
++#define QOL_ROW_EVENT_TICKETS 0xFF
++
++static EWRAM_DATA bool8 sTicketsAsking = FALSE;
++static EWRAM_DATA bool8 sTicketsYes = FALSE;
++
++static void DrawEventTicketsRow(u8 line)
++{
++    const int pt = PortLanguageIsPtBr();
++
++    if (sTicketsAsking)
++    {
++        DrawPortOptionValue(pt ? sText_QolTicketsNoPt : sText_QolTicketsNo, 104, line * 16,
++                            sTicketsYes ? TEXT_COLOR_GREEN : TEXT_COLOR_RED,
++                            sTicketsYes ? TEXT_COLOR_LIGHT_GREEN : TEXT_COLOR_LIGHT_RED);
++        DrawPortOptionValue(pt ? sText_QolTicketsYesPt : sText_QolTicketsYes,
++                            GetStringRightAlignXOffset(FONT_NORMAL, pt ? sText_QolTicketsYesPt : sText_QolTicketsYes, 198),
++                            line * 16, sTicketsYes ? TEXT_COLOR_RED : TEXT_COLOR_GREEN,
++                            sTicketsYes ? TEXT_COLOR_LIGHT_RED : TEXT_COLOR_LIGHT_GREEN);
++    }
++    else
++    {
++        const u8 *get = pt ? sText_QolTicketsGetPt : sText_QolTicketsGet;
++
++        if (QolEventTicketsAvailable())
++            DrawPortOptionValue(get, GetStringRightAlignXOffset(FONT_NORMAL, get, 198), line * 16, TEXT_COLOR_RED,
++                                TEXT_COLOR_LIGHT_RED);
++        else
++            DrawPortOptionValue(get, GetStringRightAlignXOffset(FONT_NORMAL, get, 198), line * 16,
++                                TEXT_COLOR_LIGHT_GREEN, TEXT_COLOR_WHITE);
++    }
++}
+ 
+ static const struct PortOptionRow sQolOptionRows[] =
+ {
+@@ -1086,6 +1148,16 @@ static const struct PortOptionRow sQolOptionRows[] =
+     QOL_TOGGLE(PORT_SETTING_QOL_REPEL_PROMPT, sText_QolRepelPrompt),
+     QOL_TOGGLE(PORT_SETTING_QOL_PC_B_DROP, sText_QolPcBDrop),
+     QOL_TOGGLE(PORT_SETTING_QOL_EXP_SHARE_ALL, sText_QolExpShareAll),
++    QOL_TOGGLE(PORT_SETTING_QOL_PARTY_SHORTCUTS, sText_QolPartyShortcuts),
++    QOL_TOGGLE(PORT_SETTING_QOL_SKIP_INTRO, sText_QolSkipIntro),
++    QOL_TOGGLE(PORT_SETTING_QOL_QUICK_SAVE, sText_QolQuickSave),
++    QOL_TOGGLE(PORT_SETTING_QOL_FAST_WARPS, sText_QolFastWarps),
++    QOL_TOGGLE(PORT_SETTING_QOL_POISON_SURVIVE, sText_QolPoisonSurvive),
++    QOL_TOGGLE(PORT_SETTING_QOL_QUICK_BERRIES, sText_QolQuickBerries),
++    QOL_TOGGLE(PORT_SETTING_QOL_REMATCH_CALLS, sText_QolRematchCalls),
++    QOL_TOGGLE(PORT_SETTING_QOL_BAG_TO_PC, sText_QolBagToPc),
++    QOL_TOGGLE(PORT_SETTING_QOL_PARTY_RELEARN, sText_QolPartyRelearn),
++    {QOL_ROW_EVENT_TICKETS, sText_QolEventTickets, {NULL}, sText_QolEventTicketsPt, {NULL}},
+ };
+ 
+ #define QOL_ROW_CANCEL ARRAY_COUNT(sQolOptionRows)
+@@ -1099,10 +1171,18 @@ static void DrawQolOptionPage(u8 taskId)
+     u8 line;
+ 
+     FillWindowPixelBuffer(WIN_HEADER, PIXEL_FILL(1));
+-    AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, pt ? sText_QolOptionPt : sText_QolOption, 8, 1, TEXT_SKIP_DRAW,
+-                                NULL);
+-    AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, hint,
+-                                GetStringRightAlignXOffset(FONT_NORMAL, hint, 200), 1, TEXT_SKIP_DRAW, NULL);
++    if (sTicketsAsking)
++    {
++        AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, pt ? sText_QolTicketsAskPt : sText_QolTicketsAsk, 8, 1,
++                                    TEXT_SKIP_DRAW, NULL);
++    }
++    else
++    {
++        AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, pt ? sText_QolOptionPt : sText_QolOption, 8, 1,
++                                    TEXT_SKIP_DRAW, NULL);
++        AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, hint,
++                                    GetStringRightAlignXOffset(FONT_NORMAL, hint, 200), 1, TEXT_SKIP_DRAW, NULL);
++    }
+     CopyWindowToVram(WIN_HEADER, COPYWIN_FULL);
+ 
+     FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
+@@ -1116,7 +1196,10 @@ static void DrawQolOptionPage(u8 taskId)
+             break;
+         }
+         PortLabel(pt ? row->namePt : row->name, 8, line);
+-        DrawOptionRowValues(row, line);
++        if (row->setting == QOL_ROW_EVENT_TICKETS)
++            DrawEventTicketsRow(line);
++        else
++            DrawOptionRowValues(row, line);
+     }
+     if (scroll > 0)
+         PortLabel(sText_QolScrollUp, 200, 0);
+@@ -1131,10 +1214,41 @@ static void QolOption_ProcessInput(u8 taskId)
+     s16 *selection = &gTasks[taskId].tQolSelection;
+     s16 *scroll = &gTasks[taskId].tQolScroll;
+ 
++    if (sTicketsAsking)
++    {
++        if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
++        {
++            sTicketsYes = !sTicketsYes;
++            DrawQolOptionPage(taskId);
++        }
++        else if (JOY_NEW(A_BUTTON | B_BUTTON))
++        {
++            sTicketsAsking = FALSE;
++            if (JOY_NEW(A_BUTTON) && sTicketsYes)
++            {
++                PlaySE(QolGiveEventTickets() ? SE_SUCCESS : SE_FAILURE);
++            }
++            else
++            {
++                PlaySE(SE_SELECT);
++                PlatformQolEvent("event tickets: declined", 0);
++            }
++            DrawQolOptionPage(taskId);
++        }
++        return;
++    }
+     if (JOY_NEW(A_BUTTON))
+     {
+         if (*selection == QOL_ROW_CANCEL)
+             gTasks[taskId].func = Task_OptionMenuSave;
++        else if (sQolOptionRows[*selection].setting == QOL_ROW_EVENT_TICKETS && QolEventTicketsAvailable())
++        {
++            PlaySE(SE_SELECT);
++            PlatformQolEvent("event tickets: asked", 0);
++            sTicketsAsking = TRUE;
++            sTicketsYes = FALSE;
++            DrawQolOptionPage(taskId);
++        }
+     }
+     else if (JOY_NEW(B_BUTTON))
+     {
+@@ -1157,7 +1271,8 @@ static void QolOption_ProcessInput(u8 taskId)
+             HighlightOptionMenuItem(*selection - *scroll);
+         }
+     }
+-    else if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT) && *selection < QOL_ROW_CANCEL)
++    else if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT) && *selection < QOL_ROW_CANCEL
++          && sQolOptionRows[*selection].setting != QOL_ROW_EVENT_TICKETS)
+     {
+         u8 setting = sQolOptionRows[*selection].setting;
+         int count = PlatformSettingValueCount(setting);
+diff --git a/src/port_qol_w3b.c b/src/port_qol_w3b.c
+new file mode 100644
+index 000000000..c02b8c7af
+--- /dev/null
++++ b/src/port_qol_w3b.c
+@@ -0,0 +1,145 @@
++// esmeralda-nx: QoL W3 actions, items 9-16 (include/port_qol_w3b.h). Each
++// runs only with its toggle on (include/platform/port_settings.h).
++#ifdef PLATFORM_NATIVE
++#include "global.h"
++#include "platform/language.h"
++#include "platform/port_settings.h"
++#include "battle_pyramid.h"
++#include "event_data.h"
++#include "item.h"
++#include "main.h"
++#include "overworld.h"
++#include "port_qol_w3b.h"
++#include "strings.h"
++#include "constants/battle_pyramid.h"
++#include "constants/item.h"
++#include "constants/items.h"
++
++const u8 gText_QolNickname[] = _("NICKNAME");
++const u8 gText_QolRelearn[] = _("RELEARN");
++static const u8 sText_QolNicknamePt[] = _("APELIDO");
++static const u8 sText_QolRelearnPt[] = _("RELEMBRAR");
++
++static const u8 sText_ItemSentToPc[] = _("The BAG is full, so the {STR_VAR_2}\nwent to the PC.");
++static const u8 sText_ItemSentToPcPt[] = _("A MOCHILA está cheia: {STR_VAR_2}\nfoi para o PC.");
++
++bool8 QolEventTicketsAvailable(void)
++{
++    return gMain.savedCallback == CB2_ReturnToFieldWithOpenMenu;
++}
++
++// As data/scripts/gift_*.inc and the cable club's EON TICKET: a ticket is
++// given unless the player has it, was given it, or met its Pokemon.
++static const struct
++{
++    u16 item;
++    u16 shipFlag;
++    u16 receivedFlag;
++    u16 doneFlags[2];
++} sEventTickets[] =
++{
++    {ITEM_EON_TICKET, FLAG_ENABLE_SHIP_SOUTHERN_ISLAND, 0, {0, 0}},
++    {ITEM_AURORA_TICKET, FLAG_ENABLE_SHIP_BIRTH_ISLAND, FLAG_RECEIVED_AURORA_TICKET, {FLAG_BATTLED_DEOXYS, 0}},
++    {ITEM_MYSTIC_TICKET, FLAG_ENABLE_SHIP_NAVEL_ROCK, FLAG_RECEIVED_MYSTIC_TICKET, {FLAG_CAUGHT_LUGIA, FLAG_CAUGHT_HO_OH}},
++    {ITEM_OLD_SEA_MAP, FLAG_ENABLE_SHIP_FARAWAY_ISLAND, FLAG_RECEIVED_OLD_SEA_MAP, {FLAG_CAUGHT_MEW, 0}},
++};
++
++static bool8 AnyFlagSet(const u16 *flags, u32 count)
++{
++    u32 i;
++
++    for (i = 0; i < count; i++)
++    {
++        if (flags[i] != 0 && FlagGet(flags[i]))
++            return TRUE;
++    }
++    return FALSE;
++}
++
++u8 QolGiveEventTickets(void)
++{
++    u8 given = 0;
++    u32 i;
++
++    for (i = 0; i < ARRAY_COUNT(sEventTickets); i++)
++    {
++        // The EON TICKET's ship flag is its "received" flag.
++        const u16 flags[] = {sEventTickets[i].shipFlag, sEventTickets[i].receivedFlag,
++                             sEventTickets[i].doneFlags[0], sEventTickets[i].doneFlags[1]};
++
++        if (AnyFlagSet(flags, ARRAY_COUNT(flags)) || CheckBagHasItem(sEventTickets[i].item, 1)
++         || !AddBagItem(sEventTickets[i].item, 1))
++            continue;
++        FlagSet(sEventTickets[i].shipFlag);
++        if (sEventTickets[i].receivedFlag != 0)
++            FlagSet(sEventTickets[i].receivedFlag);
++        PlatformQolEvent("event tickets: gave item %d", sEventTickets[i].item);
++        given++;
++    }
++    PlatformQolEvent("event tickets: %d given", given);
++    return given;
++}
++
++// data/text/obtain_item.inc
++extern const u8 gText_PutItemInPocket[];
++
++static EWRAM_DATA bool8 sItemSentToPc = FALSE;
++
++static bool8 CanSendToPc(u16 itemId)
++{
++    return PlatformSettingGet(PORT_SETTING_QOL_BAG_TO_PC)
++        && GetItemPocket(itemId) != POCKET_NONE && GetItemPocket(itemId) != POCKET_KEY_ITEMS
++        && CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE
++        && !FlagGet(FLAG_STORING_ITEMS_IN_PYRAMID_BAG);
++}
++
++static bool8 PcHasSpace(u16 itemId, u16 count)
++{
++    u32 i;
++
++    for (i = 0; i < PC_ITEMS_COUNT; i++)
++    {
++        const struct ItemSlot *slot = &gSaveBlock1Ptr->pcItems[i];
++
++        if (slot->itemId == ITEM_NONE || (slot->itemId == itemId && slot->quantity + count <= MAX_PC_ITEM_CAPACITY))
++            return TRUE;
++    }
++    return FALSE;
++}
++
++bool8 QolCheckItemSpace(u16 itemId, u16 count)
++{
++    return CheckBagHasSpace(itemId, count) || (CanSendToPc(itemId) && PcHasSpace(itemId, count));
++}
++
++bool8 QolAddItem(u16 itemId, u16 count)
++{
++    sItemSentToPc = FALSE;
++    if (AddBagItem(itemId, count))
++        return TRUE;
++    if (!CanSendToPc(itemId) || !PcHasSpace(itemId, count) || !AddPCItem(itemId, count))
++        return FALSE;
++    sItemSentToPc = TRUE;
++    PlatformQolEvent("full bag: item %d sent to the PC", itemId);
++    return TRUE;
++}
++
++const u8 *QolItemMessage(const u8 *message)
++{
++    if (message != gText_PutItemInPocket || !sItemSentToPc)
++        return message;
++    sItemSentToPc = FALSE;
++    return PortLanguageIsPtBr() ? sText_ItemSentToPcPt : sText_ItemSentToPc;
++}
++
++const u8 *QolPartyMenuText(const u8 *text)
++{
++    if (!PortLanguageIsPtBr())
++        return text;
++    if (text == gText_QolNickname)
++        return sText_QolNicknamePt;
++    if (text == gText_QolRelearn)
++        return sText_QolRelearnPt;
++    return text;
++}
++#endif // PLATFORM_NATIVE

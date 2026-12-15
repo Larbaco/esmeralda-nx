@@ -1,0 +1,28 @@
+build: 5c49c85ad8
+== speeds
+audio: tempo locked at speed 2x at frame 700
+2x: 3900 game frames, 2523675 samples = 38.508 s of sound, 2300.00 engine frames; the 1x run's first 2523675 samples: identical
+audio: tempo locked at speed 4x at frame 708
+4x: 7100 game frames, 2525869 samples = 38.542 s of sound, 2302.00 engine frames; the 1x run's first 2525869 samples: identical
+audio: tempo locked at speed 8x at frame 724
+8x: 13500 game frames, 2529161 samples = 38.592 s of sound, 2305.00 engine frames; the 1x run's first 2529161 samples: identical
+== route at 8x
+  292649  PASS
+30 fanfares started, 30 ended; sound recorded: 612.6 s
+  fanfare 0, 80 frames long: 16 x ended after 80 engine frames, 8 game frames per engine frame
+  fanfare 1, 160 frames long: 1 x ended after 159 engine frames, 8 game frames per engine frame
+  fanfare 1, 160 frames long: 4 x ended after 160 engine frames, 8 game frames per engine frame
+  fanfare 3, 220 frames long: 1 x ended after 220 engine frames, 8 game frames per engine frame
+  fanfare 4, 160 frames long: 7 x ended after 160 engine frames, 8 game frames per engine frame
+  fanfare 5, 340 frames long: 1 x ended after 340 engine frames, 8 game frames per engine frame
+  191029  PASS
+31 fanfares started, 31 ended; sound recorded: 3198.3 s
+  fanfare 0, 80 frames long: 16 x ended after 80 engine frames, 1 game frames per engine frame
+  fanfare 1, 160 frames long: 5 x ended after 160 engine frames, 1 game frames per engine frame
+  fanfare 3, 220 frames long: 1 x ended after 220 engine frames, 1 game frames per engine frame
+  fanfare 4, 160 frames long: 8 x ended after 161 engine frames, 1 game frames per engine frame
+  fanfare 5, 340 frames long: 1 x ended after 340 engine frames, 1 game frames per engine frame
+== before: build/base
+title-1x.wav 10972544 bytes sha256 2e10bf8318ac4339add17dc9416adad332dd593d49a36222387d8b36c3be2897; before: 2e10bf8318ac4339add17dc9416adad332dd593d49a36222387d8b36c3be2897
+route-1x.wav 838426324 bytes sha256 b52103cd6e89c8adce67d5a1d54d5bd4dd57d365787df62b80dc6557fa0296dc; before: b52103cd6e89c8adce67d5a1d54d5bd4dd57d365787df62b80dc6557fa0296dc
+== music-speed: all passed

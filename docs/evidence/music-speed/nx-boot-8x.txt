@@ -1,0 +1,14 @@
+[    30.911] scene: ZR speed 2x at frame 1300
+[    30.911] audio: tempo locked at speed 2x at frame 1300
+[    30.945] scene: ZR speed 3x at frame 1304
+[    30.946] audio: tempo locked at speed 3x at frame 1304
+[    30.967] scene: ZR speed 4x at frame 1308
+[    30.967] audio: tempo locked at speed 4x at frame 1308
+[    30.983] scene: ZR speed 5x at frame 1312
+[    30.984] audio: tempo locked at speed 5x at frame 1312
+[    30.997] scene: ZR speed 6x at frame 1316
+[    30.997] audio: tempo locked at speed 6x at frame 1316
+[    31.008] scene: ZR speed 7x at frame 1320
+[    31.008] audio: tempo locked at speed 7x at frame 1320
+[    31.059] scene: ZR speed 8x at frame 1324
+[    31.087] audio: tempo locked at speed 8x at frame 1324

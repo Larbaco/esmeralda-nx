@@ -11,7 +11,8 @@
 #      (defaults.replay), and no file is written;
 #   5. an interrupted write: a whole settings.txt.tmp without settings.txt is
 #      recovered, a short one dropped.
-#   6-8. field shortcuts, quit, speed, remapping, reset and mixed sound.
+#   6-8. field shortcuts, quit, speed, remapping, reset, and the sound at
+#      2x, 3x and 2x equal to the 1x sound (its tempo kept, patch 0180).
 # usage: tests/settings/run.sh [BUILD_DIR] [OUT_DIR]   (needs ESMERALDA_ROM)
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -179,17 +180,28 @@ check "7 invalid swap logged" grep -q 'invalid bindings' "$OUT/invalid-swap/stde
 
 check "7 every two-button swap" python3 -I "$ROOT/tests/settings/button-pairs.py" "$BUILD"
 
-# The GBA frame clock continues at all speeds. Inspect one second of
-# actual mixed PCM inside each interval, clear of the transitions.
+# The sound keeps its tempo at every speed (patch 0180): at speed N the
+# sound engine and the mix run in one frame of N, so the recording is the 1x
+# run's sound, sample for sample, one frame of sound per engine frame.
+check "8 record sound at 1x" "$BUILD/esmeralda" --headless --frames 900 --save "$OUT/audio-1x.sav" \
+  --press START@600 --audio-dump "$OUT/sound-1x.wav" 2> "$OUT/sound-1x.log"
 check "8 record sound at 2x, 3x and 2x" "$BUILD/esmeralda" --headless --frames 980 --save "$OUT/audio.sav" \
-  --press START@600 --press ZR@700:16 --press ZR@800 --press ZL@900 --audio-dump "$OUT/sound.wav"
-check "8 mute only above 2x and resume" python3 -I - "$OUT/sound.wav" <<'EOF_AUDIO'
+  --press START@600 --press ZR@700:16 --press ZR@800 --press ZL@900 --audio-dump "$OUT/sound.wav" \
+  2> "$OUT/sound.log"
+check "8 tempo locked at each speed" test \
+  "$(awk '/^audio: tempo locked/ {print $6 "@" $9}' "$OUT/sound.log" | paste -sd,)" = 2x@700,3x@800,2x@900
+check "8 the sound at 2x, 3x and 2x is the 1x sound, one frame a frame of the engine" \
+  python3 -I - "$OUT/sound.wav" "$OUT/sound-1x.wav" <<'EOF_AUDIO'
 import sys, wave
-with wave.open(sys.argv[1]) as f:
-    for frame, audible in [(710, True), (810, False), (910, True)]:
-        f.setpos(frame * 280896 * f.getframerate() // 16777216)
-        samples = f.readframes(f.getframerate())
-        assert len(samples) == f.getframerate() * 4 and any(samples) == audible
+def samples(path):
+    with wave.open(path) as f:
+        return f.getframerate(), f.readframes(f.getnframes())
+rate, fast = samples(sys.argv[1])
+_, normal = samples(sys.argv[2])
+engine_frames = 700 + 100 // 2 + -(-100 // 3) + 80 // 2  # frames 701-980 at 2x, 3x, 2x
+assert len(fast) // 4 == engine_frames * 280896 * rate // 16777216, len(fast) // 4
+assert fast == normal[:len(fast)]
+assert any(fast[701 * 4 * 1097:])
 EOF_AUDIO
 
 if ((failed)); then echo "== settings: FAILED (logs in $OUT)"; exit 1; fi

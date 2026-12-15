@@ -110,6 +110,7 @@ bool video_present(const uint16_t *pixels, unsigned width, uint16_t *held)
 
     nx_host_set_speed(input_speed());
     nx_host_set_stages(ns);
+    s_sound_main_ns = 0; /* a fast-forward frame without the sound engine has none */
     /* The pixels may still be being drawn: only the converted rows are read. */
     if (pixels != NULL && s_present_converted)
         nx_host_present_picture(s_drawn_buffer, (int)width, FRAME_HEIGHT);
