@@ -17,7 +17,7 @@ used by one agent at a time.
 | Track | Order |
 |---|---|
 | **A. Distribution** (critical path) | D0+D1 (binary assets) and D2 (530 songs) were completed on 2026-12-14. D3 (English text and Latin fonts) was completed on 2026-12-15. It removed 1,013,189 ROM-matching bytes, including all 824,417 bytes of text, and the NRO lost 856,064 bytes. The NRO keeps 112,992 bytes: 112,643 in tables and script data, 272 non-string bytes in text-named symbols and 77 at asset edges. D4 is the owner's decision on the remaining data tables. D5 is the history audit, making this repository public and the tag-driven preview release. |
-| **B. Features** | 1. Widescreen battles (done 2026-12-14; untested: double, Frontier and Safari battles, move animations with their own background, the level-up banner past column 240). 2. Controls (done 2026-12-14, see below). 3. QoL W1, with L/R bag pockets. 4. Music at normal speed whatever the game speed (after controls, so fast-forward has sound). 5. QoL W2. 6. QoL W3. 7. The map zoom-out, last. |
+| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15, below; still untested: double, Frontier and Safari battles, move animations with their own background). 2. Controls (done 2026-12-14, see below). 3. QoL W1, with L/R bag pockets. 4. Music at normal speed whatever the game speed (after controls, so fast-forward has sound). 5. QoL W2. 6. QoL W3. 7. The map zoom-out, last. |
 | **C. Translation** | Waves 1 to 3 of `docs/TRANSLATION.md` are done (2026-12-14, branch `w11-ptbr-waves`): 43,300 words, 25% of the text, and patches 0111 to 0118 for natural Portuguese behind `PortLanguageIsPtBr()`. Patches 0150–0153 add the runtime LANGUAGE setting and the catalog overlay. A native speaker's review comes next, then the art with English words (type chips, `Lv`/`HP`), then wave 4 (127,000 words, after the release or when the owner asks). D3 verified all 5,750 catalog pairs against both host builds. |
 | **Owner** | Test on the OLED: profiles, the forwarder, and the `boot.log` `profile:` lines read over FTP. At D4, decide which remaining tables to load from ROM and which may ship with the code. D5 keeps the box-art icon and requires the pre-public audit of this repo. |
 
@@ -243,6 +243,45 @@ seven available rows. QoL W1 will need another page or a submenu.
   PokéNav flag set. No fixture is shipped. It also tests
   all 91 two-button swaps, reset, held triggers, limits and the mixed PCM
   at 2×, 3× and 2×.
+
+## Widescreen fixes (2026-12-15)
+
+The owner's OLED run of NRO e06e298 (`logs/20261215-000407/`) found three
+faults, fixed on branch `wide-fixes`. Evidence and checks:
+`docs/evidence/widescreen-fixes/` (`tools/evidence/widescreen-fixes.sh`).
+
+- **Level-up box at the left edge.** The stat box is on BG1, whose battle
+  map is 256 dots across, narrower than the 284-dot frame; the left margin
+  read BG1's own map on past the edge and showed the box's right border
+  again. Patch 0091: BG1 draws nothing in the margins while the box is up;
+  the box stays where the GBA puts it. boot.log:
+  `scene: battle: level-up box, BG1 margins empty`.
+- **START at two widths.** Patch 0162 opened the GBA's 7-tile window at
+  the first entry and rebuilt a 10-tile one with QUIT GAME on the first
+  UP/DOWN. Now QUIT GAME is listed and the window 10 tiles wide from the
+  first frame, in both languages (`tests/settings/run.sh` checks it).
+  boot.log: `scene: start menu: N entries, 10 tiles wide`. Regenerated on
+  purpose: `docs/evidence/g3/f28950-start-menu.png`. The menus replay
+  takes no start-menu screenshot; none of its files changed.
+- **8 LZ77 warnings.** All were `DecompressTrainerBackPic`: pret's trainer
+  back pics are not compressed and start with a zero word (size 0), so the
+  GBA, mGBA and the port write nothing. Original behavior, harmless; the
+  size-0 case no longer warns (57 → 0 on the route, 3 → 0 on G2).
+
+Widescreen battle cases now tested: the level-up box (both replays, 5 and 13
+boxes; menus replay frames 24437-24440 checked), the level-up banner (forced
+on in gdb), the move-learn and nickname YES/NO boxes (BG0, no wrap). Still
+untested: double, link, Frontier and Safari battles, and move animations
+with their own background beyond the route's.
+
+Gates (NRO rev a2df6bd965): `tools/perf-gates.sh` passed all six groups on
+both host builds (compiled in and from the ROM); `tests/translation/run.sh`
+passed on both; `tools/dist/leak-check.py` found 0 bytes with all four
+`--fail-on` flags, also with `--elf`; `tests/route/run-nx.sh` matched all
+390 log lines and 12 screenshots in Ryujinx, 0 LZ77 warnings and 13
+level-up boxes logged; `tools/check-saves.sh --nro`, 0 failed;
+`tools/evidence/g7.sh` passed every check on both replays, its evidence
+unchanged.
 
 ## Still open
 
