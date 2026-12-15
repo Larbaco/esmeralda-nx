@@ -1,0 +1,1117 @@
+@ Route111_Text_DrewIntro
+< Oh, hey! Those GO-GOGGLES suit you.\n
+< But I think they look better on me.\p
+< Let's decide who they look better on\n
+< with a battle!
+> Ei! Esses ÓCULOS AREIA ficam bem em\n
+> você. Mas acho que ficam melhor em mim.\p
+> Vamos decidir isso numa batalha!
+
+@ Route111_Text_DrewDefeat
+< I couldn't see what was happening at\n
+< my sides because of the GO-GOGGLES.
+> Com os ÓCULOS AREIA, não vi o que\n
+> acontecia dos lados.
+
+@ Route111_Text_DrewPostBattle
+< The GO-GOGGLES make it possible to\n
+< get through sandstorms.\l
+< That makes me happy!
+> Com os ÓCULOS AREIA dá pra atravessar\n
+> tempestades de areia. Que alegria!
+
+@ Route111_Text_HeidiIntro
+< I'm having a picnic in the desert.\p
+< You can always find a TRAINER,\n
+< so I can enjoy a battle here, too!
+> Estou fazendo um piquenique no\n
+> deserto.\p
+> Sempre aparece um TREINADOR por aqui,\n
+> então também dá pra batalhar!
+
+@ Route111_Text_HeidiDefeat
+< Ohhh! You're mean!
+> Ah, que maldade!
+
+@ Route111_Text_HeidiPostBattle
+< When you're battling in a sandstorm,\n
+< watch out for your POKéMON's HP.\p
+< It can faint if you don't keep\n
+< an eye on it!
+> Numa batalha em plena tempestade de\n
+> areia, fique de olho nos PS dos seus\l
+> POKéMON.\p
+> Se você se distrair, eles podem\n
+> desmaiar!
+
+@ Route111_Text_BeauIntro
+< Wearing these GO-GOGGLES makes me\n
+< feel like a superhero.\l
+< Right now, nobody can beat me!
+> Estes ÓCULOS AREIA me fazem sentir um\n
+> super-herói. Agora ninguém me vence!
+
+@ Route111_Text_BeauDefeat
+< I can't win on spirit alone…
+> Só entusiasmo não ganha batalha…
+
+@ Route111_Text_BeauPostBattle
+< I'm going to be a real hero one day.\n
+< I'm going to work harder to make me\l
+< and my POKéMON stronger.
+> Um dia vou ser um herói de verdade. Vou\n
+> treinar mais pra ficar forte junto com\l
+> meus POKéMON.
+
+@ Route111_Text_BeckyIntro
+< I heard there are fossils to be found\n
+< in the desert. Where could they be?
+> Ouvi dizer que dá pra achar fósseis no\n
+> deserto. Onde será que estão?
+
+@ Route111_Text_BeckyDefeat
+< I came up short…
+> Faltou pouco…
+
+@ Route111_Text_BeckyPostBattle
+< If they can find fossils in the desert,\n
+< it must have been a sea before.
+> Se há fósseis no deserto, aqui deve ter\n
+> sido mar um dia.
+
+@ Route111_Text_DustyIntro
+< For thirty years I have searched for\n
+< ancient ruins!\l
+< I am to be challenged?
+> Há trinta anos procuro ruínas antigas!\n
+> E agora você me desafia?
+
+@ Route111_Text_DustyDefeat
+< While I have searched for ruins,\n
+< I've not searched for strong POKéMON.
+> Procurei ruínas por tanto tempo que\n
+> nem procurei POKéMON fortes.
+
+@ Route111_Text_DustyPostBattle
+< For thirty years I have searched for\n
+< ancient ruins!\p
+< No, wait, was that forty years?\n
+< Which was it now?
+> Há trinta anos procuro ruínas antigas!\p
+> Não, espere… Eram quarenta anos?\n
+> Quanto tempo faz mesmo?
+
+@ Route111_Text_DustyRegister
+< I haven't been searching for any\n
+< tough POKéMON.\p
+< But, for some reason, I sure do like\n
+< POKéNAVS.
+> Não tenho procurado POKéMON fortes.\p
+> Mas, por algum motivo, adoro POKéNAVS.
+
+@ Route111_Text_DustyRematchIntro
+< For thirty years I have searched for\n
+< ancient ruins!\p
+< No, wait, was that forty years?\n
+< Anyway, am I to be challenged?
+> Há trinta anos procuro ruínas antigas!\p
+> Não, espere… Eram quarenta anos? Enfim,\n
+> você vai me desafiar?
+
+@ Route111_Text_DustyRematchDefeat
+< I've found no ruins, nor have I found\n
+< any strong POKéMON…
+> Não achei ruínas nem POKéMON fortes…
+
+@ Route111_Text_DustyPostRematch
+< For thirty years I have searched for\n
+< ancient ruins!\p
+< No, wait, was that forty years\n
+< I've searched?\p
+< Hmm… It could even be fifty…\n
+< How long have I been at this?
+> Há trinta anos procuro ruínas antigas!\p
+> Não, espere… Será que já faz quarenta?\p
+> Hum… Talvez até cinquenta… Há quanto\n
+> tempo estou nessa busca?
+
+@ Route111_Text_TravisIntro
+< I'm full of pep!\n
+< And my POKéMON is peppy, too!
+> Estou com a energia toda! E meu POKéMON\n
+> também!
+
+@ Route111_Text_TravisDefeat
+< My POKéMON lost its pep…
+> Meu POKéMON perdeu o pique…
+
+@ Route111_Text_TravisPostBattle
+< When I see a TRAINER with a lot of pep,\n
+< I can't help looking.
+> Quando vejo um TREINADOR cheio de\n
+> energia, não consigo parar de olhar.
+
+@ Route111_Text_IreneIntro
+< I don't know where you're going,\n
+< but would you like to battle?
+> Não sei pra onde você vai, mas que tal\n
+> uma batalha?
+
+@ Route111_Text_IreneDefeat
+< Oh, you're disgustingly good!
+> Você manda bem até demais! Que raiva!
+
+@ Route111_Text_IrenePostBattle
+< I'm thinking that I should go to\n
+< MT. CHIMNEY, but the view around\l
+< here is very nice, too.
+> Pensei em ir ao MONTE CHIMNEY, mas a\n
+> vista daqui também é tão bonita…
+
+@ Route111_Text_DaisukeIntro
+< To train myself, I challenge all\n
+< whom I meet!
+> Para treinar, desafio todo mundo que\n
+> encontro!
+
+@ Route111_Text_DaisukeDefeat
+< Uncle! I give up!
+> Chega! Eu me rendo!
+
+@ Route111_Text_DaisukePostBattle
+< All I can do is keep training until\n
+< I can defeat strong TRAINERS such\l
+< as yourself.
+> Só me resta continuar treinando até\n
+> conseguir vencer TREINADORES fortes\l
+> como você.
+
+@ Route111_Text_WiltonIntro
+< Show me how much you've toughened\n
+< your POKéMON.
+> Mostre quanto fortaleceu seus\n
+> POKéMON.
+
+@ Route111_Text_WiltonDefeat
+< I see, you've toughened them\n
+< considerably.
+> Entendo. Ficaram bem mais fortes.
+
+@ Route111_Text_WiltonPostBattle
+< POKéMON and TRAINERS learn much\n
+< through battling.\p
+< What's important is to never give up\n
+< even if you lose.
+> POKéMON e TREINADORES aprendem muito\n
+> nas batalhas.\p
+> O importante é nunca desistir, mesmo\n
+> quando se perde.
+
+@ Route111_Text_WiltonRegister
+< There is much to be learned from\n
+< your training style.\p
+< I request a rematch if it\n
+< behooves you.
+> Tenho muito a aprender com seu estilo\n
+> de treino.\p
+> Se for do seu agrado, peço uma\n
+> revanche.
+
+@ Route111_Text_WiltonRematchIntro
+< We're training here to elevate our\n
+< game to the next level.\l
+< Stay and train with us!
+> Estamos treinando aqui para alcançar\n
+> um novo patamar. Fique e treine\l
+> conosco!
+
+@ Route111_Text_WiltonRematchDefeat
+< Ooh, you're decent!
+> Opa, você leva jeito!
+
+@ Route111_Text_WiltonPostRematch
+< Since you're that strong, you should\n
+< aim for the POKéMON LEAGUE.
+> Com essa força toda, você devia mirar\n
+> na LIGA POKéMON.
+
+@ Route111_Text_BrookeIntro
+< Oh, your POKéMON look like serious\n
+< actors.\l
+< I have to ask you for an engagement.
+> Seus POKéMON parecem artistas de\n
+> primeira. Preciso convidá-los para um\l
+> espetáculo!
+
+@ Route111_Text_BrookeDefeat
+< They didn't just look strong,\n
+< they are strong!
+> Não era só aparência. São fortes mesmo!
+
+@ Route111_Text_BrookePostBattle
+< I thought I was raising my POKéMON\n
+< diligently, but, oh no, there is still\l
+< much to be done.
+> Achei que estava criando meus POKéMON\n
+> com todo cuidado, mas ainda há tanto\l
+> por fazer…
+
+@ Route111_Text_BrookeRegister
+< I wish I could become friends with\n
+< more strong people like you!
+> Queria fazer amizade com mais gente\n
+> forte como você!
+
+@ Route111_Text_BrookeRematchIntro
+< You can make POKéMON stronger or\n
+< weaker depending on the moves you\l
+< teach them.\p
+< What kinds of moves do your POKéMON\n
+< know?
+> Seus POKéMON podem ficar mais fortes\n
+> ou mais fracos conforme os golpes que\l
+> você ensina.\p
+> Que golpes seus POKéMON sabem usar?
+
+@ Route111_Text_BrookeRematchDefeat
+< You've taught them good moves!
+> Você ensinou bons golpes a eles!
+
+@ Route111_Text_BrookePostRematch
+< Maybe I should have stopped my\n
+< POKéMON from evolving until they\l
+< learned better moves…
+> Talvez eu devesse ter impedido meus\n
+> POKéMON de evoluir até aprenderem\l
+> golpes melhores…
+
+@ Route111_Text_CeliaIntro
+< I shouldn't have come to a place like\n
+< this for a picnic!
+> Que ideia a minha vir fazer piquenique\n
+> num lugar desses!
+
+@ Route111_Text_CeliaDefeat
+< Aww!\n
+< I really shouldn't have come!
+> Ah! Eu não devia mesmo ter vindo!
+
+@ Route111_Text_CeliaPostBattle
+< In a sandstorm like this, I can't set\n
+< the places for a picnic even with my\l
+< GO-GOGGLES on…
+> Com essa tempestade de areia, nem com\n
+> os ÓCULOS AREIA consigo arrumar o\l
+> piquenique…
+
+@ Route111_Text_BryanIntro
+< How tough are you?\n
+< We shall expose that secret!
+> Qual é a sua força? Vamos desvendar\n
+> esse segredo!
+
+@ Route111_Text_BryanDefeat
+< Oh! Your strength!\n
+< It is shrouded in mystery!
+> Oh! Sua força está envolta em mistério!
+
+@ Route111_Text_BryanPostBattle
+< This desert hoards mysteries in\n
+< its shifting sands!
+> As areias movediças deste deserto\n
+> escondem muitos mistérios!
+
+@ Route111_Text_BrandenIntro
+< I'll give you some of my sandwich\n
+< if you'll lose.
+> Se você perder, te dou um pedaço do meu\n
+> sanduíche.
+
+@ Route111_Text_BrandenDefeat
+< Tch! I thought a sandwich would be\n
+< enough of a bribe…
+> Tsc! Achei que um sanduíche bastava\n
+> pra te comprar…
+
+@ Route111_Text_BrandenPostBattle
+< My SANDSHREW loves eating\n
+< my sandwiches.
+> Meu SANDSHREW adora meus sanduíches.
+
+@ Route111_Text_TyronIntro
+< This is my favorite kind of POKéMON!
+> Este é meu tipo favorito de POKéMON!
+
+@ Route111_Text_TyronDefeat
+< Wait!\n
+< Did you get a good look at my POKéMON?
+> Espere! Deu pra ver bem meu POKéMON?
+
+@ Route111_Text_TyronPostBattle
+< When having a battle, I get a kick out\n
+< of showing off my POKéMON.\p
+< I bet everyone feels that way when\n
+< they enter a battle!
+> Adoro exibir meus POKéMON nas batalhas.\p
+> Aposto que todo mundo se sente assim\n
+> quando entra numa batalha!
+
+@ Route111_Text_CelinaIntro
+< Show me how to put a little excitement\n
+< into my life.
+> Mostre como dar um pouco de emoção à\n
+> minha vida.
+
+@ Route111_Text_CelinaDefeat
+< Oh… My…\n
+< That was too much excitement.
+> Ai… Nossa… Foi emoção demais.
+
+@ Route111_Text_CelinaPostBattle
+< My pulse is still racing.\n
+< You're one fabulous TRAINER.
+> Meu coração ainda está disparado. Que\n
+> talento você tem pra batalhar!
+
+@ Route111_Text_HaydenIntro
+< When you're as famished as I am,\n
+< there is no room for pity!
+> Com a fome que estou sentindo, não\n
+> sobra espaço pra piedade!
+
+@ Route111_Text_HaydenDefeat
+< Groan…
+> Aaaai…
+
+@ Route111_Text_HaydenPostBattle
+< My stomach is grumbling!\n
+< Maybe I can grill some BERRIES…
+> Minha barriga está roncando! Será que\n
+> dá pra assar umas FRUTAS?
+
+@ Route111_Text_BiancaIntro
+< Did you come from MAUVILLE?\n
+< Then you should be full of energy!
+> Veio de MAUVILLE? Então deve estar com\n
+> a energia toda!
+
+@ Route111_Text_BiancaDefeat
+< Ooh lala!\n
+< That's a lot to take!
+> Eita! Essa foi de doer!
+
+@ Route111_Text_BiancaPostBattle
+< This road here…\n
+< You have quite a ways to travel.
+> Por essa estrada… Ainda tem muito chão\n
+> pela frente.
+
+@ Route112_Text_BriceIntro
+< Hahahaha!\n
+< How about we have a battle?\l
+< You and me!\l
+< Hahahaha!
+> Hahaha! Que tal uma batalha? Só você e\n
+> eu! Hahaha!
+
+@ Route112_Text_BriceDefeat
+< I lost!\n
+< Hahahaha!
+> Perdi! Hahaha!
+
+@ Route112_Text_BricePostBattle
+< Hahahahaha! Something flew up my nose!\n
+< Hahahaha-hatchoo!
+> Hahaha! Entrou alguma coisa no meu\n
+> nariz! Hahaha… Atchim!
+
+@ Route112_Text_TrentIntro
+< My legs are solid from pounding up\n
+< and down the mountains.\p
+< They're not going to buckle easily,\n
+< friend!
+> Minhas pernas ficaram duras de tanto\n
+> subir e descer montanhas.\p
+> Não vão fraquejar tão fácil!
+
+@ Route112_Text_TrentDefeat
+< Ouch! My legs cramped up!
+> Ai! Deu cãibra nas pernas!
+
+@ Route112_Text_TrentPostBattle
+< Try hiking, and I mean really\n
+< pounding, on these mountain trails\l
+< with a heavy pack weighing dozens of\l
+< pounds.\p
+< That, my friend, will get your body\n
+< into serious shape.
+> Experimente subir essas trilhas a\n
+> passos largos com uma mochila de\l
+> dezenas de quilos nas costas.\p
+> Isso sim é que deixa o corpo em forma!
+
+@ Route112_Text_TrentRegister
+< Ow, my legs have cramped up.\n
+< Can you grab me some bandages from\l
+< my backpack?\p
+< No, that's my POKéNAV!\n
+< Oh, fine, I'll register you.
+> Ai, que cãibra! Pode pegar umas faixas\n
+> na minha mochila?\p
+> Não, isso é meu POKéNAV! Ah, tudo bem,\n
+> vou te registrar.
+
+@ Route112_Text_TrentRematchIntro
+< I've been keeping fit by hiking.\n
+< Power, I have in spades!
+> Faço trilhas pra manter a forma. Força é\n
+> o que não me falta!
+
+@ Route112_Text_TrentRematchDefeat
+< I got trumped in power?
+> Perdi na força?
+
+@ Route112_Text_TrentRematchPostBattle
+< I hear there are some seriously tough\n
+< TRAINERS on top of MT. CHIMNEY.\p
+< I intend to get up there and give them\n
+< a challenge!
+> Ouvi dizer que há TREINADORES muito\n
+> fortes no alto do MONTE CHIMNEY.\p
+> Vou subir até lá e desafiá-los!
+
+@ Route112_Text_LarryIntro
+< I'm strong.\n
+< I won't cry if I lose.
+> Sou forte. Não vou chorar se perder.
+
+@ Route112_Text_LarryDefeat
+< Waaaah!
+> Buááá!
+
+@ Route112_Text_LarryPostBattle
+< I'm not crying because I miss my mommy!\n
+< Snivel…
+> Não estou chorando de saudade da minha\n
+> mãe! Snif…
+
+@ Route112_Text_CarolIntro
+< When you're out on a picnic, why,\n
+< you simply have to sing!\l
+< Come on, sing with me!
+> Piquenique sem cantoria não tem graça!\n
+> Vamos, cante comigo!
+
+@ Route112_Text_CarolDefeat
+< Oh, you're so strong!
+> Ah, como você é forte!
+
+@ Route112_Text_CarolPostBattle
+< It doesn't matter if you're good or bad\n
+< at singing or POKéMON.\p
+< If you have the most fun, you win!
+> Não importa se você tem jeito pra\n
+> cantar ou pra treinar POKéMON.\p
+> Quem se diverte mais é que ganha!
+
+@ Route112_Text_BryantIntro
+< I caught hot POKéMON in FIERY PATH!\n
+< Take a look!
+> Peguei uns POKéMON pra lá de quentes na\n
+> TRILHA ARDENTE! Olhe só!
+
+@ Route112_Text_BryantDefeat
+< What a bumpy ride that was!
+> Quanto solavanco!
+
+@ Route112_Text_BryantPostBattle
+< I like the way you battle.\n
+< It has a certain flair to it.
+> Gosto do seu jeito de batalhar. Tem um\n
+> toque de classe.
+
+@ Route112_Text_ShaylaIntro
+< Oh, aren't you an adorable TRAINER!\n
+< Please, I need a romantic battle!\l
+< I'm somewhat decent!
+> Ah, que encanto de TREINADOR! Por\n
+> favor, quero uma batalha romântica! Até\l
+> que eu levo jeito!
+
+@ Route112_Text_ShaylaDefeat
+< Oh, how strong you are!\n
+< You've given me quite a shock!
+> Ah, que força! Foi um choque e tanto!
+
+@ Route112_Text_ShaylaPostBattle
+< Are you busy right now?\n
+< I was thinking that maybe we can have\l
+< a rematch right now…\l
+< But it's all right if you're busy.
+> Você tem um tempinho? Pensei numa\n
+> revanche agora mesmo… Mas tudo bem se\l
+> tiver outro compromisso.
+
+@ Route113_Text_JaylenIntro
+< Can you guess why it's so cool\n
+< around here?
+> Adivinha por que é tão fresquinho aqui?
+
+@ Route113_Text_JaylenDefeat
+< Peeuuw!\n
+< That stinks!
+> Puuuxa! Que droga!
+
+@ Route113_Text_JaylenPostBattle
+< The volcanic ash blocks the sun,\n
+< so it doesn't get very warm.\p
+< That's good for me--I can't stand heat!
+> As cinzas vulcânicas bloqueiam o sol,\n
+> então aqui não esquenta muito.\p
+> Ótimo pra mim! Não suporto calor!
+
+@ Route113_Text_DillonIntro
+< The volcano's eruption is proof that\n
+< the earth is alive.
+> A erupção do vulcão é a prova de que a\n
+> terra está viva.
+
+@ Route113_Text_DillonDefeat
+< You're some kind of strong!
+> Que força é essa?!
+
+@ Route113_Text_DillonPostBattle
+< Ouch! Owww! I can't see!\n
+< I got ashes in my eyelashes!\p
+< Get it? Ashes and eyelashes?\p
+< Okay, that was bad, sorry…
+> Ai, ai! Não enxergo! Tem cinza nos meus\n
+> cílios! Preciso de AUXÍLIO!\p
+> Entendeu? Cílios, auxílio…\p
+> Tá, foi péssima. Desculpe…
+
+@ Route113_Text_MadelineIntro
+< I use this parasol to ward off this\n
+< filthy, yucky volcanic ash from\l
+< my dear NUMEL.
+> Uso esta sombrinha pra proteger meu\n
+> querido NUMEL dessas cinzas vulcânicas\l
+> imundas e nojentas.
+
+@ Route113_Text_MadelineDefeat
+< Huff, huff…\n
+< I am exhausted…
+> Ufa, ufa… Estou exausta…
+
+@ Route113_Text_MadelinePostBattle
+< You're very good at this.\n
+< I must say I'm impressed!
+> Você tem talento de sobra. Que\n
+> impressionante!
+
+@ Route113_Text_MadelineRegister
+< Here, slide under my parasol.\n
+< Let me register you in my POKéNAV.
+> Venha, fique debaixo da minha\n
+> sombrinha. Vou te registrar no POKéNAV.
+
+@ Route113_Text_MadelineRematchIntro
+< Oh, hello, hasn't it been a while?\n
+< May I invite you to battle?
+> Ah, olá! Quanto tempo, não? Posso te\n
+> convidar pra uma batalha?
+
+@ Route113_Text_MadelineRematchDefeat
+< Oh, how super!
+> Ah, que maravilha!
+
+@ Route113_Text_MadelinePostRematch
+< You've remained very good at this.\n
+< I must say I'm impressed!
+> Você continua com um talento e tanto.\n
+> Que impressionante!
+
+@ Route113_Text_LaoIntro
+< From out of the ashes I leap! Hiyah!\n
+< I challenge thee!
+> Das cinzas eu salto! Iá! Lanço meu\n
+> desafio!
+
+@ Route113_Text_LaoDefeat
+< With honor I admit defeat!
+> Com honra, admito a derrota!
+
+@ Route113_Text_LaoPostBattle
+< I must refine the art of concealment.\n
+< I bid thee farewell.
+> Preciso aperfeiçoar a arte de me\n
+> esconder. Despeço-me de você.
+
+@ Route113_Text_LaoRegister
+< Yiiyaah! Witness the ancient ninja\n
+< technique of POKéNAV registration!
+> Iááá! Contemple a antiga técnica ninja\n
+> de registro no POKéNAV!
+
+@ Route113_Text_LaoRematchIntro
+< From out of the ashes I leap! Hiyah!\n
+< I challenge thee!
+> Das cinzas eu salto! Iá! Lanço meu\n
+> desafio!
+
+@ Route113_Text_LaoRematchDefeat
+< With honor I admit defeat!
+> Com honra, admito a derrota!
+
+@ Route113_Text_LaoPostRematch
+< My flawless concealment was let down\n
+< by my immature battle skills…\p
+< I bid thee farewell.
+> Meu esconderijo era perfeito, mas minha\n
+> técnica de batalha ainda é imatura…\p
+> Despeço-me de você.
+
+@ Route113_Text_LungIntro
+< Thanks for finding me!\n
+< But we still have to battle!
+> Valeu por me encontrar! Mas ainda temos\n
+> que batalhar!
+
+@ Route113_Text_LungDefeat
+< I'll use my ninjutsu on you…\n
+< “VOLCANIC ASH SWIRL CLOAK”!\p
+< …What?\n
+< It's already over?
+> Vou usar meu ninjutsu em você… “MANTO\n
+> DO TURBILHÃO DE CINZAS”!\p
+> …O quê? Já acabou?
+
+@ Route113_Text_LungPostBattle
+< You know what's crummy about hiding?\n
+< It's lonely if no one comes along.
+> Sabe o que é ruim em se esconder? Dá\n
+> uma solidão quando ninguém aparece.
+
+@ Route113_Text_ToriIntro
+< TORI: Both of us, we collect ashes.\n
+< We battle POKéMON, too.
+> TORI: Nós duas juntamos cinzas e\n
+> também fazemos batalhas POKéMON.
+
+@ Route113_Text_ToriDefeat
+< TORI: We lost… It's boring, so I'm going\n
+< to get some more ashes.
+> TORI: Perdemos… Que tédio. Vou juntar\n
+> mais cinzas.
+
+@ Route113_Text_ToriPostBattle
+< TORI: How much ash do we have?\n
+< Enough for a WHITE FLUTE, I hope.
+> TORI: Quanta cinza temos? Tomara que\n
+> dê pra fazer um PIFE BRANCO.
+
+@ Route113_Text_ToriNotEnoughMons
+< TORI: We want to battle 2-on-2.\n
+< If we didn't, we would lose!
+> TORI: Queremos lutar em dupla. Senão a\n
+> gente perde!
+
+@ Route113_Text_TiaIntro
+< TIA: Both of us, we collect ashes.\n
+< We battle POKéMON, too.
+> TIA: Nós duas juntamos cinzas e também\n
+> fazemos batalhas POKéMON.
+
+@ Route113_Text_TiaDefeat
+< TIA: We couldn't win… It's boring,\n
+< so I'm getting some more ashes.
+> TIA: Não conseguimos vencer… Que tédio.\n
+> Vou juntar mais cinzas.
+
+@ Route113_Text_TiaPostBattle
+< TIA: We have a lot of ashes!\n
+< I think enough for a WHITE FLUTE!
+> TIA: Temos muita cinza! Acho que dá pra\n
+> fazer um PIFE BRANCO!
+
+@ Route113_Text_TiaNotEnoughMons
+< TIA: We want to battle 2-on-2.\n
+< If we don't, we won't win!
+> TIA: Queremos lutar em dupla. Senão a\n
+> gente não ganha!
+
+@ Route113_Text_CobyIntro
+< Pfft, with these wings I can\n
+< flick you away!
+> Pff, com essas asas eu te mando pra\n
+> longe num sopro!
+
+@ Route113_Text_CobyDefeat
+< A… What?
+> Hã… O quê?
+
+@ Route113_Text_CobyPostBattle
+< I don't know what to say when I get\n
+< beaten so easily…
+> Quando perco tão fácil assim, nem sei o\n
+> que dizer…
+
+@ Route113_Text_SophieIntro
+< The warmth here is making me drowsy.\n
+< Battle with me so I can stay awake.
+> Esse calorzinho está me dando sono.\n
+> Batalhe comigo pra eu não dormir.
+
+@ Route113_Text_SophieDefeat
+< This is a dream.\n
+< I'm sure of it…
+> É um sonho. Tenho certeza…
+
+@ Route113_Text_SophiePostBattle
+< Losing burns me up…\n
+< I'm just going to sleep right here!\l
+< Zzz!
+> Perder me deixa fervendo… Vou dormir\n
+> aqui mesmo! Zzz!
+
+@ Route113_Text_LawrenceIntro
+< Were you maybe in the middle\n
+< of gathering volcanic ashes?
+> Será que interrompi sua coleta de\n
+> cinzas vulcânicas?
+
+@ Route113_Text_LawrenceDefeat
+< Ehehe.\n
+< We got beaten cleanly.
+> Hehe. Perdemos de lavada.
+
+@ Route113_Text_LawrencePostBattle
+< I ought to hide under the ashes, too.
+> Eu também devia me esconder nas cinzas.
+
+@ Route113_Text_WyattIntro
+< Y-you want to battle with me?\n
+< Even though I just caught my POKéMON?
+> V-você quer batalhar comigo? Mas\n
+> acabei de pegar meu POKéMON!
+
+@ Route113_Text_WyattDefeat
+< Y-you're all happy to win?\n
+< Even though it's only me?
+> V-você fica tão feliz por ganhar? Mesmo\n
+> sendo só de mim?
+
+@ Route113_Text_WyattPostBattle
+< Oh, so now you want to say a word to\n
+< the loser?\p
+< Aren't you just the coolest?\n
+< Humph!
+> Ah, agora quer trocar uma palavrinha\n
+> com quem perdeu?\p
+> Que grande gesto, hein? Hunf!
+
+@ Route114_Text_LennyIntro
+< Yodelayhihoo!\p
+< … …\p
+< You're supposed to shout\n
+< “yodelayhihoo” since it doesn't\l
+< echo here!
+> Iodelaiêêê!\p
+> … …\p
+> Era pra você gritar “iodelaiêêê” de\n
+> volta! Aqui não tem eco!
+
+@ Route114_Text_LennyDefeat
+< Yodelayhihoo!
+> Iodelaiêêê!
+
+@ Route114_Text_LennyPostBattle
+< When I was a wee tyke, I believed there\n
+< was someone copying me and shouting\l
+< back, “Yodelayhihoo.”
+> Quando eu era pequeno, achava que\n
+> alguém me imitava e gritava\l
+> “iodelaiêêê” de volta.
+
+@ Route114_Text_LucasIntro
+< If you're not prepared, you shouldn't\n
+< be up in the mountains!
+> Sem preparo, ninguém devia subir a\n
+> montanha!
+
+@ Route114_Text_LucasDefeat
+< The mountains are unforgiving…
+> As montanhas não perdoam…
+
+@ Route114_Text_LucasPostBattle
+< In the winter, mountains turn deadly\n
+< with blizzards and avalanches.
+> No inverno, nevascas e avalanches\n
+> tornam as montanhas mortais.
+
+@ Route114_Text_ShaneIntro
+< Camping's fun! You can fish, roast\n
+< marshmallows, and tell spooky stories!\p
+< But the best of all are the POKéMON\n
+< battles!
+> Acampar é divertido! Dá pra pescar,\n
+> assar marshmallows e contar histórias\l
+> de arrepiar!\p
+> Mas o melhor de tudo são as batalhas\n
+> POKéMON!
+
+@ Route114_Text_ShaneDefeat
+< Way too strong!
+> Você é forte demais!
+
+@ Route114_Text_ShanePostBattle
+< I think it's great that I can go\n
+< camping with my POKéMON.
+> Acho ótimo poder acampar com meus\n
+> POKéMON.
+
+@ Route114_Text_NancyIntro
+< I need to exercise after a meal.\n
+< Let's have a match!
+> Depois de comer preciso me exercitar.\n
+> Vamos batalhar!
+
+@ Route114_Text_NancyDefeat
+< Oh, no!
+> Ah, não!
+
+@ Route114_Text_NancyPostBattle
+< I just had a tasty meal.\n
+< I'm getting drowsy…
+> Acabei de comer uma delícia. Está me\n
+> dando sono…
+
+@ Route114_Text_SteveIntro
+< Ufufufufufu…\n
+< Want to battle against my POKéMON?
+> Hihihihi… Quer enfrentar meus POKéMON?
+
+@ Route114_Text_SteveDefeat
+< M-My POKéMON…
+> M-meus POKéMON…
+
+@ Route114_Text_StevePostBattle
+< A big body that's all lumpy and hard,\n
+< enormous horns, and vicious fangs…\p
+< Ufufufufu…\n
+< I wish I had a POKéMON like that…
+> Um corpanzil duro e cheio de calombos,\n
+> chifres enormes e presas ferozes…\p
+> Hihihihi… Queria um POKéMON assim…
+
+@ Route114_Text_SteveRegister
+< Don't forget what you've done to me!\n
+< I'll make it so you can't forget!
+> Não esqueça o que fez comigo! Vou\n
+> garantir que não se esqueça!
+
+@ Route114_Text_SteveRematchIntro
+< Ufufufufufu…\n
+< Come on, battle my POKéMON…
+> Hihihihi… Vamos, enfrente meus\n
+> POKéMON…
+
+@ Route114_Text_SteveRematchDefeat
+< I feel so lucky getting to see your\n
+< POKéMON…
+> Que sorte a minha poder ver seus\n
+> POKéMON…
+
+@ Route114_Text_StevePostRematch
+< Ufufufufufu…\p
+< When I see POKéMON battling, I get all\n
+< shivery and shaky…
+> Hihihihi…\p
+> Quando vejo POKéMON batalhando, fico\n
+> tremendo da cabeça aos pés…
+
+@ Route114_Text_BernieIntro
+< If you're lighting a campfire,\n
+< make sure you have water handy.
+> Se for acender uma fogueira, tenha água\n
+> por perto.
+
+@ Route114_Text_BernieDefeat
+< Thanks for dousing my fire!
+> Valeu por apagar meu fogo!
+
+@ Route114_Text_BerniePostBattle
+< You really do have to be careful with\n
+< any sort of fire in a forest.\p
+< Don't ever underestimate the power\n
+< of fire.
+> É preciso muito cuidado com qualquer\n
+> tipo de fogo na floresta.\p
+> Nunca subestime a força do fogo.
+
+@ Route114_Text_BernieRegister
+< You set my spirit on fire.\n
+< Let's register each other!
+> Você fez meu espírito arder! Vamos\n
+> registrar nossos contatos!
+
+@ Route114_Text_BernieRematchIntro
+< Have you learned to keep water handy\n
+< for campfires?
+> Já aprendeu a deixar água por perto\n
+> quando acender uma fogueira?
+
+@ Route114_Text_BernieRematchDefeat
+< I got hosed down before I could\n
+< flare up, I guess.
+> Levei um banho antes mesmo de pegar\n
+> fogo…
+
+@ Route114_Text_BerniePostRematch
+< You really do have to be careful with\n
+< any sort of fire in a forest.\p
+< Don't ever underestimate the power\n
+< of fire.
+> É preciso muito cuidado com qualquer\n
+> tipo de fogo na floresta.\p
+> Nunca subestime a força do fogo.
+
+@ Route114_Text_ClaudeIntro
+< If we were fishing, you wouldn't stand\n
+< a chance against me.\l
+< So, bring on your POKéMON!
+> Se fosse uma pescaria, você não teria\n
+> chance contra mim. Traga seus POKéMON!
+
+@ Route114_Text_ClaudeDefeat
+< If we were fishing, I would've won…
+> Se fosse na pesca, eu teria ganhado…
+
+@ Route114_Text_ClaudePostBattle
+< I think I'll try my luck at landing\n
+< a big one at METEOR FALLS.\p
+< There has to be something in there.\n
+< I just know it.
+> Vou tentar a sorte e pescar um dos\n
+> grandes nas QUEDAS METEORO.\p
+> Tem alguma coisa lá. Tenho certeza.
+
+@ Route114_Text_NolanIntro
+< I like to fish. But I also like to\n
+< battle!\p
+< If anyone challenges me, I'm there,\n
+< even if I'm fishing.
+> Gosto de pescar, mas também adoro\n
+> batalhar!\p
+> Se alguém me desafia, eu topo, mesmo no\n
+> meio da pescaria.
+
+@ Route114_Text_NolanDefeat
+< I like to battle, but that doesn't\n
+< mean I'm good at it…
+> Gosto de batalhar, mas isso não quer\n
+> dizer que eu leve jeito…
+
+@ Route114_Text_NolanPostBattle
+< This time I'll do it!\p
+< I always think that, so I can't walk\n
+< away from fishing or POKéMON.
+> Desta vez eu consigo!\p
+> É o que sempre penso. Por isso não\n
+> consigo largar a pesca nem os POKéMON.
+
+@ Route114_Text_TyraIntro
+< TYRA: Well, sure.\n
+< I'm in the mood for it.\l
+< I'll teach you a little about POKéMON.
+> TYRA: Claro, estou a fim. Vou te ensinar\n
+> um pouco sobre POKéMON.
+
+@ Route114_Text_TyraDefeat
+< TYRA: What an amazing battle style!
+> TYRA: Que estilo de batalha incrível!
+
+@ Route114_Text_TyraPostBattle
+< TYRA: I was teaching my junior IVY\n
+< about POKéMON.
+> TYRA: Eu estava ensinando minha\n
+> caloura IVY sobre POKéMON.
+
+@ Route114_Text_TyraNotEnoughMons
+< TYRA: Giggle…\n
+< If you want to battle with us, just one\l
+< POKéMON isn't enough!
+> TYRA: Hihihi… Pra batalhar com a gente,\n
+> um POKéMON só não basta!
+
+@ Route114_Text_IvyIntro
+< IVY: Who taught you about POKéMON?
+> IVY: Quem te ensinou sobre POKéMON?
+
+@ Route114_Text_IvyDefeat
+< IVY: What an amazing battle style!
+> IVY: Que estilo de batalha incrível!
+
+@ Route114_Text_IvyPostBattle
+< IVY: I started training POKéMON\n
+< because TYRA, my student mentor,\l
+< taught me!
+> IVY: Comecei a treinar POKéMON porque\n
+> minha veterana TYRA me ensinou!
+
+@ Route114_Text_IvyNotEnoughMons
+< IVY: Do you only have one POKéMON?\n
+< I think it must feel lonesome.
+> IVY: Você só tem um POKéMON? Ele deve\n
+> se sentir sozinho.
+
+@ Route114_Text_KaiIntro
+< I landed a big one!\n
+< A huge one, I tell you!
+> Fisguei um dos grandes! Um gigante,\n
+> estou te falando!
+
+@ Route114_Text_KaiDefeat
+< What was that about?\n
+< Did mine lose in size?
+> Mas como assim? O meu perdeu no\n
+> tamanho?
+
+@ Route114_Text_KaiPostBattle
+< Okay!\n
+< I'll just fish me a bigger one!
+> Tudo bem! Vou pescar um maior ainda!
+
+@ Route114_Text_CharlotteIntro
+< Me!\n
+< I'm not just a pretty face!
+> Eu? Sou mais que um rostinho bonito!
+
+@ Route114_Text_CharlotteDefeat
+< That wasn't cute in the least!
+> Isso não teve a menor graça!
+
+@ Route114_Text_CharlottePostBattle
+< I don't want a POKéMON that's\n
+< just cute.\p
+< I adore cute ones that have a quirk\n
+< or two!
+> Não quero um POKéMON que seja só fofo.\p
+> Adoro os fofinhos que têm uma ou duas\n
+> manias!
+
+@ Route114_Text_AngelinaIntro
+< Have you made your POKéMON evolve\n
+< very much?
+> Você já fez muitos POKéMON evoluírem?
+
+@ Route114_Text_AngelinaDefeat
+< Oh, I see.\n
+< That's good to know.
+> Ah, entendi. Bom saber.
+
+@ Route114_Text_AngelinaPostBattle
+< Some POKéMON change so much when\n
+< they evolve, it's startling!
+> Alguns POKéMON mudam tanto quando\n
+> evoluem que até assustam!
