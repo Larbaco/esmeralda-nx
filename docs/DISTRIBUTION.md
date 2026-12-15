@@ -10,9 +10,9 @@ not affiliated with ...".
 
 ## Why today's NRO cannot ship
 
-1. **Some content is still compiled in.** D1 and D2 load the binary assets
-   and songs from the ROM. The five patched Latin fonts, English text (D3)
-   and some data tables (D4) remain in the NRO.
+1. **Some content is still compiled in.** D1–D3 load the binary assets,
+   songs, English text and Latin fonts from the ROM. The remaining data
+   tables and script operands await the owner's D4 decision.
 2. ~~**The icon is the official box art.**~~ Settled: the owner keeps the
    official box art as the icon in public releases too, as an exception to
    rule 1 (2026-12-14). It was first allowed for private
@@ -42,7 +42,7 @@ offsets and hashes are facts about the ROM, not its content.
 | **D0** | Measure what the NRO carries. Write a leak checker: which bytes of the NRO equal ROM or pret-asset content, by category (graphics, maps, sound, songs, text, tables), in 64-byte windows. | A baseline report. The checker runs in CI against pret's asset files, with no ROM needed. |
 | **D1** | Binary assets from the ROM: every `INCBIN_*` in C and every `.incbin` in the data and sound assembly becomes a same-size array, filled at boot from the ROM. The offset table comes from a dev tool run with the ROM and is committed. | The behaviour gates are unchanged: route log, menus, `--narrow` against mGBA, saves, G2 at 60 fps. The leak checker shows no INCBIN content in the NRO. |
 | **D2** | Songs from the ROM (done 2026-12-14). | All 530 sequences verified, zero song bytes detected in the NRO. |
-| **D3** | Text: the strings in the data scripts and in C (`_("...")`). The PT-BR translation (`docs/TRANSLATION.md`) becomes our own catalog applied over the text read from the ROM. | The same, for text. |
+| **D3** | English text and Latin fonts from the ROM under the runtime PT-BR catalog (done 2026-12-15). | All 17,561 text sites and five fonts with widths verified. No detected leaks. |
 | **D4** | What remains, such as species, move, item and trainer tables. The owner decides between ROM-loaded and "code-like" data shipped as dw3 ships its tables. | The owner's decision is recorded here. |
 | **D5** | Release. The icon stays the official box art (owner's exception). Then:<br>1. **Pre-public audit** of this repo's whole history, which then becomes public:<br>&nbsp;&nbsp;• no ROM, BIOS, save or asset bytes in any commit (leak checker over history);<br>&nbsp;&nbsp;• the evidence screenshots reviewed;<br>&nbsp;&nbsp;• personal data reviewed: commit author emails, home paths, Switch IP and nicknames in docs.<br>2. A tag-driven release workflow modelled on dw3's `switch-release.yml` (NRO + ELF zip + README).<br>3. The own-ROM / not-affiliated note. | A tagged release builds in CI from code alone and runs from a player's ROM. The audit is clean and the owner has flipped the repo to public. |
 
@@ -132,11 +132,11 @@ found more than once (a palette two screens share, a sample and its
 bytes. A file not found fails the run. Rerun it after a pret bump or a patch
 that changes an asset.
 
-An asset our patches change or add, such as a PT-BR font, is not in the ROM,
-so the table cannot list it and the from-ROM build fails on it. Such a file
-is our own content: list it in `platform/dist/own_assets.txt` and the
-from-ROM build keeps it compiled in, `gen-rom-table.py` skips it, and
-`leak-check.py` does not count it as an INCBIN leak. The list was empty at D1. Patch 0110 added five Latin fonts (see D2 below).
+Only wholly original files belong in `platform/dist/own_assets.txt`.
+The build keeps these compiled in, the generator skips them and the
+INCBIN check excludes them. The list was empty at D1. Patch 0110 added
+five modified fonts temporarily. D3 removed those entries and loads the
+originals before composing the new glyphs.
 
 ### The build option
 
@@ -305,8 +305,7 @@ It scans the native track streams and GBA song objects independently of
 INCBIN files, using D0's anchors plus exact searches for whole sequences
 of every size. This detected all 671,484 bytes of native track streams
 in the old NRO (exit 1) and zero in the new one. The INCBIN check reported
-zero in both, excluding the five fonts listed in `own_assets.txt`. D3 must
-load the original fonts before applying the added glyphs.
+zero in both, excluding the five fonts then listed in `own_assets.txt`.
 
 - Both host builds passed all six groups of `tools/perf-gates.sh` (32
   save checks each). The from-ROM build passed `tests/translation/run.sh`
@@ -328,3 +327,136 @@ load the original fonts before applying the added glyphs.
   0 underruns and 3,706 dropped audio frames in that segment (5 and 7,646
   over the entire 9,000 frames including startup). The WAV comparison
   measures mixer output before resampling and device queuing.
+
+## D3 — English text and Latin fonts from the ROM (2026-12-15)
+
+### Inventory and loading
+
+After `native-assets`, regenerate the indexes with the verified USA ROM.
+Only the indexes of offsets, lengths and SHA-1 hashes go into git.
+
+```sh
+python3 -I tools/dist/romtext.py build/nx-game/pret "$ESMERALDA_ROM"
+python3 -I tools/dist/gen-rom-table.py build/nx-game/pret "$ESMERALDA_ROM"
+```
+
+`romtext.py` finds 15,642 distinct byte strings in the ROM. Each occurrence
+gets its own destination, even when two strings share the same source
+offset. Each from-ROM compilation looks up the encoded bytes by SHA-1
+and checks their length against `platform/dist/rom_text.tsv`. A missing
+string fails generation or compilation. D1's bounds-checked boot copy runs
+before the settings and the first game code. The NRO loads **27,460
+objects, 9,519,361 source bytes**, in 7.2 ms in the Ryujinx route after
+366.7 ms for the verified read.
+
+| Source | Sites | Bytes copied |
+|---|---:|---:|
+| Script strings and Braille | 7,956 | 749,686 |
+| C declarations and fields, including generated map names | 9,605 | 210,320 |
+| **Text** | **17,561** | **960,006** |
+| Latin glyphs | 5 | 163,840 |
+| Latin widths | 5 | 2,560 |
+
+- Patch 0170 gives pret's assembler preprocessor an opt-in `.romtext`
+  directive for `.string` and `.braille`. The filter joins adjacent lines,
+  stops at each label and emits the same amount of writable space. Script
+  operands, alignment and labels retain their layout.
+- For C, the filter passes the expanded `_()` and `__()` expressions through
+  pret's encoder in batches. D1's declaration rewrite supplies writable
+  storage behind the original symbols, including the real strides of
+  species, moves and struct members. Compile-time checks bound each copy.
+  The fishing dot was an automatic array and now has static storage.
+  At this pin the port's new UI in `option_menu.c` and `start_menu.c`,
+  plus generated Portuguese literals, are the only source exclusions.
+  Replay exports skip private backing objects and registry records.
+- The address keys of patches 0150–0153 still point to the game's English
+  symbols. There is no persisted address to rekey. Run
+  `python3 -I tests/dist/catalog.py build/dev build/dev-rom` with
+  `ESMERALDA_ROM` set and the two Ninja host builds (compiled in, from ROM).
+  It relinks each with a test entry point, compares every ROM-backed source
+  with its copied range, and switches EN → PT-BR → EN at every row. All
+  5,750 pairs resolved in both builds with identical EN and PT-BR bytes.
+- `romfonts.py` restores the four blank cells to glyph zero's fill for
+  hashing. The original five D1 font hashes still match. The five width
+  arrays are additional entries named by symbol in `rom_assets.tsv`.
+  Bit 31 of a site offset marks either kind of Latin object. The loader
+  masks the bit before checking bounds. It copies A/a/O/o, replaces only
+  the rows where Ñ/ñ differ from N/n, and takes widths from the bases.
+  No glyph bitmap is needed in the executable. `tests/dist/fonts.py`
+  compares all 166,400 bytes after loading with patch 0110.
+
+### Measurements and CI
+
+| Measurement | Before D3 (`f869813`) | D3 |
+|---|---:|---:|
+| NRO file size | 19,697,695 | 18,841,631 |
+| Whole-ROM matches, 64+ bytes | 1,126,181 | 112,992 |
+| Of those, D0 symbol names suggesting text | 824,417 | 272 |
+| Other tables and script data | 138,882 | 112,643 |
+| Asset ranges and run edges | 162,882 | 77 |
+
+D3 removes **1,013,189 ROM-matching bytes** and shrinks the NRO by
+856,064 bytes. The two counts differ because the image has empty storage,
+copy records, relocations and fewer replay aliases. D0 uses names as a
+heuristic. The remaining 272 bytes are 100 bytes of trainer class/group
+IDs, 80 of context-menu window templates, 8 of hint types, flavor IDs and
+colors, and 84 of script instructions and movements. None are strings.
+The 77 asset-range bytes occur at the edges of longer matches. D4 still
+needs the owner's decision on the remaining tables, for example learnsets,
+experience curves, egg moves, point coordinates and Japanese glyph widths.
+The ROM comparison remains a lower bound for data with native pointers.
+
+```sh
+python3 -I tools/dist/leak-check.py build/nx-game/esmeraldanx.nro \
+  --pret build/nx-game/pret --elf build/nx-game/cmake/esmeralda.elf \
+  --fail-on-incbin --fail-on-songs --fail-on-text --fail-on-fonts
+```
+
+The ROM-free check independently preprocesses the build copy and compares
+the expected offset/length multiplicities with the linked NRO registry
+using its ELF layout. Every text or font destination must be empty, even
+a single byte. The byte scanner also checks original fonts and widths,
+64-byte runs in longer texts and informative whole strings of eight or
+more bytes. Short common words and repeated bytes can coincide with code.
+The scanner budgets occurrences in the Portuguese literals, including
+shared names and suffixes. Without the companion ELF only the byte scans
+and source inventory run. On the pre-D3 NRO the new byte scans failed
+with 910,632 bytes of text and 165,090 bytes of fonts. D3 passed with
+zero bytes in all four categories, 17,561 text and 10 font destinations.
+
+### Local checks
+
+All on `a4162c2d00`. The NRO is 18,841,631 bytes, SHA-1
+`666348c04bfa0fd31ffb67d7852ec6736d0e9687`.
+
+- `tools/perf-gates.sh` passed all six groups on each host build (`build/dev`
+  compiled in, `build/dev-rom` from the ROM), with 32 save checks apiece.
+- `tests/translation/run.sh` passed on both host builds: the four PT-BR
+  replays and the English GDB traces. GDB sometimes selects the backing
+  symbol, so the trace strips the `__rom` suffix before looking up the key.
+- `tests/dist/catalog.py build/dev build/dev-rom` resolved 5,750
+  EN → PT-BR → EN rows in each build, with identical bytes. D3 changes
+  neither `translations/` nor the generator, so the count is the one before.
+  `tests/dist/fonts.py` matched all five fonts and widths with patch 0110.
+  `tests/dist/songs.py` verified 530 songs.
+- `tests/route/run-nx.sh` passed at frame 191,029 in Ryujinx. The log
+  matched all 390 lines and all 12 PNGs matched the host byte for byte.
+  Both hosts and the NRO emitted the same 57 LZ77 header warnings.
+- `tools/check-saves.sh --nro` passed 23 checks with zero failures. Group f
+  ran each real save's clock a year ahead. The native and mGBA game clocks
+  differed by 55 s, within the 90 s bound. The fault injection and host
+  path groups run only on Linux.
+- With `language=pt-BR` in a separate settings file under Ryujinx,
+  `tests/translation/slice.replay` reached frame 23,652. Its 142-line log
+  and all 21 screenshots match the from-ROM host.
+  `tests/dist/pt-nx.replay` (Switch only) switched the PORT OPTION page
+  PT-BR → EN → PT-BR. The two PT-BR captures are identical. It then showed
+  Birch's speech with `não`. The host skips the faded FILTER row, so the
+  replay's row positions do not apply there.
+- The leak check with `--fail-on-text --fail-on-fonts` exits 1 on the
+  compiled-in host executable `build/dev/esmeralda`. It reports
+  913,314 bytes of text and 166,956 bytes of fonts, so CI fails if either
+  is compiled in again.
+- `docs/evidence/d3/`: `l1`/`l2` show the port page in each language,
+  `l4` shows `ã`, and `s11b` shows `Ç` and `Õ`. Every `s*` screenshot comes
+  from the slice. Both run logs are included.

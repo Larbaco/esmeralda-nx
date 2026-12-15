@@ -82,3 +82,4 @@ gym.
 | 0160 controls | Extend the platform API with the speed step, button bindings, field shortcuts, event logging and a clean quit request. |
 | 0161 OPTION controls | L/R arrow in the header, SPEED STEP, the two-button swap screen and RESET BUTTONS, in both languages. |
 | 0162 field shortcuts and quit | Let the field handle X/Y under the START movement rules. Expand START on navigation for QUIT GAME, keep the original cursor indices, and confirm with NO selected. |
+| 0170 ROM text | With `ESMERALDA_MARK_TEXT`, preproc marks encoded assembly strings and Braille for the native ROM filter. The fishing dot gets static storage on native targets so boot can fill it. See D3 in `docs/DISTRIBUTION.md`. |

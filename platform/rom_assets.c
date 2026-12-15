@@ -83,6 +83,36 @@ static int fill_song(const struct romsong_site *site, const uint8_t *rom, size_t
     return (int)size;
 }
 
+/* Patch 0110, as in tools/translation/glyphs.py. Latin glyphs are two
+ * pairs of 8x8 tiles. A row occupies two bytes in each of two tiles. */
+#define LATIN_FONT (1u << 31)
+
+static int add_tildes(uint8_t *dst, size_t size)
+{
+    static const uint8_t bases[] = {0xbb, 0xd5, 0xc9, 0xe3}; /* A a O o */
+    if (size != 512 && size != 512 * 64)
+        return -1;
+    for (unsigned i = 0; i < 4; i++) {
+        if (size == 512) {
+            dst[0x2f + i] = dst[bases[i]];
+            continue;
+        }
+        const uint8_t *base = dst + bases[i] * 64;
+        const uint8_t *donor = dst + ((i & 1) ? 0x29 : 0x14) * 64; /* ñ Ñ */
+        const uint8_t *plain = dst + ((i & 1) ? 0xe2 : 0xc8) * 64; /* n N */
+        uint8_t *out = dst + (0x2f + i) * 64;
+        for (unsigned y = 0; y < 16; y++) {
+            unsigned row = (y / 8) * 32 + (y % 8) * 2;
+            int tilde = memcmp(donor + row, plain + row, 2)
+                     || memcmp(donor + row + 16, plain + row + 16, 2);
+            const uint8_t *src = tilde ? donor : base;
+            memcpy(out + row, src + row, 2);
+            memcpy(out + row + 16, src + row + 16, 2);
+        }
+    }
+    return 0;
+}
+
 int rom_assets_fill(const uint8_t *rom, size_t rom_size, size_t *bytes)
 {
     int count = 0;
@@ -91,9 +121,12 @@ int rom_assets_fill(const uint8_t *rom, size_t rom_size, size_t *bytes)
     for (const struct romasset_site *site = __start_romasset_sites; site < __stop_romasset_sites; site++) {
         if (site->size == 0)
             continue; /* the linker's padding between two objects' entries */
-        if (site->rom_offset > rom_size || site->size > rom_size - site->rom_offset)
+        uint32_t offset = site->rom_offset & ~LATIN_FONT;
+        if (offset > rom_size || site->size > rom_size - offset)
             return -1;
-        memcpy((void *)site->dst, rom + site->rom_offset, site->size);
+        memcpy((void *)site->dst, rom + offset, site->size);
+        if ((site->rom_offset & LATIN_FONT) && add_tildes((void *)site->dst, site->size) < 0)
+            return -1;
         *bytes += site->size;
         count++;
     }

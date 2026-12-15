@@ -56,6 +56,9 @@ def export(objcopy, source, obj):
     base = os.path.basename(source)
     args = []
     for name, section, value, kind in defined_symbols(obj):
+        # D1/D3 private storage has a public game alias at the same address.
+        if name.endswith(("__rom", "__romsites")):
+            continue
         flags = "function" if kind == STT_FUNC else "object"
         args.append(f"--add-symbol={ALIAS_PREFIX}{base}.{name}={section}:{value:#x},global,{flags}")
     if args:
