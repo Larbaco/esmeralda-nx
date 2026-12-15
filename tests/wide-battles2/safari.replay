@@ -1,0 +1,43 @@
+# A Safari Zone battle (tests/wide-battles2/case-safari.sh): the fixture
+# stands the player beside the Route 121 entrance's counter with a POKeBLOCK
+# CASE and money. The attendant takes 500 and hands out the SAFARI BALLs;
+# in the Safari Zone's grass a wild Pokemon appears and the Safari action
+# menu (BALL, POKeBLOCK, GO NEAR, RUN) shows: GO NEAR, a BALL, then RUN.
+# The Pokemon may flee or be caught first; the battle's end is the end.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+walk-to 8 4
+press A until map=MAP_SAFARI_ZONE_SOUTH max 3000
+wait-until field max 600
+walk-to 26 30
+label find
+hold UP until in_battle | y<=28 max 300
+goto found if in_battle
+hold DOWN until in_battle | y>=32 max 300
+goto find if !in_battle
+label found
+press B until fn:gBattlerControllerFuncs=battle_controller_safari.c:HandleInputChooseAction max 3000
+wait 20
+screenshot safari-menu
+press LEFT
+press UP
+press DOWN
+press A
+wait 40
+screenshot go-near
+press B until fn:gBattlerControllerFuncs=battle_controller_safari.c:HandleInputChooseAction | !in_battle max 3000
+goto over if !in_battle
+press UP
+press A
+wait 50
+screenshot ball
+press B until fn:gBattlerControllerFuncs=battle_controller_safari.c:HandleInputChooseAction | !in_battle max 3000
+goto over if !in_battle
+press RIGHT
+press DOWN
+press A
+label over
+press B until field max 6000
+expect map=MAP_SAFARI_ZONE_SOUTH
