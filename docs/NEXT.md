@@ -437,7 +437,8 @@ and `tests/qol/page.replay` the same up to its host-only LANGUAGE step.
 
 ## QoL W3, items 1 to 8 (2026-12-15)
 
-Items 1 to 8 of W3 are eight more rows of the QOL page, after W1's ten.
+Items 1 to 8 of W3 are eight more rows of the QOL page, after W1's ten
+and W2's three, before W3's items 9 to 16.
 All are OFF by default, kept in `settings.txt`, never in the save; OFF is
 the original game. Patches 0250-0258; two native crashes the tests found
 are fixed in 0065 and 0066.
@@ -477,18 +478,19 @@ WATERFALL, DIVE and FLASH (the same hook as SURF and FLY), the Gold Card
 nurse, double battles, the Battle Pyramid, BUTTON MODE LR. Evidence:
 `docs/evidence/qol-w3a/` (`tools/evidence/qol-w3a.sh`).
 
-Gates (branch `qol-w3a`, NRO 79755303, 2026-12-15): `tools/perf-gates.sh`
-passed all nine groups on both host builds (compiled in and from the ROM;
-menus 65 screenshots equal, saves 32 passed and 0 failed, settings 60,
-qol-ui 41, qol 63, qol-w3a 138 checks); `tests/translation/run.sh` passed
-on both; `tests/dist/` catalog (5,750 rows), fonts (5), songs (530) and
-tables (4,067 ranges, `build/dev-rom` and the NRO's build) passed;
-`tools/dist/leak-check.py` found 0 bytes with all five `--fail-on` flags and
-`--elf`; `tests/route/run-nx.sh` matched all 390 log lines and 12
-screenshots in Ryujinx; `tools/check-saves.sh --nro`, 0 failed;
-`tools/evidence/g7.sh` passed every check, its evidence unchanged. Under
-Ryujinx the NRO played the FAST NURSE, R SWAPS BIKE and R: LAST BALL
-scenarios to the host's run logs and `qol:` lines
+Gates (branch `qol-w3a` merged with music at every speed, QoL W3 9-16 and
+QoL W2; NRO 145e63cb, 2026-12-15): `tools/perf-gates.sh` passed all eleven
+groups on both host builds (compiled in and from the ROM; menus 65
+screenshots equal, saves 32 passed and 0 failed, settings 62, qol-ui 41,
+qol 63, qol-w2 32, qol-w3b 81, qol-w3a 138 checks);
+`tests/translation/run.sh` passed on both; `tests/dist/` catalog (5,750
+rows), fonts (5), songs (530) and tables (4,067 ranges, `build/dev-rom` and
+the NRO's build) passed; `tools/dist/leak-check.py` found 0 bytes with all
+five `--fail-on` flags and `--elf`; `tests/route/run-nx.sh` matched all 390
+log lines and 12 screenshots in Ryujinx; `tools/check-saves.sh --nro`, 23
+passed and 0 failed; `tools/evidence/g7.sh` passed every check, its
+evidence unchanged. Under Ryujinx the NRO played the FAST NURSE, R SWAPS
+BIKE and R: LAST BALL scenarios to the host's run logs and `qol:` lines
 (`docs/evidence/qol-w3a/nx-boot-qol.txt`).
 
 ## Music at every speed (B4, 2026-12-15)

@@ -26,15 +26,15 @@ nurse-on: qol: fast heal: no hand-over line, 0 at frame 549
 nurse-on: qol: fast heal: no bow, 0 at frame 949
 nurse-on: qol: fast heal: no farewell, 0 at frame 951
 page: scene: qol options at frame 327
-page: scene: qol_hm_from_bag=on at frame 353
-page: scene: qol_sure_bite=on at frame 357
-page: scene: qol_summary_ivs=on at frame 361
-page: scene: qol_bike_swap=on at frame 365
-page: scene: qol_repeat_medicine=on at frame 369
-page: scene: qol_fast_heal=on at frame 373
-page: scene: qol_b_to_run=on at frame 377
-page: scene: qol_last_ball=on at frame 381
-page: scene: qol options at frame 397
+page: scene: qol_hm_from_bag=on at frame 359
+page: scene: qol_sure_bite=on at frame 363
+page: scene: qol_summary_ivs=on at frame 367
+page: scene: qol_bike_swap=on at frame 371
+page: scene: qol_repeat_medicine=on at frame 375
+page: scene: qol_fast_heal=on at frame 379
+page: scene: qol_b_to_run=on at frame 383
+page: scene: qol_last_ball=on at frame 387
+page: scene: qol options at frame 403
 pp-on: qol: repeat medicine, item 69 at frame 628
 summary-hp-on: qol: summary hidden power type 8 at frame 1064
 summary-hp-on: qol: summary hidden power type 8 at frame 1065
