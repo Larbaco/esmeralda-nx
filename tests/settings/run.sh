@@ -61,6 +61,25 @@ sys.exit(0 if center(sys.argv[1]) == center(sys.argv[2]) else 1)
 EOF_PY
 }
 
+# The start menu's window, GBA columns 17-29 (from one tile left of its frame),
+# is the same in two frames but for the cursor's column (GBA x 152-159): it
+# opens at the width it keeps when the cursor moves. With "frame", only the
+# frame's columns and the tile left of it (GBA x 136-151 and 232-239): the
+# same window with other labels.
+same_start_window() {
+  python3 -I - "$@" <<'EOF_PY'
+import sys
+from PIL import Image
+frame = sys.argv[3:] == ["frame"]
+def window(path):
+    im = Image.open(path).convert("RGB")
+    x = (im.width - 240) // 2
+    cols = [gx for gx in range(136, 240) if not 152 <= gx < (232 if frame else 160)]
+    return [im.getpixel((x + gx, y)) for y in range(160) for gx in cols]
+sys.exit(0 if window(sys.argv[1]) == window(sys.argv[2]) else 1)
+EOF_PY
+}
+
 printf '# a comment\nfuture_key=7\n' > "$FILE"
 check "1 change.replay passes" play change change --settings "$FILE" --wide-debug --trace "$OUT/change.trace"
 check "1 settings.txt says screen=gba" grep -qx 'screen=gba' "$FILE"
@@ -113,10 +132,17 @@ check "6 defaults and field shortcuts, quit prompt" play field field
 check "6 map locked before PokéNav" grep -q 'scene: X map unavailable' "$OUT/field/stderr.log"
 check "6 NO and B cancel" test "$(grep -c 'scene: quit canceled' "$OUT/field/stderr.log")" = 2
 check "6 YES exits" grep -q 'scene: quit yes' "$OUT/field/stderr.log"
+check "6 START opens with QUIT GAME" grep -q 'scene: start menu: 6 entries, 10 tiles wide' "$OUT/field/stderr.log"
+check "6 START keeps its width when the cursor moves" same_start_window "$OUT/field/start-first.png" \
+  "$OUT/field/start-moved.png"
 printf 'language=pt-BR\n' > "$OUT/pt.txt"
 check "6 Portuguese field controls" play field-pt field --settings "$OUT/pt.txt"
 check "6 translated confirmation" test "$(sha256sum < "$OUT/field/quit.png")" != "$(sha256sum < "$OUT/field-pt/quit.png")"
 check "6 Portuguese YES exits" grep -q 'scene: quit yes' "$OUT/field-pt/stderr.log"
+check "6 Portuguese START keeps its width when the cursor moves" same_start_window \
+  "$OUT/field-pt/start-first.png" "$OUT/field-pt/start-moved.png"
+check "6 START is as wide in both languages" same_start_window "$OUT/field/start-first.png" \
+  "$OUT/field-pt/start-first.png" frame
 
 check "7 change step and swap X/Y" play controls controls --settings "$FILE"
 check "7 step stored" grep -qx speed_step=3 "$FILE"

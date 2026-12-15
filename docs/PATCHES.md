@@ -82,5 +82,5 @@ gym.
 | 0154 move display buffer | The fallback move phrase plus punctuation and EOS can exceed the original 16 bytes. The display buffer has 32 bytes while the packet fields retain their original lengths. |
 | 0160 controls | Extend the platform API with the speed step, button bindings, field shortcuts, event logging and a clean quit request. |
 | 0161 OPTION controls | L/R arrow in the header, SPEED STEP, the two-button swap screen and RESET BUTTONS, in both languages. |
-| 0162 field shortcuts and quit | Let the field handle X/Y under the START movement rules. Expand START on navigation for QUIT GAME, keep the original cursor indices, and confirm with NO selected. |
+| 0162 field shortcuts and quit | Let the field handle X/Y under the START movement rules. START lists QUIT GAME last, so the original entries keep their indices, in one 10-tile window from the first frame (logged as `scene: start menu: N entries, 10 tiles wide`), and the quit prompt starts on NO. |
 | 0170 ROM text | With `ESMERALDA_MARK_TEXT`, preproc marks encoded assembly strings and Braille for the native ROM filter. The fishing dot gets static storage on native targets so boot can fill it. See D3 in `docs/DISTRIBUTION.md`. |

@@ -226,11 +226,13 @@ seven available rows. QoL W1 will need another page or a submenu.
   a point where START works. Scripts, fades, battles, other menus, forced
   movement, link/Union Room, Safari, Battle Pike, Pyramid and the partner
   room are excluded. The owner can widen these contexts later.
-- START keeps its original opening view at the first entry (including
-  the G3 screenshot). Moving the cursor expands the window to include
-  QUIT GAME after EXIT. UP from the first entry selects it directly.
-  If reopening with the cursor below the first entry, the window opens
-  expanded. The ninth entry fits by dropping the vertical padding.
+- START always lists QUIT GAME after EXIT, from the first frame it
+  opens, in one window 10 tiles wide in both languages ("SAIR DO JOGO"
+  needs 66 dots after the cursor). UP from the first entry selects it
+  directly. The ninth entry fits by dropping the vertical padding. Until
+  2026-12-15 the menu opened in the GBA's 7-tile window at its first
+  entry and was rebuilt wider on the first UP or DOWN (the owner's OLED
+  report); the G3 start-menu screenshot was regenerated for the fix.
   The prompt reads “Quit the game? Progress since your last save will be
   lost.” It defaults to NO. NO or B returns to START. YES exits
   through the normal shutdown path without an automatic save.
