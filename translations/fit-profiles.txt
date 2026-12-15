@@ -557,3 +557,8 @@ var key Route124_DivingTreasureHuntersHouse_Text_* STR_VAR_1=78 STR_VAR_2=78
 use field key MossdeepCity_GameCorner_1F_Text_*
 # STR_VAR_2 is a player name or a measurement. STR_VAR_3 is a measurement.
 var file data/maps/SootopolisCity_LotadAndSeedotHouse/scripts.inc STR_VAR_2=48 STR_VAR_3=30
+# The flavor is the full name of a colored POKéBLOCK. The base uses a map name.
+var key MossdeepCity_House1_Text_ItLikesXPokeblocks STR_VAR_1=96
+var key MossdeepCity_House4_Text_YouMadeSecretBaseNearX STR_VAR_1=120
+# GetWeekCount clamps the launch counter to 9999.
+var key MossdeepCity_SpaceCenter_1F_Text_*SuccessfulLaunchNumber STR_VAR_1=24

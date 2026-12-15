@@ -205,3 +205,4 @@ authority for every name; this lists the rules that built them.
 | LILYCOVE DEPARTMENT STORE | LOJA DE DEPARTAMENTOS DE LILYCOVE | own |
 | POKéMON CONTEST HALL | SALÃO DE CONCURSOS POKéMON | own |
 | POKéBLOCK FEEDER | COMEDOURO DE {POKEBLOCK}S | own |
+| MIND BADGE | INSÍGNIA MENTE | own |
