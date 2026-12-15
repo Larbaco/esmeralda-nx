@@ -4,9 +4,9 @@
 # ELF for symbolizing a crash.txt.
 #
 # The NRO copies its INCBIN'd assets (graphics, palettes, tilemaps, map
-# blocks, sound samples) and songs from the player's ROM at boot, and the leak check
-# below fails the job if any of their bytes are in it (docs/DISTRIBUTION.md,
-# D1–D2). Text and tables are still built in (D3–D4), so it stays a
+# blocks, sound samples), songs, English text and Latin fonts from the
+# player's ROM at boot (docs/DISTRIBUTION.md, D1–D3). Some tables are
+# still built in (D4), so it stays a
 # private artifact of this private repo: no Release, nothing public
 # (CLAUDE.md rule 1, PLAN.md "Assets"). The build needs no ROM; the game
 # checks the owner's rom.gba on the SD card when it starts.
@@ -48,11 +48,15 @@ jobs:
       - name: Verify all m4a relocations on the host
         run: python3 -I tests/dist/songs.py build/nx-game/pret
 
-      - name: Leak check, no INCBIN or song bytes in the NRO (tools/dist/leak-check.py)
+      - name: Compare ROM-loaded Latin fonts and widths with patch 0110
+        run: python3 -I tests/dist/fonts.py build/nx-game/pret
+
+      - name: Leak check for INCBIN files, songs, text and fonts
         run: |
           set -o pipefail
           python3 -I tools/dist/leak-check.py build/nx-game/esmeraldanx.nro \
-            --pret build/nx-game/pret --fail-on-incbin --fail-on-songs | tee -a "$GITHUB_STEP_SUMMARY"
+            --pret build/nx-game/pret --elf build/nx-game/cmake/esmeralda.elf \
+            --fail-on-incbin --fail-on-songs --fail-on-text --fail-on-fonts | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Lay out the SD folder
         run: |

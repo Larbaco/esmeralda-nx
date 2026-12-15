@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Which bytes of a binary are Nintendo content (docs/DISTRIBUTION.md, D0).
 
-    leak-check.py TARGET --pret PRET [--fail-on-incbin] [--fail-on-songs]
+    leak-check.py TARGET --pret PRET [--elf ELF] [--fail-on-incbin] [--fail-on-songs] [--fail-on-text] [--fail-on-fonts]
     leak-check.py TARGET --rom ROM [--table TSV] [--elf ELF]
 
 TARGET is an NRO or an ELF (an ELF is read section by section: the
@@ -15,6 +15,11 @@ in a run of at least 64 bytes equal to a run of a reference file:
           an INCBIN'd file's (the from-ROM build must carry none).
           --fail-on-songs also checks mid2agb sequences with GBA and native
           branch operands, including complete sequences below 64 bytes.
+          --fail-on-text also checks script and C text, including informative
+          whole strings of 8+ bytes. Allow the catalog's own occurrences.
+          --fail-on-fonts independently checks unpatched Latin fonts and widths.
+          With --elf, verify every text and font destination in the NRO
+          against the inventory, even one-byte strings and duplicates.
   --rom   the reference is the whole ROM, so songs, text and tables count
           too. A ROM range the asset table lists (platform/dist/rom_assets.tsv,
           when there is one) takes that file's category; anything else takes a category from the
@@ -38,8 +43,12 @@ import re
 import struct
 import sys
 from bisect import bisect_right
+from collections import Counter, defaultdict
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import romfonts  # noqa: E402
+import romtext  # noqa: E402
 from incbin import load_own_assets, load_table, site_files  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -169,7 +178,7 @@ def pret_references(pret):
         full = os.path.join(pret, path)
         if os.path.isfile(full):
             with open(full, "rb") as f:
-                refs.append((path, f.read(), path in incbin))
+                refs.append((path, romfonts.original_asset(path, f.read()), path in incbin))
     return refs
 
 
@@ -264,6 +273,107 @@ def song_leaks(pret, chunks):
     return total
 
 
+def check_sites(elf, chunks, expected, kind):
+    """Read the NRO's actual copy records using its companion ELF layout.
+
+    This also checks every occurrence too small or repetitive to identify
+    in a byte scan. BSS isn't in the file (the icon may overlap its VA).
+    """
+    if not elf:
+        return
+    image = chunks[0][1]
+    if image[16:20] != b"NRO0":
+        raise SystemExit("leak-check: --pret --elf expects an NRO target")
+    registry = elf.sections[elf.names.index("romasset_sites")]
+    bss = elf.sections[elf.names.index(".bss")]
+    start, size = registry[3], registry[5]
+    data = image[start:start + size]
+    if data != elf.data[registry[4]:registry[4] + size]:
+        raise SystemExit("leak-check: NRO and ELF registries differ")
+    found = Counter()
+    for dst, offset, length in struct.iter_unpack("<QII", data):
+        key = offset, length
+        if key not in expected:
+            continue
+        found[key] += 1
+        if bss[3] <= dst and dst + length <= bss[3] + bss[5]:
+            continue
+        if not dst or dst + length > bss[3] or any(image[dst:dst + length]):
+            raise SystemExit(f"leak-check: FAIL: invalid or initialized {kind} site at {dst:#x}")
+    if found != expected:
+        raise SystemExit(f"leak-check: FAIL: {kind} sites do not match the inventory")
+    print(f"  {kind}: {sum(found.values())} empty ROM destinations verified")
+
+
+def font_leaks(pret, chunks, layout=None):
+    rows = load_table(os.path.join(ROOT, "platform/dist/rom_assets.tsv"))
+    fonts = romfonts.width_assets(Path(pret, "src/fonts.c").read_text())
+    for path in rows:
+        if romfonts.LATIN.fullmatch(path):
+            fonts[path] = romfonts.original_asset(path, Path(pret, path).read_bytes())
+    if len(fonts) != 10:
+        raise SystemExit("leak-check: expected five Latin fonts and widths")
+    refs = []
+    for path, data in fonts.items():
+        if hashlib.sha1(data).hexdigest() != rows[path][2]:
+            raise SystemExit(f"leak-check: stale font: {path}")
+        refs.append((path, data, True))
+    check_sites(layout, chunks, Counter((rows[p][0] | (1 << 31), len(d)) for p, d in fonts.items()), "fonts")
+    index = build_index(refs)
+    return sum(b - a for _, data, _ in chunks for a, b, _, _ in find_runs(data, refs, index))
+
+
+def text_leaks(pret, chunks, layout=None):
+    # Keep all candidates sharing a prefix. Most menu and name strings
+    # are much shorter than D0's window. Tiny strings and bare control
+    # sequences also occur in machine instructions and data tables.
+    width = 8
+    table = romtext.TextIndex()
+    refs, prefixes, seen = [], defaultdict(set), set()
+    expected = Counter()
+    for source, data in romtext.references(pret):
+        expected[table.entry(data)] += 1
+        key = romtext.digest(data)
+        if key in seen:
+            continue
+        seen.add(key)
+        if len(data) >= MIN_RUN:
+            refs.append((source, data, False))
+        if len(data) >= width and informative(data):
+            prefixes[data[:width]].add(data)
+    if not seen or seen != table.rows.keys():
+        raise SystemExit("leak-check: text inventory differs from rom_text.tsv")
+    check_sites(layout, chunks, expected, "text")
+    index = build_index(refs)
+
+    def whole(data):
+        for i in range(len(data) - width + 1):
+            for text in prefixes.get(data[i:i + width], ()):
+                if data.startswith(text, i):
+                    yield i, text
+
+    # Some translations share a name, suffix or control sequence with
+    # English. Budget exactly the occurrences in the generated PT literals,
+    # never exempt a symbol or a whole string from the scan.
+    allowed = Counter()
+    for path in Path(pret, "include/platform").glob("ptbr_src_*.inc"):
+        for _, _, pt in romtext.c_literals(path.read_text(), pret):
+            allowed.update(text for _, text in whole(pt))
+    total = 0
+    for _, data, _ in chunks:
+        matches = [(a, b) for a, b, _, _ in find_runs(data, refs, index)]
+        for i, text in whole(data):
+            if allowed[text]:
+                allowed[text] -= 1
+            else:
+                matches.append((i, i + len(text)))
+        end = 0
+        for a, b in sorted(matches):
+            total += max(0, b - max(a, end))
+            end = max(end, b)
+    return total
+
+
 def report(totals, total_size, title):
     print(title)
     whole = sum(totals.values())
@@ -282,7 +392,7 @@ def main(argv):
         a = args.pop(0)
         if a in ("--pret", "--rom", "--table", "--elf", "--top"):
             opts[a] = args.pop(0)
-        elif a in ("--fail-on-incbin", "--fail-on-songs"):
+        elif a in ("--fail-on-incbin", "--fail-on-songs", "--fail-on-text", "--fail-on-fonts"):
             flags.add(a)
         else:
             rest.append(a)
@@ -311,6 +421,14 @@ def main(argv):
         for path, size in sorted(per_file.items(), key=lambda kv: -kv[1])[:top]:
             print("    %10d  %s" % (size, path))
         failed = False
+        layout = Elf(opts["--elf"]) if "--elf" in opts else None
+        for category, check in (("text", text_leaks), ("fonts", font_leaks)):
+            if "--fail-on-" + category in flags:
+                size = check(opts["--pret"], chunks, layout)
+                print("  %-26s %12d bytes" % (category, size))
+                if size:
+                    print(f"leak-check: FAIL: {size} bytes of {category} in {rest[0]}")
+                    failed = True
         if "--fail-on-songs" in flags:
             songs = song_leaks(opts["--pret"], chunks)
             print("  %-26s %12d bytes" % ("m4a sequences", songs))
