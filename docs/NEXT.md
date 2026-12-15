@@ -447,7 +447,7 @@ are fixed in 0065 and 0066.
 |---|---|---|
 | HMs FROM BAG (MO DA MOCHILA) | `qol_hm_from_bag` | when no Pokemon knows CUT, SURF, STRENGTH, ROCK SMASH, WATERFALL, DIVE, FLY or FLASH and the bag has its HM, a Pokemon that can learn it (else the first that is not an Egg) uses it; FLY and FLASH appear in the party menu. The badges are still required, as the game checks them |
 | SURE BITE (PESCA CERTA) | `qol_sure_bite` | every cast bites: A during the dots goes to "Oh! A bite!", the line waits for A with no timeout, one round. The wild Pokemon is the game's roll. A map with no fishing Pokemon still says "Not even a nibble" |
-| SUMMARY IV/EV (RESUMO IV/EV) | `qol_summary_ivs` | the skills page colors a stat the nature raises red and one it lowers blue; A cycles STATS, IVs and EVs (the title tab reads POKéMON IVs / EVs, IVs / EVs POKéMON in Portuguese); HIDDEN POWER's type icon shows the type its IVs make |
+| SUMMARY IV/EV (RESUMO IV/EV) | `qol_summary_ivs` | the skills page colors a stat the nature raises red and one it lowers blue; A cycles STATS, IVs and EVs (the title tab reads POKéMON IVs / EVs, IVs / EVs POKéMON in Portuguese) and the view stays while UP and DOWN change the Pokémon, the page changes and the summary screen closes and opens, until the game is closed (patch 0259); HIDDEN POWER's type icon shows the type its IVs make |
 | R SWAPS BIKE (R TROCA BICI.) | `qol_bike_swap` | R while riding swaps the Mach and Acro Bikes at the next step, with a bell: the bag's bike changes in its slot and the registered item follows, as Rydel's swap writes them. Not in an Acro trick, a forced move, on rails or a muddy slope; on foot R does nothing |
 | REPEAT MEDICINE (REPETIR REMÉDIO) | `qol_repeat_medicine` | a Potion or other medicine, a Rare Candy (also after its evolution or new move) or a PP item used from the field bag leaves the party menu open while the bag has another; B leaves |
 | FAST NURSE (CURA RÁPIDA) | `qol_fast_heal` | the nurse heals without her question (answered YES), her "I'll take your POKéMON", her bow and her farewell: one A, at "We've restored your POKéMON". The heal is the game's script. 410 frames instead of 934 with A mashed |
@@ -455,7 +455,9 @@ are fixed in 0065 and 0066.
 | R: LAST BALL (R: ÚLTIMA BOLA) | `qol_last_ball` | R in a wild battle's action menu throws, without the bag, the ball thrown last this session if the bag has one, else the POKé BALLS pocket's first. One ball is used as from the bag; the box-full message refuses it. Not in trainer, link, Frontier or Pyramid battles. Inside the bag R still turns the pocket (L/R BAG POCKET) |
 
 boot.log: `qol: hm from bag, move 57`, `qol: sure bite, rod 0`,
-`qol: summary view 1`, `qol: summary hidden power type 8`,
+`qol: summary view 1`, `qol: summary opens on view 2`,
+`qol: summary kept view 2 for another Pokemon`,
+`qol: summary kept view 2 on the skills page`, `qol: summary hidden power type 8`,
 `qol: bike swap to 272`, `qol: repeat medicine, item 13`,
 `qol: fast heal, 0`, `qol: b to run, 0`, `qol: last ball, item 4`, and each
 toggle's `scene: qol_<key>=on`.
@@ -469,6 +471,11 @@ Choices the owner may revisit:
 - The last ball is remembered for the session only.
 - SUMMARY IV/EV shows IVs and EVs, which the game hides (the owner asked
   for them); it also works on the Battle Factory's rental Pokemon.
+- The view is the player's choice for the session: kept across Pokemon,
+  pages and screens (not saved, so a new session starts on STATS). The other
+  choice was to go back to STATS when the summary screen closes; the title
+  tab and the "A SWITCH" prompt say which view is up either way. With the
+  toggle off the next screen starts on STATS.
 
 `tests/qol-w3a/run.sh` (the `qol-w3a` group of `tools/perf-gates.sh`) plays
 the page, then each scenario from the menus replay's save in Petalburg and
@@ -477,6 +484,79 @@ item, HP), off and on. Untested at runtime: CUT, STRENGTH, ROCK SMASH,
 WATERFALL, DIVE and FLASH (the same hook as SURF and FLY), the Gold Card
 nurse, double battles, the Battle Pyramid, BUTTON MODE LR. Evidence:
 `docs/evidence/qol-w3a/` (`tools/evidence/qol-w3a.sh`).
+
+### SUMMARY IV/EV after the owner's OLED run (2026-12-15)
+
+The owner played NRO 3880fba on the OLED (pt-BR, widescreen, ZR step 3) with
+SUMMARY IV/EV turned on in the OPTION menu at frame 3295, and reported two
+things.
+
+**1. The view was lost between Pokemon.** 0258 set the view back to STATS in
+`Task_ChangeSummaryMon`, `ChangePage` and `ShowPokemonSummaryScreen`. The log
+shows it: the A at frame 48784 made the view IVs (`qol: summary view 1`); the
+Pokemon was then changed with DOWN, UP, UP, DOWN, DOWN (49071 to 49254) and
+the next A, at 49299, logged `view 1` again, where the view kept would have
+been 2 (EVs); the same at 51521 after DOWN, UP, DOWN. Patch 0259 keeps the
+view: UP and DOWN print the next Pokemon's numbers in it, pages and the
+screen keep it, and the toggle off resets it, so turning it on again starts
+on STATS. `tests/qol-w3a/summary-keep.replay` fails at its first `expect`
+after a DOWN without 0259 (line 43, `sQolSummaryView` is 0) and passes with
+it; `summary-skills.replay` and `summary.sh` check the same from the first
+Pokemon's IVs to the second's, the moves page and back.
+
+**2. The "crash" on the IV screen was neither a crash nor a hang of the
+game.** The run's files are `boot.log`, `stderr.log` and `frames.csv`; there
+is no `crash.txt`.
+
+- `frames.csv` has a row for every game frame, 0 to 55317, none missing. The
+  1,983 frames after the last key (DOWN, frames 53326-53334, to the next
+  Pokemon) are the idle summary screen: `game_ms` 0.017 ms and `work_ms`
+  0.4 ms, as in the 2,000 idle frames before the A at 51521. The game was
+  waiting in `Task_HandleInput` when the file ends. A hang stops the rows
+  while the log's clock goes on (the writer thread flushes every 200 ms).
+- The two `pace: N ms behind, resync` lines (frames 46475 and 55142) are one
+  frame each with `late_ms` 1,462 and 1,308 and `work_ms` 0.5: the process
+  was not running, which is HOME (or the console's capture button)
+  suspending it, not the game's work. The log ended 175 frames after the
+  second.
+- A close from HOME ends a log with no `exit:` line, as the system ends the
+  suspended process. Six of the seven earlier runs of the NRO end that way
+  (the last line a `pace:` or `ff:` line, and frames.csv goes on for 149 and
+  326 frames after the `pace:` line in the two that have one); the one with
+  `exit:` lines is QUIT GAME, and the three others are the skeleton. The
+  crash handler writes `crash.txt` for a CPU exception only.
+- "Y bag pressed" (frame 48110) is `input.c` logging the key on any screen;
+  only the field's start menu acts on it (`Y open bag`), and no such line
+  follows. The bag was not opened.
+
+On the host, the owner's party (the save only copied to a temporary folder,
+never committed), pt-BR, the toggle on and the owner's key runs from
+`frames.csv` (each key held and released at its frame) gave the same twelve
+`qol: summary view` lines in the same order, and the same last screens: the
+IVs of the fourth Pokemon at frame 51527, then DOWN to the fifth, shown as
+STATS (the first bug). 166 randomly mashed runs of the summary screen with the
+toggle on (A, UP, DOWN, LEFT, RIGHT, L, R, X, Y, ZL and ZR, 0 to 40 frames
+apart, closing and opening the screen between bursts) did not hang or crash,
+and 100 more on each host build with 0259 and 0260. A UBSAN/ASAN build of
+them showed one memory fault on this screen's path: `PutPageWindowTilemaps`
+put `WINDOW_NONE`'s tilemap (index 255 of `gWindows[32]`), which in the NRO
+is `gMPlayTrack_SE2`'s ninth track (found from `esmeralda.elf`), usually
+zero. Patch 0260 skips it. It is not the owner's "crash": the log shows the
+game healthy until it was closed. What the owner saw cannot be told from the
+files; the first bug is what the IV screen did at 53326. If a freeze or a
+black screen comes back, read `frames.csv` (do the rows go on, is `game_ms`
+still 0.02 ms) and the last `qol: summary` lines.
+
+Gates for the two fixes (patches 0259 and 0260; NRO 5297b22d built from
+729be95, 2026-12-15): `tools/perf-gates.sh` passed all eleven groups on both
+host builds (compiled in and from the ROM; menus 65 screenshots equal, saves
+32 passed and 0 failed, settings 62, qol-ui 41, qol 63, qol-w2 32, qol-w3b 81,
+qol-w3a 159 checks, 21 of them new); `tests/translation/run.sh` passed on
+both; `tests/dist/` catalog (5,750 rows), fonts (5), songs (530) and tables
+(4,067 ranges, `build/dev-rom` and the NRO's build) passed;
+`tools/dist/leak-check.py` found 0 bytes with all five `--fail-on` flags and
+`--elf`; `tests/route/run-nx.sh` matched all 390 log lines and 12 screenshots
+in Ryujinx; `tools/check-saves.sh --nro`, 23 passed and 0 failed.
 
 Gates (branch `qol-w3a` merged with music at every speed, QoL W3 9-16 and
 QoL W2; NRO 145e63cb, 2026-12-15): `tools/perf-gates.sh` passed all eleven
