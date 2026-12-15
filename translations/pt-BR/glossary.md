@@ -188,3 +188,12 @@ authority for every name; this lists the rules that built them.
 | DEWFORD HALL | SALÃO DE DEWFORD | own |
 | trendy phrase | expressão da moda | own. Allow space for two Easy Chat words in Dewford dialogue. |
 | SEASHORE HOUSE / MR. SEA | CASA DA PRAIA / SR. MAR | own |
+| BATTLE TENT | TENDA DE BATALHA | own |
+| Battle Swap Tournament | Torneio de Batalhas com Troca | own |
+| Set KO Tourney | Torneio de Nocaute em Ordem Fixa | own |
+| CYCLING ROAD | CICLOVIA | own |
+| TRICK HOUSE / TRICK MASTER | CASA DOS TRUQUES / MESTRE DOS TRUQUES | own |
+| GAME CORNER / COINS | SALÃO DE JOGOS / MOEDAS | own |
+| DYNAMO BADGE | INSÍGNIA DÍNAMO | own |
+| MOVE TUTOR | TUTOR DE GOLPES | own |
+| FOSSIL MANIAC | MANÍACO POR FÓSSEIS | own |
