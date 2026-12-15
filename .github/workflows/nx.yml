@@ -45,6 +45,9 @@ jobs:
       - name: Build the NRO (pinned devkitA64 image, tools/dk.sh)
         run: tools/build-nx.sh
 
+      - name: Verify all m4a relocations on the host
+        run: python3 -I tests/dist/songs.py build/nx-game/pret
+
       - name: Leak check, no INCBIN or song bytes in the NRO (tools/dist/leak-check.py)
         run: |
           set -o pipefail
