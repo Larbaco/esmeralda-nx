@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
 Date: Tue, 15 Dec 2026 12:45:37 -0300
-Subject: [PATCH] native: QoL HMs from the bag
+Subject: [PATCH 243/248] native: QoL HMs from the bag
 
 ON, a field move no party Pokemon knows still works when its HM is in the
 bag. CUT, ROCK SMASH, STRENGTH, WATERFALL and DIVE (and SURF's A at water)
@@ -21,10 +21,10 @@ OFF is the original game: every new line is behind the toggle.
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
  include/party_menu.h       |  3 ++
- src/field_control_avatar.c | 16 +++++++-
- src/party_menu.c           | 76 ++++++++++++++++++++++++++++++++++++++
- src/scrcmd.c               | 16 ++++++++
- 4 files changed, 110 insertions(+), 1 deletion(-)
+ src/field_control_avatar.c | 14 +++++++-
+ src/party_menu.c           | 73 ++++++++++++++++++++++++++++++++++++++
+ src/scrcmd.c               | 14 ++++++++
+ 4 files changed, 103 insertions(+), 1 deletion(-)
 
 diff --git a/include/party_menu.h b/include/party_menu.h
 index e5f1d43f7..23ec656e4 100644
@@ -41,21 +41,19 @@ index e5f1d43f7..23ec656e4 100644
  void ItemUseCB_RareCandy(u8 taskId, TaskFunc task);
  void ItemUseCB_SacredAsh(u8 taskId, TaskFunc task);
 diff --git a/src/field_control_avatar.c b/src/field_control_avatar.c
-index 15f1af73f..990ffabbe 100644
+index f56e7e2ec..ddc8a2cc2 100644
 --- a/src/field_control_avatar.c
 +++ b/src/field_control_avatar.c
-@@ -34,6 +34,10 @@
- #include "constants/map_types.h"
- #include "constants/songs.h"
+@@ -36,6 +36,8 @@
  #include "constants/trainer_hill.h"
-+#ifdef PLATFORM_NATIVE
+ #ifdef PLATFORM_NATIVE
+ #include "platform/port_settings.h"
 +#include "party_menu.h"
 +#include "constants/moves.h"
-+#endif
+ #endif
  
  static EWRAM_DATA u8 sWildEncounterImmunitySteps = 0;
- static EWRAM_DATA u16 sPrevMetatileBehavior = 0;
-@@ -456,9 +460,19 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
+@@ -466,9 +468,19 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
      return NULL;
  }
  
@@ -77,20 +75,10 @@ index 15f1af73f..990ffabbe 100644
  
      if (MetatileBehavior_IsWaterfall(metatileBehavior) == TRUE)
 diff --git a/src/party_menu.c b/src/party_menu.c
-index 1f6e06eb1..5cb9120d9 100755
+index 9d1719ed7..40c42150c 100755
 --- a/src/party_menu.c
 +++ b/src/party_menu.c
-@@ -72,6 +72,9 @@
- #include "constants/party_menu.h"
- #include "constants/rgb.h"
- #include "constants/songs.h"
-+#ifdef PLATFORM_NATIVE
-+#include "platform/port_settings.h"
-+#endif
- 
- enum {
-     MENU_SUMMARY,
-@@ -334,6 +337,9 @@ static bool8 CanLearnTutorMove(u16, u8);
+@@ -349,6 +349,9 @@ static bool8 CanLearnTutorMove(u16, u8);
  static u16 GetTutorMove(u8);
  static bool8 ShouldUseChooseMonText(void);
  static void SetPartyMonFieldSelectionActions(struct Pokemon *, u8);
@@ -100,7 +88,7 @@ index 1f6e06eb1..5cb9120d9 100755
  static u8 GetPartyMenuActionsTypeInBattle(struct Pokemon *);
  static u8 GetPartySlotEntryStatus(s8);
  static void Task_UpdateHeldItemSprite(u8);
-@@ -2624,6 +2630,9 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
+@@ -2759,6 +2762,9 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
              }
          }
      }
@@ -110,7 +98,7 @@ index 1f6e06eb1..5cb9120d9 100755
  
      if (!InBattlePike())
      {
-@@ -3730,6 +3739,10 @@ static void CursorCb_FieldMove(u8 taskId)
+@@ -3873,6 +3879,10 @@ static void CursorCb_FieldMove(u8 taskId)
          }
          else if (sFieldMoveCursorCallbacks[fieldMove].fieldMoveFunc() == TRUE)
          {
@@ -121,7 +109,7 @@ index 1f6e06eb1..5cb9120d9 100755
              switch (fieldMove)
              {
              case FIELD_MOVE_MILK_DRINK:
-@@ -4716,6 +4729,69 @@ bool8 MonKnowsMove(struct Pokemon *mon, u16 move)
+@@ -4859,6 +4869,69 @@ bool8 MonKnowsMove(struct Pokemon *mon, u16 move)
      return FALSE;
  }
  
@@ -192,20 +180,18 @@ index 1f6e06eb1..5cb9120d9 100755
  {
      StringExpandPlaceholders(gStringVar4, str);
 diff --git a/src/scrcmd.c b/src/scrcmd.c
-index b4b91cbf5..2fdb84e5c 100644
+index 5e3c8882b..a4ef61c71 100644
 --- a/src/scrcmd.c
 +++ b/src/scrcmd.c
-@@ -49,6 +49,9 @@
- #include "tv.h"
- #include "window.h"
+@@ -51,6 +51,7 @@
  #include "constants/event_objects.h"
-+#ifdef PLATFORM_NATIVE
+ #ifdef PLATFORM_NATIVE
+ #include "port_qol_w3b.h"
 +#include "platform/port_settings.h"
-+#endif
+ #endif
  
  typedef u16 (*SpecialFunc)(void);
- typedef void (*NativeFunc)(void);
-@@ -1738,6 +1741,19 @@ bool8 ScrCmd_checkpartymove(struct ScriptContext *ctx)
+@@ -1752,6 +1753,19 @@ bool8 ScrCmd_checkpartymove(struct ScriptContext *ctx)
              break;
          }
      }

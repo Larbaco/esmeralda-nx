@@ -1,0 +1,15 @@
+# FAST WARPS (tests/qol-w3b/run.sh), from the menus replay's save in
+# Petalburg: into the Pokemon Center by its door and out by its mat. run.sh
+# compares the frames each warp took, off and on.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field & !fade max 600
+log warp 1
+walk-to 20 16
+wait-until field & !fade max 600
+expect map=MAP_PETALBURG_CITY_POKEMON_CENTER_1F
+log warp 2
+hold DOWN until map=MAP_PETALBURG_CITY max 600
+wait-until field & !fade max 600
+log warps done

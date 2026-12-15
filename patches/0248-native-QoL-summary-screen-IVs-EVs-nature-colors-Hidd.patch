@@ -1,8 +1,8 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
 Date: Tue, 15 Dec 2026 12:56:35 -0300
-Subject: [PATCH] native: QoL summary screen, IVs, EVs, nature colors, Hidden
- Power's type
+Subject: [PATCH 248/248] native: QoL summary screen, IVs, EVs, nature colors,
+ Hidden Power's type
 
 SUMMARY IV/EV, with qol_summary_ivs on. The skills page draws the numbers
 of ATTACK to SPEED red where the nature raises the stat and blue where it

@@ -1,0 +1,14 @@
+# The NRO (rev 676ca4941f) under Ryujinx (tools/ryu-run.sh): boot.log's qol lines.
+# Each replay's run log, pictures and these lines equal the Linux build's.
+# tests/qol-w3b/party.replay with every W3 toggle on (SKIP INTRO included):
+qol: skip intro at frame 1
+qol: party select: switch from slot 0 at frame 219
+qol: party select: swap with slot 1 at frame 253
+qol: party nickname, slot 0 at frame 486
+qol: quick save at frame 751
+# tests/qol-w3b/relearn.replay with qol_party_relearn=on:
+qol: party relearn: learned, HEART SCALE paid, slot 0 at frame 625
+# tests/qol-w3b/berries.replay with qol_quick_berries=on:
+qol: quick berries: tree 11 at frame 3044
+qol: quick berries: tree 12 at frame 3199
+qol: quick berries: tree 13 at frame 3334

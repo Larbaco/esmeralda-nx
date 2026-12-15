@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
 Date: Tue, 15 Dec 2026 11:19:59 -0300
-Subject: [PATCH] native: the QOL page's W3 rows, part one
+Subject: [PATCH 240/248] native: the QOL page's W3 rows, part one
 
 Eight more QoL toggles of W3 (docs/NEXT.md, items 1 to 8) on the QOL page,
 OFF by default (the original game), kept in settings.txt and never in the
@@ -16,7 +16,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  2 files changed, 32 insertions(+)
 
 diff --git a/include/platform/port_settings.h b/include/platform/port_settings.h
-index 288796535..0c04eb7d6 100644
+index e4cfaf7a0..09f87a6d6 100644
 --- a/include/platform/port_settings.h
 +++ b/include/platform/port_settings.h
 @@ -22,6 +22,14 @@ enum
@@ -31,14 +31,14 @@ index 288796535..0c04eb7d6 100644
 +    PORT_SETTING_QOL_FAST_HEAL,
 +    PORT_SETTING_QOL_B_TO_RUN,
 +    PORT_SETTING_QOL_LAST_BALL,
-     PORT_BIND_A,
-     PORT_BIND_B,
-     PORT_BIND_SELECT,
+     PORT_SETTING_QOL_PARTY_SHORTCUTS,
+     PORT_SETTING_QOL_SKIP_INTRO,
+     PORT_SETTING_QOL_QUICK_SAVE,
 diff --git a/src/option_menu.c b/src/option_menu.c
-index cab003497..d333f12b5 100644
+index a209a4c88..ff5605fb6 100644
 --- a/src/option_menu.c
 +++ b/src/option_menu.c
-@@ -1062,6 +1062,22 @@ static const u8 sText_QolPcBDrop[] = _("PC: B DROPS");
+@@ -1063,6 +1063,22 @@ static const u8 sText_QolPcBDrop[] = _("PC: B DROPS");
  static const u8 sText_QolPcBDropPt[] = _("PC: B SOLTA");
  static const u8 sText_QolExpShareAll[] = _("EXP. SHARE ALL");
  static const u8 sText_QolExpShareAllPt[] = _("EXP. P/ TODOS");
@@ -58,10 +58,10 @@ index cab003497..d333f12b5 100644
 +static const u8 sText_QolBToRunPt[] = _("B VAI P/ FUGIR");
 +static const u8 sText_QolLastBall[] = _("R: LAST BALL");
 +static const u8 sText_QolLastBallPt[] = _("R: ÚLTIMA BOLA");
- static const u8 sText_QolInstant[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}INSTANT");
- static const u8 sText_QolInstantPt[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}IMEDIATA");
- static const u8 sText_QolScrollUp[] = _("{UP_ARROW}");
-@@ -1086,6 +1102,14 @@ static const struct PortOptionRow sQolOptionRows[] =
+ static const u8 sText_QolPartyShortcuts[] = _("PARTY/PC MENUS");
+ static const u8 sText_QolPartyShortcutsPt[] = _("MENUS EQUIPE/PC");
+ static const u8 sText_QolSkipIntro[] = _("SKIP INTRO");
+@@ -1148,6 +1164,14 @@ static const struct PortOptionRow sQolOptionRows[] =
      QOL_TOGGLE(PORT_SETTING_QOL_REPEL_PROMPT, sText_QolRepelPrompt),
      QOL_TOGGLE(PORT_SETTING_QOL_PC_B_DROP, sText_QolPcBDrop),
      QOL_TOGGLE(PORT_SETTING_QOL_EXP_SHARE_ALL, sText_QolExpShareAll),
@@ -73,6 +73,6 @@ index cab003497..d333f12b5 100644
 +    QOL_TOGGLE(PORT_SETTING_QOL_FAST_HEAL, sText_QolFastHeal),
 +    QOL_TOGGLE(PORT_SETTING_QOL_B_TO_RUN, sText_QolBToRun),
 +    QOL_TOGGLE(PORT_SETTING_QOL_LAST_BALL, sText_QolLastBall),
- };
- 
- #define QOL_ROW_CANCEL ARRAY_COUNT(sQolOptionRows)
+     QOL_TOGGLE(PORT_SETTING_QOL_PARTY_SHORTCUTS, sText_QolPartyShortcuts),
+     QOL_TOGGLE(PORT_SETTING_QOL_SKIP_INTRO, sText_QolSkipIntro),
+     QOL_TOGGLE(PORT_SETTING_QOL_QUICK_SAVE, sText_QolQuickSave),

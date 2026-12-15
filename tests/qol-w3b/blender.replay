@@ -1,0 +1,24 @@
+# QUICK BERRIES, the BERRY BLENDER (tests/qol-w3b/run.sh), from a fixture of
+# the menus replay's save that continues in Lilycove's Contest lobby below
+# the blender of two (a POKeBLOCK CASE and berries in the bag). YES, YES, a
+# CHERI BERRY: run.sh compares the frames from the blender's start to its
+# spin, as the three berries go in one at a time or at once.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field & !fade max 600
+expect map=MAP_LILYCOVE_CITY_CONTEST_LOBBY
+face UP
+press A until task:script_menu.c:Task_HandleYesNoInput max 600
+press A until !task:script_menu.c:Task_HandleYesNoInput max 300
+press A until task:script_menu.c:Task_HandleYesNoInput max 600
+press A until cb2=CB2_BagMenuRun & !fade max 1200
+wait 30
+press A until cb2=berry_blender.c:CB2_StartBlenderLocal max 600
+log blender start
+wait-until !fade max 600
+wait 50
+screenshot blender-throw
+wait-until cb2=berry_blender.c:CB2_PlayBlender max 3000
+log blender spin
+screenshot blender-spin

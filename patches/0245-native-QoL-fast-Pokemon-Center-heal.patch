@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
 Date: Tue, 15 Dec 2026 12:53:16 -0300
-Subject: [PATCH] native: QoL fast Pokemon Center heal
+Subject: [PATCH 245/248] native: QoL fast Pokemon Center heal
 
 ON, the nurse heals without the wait. The scripts run as they are, so the
 heal itself (the healing machine, HealPlayerParty, the stat, the Pokerus and
@@ -22,22 +22,22 @@ OFF is the original game: every new line is behind the toggle.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
- src/scrcmd.c | 74 ++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 74 insertions(+)
+ src/scrcmd.c | 72 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
 
 diff --git a/src/scrcmd.c b/src/scrcmd.c
-index 2fdb84e5c..fb4b662b1 100644
+index a4ef61c71..cb432c44f 100644
 --- a/src/scrcmd.c
 +++ b/src/scrcmd.c
-@@ -51,6 +51,7 @@
- #include "constants/event_objects.h"
+@@ -52,6 +52,7 @@
  #ifdef PLATFORM_NATIVE
+ #include "port_qol_w3b.h"
  #include "platform/port_settings.h"
 +#include "constants/event_object_movement.h"
  #endif
  
  typedef u16 (*SpecialFunc)(void);
-@@ -82,6 +83,67 @@ extern const SpecialFunc gSpecials[];
+@@ -83,6 +84,67 @@ extern const SpecialFunc gSpecials[];
  extern const u8 *gStdScripts[];
  extern const u8 *gStdScripts_End[];
  
@@ -105,7 +105,7 @@ index 2fdb84e5c..fb4b662b1 100644
  static void CloseBrailleWindow(void);
  
  // This is defined in here so the optimizer can't see its value when compiling
-@@ -262,6 +324,10 @@ bool8 ScrCmd_callstd(struct ScriptContext *ctx)
+@@ -263,6 +325,10 @@ bool8 ScrCmd_callstd(struct ScriptContext *ctx)
      u8 index = ScriptReadByte(ctx);
      const u8 **ptr = &gStdScripts[index];
  
@@ -116,7 +116,7 @@ index 2fdb84e5c..fb4b662b1 100644
      if (ptr < gStdScripts_End)
          ScriptCall(ctx, *ptr);
      return FALSE;
-@@ -1009,6 +1075,10 @@ bool8 ScrCmd_applymovement(struct ScriptContext *ctx)
+@@ -1018,6 +1084,10 @@ bool8 ScrCmd_applymovement(struct ScriptContext *ctx)
      u16 localId = VarGet(ScriptReadHalfword(ctx));
      const void *movementScript = (const void *)ScriptReadPtr(ctx);
  
@@ -127,14 +127,12 @@ index 2fdb84e5c..fb4b662b1 100644
      ScriptMovement_StartObjectMovementScript(localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, movementScript);
      sMovingNpcId = localId;
      return FALSE;
-@@ -1283,6 +1353,10 @@ bool8 ScrCmd_message(struct ScriptContext *ctx)
- 
+@@ -1293,6 +1363,8 @@ bool8 ScrCmd_message(struct ScriptContext *ctx)
      if (msg == NULL)
          msg = (const u8 *)ctx->data[0];
-+#ifdef PLATFORM_NATIVE
+ #ifdef PLATFORM_NATIVE
 +    if (QolNurseSkipsMessage(msg))
 +        return FALSE;
-+#endif
+     msg = QolItemMessage(msg);
+ #endif
      ShowFieldMessage(msg);
-     return FALSE;
- }

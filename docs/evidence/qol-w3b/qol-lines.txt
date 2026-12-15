@@ -1,0 +1,50 @@
+bagpc-on: qol: full bag: item 13 sent to the PC at frame 3023
+berries-on: qol: quick berries: tree 11 at frame 3044
+berries-on: qol: quick berries: tree 12 at frame 3199
+berries-on: qol: quick berries: tree 13 at frame 3334
+blender-on: qol: quick berries: 3 berries thrown at once at frame 1054
+intro-on: qol: skip intro at frame 1
+matchcall-on: qol: match call skipped, trainer 318 at frame 71360
+page: scene: qol options at frame 387
+page: qol: event tickets: asked at frame 401
+page: qol: event tickets: declined at frame 407
+page: qol: event tickets: asked at frame 413
+page: qol: event tickets: gave item 275 at frame 425
+page: qol: event tickets: gave item 371 at frame 425
+page: qol: event tickets: gave item 370 at frame 425
+page: qol: event tickets: gave item 376 at frame 425
+page: qol: event tickets: 4 given at frame 425
+page: qol: event tickets: asked at frame 431
+page: qol: event tickets: 0 given at frame 443
+page: scene: qol_party_relearn=on at frame 451
+page: scene: qol_full_bag_to_pc=on at frame 455
+page: scene: qol_rematch_calls_only=on at frame 459
+page: scene: qol_quick_berries=on at frame 463
+page: scene: qol_poison_survive=on at frame 467
+page: scene: qol_fast_warps=on at frame 471
+page: scene: qol_quick_save=on at frame 475
+page: scene: qol_skip_intro=on at frame 479
+page: scene: qol_party_pc_shortcuts=on at frame 483
+page: scene: qol options at frame 495
+page: qol: event tickets: asked at frame 523
+page: qol: event tickets: declined at frame 529
+party-all: qol: skip intro at frame 1
+party-all: qol: party select: switch from slot 0 at frame 219
+party-all: qol: party select: swap with slot 1 at frame 253
+party-all: qol: party nickname, slot 0 at frame 486
+party-all: qol: quick save at frame 751
+party-on: qol: party select: switch from slot 0 at frame 381
+party-on: qol: party select: swap with slot 1 at frame 415
+party-on: qol: party nickname, slot 0 at frame 648
+party-on: qol: quick save at frame 913
+pcmenu-on: qol: pc menu: MOVE POKEMON first at frame 864
+pcmenu-on: qol: pc menu: MOVE POKEMON first at frame 997
+poison-on: qol: poison left slot 0 at 1 HP at frame 344
+relearn-all: qol: skip intro at frame 1
+relearn-all: qol: party relearn: learned, HEART SCALE paid, slot 0 at frame 465
+relearn-on: qol: party relearn: learned, HEART SCALE paid, slot 0 at frame 625
+title: scene: qol options at frame 311
+warp-on: qol: fast warp: fade out at frame 418
+warp-on: qol: fast warp: fade in at frame 440
+warp-on: qol: fast warp: fade out at frame 454
+warp-on: qol: fast warp: fade in at frame 476

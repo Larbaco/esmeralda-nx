@@ -17,7 +17,7 @@ used by one agent at a time.
 | Track | Order |
 |---|---|
 | **A. Distribution** (critical path) | D0+D1 (binary assets) and D2 (530 songs) were completed on 2026-12-14. D3 (English text and Latin fonts) was completed on 2026-12-15. It removed 1,013,189 ROM-matching bytes, including all 824,417 bytes of text, and the NRO lost 856,064 bytes. D4 (data tables) was completed on 2026-12-15 under the owner's option C, hybrid: the 112,992 bytes the NRO still held equal to the ROM now load from it (4,067 ranges, 171,145 bytes), and the decompiled structs with native pointers stay code. 192 bytes remain, all budgeted GCC literal pools and newlib's month table (`docs/DISTRIBUTION.md`, D4). D5 was completed on 2026-12-15: the history was audited and rewritten (the Gmail address, the Switch user ID, the LAN address and the machine paths are gone; SHAs from before then map through `docs/evidence/d5/commit-map.txt`), the old Actions runs and artifacts were deleted, the repository is public, and `v0.1.0-preview.1` is released: https://github.com/Larbaco/esmeralda-nx/releases/tag/v0.1.0-preview.1 (`docs/DISTRIBUTION.md`, D5). **Next:** releases from `main` as features land (`docs/RELEASES.md`); keep the leak check at 0 unbudgeted bytes at each pret bump. |
-| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15, below; still untested: double, Frontier and Safari battles, move animations with their own background). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (done 2026-12-15, "Music at every speed" below). 5. QoL W2. 6. QoL W3 (items 1 to 8 done 2026-12-15, below). 7. The map zoom-out, last. |
+| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15, below; still untested: double, Frontier and Safari battles, move animations with their own background). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (done 2026-12-15, "Music at every speed" below). 5. QoL W2. 6. QoL W3 (items 1 to 16 done 2026-12-15, below). 7. The map zoom-out, last. |
 | **C. Translation** | Waves 1 to 3 of `docs/TRANSLATION.md` are done (2026-12-14, branch `w11-ptbr-waves`): 43,300 words, 25% of the text, and patches 0111 to 0118 for natural Portuguese behind `PortLanguageIsPtBr()`. Patches 0150–0153 add the runtime LANGUAGE setting and the catalog overlay. A native speaker's review comes next, then the art with English words (type chips, `Lv`/`HP`), then wave 4 (127,000 words, after the release or when the owner asks). D3 verified all 5,750 catalog pairs against both host builds. |
 | **Owner** | Test on the OLED: profiles, the forwarder, and the `boot.log` `profile:` lines read over FTP. D4 decided 2026-12-15 (option C). D5 keeps the box-art icon. Left from D5: turn on "Keep my email address private" and "Block command line pushes that expose my email" (GitHub → Settings → Emails; the `gh` token lacks the `user` scope), and optionally ask GitHub Support to purge the pre-rewrite commits, which GitHub still serves by SHA. |
 
@@ -438,7 +438,7 @@ and `tests/qol/page.replay` the same up to its host-only LANGUAGE step.
 
 Items 1 to 8 of W3 are eight more rows of the QOL page, after W1's ten.
 All are OFF by default, kept in `settings.txt`, never in the save; OFF is
-the original game. Patches 0220-0228; two native crashes the tests found
+the original game. Patches 0240-0248; two native crashes the tests found
 are fixed in 0065 and 0066.
 
 | QOL row (Portuguese) | `settings.txt` | ON |
@@ -582,6 +582,77 @@ bytes with all five `--fail-on` flags and `--elf`; `tests/route/run-nx.sh`
 matched all 390 log lines and 12 screenshots; `tools/check-saves.sh
 --nro`, 0 failed; `tools/evidence/music-speed.sh` passed, its numbers
 unchanged by the merge.
+
+## QoL W3, items 9-16 (2026-12-15)
+
+Items 9 to 16 of W3: nine more rows of the QOL page and an EVENT TICKETS
+action, after the earlier rows. All nine toggles are OFF by default and
+kept in `settings.txt`, never in the save. Patches 0230-0233;
+`src/port_qol_w3b.c` holds the tickets, the full bag's fallback and the
+party menu's new words, `data/scripts/port_qol_berry.inc` the berry tree's
+short script.
+
+| Item | Page 3 row (Portuguese) | `settings.txt` | ON |
+|---|---|---|---|
+| 9 | PARTY/PC MENUS (MENUS EQUIPE/PC) | `qol_party_pc_shortcuts` | in the field's party menu SELECT starts SWITCH on the Pokemon under the cursor and a second SELECT swaps; NICKNAME after ITEM for a Pokemon the Name Rater would rename (the player's own, not an Egg); MOVE POKéMON first in the PC's menu |
+| 10 | SKIP INTRO (PULAR ABERTURA) | `qol_skip_intro` | the title screen at frame 38 instead of about 3200: the copyright screen's set-up frame, the save loaded, then the intro's end |
+| 10 | QUICK SAVE (SALVAR DIRETO) | `qol_quick_save` | saving over the same file does not ask "There is already a saved file"; a different file still asks |
+| 10 | FAST WARPS (PASSAGEM RÁPIDA) | `qol_fast_warps` | a warp's fade takes 2 steps each way instead of 8, and the old map's music fades in 16 frames instead of 32 or 64: a door in and a mat out take 222 frames, not 310 |
+| 11 | POISON: 1 HP (VENENO: 1 HP) | `qol_poison_survive` | the field poison takes no HP below 1 and does not flash for a Pokemon at 1, which stays poisoned |
+| 12 | QUICK BERRIES (FRUTAS RÁPIDAS) | `qol_quick_berries` | a tree's berries are picked with one message and no question; an empty patch opens the bag's BERRIES at once (B plants nothing); with the WAILMER PAIL a growing plant is watered with no message; in the BERRY BLENDER every berry goes in at once (124 frames sooner with three players) |
+| 13 | REMATCH CALLS (SÓ REVANCHES) | `qol_rematch_calls_only` | a registered trainer calls only to ask for a rematch (the pret wiki's `Get-Match-Calls-Only-If-Caller-Wants-a-Rematch`) |
+| 14 | FULL BAG TO PC (EXCESSO P/ O PC) | `qol_full_bag_to_pc` | an item a script gives or the player finds, with no room in its pocket, goes to the PC's item storage: "The BAG is full, so the POTION went to the PC." Not Key Items, not in the Battle Pyramid, not shop purchases |
+| 15 | PARTY RELEARN (RELEMBRAR GOLPE) | `qol_party_relearn` | RELEARN in the field's party menu while the bag has a HEART SCALE and the Pokemon a move to relearn: the Move Relearner, then back to the party; a move learned costs one HEART SCALE |
+| 16 | EVENT TICKETS (BILHETES EVENTO) | none: an action | A asks "GET THE EVENT TICKETS?" in the header and NO/YES in the row, NO first; YES gives the EON TICKET, AURORA TICKET, MYSTIC TICKET and OLD SEA MAP with their ship and "received" flags, as the Mystery Gift scripts do. A ticket the player has, was given, or whose Pokemon was met is skipped. Only with a game loaded (OPTION from START); from the title screen the row is faded. The flags and items go in the save when the player saves: the save stays valid and holds event content |
+
+boot.log lines: `scene: qol_skip_intro=on` for each change, and
+`qol: party select: switch from slot 0`, `qol: party nickname, slot 0`,
+`qol: pc menu: MOVE POKEMON first`, `qol: skip intro`, `qol: quick save`,
+`qol: fast warp: fade out` / `fade in`, `qol: poison left slot 0 at 1 HP`,
+`qol: quick berries: tree 11`, `qol: quick berries: 3 berries thrown at
+once`, `qol: match call skipped, trainer 318` or `rematch`, `qol: full bag:
+item 13 sent to the PC`, `qol: party relearn: learned, HEART SCALE paid,
+slot 0`, `qol: event tickets: asked`, `declined`, `gave item 275`, `4
+given`.
+
+Choices the owner may revisit:
+- Item 10 is three rows: skipping the intro, the second save question and
+  the warp fades are separate preferences, and SKIP INTRO changes the boot
+  frames.
+- The party menu's action window holds nine entries. A Pokemon with four
+  field moves shows NICKNAME and not RELEARN.
+- NICKNAME follows the Name Rater's rule (the player's own Pokemon) but
+  airs no Name Rater TV show.
+- FULL BAG TO PC covers what scripts give and items found, not shop
+  purchases, which still say the bag is full.
+- QUICK BERRIES waters at once even a plant already watered at this
+  stage, so its growth message shows only without the WAILMER PAIL.
+- SKIP INTRO skips only the boot's intro; the title screen's idle replay
+  of the intro is unchanged.
+
+`tests/qol-w3b/run.sh` (the `qol-w3b` group of `tools/perf-gates.sh`) plays
+the page from START and from the title screen, then each scenario off and
+on, from the menus replay's save or a fixture `tests/qol-w3b/fixture.py`
+makes from it (a HEART SCALE and a forgotten GROWL, a poisoned Mudkip at 2
+HP, berry trees on Route 104, a continue-game warp to Lilycove's Contest
+lobby with a POKéBLOCK CASE, CALVIN registered, a full ITEMS pocket), with
+every W3 toggle on, and written off. Evidence: `docs/evidence/qol-w3b/`
+(`tools/evidence/qol-w3b.sh`).
+
+Gates (branch `qol-w3b` merged with music at every speed, 2026-12-15):
+`tools/perf-gates.sh` passed all nine groups on both host builds
+(compiled in and from the ROM; menus 65 screenshots equal, saves 32
+passed and 0 failed, settings 62, qol-ui 41, qol 63, qol-w3b 81 checks,
+both `ESMERALDA_PPU_CHECK` runs 0 frames); `tests/translation/run.sh`
+passed on both; `tests/dist/` catalog (5,750 rows), fonts (5), songs (530)
+and tables (4,067 ranges) passed; `tools/dist/leak-check.py` found 0 bytes
+with all five `--fail-on` flags and `--elf`; `tests/route/run-nx.sh`
+matched all 390 log lines and 12 screenshots in Ryujinx;
+`tools/check-saves.sh --nro`, 23 passed, 0 failed; `tools/evidence/g7.sh`
+passed every check, its evidence unchanged. Under Ryujinx the NRO played
+`tests/qol-w3b/party.replay` with every W3 toggle on, `relearn.replay` and
+`berries.replay` to the host's run logs, pictures and `qol:` lines
+(`docs/evidence/qol-w3b/nx-boot-qol.txt`).
 
 ## Still open
 
