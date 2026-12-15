@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Which bytes of a binary are Nintendo content (docs/DISTRIBUTION.md, D0).
 
-    leak-check.py TARGET --pret PRET [--fail-on-incbin]
+    leak-check.py TARGET --pret PRET [--fail-on-incbin] [--fail-on-songs]
     leak-check.py TARGET --rom ROM [--table TSV] [--elf ELF]
 
 TARGET is an NRO or an ELF (an ELF is read section by section: the
@@ -13,6 +13,8 @@ in a run of at least 64 bytes equal to a run of a reference file:
           the other binary assets under graphics/, data/ and sound/. Needs no
           ROM, so CI runs it. --fail-on-incbin exits 1 when any byte equals
           an INCBIN'd file's (the from-ROM build must carry none).
+          --fail-on-songs also checks mid2agb sequences with GBA and native
+          branch operands, including complete short tracks below 64 bytes.
   --rom   the reference is the whole ROM, so songs, text and tables count
           too. A ROM range the asset table lists (platform/dist/rom_assets.tsv,
           when there is one) takes that file's category; anything else takes a category from the
@@ -229,6 +231,36 @@ def find_runs(target, refs, index):
 
 # ---------------------------------------------------------------------------
 
+def song_leaks(pret, chunks):
+    """Check separately so a shared INCBIN anchor cannot hide a song.
+    Native headers have link-time pointers. Match the tracks up to the
+    header and also check the entire GBA object, including its header."""
+    from romsongs import checked_songs
+
+    refs, short = [], set()
+    for song, _, _, gba in checked_songs(pret):
+        for data in (song.tracks, bytes(gba)):
+            if len(data) >= MIN_RUN:
+                refs.append((song.name, data, False))
+            elif data:
+                short.add(data)
+    index = build_index(refs)
+    total = 0
+    for _, data, _ in chunks:
+        matches = [(a, b) for a, b, _, _ in find_runs(data, refs, index)]
+        for seq in short:
+            pos = data.find(seq)
+            while pos >= 0:
+                matches.append((pos, pos + len(seq)))
+                pos = data.find(seq, pos + 1)
+        # Short effects can occur in longer sequences. Count the union.
+        end = 0
+        for a, b in sorted(matches):
+            total += max(0, b - max(a, end))
+            end = max(end, b)
+    return total
+
+
 def report(totals, total_size, title):
     print(title)
     whole = sum(totals.values())
@@ -247,11 +279,11 @@ def main(argv):
         a = args.pop(0)
         if a in ("--pret", "--rom", "--table", "--elf", "--top"):
             opts[a] = args.pop(0)
-        elif a in ("--fail-on-incbin",):
+        elif a in ("--fail-on-incbin", "--fail-on-songs"):
             flags.add(a)
         else:
             rest.append(a)
-    if len(rest) != 1 or ("--pret" in opts) == ("--rom" in opts):
+    if len(rest) != 1 or ("--pret" in opts) == ("--rom" in opts) or (flags and "--pret" not in opts):
         sys.stderr.write(__doc__)
         return 2
     chunks, elf = target_chunks(rest[0])
@@ -275,10 +307,17 @@ def main(argv):
         print("  %-26s %12d bytes" % ("of them INCBIN'd files", incbin_bytes))
         for path, size in sorted(per_file.items(), key=lambda kv: -kv[1])[:top]:
             print("    %10d  %s" % (size, path))
+        failed = False
+        if "--fail-on-songs" in flags:
+            songs = song_leaks(opts["--pret"], chunks)
+            print("  %-26s %12d bytes" % ("m4a sequences", songs))
+            if songs:
+                print("leak-check: FAIL: %d bytes of song data are in %s" % (songs, rest[0]))
+                failed = True
         if "--fail-on-incbin" in flags and incbin_bytes:
             print("leak-check: FAIL: %d bytes of INCBIN'd files are in %s" % (incbin_bytes, rest[0]))
-            return 1
-        return 0
+            failed = True
+        return int(failed)
 
     with open(opts["--rom"], "rb") as f:
         rom = f.read()
