@@ -1,0 +1,694 @@
+@ Route124_Text_HuntersHouse
+< HUNTER'S HOUSE
+> CASA DO CAÇADOR
+
+@ Route124_DivingTreasureHuntersHouse_Text_Greeting
+< I'm the DIVING TREASURE HUNTER!\p
+< I'm the awesome dude who makes\n
+< deep-sea dives to gather treasures\l
+< resting at the bottom.
+> Sou o CAÇADOR DE TESOUROS SUBMARINOS!\p
+> Sou o cara que mergulha nas\n
+> profundezas pra recolher tesouros no\l
+> fundo do mar!
+
+@ Route124_DivingTreasureHuntersHouse_Text_HaveYouSeenAnyShards
+< Tell me, have you seen any SHARDS of\n
+< tools made in ancient times?
+> Me diga, já encontrou algum CACO de\n
+> utensílios feitos na antiguidade?
+
+@ Route124_DivingTreasureHuntersHouse_Text_YouHaventGotAnyShards
+< You haven't got any treasures\n
+< for me…\p
+< If you see any SHARDS, like the RED\n
+< SHARD, you've got to trade it with me!
+> Você não tem nenhum tesouro pra mim…\p
+> Se achar algum CACO, como o CACO\n
+> VERMELHO, venha trocar comigo!
+
+@ Route124_DivingTreasureHuntersHouse_Text_ThatsAShardIllTradeYou
+< Oh, hey! That…\n
+< That's a SHARD! I'm looking for those!\p
+< Oh, man, you've got to trade that\n
+< with me! I'll give you something good!
+> Opa! Isso aí… É um CACO! Estou\n
+> procurando essas coisas!\p
+> Puxa, troque comigo! Vou dar uma coisa\n
+> boa em troca!
+
+@ Route124_DivingTreasureHuntersHouse_Text_WhatDoYouWantToTrade
+< What do you want to trade?
+> O que quer trocar?
+
+@ Route124_DivingTreasureHuntersHouse_Text_YoullTradeShardForStone
+< You'll trade your {STR_VAR_1} for\n
+< my {STR_VAR_2}, then?
+> Então, vai trocar seu {STR_VAR_1}\n
+> pela minha {STR_VAR_2}?
+
+@ Route124_DivingTreasureHuntersHouse_Text_ItsADeal
+< It's a done deal!\n
+< Use that wisely!
+> Negócio fechado! Faça bom uso!
+
+@ Route124_DivingTreasureHuntersHouse_Text_TradeSomethingElse
+< Do you want to trade something else?
+> Quer trocar mais alguma coisa?
+
+@ Route124_DivingTreasureHuntersHouse_Text_BagFull
+< Whoops, your BAG's full.\n
+< Get rid of some items, friend!
+> Opa, sua MOCHILA está cheia. Abra\n
+> espaço aí!
+
+@ Route124_DivingTreasureHuntersHouse_Text_ComeBackIfYouChangeMind
+< No? That's a downer.\n
+< Well, if you change your mind, come back.
+> Não? Que pena. Bom, se mudar de ideia,\n
+> volte aqui.
+
+@ Route124_DivingTreasureHuntersHouse_Text_ShardTradeBoard
+< {CLEAR_TO 10}Wanted item{CLEAR_TO 124}Trade item\n
+< {CLEAR_TO 15}RED SHARD{CLEAR_TO 89}{LEFT_ARROW}{RIGHT_ARROW}{CLEAR_TO 123}FIRE STONE{CLEAR_TO 200}\p
+< {CLEAR_TO 10}Wanted item{CLEAR_TO 124}Trade item\n
+< {CLEAR_TO 6}YELLOW SHARD{CLEAR_TO 89}{LEFT_ARROW}{RIGHT_ARROW}{CLEAR_TO 115}THUNDERSTONE{CLEAR_TO 200}\p
+< {CLEAR_TO 10}Wanted item{CLEAR_TO 124}Trade item\n
+< {CLEAR_TO 12}BLUE SHARD{CLEAR_TO 89}{LEFT_ARROW}{RIGHT_ARROW}{CLEAR_TO 121}WATER STONE{CLEAR_TO 200}\p
+< {CLEAR_TO 10}Wanted item{CLEAR_TO 124}Trade item\n
+< {CLEAR_TO 8}GREEN SHARD{CLEAR_TO 89}{LEFT_ARROW}{RIGHT_ARROW}{CLEAR_TO 123}LEAF STONE
+> {CLEAR_TO 10}Procuro{CLEAR_TO 124}Ofereço\n
+> {CLEAR_TO 6}CACO VERMELHO{CLEAR_TO 89}{LEFT_ARROW}{RIGHT_ARROW}{CLEAR_TO 120}PEDRA DE FOGO{CLEAR_TO 200}\p
+> {CLEAR_TO 10}Procuro{CLEAR_TO 124}Ofereço\n
+> {CLEAR_TO 6}CACO AMARELO{CLEAR_TO 89}{LEFT_ARROW}{RIGHT_ARROW}{CLEAR_TO 120}PEDRA TROVÃO{CLEAR_TO 200}\p
+> {CLEAR_TO 10}Procuro{CLEAR_TO 124}Ofereço\n
+> {CLEAR_TO 6}CACO AZUL{CLEAR_TO 89}{LEFT_ARROW}{RIGHT_ARROW}{CLEAR_TO 120}PEDRA DA ÁGUA{CLEAR_TO 200}\p
+> {CLEAR_TO 10}Procuro{CLEAR_TO 124}Ofereço\n
+> {CLEAR_TO 6}CACO VERDE{CLEAR_TO 89}{LEFT_ARROW}{RIGHT_ARROW}{CLEAR_TO 120}PEDRA FOLHA
+
+@ ShoalCave_LowTideLowerRoom_Text_CanOvercomeColdWithFocus
+< The penetrating cold around these\n
+< parts is an impediment to training.\p
+< But with focus, one can overcome!\p
+< With this FOCUS BAND, buckle down and\n
+< withstand the cold!
+> O frio de rachar que faz aqui atrapalha\n
+> o treino.\p
+> Mas, com foco, dá pra superar qualquer\n
+> obstáculo!\p
+> Use esta FAIXA FOCO, mantenha a\n
+> concentração e resista ao frio!
+
+@ ShoalCave_LowTideLowerRoom_Text_EverythingStartsWithFocus
+< Everything starts with focus!
+> Tudo começa com foco!
+
+@ ShoalCave_LowTideEntranceRoom_Text_AreYouPlanningOnGoingInThere
+< Are you planning on going deep\n
+< in there?\p
+< How about bringing me back some\n
+< SHOAL SALT and SHOAL SHELLS?\p
+< I can make you something good if\n
+< you bring me the ingredients.
+> Vai se aventurar lá no fundo?\p
+> Que tal trazer um pouco de SAL SHOAL e\n
+> umas CONCHAS SHOAL pra mim?\p
+> Se trouxer os ingredientes, posso fazer\n
+> algo bom pra você.
+
+@ ShoalCave_LowTideEntranceRoom_Text_BringMe4ShoalSaltAndShells
+< If you bring me four each of the\n
+< SHOAL SALT and SHOAL SHELLS,\l
+< I can make you a SHELL BELL…\p
+< You can get those ingredients\n
+< every day.
+> Se me trouxer quatro porções de SAL\n
+> SHOAL e quatro CONCHAS SHOAL, posso\l
+> fazer um SINO CONCHA…\p
+> Dá pra conseguir esses ingredientes\n
+> todos os dias.
+
+@ ShoalCave_LowTideEntranceRoom_Text_WouldYouLikeShellBell
+< Oh, hey! SHOAL SALT and SHOAL SHELLS!\n
+< And enough of them, too!\p
+< Would you like me to make you\n
+< a SHELL BELL with them?
+> Opa! SAL SHOAL e CONCHAS SHOAL! E na\n
+> quantidade certa!\p
+> Quer que eu faça um SINO CONCHA com\n
+> esses ingredientes?
+
+@ ShoalCave_LowTideEntranceRoom_Text_MakeShellBellRightAway
+< All righty, then! I'll make you\n
+< a SHELL BELL right away.\p
+< … … … … … … … …\n
+< … … … … … … … …\p
+< There! Done!
+> Muito bem! Vou fazer um SINO CONCHA\n
+> agora mesmo.\p
+> … … … … … … … …\n
+> … … … … … … … …\p
+> Aí está! Prontinho!
+
+@ ShoalCave_LowTideEntranceRoom_Text_ExplainShellBell
+< Have a POKéMON hold on to that.\n
+< It'll love it, that's for certain.\p
+< Why, the SHELL BELL's chime…\n
+< It's simply sublime!\p
+< You can get its ingredients every day,\n
+< so I can make you more.
+> Dê a um POKéMON pra segurar. Ele vai\n
+> adorar, com certeza.\p
+> O som do SINO CONCHA… É simplesmente\n
+> sublime!\p
+> Dá pra conseguir os ingredientes todo\n
+> dia, então posso fazer mais.
+
+@ ShoalCave_LowTideEntranceRoom_Text_WantedToMakeShellBell
+< Oh… Is that so…\n
+< I wanted to make a SHELL BELL…
+> Ah… É mesmo… Queria tanto fazer um\n
+> SINO CONCHA…
+
+@ ShoalCave_LowTideEntranceRoom_Text_NoSpaceInYourBag
+< You don't have space in your BAG\n
+< if I were to make it for you.\p
+< You should make room and come back\n
+< for a SHELL BELL.
+> Mesmo que eu fizesse um, não caberia na\n
+> sua MOCHILA.\p
+> Abra espaço e volte pra buscar um SINO\n
+> CONCHA.
+
+@ ShoalCave_Text_WasShoalSaltNowNothing
+< There was some SHOAL SALT here.\n
+< But, there's nothing here now.
+> Havia SAL SHOAL aqui. Agora não há mais\n
+> nada.
+
+@ ShoalCave_Text_WasShoallShellNowNothing
+< There was a SHOAL SHELL here.\n
+< But, there's nothing here now.
+> Havia uma CONCHA SHOAL aqui. Agora não\n
+> há mais nada.
+
+@ Route124_Text_SpencerIntro
+< Hey, are you lost at sea?\p
+< If you can beat my POKéMON,\n
+< I can serve as your pilot.
+> Ei, perdeu o rumo no mar?\p
+> Se vencer meus POKéMON, posso guiar\n
+> você.
+
+@ Route124_Text_SpencerDefeat
+< I lost my bearings in battle!
+> Perdi o rumo na batalha!
+
+@ Route124_Text_SpencerPostBattle
+< Many people lose their bearings at sea.\p
+< If you're that sort, you should refer\n
+< to the POKéNAV's MAP.
+> Muita gente perde o rumo no mar.\p
+> Se for o seu caso, consulte o MAPA do\n
+> POKéNAV.
+
+@ Route124_Text_RolandIntro
+< Hm! You're riding a POKéMON instead\n
+< of swimming yourself…\p
+< I am envious!
+> Hum! Em vez de nadar, você vai nas\n
+> costas de um POKéMON…\p
+> Que inveja!
+
+@ Route124_Text_RolandDefeat
+< Oh!\n
+< I can't…
+> Ah! Não consigo…
+
+@ Route124_Text_RolandPostBattle
+< I'm getting chilled…\n
+< I've been in the water too long…\p
+< I wish I could ride a POKéMON like you…
+> Estou com frio… Passei tempo demais na\n
+> água…\p
+> Queria poder andar nas costas de um\n
+> POKéMON como você…
+
+@ Route124_Text_JennyIntro
+< If you just float in the sea like\n
+< this, POKéMON come around to play.
+> É só ficar boiando no mar assim que os\n
+> POKéMON vêm brincar.
+
+@ Route124_Text_JennyDefeat
+< Oh, darn.\n
+< I've gone and lost.
+> Ah, droga. Acabei perdendo.
+
+@ Route124_Text_JennyPostBattle
+< While swimming, I noticed that some\n
+< POKéMON attack, and some just watch.\p
+< I guess POKéMON have personalities\n
+< of their own.
+> Nadando, percebi que alguns POKéMON\n
+> atacam e outros só ficam olhando.\p
+> Acho que cada POKéMON tem sua\n
+> personalidade.
+
+@ Route124_Text_JennyRegister
+< It's only on a whim, but maybe I'll get\n
+< you to register me in your POKéNAV.
+> Deu vontade de pedir pra você me\n
+> registrar no seu POKéNAV.
+
+@ Route124_Text_JennyRematchIntro
+< If you just float in the sea like this,\n
+< TRAINERS challenge you!
+> É só ficar boiando no mar assim que os\n
+> TREINADORES vêm desafiar a gente!
+
+@ Route124_Text_JennyRematchDefeat
+< That's strange…\n
+< I lost again…
+> Que estranho… Perdi de novo…
+
+@ Route124_Text_JennyPostRematch
+< This has nothing to do with anything,\n
+< but maybe I'll visit the TRICK HOUSE.
+> Mudando de assunto, acho que vou\n
+> visitar a CASA DOS TRUQUES.
+
+@ Route124_Text_GraceIntro
+< I'm growing bored of swimming…\n
+< How about a battle?
+> Já cansei de nadar… Que tal uma\n
+> batalha?
+
+@ Route124_Text_GraceDefeat
+< I had no idea that you were\n
+< this strong!
+> Não fazia ideia de que você fosse tão\n
+> forte!
+
+@ Route124_Text_GracePostBattle
+< All the effort you put in must have\n
+< made you this strong.
+> Deve ter sido todo esse esforço que\n
+> fez você ficar tão forte.
+
+@ Route124_Text_ChadIntro
+< Fufufufu… I dive deep underwater\n
+< to go deep under cover.\l
+< Plumbing the depths is where I excel!
+> Hehehe… Mergulho fundo pra me esconder\n
+> melhor. Disfarce é um assunto que\l
+> conheço a fundo!
+
+@ Route124_Text_ChadDefeat
+< Glub, glub, glub…\n
+< I'm sinking…
+> Glub, glub, glub… Estou afundando…
+
+@ Route124_Text_ChadPostBattle
+< I have it on good authority that\n
+< there's a DIVE spot around here.\p
+< It gives me the urge to go deep\n
+< again…
+> Soube de fonte segura que há um ponto\n
+> de MERGULHO aqui perto.\p
+> Já deu vontade de ir pro fundo outra\n
+> vez…
+
+@ Route124_Text_LilaIntro
+< LILA: Sigh…\p
+< Here I am in the sea, but who's with me?\n
+< My little brother!\p
+< Let's battle so I won't have to dwell\n
+< on that!
+> LILA: Ah…\p
+> Estou aqui no mar e quem está comigo?\n
+> Meu irmãozinho!\p
+> Vamos batalhar pra eu não ficar\n
+> pensando nisso!
+
+@ Route124_Text_LilaDefeat
+< LILA: ROY! It's your fault we lost!\n
+< You're in for it later!
+> LILA: ROY! Perdemos por sua culpa! Você\n
+> vai ver só depois!
+
+@ Route124_Text_LilaPostBattle
+< LILA: Sigh…\p
+< If only it wasn't my little brother\n
+< next to me, but a nice boyfriend…
+> LILA: Ah…\p
+> Se ao meu lado estivesse um namorado\n
+> legal em vez do meu irmãozinho…
+
+@ Route124_Text_LilaNotEnoughMons
+< LILA: You're planning to battle us?\n
+< Not unless you have two POKéMON.
+> LILA: Quer enfrentar a gente? Só se\n
+> tiver dois POKéMON.
+
+@ Route124_Text_RoyIntro
+< ROY: My big sister is tough at POKéMON!\p
+< Don't cry when you lose!
+> ROY: Minha irmã mais velha é fera nas\n
+> batalhas POKéMON!\p
+> Não chore quando perder!
+
+@ Route124_Text_RoyDefeat
+< ROY: Uh-oh…\n
+< My big sister will chew me out…
+> ROY: Ih… Minha irmã vai me dar uma\n
+> bronca…
+
+@ Route124_Text_RoyPostBattle
+< ROY: My big sister is really scary\n
+< when she gets angry.\p
+< That's why she doesn't have a\n
+< boyfriend.
+> ROY: Minha irmã dá muito medo quando\n
+> fica brava.\p
+> É por isso que ela não tem namorado.
+
+@ Route124_Text_LilaRoyRegister
+< ROY: Will you battle with us again?\n
+< But take it easy next time, okay?
+> ROY: Quer batalhar com a gente de novo?\n
+> Mas pegue leve da próxima vez, tá?
+
+@ Route124_Text_RoyNotEnoughMons
+< ROY: Did you want to battle us?\n
+< Bring two POKéMON, then.
+> ROY: Quer batalhar com a gente? Então\n
+> traga dois POKéMON.
+
+@ Route124_Text_LilaRematchIntro
+< LILA: Sigh…\p
+< Here I am in the sea, but who's with me?\n
+< My little brother!\p
+< Oh, hi, it's been a while. Let's battle\n
+< so I won't have to dwell on things!
+> LILA: Ah…\p
+> Estou aqui no mar e quem está comigo?\n
+> Meu irmãozinho!\p
+> Ah, oi, quanto tempo! Vamos batalhar pra\n
+> eu não ficar pensando na vida!
+
+@ Route124_Text_LilaRematchDefeat
+< LILA: ROY!\n
+< It's your fault we lost again!\p
+< We're having a training session later!
+> LILA: ROY! Perdemos de novo por sua\n
+> culpa!\p
+> Mais tarde vamos treinar!
+
+@ Route124_Text_LilaPostRematch
+< LILA: Sigh…\p
+< If I had a nice boyfriend, we'd beat\n
+< anyone with lovely combinations…
+> LILA: Ah…\p
+> Se eu tivesse um namorado legal, a\n
+> gente vencia qualquer um com golpes\l
+> combinados cheios de amor…
+
+@ Route124_Text_LilaRematchNotEnoughMons
+< LILA: You're planning to battle us?\n
+< Not unless you have two POKéMON.
+> LILA: Quer enfrentar a gente? Só se\n
+> tiver dois POKéMON.
+
+@ Route124_Text_RoyRematchIntro
+< ROY: If we lose, I'll catch heck.\n
+< I'm going to go totally all out!
+> ROY: Se a gente perder, estou frito. Vou\n
+> dar tudo de mim!
+
+@ Route124_Text_RoyRematchDefeat
+< ROY: Uh-oh…\n
+< My big sister will chew me out again.
+> ROY: Ih… Minha irmã vai me dar outra\n
+> bronca.
+
+@ Route124_Text_RoyPostRematch
+< ROY: My big sister is really scary\n
+< when she gets angry.\p
+< She's going to make me train really\n
+< hard with POKéMON later…
+> ROY: Minha irmã dá muito medo quando\n
+> fica brava.\p
+> Depois ela vai me fazer treinar muito\n
+> com os POKéMON…
+
+@ Route124_Text_RoyRematchNotEnoughMons
+< ROY: Did you want to battle us?\n
+< Bring two POKéMON, then.
+> ROY: Quer batalhar com a gente? Então\n
+> traga dois POKéMON.
+
+@ Route124_Text_DeclanIntro
+< Here I am swimming by my lonesome\n
+< on this wide, beautiful sea.\p
+< There's no other word for it.\n
+< This is pathetic!
+> Aqui estou eu, nadando na maior solidão\n
+> neste mar lindo e imenso.\p
+> Só tem uma palavra pra isso. Patético!
+
+@ Route124_Text_DeclanDefeat
+< I'm feeling blue.\n
+< Blue as the sky…
+> Que tristeza. Do tamanho do céu…
+
+@ Route124_Text_DeclanPostBattle
+< I should chat up lady SWIMMERS\n
+< and invite them on a long swim.
+> Devia puxar papo com as NADADORAS e\n
+> convidar alguma pra nadar comigo até\l
+> bem longe.
+
+@ Route124_Text_IsabellaIntro
+< I'm not going to lose to some\n
+< surfer TRAINER.
+> Não vou perder pra um TREINADOR\n
+> surfista.
+
+@ Route124_Text_IsabellaDefeat
+< I've only got sweat in my eyes!\n
+< I am not crying!
+> É só suor nos olhos! Não estou\n
+> chorando!
+
+@ Route124_Text_IsabellaPostBattle
+< You can find pretty colored shards\n
+< of things around here.
+> Por aqui dá pra achar cacos de cores\n
+> bonitas.
+
+@ Route125_Text_NolenIntro
+< I heard you approaching, so I hung\n
+< around for you!
+> Ouvi você chegando e fiquei por aqui à\n
+> sua espera!
+
+@ Route125_Text_NolenDefeat
+< I surrender!
+> Eu me rendo!
+
+@ Route125_Text_NolenPostBattle
+< Sound travels faster in water than\n
+< it does through air.
+> O som viaja mais rápido na água do que\n
+> no ar.
+
+@ Route125_Text_StanIntro
+< Hey, there!\n
+< Check out my sweet POKéMON!
+> Oi! Olha só que amor de POKéMON!
+
+@ Route125_Text_StanDefeat
+< I floundered…
+> Nadei, nadei e morri na praia…
+
+@ Route125_Text_StanPostBattle
+< I was blown away by HORSEA's charm,\n
+< so I started swimming, too.
+> O charme do HORSEA me conquistou tanto\n
+> que comecei a nadar também.
+
+@ Route125_Text_TanyaIntro
+< I'm tired of swimming.\n
+< Are you up for a battle with me?
+> Cansei de nadar. Que tal batalhar\n
+> comigo?
+
+@ Route125_Text_TanyaDefeat
+< You're too much!
+> Você é demais!
+
+@ Route125_Text_TanyaPostBattle
+< Whew…\n
+< Which way is it to MOSSDEEP CITY?
+> Ufa… Pra que lado fica a CIDADE\n
+> MOSSDEEP?
+
+@ Route125_Text_SharonIntro
+< How would you like to take on the\n
+< WATER-type POKéMON I raised?
+> Que tal enfrentar os POKéMON do tipo\n
+> ÁGUA que criei?
+
+@ Route125_Text_SharonDefeat
+< Lost it…
+> Perdi…
+
+@ Route125_Text_SharonPostBattle
+< Your power… You're the real deal.\n
+< I'm amazed!
+> Sua força… É pra valer. Que\n
+> impressionante!
+
+@ Route125_Text_ErnestIntro
+< Ahoy! I'm a buff, tough SAILOR!\n
+< I've braved the world's seas!
+> Ah, do mar! Sou um MARINHEIRO forte e\n
+> valente! Já enfrentei os mares do mundo\l
+> inteiro!
+
+@ Route125_Text_ErnestDefeat
+< Gwrroooar!\n
+< I couldn't win!
+> Graaaah! Não consegui vencer!
+
+@ Route125_Text_ErnestPostBattle
+< The tide ebbs and flows inside the\n
+< SHOAL CAVE.\p
+< By the way, it's about six hours from\n
+< high tide to low tide. Did you know?
+> A maré sobe e desce dentro da CAVERNA\n
+> SHOAL.\p
+> Aliás, sabia que da maré alta até a baixa\n
+> são umas seis horas?
+
+@ Route125_Text_ErnestRegister
+< Register me in your POKéNAV,\n
+< and I'll tell you something good.
+> Registre meu nome no seu POKéNAV que\n
+> eu conto uma coisa boa.
+
+@ Route125_Text_ErnestRematchIntro
+< It's high time I get my payback\n
+< from you! Come on, we're battling!
+> Chegou a hora da minha revanche! Vamos,\n
+> é hora de batalhar!
+
+@ Route125_Text_ErnestRematchDefeat
+< I couldn't win!\n
+< I flat out couldn't win!
+> Não consegui vencer! Não teve jeito!
+
+@ Route125_Text_ErnestRematchPostBattle
+< The SHOAL CAVE…\p
+< There are places you can and can't\n
+< get to depending on the rise and fall\l
+< of the tide.\p
+< By the way, it's about six hours from\n
+< high tide to low tide. Don't forget!
+> A CAVERNA SHOAL…\p
+> A maré sobe e desce, abrindo caminho\n
+> pra alguns lugares e fechando pra\l
+> outros.\p
+> Da maré alta até a baixa são umas seis\n
+> horas. Não se esqueça!
+
+@ Route125_Text_KimIntro
+< KIM: A funny old man lives in the\n
+< SHOAL CAVE. Someone told me.\l
+< Are you going to see him, too?
+> KIM: Me contaram que um velhinho\n
+> engraçado mora na CAVERNA SHOAL. Você\l
+> também vai visitar ele?
+
+@ Route125_Text_KimDefeat
+< KIM: I thought we would win.
+> KIM: Achei que a gente ia ganhar.
+
+@ Route125_Text_KimPostBattle
+< KIM: A funny old man lives in the\n
+< SHOAL CAVE, doesn't he?\p
+< Let's go see him, IRIS!
+> KIM: Tem um velhinho engraçado que mora\n
+> na CAVERNA SHOAL, não é?\p
+> Vamos visitar ele, IRIS!
+
+@ Route125_Text_KimNotEnoughMons
+< KIM: No, no, no! You need two POKéMON,\n
+< or it's just no good!
+> KIM: Não, não, não! Sem dois POKéMON não\n
+> dá!
+
+@ Route125_Text_IrisIntro
+< IRIS: KIM, can you tell me what we're\n
+< looking for out here?
+> IRIS: KIM, pode me dizer o que a gente\n
+> está procurando aqui?
+
+@ Route125_Text_IrisDefeat
+< IRIS: Oh, we came sort of close.
+> IRIS: Ah, até que a gente chegou perto.
+
+@ Route125_Text_IrisPostBattle
+< IRIS: KIM, are we really going into\n
+< the SHOAL CAVE?\l
+< We'll get all wet.
+> IRIS: KIM, vamos mesmo entrar na\n
+> CAVERNA SHOAL? Vamos nos molhar todas!
+
+@ Route125_Text_IrisNotEnoughMons
+< IRIS: Oh, we could never, ever do\n
+< anything like a 2-on-1 battle.
+> IRIS: Ah, de jeito nenhum a gente faria\n
+> uma batalha de dois contra um.
+
+@ Route125_Text_PresleyIntro
+< Why would a BIRDKEEPER like me\n
+< come out to the sea?
+> Por que um ORNITÓLOGO como eu viria pro\n
+> mar?
+
+@ Route125_Text_PresleyDefeat
+< Okay.\n
+< I'll tell you why I'm here.
+> Está bem. Vou contar por que estou\n
+> aqui.
+
+@ Route125_Text_PresleyPostBattle
+< I put a message in a bottle and put\n
+< it out to sea.\p
+< I'm sure that a girl SWIMMER will\n
+< find it!
+> Pus uma mensagem numa garrafa e joguei\n
+> no mar.\p
+> Tenho certeza de que uma NADADORA vai\n
+> encontrar a garrafa!
+
+@ Route125_Text_AuronIntro
+< Hey! Was it you throwing garbage\n
+< into the sea?
+> Ei! Foi você que jogou lixo no mar?
+
+@ Route125_Text_AuronDefeat
+< Oh, you weren't throwing trash into\n
+< the sea.
+> Ah, não foi você que jogou lixo no mar.
+
+@ Route125_Text_AuronPostBattle
+< I found an unsightly bottle bobbing\n
+< in the waves earlier.\p
+< It angers me that someone would\n
+< pollute the sea!
+> Vi uma garrafa horrorosa boiando nas\n
+> ondas agora há pouco.\p
+> Fico uma fera quando alguém polui o mar!
