@@ -1,0 +1,894 @@
+@ Route119_Text_MayIntro
+< MAY: {PLAYER}{KUN}!\n
+< Where were you? I was looking for you!\p
+< How much stronger have you gotten?\n
+< Let me check for you!\p
+< Ready with your POKéMON?\n
+< Of course you are! Go!
+> MAY: {PLAYER}{KUN}! Por onde você andava?\n
+> Estava te procurando!\p
+> Será que você ficou muito mais forte?\n
+> Deixa eu conferir!\p
+> Seus POKéMON estão prontos? Claro que\n
+> estão! Vamos lá!
+
+@ Route119_Text_MayDefeat
+< Achah!\n
+< {PLAYER}{KUN}, you're strong!\p
+< I was worried that you might be\n
+< struggling with your training.
+> Eita! {PLAYER}{KUN}, como você está forte!\p
+> Eu estava preocupada, achei que você\n
+> podia estar com dificuldades no treino.
+
+@ Route119_Text_MayPresentForYou
+< MAY: But I had absolutely nothing to\n
+< worry about! Keep it up!\p
+< And, here! I have a present for you.
+> MAY: Mas não tinha com o que me\n
+> preocupar! Continue assim!\p
+> Ah, tome! Tenho um presente pra você.
+
+@ Route119_Text_MayExplainFly
+< MAY: Use FLY, and your POKéMON will\n
+< instantly carry you to any town you've\l
+< already visited.\p
+< But, to use FLY, you have to get\n
+< the GYM BADGE from FORTREE CITY.\l
+< That's important, so don't forget.\p
+< You should FLY home and visit\n
+< LITTLEROOT for a change.\p
+< I bet your mom's worried about you,\n
+< {PLAYER}{KUN}.\p
+< Well, let's meet again somewhere!
+> MAY: Use VOAR e seu POKéMON vai levar\n
+> você num instante a qualquer cidade\l
+> que já visitou.\p
+> Mas pra usar VOAR, você precisa da\n
+> INSÍGNIA DO GINÁSIO da CIDADE\l
+> FORTREE. Isso é importante, não\l
+> esqueça!\p
+> Que tal VOAR pra casa e visitar\n
+> LITTLEROOT pra variar?\p
+> Aposto que sua mãe está preocupada\n
+> com você, {PLAYER}{KUN}.\p
+> Bom, a gente se encontra por aí!
+
+@ Route119_Text_BrendanIntro
+< BRENDAN: {PLAYER}! So this is where\n
+< you've been looking for POKéMON?\p
+< Let me see how good you got.\n
+< I'll test you!\p
+< Now!\n
+< It's a battle, so battle!
+> BRENDAN: {PLAYER}! Então é aqui que\n
+> você anda procurando POKéMON?\p
+> Quero ver quanto você melhorou. Vou\n
+> fazer um teste!\p
+> Vamos! É uma batalha, então batalhe!
+
+@ Route119_Text_BrendanDefeat
+< Hmm…\n
+< You've gotten pretty darn decent.
+> Hum… Até que você melhorou bastante.
+
+@ Route119_Text_BrendanIllGiveYouThis
+< BRENDAN: I'd say you're good enough\n
+< to search for POKéMON anywhere.\p
+< Here, I'll give you this.\n
+< Try it out.
+> BRENDAN: Acho que você já dá conta de\n
+> procurar POKéMON em qualquer lugar.\p
+> Aqui, vou te dar isto. Experimente.
+
+@ Route119_Text_BrendanExplainFly
+< BRENDAN: Use FLY, and your POKéMON\n
+< instantly carries you to any town\l
+< you've already visited.\p
+< But you need the FORTREE GYM BADGE \n
+< to do that.\p
+< Anyway, I have to move along.
+> BRENDAN: Use VOAR e seu POKéMON vai\n
+> levar você num instante a qualquer\l
+> cidade que já visitou.\p
+> Mas pra isso você precisa da INSÍGNIA\n
+> DO GINÁSIO de FORTREE.\p
+> Bom, tenho que ir andando.
+
+@ Route119_Text_ScottWayToGoBeSeeingYou
+< SCOTT: Hahahah!\n
+< Way to go, {PLAYER}{KUN}!\p
+< I just passed by a TRAINER riding\n
+< a BIKE.\p
+< You just beat that TRAINER, didn't you?\n
+< It was pretty obvious that you did.\p
+< The kid looked really upset with\n
+< a face all red from anger.\p
+< I sure seem to run into you often.\n
+< Are you off to FORTREE GYM next?\p
+< I expect that you'll do well at the GYM.\n
+< Well, I'll be seeing you!
+> SCOTT: Hahaha! Mandou bem, {PLAYER}{KUN}!\p
+> Acabei de cruzar com um TREINADOR de\n
+> BICICLETA.\p
+> Você acabou de vencer esse TREINADOR,\n
+> não foi? Estava na cara.\p
+> A cara da criança estava até vermelha\n
+> de tanta raiva!\p
+> A gente vive se esbarrando por aí,\n
+> hein? Agora vai ao GINÁSIO DE FORTREE?\p
+> Acho que você vai se sair bem no\n
+> GINÁSIO. A gente se vê!
+
+@ Route119_Text_ScottYouWonAtFortreeGym
+< … … … … … …\n
+< … … … … … Beep!\p
+< SCOTT: Hiya, {PLAYER}{KUN}, it's me!\p
+< Just as I thought, you won at\n
+< the FORTREE GYM.\p
+< Your strength…\n
+< Perhaps you really are the TRAINER\l
+< that I've been searching for.\p
+< Remember, you have a fan in me.\n
+< I'll be cheering from the sidelines.\l
+< Keep up the great work!\p
+< … … … … … …\n
+< … … … … … Click!
+> … … … … … …\n
+> … … … … … Bipe!\p
+> SCOTT: Oi, {PLAYER}{KUN}, sou eu!\p
+> Como eu imaginava, você venceu no\n
+> GINÁSIO DE FORTREE.\p
+> Com essa força… Talvez você seja mesmo\n
+> o TREINADOR que eu tanto procurei.\p
+> Não se esqueça de que sou seu fã. Vou\n
+> ficar aqui na torcida. Continue assim!\p
+> … … … … … …\n
+> … … … … … Clique!
+
+@ Route119_Text_StayAwayFromWeatherInstitute
+< We're standing lookout here.\p
+< Hey, you! Stay away from the WEATHER\n
+< INSTITUTE. It's not safe.
+> Estamos de guarda aqui.\p
+> Ei, você! Fique longe do INSTITUTO DO\n
+> CLIMA. É perigoso.
+
+@ Route119_Text_DontGoNearWeatherInstitute
+< Lookout duty is surprisingly boring.\p
+< Hey, you! Please don't go near the\n
+< WEATHER INSTITUTE.
+> Nunca pensei que ficar de guarda fosse\n
+> tão chato.\p
+> Ei, você! Por favor, não chegue perto do\n
+> INSTITUTO DO CLIMA.
+
+@ Route119_Text_ThoughtFlyByCatchingBirdMons
+< I thought you FLY by catching a whole\n
+< flock of BIRD POKéMON, and then\l
+< hanging on to them somehow.\p
+< But it turns out there's an HM move\n
+< called FLY!\p
+< I wish I'd known about that a long\n
+< time ago…
+> Achei que pra VOAR era só pegar um\n
+> bando de POKéMON AVE e dar um jeito de\l
+> se agarrar neles.\p
+> Mas descobri que existe um golpe de MO\n
+> chamado VOAR!\p
+> Ah, se eu soubesse disso antes…
+
+@ Route119_Text_TallGrassSnaresBikeTires
+< Tch…\n
+< It's a no-go…\p
+< The tall grass snares BIKE tires.\n
+< There's no way you can cycle here.
+> Tsc… Não dá…\p
+> O capim alto prende os pneus da\n
+> BICICLETA. Não tem como pedalar aqui.
+
+@ Route119_Text_CanYourMonMakeSecretBase
+< Can your POKéMON use its SECRET POWER\n
+< on a big pile of grass and make a\l
+< SECRET BASE?
+> Será que seu POKéMON consegue usar\n
+> PODER ARCANO numa moita de capim e\l
+> fazer uma BASE SECRETA?
+
+@ Route119_Text_RouteSignFortree
+< ROUTE 119\n
+< {RIGHT_ARROW} FORTREE CITY
+> ROTA 119\n
+> {RIGHT_ARROW} CIDADE FORTREE
+
+@ Route119_Text_WeatherInstitute
+< WEATHER INSTITUTE
+> INSTITUTO DO CLIMA
+
+@ Route119_Text_TrainerTipsDecoration
+< TRAINER TIPS\p
+< Up to sixteen decorations and\n
+< furniture items can be placed in\l
+< a SECRET BASE.\p
+< Pick your favorite items and create\n
+< your very own SECRET BASE exactly the\l
+< way you want.
+> DICAS DE TREINADOR\p
+> Dá pra colocar até dezesseis enfeites e\n
+> móveis ao todo numa BASE SECRETA.\p
+> Escolha seus itens favoritos e monte\n
+> uma BASE SECRETA do seu jeitinho.
+
+@ Route119_House_Text_RumorAboutCaveOfOrigin
+< I heard about a cave called the CAVE\n
+< OF ORIGIN.\p
+< People rumor that the spirits of\n
+< POKéMON are revived there. Could\l
+< something like that really happen?
+> Ouvi falar de uma caverna chamada\n
+> CAVERNA DA ORIGEM.\p
+> Dizem que lá os espíritos dos POKéMON\n
+> voltam à vida. Será que isso acontece\l
+> mesmo?
+
+@ Route119_House_Text_Wingull
+< WINGULL: Pihyoh!
+> WINGULL: Piuu!
+
+@ Route119_WeatherInstitute_1F_Text_Grunt1Intro
+< The BOSS got interested in\n
+< the research they have going here,\l
+< so he sent us out.\p
+< You quit meddling!
+> O CHEFE se interessou pela pesquisa\n
+> daqui e mandou a gente vir.\p
+> Pare de se meter!
+
+@ Route119_WeatherInstitute_1F_Text_Grunt1Defeat
+< Blast it…\n
+< Blasted by a kid…
+> Droga… Levei uma surra de uma criança…
+
+@ Route119_WeatherInstitute_1F_Text_Grunt1PostBattle
+< Our BOSS knows everything.\p
+< But I'm just a GRUNT. What would I know\n
+< about what he's thinking?
+> Nosso CHEFE sabe de tudo.\p
+> Mas eu sou só um RECRUTA. Como vou\n
+> saber o que ele está pensando?
+
+@ Route119_WeatherInstitute_1F_Text_Grunt4Intro
+< Huh?\n
+< What's a kid doing here?
+> Hein? O que uma criança está fazendo\n
+> aqui?
+
+@ Route119_WeatherInstitute_1F_Text_Grunt4Defeat
+< Huh?\n
+< I lost?!
+> Hein? Eu perdi?!
+
+@ Route119_WeatherInstitute_1F_Text_Grunt4PostBattle
+< Oh, no…\n
+< I'll catch an earful for losing to a kid…\p
+< I should just take a nap in the bed…
+> Ah, não… Vou levar uma bronca daquelas\n
+> por perder pra uma criança…\p
+> Acho que vou tirar uma soneca naquela\n
+> cama…
+
+@ Route119_WeatherInstitute_1F_Text_EveryoneWentUpstairs
+< While I was sleeping, everyone went\n
+< upstairs!
+> Enquanto eu dormia, todo mundo foi pro\n
+> andar de cima!
+
+@ Route119_WeatherInstitute_1F_Text_WowYoureStrong
+< Wow, you're really strong!\p
+< I wish I could be a POKéMON TRAINER\n
+< like you!
+> Uau, você é forte mesmo!\p
+> Queria ser um TREINADOR POKéMON como\n
+> você!
+
+@ Route119_WeatherInstitute_1F_Text_ProfStudyingRain
+< The PROFESSOR loves rain.\n
+< That's a fact.\p
+< But if it keeps raining, people will be in\n
+< trouble. That's another fact.\p
+< And thus, the PROFESSOR is studying\n
+< if the rain can be put to good use.
+> O PROFESSOR adora chuva. Isso é fato.\p
+> Mas, se não parar de chover, vamos ter\n
+> problemas. Isso também é fato.\p
+> Por isso, o PROFESSOR pesquisa maneiras\n
+> de aproveitar a chuva.
+
+@ Route119_WeatherInstitute_1F_Text_NoticingAbnormalWeather
+< On the 2nd floor of the INSTITUTE,\n
+< we study the weather patterns over\l
+< the HOENN region.\p
+< We've been noticing temporary and\n
+< isolated cases of droughts and\l
+< heavy rain lately…
+> Aqui no segundo andar do INSTITUTO,\n
+> estudamos o clima da região de HOENN.\p
+> Ultimamente, temos observado casos\n
+> isolados e passageiros de seca e de\l
+> chuva forte…
+
+@ Route119_WeatherInstitute_1F_Text_WhatWereAquasUpTo
+< Hello!\n
+< We've been saved by your actions!\p
+< What I don't understand is what on\n
+< earth the AQUAS were up to.
+> Olá! Você nos salvou!\p
+> O que não entendo é o que aquele\n
+> pessoal da EQUIPE AQUA queria fazer\l
+> aqui.
+
+@ Route119_WeatherInstitute_1F_Text_TakeRestInBed
+< There's a bed…\n
+< Let's take a rest.
+> Tem uma cama aqui… Hora de descansar\n
+> um pouco.
+
+@ Route119_WeatherInstitute_2F_Text_Grunt2Intro
+< The INSTITUTE created a type of\n
+< POKéMON that has something to do with\l
+< the weather. We're here to take them!
+> O INSTITUTO criou uma espécie de\n
+> POKéMON ligada ao clima. Viemos levar\l
+> esses POKéMON!
+
+@ Route119_WeatherInstitute_2F_Text_Grunt2Defeat
+< Our plan's being spoiled by a kid?
+> Uma criança está estragando nosso\n
+> plano?
+
+@ Route119_WeatherInstitute_2F_Text_Grunt2PostBattle
+< If the POKéMON they made here can\n
+< control the weather freely, then we of\l
+< TEAM AQUA definitely need it!
+> Se o POKéMON que criaram aqui pode\n
+> controlar o clima à vontade, nós da\l
+> EQUIPE AQUA precisamos dele!
+
+@ Route119_WeatherInstitute_2F_Text_Grunt3Intro
+< We're TEAM AQUA!\n
+< We appear wherever anything rare is\l
+< found!
+> Somos a EQUIPE AQUA! Onde aparece uma\n
+> raridade, a gente aparece também!
+
+@ Route119_WeatherInstitute_2F_Text_Grunt3Defeat
+< You got me!
+> Você me pegou!
+
+@ Route119_WeatherInstitute_2F_Text_Grunt3PostBattle
+< You don't have any idea what we of\n
+< TEAM AQUA are working towards!\l
+< You stay out of our way!
+> Você não faz ideia do que nós da EQUIPE\n
+> AQUA queremos conseguir! Saia do nosso\l
+> caminho!
+
+@ Route119_WeatherInstitute_2F_Text_Grunt5Intro
+< Don't tell me you're looking for that\n
+< weather POKéMON, too?\p
+< That's a no-no!\n
+< We were here to get it first!
+> Não me diga que também está atrás\n
+> daquele POKéMON do clima!\p
+> Nem pensar! A gente chegou primeiro!
+
+@ Route119_WeatherInstitute_2F_Text_Grunt5Defeat
+< Oh, will you look at my POKéMON?
+> Ah, olha só como ficaram meus POKéMON!
+
+@ Route119_WeatherInstitute_2F_Text_Grunt5PostBattle
+< Humph, so what?\n
+< What we want…\p
+< What we really want isn't here…\n
+< Ihihihihi…
+> Hum, e daí? O que queremos…\p
+> O que queremos de verdade não está\n
+> aqui… Ihihihihi…
+
+@ Route119_WeatherInstitute_2F_Text_ShellyIntro
+< Ahahahaha!\p
+< You're going to meddle in TEAM AQUA's\n
+< affairs?\p
+< You're either absolutely fearless,\n
+< simply ignorant, or both!\p
+< You're so cute, you're disgusting!\n
+< I'll put you down, kiddy!
+> Ahahahaha!\p
+> Vai se meter nos assuntos da EQUIPE\n
+> AQUA?\p
+> Ou você não tem medo de nada, ou não\n
+> sabe de nada, ou as duas coisas!\p
+> Que gracinha de dar enjoo! Vou acabar\n
+> com você, criança!
+
+@ Route119_WeatherInstitute_2F_Text_ShellyDefeat
+< Ahahahaha!\n
+< You're disgustingly strong!
+> Ahahahaha! Que força de dar enjoo!
+
+@ Route119_WeatherInstitute_2F_Text_ShellyPostBattle
+< It's bad enough to have TEAM MAGMA\n
+< blunder about, but now there's you!\p
+< What makes you want to sniff around\n
+< in our business, anyway?
+> Já não bastava a EQUIPE MAGMA fazendo\n
+> besteira, agora tem você!\p
+> Por que tanto interesse em bisbilhotar\n
+> nossos assuntos, hein?
+
+@ Route119_WeatherInstitute_2F_Text_TeamMagmaJustPassedBy
+< We have a situation here!\p
+< A TEAM MAGMA mob just passed\n
+< the WEATHER INSTITUTE.\p
+< They appear to be headed for\n
+< MT. PYRE!
+> Temos um problema!\p
+> Um bando da EQUIPE MAGMA acabou de\n
+> passar pelo INSTITUTO DO CLIMA.\p
+> Parece que vão pro MONTE PYRE!
+
+@ Route119_WeatherInstitute_2F_Text_WeHaveToHurryToMtPyre
+< What?!\p
+< We can't waste any more time here!\n
+< We have to hurry to MT. PYRE, too!\p
+< Ahahahaha!\n
+< TEAM MAGMA, just you wait!
+> O quê?!\p
+> Chega de perder tempo aqui! Também\n
+> temos que correr pro MONTE PYRE!\p
+> Ahahahaha! EQUIPE MAGMA, vocês me\n
+> pagam!
+
+@ Route119_WeatherInstitute_2F_Text_ThanksPleaseTakePokemon
+< Thanks!\n
+< Thanks to you, we're safe!\p
+< It might be an odd way of thanking you,\n
+< but take this POKéMON.
+> Valeu! Graças a você, estamos a salvo!\p
+> Pode parecer um jeito estranho de\n
+> agradecer, mas aceite este POKéMON.
+
+@ Route119_WeatherInstitute_2F_Text_NoRoomForPokemon
+< Hm? You don't seem to have any room\n
+< for this POKéMON.
+> Hum? Parece que você está sem espaço\n
+> para este POKéMON.
+
+@ Route119_WeatherInstitute_2F_Text_PlayerReceivedCastform
+< {PLAYER} received CASTFORM!
+> {PLAYER} recebeu CASTFORM!
+
+@ Route119_WeatherInstitute_2F_Text_PokemonChangesWithWeather
+< That POKéMON changes shape according\n
+< to the weather conditions.\p
+< There're plenty of them in the\n
+< INSTITUTE--go ahead and take it.
+> Esse POKéMON muda de forma de acordo\n
+> com o clima.\p
+> Temos muitos deles aqui no INSTITUTO.\n
+> Pode levar sem cerimônia.
+
+@ Route119_WeatherInstitute_2F_Text_ChangingWeatherRidiculous
+< I've been researching rain for many\n
+< years, but it's ridiculous to think that\l
+< humans can freely change the weather.
+> Estudo a chuva há muitos anos, mas é\n
+> absurdo pensar que o ser humano pode\l
+> mudar o clima à vontade.
+
+@ Route119_WeatherInstitute_2F_Text_GroudonWeather
+< I track weather patterns over\n
+< the HOENN region.\p
+< Presently, a drought has been recorded\n
+< in {STR_VAR_1}.\p
+< Could that mean, somewhere near\n
+< {STR_VAR_1}…
+> Acompanho o clima em toda a região de\n
+> HOENN.\p
+> No momento, há um registro de seca na\n
+> {STR_VAR_1}.\p
+> Será que, em algum lugar perto da\n
+> {STR_VAR_1}…
+
+@ Route119_WeatherInstitute_2F_Text_KyogreWeather
+< I track weather patterns over\n
+< the HOENN region.\p
+< Presently, heavy rainfall has been\n
+< recorded over {STR_VAR_1}.\p
+< Could that mean, somewhere near\n
+< {STR_VAR_1}…
+> Acompanho o clima em toda a região de\n
+> HOENN.\p
+> No momento, há um registro de chuva\n
+> forte na {STR_VAR_1}.\p
+> Será que, em algum lugar perto da\n
+> {STR_VAR_1}…
+
+@ Route119_WeatherInstitute_2F_Text_NoAbnormalWeather
+< Abnormal weather conditions are\n
+< no longer being reported.\p
+< The occasional rainfall is a blessing,\n
+< really.
+> Não há mais relatos de fenômenos\n
+> climáticos anormais.\p
+> Uma chuvinha de vez em quando é mesmo\n
+> uma bênção.
+
+@ Route119_Text_BrentIntro
+< We're the MIMIC CIRCLE!\n
+< We MIMIC what you do!
+> Somos o CÍRCULO DA MÍMICA! A gente\n
+> IMITA tudo que você faz!
+
+@ Route119_Text_BrentDefeat
+< Whoopsie!\n
+< I lost!
+> Opa! Perdi!
+
+@ Route119_Text_BrentPostBattle
+< What's so good about mimicry?\p
+< Fufufu…\n
+< You'll never understand…
+> Qual é a graça de imitar os outros?\p
+> Hehehe… Você nunca vai entender…
+
+@ Route119_Text_DonaldIntro
+< So, we finally meet!\n
+< My BUG POKéMON will keep you company!
+> Até que enfim nos encontramos! Meus\n
+> POKéMON INSETO vão fazer companhia\l
+> pra você!
+
+@ Route119_Text_DonaldDefeat
+< I wish we'd never met…
+> Era melhor nem ter encontrado você…
+
+@ Route119_Text_DonaldPostBattle
+< I want to MIMIC you some more.\n
+< Can you hurry up and move?
+> Quero IMITAR você mais um pouco. Dá pra\n
+> se mexer logo?
+
+@ Route119_Text_TaylorIntro
+< If you step forward, we step forward.\p
+< If you turn right, we turn, too…
+> Se você der um passo à frente, nós\n
+> também damos.\p
+> Se virar à direita, nós também viramos…
+
+@ Route119_Text_TaylorDefeat
+< But if you win, I lose…
+> Mas, se você ganhar, eu perco…
+
+@ Route119_Text_TaylorPostBattle
+< I can't MIMIC you winning the match.\n
+< That's just impossible…\l
+< It's burning me up…
+> Não dá pra IMITAR você ganhando a\n
+> batalha. É impossível… Que raiva…
+
+@ Route119_Text_DougIntro
+< Yep, you've finally caught me!\n
+< Or were you trying to avoid me?
+> É, você finalmente me pegou! Ou estava\n
+> tentando me evitar?
+
+@ Route119_Text_DougDefeat
+< Whoop, that was a great match!
+> Opa, que bela batalha!
+
+@ Route119_Text_DougPostBattle
+< We're the MIMIC CIRCLE!\n
+< I hope you enjoyed our performance.
+> Somos o CÍRCULO DA MÍMICA! Espero que\n
+> tenha gostado do espetáculo.
+
+@ Route119_Text_GregIntro
+< You don't know who I am, do you?\p
+< But, I also don't know you.\n
+< So, we'll battle!
+> Você não sabe quem sou eu, sabe?\p
+> Mas eu também não sei quem é você.\n
+> Então vamos batalhar!
+
+@ Route119_Text_GregDefeat
+< You're pretty strong!
+> Você é bem forte!
+
+@ Route119_Text_GregPostBattle
+< Until you go away somewhere, we'll\n
+< keep on mimicking your every move.
+> Até você ir embora, vamos continuar\n
+> imitando cada movimento seu.
+
+@ Route119_Text_KentIntro
+< The MIMIC CIRCLE was formed by people\n
+< who like to MIMIC.\p
+< A battle starts the instant we meet!
+> O CÍRCULO DA MÍMICA foi criado por\n
+> gente que adora IMITAR.\p
+> É só a gente se encontrar que começa a\n
+> batalha!
+
+@ Route119_Text_KentDefeat
+< I give up!
+> Desisto!
+
+@ Route119_Text_KentPostBattle
+< Won't you join our MIMIC CIRCLE?
+> Quer entrar pro nosso CÍRCULO DA\n
+> MÍMICA?
+
+@ Route119_Text_JacksonIntro
+< Who has the knowledge and\n
+< the technique for survival?\p
+< POKéMON RANGERS, that's who!
+> Quem tem o conhecimento e a técnica pra\n
+> sobreviver na natureza?\p
+> Os GUARDAS POKéMON, é claro!
+
+@ Route119_Text_JacksonDefeat
+< I didn't have enough POKéMON\n
+< know-how…
+> Faltou conhecimento sobre POKéMON…
+
+@ Route119_Text_JacksonPostBattle
+< To break away from civilization and\n
+< awaken the wild spirit within!\p
+< That's our vision.
+> Deixar a civilização pra trás e\n
+> despertar o espírito selvagem que há\l
+> em nós!\p
+> Esse é o nosso ideal.
+
+@ Route119_Text_JacksonRegister
+< I hope you'll give me a rematch without\n
+< mocking my lack of knowledge.
+> Espero que me dê uma revanche sem rir\n
+> da minha falta de conhecimento.
+
+@ Route119_Text_JacksonRematchIntro
+< I'm going to regain my wild spirit by\n
+< being together with POKéMON.
+> Na companhia dos POKéMON, vou\n
+> recuperar meu espírito selvagem.
+
+@ Route119_Text_JacksonRematchDefeat
+< You've remained strong!
+> Você continua forte!
+
+@ Route119_Text_JacksonPostRematch
+< Believe in your POKéMON.\n
+< Believe in yourself.\p
+< The road will reveal itself to you.
+> Acredite nos seus POKéMON. Acredite em\n
+> si.\p
+> O caminho vai se abrir pra você.
+
+@ Route119_Text_CatherineIntro
+< Oh? Look at you.\p
+< For someone on an adventure,\n
+< you're traveling awfully light.
+> Ué? Olha só.\p
+> Pra quem está vivendo uma aventura,\n
+> você leva bem pouca bagagem.
+
+@ Route119_Text_CatherineDefeat
+< Accidents happen when you're not\n
+< prepared!
+> Quando falta preparo, acontecem\n
+> acidentes!
+
+@ Route119_Text_CatherinePostBattle
+< You're traveling light but you have\n
+< everything you need.\p
+< You're on top of things mentally and\n
+< physically, too.
+> Você leva pouca coisa, mas tem tudo de\n
+> que precisa.\p
+> E está com o corpo e a mente em dia.
+
+@ Route119_Text_CatherineRegister
+< Do you have a POKéNAV?\n
+< It's a must-have tool for any TRAINER.\p
+< Oh, you do have one!\n
+< Let's register each other, then!
+> Tem um POKéNAV? É uma ferramenta\n
+> essencial pra qualquer TREINADOR.\p
+> Ah, tem sim! Então vamos trocar\n
+> registros!
+
+@ Route119_Text_CatherineRematchIntro
+< How's your journey with POKéMON\n
+< going?
+> Como vai a sua jornada com os POKéMON?
+
+@ Route119_Text_CatherineRematchDefeat
+< I'm still missing something…
+> Ainda me falta alguma coisa…
+
+@ Route119_Text_CatherinePostRematch
+< In the same way that you, as a TRAINER,\n
+< rely on your POKéMON, your POKéMON\l
+< rely on you.
+> Assim como você conta com seus\n
+> POKéMON, eles também contam com você.
+
+@ Route119_Text_HughIntro
+< The vast sky holds untold promise!\p
+< Nothing can compare to the sheer\n
+< exhilaration of flight!
+> O céu imenso promete tantas coisas!\p
+> Nada se compara à emoção de voar!
+
+@ Route119_Text_HughDefeat
+< Down and out!
+> Caí e não levantei!
+
+@ Route119_Text_HughPostBattle
+< My BIRD POKéMON made my dreams of\n
+< flying come true!
+> Meus POKéMON AVE realizaram meu sonho\n
+> de voar!
+
+@ Route119_Text_PhilIntro
+< I'll show you the true potential of me\n
+< and my BIRD POKéMON!
+> Vou mostrar do que eu e meus POKéMON\n
+> AVE somos capazes!
+
+@ Route119_Text_PhilDefeat
+< We lacked potential…
+> Faltou potencial…
+
+@ Route119_Text_PhilPostBattle
+< Ever since I was a little kid, I always\n
+< admired BIRD POKéMON…
+> Desde criança, sempre admirei os\n
+> POKéMON AVE…
+
+@ Route119_Text_YasuIntro
+< To lurk in shadows, and live in\n
+< darkness… That is my destiny.\p
+< I emerge to challenge you!
+> Espreitar nas sombras e viver na\n
+> escuridão… Esse é o meu destino.\p
+> Eu me revelo para desafiar você!
+
+@ Route119_Text_YasuDefeat
+< I admit defeat!
+> Admito a derrota!
+
+@ Route119_Text_YasuPostBattle
+< Those defeated in battle withdraw\n
+< quietly back into the shadows.\l
+< That, too, is destiny…
+> Quem perde uma batalha se retira em\n
+> silêncio para as sombras. Isso também é\l
+> destino…
+
+@ Route119_Text_TakashiIntro
+< If you're not on your guard,\n
+< you're in for some pain!
+> Se baixar a guarda, vai doer!
+
+@ Route119_Text_TakashiDefeat
+< You're surprisingly good!
+> Seu talento me surpreendeu!
+
+@ Route119_Text_TakashiPostBattle
+< My surprise attack ended in\n
+< failure…
+> Meu ataque surpresa deu errado…
+
+@ Route119_Text_HideoIntro
+< To hide a tree, use a forest!
+> Pra esconder uma árvore, use uma\n
+> floresta!
+
+@ Route119_Text_HideoDefeat
+< I bow to your superiority.
+> Eu me curvo à sua superioridade.
+
+@ Route119_Text_HideoPostBattle
+< To hide a tree, use a forest!\n
+< To hide a POKéMON, use a POKéMON!\p
+< There is no deep, hidden meaning\n
+< to that.
+> Pra esconder uma árvore, use uma\n
+> floresta! Pra esconder um POKéMON, use\l
+> um POKéMON!\p
+> Não tem nenhum significado profundo\n
+> por trás disso.
+
+@ Route119_Text_ChrisIntro
+< You spoke to me…\n
+< So you want to challenge me!\p
+< Sure! I'll try out the POKéMON I caught\n
+< while SURFING!
+> Você falou comigo… Então quer me\n
+> desafiar!\p
+> Claro! Vou testar os POKéMON que peguei\n
+> enquanto usava SURFAR!
+
+@ Route119_Text_ChrisDefeat
+< I don't have a clue about what it\n
+< takes to win.
+> Não faço a menor ideia do que é preciso\n
+> pra vencer.
+
+@ Route119_Text_ChrisPostBattle
+< Go for a SURF on my POKéMON…\p
+< Then fish off its back…\p
+< It's an indescribably luxuriant moment!
+> Usar SURFAR com meu POKéMON…\p
+> Depois pescar nas costas dele…\p
+> É um luxo que não dá nem pra descrever!
+
+@ Route119_Text_FabianIntro
+< Hit me with a power chord!\n
+< Victory is mine!\l
+< It's our time to shine, whoa, yeah!
+> Manda um acorde de arrasar! A vitória\n
+> vou levar! É nossa hora de brilhar, ê, ê!
+
+@ Route119_Text_FabianDefeat
+< You showed me who's the boss!\n
+< We'll have to take the loss, oh, no!
+> Você mostrou quem manda aqui! Essa eu\n
+> perdi, ai, ai!
+
+@ Route119_Text_FabianPostBattle
+< Hit me with another power chord!\n
+< Leave me alone!\l
+< Your win you have to atone!
+> Manda outro acorde de arrasar! Me deixa\n
+> em paz! Por essa vitória você vai pagar!
+
+@ Route119_Text_DaytonIntro
+< Hohoho!\n
+< I like kid TRAINERS!\l
+< Let's have a good one!
+> Hohoho! Adoro TREINADORES mirins!\n
+> Vamos caprichar!
+
+@ Route119_Text_DaytonDefeat
+< You're pretty amazing!\n
+< Hohoho!
+> Que talento incrível! Hohoho!
+
+@ Route119_Text_DaytonPostBattle
+< Hohoho!\n
+< I'll try emulating the pep of kid\l
+< TRAINERS like you!
+> Hohoho! Vou tentar imitar a energia dos\n
+> TREINADORES mirins como você!
+
+@ Route119_Text_RachelIntro
+< Wherever and whenever I may be,\n
+< I always have my parasol in hand.
+> A qualquer hora e em qualquer lugar,\n
+> estou sempre de sombrinha na mão.
+
+@ Route119_Text_RachelDefeat
+< Oh, but…\n
+< That's not fair.
+> Ah, mas… Não é justo.
+
+@ Route119_Text_RachelPostBattle
+< You're asking if my parasol is heavy?\n
+< Your BAG is filled with more junk than\l
+< I ever carry around.
+> Quer saber se minha sombrinha pesa?\n
+> Você leva mais tralha nessa MOCHILA do\l
+> que eu já carreguei na vida.
