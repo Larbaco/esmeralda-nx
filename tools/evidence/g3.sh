@@ -23,7 +23,7 @@ mapfile -t presses < <(python3 "$ROUTE")
 run() { # run NAME [options...]
   local name=$1; shift
   rm -f "$WORK/$name.sav" "$WORK/$name.sav.rtc"
-  "$BUILD/esmeralda" --headless --save "$WORK/$name.sav" --frames "$END" "${presses[@]}" "$@" 2> >(grep -v LZ77UnComp >&2)
+  "$BUILD/esmeralda" --headless --save "$WORK/$name.sav" --frames "$END" "${presses[@]}" "$@"
 }
 
 run trace --trace "$WORK/trace.txt"

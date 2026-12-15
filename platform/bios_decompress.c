@@ -82,6 +82,14 @@ static int lz77_uncomp(const char *function, const void *src, size_t src_size, v
     struct bios_stream_header header;
     struct bios_sink out;
     int error = bios_stream_open(&in, function, src, src_size, BIOS_STREAM_LZ77, &header);
+    /* A header that asks for no bytes writes nothing, whatever its type, on
+     * the GBA and in mGBA alike. pret's trainer back pics are not compressed
+     * (DecompressTrainerBackPic: "Trainer back pics aren't compressed!") and
+     * each starts with a zero word, so their LZ77 call is this empty stream
+     * at the start of every battle the player's trainer slides into. */
+    if (error == BIOS_ERR_HEADER && header.size == 0) {
+        error = BIOS_OK;
+    }
     if (error == BIOS_OK) {
         error = bios_sink_open(&out, function, dest, header.size, width);
     }

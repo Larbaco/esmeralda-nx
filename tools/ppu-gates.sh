@@ -58,7 +58,7 @@ check() {
   # shellcheck disable=SC2046
   # --trace: a headless run draws every frame only with it (main.c).
   ESMERALDA_PPU_CHECK=1 "$BUILD/esmeralda" --headless --rtc-fixed 1798761600 --save "$WORK/g2.sav" \
-    --frames 9000 $(cat "$ROOT/tests/g2/presses.txt") --trace "$WORK/check-trace.txt" 2>&1 | grep -v LZ77 | tee "$WORK/check.out"
+    --frames 9000 $(cat "$ROOT/tests/g2/presses.txt") --trace "$WORK/check-trace.txt" 2>&1 | tee "$WORK/check.out"
   grep -q "ESMERALDA_PPU_CHECK: 0 frame(s)" "$WORK/check.out"
 }
 
