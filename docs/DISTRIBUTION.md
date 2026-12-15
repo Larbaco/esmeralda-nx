@@ -10,9 +10,9 @@ not affiliated with ...".
 
 ## Why today's NRO cannot ship
 
-1. **pret's assets are compiled in.** Graphics, palettes, tilemaps, map
-   blocks, sound samples, songs and text are built from pret's files into
-   the NRO's data.
+1. **Some content is still compiled in.** D1 and D2 load the binary assets
+   and songs from the ROM. The five patched Latin fonts, English text (D3)
+   and some data tables (D4) remain in the NRO.
 2. ~~**The icon is the official box art.**~~ Settled: the owner keeps the
    official box art as the icon in public releases too, as an exception to
    rule 1 (2026-12-14). It was first allowed for private
@@ -41,7 +41,7 @@ offsets and hashes are facts about the ROM, not its content.
 |---|---|---|
 | **D0** | Measure what the NRO carries. Write a leak checker: which bytes of the NRO equal ROM or pret-asset content, by category (graphics, maps, sound, songs, text, tables), in 64-byte windows. | A baseline report. The checker runs in CI against pret's asset files, with no ROM needed. |
 | **D1** | Binary assets from the ROM: every `INCBIN_*` in C and every `.incbin` in the data and sound assembly becomes a same-size array, filled at boot from the ROM. The offset table comes from a dev tool run with the ROM and is committed. | The behaviour gates are unchanged: route log, menus, `--narrow` against mGBA, saves, G2 at 60 fps. The leak checker shows no INCBIN content in the NRO. |
-| **D2** | Songs: the m4a sequence data, assembled from `sound/songs`. | The same, for songs. |
+| **D2** | Songs from the ROM (done 2026-12-14). | All 530 sequences verified, zero song bytes detected in the NRO. |
 | **D3** | Text: the strings in the data scripts and in C (`_("...")`). The PT-BR translation (`docs/TRANSLATION.md`) becomes our own catalog applied over the text read from the ROM. | The same, for text. |
 | **D4** | What remains, such as species, move, item and trainer tables. The owner decides between ROM-loaded and "code-like" data shipped as dw3 ships its tables. | The owner's decision is recorded here. |
 | **D5** | Release. The icon stays the official box art (owner's exception). Then:<br>1. **Pre-public audit** of this repo's whole history, which then becomes public:<br>&nbsp;&nbsp;• no ROM, BIOS, save or asset bytes in any commit (leak checker over history);<br>&nbsp;&nbsp;• the evidence screenshots reviewed;<br>&nbsp;&nbsp;• personal data reviewed: commit author emails, home paths, Switch IP and nicknames in docs.<br>2. A tag-driven release workflow modelled on dw3's `switch-release.yml` (NRO + ELF zip + README).<br>3. The own-ROM / not-affiliated note. | A tagged release builds in CI from code alone and runs from a player's ROM. The audit is clean and the owner has flipped the repo to public. |
@@ -136,7 +136,7 @@ An asset our patches change or add, such as a PT-BR font, is not in the ROM,
 so the table cannot list it and the from-ROM build fails on it. Such a file
 is our own content: list it in `platform/dist/own_assets.txt` and the
 from-ROM build keeps it compiled in, `gen-rom-table.py` skips it, and
-`leak-check.py` does not count it as an INCBIN leak. The list is empty today.
+`leak-check.py` does not count it as an INCBIN leak. The list was empty at D1. Patch 0110 added five Latin fonts (see D2 below).
 
 ### The build option
 
@@ -214,7 +214,7 @@ are `.space` in `.data`, so they still take file bytes, as zeros: about
 | G2 (`tools/nx-g2-ab.sh --rounds 3`, base = the `feb08ef` NRO, rom = this branch's) | rom: 3 of 3 PASS, 59.69 to 59.73 fps, p99 16.746 to 16.751 ms, trace the same as the host's; base: 2 of 3 PASS (one p99 17.565). Median work per frame 0.653 ms (rom) and 0.712 ms (base). `docs/evidence/d1/g2-ab-runs.txt` |
 | `leak-check.py NRO --pret --fail-on-incbin` | 0 bytes (was 7,579,666) |
 
-### What the NRO still carries (D2-D4)
+### What the D1 NRO still carried (D2-D4)
 
 `leak-check.py NRO --rom ROM --elf ELF` on the from-ROM NRO:
 
@@ -235,3 +235,96 @@ G2 is sensitive to the host's load. Single runs earlier the same day, while
 other agents loaded the host (CPU pressure up to 50%), failed for both NROs.
 The baseline control got 55.97 fps, and the from-ROM NRO got 37 to 59.65
 fps. The interleaved A/B above ran once the host was quieter.
+
+## D2 completed 2026-12-14 — m4a sequences from the ROM
+
+### Table and build
+
+Run `python3 -I tools/dist/romsongs.py table PRET ROM` after `native-assets`
+to regenerate `platform/dist/rom_songs.tsv`. The tool verifies the USA SHA-1
+and follows the 8-byte entries of `gSongTable` at ROM offset `0x6b49f0` in
+the order of `sound/song_table.inc`. The 80 unused entries point to the
+same empty header. The other 530 entries cover 210 music sequences (`mus_*`),
+269 effects (`se_*`) and 51 phonemes (`ph_*`). Each song's tracks immediately
+precede its header, with four-byte alignment. The table records the song
+and voicegroup names, ROM offsets, total size and SHA-1.
+
+The generator assembles mid2agb's sources in one temporary object. GAS
+evaluates the labels and records the position of every track `.word`.
+The tool reconstructs the GBA pointers and compares **every byte** of each
+song with the verified ROM, including the padding and header. Missing songs,
+inconsistent voicegroups and differences fail generation. A from-ROM build
+repeats the assembly and checks every row against the reconstructed bytes
+and SHA-1 without needing the ROM. It links only zeroed storage in `.bss`,
+the operand offsets and one 40-byte `romsong_sites` record per song. The
+ordinary host build retains the original assembler path.
+
+### Relocation at boot
+
+`rom_assets_fill` reads the songs before freeing the verified image. Each
+site describes the tracks, the linked voicegroup, the operand positions
+and the expected ROM layout. The loader checks the source range, track
+count, voicegroup address, operand bounds and target range.
+
+- **Track commands.** Tracks retain their layout. Each of the 8,380
+  unaligned or aligned branch operands becomes a signed displacement for
+  `ReadSlotPtr`. Subtract the GBA address of the operand itself from the GBA
+  target. Both move by the same amount, so backward jumps and pattern calls
+  work at any load address. `memcpy` handles unaligned words.
+- **Song headers.** The public song symbol is eight-byte aligned. Copy the
+  four header bytes, leave four bytes of padding, then store the linked
+  native address of the matching voicegroup at byte 8. For each of the
+  2,082 track pointers, subtract the song's GBA start from the ROM pointer
+  and add the resulting offset to the native track buffer. The eight-byte
+  pointers start at byte 16. The m4a readers and the save layout are unchanged.
+
+### Measurement and checks
+
+The before and after measurements use the same runtime-language catalog
+and patch 0110. The earlier D1 baseline predates the five modified fonts.
+
+| Measurement | Before D2 | After D2 |
+|---|---:|---:|
+| NRO file size | 20,340,767 | 19,681,311 |
+| Song bytes matching the ROM in runs of 64+ | 587,068 | 0 |
+| Text | 824,417 | 824,417 |
+| Other tables | 138,882 | 138,882 |
+| Asset ranges including the five patched fonts and run edges | 162,882 | 162,882 |
+| **Total matching ROM bytes** | **1,713,249 (8.4%)** | **1,126,181 (5.7%)** |
+
+D2 removes 587,068 ROM-matching bytes and shrinks the file by 659,456
+bytes. The complete songs occupy 684,052 bytes in the ROM, including
+pointers and short sequences that the 64-byte comparison misses. The boot
+log now counts 9,889 assets and 8,392,955 source bytes.
+
+CI runs `python3 -I tests/dist/songs.py PRET` against an in-memory buffer
+of reconstructed songs with separate stub voicegroups. It checks all
+relocations, a truncated buffer and an invalid jump. The release check is
+`python3 -I tools/dist/leak-check.py NRO --pret PRET --fail-on-incbin --fail-on-songs`.
+It scans the native track streams and GBA song objects independently of
+INCBIN files, using D0's anchors plus exact searches for whole sequences
+of every size. This detected all 671,484 bytes of native track streams
+in the old NRO (exit 1) and zero in the new one. The INCBIN check reported
+zero in both, excluding the five fonts listed in `own_assets.txt`. D3 must
+load the original fonts before applying the added glyphs.
+
+- Both host builds passed all six groups of `tools/perf-gates.sh` (32
+  save checks each). The from-ROM build passed `tests/translation/run.sh`
+  including the PT-BR replays and GDB text coverage checks.
+- Both host builds and the NRO under Ryujinx produced byte-identical WAVs
+  with `--headless --replay tests/route/first-gym.replay --audio-dump PATH`,
+  209,606,570 stereo frames at 65,536 Hz, SHA-256
+  `b52103cd6e89c8adce67d5a1d54d5bd4dd57d365787df62b80dc6557fa0296dc`.
+- `tests/route/run-nx.sh` in Ryujinx matched both host runs, all 390 log
+  lines including the fanfare wait and all 12 screenshots at 191,029 frames.
+  The extra NRO run with the WAV dump also matched the prior NRO's audio
+  boot and exit messages after stripping timestamps. The device thread
+  logged one voice restart in those two runs and two in the first D2 run.
+  All three headless runs sent zero frames to the device.
+- `tools/check-saves.sh --nro` passed 23 checks with zero failures.
+  The host covers the Linux-only kill and path checks skipped on the NRO.
+- `tools/nx-g2.sh` passed in handheld mode with the host trace, 59.727 fps
+  and 16.812 ms p99 over 7,500 frames. The real-time audio queue reported
+  0 underruns and 3,706 dropped audio frames in that segment (5 and 7,646
+  over the entire 9,000 frames including startup). The WAV comparison
+  measures mixer output before resampling and device queuing.
