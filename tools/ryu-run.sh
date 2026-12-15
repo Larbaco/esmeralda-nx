@@ -29,15 +29,21 @@
 #   arrows=D-pad  W/A/S/D=left stick  I/J/K/L=right stick
 #   Ryujinx hotkeys: F4 hide UI (sent once at start), F8 screenshot.
 #
+# Environment (all optional):
+#   RYU_BIN   the Ryujinx (Ryubing) executable; default `Ryujinx` on PATH
+#   RYU_ROOT  the isolated Ryujinx root; default ${TMPDIR:-/tmp}/esmeralda-ryu
+#   RYU_SEED  a Ryujinx root with keys, firmware and Config.json, copied into
+#             RYU_ROOT on first use; default ${TMPDIR:-/tmp}/emerald-ryu
+#
 # The display is Xvfb, never the user's screen. Audio is Ryujinx's Dummy
 # backend: its audio renderer still runs on a real-time clock, so the guest
 # consumes samples at 48 kHz and underruns are real, but nothing is audible.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-RYU="${RYU_BIN:-<games-dir>/emuladores/Ryubing/build/Ryujinx}"
-R="${RYU_ROOT:-/tmp/esmeralda-ryu}"
-SEED=/tmp/emerald-ryu
+RYU="${RYU_BIN:-Ryujinx}"
+R="${RYU_ROOT:-${TMPDIR:-/tmp}/esmeralda-ryu}"
+SEED="${RYU_SEED:-${TMPDIR:-/tmp}/emerald-ryu}"
 export DOTNET_ROOT="${DOTNET_ROOT:-$HOME/.dotnet}"
 
 docked=0
@@ -65,6 +71,7 @@ out="${out:-$HOME/.cache/esmeralda-nx/ryu-evidence/$label}"
 # One-time: the isolated root takes keys, firmware and config from the seed,
 # but none of its SD card (that holds another project's ROM and BIOS).
 if [[ ! -d "$R" ]]; then
+  [[ -d "$SEED" ]] || { echo "no Ryujinx root at $R and no seed at $SEED (set RYU_ROOT or RYU_SEED)" >&2; exit 1; }
   rsync -a --exclude '/sdcard/switch/*' --exclude '/screenshots/*' "$SEED/" "$R/"
   echo "created isolated Ryujinx root $R from $SEED" >&2
 fi

@@ -14,7 +14,7 @@
 #
 # usage: tools/nx-g2.sh [--docked] [--nro FILE] [--out DIR] [--args "OPTIONS"] <label>
 #   --args    more options for args.txt (the host's, e.g. --pace-spin-us N)
-#   RYU_ROOT  the isolated Ryujinx root (default /tmp/esmeralda-ryu);
+#   RYU_ROOT  the isolated Ryujinx root (default ${TMPDIR:-/tmp}/esmeralda-ryu);
 #             its SD must hold sdmc:/switch/esmeralda-nx/rom.gba
 #   G2_SAVE   the Route 101 save (default the owner's
 #             ~/.cache/esmeralda-nx/saves/pokedaisy-backup-Emerald.sav)
@@ -22,7 +22,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SAVE="${G2_SAVE:-$HOME/.cache/esmeralda-nx/saves/pokedaisy-backup-Emerald.sav}"
-SD="${RYU_ROOT:-/tmp/esmeralda-ryu}/sdcard/switch/esmeralda-nx"
+SD="${RYU_ROOT:-${TMPDIR:-/tmp}/esmeralda-ryu}/sdcard/switch/esmeralda-nx"
 GUEST=sdmc:/switch/esmeralda-nx
 FIRST=1400
 UNTIL=8900

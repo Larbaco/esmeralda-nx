@@ -18,7 +18,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 NRO="${NX_NRO:-$ROOT/build/nx-game/esmeraldanx.nro}"
-SD="${RYU_ROOT:-/tmp/esmeralda-ryu}/sdcard/switch/esmeralda-nx"
+SD="${RYU_ROOT:-${TMPDIR:-/tmp}/esmeralda-ryu}/sdcard/switch/esmeralda-nx"
 GUEST=sdmc:/switch/esmeralda-nx
 [[ -f "$NRO" ]] || { echo "nx-esmeralda.sh: no NRO at $NRO; run tools/build-nx.sh" >&2; exit 1; }
 [[ -f "$SD/rom.gba" ]] || { echo "nx-esmeralda.sh: no ROM at $SD/rom.gba" >&2; exit 1; }
