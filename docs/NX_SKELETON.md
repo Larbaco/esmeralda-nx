@@ -110,9 +110,11 @@ tools/frame-stats.py --min-fps 59.5 --max-p99 17.5 \
 ```
 
 The runner uses its own Xvfb display, never the user's screen, and the
-isolated root `/tmp/esmeralda-ryu`. On first use it seeds keys,
-firmware and config from `/tmp/emerald-ryu`, without that root's SD
-card, which holds another project's ROM. It copies the NRO to
+isolated root `$RYU_ROOT` (default `${TMPDIR:-/tmp}/esmeralda-ryu`). On first
+use it seeds keys, firmware and config from `$RYU_SEED` (default
+`${TMPDIR:-/tmp}/emerald-ryu`), without that root's SD card, which may hold
+another project's ROM. `RYU_BIN` names the Ryujinx executable (default
+`Ryujinx` on `PATH`). It copies the NRO to
 `sdcard/switch/esmeralda-nx/`, writes the skeleton flags, runs the actions, and
 ends when the guest logs `exit: done` or `CRASH:`, or when time runs out. Then
 it copies the run's log folder to `<evidence>/guest-logs/`.

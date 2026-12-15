@@ -126,7 +126,13 @@ content is compiled into the NRO.
 Unofficial fan project, not affiliated with or endorsed by Nintendo, Game
 Freak, Creatures or The Pokémon Company. Pokémon and all related names are
 trademarks of their owners. No game files are included: bring your own ROM,
-dumped from a cartridge you own. The code under `platform/` that this
+dumped from a cartridge you own.
+
+The files written for this port are under the MIT license (`LICENSE`). That
+license does not cover pret's decompilation (`third_party/pokeemerald`), the
+patches to it (`patches/`), the translation catalogs derived from the game's
+text (`translations/`), the icon (`platform/switch/icon.jpg`, Nintendo's box
+art) or any data derived from the game. The code under `platform/` that this
 project copies keeps its own license (`THIRD_PARTY.md`). pret's decompilation
 has no license; see `docs/evidence/d5/audit.md` for what that means for this
 repository.
@@ -158,3 +164,8 @@ um save ao mGBA, copie o `.sav` para junto da ROM com o mesmo nome dela.
 
 Projeto de fã não oficial, sem vínculo com a Nintendo, a Game Freak, a
 Creatures ou a The Pokémon Company. Use a sua própria ROM.
+
+Os arquivos escritos para este port estão sob a licença MIT (`LICENSE`), que
+não cobre a decompilação do pret, os patches (`patches/`), as traduções
+derivadas do texto do jogo (`translations/`), o ícone
+(`platform/switch/icon.jpg`) nem dados derivados do jogo.

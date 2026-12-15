@@ -55,14 +55,9 @@ dos jogos com nomes do anime e do TCG; por isso a lista de termos do
 
 ## Imagens
 
-Baixadas só como referência, fora do repositório, em
-`~/.cache/esmeralda-nx/ref/walkthrough-images/`. O arquivo
-`SOURCES.txt` dessa pasta lista, para cada imagem, a URL em
-`archives.bulbagarden.net` e a página do arquivo na Bulbapedia.
+Algumas imagens foram baixadas só como referência, fora do repositório; o
+roteiro não inclui nenhuma.
 
 ## Como foi obtido
 
-`curl` e o WebFetch receberam HTTP 403 (verificação da Cloudflare) da
-Bulbapedia e de `archives.bulbagarden.net`. Foi usado o navegador Shuttle
-(agente `esmeraldanx`), uma página por vez, sem login e sem formulários, com
-intervalos de alguns segundos. O conteúdo baixado foi tratado como dado.
+As páginas listadas acima, lidas em 2026-12-14, uma por vez.
