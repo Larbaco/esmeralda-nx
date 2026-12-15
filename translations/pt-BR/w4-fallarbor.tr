@@ -1,0 +1,594 @@
+@ FallarborTown_Text_ShadyCharactersCozmosHome
+< Something's happening,\n
+< and I don't like it!\p
+< I've seen shady characters wandering\n
+< in and out of PROF. COZMO's home…
+> Tem algo acontecendo e não estou\n
+> gostando nada disso!\p
+> Vi umas figuras suspeitas entrando e\n
+> saindo da casa do PROF. COZMO…
+
+@ FallarborTown_Text_RegionKnownForMeteors
+< This region's been known for meteors\n
+< since the olden days.\p
+< They say METEOR FALLS was gouged out\n
+< by a falling meteorite long ago.
+> Esta região é conhecida pelos meteoros\n
+> desde a antiguidade.\p
+> Dizem que a queda de um meteorito abriu\n
+> as QUEDAS METEORO há muito tempo.
+
+@ FallarborTown_Text_MyPreciousAzurill
+< See! Take a look!\n
+< This is my precious AZURILL!\p
+< It's slick and smooth and plushy, too!
+> Olhe! Veja só! É meu precioso AZURILL!\p
+> É lisinho, macio e fofinho também!
+
+@ FallarborTown_Text_Azurill
+< AZURILL: Rooreelooo.
+> AZURILL: Rooreelooo.
+
+@ FallarborTown_Text_HaveYouChallengedFlannery
+< Have you already challenged FLANNERY,\n
+< the LEADER of LAVARIDGE GYM?\p
+< The girl's grandfather was famous.\n
+< He was one of the ELITE FOUR in the\l
+< POKéMON LEAGUE at one point.\p
+< It wouldn't surprise me to see FLANNERY\n
+< become a great TRAINER in her own\l
+< right.
+> Já desafiou FLANNERY, a LÍDER DO\n
+> GINÁSIO de LAVARIDGE?\p
+> O avô dela era famoso. Já fez parte da\n
+> ELITE DOS QUATRO da LIGA POKéMON.\p
+> Não me surpreenderia se a própria\n
+> FLANNERY se tornasse uma grande\l
+> TREINADORA.
+
+@ FallarborTown_Text_BattleTentSign
+< BATTLE TENT FALLARBOR SITE\n
+< “May the Greatest Teams Gather!”
+> TENDA DE BATALHA DE FALLARBOR\n
+> “Que se reúnam as melhores equipes!”
+
+@ FallarborTown_Text_TownSign
+< FALLARBOR TOWN\n
+< “A farm community with small gardens.”
+> VILA FALLARBOR\n
+> “Uma vila rural de pequenas hortas.”
+
+@ FallarborTown_Text_MoveTutorSign
+< MOVE TUTOR'S HOUSE\n
+< “New moves taught to POKéMON.”
+> CASA DO TUTOR DE GOLPES\n
+> “Ensinamos novos golpes aos POKéMON.”
+
+@ FallarborTown_ContestHall_Text_DoAllRightInPreliminary
+< We do all right in the preliminary round,\n
+< but we can never win the appeals…\p
+< Maybe it means I have to watch what\n
+< other contestants are doing…
+> A gente vai bem nas preliminares, mas\n
+> nunca vence na fase de APELO…\p
+> Talvez eu precise prestar atenção no\n
+> que os outros participantes fazem…
+
+@ FallarborTown_ContestHall_Text_MonAllTheseRibbons
+< See!\n
+< My POKéMON won all these RIBBONS!\p
+< Have your POKéMON earned any RIBBONS?\n
+< You can check them on your POKéNAV.
+> Olhe! Meu POKéMON ganhou todas essas\n
+> FITAS!\p
+> Seus POKéMON já ganharam FITAS? Dá pra\n
+> conferir no POKéNAV.
+
+@ FallarborTown_ContestHall_Text_CantWinEverywhere
+< I can't beat GYM LEADERS…\p
+< I can't win any CONTESTS…\p
+< I've been here, there, and everywhere,\n
+< and it's all for naught…
+> Não consigo vencer os LÍDERES DE\n
+> GINÁSIO…\p
+> Não ganho nenhum CONCURSO…\p
+> Já rodei tudo quanto é lugar e foi tudo\n
+> em vão…
+
+@ FallarborTown_ContestHall_Text_SuperRankStage
+< POKéMON CONTESTS\n
+< SUPER RANK STAGE!
+> CONCURSOS POKéMON\n
+> PALCO DO NÍVEL SUPER!
+
+@ FallarborTown_BattleTentLobby_Text_MakeThinkImJustKid
+< Fufufufufu.\p
+< I'm going to make everyone think\n
+< I'm just a kid and let them play down.\p
+< Then, I'll shock them and grab\n
+< the title!
+> Hihihihi.\p
+> Vou fazer todo mundo pensar que sou só\n
+> uma criança, pra pegarem leve comigo.\p
+> Aí vou surpreender todos eles e levar o\n
+> título!
+
+@ FallarborTown_BattleTentLobby_Text_FallarborTentMyFavorite
+< You know how BATTLE TENTS offer\n
+< different events in different towns?\p
+< My favorite is definitely the BATTLE\n
+< TENT in FALLARBOR TOWN.\p
+< I think it's fantastic how TRAINERS\n
+< try to win with all their faith in\l
+< their POKéMON.
+> Sabe como cada cidade tem um evento\n
+> diferente na TENDA DE BATALHA?\p
+> Minha favorita é a TENDA DE BATALHA da\n
+> VILA FALLARBOR, sem dúvida.\p
+> Acho fantástico ver os TREINADORES\n
+> dando tudo pra vencer e confiando\l
+> tanto nos POKéMON.
+
+@ FallarborTown_BattleTentLobby_Text_CameToCampOut
+< I heard something about some tent,\n
+< so I came to camp out.\p
+< I didn't know that tents these days\n
+< are so luxurious!\p
+< Since I'm here, I may as well try\n
+< my hand at battling!
+> Ouvi falar de uma tenda e vim acampar.\p
+> Não sabia que as tendas de hoje eram\n
+> tão luxuosas!\p
+> Já que estou aqui, vou tentar a sorte\n
+> nas batalhas!
+
+@ FallarborTown_BattleTentLobby_Text_ScottLookingForSomeone
+< SCOTT: Hi, {PLAYER}{KUN}!\n
+< So you came out to this BATTLE TENT!\p
+< The people in these parts tend to be\n
+< easygoing and laid-back.\p
+< But, you see, what I'm looking for are\n
+< people with…\p
+< How should I say this?\p
+< Someone bursting with the desire\n
+< and the drive to win.\p
+< If there were a TRAINER like that,\n
+< I'd immediately…\p
+< Whoops! Never mind!\n
+< Keep working at it!
+> SCOTT: Oi, {PLAYER}{KUN}! Então veio até\n
+> esta TENDA DE BATALHA!\p
+> O pessoal daqui costuma levar a vida\n
+> numa boa.\p
+> Mas, sabe, estou procurando gente com…\p
+> Como posso dizer?\p
+> Gente que transborda de vontade e\n
+> garra pra vencer.\p
+> Se encontrasse um TREINADOR assim, eu\n
+> logo…\p
+> Opa! Deixe pra lá! Continue assim!
+
+@ FallarborTown_BattleTentLobby_Text_ScottMakeChallenge
+< SCOTT: Instead of wasting your\n
+< time with the likes of me, why not\l
+< make a challenge?
+> SCOTT: Em vez de perder tempo comigo,\n
+> que tal encarar um desafio?
+
+@ FallarborTown_CozmosHouse_Text_MeteoriteWillNeverBeMineNow
+< PROF. COZMO: Oh…\n
+< I never should have let myself be\l
+< conned into telling TEAM MAGMA where\l
+< you can find METEORITES…\p
+< That METEORITE from METEOR FALLS…\n
+< It's never going to be mine now…
+> PROF. COZMO: Ah… Nunca devia ter caído\n
+> na conversa da EQUIPE MAGMA e contado\l
+> onde achar METEORITOS…\p
+> Aquele METEORITO das QUEDAS METEORO…\n
+> Agora nunca será meu…
+
+@ FallarborTown_CozmosHouse_Text_IsThatMeteoriteMayIHaveIt
+< Oh!\n
+< Hah?\p
+< That item…\p
+< Could it be?\p
+< Is it the METEORITE that TEAM MAGMA\n
+< took from METEOR FALLS?\p
+< Please, may I have it?\p
+< I'm not asking for it for free.\n
+< How about in exchange for this TM?
+> Oh! Hein?\p
+> Esse item…\p
+> Será possível?\p
+> É o METEORITO que a EQUIPE MAGMA levou\n
+> das QUEDAS METEORO?\p
+> Por favor, pode me dar?\p
+> Não estou pedindo de graça. Que tal em\n
+> troca desta MT?
+
+@ FallarborTown_CozmosHouse_Text_PleaseUseThisTM
+< PROF. COZMO: This TM, it represents\n
+< my feeling of gratitude.\l
+< Please use it!
+> PROF. COZMO: Esta MT é uma prova da\n
+> minha gratidão. Faça bom uso dela!
+
+@ FallarborTown_CozmosHouse_Text_ReallyGoingToHelpMyResearch
+< PROF. COZMO: Oh, I can't believe it.\n
+< This is really, really great!\p
+< This is really going to help my research!
+> PROF. COZMO: Ah, nem acredito! Que\n
+> maravilha!\p
+> Isto vai ajudar muito na minha\n
+> pesquisa!
+
+@ FallarborTown_CozmosHouse_Text_CrushedWithDisappointment
+< PROF. COZMO: Oh, but…\n
+< I'm crushed with disappointment…
+> PROF. COZMO: Ah, mas… Que decepção tão\n
+> grande…
+
+@ FallarborTown_CozmosHouse_Text_MayIHaveMeteorite
+< PROF. COZMO: Please, may I have that\n
+< METEORITE?\p
+< I'm not asking for it for free.\n
+< How about in exchange for this TM?
+> PROF. COZMO: Por favor, pode me dar esse\n
+> METEORITO?\p
+> Não estou pedindo de graça. Que tal em\n
+> troca desta MT?
+
+@ FallarborTown_CozmosHouse_Text_CozmoWentToMeteorFalls
+< PROF. COZMO went off to METEOR FALLS\n
+< on ROUTE 114 with some people from\l
+< TEAM MAGMA.
+> O PROF. COZMO foi às QUEDAS METEORO, na\n
+> ROTA 114, com um pessoal da EQUIPE\l
+> MAGMA.
+
+@ FallarborTown_CozmosHouse_Text_FeelSorryForCozmo
+< Poor PROF. COZMO…\n
+< He's so depressed… I feel sorry for him.
+> Coitado do PROF. COZMO… Está tão\n
+> abatido que dá dó.
+
+@ FallarborTown_CozmosHouse_Text_CozmoIsSoHappy
+< Look at PROF. COZMO…\n
+< He's so happy! I think it's cute.
+> Olhe só o PROF. COZMO… Está tão feliz!\n
+> Acho uma graça.
+
+@ FallarborTown_Mart_Text_DecidingSkittyEvolve
+< I'm having a hard time deciding if I\n
+< should make my SKITTY evolve or not.\p
+< I only have to use this MOON STONE,\n
+< but it's so hard to decide…\p
+< If I make it evolve, it will become\n
+< much stronger.\p
+< But it will look so different, too.
+> Não sei se devo fazer meu SKITTY\n
+> evoluir ou não.\p
+> É só usar esta PEDRA DA LUA, mas como é\n
+> difícil decidir…\p
+> Se ele evoluir, vai ficar muito mais\n
+> forte.\p
+> Mas também vai mudar tanto de\n
+> aparência…
+
+@ FallarborTown_Mart_Text_Skitty
+< SKITTY: Miyao?
+> SKITTY: Miyao?
+
+@ FallarborTown_Mart_Text_SellNuggetIFound
+< This NUGGET I found here…\n
+< I suppose I'll have to sell it, seeing\l
+< as how it has no other use.
+> Acho que vou ter que vender esta\n
+> PEPITA que achei aqui… Ela não serve\l
+> pra mais nada.
+
+@ FallarborTown_MoveRelearnersHouse_Text_ImTheMoveTutor
+< I'm the MOVE TUTOR.\p
+< I know all the moves that POKéMON\n
+< learn--every one of them--and I can\l
+< teach POKéMON those moves.\p
+< I can teach a move to a POKéMON\n
+< of yours if you'd like.\p
+< I'll do it for a HEART SCALE.\n
+< I'm collecting those now.
+> Sou o TUTOR DE GOLPES.\p
+> Conheço todos os golpes que os POKéMON\n
+> aprendem, sem exceção, e sei\l
+> ensiná-los.\p
+> Se quiser, posso ensinar um golpe a um\n
+> dos seus POKéMON.\p
+> Em troca, peço uma ESCAMA AMOR. Estou\n
+> colecionando.
+
+@ FallarborTown_MoveRelearnersHouse_Text_ThatsAHeartScaleWantMeToTeachMove
+< Oh! That's it! That's an honest to\n
+< goodness HEART SCALE!\p
+< Let me guess, you want me to teach\n
+< a move?
+> Ah! É isso! Uma ESCAMA AMOR de verdade!\p
+> Deixe-me adivinhar… Quer que eu ensine\n
+> um golpe?
+
+@ FallarborTown_MoveRelearnersHouse_Text_TutorWhichMon
+< Which POKéMON needs tutoring?
+> Qual POKéMON precisa de uma aula?
+
+@ FallarborTown_MoveRelearnersHouse_Text_TeachWhichMove
+< Which move should I teach?
+> Que golpe devo ensinar?
+
+@ FallarborTown_MoveRelearnersHouse_Text_DontHaveMoveToTeachPokemon
+< Sorry…\p
+< It doesn't appear as if I have any move\n
+< I can teach that POKéMON.
+> Desculpe…\p
+> Parece que não há nenhum golpe que eu\n
+> possa ensinar a esse POKéMON.
+
+@ FallarborTown_MoveRelearnersHouse_Text_HandedOverHeartScale
+< {PLAYER} handed over one HEART SCALE\n
+< in exchange.
+> {PLAYER} entregou uma ESCAMA AMOR em\n
+> troca.
+
+@ FallarborTown_MoveRelearnersHouse_Text_ComeBackWithHeartScale
+< If your POKéMON need to learn a move,\n
+< come back with a HEART SCALE.
+> Quando seus POKéMON precisarem\n
+> aprender um golpe, volte com uma ESCAMA\l
+> AMOR.
+
+@ FallarborTown_MoveRelearnersHouse_Text_CantTeachEgg
+< Hunh? There isn't a single move that\n
+< I can teach an EGG.
+> Ué? Não há um único golpe que eu possa\n
+> ensinar a um OVO.
+
+@ FallarborTown_PokemonCenter_1F_Text_LanetteGreeting
+< Oh, hello.\n
+< You are?\p
+< Okay, your name's {PLAYER}{KUN}.\n
+< I can see that you're a TRAINER.\p
+< So that means you use the POKéMON\n
+< Storage System I developed.\p
+< How I arrived at that conclusion is\n
+< a simple deductive process.\p
+< You spoke to me because you wanted\n
+< to access something on this PC.\p
+< Oh, I'm sorry. I'm LANETTE.\p
+< Honestly, I'm glad to meet you--it's\n
+< great you're using the Storage System.\p
+< If you could, please visit me at home.\n
+< My house is on ROUTE 114.
+> Ah, olá. Quem é você?\p
+> Certo, seu nome é {PLAYER}{KUN}. Vejo que\n
+> você treina POKéMON.\p
+> Isso significa que usa o Sistema de\n
+> Armazenamento POKéMON que desenvolvi.\p
+> Como cheguei a essa conclusão? Por uma\n
+> simples dedução.\p
+> Você falou comigo porque queria\n
+> acessar algo neste PC.\p
+> Ah, desculpe! Sou LANETTE.\p
+> É um prazer conhecer você. Fico feliz\n
+> que use o Sistema de Armazenamento.\p
+> Se puder, venha me visitar. Minha casa\n
+> fica na ROTA 114.
+
+@ FallarborTown_PokemonCenter_1F_Text_FossilManiacEdgeOfTown
+< I wonder what POKéMON looked like\n
+< long, long ago?\p
+< Maybe the FOSSIL MANIAC at the edge\n
+< of town will know.
+> Como seriam os POKéMON há muito, muito\n
+> tempo?\p
+> Talvez o MANÍACO POR FÓSSEIS que mora\n
+> na saída da vila saiba.
+
+@ FallarborTown_PokemonCenter_1F_Text_PlantHardyTrees
+< In the fields of FALLARBOR, we plant\n
+< seedlings of hardy trees that thrive\l
+< even in volcanic ash.
+> Nos campos de FALLARBOR, plantamos\n
+> mudas de árvores resistentes que\l
+> crescem até nas cinzas vulcânicas.
+
+@ FallarborTown_BattleTentLobby_Text_WelcomeToBattleTent
+< I welcome you to the BATTLE TENT\n
+< FALLARBOR SITE!\p
+< I am your guide to the Set KO Tourney!
+> Boas-vindas à TENDA DE BATALHA DE\n
+> FALLARBOR!\p
+> Vou orientar você no Torneio de\n
+> Nocaute em Ordem Fixa!
+
+@ FallarborTown_BattleTentLobby_Text_TakeChallenge
+< Now, do you wish to take the challenge\n
+< of a Set KO Tourney?
+> Quer encarar o desafio do Torneio de\n
+> Nocaute em Ordem Fixa?
+
+@ FallarborTown_BattleTentLobby_Text_AwaitAnotherChallenge
+< We await your challenge on\n
+< another occasion!
+> Esperamos seu desafio em outra\n
+> ocasião!
+
+@ FallarborTown_BattleTentLobby_Text_ExplainFallarborTent
+< In the FALLARBOR BATTLE TENT,\n
+< we undertake the Set KO Tourney.\p
+< All participants enter with a team of\n
+< three POKéMON.\p
+< The three POKéMON must be lined up\n
+< in the order that they are to appear in.\p
+< During battle, the POKéMON will appear\n
+< one at a time in the preset order.\p
+< Once a POKéMON enters battle, it must\n
+< remain out until the match is decided.\p
+< If a match remains undecided in\n
+< three turns, it goes to judging.\p
+< If you wish to interrupt your challenge,\n
+< please save the game.\p
+< If you don't save, you will not be able\n
+< to continue with your challenge.\p
+< If you pull off the feat of beating\n
+< three TRAINERS in succession,\l
+< we will present you with a fine prize.
+> A TENDA DE BATALHA DE FALLARBOR\n
+> realiza o Torneio de Nocaute em Ordem\l
+> Fixa.\p
+> Cada participante entra com uma equipe\n
+> de três POKéMON.\p
+> Organize os três POKéMON na ordem em\n
+> que devem entrar em campo.\p
+> Durante a batalha, os POKéMON entram\n
+> um de cada vez, na ordem definida.\p
+> Quando um POKéMON entra em campo, fica\n
+> até o fim do confronto.\p
+> Se não houver vencedor após três\n
+> turnos, os juízes decidem.\p
+> Se precisar interromper o desafio,\n
+> salve o jogo.\p
+> Se sair sem salvar, você perde o direito\n
+> de continuar o desafio.\p
+> Se vencer três TREINADORES seguidos,\n
+> receberá um belo prêmio.
+
+@ FallarborTown_BattleTentLobby_Text_SaveBeforeChallenge
+< Before showing you to the BATTLE\n
+< TENT, I must save. Is that okay?
+> Antes de levar você à TENDA DE BATALHA,\n
+> preciso salvar o jogo. Tudo bem?
+
+@ FallarborTown_BattleTentLobby_Text_WhichLevelMode
+< We offer two levels of challenge,\n
+< Level 50 and Open Level.\l
+< Which is your choice?
+> Oferecemos dois níveis de desafio,\n
+> Nível 50 e Nível Livre. Qual prefere?
+
+@ FallarborTown_BattleTentLobby_Text_SelectThreeMons
+< Very well, now select your\n
+< three POKéMON, please.
+> Muito bem. Agora escolha seus três\n
+> POKéMON, por favor.
+
+@ FallarborTown_BattleTentLobby_Text_NotEnoughValidMonsLv50
+< My dear challenger!\p
+< You do not have the three POKéMON\n
+< required for entry.\p
+< They also must not hold the same\n
+< kinds of items.\p
+< EGGS{STR_VAR_1} ineligible.\p
+< When you have made your preparations,\n
+< please do return.
+> Um momento, por favor!\p
+> Você não tem os três POKéMON\n
+> necessários para participar.\p
+> Eles também não podem segurar itens\n
+> iguais.\p
+> OVOS{STR_VAR_1} proibidos.\p
+> Volte quando terminar os preparativos.
+
+@ FallarborTown_BattleTentLobby_Text_NotEnoughValidMonsLvOpen
+< My dear challenger!\p
+< You do not have the three POKéMON\n
+< required for entry.\p
+< To qualify, you must bring three\n
+< different kinds of POKéMON.\p
+< They also must not hold the same\n
+< kinds of items.\p
+< EGGS{STR_VAR_1} ineligible.\p
+< When you have made your preparations,\n
+< please do return.
+> Um momento, por favor!\p
+> Você não tem os três POKéMON\n
+> necessários para participar.\p
+> Para participar, escolha três POKéMON\n
+> de espécies diferentes.\p
+> Eles também não podem segurar itens\n
+> iguais.\p
+> OVOS{STR_VAR_1} proibidos.\p
+> Volte quando terminar os preparativos.
+
+@ FallarborTown_BattleTentLobby_Text_GuideYouToBattleTent
+< I shall now guide you to\n
+< the BATTLE TENT.
+> Agora vou levar você à TENDA DE\n
+> BATALHA.
+
+@ FallarborTown_BattleTentLobby_Text_DidntSaveBeforeQuitting
+< My dear challenger!\p
+< You did not save the game before\n
+< shutting down, did you?\p
+< It is unfortunate, but that has\n
+< resulted in your disqualification\l
+< from your challenge.\p
+< You may, of course, start with a fresh\n
+< challenge.
+> Um momento, por favor!\p
+> Você desligou o jogo sem salvar, não\n
+> foi?\p
+> Infelizmente, isso resultou na sua\n
+> desclassificação.\p
+> É claro que você pode começar um novo\n
+> desafio.
+
+@ FallarborTown_BattleTentLobby_Text_BeatThreeTrainers
+< How splendid! You have beaten\n
+< three TRAINERS in succession!
+> Esplêndido! Você venceu três\n
+> TREINADORES seguidos!
+
+@ FallarborTown_BattleTentLobby_Text_WaitWhileSaveGame
+< Please wait while I save the game.
+> Aguarde enquanto salvo o jogo.
+
+@ FallarborTown_BattleTentLobby_Text_PresentYouWithPrize
+< In commemoration of your 3-win streak,\n
+< we present you with this prize.
+> Para celebrar suas 3 vitórias seguidas,\n
+> oferecemos este prêmio.
+
+@ FallarborTown_BattleTentLobby_Text_ReceivedPrize
+< {PLAYER} received the prize\n
+< {STR_VAR_1}.
+> {PLAYER} recebeu o prêmio:\n
+> {STR_VAR_1}.
+
+@ FallarborTown_BattleTentLobby_Text_BagFullReturnForPrize
+< Oh?\n
+< Your BAG seems to be full.\p
+< I urge you to clear space and\n
+< return for your prize.
+> Oh! Parece que sua MOCHILA está cheia.\p
+> Abra espaço e volte para buscar seu\n
+> prêmio.
+
+@ FallarborTown_BattleTentLobby_Text_ThankYouWaitWhileSaving
+< Thank you so much for participating!\p
+< Please wait while I save the game.
+> Agradecemos muito sua participação!\p
+> Aguarde enquanto salvo o jogo.
+
+@ FallarborTown_BattleTentLobby_Text_AwaitAnotherChallenge2
+< We await your challenge on\n
+< another occasion!
+> Esperamos seu desafio em outra\n
+> ocasião!
+
+@ FallarborTown_BattleTentLobby_Text_LookingForwardToArrival
+< We have been looking forward to\n
+< your arrival.\p
+< Before I show you to the BATTLE TENT,\n
+< I must save the game. Please wait.
+> Aguardávamos sua chegada.\p
+> Antes de levar você à TENDA DE BATALHA,\n
+> preciso salvar o jogo. Aguarde, por\l
+> favor.
