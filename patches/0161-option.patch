@@ -34,8 +34,8 @@ Co-Authored-By: Codex <noreply@openai.com>
      FillWindowPixelBuffer(WIN_HEADER, PIXEL_FILL(1));
      AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, gText_Option, 8, 1, TEXT_SKIP_DRAW, NULL);
 +#ifdef PLATFORM_NATIVE
-+    static const u8 hint[] = _("{L_BUTTON}/{R_BUTTON} {RIGHT_ARROW}");
-+    AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, hint, 162, 1, TEXT_SKIP_DRAW, NULL);
++    static const u8 hint[] = _("L/R {RIGHT_ARROW}");
++    AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, hint, 171, 1, TEXT_SKIP_DRAW, NULL);
 +#endif
      CopyWindowToVram(WIN_HEADER, COPYWIN_FULL);
  }
