@@ -179,3 +179,11 @@ authority for every name; this lists the rules that built them.
 | Link and Mystery Gift | `CARTÃO MARAVILHA`, `NOTÍCIAS MARAVILHA`, `SELO`, `SALA DE UNIÃO`, `Adaptador Sem Fio`, `bate-papo` | own |
 | Mini-games | `ESMAGA-FRUTAS` (Berry Crush), `PULO POKéMON`, `COLHEITA DO DODRIO` | own |
 | Pokénav, Easy Chat | the Easy Chat tabs are at most 9 characters (`SAUDAÇÕES`, `PESSOAS`, `VOZES`, `GÍRIAS`); `MATCH CALL` stays English | own |
+
+### Wave 4
+
+| English | PT-BR | Source |
+|---|---|---|
+| KNUCKLE BADGE | INSÍGNIA PUNHO | own |
+| DEWFORD HALL | SALÃO DE DEWFORD | own |
+| trendy phrase | expressão da moda | own. Allow space for two Easy Chat words in Dewford dialogue. |

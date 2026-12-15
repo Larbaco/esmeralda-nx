@@ -495,3 +495,7 @@ use appeal_jam key gText_Jam
 profile berry_label font=normal width=38 lines=1
 use berry_label key gText_SizeSlash
 use berry_label key gText_FirmSlash
+
+# Dewford's trend is two Easy Chat words, each up to 12 letters, plus a space.
+var file data/maps/DewfordTown/scripts.inc STR_VAR_1=150 STR_VAR_2=150
+var file data/maps/DewfordTown_Hall/scripts.inc STR_VAR_1=150 STR_VAR_2=150
