@@ -1,0 +1,515 @@
+@ Route126_Text_BarryIntro
+< Swimming is a full-body workout!\n
+< You will get fit!
+> Nadar exercita o corpo inteiro! Você vai\n
+> ficar em forma!
+
+@ Route126_Text_BarryDefeat
+< I admit it!\n
+< You win!
+> Eu admito! A vitória é sua!
+
+@ Route126_Text_BarryPostBattle
+< Thanks to my daily swimming routine…\n
+< Look! Feast your eyes on this physique!
+> Graças às minhas sessões diárias de\n
+> natação… Olhe só! Admire este físico!
+
+@ Route126_Text_DeanIntro
+< This towering white mountain of rock\n
+< is SOOTOPOLIS CITY.
+> Essa montanha enorme de rocha branca é\n
+> SOOTOPOLIS.
+
+@ Route126_Text_DeanDefeat
+< I was done in?
+> Perdi, foi?
+
+@ Route126_Text_DeanPostBattle
+< I can't find the entrance to\n
+< SOOTOPOLIS. Where could it be?
+> Não acho a entrada de SOOTOPOLIS. Onde\n
+> será que fica?
+
+@ Route126_Text_NikkiIntro
+< Ufufufufu!\n
+< I'm a mermaid!
+> Hihihihi! Sou uma sereia!
+
+@ Route126_Text_NikkiDefeat
+< My fantasy burst as if it were a bubble!\n
+< Blub, blub, blub…
+> Minha fantasia estourou feito uma\n
+> bolha! Glub, glub, glub…
+
+@ Route126_Text_NikkiPostBattle
+< You thrashed me… I want to\n
+< disappear in a wave of despair…
+> Você me deu uma surra… Queria sumir\n
+> numa onda de desespero…
+
+@ Route126_Text_BrendaIntro
+< Hello, kiddo!\n
+< Want a battle with me?
+> Oi, criança! Quer batalhar comigo?
+
+@ Route126_Text_BrendaDefeat
+< Oh, noooooh!
+> Ah, nãããão!
+
+@ Route126_Text_BrendaPostBattle
+< I love frolicking with POKéMON in\n
+< the sea like this!
+> Adoro brincar com os POKéMON no mar\n
+> assim!
+
+@ Route126_Text_PabloIntro
+< Check out this sculpted body!\n
+< I'm more cut than a BLACK BELT!
+> Olhe só este corpo esculpido! Tenho\n
+> mais definição que um FAIXA PRETA!
+
+@ Route126_Text_PabloDefeat
+< Whoops! Too strong!\n
+< Not bad! Not bad at all!
+> Opa! Que força! Nada mal! Nada mal\n
+> mesmo!
+
+@ Route126_Text_PabloPostBattle
+< Losing to you stimulated my senses!\n
+< I'll train myself and POKéMON harder!
+> Perder pra você me deu um incentivo!\n
+> Vou treinar mais e puxar mais pelos meus\l
+> POKéMON!
+
+@ Route126_Text_PabloRegister
+< Yep, you're not bad at all!\n
+< I'd like to get to know you more!
+> É, você manda bem mesmo! Quero\n
+> conhecer você melhor!
+
+@ Route126_Text_PabloRematchIntro
+< Check out this beautiful body!\n
+< I'm more shapely than a SWIMMER!
+> Veja que corpo lindo! Estou mais em\n
+> forma que um NADADOR!
+
+@ Route126_Text_PabloRematchDefeat
+< Whoops! Really too strong!\n
+< Not bad! Not bad at all!
+> Opa! Que força absurda! Nada mal! Nada\n
+> mal mesmo!
+
+@ Route126_Text_PabloPostRematch
+< I'm going to train even harder!\n
+< You're a great motivator!\l
+< You have to come back again!
+> Vou treinar ainda mais! Você me dá a\n
+> maior motivação! Tem que voltar aqui!
+
+@ Route126_Text_LeonardoIntro
+< I couldn't even swim last year,\n
+< but now I'm a decent SWIMMER.\p
+< I think I'm capable of anything now.
+> Ano passado eu nem sabia nadar e hoje\n
+> já nado bem.\p
+> Agora acho que sou capaz de tudo.
+
+@ Route126_Text_LeonardoDefeat
+< Sheesh, getting greedy didn't do\n
+< a thing for me.
+> Puxa, de nada adiantou querer demais.
+
+@ Route126_Text_LeonardoPostBattle
+< If you practice at something,\n
+< you will get better at it.\p
+< You're young--don't be afraid to\n
+< try all sorts of things!
+> A prática leva à perfeição.\p
+> Você tem a vida pela frente. Não tenha\n
+> medo de experimentar de tudo!
+
+@ Route126_Text_IsobelIntro
+< If seawater gets up your nose,\n
+< doesn't it feel terrible?
+> Não é horrível quando entra água do mar\n
+> no nariz?
+
+@ Route126_Text_IsobelDefeat
+< Ack! Why, you…\n
+< Glub!
+> Argh! Mas você… Glub!
+
+@ Route126_Text_IsobelPostBattle
+< Ooh, I choked on some water!\n
+< It's bitter! It's salty!!
+> Ai, engasguei com água! É amarga! É\n
+> salgada!
+
+@ Route126_Text_SiennaIntro
+< I'm throwing my whole heart\n
+< into this!
+> Vou pôr todo o meu coração nesta\n
+> batalha!
+
+@ Route126_Text_SiennaDefeat
+< You had more heart!
+> Você pôs ainda mais coração!
+
+@ Route126_Text_SiennaPostBattle
+< I need to cool down now…\n
+< I think I'll go for a dive.
+> Preciso esfriar a cabeça… Acho que vou\n
+> dar um mergulho.
+
+@ Route127_Text_CamdenIntro
+< I can see it in your face.\n
+< You want to challenge me.
+> Está escrito na sua cara. Você quer me\n
+> desafiar.
+
+@ Route127_Text_CamdenDefeat
+< Awawawawawa…
+> Ai, ai, ai, ai…
+
+@ Route127_Text_CamdenPostBattle
+< A well-played match leaves me feeling\n
+< refreshed and serene.
+> Uma boa batalha me dá uma sensação de\n
+> frescor e paz.
+
+@ Route127_Text_DonnyIntro
+< Do you have a rival whom you just\n
+< hate to lose against?
+> Tem algum rival pra quem você detesta\n
+> perder?
+
+@ Route127_Text_DonnyDefeat
+< Arrrgh!\n
+< I hate losing!
+> Argh! Detesto perder!
+
+@ Route127_Text_DonnyPostBattle
+< If you have a rival, don't you get the\n
+< feeling that you have to keep getting\l
+< better?
+> Quando se tem um rival, não dá aquela\n
+> vontade de melhorar cada vez mais?
+
+@ Route127_Text_JonahIntro
+< Through fishing, I have attained a\n
+< state of becalmed serenity…\p
+< Please, allow me to demonstrate…
+> Com a pesca, alcancei um estado de\n
+> profunda serenidade…\p
+> Permita-me demonstrar…
+
+@ Route127_Text_JonahDefeat
+< Though I have lost, my heart remains\n
+< calm…
+> Mesmo com a derrota, meu coração\n
+> continua tranquilo…
+
+@ Route127_Text_JonahPostBattle
+< It matters not that I catch nothing.\n
+< The line remains in the water…
+> Não importa se não pesco nada. A linha\n
+> continua na água…
+
+@ Route127_Text_HenryIntro
+< Whoops! Don't tell me I snagged\n
+< a SURFING POKéMON?
+> Opa! Não me diga que fisguei um POKéMON\n
+> usando SURFAR!
+
+@ Route127_Text_HenryDefeat
+< I can't keep up!
+> Não consigo acompanhar!
+
+@ Route127_Text_HenryPostBattle
+< It'd be a handful if I hooked\n
+< your tough POKéMON!
+> Ia dar trabalho se eu fisgasse um\n
+> POKéMON forte como o seu!
+
+@ Route127_Text_RogerIntro
+< Well, hey! This is a match between\n
+< a POKéMON fan and a fishing buff!
+> Ora, ora! Uma batalha entre um fã de\n
+> POKéMON e um fã de pescaria!
+
+@ Route127_Text_RogerDefeat
+< No! My line's all tangled!\n
+< The party's over!
+> Não! Minha linha embolou toda! Acabou a\n
+> festa!
+
+@ Route127_Text_RogerPostBattle
+< My fishing line's doing a dance!\n
+< The tangle tango! Hahaha, snarl!
+> Minha linha de pesca está dançando! É o\n
+> tango do emaranhado! Hahaha, que nó!
+
+@ Route127_Text_AidanIntro
+< BIRD POKéMON have excellent vision.\n
+< They spot prey from great heights.
+> Os POKéMON AVE têm uma visão\n
+> excelente. Avistam a presa lá do alto.
+
+@ Route127_Text_AidanDefeat
+< Whew… I give up.
+> Ufa… Desisto.
+
+@ Route127_Text_AidanPostBattle
+< There're lots of diving spots in\n
+< the sea around here.\p
+< You can spot them easily from the sky\n
+< because of their darker color.
+> Há muitos pontos de mergulho no mar por\n
+> aqui.\p
+> Do céu, é fácil distinguir esses pontos\n
+> pela cor mais escura da água.
+
+@ Route127_Text_KojiIntro
+< Run in your bare feet.\n
+< That will toughen up your soles!
+> Corra de pés descalços. Vai engrossar a\n
+> sola dos pés!
+
+@ Route127_Text_KojiDefeat
+< Yowch!\n
+< I got a pebble under a toenail!
+> Ai! Entrou uma pedrinha debaixo da unha\n
+> do pé!
+
+@ Route127_Text_KojiPostBattle
+< Going barefoot feels great.\n
+< But your RUNNING SHOES are cool, too.
+> É uma delícia andar de pés descalços.\n
+> Mas seus TÊNIS DE CORRIDA também são\l
+> legais.
+
+@ Route127_Text_KojiRegister
+< This is what I do to people who beat me!\n
+< I hope we can do this again.
+> Faço isso com quem me vence! Espero que\n
+> a gente possa repetir a dose.
+
+@ Route127_Text_KojiRematchIntro
+< I still run in my bare feet daily.\n
+< My soles are tough!
+> Ainda corro de pés descalços todo dia. A\n
+> sola dos meus pés está bem grossa!
+
+@ Route127_Text_KojiRematchDefeat
+< Yowch!\n
+< Pebbles dug into my arches!
+> Ai! As pedrinhas cravaram na sola dos\n
+> meus pés!
+
+@ Route127_Text_KojiPostRematch
+< Want to go barefoot for a while?\n
+< So I can try your RUNNING SHOES?
+> Quer ficar um pouco de pés descalços?\n
+> Assim eu experimento seus TÊNIS DE\l
+> CORRIDA!
+
+@ Route127_Text_AthenaIntro
+< We should have a slow and methodical\n
+< match.
+> Vamos batalhar com calma e método.
+
+@ Route127_Text_AthenaDefeat
+< You didn't give me the chance to\n
+< do any strategizing.
+> Você nem me deu tempo de pensar numa\n
+> estratégia.
+
+@ Route127_Text_AthenaPostBattle
+< When I'm surrounded by the blue sea\n
+< and sky, it feels as if time slows down.
+> Com o azul do mar e do céu à minha volta,\n
+> parece que o tempo passa mais devagar.
+
+@ Route128_Text_IsaiahIntro
+< EVER GRANDE CITY is still a long ways\n
+< away…
+> Ainda falta muito pra chegar a EVER\n
+> GRANDE…
+
+@ Route128_Text_IsaiahDefeat
+< My first victory seems to be far\n
+< away, too…
+> Minha primeira vitória também parece\n
+> estar bem longe…
+
+@ Route128_Text_IsaiahPostBattle
+< My whole life has been about losing,\n
+< but I will never give up!
+> Passei a vida toda perdendo, mas nunca\n
+> vou desistir!
+
+@ Route128_Text_IsaiahRegister
+< I know I'm not good now, but I think\n
+< I can win eventually.\p
+< Please register me in your POKéNAV.
+> Sei que ainda tenho muito que aprender,\n
+> mas acho que um dia vou vencer.\p
+> Por favor, registre meu nome no seu\n
+> POKéNAV.
+
+@ Route128_Text_IsaiahRematchIntro
+< I'm still feeling good. I'll keep on\n
+< swimming to EVER GRANDE CITY.
+> Ainda tenho fôlego. Vou continuar\n
+> nadando até EVER GRANDE.
+
+@ Route128_Text_IsaiahRematchDefeat
+< I've yet to taste my first victory…
+> Ainda não senti o gosto da primeira\n
+> vitória…
+
+@ Route128_Text_IsaiahPostRematch
+< I'll eventually reach EVER GRANDE CITY\n
+< where I can eventually win…
+> Um dia vou chegar a EVER GRANDE e lá,\n
+> quem sabe, vou vencer…
+
+@ Route128_Text_KatelynIntro
+< You have to swim, cycle, and then run\n
+< a marathon in a triathlon.\p
+< It's a grueling race that consists\n
+< of three events.
+> Num triatlo, você tem que nadar, pedalar\n
+> e depois correr uma maratona.\p
+> São três provas de tirar o fôlego.
+
+@ Route128_Text_KatelynDefeat
+< A POKéMON battle is grueling, too…
+> Uma batalha POKéMON também é de tirar o\n
+> fôlego…
+
+@ Route128_Text_KatelynPostBattle
+< I have to ride a BIKE next, but…\n
+< I'm about to throw in the towel…
+> Agora é a vez da BICICLETA, mas… Já\n
+> estou quase jogando a toalha…
+
+@ Route128_Text_KatelynRegister
+< Well, I may as well make the best\n
+< of this. I'd like a rematch sometime.
+> Bom, vou aproveitar a oportunidade.\n
+> Quero uma revanche qualquer dia.
+
+@ Route128_Text_KatelynRematchIntro
+< A triathlon is long. But I guess the\n
+< road to become the POKéMON CHAMPION\l
+< is also a long and grueling one.
+> O triatlo é longo. Mas o caminho até o\n
+> título de CAMPEÃO POKéMON também deve\l
+> ser longo e difícil.
+
+@ Route128_Text_KatelynRematchDefeat
+< A POKéMON battle really is harsh\n
+< and unforgiving…
+> As batalhas POKéMON são duras mesmo.\n
+> Não perdoam…
+
+@ Route128_Text_KatelynPostRematch
+< You should give serious thought to\n
+< challenges on VICTORY ROAD.
+> É bom levar a sério os desafios da\n
+> ESTRADA VITÓRIA.
+
+@ Route128_Text_AlexaIntro
+< We've been working so hard to mount\n
+< a POKéMON LEAGUE challenge…\p
+< We can't afford to lose now!
+> A gente se esforçou tanto pra poder\n
+> desafiar a LIGA POKéMON…\p
+> Não podemos perder agora!
+
+@ Route128_Text_AlexaDefeat
+< Oh!\n
+< How could this happen?!
+> Ah! Como isso foi acontecer?!
+
+@ Route128_Text_AlexaPostBattle
+< After all I've done to get here,\n
+< I won't give up after one setback.
+> Depois de tudo que fiz pra chegar aqui,\n
+> não vou desistir por causa de uma\l
+> derrota.
+
+@ Route128_Text_RubenIntro
+< There is no stronger TRAINER than I!
+> Não existe TREINADOR mais forte que\n
+> eu!
+
+@ Route128_Text_RubenDefeat
+< This can't be!
+> Não pode ser!
+
+@ Route128_Text_RubenPostBattle
+< There probably is no stronger TRAINER\n
+< than you!
+> Acho que não existe TREINADOR mais\n
+> forte que você!
+
+@ Route128_Text_WayneIntro
+< I want to visit EVER GRANDE, so I\n
+< caught myself a POKéMON that knows\l
+< the move WATERFALL to crest the falls.
+> Quero visitar EVER GRANDE. Por isso\n
+> peguei um POKéMON que sabe CACHOEIRA\l
+> pra subir a queda-d'água.
+
+@ Route128_Text_WayneDefeat
+< I'm crestfallen!
+> E quem caiu fui eu!
+
+@ Route128_Text_WaynePostBattle
+< Awww, phooey!\p
+< My POKéMON knows WATERFALL, but\n
+< I don't have the SOOTOPOLIS GYM BADGE!
+> Ah, droga!\p
+> Meu POKéMON sabe CACHOEIRA, mas eu não\n
+> tenho a INSÍGNIA DO GINÁSIO de\l
+> SOOTOPOLIS!
+
+@ Route128_Text_HarrisonIntro
+< You're looking awfully tough.\n
+< I wonder if I can win?
+> Você parece bem forte. Será que consigo\n
+> ganhar?
+
+@ Route128_Text_HarrisonDefeat
+< Ouch!\n
+< I guess it was impossible to win.
+> Ai! Acho que não dava pra ganhar mesmo.
+
+@ Route128_Text_HarrisonPostBattle
+< There are tough TRAINERS galore\n
+< around EVER GRANDE.\p
+< Do you think I may be out\n
+< of my league?
+> As redondezas de EVER GRANDE estão\n
+> cheias de TREINADORES fortes.\p
+> Acha que é demais pra mim?
+
+@ Route128_Text_CarleeIntro
+< The sunlight seems to be more harsh\n
+< in this area.
+> Parece que o sol é mais forte por aqui.
+
+@ Route128_Text_CarleeDefeat
+< I couldn't see very well because of\n
+< the sun's glare.
+> O sol me ofuscou e eu não consegui\n
+> enxergar direito.
+
+@ Route128_Text_CarleePostBattle
+< I should go back soon.\n
+< I need to reapply my sunscreen.
+> É melhor eu voltar logo. Preciso passar\n
+> mais protetor solar.
