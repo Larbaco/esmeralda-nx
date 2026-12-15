@@ -1,0 +1,145 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 09:50:25 -0300
+Subject: [PATCH] native: QoL instant text and hold A/B to advance text
+
+INSTANT TEXT on the QOL page: RunTextPrinters runs a printer on to its
+next wait, scroll or pause in one frame (a 4th speed above FAST, kept in
+settings.txt; the save's TEXT SPEED is untouched). Each character still
+reaches the printer's callback; the window is copied once. Each message it
+prints is logged (qol: instant text, window N).
+
+HOLD A/B TEXT: a message's waits, and the scripts' waitbuttonpress, take
+A or B held as well as pressed, at the key repeat's pace (the first page
+waits gKeyRepeatStartDelay frames, so the press that opened it does not
+skip it). Each page it turns is logged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ include/text.h |  3 +++
+ src/scrcmd.c   |  3 +++
+ src/text.c     | 53 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 59 insertions(+)
+
+diff --git a/include/text.h b/include/text.h
+index 26edd7878..0c8acc903 100644
+--- a/include/text.h
++++ b/include/text.h
+@@ -154,6 +154,9 @@ void TextPrinterDrawDownArrow(struct TextPrinter *textPrinter);
+ void TextPrinterClearDownArrow(struct TextPrinter *textPrinter);
+ bool8 TextPrinterWaitAutoMode(struct TextPrinter *textPrinter);
+ bool16 TextPrinterWaitWithDownArrow(struct TextPrinter *textPrinter);
++#ifdef PLATFORM_NATIVE
++bool32 TextAdvancePressed(void);
++#endif
+ bool16 TextPrinterWait(struct TextPrinter *textPrinter);
+ void DrawDownArrow(u8 windowId, u16 x, u16 y, u8 bgColor, bool8 drawArrow, u8 *counter, u8 *yCoordIndex);
+ s32 GetStringWidth(u8 fontId, const u8 *str, s16 letterSpacing);
+diff --git a/src/scrcmd.c b/src/scrcmd.c
+index df423d01e..b4b91cbf5 100644
+--- a/src/scrcmd.c
++++ b/src/scrcmd.c
+@@ -1333,6 +1333,9 @@ bool8 ScrCmd_closemessage(struct ScriptContext *ctx)
+ 
+ static bool8 WaitForAorBPress(void)
+ {
++#ifdef PLATFORM_NATIVE
++    return TextAdvancePressed();
++#endif
+     if (JOY_NEW(A_BUTTON))
+         return TRUE;
+     if (JOY_NEW(B_BUTTON))
+diff --git a/src/text.c b/src/text.c
+index 2d3df6d89..453d6220c 100644
+--- a/src/text.c
++++ b/src/text.c
+@@ -13,6 +13,9 @@
+ #include "menu.h"
+ #include "dynamic_placeholder_text_util.h"
+ #include "fonts.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/port_settings.h"
++#endif
+ 
+ static u16 RenderText(struct TextPrinter *);
+ static u32 RenderFont(struct TextPrinter *);
+@@ -318,6 +321,40 @@ bool16 AddTextPrinter(struct TextPrinterTemplate *printerTemplate, u8 speed, Tex
+     return TRUE;
+ }
+ 
++#ifdef PLATFORM_NATIVE
++// QoL instant text: the printer runs on to the next wait, scroll or pause,
++// one window copy for all of it. Each character still reaches the callback.
++static u16 RenderTextInstantly(struct TextPrinter *printer)
++{
++    u16 renderCmd;
++
++    do
++    {
++        if (printer->callback != NULL)
++            printer->callback(&printer->printerTemplate, RENDER_PRINT);
++        if (printer->state == RENDER_STATE_HANDLE_CHAR)
++            printer->delayCounter = 0;
++        renderCmd = RenderFont(printer);
++    } while (renderCmd == RENDER_PRINT);
++    CopyWindowToVram(printer->printerTemplate.windowId, COPYWIN_GFX);
++    return renderCmd;
++}
++
++// A or B pressed; with the QoL "hold A/B" toggle, also held (the key
++// repeat: after gKeyRepeatStartDelay frames, then every few frames).
++bool32 TextAdvancePressed(void)
++{
++    if (JOY_NEW(A_BUTTON | B_BUTTON))
++        return TRUE;
++    if (PlatformSettingGet(PORT_SETTING_QOL_HOLD_TEXT) && JOY_REPEAT(A_BUTTON | B_BUTTON))
++    {
++        PlatformQolEvent("hold A/B advanced text", 0);
++        return TRUE;
++    }
++    return FALSE;
++}
++#endif
++
+ void RunTextPrinters(void)
+ {
+     int i;
+@@ -329,6 +366,14 @@ void RunTextPrinters(void)
+             if (sTextPrinters[i].active)
+             {
+                 u16 renderCmd = RenderFont(&sTextPrinters[i]);
++#ifdef PLATFORM_NATIVE
++                if (renderCmd == RENDER_PRINT && PlatformSettingGet(PORT_SETTING_QOL_INSTANT_TEXT))
++                {
++                    renderCmd = RenderTextInstantly(&sTextPrinters[i]);
++                    if (renderCmd == RENDER_FINISH)
++                        PlatformQolEvent("instant text, window %d", sTextPrinters[i].printerTemplate.windowId);
++                }
++#endif
+                 switch (renderCmd)
+                 {
+                 case RENDER_PRINT:
+@@ -874,7 +919,11 @@ bool16 TextPrinterWaitWithDownArrow(struct TextPrinter *textPrinter)
+     else
+     {
+         TextPrinterDrawDownArrow(textPrinter);
++#ifdef PLATFORM_NATIVE
++        if (TextAdvancePressed())
++#else
+         if (JOY_NEW(A_BUTTON | B_BUTTON))
++#endif
+         {
+             result = TRUE;
+             PlaySE(SE_SELECT);
+@@ -892,7 +941,11 @@ bool16 TextPrinterWait(struct TextPrinter *textPrinter)
+     }
+     else
+     {
++#ifdef PLATFORM_NATIVE
++        if (TextAdvancePressed())
++#else
+         if (JOY_NEW(A_BUTTON | B_BUTTON))
++#endif
+         {
+             result = TRUE;
+             PlaySE(SE_SELECT);

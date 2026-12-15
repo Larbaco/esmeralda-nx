@@ -14,7 +14,7 @@
 #include "video.h"
 
 #define TEXT_MAX (16u * 1024u)
-#define NEW_FILE_HEADER "# esmeralda-nx settings: the OPTION menu, page 2 (L or R). The save is not here.\n"
+#define NEW_FILE_HEADER "# esmeralda-nx settings: the OPTION menu, pages 2 and 3 (L or R). The save is not here.\n"
 
 /* A setting: its key in the file, its values' names (value 0, the default,
  * first), whether this host uses it, and what changes at once when the
@@ -52,6 +52,9 @@ static const char *const kStepNames[] = {"1", "2", "3", "4", "5", "6", "7", "8"}
 /* A cyclic view starting at each key gives each binding its own default. */
 #define ACTION_NAMES "a", "b", "select", "start", "right", "left", "up", "down", "r", "l", "x", "y", "zl", "zr"
 static const char *const kActions[] = {ACTION_NAMES, ACTION_NAMES};
+static const char *const kOffOn[] = {"off", "on"};
+static const char *const kBarSpeedNames[PORT_BAR_SPEED_COUNT] = {"normal", "fast", "instant"};
+#define QOL(id, name) [PORT_SETTING_QOL_##id] = {"qol_" name, kOffOn, 2, true, NULL}
 #define BIND(key, name) [PORT_BIND_##key] = {"bind_" name, kActions + (PORT_BIND_##key - PORT_BIND_A), PORT_BUTTON_COUNT, true, NULL}
 
 static const struct setting kSettings[PORT_SETTING_COUNT] = {
@@ -73,6 +76,14 @@ static const struct setting kSettings[PORT_SETTING_COUNT] = {
     BIND(ZL, "zl"),
     BIND(ZR, "zr"),
     [PORT_SETTING_LANGUAGE] = {"language", kLanguageNames, PORT_LANGUAGE_COUNT, true, NULL},
+    QOL(INSTANT_TEXT, "instant_text"),
+    [PORT_SETTING_QOL_BAR_SPEED] = {"qol_bar_speed", kBarSpeedNames, PORT_BAR_SPEED_COUNT, true, NULL},
+    QOL(HOLD_TEXT, "hold_text"),
+    QOL(RUN_INDOORS, "run_indoors"),
+    QOL(B_TOGGLES_RUN, "b_toggles_run"),
+    QOL(REPEL_PROMPT, "repel_prompt"),
+    QOL(PC_B_DROP, "pc_b_drop"),
+    QOL(EXP_SHARE_ALL, "exp_share_all"),
 };
 
 static struct {

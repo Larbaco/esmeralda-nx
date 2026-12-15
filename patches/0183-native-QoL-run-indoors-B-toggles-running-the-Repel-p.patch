@@ -1,0 +1,311 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 09:52:36 -0300
+Subject: [PATCH] native: QoL run indoors, B toggles running, the Repel prompt
+
+RUN INDOORS: IsRunningDisallowed lifts the map header's no-running flag;
+the tiles that stop running still do. Logged once on each map.
+
+B TOGGLES RUN: on foot a B press turns running on or off for the session
+(not saved); B held then means the state. The bikes keep B. Each toggle is
+logged.
+
+REPEL PROMPT: when a Repel wears off and the bag has one (the one used
+last this session first, else REPEL, SUPER REPEL, MAX REPEL), a field task
+asks to use another, YES by default. YES uses it as the bag does and shows
+the game's own "used the REPEL" message; NO closes. Its text and the
+Portuguese are in the new src/port_qol.c, the port's own source (the D3
+filter's exclusions list it). Each prompt and answer is logged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ include/port_qol.h        |  13 ++++
+ src/bike.c                |  18 ++++++
+ src/field_player_avatar.c |  26 ++++++++
+ src/item_use.c            |   6 ++
+ src/port_qol.c            | 123 ++++++++++++++++++++++++++++++++++++++
+ src/wild_encounter.c      |   7 +++
+ 6 files changed, 193 insertions(+)
+ create mode 100644 include/port_qol.h
+ create mode 100644 src/port_qol.c
+
+diff --git a/include/port_qol.h b/include/port_qol.h
+new file mode 100644
+index 000000000..b8fc6aebd
+--- /dev/null
++++ b/include/port_qol.h
+@@ -0,0 +1,13 @@
++#ifndef GUARD_PORT_QOL_H
++#define GUARD_PORT_QOL_H
++
++// esmeralda-nx's QoL actions that need more than a line where they fire
++// (include/platform/port_settings.h has the toggles).
++
++// REPEL PROMPT: when a Repel wears off with the toggle on and a Repel in the
++// bag, asks to use another and returns TRUE; FALSE leaves it to the game.
++bool8 QolTryRepelPrompt(void);
++// The Repel used last this session, offered first.
++void QolNoteRepelUsed(u16 itemId);
++
++#endif // GUARD_PORT_QOL_H
+diff --git a/src/bike.c b/src/bike.c
+index d8a3d1ab5..1d368ccd1 100644
+--- a/src/bike.c
++++ b/src/bike.c
+@@ -9,6 +9,9 @@
+ #include "sound.h"
+ #include "constants/map_types.h"
+ #include "constants/songs.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/port_settings.h"
++#endif
+ 
+ // this file's functions
+ static void MovePlayerOnMachBike(u8, u16, u16);
+@@ -1055,6 +1058,21 @@ void Bike_HandleBumpySlopeJump(void)
+ 
+ bool32 IsRunningDisallowed(u8 metatile)
+ {
++#ifdef PLATFORM_NATIVE
++    // QoL RUN INDOORS: the map header's "no running" is lifted; the tiles
++    // that stop running still do. Logged the first time on each map.
++    static u16 sLoggedMap = 0xFFFF;
++    u16 map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
++
++    if (!gMapHeader.allowRunning && PlatformSettingGet(PORT_SETTING_QOL_RUN_INDOORS)
++     && !IsRunningDisallowedByMetatile(metatile))
++    {
++        if (sLoggedMap != map)
++            PlatformQolEvent("run indoors, map %d", map);
++        sLoggedMap = map;
++        return FALSE;
++    }
++#endif
+     if (!gMapHeader.allowRunning || IsRunningDisallowedByMetatile(metatile) == TRUE)
+         return TRUE;
+     else
+diff --git a/src/field_player_avatar.c b/src/field_player_avatar.c
+index bc6ef7fe8..49ac7949d 100644
+--- a/src/field_player_avatar.c
++++ b/src/field_player_avatar.c
+@@ -29,6 +29,9 @@
+ #include "constants/moves.h"
+ #include "constants/songs.h"
+ #include "constants/trainer_types.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/port_settings.h"
++#endif
+ 
+ #define NUM_FORCED_MOVEMENTS 18
+ #define NUM_ACRO_BIKE_COLLISIONS 5
+@@ -329,9 +332,32 @@ static u8 ObjectEventCB2_NoMovement2(void)
+     return 0;
+ }
+ 
++#ifdef PLATFORM_NATIVE
++// QoL B TOGGLES RUN: on foot, a B press turns running on or off, and B held
++// means the state (the bikes keep B: the Acro Bike's wheelie). This session
++// only, not saved.
++static bool8 sQolRunning;
++
++static u16 QolRunKeys(u16 newKeys, u16 heldKeys)
++{
++    if (!PlatformSettingGet(PORT_SETTING_QOL_B_TOGGLES_RUN)
++     || (gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE)))
++        return heldKeys;
++    if (newKeys & B_BUTTON)
++    {
++        sQolRunning = !sQolRunning;
++        PlatformQolEvent(sQolRunning ? "B run on" : "B run off", 0);
++    }
++    return sQolRunning ? heldKeys | B_BUTTON : heldKeys & ~B_BUTTON;
++}
++#endif
++
+ void PlayerStep(u8 direction, u16 newKeys, u16 heldKeys)
+ {
+     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
++#ifdef PLATFORM_NATIVE
++    heldKeys = QolRunKeys(newKeys, heldKeys);
++#endif
+ 
+     HideShowWarpArrow(playerObjEvent);
+     if (gPlayerAvatar.preventStep == FALSE)
+diff --git a/src/item_use.c b/src/item_use.c
+index 1884801d6..be0f8ab54 100755
+--- a/src/item_use.c
++++ b/src/item_use.c
+@@ -41,6 +41,9 @@
+ #include "constants/item_effects.h"
+ #include "constants/items.h"
+ #include "constants/songs.h"
++#ifdef PLATFORM_NATIVE
++#include "port_qol.h"
++#endif
+ 
+ static void SetUpItemUseCallback(u8);
+ static void FieldCB_UseItemOnField(void);
+@@ -854,6 +857,9 @@ static void Task_UseRepel(u8 taskId)
+     if (!IsSEPlaying())
+     {
+         VarSet(VAR_REPEL_STEP_COUNT, GetItemHoldEffectParam(gSpecialVar_ItemId));
++#ifdef PLATFORM_NATIVE
++        QolNoteRepelUsed(gSpecialVar_ItemId);
++#endif
+         RemoveUsedItem();
+         if (CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE)
+             DisplayItemMessage(taskId, FONT_NORMAL, gStringVar4, CloseItemMessage);
+diff --git a/src/port_qol.c b/src/port_qol.c
+new file mode 100644
+index 000000000..3a85f5742
+--- /dev/null
++++ b/src/port_qol.c
+@@ -0,0 +1,123 @@
++// esmeralda-nx: QoL actions (include/port_qol.h). Each runs only with its
++// toggle on (include/platform/port_settings.h); off, the game is unchanged.
++#include "global.h"
++#include "platform/language.h"
++#include "platform/port_settings.h"
++#include "event_data.h"
++#include "event_object_lock.h"
++#include "event_object_movement.h"
++#include "field_message_box.h"
++#include "field_player_avatar.h"
++#include "item.h"
++#include "menu.h"
++#include "port_qol.h"
++#include "script.h"
++#include "sound.h"
++#include "string_util.h"
++#include "strings.h"
++#include "task.h"
++#include "constants/items.h"
++#include "constants/songs.h"
++
++static const u8 sText_RepelWoreOffUseAnother[] = _("REPEL's effect wore off…\nUse another {STR_VAR_2}?");
++static const u8 sText_RepelWoreOffUseAnotherPt[] = _("O efeito do REPELENTE acabou…\nUsar outro {STR_VAR_2}?");
++
++static EWRAM_DATA u16 sLastRepel = ITEM_NONE;
++
++void QolNoteRepelUsed(u16 itemId)
++{
++    sLastRepel = itemId;
++}
++
++// The Repel used last if the bag still has one, else the bag's first of
++// REPEL, SUPER REPEL and MAX REPEL.
++static u16 RepelToOffer(void)
++{
++    static const u16 sRepels[] = {ITEM_REPEL, ITEM_SUPER_REPEL, ITEM_MAX_REPEL};
++    u32 i;
++
++    if (sLastRepel != ITEM_NONE && CheckBagHasItem(sLastRepel, 1))
++        return sLastRepel;
++    for (i = 0; i < ARRAY_COUNT(sRepels); i++)
++    {
++        if (CheckBagHasItem(sRepels[i], 1))
++            return sRepels[i];
++    }
++    return ITEM_NONE;
++}
++
++#define tState data[0]
++#define tItem  data[1]
++
++enum
++{
++    REPEL_PROMPT_ASK,
++    REPEL_PROMPT_CHOOSE,
++    REPEL_PROMPT_USED,
++    REPEL_PROMPT_CLOSE,
++};
++
++static void Task_RepelPrompt(u8 taskId)
++{
++    struct Task *task = &gTasks[taskId];
++
++    switch (task->tState)
++    {
++    case REPEL_PROMPT_ASK:
++        if (IsFieldMessageBoxHidden())
++        {
++            DisplayYesNoMenuDefaultYes();
++            task->tState = REPEL_PROMPT_CHOOSE;
++        }
++        break;
++    case REPEL_PROMPT_CHOOSE:
++        switch (Menu_ProcessInputNoWrapClearOnChoose())
++        {
++        case 0:
++            RemoveBagItem(task->tItem, 1);
++            VarSet(VAR_REPEL_STEP_COUNT, GetItemHoldEffectParam(task->tItem));
++            sLastRepel = task->tItem;
++            PlaySE(SE_REPEL);
++            PlatformQolEvent("repel prompt: used, %d steps", VarGet(VAR_REPEL_STEP_COUNT));
++            HideFieldMessageBox();
++            ShowFieldMessage(gText_UsedVar2WildRepelled);
++            task->tState = REPEL_PROMPT_USED;
++            break;
++        case 1:
++        case MENU_B_PRESSED:
++            PlatformQolEvent("repel prompt: declined", 0);
++            task->tState = REPEL_PROMPT_CLOSE;
++            break;
++        }
++        break;
++    case REPEL_PROMPT_USED:
++        if (IsFieldMessageBoxHidden())
++            task->tState = REPEL_PROMPT_CLOSE;
++        break;
++    case REPEL_PROMPT_CLOSE:
++        HideFieldMessageBox();
++        ScriptUnfreezeObjectEvents();
++        UnlockPlayerFieldControls();
++        DestroyTask(taskId);
++        break;
++    }
++}
++
++bool8 QolTryRepelPrompt(void)
++{
++    u16 itemId;
++    u8 taskId;
++
++    if (!PlatformSettingGet(PORT_SETTING_QOL_REPEL_PROMPT) || (itemId = RepelToOffer()) == ITEM_NONE)
++        return FALSE;
++    LockPlayerFieldControls();
++    FreezeObjectEvents();
++    PlayerFreeze();
++    StopPlayerAvatar();
++    CopyItemName(itemId, gStringVar2);
++    ShowFieldMessage(PortLanguageIsPtBr() ? sText_RepelWoreOffUseAnotherPt : sText_RepelWoreOffUseAnother);
++    taskId = CreateTask(Task_RepelPrompt, 80);
++    gTasks[taskId].tItem = itemId;
++    PlatformQolEvent("repel prompt, item %d", itemId);
++    return TRUE;
++}
+diff --git a/src/wild_encounter.c b/src/wild_encounter.c
+index 0656b1985..b62e0b219 100644
+--- a/src/wild_encounter.c
++++ b/src/wild_encounter.c
+@@ -21,6 +21,9 @@
+ #include "constants/items.h"
+ #include "constants/layouts.h"
+ #include "constants/weather.h"
++#ifdef PLATFORM_NATIVE
++#include "port_qol.h"
++#endif
+ 
+ extern const u8 EventScript_RepelWoreOff[];
+ 
+@@ -864,6 +867,10 @@ bool8 UpdateRepelCounter(void)
+         VarSet(VAR_REPEL_STEP_COUNT, steps);
+         if (steps == 0)
+         {
++#ifdef PLATFORM_NATIVE
++            if (QolTryRepelPrompt())
++                return TRUE;
++#endif
+             ScriptContext_SetupScript(EventScript_RepelWoreOff);
+             return TRUE;
+         }

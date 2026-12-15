@@ -1,0 +1,351 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 09:48:10 -0300
+Subject: [PATCH] native: the OPTION menu's third page, the QoL toggles
+
+esmeralda-nx's QoL features (docs/NEXT.md, W1) are toggles kept in
+settings.txt, never in the save; each is OFF by default, the original
+game. include/platform/port_settings.h numbers them after the button
+bindings. OPTION gets a third page, QOL: R turns 1 -> 2 -> 3 -> 1 and L
+turns back. Its rows are the port page's, a toggle drawn ON | OFF as the
+game's rows are and a setting with more values (BAR SPEED) showing the one
+in effect, then CANCEL; the window shows seven rows and scrolls with the
+cursor. The game's ON, OFF, NORMAL and FAST are reused, in Portuguese
+through PortText; the page's own labels have Portuguese beside them.
+PlatformQolEvent logs each QoL action that fires.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ include/platform/port_settings.h |  28 ++++-
+ src/option_menu.c                | 198 ++++++++++++++++++++++++++++++-
+ 2 files changed, 219 insertions(+), 7 deletions(-)
+
+diff --git a/include/platform/port_settings.h b/include/platform/port_settings.h
+index 1e311a739..109fb0fe6 100644
+--- a/include/platform/port_settings.h
++++ b/include/platform/port_settings.h
+@@ -26,6 +26,15 @@ enum
+     PORT_BIND_Y,
+     PORT_BIND_ZL,
+     PORT_BIND_ZR,
++    // QoL (OPTION page 3): value 0, OFF, is the original game.
++    PORT_SETTING_QOL_INSTANT_TEXT,
++    PORT_SETTING_QOL_BAR_SPEED,
++    PORT_SETTING_QOL_HOLD_TEXT,
++    PORT_SETTING_QOL_RUN_INDOORS,
++    PORT_SETTING_QOL_B_TOGGLES_RUN,
++    PORT_SETTING_QOL_REPEL_PROMPT,
++    PORT_SETTING_QOL_PC_B_DROP,
++    PORT_SETTING_QOL_EXP_SHARE_ALL,
+     PORT_SETTING_COUNT,
+ };
+ 
+@@ -45,6 +54,21 @@ enum
+     PORT_FILTER_COUNT,
+ };
+ 
++enum
++{
++    PORT_QOL_OFF,
++    PORT_QOL_ON,
++};
++
++// PORT_SETTING_QOL_BAR_SPEED: HP and EXP bar steps per frame.
++enum
++{
++    PORT_BAR_SPEED_NORMAL,
++    PORT_BAR_SPEED_FAST,
++    PORT_BAR_SPEED_INSTANT,
++    PORT_BAR_SPEED_COUNT,
++};
++
+ enum
+ {
+     PORT_LANGUAGE_EN,
+@@ -54,7 +78,7 @@ enum
+ 
+ // Physical buttons in bit order. A binding stores the action's offset
+ // from its own button (zero always means the factory assignment).
+-#define PORT_BUTTON_COUNT (PORT_SETTING_COUNT - PORT_BIND_A)
++#define PORT_BUTTON_COUNT (PORT_BIND_ZR + 1 - PORT_BIND_A)
+ int PlatformButtonAction(int button);
+ void PlatformSwapButtons(int first, int second);
+ void PlatformResetButtons(void);
+@@ -63,6 +87,8 @@ enum { PORT_SHORTCUT_NONE, PORT_SHORTCUT_MAP, PORT_SHORTCUT_BAG };
+ int PlatformShortcut(void);
+ void PlatformControlEvent(const char *event);
+ void PlatformRequestQuit(void);
++// A QoL action that fired, logged as "qol: " and format with value.
++void PlatformQolEvent(const char *format, int value);
+ 
+ // The setting's value now.
+ int PlatformSettingGet(int setting);
+diff --git a/src/option_menu.c b/src/option_menu.c
+index 6aaf83411..138c9a8b7 100644
+--- a/src/option_menu.c
++++ b/src/option_menu.c
+@@ -31,19 +31,24 @@
+ #define tButtonMode data[5]
+ #define tWindowFrameType data[6]
+ #ifdef PLATFORM_NATIVE
+-// esmeralda-nx: a second page, the port's own settings
+-// (include/platform/port_settings.h). L or R turns the page; the first page
+-// keeps the game's cursor and shows the shoulder buttons.
++// esmeralda-nx: two more pages, the port's own settings and the QoL toggles
++// (include/platform/port_settings.h). R turns to the next page and L to the
++// previous one, 1 -> 2 -> 3 -> 1; the first page keeps the game's cursor and
++// shows the shoulder buttons.
+ #define tPage data[7]
+ #define tPortSelection data[8]
+ #define tButton1 data[9]
+ #define tButton2 data[10]
+ #define tSwapRow data[11]
++#define tQolSelection data[12]
++#define tQolScroll data[13]
+ 
+ enum
+ {
+     PAGE_GAME,
+     PAGE_PORT,
++    PAGE_QOL,
++    PAGE_COUNT,
+ };
+ #endif
+ 
+@@ -94,7 +99,9 @@ static void DrawOptionMenuTexts(void);
+ static void DrawBgWindowFrames(void);
+ #ifdef PLATFORM_NATIVE
+ static void ShowOptionMenuPage(u8 taskId, u8 page);
++static u8 TurnedOptionMenuPage(u8 page);
+ static void PortOption_ProcessInput(u8 taskId);
++static void QolOption_ProcessInput(u8 taskId);
+ #endif
+ 
+ EWRAM_DATA static bool8 sArrowPressed = FALSE;
+@@ -296,6 +303,11 @@ static void Task_OptionMenuProcessInput(u8 taskId)
+         PortOption_ProcessInput(taskId);
+         return;
+     }
++    if (gTasks[taskId].tPage == PAGE_QOL)
++    {
++        QolOption_ProcessInput(taskId);
++        return;
++    }
+ #endif
+     if (JOY_NEW(A_BUTTON))
+     {
+@@ -309,7 +321,7 @@ static void Task_OptionMenuProcessInput(u8 taskId)
+ #ifdef PLATFORM_NATIVE
+     else if (JOY_NEW(L_BUTTON | R_BUTTON))
+     {
+-        ShowOptionMenuPage(taskId, PAGE_PORT);
++        ShowOptionMenuPage(taskId, TurnedOptionMenuPage(PAGE_GAME));
+     }
+ #endif
+     else if (JOY_NEW(DPAD_UP))
+@@ -881,16 +893,30 @@ static void DrawGameOptionPage(u8 taskId)
+     CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
+ }
+ 
++static void DrawQolOptionPage(u8 taskId);
++
++// R turns to the next page, L to the previous one.
++static u8 TurnedOptionMenuPage(u8 page)
++{
++    return (page + (JOY_NEW(R_BUTTON) ? 1 : PAGE_COUNT - 1)) % PAGE_COUNT;
++}
++
+ // Each page keeps its own cursor.
+ static void ShowOptionMenuPage(u8 taskId, u8 page)
+ {
+-    PlatformControlEvent(page == PAGE_PORT ? "port options" : "game options");
++    static const char *const events[PAGE_COUNT] = {"game options", "port options", "qol options"};
++
++    PlatformControlEvent(events[page]);
+     gTasks[taskId].tPage = page;
+     if (page == PAGE_PORT)
+     {
+         DrawPortOptionPage();
+         HighlightOptionMenuItem(gTasks[taskId].tPortSelection);
+     }
++    else if (page == PAGE_QOL)
++    {
++        DrawQolOptionPage(taskId);
++    }
+     else
+     {
+         DrawGameOptionPage(taskId);
+@@ -978,7 +1004,7 @@ static void PortOption_ProcessInput(u8 taskId)
+     }
+     else if (JOY_NEW(L_BUTTON | R_BUTTON))
+     {
+-        ShowOptionMenuPage(taskId, PAGE_GAME);
++        ShowOptionMenuPage(taskId, TurnedOptionMenuPage(PAGE_PORT));
+     }
+     else if (JOY_NEW(DPAD_UP | DPAD_DOWN))
+     {
+@@ -1004,4 +1030,164 @@ static void PortOption_ProcessInput(u8 taskId)
+         CopyWindowToVram(WIN_OPTIONS, COPYWIN_GFX);
+     }
+ }
++
++// The QoL page: one row per toggle (docs/NEXT.md, "Adding a setting"), then
++// CANCEL. The window shows QOL_VISIBLE_ROWS rows and scrolls with the cursor.
++static const u8 sText_Qol[] = _("QOL");
++static const u8 sText_QolPt[] = _("CONVENIÊNCIA");
++static const u8 sText_QolInstantText[] = _("INSTANT TEXT");
++static const u8 sText_QolInstantTextPt[] = _("TEXTO IMEDIATO");
++static const u8 sText_QolBarSpeed[] = _("BAR SPEED");
++static const u8 sText_QolBarSpeedPt[] = _("VEL. DAS BARRAS");
++static const u8 sText_QolHoldText[] = _("HOLD A/B TEXT");
++static const u8 sText_QolHoldTextPt[] = _("SEGURAR A/B");
++static const u8 sText_QolRunIndoors[] = _("RUN INDOORS");
++static const u8 sText_QolRunIndoorsPt[] = _("CORRER DENTRO");
++static const u8 sText_QolBTogglesRun[] = _("B TOGGLES RUN");
++static const u8 sText_QolBTogglesRunPt[] = _("B LIGA CORRIDA");
++static const u8 sText_QolRepelPrompt[] = _("REPEL PROMPT");
++static const u8 sText_QolRepelPromptPt[] = _("OUTRO REPELENTE");
++static const u8 sText_QolPcBDrop[] = _("PC: B DROPS");
++static const u8 sText_QolPcBDropPt[] = _("PC: B SOLTA");
++static const u8 sText_QolExpShareAll[] = _("EXP. SHARE ALL");
++static const u8 sText_QolExpShareAllPt[] = _("EXP. P/ TODOS");
++static const u8 sText_QolInstant[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}INSTANT");
++static const u8 sText_QolInstantPt[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}IMEDIATA");
++static const u8 sText_QolScrollUp[] = _("{UP_ARROW}");
++static const u8 sText_QolScrollDown[] = _("{DOWN_ARROW}");
++
++// The game's own ON/OFF, NORMAL and FAST; PortText gives their Portuguese.
++static const u8 *const sQolOffOn[] = {gText_BattleSceneOff, gText_BattleSceneOn};
++static const u8 *const sQolBarSpeeds[PORT_BAR_SPEED_COUNT] = {gText_ButtonTypeNormal, gText_TextSpeedFast, sText_QolInstant};
++static const u8 *const sQolBarSpeedsPt[PORT_BAR_SPEED_COUNT] = {gText_ButtonTypeNormal, gText_TextSpeedFast, sText_QolInstantPt};
++
++// A toggle's values are OFF and ON, drawn ON | OFF as the game's rows are;
++// a setting with more values shows the one in effect.
++struct QolOptionRow
++{
++    u8 setting;
++    const u8 *name;
++    const u8 *namePt;
++    const u8 *const *values;
++    const u8 *const *valuesPt;
++};
++
++static const struct QolOptionRow sQolOptionRows[] =
++{
++    {PORT_SETTING_QOL_INSTANT_TEXT, sText_QolInstantText, sText_QolInstantTextPt, sQolOffOn, sQolOffOn},
++    {PORT_SETTING_QOL_BAR_SPEED, sText_QolBarSpeed, sText_QolBarSpeedPt, sQolBarSpeeds, sQolBarSpeedsPt},
++    {PORT_SETTING_QOL_HOLD_TEXT, sText_QolHoldText, sText_QolHoldTextPt, sQolOffOn, sQolOffOn},
++    {PORT_SETTING_QOL_RUN_INDOORS, sText_QolRunIndoors, sText_QolRunIndoorsPt, sQolOffOn, sQolOffOn},
++    {PORT_SETTING_QOL_B_TOGGLES_RUN, sText_QolBTogglesRun, sText_QolBTogglesRunPt, sQolOffOn, sQolOffOn},
++    {PORT_SETTING_QOL_REPEL_PROMPT, sText_QolRepelPrompt, sText_QolRepelPromptPt, sQolOffOn, sQolOffOn},
++    {PORT_SETTING_QOL_PC_B_DROP, sText_QolPcBDrop, sText_QolPcBDropPt, sQolOffOn, sQolOffOn},
++    {PORT_SETTING_QOL_EXP_SHARE_ALL, sText_QolExpShareAll, sText_QolExpShareAllPt, sQolOffOn, sQolOffOn},
++};
++
++#define QOL_ROW_CANCEL ARRAY_COUNT(sQolOptionRows)
++#define QOL_VISIBLE_ROWS 7
++
++static void DrawQolOptionValues(u8 row, u8 line)
++{
++    const struct QolOptionRow *option = &sQolOptionRows[row];
++    const u8 *const *values = PortLanguageIsPtBr() ? option->valuesPt : option->values;
++    int value = PlatformSettingGet(option->setting);
++    const u8 *text;
++
++    if (PlatformSettingValueCount(option->setting) == 2)
++    {
++        text = PortText(values[PORT_QOL_ON]);
++        if (value == PORT_QOL_ON)
++            DrawPortOptionValue(text, 104, line * 16, TEXT_COLOR_RED, TEXT_COLOR_LIGHT_RED);
++        else
++            DrawPortOptionValue(text, 104, line * 16, TEXT_COLOR_GREEN, TEXT_COLOR_LIGHT_GREEN);
++        text = PortText(values[PORT_QOL_OFF]);
++        if (value == PORT_QOL_OFF)
++            DrawPortOptionValue(text, GetStringRightAlignXOffset(FONT_NORMAL, text, 198), line * 16, TEXT_COLOR_RED, TEXT_COLOR_LIGHT_RED);
++        else
++            DrawPortOptionValue(text, GetStringRightAlignXOffset(FONT_NORMAL, text, 198), line * 16, TEXT_COLOR_GREEN, TEXT_COLOR_LIGHT_GREEN);
++    }
++    else
++    {
++        text = PortText(values[value]);
++        DrawPortOptionValue(text, GetStringRightAlignXOffset(FONT_NORMAL, text, 198), line * 16, TEXT_COLOR_RED, TEXT_COLOR_LIGHT_RED);
++    }
++}
++
++static void DrawQolOptionPage(u8 taskId)
++{
++    const int pt = PortLanguageIsPtBr();
++    const u8 *hint = pt ? sText_PortPageHintPt : sText_PortPageHint;
++    u8 scroll = gTasks[taskId].tQolScroll;
++    u8 line;
++
++    FillWindowPixelBuffer(WIN_HEADER, PIXEL_FILL(1));
++    AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, pt ? sText_QolPt : sText_Qol, 8, 1, TEXT_SKIP_DRAW, NULL);
++    AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, hint,
++                                GetStringRightAlignXOffset(FONT_NORMAL, hint, 200), 1, TEXT_SKIP_DRAW, NULL);
++    CopyWindowToVram(WIN_HEADER, COPYWIN_FULL);
++
++    FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
++    for (line = 0; line < QOL_VISIBLE_ROWS && scroll + line <= QOL_ROW_CANCEL; line++)
++    {
++        u8 row = scroll + line;
++
++        if (row == QOL_ROW_CANCEL)
++        {
++            PortLabel(gText_OptionMenuCancel, 8, line);
++            continue;
++        }
++        PortLabel(pt ? sQolOptionRows[row].namePt : sQolOptionRows[row].name, 8, line);
++        DrawQolOptionValues(row, line);
++    }
++    if (scroll > 0)
++        PortLabel(sText_QolScrollUp, 200, 0);
++    if (scroll + QOL_VISIBLE_ROWS <= QOL_ROW_CANCEL)
++        PortLabel(sText_QolScrollDown, 200, QOL_VISIBLE_ROWS - 1);
++    CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
++    HighlightOptionMenuItem(gTasks[taskId].tQolSelection - scroll);
++}
++
++// The QoL page's keys are the port page's: A on CANCEL or B leaves, L or R
++// turns the page, LEFT and RIGHT change a row's value at once.
++static void QolOption_ProcessInput(u8 taskId)
++{
++    s16 *selection = &gTasks[taskId].tQolSelection;
++    s16 *scroll = &gTasks[taskId].tQolScroll;
++
++    if (JOY_NEW(A_BUTTON))
++    {
++        if (*selection == QOL_ROW_CANCEL)
++            gTasks[taskId].func = Task_OptionMenuSave;
++    }
++    else if (JOY_NEW(B_BUTTON))
++    {
++        gTasks[taskId].func = Task_OptionMenuSave;
++    }
++    else if (JOY_NEW(L_BUTTON | R_BUTTON))
++    {
++        ShowOptionMenuPage(taskId, TurnedOptionMenuPage(PAGE_QOL));
++    }
++    else if (JOY_NEW(DPAD_UP | DPAD_DOWN))
++    {
++        *selection = (*selection + (JOY_NEW(DPAD_UP) ? QOL_ROW_CANCEL : 1)) % (QOL_ROW_CANCEL + 1);
++        if (*selection < *scroll || *selection >= *scroll + QOL_VISIBLE_ROWS)
++        {
++            *scroll = *selection < *scroll ? *selection : *selection - (QOL_VISIBLE_ROWS - 1);
++            DrawQolOptionPage(taskId);
++        }
++        else
++        {
++            HighlightOptionMenuItem(*selection - *scroll);
++        }
++    }
++    else if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT) && *selection != QOL_ROW_CANCEL)
++    {
++        u8 setting = sQolOptionRows[*selection].setting;
++        int count = PlatformSettingValueCount(setting);
++
++        PlatformSettingSet(setting, (PlatformSettingGet(setting) + (JOY_NEW(DPAD_RIGHT) ? 1 : count - 1)) % count);
++        DrawQolOptionPage(taskId);
++    }
++}
+ #endif // PLATFORM_NATIVE

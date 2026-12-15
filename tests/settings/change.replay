@@ -1,7 +1,8 @@
 # The OPTION menu's port page (patch 0101): from a clean start, open it from
 # the main menu, set SCREEN to GBA and FILTER to NEAREST (the cursor skips
-# FILTER where the host has no filter), and check both pages; then in the
-# field, change SCREEN from the start menu, both ways. Run: tests/settings/run.sh
+# FILTER where the host has no filter), and check both pages (R turns to the
+# port page, L back); then in the field, change SCREEN from the start menu,
+# both ways. Run: tests/settings/run.sh
 
 # --- The main menu's OPTION: both pages -------------------------------------
 press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
@@ -24,14 +25,14 @@ press RIGHT
 wait 4
 expect setting:PORT_SETTING_LANGUAGE=PORT_LANGUAGE_PT_BR
 screenshot option-port-changed
-press R
+press L
 wait 4
 screenshot option-game-pt
 press R
 press LEFT
 expect setting:PORT_SETTING_LANGUAGE=PORT_LANGUAGE_EN
 expect !wide
-press R
+press L
 wait 4
 screenshot option-game-again
 press R

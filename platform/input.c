@@ -28,6 +28,13 @@ void PlatformControlEvent(const char *event)
 #endif
 }
 
+void PlatformQolEvent(const char *format, int value)
+{
+    char event[96] = "qol: ";
+    snprintf(event + 5, sizeof event - 5, format, value);
+    PlatformControlEvent(event);
+}
+
 int PlatformShortcut(void)
 {
     return shortcut;
