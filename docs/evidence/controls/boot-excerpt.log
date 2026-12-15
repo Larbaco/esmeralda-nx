@@ -1,0 +1,28 @@
+[     8.382] game: rev e06e298b05
+[    30.996] scene: ZR speed 2x, sound enabled at frame 1075
+[    31.406] scene: ZR speed 3x, sound muted at frame 1124
+[    31.808] scene: ZR speed 4x, sound muted at frame 1196
+[    34.332] scene: ZL speed 3x, sound muted at frame 1780
+[    34.739] scene: ZL speed 2x, sound enabled at frame 1853
+[    35.150] scene: ZL speed 1x, sound enabled at frame 1902
+[    37.694] scene: X map pressed at frame 2054
+[    37.696] scene: X open map at frame 2054
+[    38.066] scene: frame 2077 OpenFieldMap map=0.0 wide=0
+[    38.097] scene: frame 2079 MCB2_FieldUpdateRegionMap map=0.0 wide=0
+[    41.614] scene: frame 2289 ReturnFromShortcut map=0.0 wide=0
+[    43.621] scene: Y bag pressed at frame 2408
+[    43.621] scene: Y open bag at frame 2408
+[    43.990] scene: frame 2431 OpenFieldBag map=0.0 wide=0
+[    44.110] scene: frame 2438 CB2_BagMenuRun map=0.0 wide=0
+[    47.558] scene: frame 2644 ReturnFromShortcut map=0.0 wide=0
+[    57.402] scene: quit confirmation at frame 3231
+[    60.416] scene: quit yes at frame 3411
+[    60.437] exit: line worker 0 ran 220721 jobs, joined (rc=0x0) and closed (rc=0x0)
+[    60.437] exit: line worker 1 ran 229968 jobs, joined (rc=0x0) and closed (rc=0x0)
+[    60.440] exit: begin at frame 3411; 52.238 s, mean 65.298 fps, 13 resync(s); audio 17 underrun(s), 474499 frame(s) dropped, 2263658 played (43333.9 Hz)
+[    60.444] exit: thread audio joined (rc=0x0) and closed (rc=0x0); voice restarts 1
+[    60.565] exit: render thread joined (rc=0x0) and closed (rc=0x0)
+[    60.623] exit: SDL video closed
+exit: thread log-writer joined (rc=0x0) and closed (rc=0x0)
+[    60.625] heap probe (final): 1 region(s) in 0x200000000 +3248 MiB, 0 borrowed (a thread stack not threadClosed; hbl fails 0xD401 on it)
+[    60.627] exit: done in 186.2 ms, returning to the loader

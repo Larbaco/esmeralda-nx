@@ -15,42 +15,69 @@ rm -f "$DEST/esmeralda-nx.nro" # the name before 2026-12-14
 cp "$NRO" "$DEST/esmeraldanx.nro"
 sha=$(sha1sum "$NRO" | cut -c1-40)
 cat > "$DEST/README.txt" <<EOF
-esmeralda-nx: Pokemon Emerald nativo no Switch (compilado do pret/pokeemerald)
-NRO sha1 $sha, revisao $(git -C "$ROOT" rev-parse --short=10 HEAD)
+Pokémon Emerald NX para Nintendo Switch
+Versão nativa baseada no pret/pokeemerald
+NRO SHA-1 $sha
+Revisão do pacote $(git -C "$ROOT" rev-parse --short=10 HEAD)
 
-1. Copie a pasta switch/ para a raiz do cartao SD (apague um
-   esmeralda-nx.nro antigo, de antes da troca de nome). Fica assim:
-   sd:/switch/esmeralda-nx/esmeraldanx.nro
-2. Copie o dump do SEU cartucho Pokemon Emerald (USA) para a mesma pasta,
-   com qualquer nome terminado em .gba:  sd:/switch/esmeralda-nx/<nome>.gba
-   (o jogo confere o sha1 f3ae088181bf583e55daf962a92bb46f4f1d07b7 de cada
-   .gba da pasta e usa o que bater; sem nenhum, mostra uma mensagem de erro).
-3. Abra o hbmenu (de preferencia segurando R ao abrir um jogo, modo titulo)
-   e escolha "Pokémon Emerald NX".
+Instalação
 
-Controles: A, B, L, R; + = Start; - = Select; direcional ou analogico
-esquerdo. Segurar ZR = avanco rapido (3x). HOME sai normalmente.
-Perfis: cada usuario do Switch tem o seu save. Ao abrir, o jogo usa o
-perfil escolhido no HOME (forwarder na tela inicial ou hbmenu aberto por
-cima de um jogo); se nao houver, usa o unico usuario do console; se houver
-varios, mostra o seletor de perfil do Switch. Cancelar o seletor fecha o
-jogo sem gravar nada.
-Saves: salvar pelo menu do jogo grava em
-sd:/switch/esmeralda-nx/saves/<usuario>/<nome>.sav (e <nome>.sav.rtc, o
-relogio), com o nome do ROM, como no mGBA: <nome>.gba salva <nome>.sav, no
-formato .sav do GBA (abre no mGBA; o par .gba + .sav de um emulador pode
-ser copiado como esta). <usuario> e o codigo da conta em 32 digitos; o
-profile.txt dentro da pasta diz o apelido. Um emerald.sav antigo continua
-sendo usado enquanto nao houver <nome>.sav.
-O save antigo: na primeira vez de cada usuario, os saves que estavam em
-sd:/switch/esmeralda-nx/ (<nome>.sav, emerald.sav e os .rtc) sao COPIADOS
-para a pasta dele. Os originais ficam onde estao e nao mudam mais; cada
-usuario novo recebe a sua copia. As opcoes do port valem para todos os
-usuarios.
-Opcoes do port: no menu OPTION do jogo, L ou R abre a segunda pagina
-(SCREEN: WIDE ou GBA; FILTER: SHARP ou NEAREST). Ficam em
+1. Copie a pasta switch/ para a raiz do cartão SD. O executável fica em
+   sd:/switch/esmeralda-nx/esmeraldanx.nro. Remova o antigo esmeralda-nx.nro
+   se ainda estiver no cartão.
+2. Coloque uma cópia do SEU cartucho Pokémon Emerald (USA) nessa mesma
+   pasta. Use qualquer nome com extensão .gba. O jogo confere o SHA-1
+   f3ae088181bf583e55daf962a92bb46f4f1d07b7 e avisa se não encontrar a ROM.
+3. Abra o hbmenu e escolha Pokémon Emerald NX. Para usar o modo título,
+   segure R ao abrir um jogo.
+
+Controles padrão
+
+Use o direcional ou analógico esquerdo para se mover. A, B, L e R
+correspondem aos botões do GBA. + é START e - é SELECT.
+X abre o mapa de Hoenn depois que você ganha a PokéNav. Y abre a mochila.
+Os atalhos funcionam durante a exploração normal, quando você tem controle
+do personagem. B volta ao campo.
+ZR aumenta a velocidade e ZL diminui, um passo por toque. O jogo sempre
+abre em 1x. O limite é 8x. Acima de 1x, o canto superior esquerdo mostra
+a velocidade. Acima de 2x, o som fica desligado.
+Para sair, salve o jogo e abra START. Mova o cursor para ver QUIT GAME
+(SAIR DO JOGO) depois de EXIT. Da primeira opção, pressione ↑ para ir
+direto até lá. Confirme com YES (SIM). Você perde o progresso desde o
+último salvamento. NO (NÃO) ou B cancela. Sair por esse menu fecha o log.
+
+Opções do port
+
+Em OPTION, pressione L ou R para abrir PORT OPTION. Se L funcionar como
+A, use R. Use ↑/↓ para escolher a linha e ←/→ para trocar o valor.
+- LANGUAGE (IDIOMA) alterna entre ENGLISH e PORTUGUÊS na hora. A tradução
+  é parcial e o texto restante continua em inglês.
+- SCREEN (TELA) alterna WIDE e GBA. FILTER (FILTRO) alterna SHARP e NEAREST.
+- SPEED STEP (PASSO DE VELOC.) define o passo de ZL/ZR de 1x a 8x.
+- REMAP BUTTONS (TROCAR BOTÕES) abre com A. Selecione dois botões nas
+  duas primeiras linhas. Confira as ações à direita e pressione A em
+  SWAP (TROCAR). B volta. RESET BUTTONS (RESTAURAR BOTÕES) restaura os
+  14 comandos ao pressionar A, mantendo as outras opções.
+Essas opções valem para todos os perfis e ficam em
 sd:/switch/esmeralda-nx/settings.txt, separadas do save.
-Logs de cada execucao: sd:/switch/esmeralda-nx/logs/<data-hora>/
-(boot.log, frames.csv, stderr.log; crash.txt se travar).
+
+Perfis e saves
+
+Cada usuário tem seu próprio save. O jogo usa o perfil escolhido no HOME
+pelo atalho ou ao abrir o hbmenu sobre um jogo. Se não houver um perfil
+ativo, usa o único usuário do console ou abre o seletor quando há vários.
+Cancelar o seletor fecha o jogo sem gravar nada.
+
+Salvar pelo menu do jogo grava o arquivo no formato do GBA em
+sd:/switch/esmeralda-nx/saves/<usuário>/<nome>.sav. O relógio fica em
+<nome>.sav.rtc. O nome acompanha a ROM, como no mGBA. O código do usuário
+tem 32 dígitos e profile.txt contém o apelido. Um emerald.sav antigo
+continua em uso enquanto não houver <nome>.sav.
+Na primeira execução de cada perfil, o jogo copia os saves antigos de
+sd:/switch/esmeralda-nx/ (<nome>.sav, emerald.sav e seus .rtc) para a
+pasta do perfil. Os originais permanecem intactos.
+
+Cada execução cria uma pasta em sd:/switch/esmeralda-nx/logs/<data-hora>/
+com boot.log, frames.csv, stderr.log e, em caso de falha, crash.txt.
 EOF
 ls -l "$DEST"

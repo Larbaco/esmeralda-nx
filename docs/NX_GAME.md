@@ -32,12 +32,16 @@ from the checked ROM at boot (`docs/DISTRIBUTION.md`, D1).
 | `sdmc:/switch/esmeralda-nx/saves/<user>/<rom name>.sav`, `.sav.rtc` | the 128 KiB flash save (GBA layout) and the clock offset, one folder per Switch user (Profiles, below); the ROM's name with `.sav`, as mGBA names it, or an existing `emerald.sav` while no `<rom name>.sav` exists |
 | `sdmc:/switch/esmeralda-nx/saves/<user>/profile.txt`, `imported.txt` | the user's nickname and first day, and what was copied into the folder when it was made; for people, the game does not read them |
 | `sdmc:/switch/esmeralda-nx/<rom name>.sav`, `emerald.sav` | saves from before profiles: copied into each new user folder, never changed again |
-| `sdmc:/switch/esmeralda-nx/settings.txt` | the port's settings (SCREEN, FILTER), set in the game's OPTION menu, page 2 (`docs/NEXT.md`); written when one changes, apart from the save |
-| `sdmc:/switch/esmeralda-nx/args.txt` | optional: the host build's options (`--press`, `--frames`, `--shot`, `--save`, `--settings`, `--headless`, `--replay`, `--narrow`, `--filter nearest\|sharp`; the last two for one run, over `settings.txt`), plus `--ff-mult N` |
+| `sdmc:/switch/esmeralda-nx/settings.txt` | the port's settings (SCREEN, FILTER, LANGUAGE, SPEED STEP and button assignments), set in the game's OPTION menu, page 2 (`docs/NEXT.md`); written when one changes, apart from the save |
+| `sdmc:/switch/esmeralda-nx/args.txt` | optional: the host build's options (`--press`, `--frames`, `--shot`, `--save`, `--settings`, `--headless`, `--replay`, `--narrow`, `--filter nearest\|sharp`; the last two for one run, over `settings.txt`), plus `--uncapped` for benchmarks |
 | `sdmc:/switch/esmeralda-nx/logs/<run>/` | `boot.log`, `frames.csv`, `stdout.log`, `stderr.log`, `crash.txt`; `replay/` for a replay (run log, screenshots, save) |
 
-Pad: A, B, L, R, Plus = Start, Minus = Select, D-pad or left stick. ZR held
-fast-forwards at 3× (`--ff-mult`). While fast-forwarding the host draws at
+Pad: A, B, L, R, Plus = Start, Minus = Select, D-pad or left stick. X opens the
+region map after getting the PokéNav and Y the bag in the free overworld.
+ZL/ZR decrease/increase speed once per press, from 1× to 8×. The old
+`--ff-mult` argument is ignored. Sound is muted above 2×. See
+`docs/NEXT.md` for remapping and QUIT GAME. Earlier performance evidence
+below predates these controls. While fast-forwarding the host draws at
 most one frame per display refresh, and the frames it will not draw skip
 the PPU (`frame_skip_next_picture`).
 
