@@ -17,7 +17,7 @@ used by one agent at a time.
 | Track | Order |
 |---|---|
 | **A. Distribution** (critical path) | D0+D1 (binary assets) and D2 (530 songs) were completed on 2026-12-14. D3 (English text and Latin fonts) was completed on 2026-12-15. It removed 1,013,189 ROM-matching bytes, including all 824,417 bytes of text, and the NRO lost 856,064 bytes. D4 (data tables) was completed on 2026-12-15 under the owner's option C, hybrid: the 112,992 bytes the NRO still held equal to the ROM now load from it (4,067 ranges, 171,145 bytes), and the decompiled structs with native pointers stay code. 192 bytes remain, all budgeted GCC literal pools and newlib's month table (`docs/DISTRIBUTION.md`, D4). D5 was completed on 2026-12-15: the history was audited and rewritten (the Gmail address, the Switch user ID, the LAN address and the machine paths are gone; SHAs from before then map through `docs/evidence/d5/commit-map.txt`), the old Actions runs and artifacts were deleted, the repository is public, and `v0.1.0-preview.1` is released: https://github.com/Larbaco/esmeralda-nx/releases/tag/v0.1.0-preview.1 (`docs/DISTRIBUTION.md`, D5). **Next:** releases from `main` as features land (`docs/RELEASES.md`); keep the leak check at 0 unbudgeted bytes at each pret bump. |
-| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15, below; still untested: double, Frontier and Safari battles, move animations with their own background). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (after controls, so fast-forward has sound). 5. QoL W2. 6. QoL W3. 7. The map zoom-out, last. |
+| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15, below; still untested: double, Frontier and Safari battles, move animations with their own background). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (after controls, so fast-forward has sound). 5. QoL W2. 6. QoL W3 (items 1 to 8 done 2026-12-15, below). 7. The map zoom-out, last. |
 | **C. Translation** | Waves 1 to 3 of `docs/TRANSLATION.md` are done (2026-12-14, branch `w11-ptbr-waves`): 43,300 words, 25% of the text, and patches 0111 to 0118 for natural Portuguese behind `PortLanguageIsPtBr()`. Patches 0150–0153 add the runtime LANGUAGE setting and the catalog overlay. A native speaker's review comes next, then the art with English words (type chips, `Lv`/`HP`), then wave 4 (127,000 words, after the release or when the owner asks). D3 verified all 5,750 catalog pairs against both host builds. |
 | **Owner** | Test on the OLED: profiles, the forwarder, and the `boot.log` `profile:` lines read over FTP. D4 decided 2026-12-15 (option C). D5 keeps the box-art icon. Left from D5: turn on "Keep my email address private" and "Block command line pushes that expose my email" (GitHub → Settings → Emails; the `gh` token lacks the `user` scope), and optionally ask GitHub Support to purge the pre-rewrite commits, which GitHub still serves by SHA. |
 
@@ -432,6 +432,62 @@ matched all 390 log lines and 12 screenshots in Ryujinx;
 passed every check, its evidence unchanged. Under Ryujinx the NRO played
 `tests/qol/repel.replay` to the host's run log, pictures and `qol:` lines,
 and `tests/qol/page.replay` the same up to its host-only LANGUAGE step.
+
+## QoL W3, items 1 to 8 (2026-12-15)
+
+Items 1 to 8 of W3 are eight more rows of the QOL page, after W1's ten.
+All are OFF by default, kept in `settings.txt`, never in the save; OFF is
+the original game. Patches 0220-0228; two native crashes the tests found
+are fixed in 0065 and 0066.
+
+| QOL row (Portuguese) | `settings.txt` | ON |
+|---|---|---|
+| HMs FROM BAG (MO DA MOCHILA) | `qol_hm_from_bag` | when no Pokemon knows CUT, SURF, STRENGTH, ROCK SMASH, WATERFALL, DIVE, FLY or FLASH and the bag has its HM, a Pokemon that can learn it (else the first that is not an Egg) uses it; FLY and FLASH appear in the party menu. The badges are still required, as the game checks them |
+| SURE BITE (PESCA CERTA) | `qol_sure_bite` | every cast bites: A during the dots goes to "Oh! A bite!", the line waits for A with no timeout, one round. The wild Pokemon is the game's roll. A map with no fishing Pokemon still says "Not even a nibble" |
+| SUMMARY IV/EV (RESUMO IV/EV) | `qol_summary_ivs` | the skills page colors a stat the nature raises red and one it lowers blue; A cycles STATS, IVs and EVs (the title tab reads POKéMON IVs / EVs, IVs / EVs POKéMON in Portuguese); HIDDEN POWER's type icon shows the type its IVs make |
+| R SWAPS BIKE (R TROCA BICI.) | `qol_bike_swap` | R while riding swaps the Mach and Acro Bikes at the next step, with a bell: the bag's bike changes in its slot and the registered item follows, as Rydel's swap writes them. Not in an Acro trick, a forced move, on rails or a muddy slope; on foot R does nothing |
+| REPEAT MEDICINE (REPETIR REMÉDIO) | `qol_repeat_medicine` | a Potion or other medicine, a Rare Candy (also after its evolution or new move) or a PP item used from the field bag leaves the party menu open while the bag has another; B leaves |
+| FAST NURSE (CURA RÁPIDA) | `qol_fast_heal` | the nurse heals without her question (answered YES), her "I'll take your POKéMON", her bow and her farewell: one A, at "We've restored your POKéMON". The heal is the game's script. 410 frames instead of 934 with A mashed |
+| B TO RUN (B VAI P/ FUGIR) | `qol_b_to_run` | B in a wild (or Safari) battle's action menu moves the cursor to RUN |
+| R: LAST BALL (R: ÚLTIMA BOLA) | `qol_last_ball` | R in a wild battle's action menu throws, without the bag, the ball thrown last this session if the bag has one, else the POKé BALLS pocket's first. One ball is used as from the bag; the box-full message refuses it. Not in trainer, link, Frontier or Pyramid battles. Inside the bag R still turns the pocket (L/R BAG POCKET) |
+
+boot.log: `qol: hm from bag, move 57`, `qol: sure bite, rod 0`,
+`qol: summary view 1`, `qol: summary hidden power type 8`,
+`qol: bike swap to 272`, `qol: repeat medicine, item 13`,
+`qol: fast heal, 0`, `qol: b to run, 0`, `qol: last ball, item 4`, and each
+toggle's `scene: qol_<key>=on`.
+
+Choices the owner may revisit:
+- Which Pokemon uses an HM no one knows: one that can learn it, else the
+  first that is not an Egg (the wiki offers either). The auto-Flash of the
+  wiki is not done: it sets FLAG_SYS_USE_FLASH, which the game would not.
+- SURE BITE keeps the A press at the bite, so an encounter stays a choice.
+- R SWAPS BIKE acts only while riding; the bell is the only feedback.
+- The last ball is remembered for the session only.
+- SUMMARY IV/EV shows IVs and EVs, which the game hides (the owner asked
+  for them); it also works on the Battle Factory's rental Pokemon.
+
+`tests/qol-w3a/run.sh` (the `qol-w3a` group of `tools/perf-gates.sh`) plays
+the page, then each scenario from the menus replay's save in Petalburg and
+fixtures from it (`tests/qol-w3a/fixture.py`: items, badges, a registered
+item, HP), off and on. Untested at runtime: CUT, STRENGTH, ROCK SMASH,
+WATERFALL, DIVE and FLASH (the same hook as SURF and FLY), the Gold Card
+nurse, double battles, the Battle Pyramid, BUTTON MODE LR. Evidence:
+`docs/evidence/qol-w3a/` (`tools/evidence/qol-w3a.sh`).
+
+Gates (branch `qol-w3a`, NRO 79755303, 2026-12-15): `tools/perf-gates.sh`
+passed all nine groups on both host builds (compiled in and from the ROM;
+menus 65 screenshots equal, saves 32 passed and 0 failed, settings 60,
+qol-ui 41, qol 63, qol-w3a 138 checks); `tests/translation/run.sh` passed
+on both; `tests/dist/` catalog (5,750 rows), fonts (5), songs (530) and
+tables (4,067 ranges, `build/dev-rom` and the NRO's build) passed;
+`tools/dist/leak-check.py` found 0 bytes with all five `--fail-on` flags and
+`--elf`; `tests/route/run-nx.sh` matched all 390 log lines and 12
+screenshots in Ryujinx; `tools/check-saves.sh --nro`, 0 failed;
+`tools/evidence/g7.sh` passed every check, its evidence unchanged. Under
+Ryujinx the NRO played the FAST NURSE, R SWAPS BIKE and R: LAST BALL
+scenarios to the host's run logs and `qol:` lines
+(`docs/evidence/qol-w3a/nx-boot-qol.txt`).
 
 ## Still open
 
