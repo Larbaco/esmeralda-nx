@@ -158,6 +158,12 @@ enum ppu_margin {
     PPU_MARGIN_OWN_MAP,  /* its own map in VRAM, read on past the screen's edges as
                           * the GBA reads it across the screen, wrapping at the
                           * map's width */
+    PPU_MARGIN_OWN_WRAP, /* the same, but across only the first screen block of
+                          * each row of blocks, repeating every wrap[bg] dots from
+                          * the block's x 0 (a multiple of 8, at most 256) */
+    PPU_MARGIN_OWN_MIRROR, /* the screen mirrored at its edges: margin dot x shows
+                            * what screen dot -1 - x (left) or 479 - x (right)
+                            * shows of this BG's own map, without the bias */
 };
 
 /* A wide view: what each BG draws in the margins, and how long it lasts. */
@@ -165,6 +171,7 @@ struct ppu_wide_view {
     enum ppu_margin margin[PPU_BG_LAYERS];
     const uint16_t *map[PPU_BG_LAYERS]; /* the PPU_MARGIN_WIDE_MAP BGs' wide maps */
     uint16_t hofs_bias[PPU_BG_LAYERS][2]; /* each BG's: the left margin's, the right margin's */
+    uint16_t wrap[PPU_BG_LAYERS];         /* a PPU_MARGIN_OWN_WRAP BG's period, in dots */
     /* Off: until ppu_wide_hide. On: until the next V-Blank (ppu_latch_vblank),
      * for a screen that shows it again from each of its V-Blank handlers. */
     bool until_vblank;
