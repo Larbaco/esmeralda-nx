@@ -19,6 +19,9 @@
 # names the target's objcopy. ESMERALDA_ROM_TABLE (a from-ROM build,
 # docs/DISTRIBUTION.md D1) makes every INCBIN/INCGFX object empty storage
 # filled from the ROM at boot: tools/dist/romassets.py rewrites the cpp output.
+# A source with rows in platform/dist/rom_tables.tsv (D4) is compiled to
+# assembly and assembled, and tools/dist/romtables.py loads its tables from
+# the ROM.
 set -euo pipefail
 preproc="${PRET_PREPROC:-tools/preproc/preproc}"
 pret=$1; cc=$2; shift 2
@@ -43,5 +46,18 @@ fi
 rm -f "$raw"
 launcher=()
 command -v ccache >/dev/null 2>&1 && launcher=(ccache)
-"${launcher[@]}" "$cc" "${flags[@]}" -c -x c "$i" -o "$out"
+tables="$(dirname "$0")/dist/romtables.py"
+rel=$(realpath -m "$src"); rel=${rel#"$(realpath -m "$pret")"/}
+if [[ -n ${ESMERALDA_ROM_TABLE:-} ]] && python3 -I "$tables" has "$rel"; then
+  # D4: the source's data tables come from the ROM. Compile to assembly,
+  # add their registry entries, assemble, then zero their bytes.
+  "${launcher[@]}" "$cc" "${flags[@]}" -S -x c "$i" -o "$out.s"
+  python3 -I "$tables" asm --c "$rel" < "$out.s" > "$out.t.s"
+  "$cc" "${flags[@]}" -c -x assembler "$out.t.s" -o "$out"
+  rm -f "$out.s" "$out.t.s"
+  python3 -I "$tables" obj --c "$rel" "$out"
+else
+  rm -f "$out.romtables"
+  "${launcher[@]}" "$cc" "${flags[@]}" -c -x c "$i" -o "$out"
+fi
 exec python3 -I "$(dirname "$0")/replay/symbols.py" export "${PRET_OBJCOPY:-objcopy}" "$src" "$out"

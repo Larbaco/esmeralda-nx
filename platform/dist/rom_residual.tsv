@@ -1,0 +1,10 @@
+# Byte strings equal to the USA ROM that the release NRO may keep (docs/DISTRIBUTION.md, D4).
+# tools/dist/leak-check.py --fail-on-rom (whole ROM) and --fail-on-tables (D4's ranges) skip a match
+# only when its SHA-1 and size are listed here. Each is code or libc, not a pret object: GCC's 16-byte
+# literal pools (.rodata.cst16, no symbol to load into) and newlib's calendar table.
+# sha1	size	reason
+137d330dcb73516beb1a511743f38343b50e29aa	64	slot_machine.c literal pool: the four 8 x s16 local array initializers of SpriteCB_DigitalDisplay_RegBonus (letterXOffset, letterYOffset, letterDelay) and SpriteCB_DigitalDisplay_BigBonus (sp0), loaded as 16-byte constants
+b13fe18500f3d25178ca84c2a255b10bec73aec7	66	sprite.c literal pool: the vector constants 1 << 0 .. 1 << 31 of AllocOamMatrix's vectorized bit loop; powers of two, equal to gBitTable (util.c), which is loaded from the ROM
+89b5fe4dde7af79537a617744020f1cb41c2d1e0	62	sprite.c literal pool: the rest of the same powers of two (and gBitTable's second range, matched at three shifts)
+b7066b1f5299de9921bb4951131b002fb41c9e43	32	walda_phrase.c literal pool: GCC folded sWaldaLettersTable (32 letters, itself loaded from the ROM) into two 16-byte constants for TryGetWallpaperWithWaldaPhrase's vectorized lookup
+6ec7b65c95f92d8e0a3a4f808a3d58f17742b261	48	newlib's __month_lengths (libc, not pret): the days of the twelve months as int, equal to rtc.c's sNumDaysInMonths

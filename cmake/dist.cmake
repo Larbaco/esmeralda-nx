@@ -1,7 +1,8 @@
-# Binary assets from the player's ROM (docs/DISTRIBUTION.md, D1–D3).
+# Binary assets from the player's ROM (docs/DISTRIBUTION.md, D1–D4).
 #
 # ESMERALDA_ASSETS_FROM_ROM=ON builds every INCBIN/INCGFX object and every
-# .incbin and encoded game string as empty storage of the same name and size, which
+# .incbin and encoded game string as empty storage of the same name and size,
+# and zeroes the data tables equal to the ROM (D4, tools/dist/romtables.py), which
 # platform/main.c fills from the verified ROM at boot (platform/rom_assets.c),
 # so the binary carries none of their bytes. tools/pretcc and
 # tools/asm/pretas do it through tools/dist/romassets.py when
@@ -32,6 +33,7 @@ if(ESMERALDA_ASSETS_FROM_ROM)
   set(ROM_ASSET_DEPENDS "${ROM_ASSET_TABLE}" "${CMAKE_SOURCE_DIR}/platform/dist/own_assets.txt"
     "${CMAKE_SOURCE_DIR}/tools/dist/romtext.py" "${CMAKE_SOURCE_DIR}/platform/dist/rom_text.tsv"
     "${CMAKE_SOURCE_DIR}/tools/dist/romfonts.py"
+    "${CMAKE_SOURCE_DIR}/tools/dist/romtables.py" "${CMAKE_SOURCE_DIR}/platform/dist/rom_tables.tsv"
     "${CMAKE_SOURCE_DIR}/tools/dist/romassets.py" "${CMAKE_SOURCE_DIR}/tools/dist/incbin.py")
   list(APPEND PRET_TOOL_ENV "ESMERALDA_ROM_TABLE=${ROM_ASSET_TABLE}")
   set_source_files_properties(${PRET_C_SOURCES} PROPERTIES OBJECT_DEPENDS "${ROM_ASSET_DEPENDS}")

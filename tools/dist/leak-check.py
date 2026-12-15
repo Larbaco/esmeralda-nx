@@ -2,7 +2,8 @@
 """Which bytes of a binary are Nintendo content (docs/DISTRIBUTION.md, D0).
 
     leak-check.py TARGET --pret PRET [--elf ELF] [--fail-on-incbin] [--fail-on-songs] [--fail-on-text] [--fail-on-fonts]
-    leak-check.py TARGET --rom ROM [--table TSV] [--elf ELF]
+                  [--fail-on-tables [--tables DIR]]
+    leak-check.py TARGET --rom ROM [--table TSV] [--elf ELF] [--fail-on-rom]
 
 TARGET is an NRO or an ELF (an ELF is read section by section: the
 allocated sections with contents). A byte of TARGET is content when it lies
@@ -20,11 +21,21 @@ in a run of at least 64 bytes equal to a run of a reference file:
           --fail-on-fonts independently checks unpatched Latin fonts and widths.
           With --elf, verify every text and font destination in the NRO
           against the inventory, even one-byte strings and duplicates.
+          --fail-on-tables checks D4's data tables (tools/dist/romtables.py):
+          the original bytes of every range the build loads from the ROM,
+          which it keeps beside each object (OBJ.romtables, under --tables
+          DIR, by default the ELF's directory), in 64-byte runs and as whole
+          ranges of 16+ informative bytes. With --elf, the build must have
+          applied every row of rom_tables.tsv, and the NRO's registry must
+          hold each one with an empty destination.
   --rom   the reference is the whole ROM, so songs, text and tables count
           too. A ROM range the asset table lists (platform/dist/rom_assets.tsv,
           when there is one) takes that file's category; anything else takes a category from the
           name of the ELF symbol holding the target byte (--elf, or TARGET when
           it is an ELF; an NRO's offsets are its ELF's addresses).
+          --fail-on-rom exits 1 when any run is left, except the runs
+          platform/dist/rom_residual.tsv lists by SHA-1 and size, each
+          with its reason.
 
 Runs are found from 32-byte anchors: each reference file's 32-byte blocks at
 offsets that are multiples of 32 are indexed, every offset of the target is
@@ -48,6 +59,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import romfonts  # noqa: E402
+import romtables  # noqa: E402
 import romtext  # noqa: E402
 from incbin import load_own_assets, load_table, site_files  # noqa: E402
 
@@ -374,6 +386,70 @@ def text_leaks(pret, chunks, layout=None):
     return total
 
 
+def table_leaks(pret, chunks, layout=None, tables_dir=None, budget=None):
+    """D4. The references are the original bytes of the ranges the build
+    zeroed. Count them in 64-byte runs and as whole informative ranges."""
+    rows = romtables.load()
+    expected = Counter((rom, size) for v in rows.values() for _, _, size, rom, _ in v)
+    if not expected:
+        raise SystemExit("leak-check: rom_tables.tsv is empty")
+    blobs = [b for path in sorted(Path(tables_dir).rglob("*.romtables")) for b in romtables.read_blobs(path)]
+    if not blobs:
+        raise SystemExit(f"leak-check: no OBJ.romtables under {tables_dir}: not a from-ROM build")
+    if layout:
+        applied = Counter((rom, len(data)) for rom, data in blobs)
+        if applied != expected:
+            missing = sum((expected - applied).values())
+            raise SystemExit(f"leak-check: FAIL: the build did not apply {missing} of rom_tables.tsv's "
+                             f"{sum(expected.values())} rows")
+        check_sites(layout, chunks, expected, "tables")
+        # Two copies into one byte would make the result depend on their order.
+        registry = layout.sections[layout.names.index("romasset_sites")]
+        sites = sorted((dst, size) for dst, _, size in
+                       struct.iter_unpack("<QII", layout.data[registry[4]:registry[4] + registry[5]]) if size)
+        if any(b[0] < a[0] + a[1] for a, b in zip(sites, sites[1:])):
+            raise SystemExit("leak-check: FAIL: two ROM copies overlap")
+    width = 8
+    refs, prefixes = [], defaultdict(set)
+    for rom, data in blobs:
+        if len(data) >= MIN_RUN:
+            refs.append((f"table {rom:#x}", data, False))
+        if len(data) >= romtables.MIN_SYMBOL and informative(data):
+            prefixes[data[:width]].add(data)
+    index = build_index(refs)
+    total = 0
+    for _, data, _ in chunks:
+        matches = [(a, b) for a, b, _, _ in find_runs(data, refs, index)]
+        get = prefixes.get
+        for i in range(len(data) - width + 1):
+            for blob in get(data[i:i + width], ()):
+                if data.startswith(blob, i):
+                    matches.append((i, i + len(blob)))
+        end = 0
+        for a, b in sorted(matches):
+            piece = data[a:b]
+            if budget and (hashlib.sha1(piece).hexdigest(), len(piece)) in budget:
+                print("  budgeted %#x+%d: %s" % (a, len(piece), budget[(hashlib.sha1(piece).hexdigest(), len(piece))]))
+                continue
+            total += max(0, b - max(a, end))
+            end = max(end, b)
+    return total
+
+
+RESIDUAL = os.path.join(ROOT, "platform", "dist", "rom_residual.tsv")
+
+
+def load_residual(path=RESIDUAL):
+    """{(sha1, size): reason} of the ROM runs the release may keep."""
+    budget = {}
+    if os.path.exists(path):
+        for line in Path(path).read_text().splitlines():
+            if line and not line.startswith("#"):
+                sha1, size, reason = line.split("\t", 2)
+                budget[(sha1, int(size))] = reason
+    return budget
+
+
 def report(totals, total_size, title):
     print(title)
     whole = sum(totals.values())
@@ -390,13 +466,17 @@ def main(argv):
     rest = []
     while args:
         a = args.pop(0)
-        if a in ("--pret", "--rom", "--table", "--elf", "--top"):
+        if a in ("--pret", "--rom", "--table", "--elf", "--top", "--tables"):
             opts[a] = args.pop(0)
-        elif a in ("--fail-on-incbin", "--fail-on-songs", "--fail-on-text", "--fail-on-fonts"):
+        elif a in ("--fail-on-incbin", "--fail-on-songs", "--fail-on-text", "--fail-on-fonts",
+                   "--fail-on-tables", "--fail-on-rom"):
             flags.add(a)
         else:
             rest.append(a)
-    if len(rest) != 1 or ("--pret" in opts) == ("--rom" in opts) or (flags and "--pret" not in opts):
+    pret_flags = flags - {"--fail-on-rom"}
+    if len(rest) != 1 or ("--pret" in opts) == ("--rom" in opts) or (pret_flags and "--pret" not in opts) \
+            or ("--fail-on-rom" in flags and "--rom" not in opts) \
+            or ("--fail-on-tables" in flags and not ("--elf" in opts or "--tables" in opts)):
         sys.stderr.write(__doc__)
         return 2
     chunks, elf = target_chunks(rest[0])
@@ -429,6 +509,13 @@ def main(argv):
                 if size:
                     print(f"leak-check: FAIL: {size} bytes of {category} in {rest[0]}")
                     failed = True
+        if "--fail-on-tables" in flags:
+            tables_dir = opts.get("--tables") or os.path.dirname(os.path.abspath(opts["--elf"]))
+            size = table_leaks(opts["--pret"], chunks, layout, tables_dir, load_residual())
+            print("  %-26s %12d bytes" % ("data tables", size))
+            if size:
+                print(f"leak-check: FAIL: {size} bytes of data tables in {rest[0]}")
+                failed = True
         if "--fail-on-songs" in flags:
             songs = song_leaks(opts["--pret"], chunks)
             print("  %-26s %12d bytes" % ("m4a sequences", songs))
@@ -463,8 +550,20 @@ def main(argv):
             if informative(block):
                 content.setdefault(block, path)
     totals, per_symbol = {}, {}
+    budget = load_residual()
+    budgeted, unbudgeted = Counter(), 0
     for address, data, _ in chunks:
         for start, end, _, rom_start in find_runs(data, refs, index):
+            run = data[start:end]
+            key = (hashlib.sha1(run).hexdigest(), len(run))
+            if key in budget:
+                budgeted[key] += 1
+            else:
+                unbudgeted += len(run)
+            if "--fail-on-rom" in flags:
+                symbol = elf.symbol_at(address + start)[0] if elf else None
+                print("  run %#x+%d (rom %#x, %s): sha1 %s%s" % (address + start, len(run), rom_start, symbol,
+                                                                key[0], ", budgeted" if key in budget else ""))
             # Split the run at the asset table's ranges.
             pos = start
             while pos < end:
@@ -493,6 +592,13 @@ def main(argv):
     print("  %-26s %12d bytes" % ("of them INCBIN'd files", incbin))
     for key, size in sorted(per_symbol.items(), key=lambda kv: -kv[1])[:top]:
         print("    %10d  %s" % (size, key))
+    if "--fail-on-rom" in flags:
+        for key, reason in sorted(budget.items()):
+            print("  budgeted %d x %d bytes (%s...): %s" % (budgeted[key], key[1], key[0][:12], reason))
+        print("  %-26s %12d bytes" % ("not budgeted", unbudgeted))
+        if unbudgeted:
+            print(f"leak-check: FAIL: {unbudgeted} bytes equal to the ROM are not budgeted")
+            return 1
     return 0
 
 

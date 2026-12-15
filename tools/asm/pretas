@@ -10,7 +10,8 @@
 # struct pointers 8 bytes, bytecode pointers slot-relative. The kind of
 # data/maps.s and data/map_events.s is mapjson's output. With
 # ESMERALDA_ROM_TABLE (a from-ROM build, docs/DISTRIBUTION.md D1) each .incbin
-# becomes empty space filled from the ROM at boot (tools/dist/romassets.py).
+# becomes empty space filled from the ROM at boot (tools/dist/romassets.py),
+# and the ranges platform/dist/rom_tables.tsv lists too (romtables.py, D4).
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 AS="${PRET_AS:-as}"
@@ -24,6 +25,8 @@ romassets() {
     cat
   fi
 }
+# D4: a data file with rows in platform/dist/rom_tables.tsv.
+romtables() { [[ -n ${ESMERALDA_ROM_TABLE:-} ]] && python3 -I "$here/../dist/romtables.py" has "$1"; }
 
 case $mode in
   data|text)
@@ -43,9 +46,17 @@ case $mode in
       | filter --pointer-size 8 --input "$kind" --source "$src" \
       | if [[ $mode == text ]]; then
           cat
+        elif romtables "$src"; then
+          romassets | python3 -I "$here/../dist/romtables.py" asm "$src" \
+            | "$AS" --noexecstack --defsym PLATFORM_NATIVE=1 -o "$out"
         else
           romassets | "$AS" --noexecstack --defsym PLATFORM_NATIVE=1 -o "$out"
         fi
+    if [[ $mode == data ]] && romtables "$src"; then
+      python3 -I "$here/../dist/romtables.py" obj "$src" "$out"
+    elif [[ $mode == data ]]; then
+      rm -f "$out.romtables"
+    fi
     ;;
   song)
     pret=$1 src=$2 out=$(realpath -m "$3") inc=$(realpath -m "$4")

@@ -10,9 +10,11 @@ not affiliated with ...".
 
 ## Why today's NRO cannot ship
 
-1. **Some content is still compiled in.** D1–D3 load the binary assets,
-   songs, English text and Latin fonts from the ROM. The remaining data
-   tables and script operands await the owner's D4 decision.
+1. ~~**Some content is still compiled in.**~~ Settled by D4 (2026-12-15):
+   D1–D4 load the binary assets, songs, English text, Latin fonts and every
+   data table equal to the ROM from the player's ROM. What stays compiled is
+   the decompiled C itself, including the structs that hold native pointers,
+   by the owner's decision (D4, option C).
 2. ~~**The icon is the official box art.**~~ Settled: the owner keeps the
    official box art as the icon in public releases too, as an exception to
    rule 1 (2026-12-14). It was first allowed for private
@@ -43,7 +45,7 @@ offsets and hashes are facts about the ROM, not its content.
 | **D1** | Binary assets from the ROM: every `INCBIN_*` in C and every `.incbin` in the data and sound assembly becomes a same-size array, filled at boot from the ROM. The offset table comes from a dev tool run with the ROM and is committed. | The behaviour gates are unchanged: route log, menus, `--narrow` against mGBA, saves, G2 at 60 fps. The leak checker shows no INCBIN content in the NRO. |
 | **D2** | Songs from the ROM (done 2026-12-14). | All 530 sequences verified, zero song bytes detected in the NRO. |
 | **D3** | English text and Latin fonts from the ROM under the runtime PT-BR catalog (done 2026-12-15). | All 17,561 text sites and five fonts with widths verified. No detected leaks. |
-| **D4** | What remains, such as species, move, item and trainer tables. The owner decides between ROM-loaded and "code-like" data shipped as dw3 ships its tables. | The owner's decision is recorded here. |
+| **D4** | What remains, such as species, move, item and trainer tables. The owner decides between ROM-loaded and "code-like" data shipped as dw3 ships its tables. Decided 2026-12-15: option C, hybrid (done 2026-12-15). | The owner's decision is recorded here. Zero bytes equal to the ROM in 64-byte runs, outside five budgeted literal-pool and libc strings. |
 | **D5** | Release. The icon stays the official box art (owner's exception). Then:<br>1. **Pre-public audit** of this repo's whole history, which then becomes public:<br>&nbsp;&nbsp;• no ROM, BIOS, save or asset bytes in any commit (leak checker over history);<br>&nbsp;&nbsp;• the evidence screenshots reviewed;<br>&nbsp;&nbsp;• personal data reviewed: commit author emails, home paths, Switch IP and nicknames in docs.<br>2. A tag-driven release workflow modelled on dw3's `switch-release.yml` (NRO + ELF zip + README).<br>3. The own-ROM / not-affiliated note. | A tagged release builds in CI from code alone and runs from a player's ROM. The audit is clean and the owner has flipped the repo to public. |
 
 ## Rules for every phase
@@ -460,3 +462,215 @@ All on `a4162c2d00`. The NRO is 18,841,631 bytes, SHA-1
 - `docs/evidence/d3/`: `l1`/`l2` show the port page in each language,
   `l4` shows `ã`, and `s11b` shows `Ç` and `Õ`. Every `s*` screenshot comes
   from the slice. Both run logs are included.
+
+## D4 — data tables from the ROM (2026-12-15)
+
+### The owner's decision: option C, hybrid
+
+On 2026-12-15 the owner chose option C:
+
+- **Loaded from the ROM:** every byte the NRO still held equal to the ROM.
+  After D3 that was 112,992 bytes: 112,643 in tables and script data
+  (learnsets, experience curves, egg moves, point coordinates, Japanese
+  glyph widths, script operands, instructions and movements), 272 in
+  text-named symbols (trainer class and group IDs, context-menu window
+  templates, hint types, flavor IDs and colors) and 77 at the edges of
+  assets. They load at boot as D1–D3 do: an offset table with hashes,
+  storage of the same size and name filled from the verified ROM, the
+  original bytes gone from the NRO.
+- **Kept as code:** the large decompiled C structs that hold native
+  pointers (species info, moves, items, trainers, and so on). Their native
+  layout differs from the ROM's, so they are not byte-equal to it.
+
+The reasoning: the NRO already ships the decompiled C knowingly, as dw3
+ships its code (see "Why today's NRO cannot ship"). These structs are
+compiled from the same decompilation, so they are code in the same sense.
+What D4 removes is the byte-equal copies of ROM content.
+
+### The table
+
+`tools/dist/romtables.py table OBJDIR ROM` reads the pret objects of a
+build (`OBJDIR`: `build/nx-game/cmake`, the C objects and `data/*.o`) and
+writes `platform/dist/rom_tables.tsv`. Each row holds the source, the
+symbol or data label, the byte offset in it, the size, the ROM offset and
+the SHA-1, and no ROM bytes. A row covers no relocation, so its bytes are
+the same at any load address. It never covers bytes that a D1–D3 entry
+fills. It finds three kinds of range:
+
+1. every relocation-free run of 64 or more bytes equal to the ROM
+   (`leak-check.py`'s anchors);
+2. every whole data symbol of 16 or more informative bytes found in the
+   ROM. This covers small tables whose order differs from the ROM's;
+3. every other copy, within the objects, of a row's bytes of 16 or more,
+   as the leak check's whole-range scan finds them.
+
+A Portuguese literal equal to an English string is left out. It is the
+port's own text, and D3's check budgets it. The generator checks each
+row's ROM bytes against its SHA-1. It keeps the rows that a loading build
+has zeroed, so a run on a D4 build adds only what is new and is
+idempotent. To regenerate from scratch, as after a pret bump, leave only
+the table's three header lines, build, then run the generator.
+
+The table has **4,067 ranges and 171,145 bytes in 155 sources**:
+
+| Source | Ranges | Bytes |
+|---|---:|---:|
+| C (`src/*.c`) | 2,144 | 131,901 |
+| data assembly (`data/*.s`: scripts, map events, battle scripts) | 1,923 | 39,244 |
+| of them, whole symbols | 2,077 | 122,416 |
+| of them, parts of a symbol (between script pointers or a struct's pointers) | 1,990 | 48,729 |
+
+The largest sources are `data/event_scripts.s` (1,446 ranges),
+`src/data.c` (504, trainer parties), `data/map_events.s` (407, warps and
+coordinates), `src/pokemon.c` (361: learnsets, experience, egg moves) and
+`src/battle_tower.c` (286, Frontier trainer Pokémon).
+
+### The build
+
+With `ESMERALDA_ASSETS_FROM_ROM` (the NRO's default), a C source that has
+rows is compiled to assembly (`tools/pretcc`), and data assembly takes the
+same path (`tools/asm/pretas`):
+
+- `romtables.py asm` appends one D1 registry entry per row
+  (`{dst, rom_offset, size}` in `romasset_sites`), naming the symbol plus
+  the offset. In C only the labels the compiler emitted get an entry, and
+  the aliases it defines with `.set` for an object it merged with an equal
+  one (`-fipa-icf`) count as emitted. The first NRO missed those: two
+  zeroed tables, `sPickupItemsLvl50` and `sTourneyTreeTrainerIds2`, had no
+  entry, and the inventory check below caught it.
+- After the assembler runs, `romtables.py obj` checks each row against
+  the object: one symbol of that name, the range inside a data section, no
+  relocation in it, no other ROM copy over it, a registry entry with
+  exactly that destination and ROM range, and the SHA-1. If any check
+  fails, the build fails, so a stale row cannot build. Then it writes zeros
+  over the bytes and renames each read-only section that holds a range to
+  `.data.romtable_*`, so the boot copy may write it. Nothing in the object
+  moves. Section anchors and relocations stay valid. The compiler saw the
+  real values, so any read it folded is still right.
+- It writes the original bytes to `OBJ.romtables` in the build tree for
+  the CI check. That tree already holds pret's assets, and these files are
+  never distributed.
+
+`rom_assets_fill` (D1) copies the ranges with everything else, before the
+first game code runs. A row copies the ROM bytes that the build checked
+against the same SHA-1, so the table's values are those of the compiled
+objects. `romtables.py --self-test` compiles a table, a struct with a
+pointer, a mutable array and an ICF alias with the host compiler. It
+loads them, reads them back, and refuses a stale row and a range over a
+pointer.
+
+### Leak checks
+
+- **`--fail-on-tables`** (no ROM, in CI): the references are the original
+  bytes of every range (`OBJ.romtables` under `--tables DIR`, by default
+  the ELF's directory). They are scanned in 64-byte runs and as whole
+  ranges of 16 or more informative bytes. With `--elf`, the build must have
+  applied every row, the NRO's registry must hold each one with an empty
+  destination, and no two ROM copies in the registry may overlap.
+- **`--fail-on-rom`** (with the ROM, locally): any 64-byte run of the NRO
+  equal to the ROM fails, except the byte strings
+  `platform/dist/rom_residual.tsv` lists by SHA-1 and size with their
+  reasons. Only this check can see a table that a pret bump adds, because
+  CI has no ROM. Run it, and the generator, at every pret bump.
+- `tests/dist/tables.py BUILD...` (with the ROM) checks every row's ROM
+  bytes against its SHA-1, and that every range each build zeroed held
+  the ROM's bytes.
+
+### The budget: five residual strings
+
+None is a pret object with a symbol to load into. Four are GCC's 16-byte
+literal pools (`.rodata.cst16`, merged across objects), and one is libc:
+
+| Bytes | Where | Why it equals the ROM |
+|---:|---|---|
+| 64 | `slot_machine.c` | the four local `s16 [8]` initializers of `SpriteCB_DigitalDisplay_RegBonus` (`letterXOffset`, `letterYOffset`, `letterDelay`) and `SpriteCB_DigitalDisplay_BigBonus` (`sp0`), which GCC loads as 16-byte constants. They are code, like an immediate. In the ROM they are adjacent `.rodata` |
+| 66 + 62 | `sprite.c` | the vector constants `1 << 0` to `1 << 31` of `AllocOamMatrix`'s vectorized bit loop. These powers of two equal `gBitTable`, which is loaded from the ROM. The 62-byte string matches at three shifts |
+| 32 | `walda_phrase.c` | GCC folded `sWaldaLettersTable` into two 16-byte constants for `TryGetWallpaperWithWaldaPhrase`'s vectorized lookup. The table itself is loaded from the ROM |
+| 48 | newlib `__month_lengths` | the days of the twelve months as `int`, equal to `rtc.c`'s `sNumDaysInMonths` |
+
+The whole-ROM count is therefore 192 bytes, all budgeted. The table check
+skips 48 + 32 + 66 + 3 × 62 bytes of whole-range matches, all budgeted. A
+change that moves any of them changes its SHA-1 and fails the check until
+it is reviewed again.
+
+### Measurements
+
+| Measurement | Before D4 (`fa5c37c`) | D4 |
+|---|---:|---:|
+| NRO file size | 18,841,631 | 18,907,167 |
+| Whole-ROM matches, 64+ bytes | 112,992 | 192, all budgeted |
+| Other tables and script data | 112,643 | 192 (the literal pools) |
+| D0 symbol names suggesting text | 272 | 0 |
+| Asset ranges and run edges | 77 | 0 |
+| `--fail-on-tables` on the NRO | 162,242 bytes (exit 1) | 0 bytes, 4,067 empty destinations verified |
+
+The NRO grows by 65,536 bytes: 4,067 registry entries of 16 bytes. The
+zeroed tables stay in `.data`, as D1's sound samples do. The compiled-in
+host executable (`build/dev/esmeralda`) fails `--fail-on-tables` with
+159,128 bytes (checked against `build/dev-rom`'s ranges), so CI fails if
+the tables are compiled in again. The from-ROM host build keeps one
+65-byte run (`gOamData_AffineOff_ObjNormal_8x8`) that the x86-64 link
+order makes. The host build is not distributed.
+
+### Boot
+
+The registry grows from 27,460 to 31,527 entries and the copy from
+9,519,361 to 9,690,506 bytes: the 4,067 ranges and 171,145 bytes of D4.
+In the Ryujinx route on a quiet host, the copy took 7.0 ms after 315.8 ms
+for the verified read (D3: 7.2 ms after 366.7 ms). The same run while the
+host gates loaded the machine took 8.7 ms after 614.5 ms. The read and
+SHA-1 of the ROM dominate the boot, and D4 does not change them.
+
+### Local checks
+
+The final NRO was built from `61c3f33`: 18,907,167 bytes, SHA-1
+`34909f8fe2ec18e9d24e9bff184dc7472597bd35`. Some checks ran on the NRO
+built one commit earlier (`cd6c905`) or on the `fa5c37c-dirty` build of
+the same code. Those builds differ from the final one in 50 bytes, the
+embedded revision. The from-ROM host executable was rebuilt with the
+final tools and came out byte-identical
+(`654faec81b386fa7e57b641533817e563525b841`).
+
+- `tools/perf-gates.sh` passed all six groups on each host build
+  (`build/dev-rom` from the ROM, `build/dev` compiled in), with 32 save
+  checks apiece.
+- `tests/translation/run.sh` passed on both host builds, including the
+  four PT-BR replays and the English coverage traces.
+- `tests/dist/catalog.py build/dev build/dev-rom` resolved 5,750
+  EN → PT-BR → EN rows in each build, with identical bytes. The from-ROM
+  build loads 31,527 assets. `tests/dist/fonts.py` matched the five fonts
+  and widths, and `tests/dist/songs.py` verified 530 songs.
+  `tests/dist/tables.py build/nx-game/cmake build/dev-rom` checked 4,067
+  rows against the ROM and every zeroed range in both builds.
+- `tests/route/run-nx.sh` passed on the final NRO in Ryujinx at frame
+  191,029. The run log matched all 390 lines, and all 12 screenshots
+  matched the host's byte for byte. The `fa5c37c-dirty` build passed too.
+- `tools/check-saves.sh --nro` (on `cd6c905`) passed 23 checks with zero
+  failures. The native and mGBA game clocks were 55 s apart.
+- `tools/evidence/g7.sh build/dev-rom` passed every battle-margin check
+  and left `docs/evidence/g7/` unchanged.
+- The leak check with all five `--fail-on-*` flags and `--fail-on-rom`
+  passed on the final NRO, as shown in the measurements above.
+- G2 (`tools/nx-g2-ab.sh --rounds 2`, base = the `fa5c37c` NRO, d4 = the
+  final one): d4 passed 2 of 2 at 59.727 fps, p99 16.747 and 16.748 ms,
+  with the host's trace. Base passed 1 of 2. Its first run fell to
+  57.05 fps with 14 Ryujinx pauses while a host build loaded the machine
+  (10.8 s at 95% or more busy). Median work per frame was 0.655 ms for d4
+  and 0.640 ms for base, and the clean round-2 runs were 0.638 and 0.640 ms.
+  The boot copies in those four runs took 5.5 and 6.7 ms (d4) and 6.4 and
+  7.0 ms (base). `docs/evidence/d4/g2-ab-runs.txt`.
+
+### What is left before D5
+
+- CI has no ROM, so it cannot see a table that a pret bump or a new patch
+  adds. `--fail-on-tables` checks only the ranges in the table. At each
+  bump, regenerate the table from scratch and run `--fail-on-rom` locally.
+- The five budgeted strings stay in the NRO. Removing the three
+  `slot_machine.c` and `walda_phrase.c` pools would take a pret patch
+  (`static const` arrays) or literal-pool support in `romtables.py`. The
+  powers of two and newlib's table are not pret content.
+- The ROM comparison is still a lower bound for structs with native
+  pointers. Their layout differs from the ROM's by design (option C).
+- D5: the audit of the whole history (`leak-check.py` over every commit,
+  the evidence screenshots, personal data), the public repository and the
+  tag-driven release.
