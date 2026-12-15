@@ -169,22 +169,34 @@ foreach(src IN LISTS PRET_DATA_SOURCES)
   list(APPEND PRET_DATA_OBJECTS "${obj}")
 endforeach()
 
-# The songs .include MPlayDef.s, which needs the filter too.
-set(MPLAYDEF_DIR "${DATA_DIR}/mplaydef")
-add_custom_command(OUTPUT "${MPLAYDEF_DIR}/MPlayDef.s"
-  COMMAND ${CMAKE_COMMAND} -E make_directory "${MPLAYDEF_DIR}"
-  COMMAND ${PRET_TOOL_ENV} "${PRETAS}" plain "${PRET_DIR}/sound/MPlayDef.s" "${MPLAYDEF_DIR}/MPlayDef.s"
-  DEPENDS "${PRET_DIR}/sound/MPlayDef.s" ${ASM_FILTER_FILES})
 file(GLOB PRET_SONG_MIDIS RELATIVE "${PRET_DIR}" "${PRET_DIR}/sound/songs/midi/*.mid")
-foreach(mid IN LISTS PRET_SONG_MIDIS)
-  string(REGEX REPLACE "\\.mid$" ".s" src "${mid}")
-  get_filename_component(name "${mid}" NAME_WE)
-  set(obj "${DATA_DIR}/songs/${name}.o")
+if(ESMERALDA_ASSETS_FROM_ROM)
+  set(obj "${DATA_DIR}/rom_songs.o")
+  set(song_inputs ${PRET_SONG_MIDIS})
+  list(TRANSFORM song_inputs PREPEND "${PRET_DIR}/")
   add_custom_command(OUTPUT "${obj}"
-    COMMAND ${PRET_TOOL_ENV} "${PRETAS}" song "${PRET_DIR}" "${src}" "${obj}" "${MPLAYDEF_DIR}"
-    DEPENDS "${PRET_DIR}/${mid}" "${MPLAYDEF_DIR}/MPlayDef.s" ${ASM_FILTER_FILES})
+    COMMAND ${PRET_TOOL_ENV} python3 -I "${CMAKE_SOURCE_DIR}/tools/dist/romsongs.py" build "${PRET_DIR}" "${obj}"
+    DEPENDS "${CMAKE_SOURCE_DIR}/tools/dist/romsongs.py" "${CMAKE_SOURCE_DIR}/platform/dist/rom_songs.tsv"
+            "${PRET_DIR}/sound/MPlayDef.s" "${PRET_DIR}/sound/songs/midi/midi.cfg" ${song_inputs} ${ASM_FILTER_FILES}
+    COMMENT "Checking m4a sequences and assembling empty song storage")
   list(APPEND PRET_DATA_OBJECTS "${obj}")
-endforeach()
+else()
+  # The songs .include MPlayDef.s, which needs the filter too.
+  set(MPLAYDEF_DIR "${DATA_DIR}/mplaydef")
+  add_custom_command(OUTPUT "${MPLAYDEF_DIR}/MPlayDef.s"
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${MPLAYDEF_DIR}"
+    COMMAND ${PRET_TOOL_ENV} "${PRETAS}" plain "${PRET_DIR}/sound/MPlayDef.s" "${MPLAYDEF_DIR}/MPlayDef.s"
+    DEPENDS "${PRET_DIR}/sound/MPlayDef.s" ${ASM_FILTER_FILES})
+  foreach(mid IN LISTS PRET_SONG_MIDIS)
+    string(REGEX REPLACE "\\.mid$" ".s" src "${mid}")
+    get_filename_component(name "${mid}" NAME_WE)
+    set(obj "${DATA_DIR}/songs/${name}.o")
+    add_custom_command(OUTPUT "${obj}"
+      COMMAND ${PRET_TOOL_ENV} "${PRETAS}" song "${PRET_DIR}" "${src}" "${obj}" "${MPLAYDEF_DIR}"
+      DEPENDS "${PRET_DIR}/${mid}" "${MPLAYDEF_DIR}/MPlayDef.s" ${ASM_FILTER_FILES})
+    list(APPEND PRET_DATA_OBJECTS "${obj}")
+  endforeach()
+endif()
 
 # ---------------------------------------------------------------------------
 # Platform layer and the executable

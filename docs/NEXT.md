@@ -16,13 +16,14 @@ used by one agent at a time.
 
 | Track | Order |
 |---|---|
-| **A. Distribution** (critical path) | 1. D0+D1, the binary assets from the ROM (done 2026-12-14; the five Latin fonts with ã/õ are still compiled in, `platform/dist/own_assets.txt`). 2. D2, the songs. 3. D3, the English text from the ROM beneath the existing runtime LANGUAGE overlay. 4. D4, the owner's decision on the remaining tables. 5. D5, the release: an original icon, a public repo, the tag workflow, and the first public preview. |
+| **A. Distribution** (critical path) | 1. D0+D1, the binary assets from the ROM (done 2026-12-14; the five Latin fonts with ã/õ are still compiled in, `platform/dist/own_assets.txt`). 2. D2, the songs from the ROM (done 2026-12-14, 530 sequences, 587,068 matching bytes removed, 1,126,181 matching bytes remain). 3. D3, the English text from the ROM beneath the existing runtime LANGUAGE overlay. 4. D4, the owner's decision on the remaining tables. 5. D5, the release: an original icon, a public repo, the tag workflow, and the first public preview. |
 | **B. Features** | 1. Widescreen battles (done 2026-12-14; untested: double, Frontier and Safari battles, move animations with their own background, the level-up banner past column 240). 2. Controls: ZL/ZR speed 1–8× with the overlay and sound off above 2×; X map and Y bag; remapping with reset; the page-2 hint on OPTION page 1; a QUIT GAME entry in the START menu (below). 3. QoL W1, with L/R bag pockets. 4. Music at normal speed whatever the game speed (after controls, so fast-forward has sound). 5. QoL W2. 6. QoL W3. 7. The map zoom-out, last. |
 | **C. Translation** | Waves 1 to 3 of `docs/TRANSLATION.md` are done (2026-12-14, branch `w11-ptbr-waves`): 43,300 words, 25% of the text, and patches 0111 to 0118 for natural Portuguese behind `PortLanguageIsPtBr()`. Patches 0150–0153 add the runtime LANGUAGE setting and the catalog overlay. A native speaker's review comes next, then the art with English words (type chips, `Lv`/`HP`), then wave 4 (127,000 words, after the release or when the owner asks). The catalog survives D3's change of how it is applied. |
 | **Owner** | Test on the OLED: profiles, the forwarder, and the `boot.log` `profile:` lines read over FTP. Before D5: the icon idea, and whether to make this repo public or create a release repo. At D4: the tables decision. |
 
 Why this order:
-- **Before the release:** D3 still has to source English text from the ROM.
+- **Before the release:** D3 still has to source English text and the five
+  Latin fonts from the ROM, then apply the Portuguese overlay and glyphs.
   Controls come before QoL because QoL W1 adds options to the same OPTION page and the bag shortcut
   shares the bag code.
 - **Music after controls:** the sound-off-above-2× rule makes fast-forward

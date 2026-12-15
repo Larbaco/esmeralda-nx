@@ -417,7 +417,7 @@ static int load_rom_assets(const struct timespec *gate_started)
     free(rom_image);
     rom_image = NULL;
     if (count < 0) {
-        (void)fprintf(stderr, "esmeralda: an asset lies outside the ROM\n");
+        (void)fprintf(stderr, "esmeralda: invalid ROM asset range or song relocation\n");
         return -1;
     }
     (void)fprintf(stderr, "esmeralda: ROM checked in %.1f ms; %d assets (%zu bytes) copied from it in %.1f ms\n",

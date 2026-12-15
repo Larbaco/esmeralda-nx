@@ -1,4 +1,4 @@
-# Binary assets from the player's ROM (docs/DISTRIBUTION.md, D1).
+# Binary assets from the player's ROM (docs/DISTRIBUTION.md, D1 and D2).
 #
 # ESMERALDA_ASSETS_FROM_ROM=ON builds every INCBIN/INCGFX object and every
 # .incbin in pret's data as empty storage of the same name and size, which
@@ -8,6 +8,7 @@
 # ESMERALDA_ROM_TABLE names the table of ROM offsets
 # (platform/dist/rom_assets.tsv, written by tools/dist/gen-rom-table.py).
 #
+# CMakeLists.txt also replaces the songs with romsongs.py's empty objects.
 # The NRO, the build that is distributed, is from-ROM by default; the host
 # dev build keeps the assets compiled in.
 #
