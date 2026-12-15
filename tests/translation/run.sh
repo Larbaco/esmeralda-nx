@@ -21,6 +21,7 @@ echo "== the fit profiles are the game's: pret's English passes them (the slice'
 py "$T/fit.py" --pret "$PRET" --english --slice
 echo "== the catalog fits its windows, and the slice is complete"
 py "$T/fit.py" --pret "$PRET" --slice
+py "$ROOT/tests/translation/frontier_lists.py" "$PRET"
 echo "== coverage"
 py "$T/coverage.py"
 if [[ -n "${ESMERALDA_ROM:-}" || -n "${2:-}" ]]; then
