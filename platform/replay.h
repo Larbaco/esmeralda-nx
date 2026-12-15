@@ -9,7 +9,7 @@
  * so a run is the same on every host and every run.
  *
  * KEYS is a key or keys joined by '+': A, B, START, SELECT, UP, DOWN, LEFT,
- * RIGHT, L, R. A tap holds the keys one frame and releases them one frame.
+ * RIGHT, L, R, X, Y, ZL, ZR. A tap holds the keys one frame and releases them one frame.
  *
  *   wait N                      N frames without keys
  *   press KEYS [N]              N taps (default 1)

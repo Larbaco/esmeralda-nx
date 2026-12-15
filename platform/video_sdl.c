@@ -2,7 +2,7 @@
  * video_sdl.c: video.h with SDL2.
  *
  * Keys: arrows, Z = A, X = B, Enter = Start, Backspace = Select, A = L,
- * S = R.
+ * S = R, C/V = X/Y, Q/O = ZL/ZR.
  */
 #include <SDL.h>
 #include <stdio.h>
@@ -10,6 +10,7 @@
 #include "gba_timing.h"
 #include "input.h"
 #include "video.h"
+#include "speed_overlay.h"
 
 #define HEIGHT 160
 #define SCALE 3
@@ -69,7 +70,8 @@ static uint16_t keyboard_keys(void)
         {SDL_SCANCODE_Z, INPUT_A},          {SDL_SCANCODE_X, INPUT_B},         {SDL_SCANCODE_BACKSPACE, INPUT_SELECT},
         {SDL_SCANCODE_RETURN, INPUT_START}, {SDL_SCANCODE_RIGHT, INPUT_RIGHT}, {SDL_SCANCODE_LEFT, INPUT_LEFT},
         {SDL_SCANCODE_UP, INPUT_UP},        {SDL_SCANCODE_DOWN, INPUT_DOWN},   {SDL_SCANCODE_S, INPUT_R},
-        {SDL_SCANCODE_A, INPUT_L},
+        {SDL_SCANCODE_A, INPUT_L},          {SDL_SCANCODE_C, INPUT_X},         {SDL_SCANCODE_V, INPUT_Y},
+        {SDL_SCANCODE_Q, INPUT_ZL},         {SDL_SCANCODE_O, INPUT_ZR},
     };
     const Uint8 *state = SDL_GetKeyboardState(NULL);
     uint16_t keys = 0;
@@ -112,6 +114,7 @@ bool video_present(const uint16_t *pixels, unsigned width, uint16_t *held)
         (void)SDL_UpdateTexture(video.texture, NULL, pixels, video.width * (int)sizeof pixels[0]);
     (void)SDL_RenderClear(video.renderer);
     (void)SDL_RenderCopy(video.renderer, video.texture, NULL, NULL);
+    draw_speed(video.renderer, input_speed(), 1);
     SDL_RenderPresent(video.renderer);
     *held = keyboard_keys();
     return true;
@@ -137,7 +140,7 @@ void video_line_drawn(unsigned line, const uint16_t *row, unsigned width)
 void video_pace(void)
 {
     const uint64_t frequency = SDL_GetPerformanceFrequency();
-    const uint64_t period = frequency * GBA_CYCLES_PER_FRAME / GBA_CPU_HZ;
+    const uint64_t period = frequency * GBA_CYCLES_PER_FRAME / GBA_CPU_HZ / (unsigned)input_speed();
     uint64_t now = SDL_GetPerformanceCounter();
 
     video.next_frame += period;

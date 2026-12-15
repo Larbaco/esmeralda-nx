@@ -8,6 +8,7 @@
 #include <strings.h>
 
 #include "frame.h"
+#include "input.h"
 #include "host_file.h"
 #include "settings.h"
 #include "video.h"
@@ -47,9 +48,30 @@ static const char *const kLanguageNames[PORT_LANGUAGE_COUNT] = {"en", "pt-BR"};
 #define HAS_FILTER false
 #endif
 
+static const char *const kStepNames[] = {"1", "2", "3", "4", "5", "6", "7", "8"};
+/* A cyclic view starting at each key gives each binding its own default. */
+#define ACTION_NAMES "a", "b", "select", "start", "right", "left", "up", "down", "r", "l", "x", "y", "zl", "zr"
+static const char *const kActions[] = {ACTION_NAMES, ACTION_NAMES};
+#define BIND(key, name) [PORT_BIND_##key] = {"bind_" name, kActions + (PORT_BIND_##key - PORT_BIND_A), PORT_BUTTON_COUNT, true, NULL}
+
 static const struct setting kSettings[PORT_SETTING_COUNT] = {
     [PORT_SETTING_SCREEN] = {"screen", kScreenNames, PORT_SCREEN_COUNT, true, apply_screen},
     [PORT_SETTING_FILTER] = {"filter", kFilterNames, PORT_FILTER_COUNT, HAS_FILTER, apply_filter},
+    [PORT_SETTING_SPEED_STEP] = {"speed_step", kStepNames, 8, true, NULL},
+    BIND(A, "a"),
+    BIND(B, "b"),
+    BIND(SELECT, "select"),
+    BIND(START, "start"),
+    BIND(RIGHT, "right"),
+    BIND(LEFT, "left"),
+    BIND(UP, "up"),
+    BIND(DOWN, "down"),
+    BIND(R, "r"),
+    BIND(L, "l"),
+    BIND(X, "x"),
+    BIND(Y, "y"),
+    BIND(ZL, "zl"),
+    BIND(ZR, "zr"),
     [PORT_SETTING_LANGUAGE] = {"language", kLanguageNames, PORT_LANGUAGE_COUNT, true, NULL},
 };
 
@@ -213,6 +235,18 @@ int settings_load(const char *path)
                 settings.stored[s] = v;
         }
     }
+    /* Reject incomplete swaps: a bad file must never strand the player
+     * without a key needed to open OPTION and reset the controls. */
+    bool seen[PORT_BUTTON_COUNT] = {false};
+    for (int i = 0; i < PORT_BUTTON_COUNT; i++) {
+        int action = (i + settings.stored[PORT_BIND_A + i]) % PORT_BUTTON_COUNT;
+        if (seen[action]) {
+            memset(settings.stored + PORT_BIND_A, 0, PORT_BUTTON_COUNT * sizeof(int));
+            PlatformControlEvent("invalid bindings, using defaults");
+            break;
+        }
+        seen[action] = true;
+    }
     memcpy(settings.value, settings.stored, sizeof settings.value);
     (void)fprintf(stderr, "settings: %s:", path);
     for (int s = 0; s < PORT_SETTING_COUNT; s++)
@@ -311,7 +345,10 @@ void PlatformSettingSet(int setting, int value)
     settings.stored[setting] = value;
     settings.dirty = true;
     if (settings.value[setting] != value) {
+        char event[80];
         settings.value[setting] = value;
+        snprintf(event, sizeof event, "%s=%s", kSettings[setting].key, kSettings[setting].names[value]);
+        PlatformControlEvent(event);
         if (kSettings[setting].apply != NULL)
             kSettings[setting].apply(value);
     }
@@ -325,4 +362,26 @@ int PlatformSettingValueCount(int setting)
 int PlatformSettingAvailable(int setting)
 {
     return valid(setting) && kSettings[setting].available;
+}
+
+int PlatformButtonAction(int button)
+{
+    return (button + PlatformSettingGet(PORT_BIND_A + button)) % PORT_BUTTON_COUNT;
+}
+
+void PlatformSwapButtons(int first, int second)
+{
+    int a = PlatformButtonAction(first), b = PlatformButtonAction(second);
+    PlatformSettingSet(PORT_BIND_A + first, (b - first + PORT_BUTTON_COUNT) % PORT_BUTTON_COUNT);
+    PlatformSettingSet(PORT_BIND_A + second, (a - second + PORT_BUTTON_COUNT) % PORT_BUTTON_COUNT);
+    input_suppress_held();
+    PlatformControlEvent("buttons swapped");
+}
+
+void PlatformResetButtons(void)
+{
+    for (int i = 0; i < PORT_BUTTON_COUNT; i++)
+        PlatformSettingSet(PORT_BIND_A + i, 0);
+    input_suppress_held();
+    PlatformControlEvent("buttons reset");
 }

@@ -117,6 +117,9 @@ static void mix_sound(void)
     };
     sound_mix(&frame.mix, &registers, has_fifo ? frame.fifo_a : NULL, has_fifo ? frame.fifo_b : NULL, frame.psg,
               frame.mixed, grid.samples);
+    /* Keep the mixer and game clock running at every speed. */
+    if (input_speed() > 2)
+        memset(frame.mixed, 0, grid.samples * 2 * sizeof(frame.mixed[0]));
     if (audio_queue(frame.mixed, grid.samples) != 0)
         (void)fprintf(stderr, "frame: audio_queue failed\n");
     if (frame.recording && audio_dump_append(frame.mixed, grid.samples) != 0)

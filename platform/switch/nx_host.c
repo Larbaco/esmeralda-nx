@@ -27,6 +27,7 @@
 #include <string.h>
 
 #include <SDL.h>
+#include "../speed_overlay.h"
 #include <switch.h>
 
 #define DRAW_MIN_NS 16600000ull /* under FF, draw at most once per refresh */
@@ -63,6 +64,7 @@ static struct {
     bool quit;    /* under lock */
     bool pending; /* under lock: a picture handed over and not yet taken */
     bool busy;    /* under lock: the render thread is drawing a picture */
+    int speed;          /* under lock: speed when this picture was handed over */
     int buffer, w, h;   /* under lock: the picture handed over */
     int win_w, win_h;   /* under lock: the window size to set, 0 when set */
     uint64_t render_ns; /* under lock: the last picture's upload + render + present */
@@ -72,6 +74,7 @@ static struct {
 
 static AppletOperationMode s_mode;
 static NxFilter s_filter = NX_FILTER_SHARP;
+static int s_game_speed; /* zero for the standalone skeleton */
 static int s_ff_mult = 3;
 static bool s_uncapped;
 /* The end of each pacing wait spins this long instead of sleeping: in
@@ -173,7 +176,7 @@ void nx_host_convert_row(int buffer, int y, const uint16_t *gba555, int w) {
 }
 
 /* Draws s_rgba[buffer], w x h. On the render thread. */
-static void draw_frame(int buffer, int w, int h) {
+static void draw_frame(int buffer, int w, int h, int speed) {
     int ow, oh, dw, dh;
     float scale;
     SDL_Rect dst;
@@ -227,6 +230,7 @@ static void draw_frame(int buffer, int w, int h) {
     } else {
         SDL_RenderCopy(s_ren, s_tex, NULL, &dst);
     }
+    draw_speed(s_ren, speed, oh >= 1080 ? 5 : 3);
     SDL_RenderPresent(s_ren);
 }
 
@@ -259,6 +263,7 @@ static void render_main(void *arg) {
             mutexLock(&s_render.lock);
             continue;
         }
+        const int speed = s_render.speed;
         const int buffer = s_render.buffer, w = s_render.w, h = s_render.h;
         const uint64_t start = s_render.start_ns;
         s_render.pending = false;
@@ -268,7 +273,7 @@ static void render_main(void *arg) {
         }
         mutexUnlock(&s_render.lock);
         const uint64_t t = now_ns();
-        draw_frame(buffer, w, h);
+        draw_frame(buffer, w, h, speed);
         const uint64_t end = now_ns();
         mutexLock(&s_render.lock);
         s_render.busy = false;
@@ -337,6 +342,7 @@ static uint64_t hand_over(int buffer, int w, int h, uint64_t *shown_ns) {
     }
     render_ns = s_render.render_ns;
     *shown_ns = s_render.shown_ns;
+    s_render.speed = s_game_speed;
     s_render.buffer = buffer;
     s_render.w = w;
     s_render.h = h;
@@ -380,6 +386,10 @@ static uint16_t gba_keys(u64 b, HidAnalogStickState st) {
     if ((b & HidNpadButton_Down) || st.y < -STICK_DEADZONE) k |= NX_KEY_DOWN;
     if (b & HidNpadButton_R) k |= NX_KEY_R;
     if (b & HidNpadButton_L) k |= NX_KEY_L;
+    if (b & HidNpadButton_X) k |= NX_KEY_X;
+    if (b & HidNpadButton_Y) k |= NX_KEY_Y;
+    if (b & HidNpadButton_ZL) k |= NX_KEY_ZL;
+    if (b & HidNpadButton_ZR) k |= NX_KEY_ZR;
     return k;
 }
 
@@ -398,8 +408,8 @@ static void pump(void) {
     follow_operation_mode();
     padUpdate(&s_pad);
     b = padGetButtons(&s_pad);
-    ff = (b & HidNpadButton_ZR) != 0;
-    if (ff != s_input.fast_forward) {
+    ff = s_game_speed ? s_game_speed > 1 : (b & HidNpadButton_ZR) != 0;
+    if (!s_game_speed && ff != s_input.fast_forward) {
         if (ff && s_ff_mult == 0) {
             nx_host_log("ff: on (uncapped) at frame %llu", (unsigned long long)s_frame);
         } else if (ff) {
@@ -438,8 +448,19 @@ static uint64_t paced_ns(int mult) {
     return mult == 0 ? 0 : (uint64_t)(NX_HOST_FRAME_NS / mult);
 }
 
+void nx_host_set_speed(int speed) {
+    s_game_speed = speed;
+    s_input.fast_forward = speed > 1;
+}
+
+static int multiplier(void) {
+    if (s_game_speed)
+        return s_uncapped ? 0 : s_game_speed;
+    return s_input.fast_forward ? s_ff_mult : (s_uncapped ? 0 : 1);
+}
+
 bool nx_host_picture_wanted(void) {
-    int mult = s_input.fast_forward ? s_ff_mult : (s_uncapped ? 0 : 1);
+    int mult = multiplier();
 
     /* nx_host_present's draw test with the time it is called now; the
      * next present comes later, so a wanted picture is always drawn. */
@@ -496,7 +517,7 @@ void nx_host_present_picture(int buffer, int w, int h) {
 static void present(int buffer, const uint16_t *gba555, int w, int h) {
     const bool picture = buffer >= 0 || gba555 != NULL;
     bool ff = s_input.fast_forward;
-    int mult = ff ? s_ff_mult : (s_uncapped ? 0 : 1);
+    int mult = multiplier();
     bool drawn = false;
     uint64_t t, work_end, boundary, render_ns = 0, shown_ns = 0;
     NxAudioStats a;
