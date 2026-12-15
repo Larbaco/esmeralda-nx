@@ -1,7 +1,10 @@
 # D5 pre-public audit (2026-12-15)
 
 Read-only audit of this repository before it becomes public
-(`docs/DISTRIBUTION.md`, D5). Nothing was deleted, rewritten or force-pushed.
+(`docs/DISTRIBUTION.md`, D5). Nothing was deleted, rewritten or force-pushed
+by the audit itself. The owner then chose the rewrite; see "The rewrite as
+run" at the end. The rewrite also replaced the values in this file, so a few
+passages below read as placeholders.
 The fixes below are the owner's decisions. Personal values are masked here
 (`<owner-email>`, `<switch-ip>`, `<user-id>`), so this file does not
 add another copy of them.
@@ -92,12 +95,12 @@ in a rewrite.
 
 **M3. Paths and agent traces from the owner's machines.** 20 blobs (17
 in `HEAD`) contain `~/…`. 42 (10 in `HEAD`) contain
-`/tmp` or `<games-dir>`, and some contain
-`<scratch><session id>/scratchpad/…`. They appear in the g2, g6,
+a scratch disk's `tmp` folder or the games disk, and some contain an
+agent's scratchpad path with its session ID. They appear in the g2, g6,
 nx-game and nx-skeleton evidence logs, `docs/DW3_LESSONS.md`,
 `docs/GOAL.md`, `docs/NX_SKELETON.md`, `docs/walkthrough/*.md` and four
 scripts (`tests/route/run-nx.sh`, `tools/nx-esmeralda.sh`, `tools/nx-g2.sh`,
-`tools/nx-game-evidence.sh` and `tools/ryu-run.sh` use `/tmp` as a
+`tools/nx-game-evidence.sh` and `tools/ryu-run.sh` use the scratch disk as a
 default). The username matches the public GitHub login, so it reveals
 little that is new, but it exposes the disk layout and the agent session IDs.
 Fix: a new commit with `$HOME/…` in the docs, and in the scripts a default
@@ -227,9 +230,9 @@ cat > ../replacements.txt <<EOF
 $OLD_EMAIL==>$NEW_EMAIL
 $SWITCH_IP==><switch-ip>
 $USER_ID==><user-id>
-~/==>~/
-/tmp==>/tmp
-regex:<scratch>[A-Za-z0-9._/-]*==><scratch>
+<home-path>/==>~/
+<scratch-disk>/tmp==>/tmp
+regex:<agent-scratchpad-regex>==><scratch>
 EOF
 git filter-repo --mailmap ../mailmap --replace-text ../replacements.txt
 
@@ -289,3 +292,47 @@ The repository has no LICENSE file, and D5 adds none.
   Nintendo's, Game Freak's and Creatures' material, including the icon." The
   alternative is to add no license. The code then stays all rights reserved,
   which suits a project that only wants to be read and built.
+
+## The rewrite as run (2026-12-15)
+
+The owner chose to rewrite, before the repository became public. The steps:
+
+1. Backup: `git bundle create … --all` of the working clone (184 commits,
+   every local branch), verified with `git bundle verify`, plus mirror
+   clones of the working clone and of GitHub. All are outside the
+   repository, on the owner's machine.
+2. Content fixes as normal commits first, merged into `p1-build`: the scoped
+   MIT `LICENSE`, the portable Ryujinx defaults in the five scripts (M3) and
+   the shorter `FONTES.md` (L4). `tools/perf-gates.sh` passed.
+3. `git filter-repo` in a bare repository that held only `main` and
+   `p1-build` (187 commits), with:
+   - `--email-callback`: the one Gmail address becomes
+     `6701593+Larbaco@users.noreply.github.com` (the name stays);
+   - `--replace-text` and `--replace-message`, by regex, so the rules file
+     held no personal value: any `@gmail.com` address to the noreply address
+     (the patches' `From:` headers), the Switch user ID to `<user-id>`, the
+     Switch's LAN address to `<switch-ip>`, agent scratchpad paths to
+     `<scratch>`, the home folder to `~`, the scratch disk's `tmp` to `/tmp`
+     and the games disk to `<games-dir>`;
+   - `--path-glob '*__pycache__/*' --invert-paths`: three Python bytecode
+     caches committed by mistake in P1 and deleted later held the home path,
+     and `--replace-text` skips binary files;
+   - `--prune-empty never`: no commit was dropped (187 in, 187 out).
+4. Checks on the result: no object and no commit message holds the Gmail
+   address, the user ID, the LAN address, a home, scratch-disk or games-disk
+   path, or a scratchpad path; `tools/dist/history-scan.py` found 0 shape, 0
+   ROM-run and 0 pret findings over 1,184 blobs; in a fresh clone the tip
+   builds and `tools/perf-gates.sh` passes. (The first run there failed
+   `saves` and `settings` on the 5-second no-frame watchdog. The build's
+   `.text`, `.rodata` and `.data` were byte-identical to those of the
+   pre-rewrite tip, whose fresh clone passed, and the rerun passed.) The only changed lines in the tip
+   are the patches' `From:` headers (`git apply` ignores them) and the
+   replaced values in the docs and evidence logs.
+5. Only `main` and `p1-build` were force-pushed. The local-only branches and
+   worktrees keep the old history on the owner's machine.
+
+**Old SHAs.** Every commit SHA changed. Commits cited in the docs and in
+evidence logs from before the rewrite (for example `1050211`, `fa5c37c`, the
+`rev` lines and the NROs' `NX_GIT_REV`) are old SHAs. `commit-map.txt`, next
+to this file, maps each old SHA (left) to its new one (right).
+
