@@ -601,7 +601,7 @@ passed every check, its evidence unchanged. Under Ryujinx the NRO played
 
 ## QoL W2: reusable TMs, trade evolutions, forget HMs (2026-12-15)
 
-Three more rows of the QOL page, after W1's ten and W3's rows 9-16, OFF by default, kept in
+Three more rows of the QOL page, after W1's ten and before W3's rows 9-16, OFF by default, kept in
 `settings.txt` and never in the save. Patches 0240-0243;
 `src/port_qol_moves.c` holds what they share.
 
@@ -656,21 +656,24 @@ no replay reaches them. Evidence: `docs/evidence/qol-w2/`
 (`tools/evidence/qol-w2.sh`, with `--nx` the NRO's boot.log lines in
 `nx-boot-qol.txt`).
 
-Gates (branch `qol-w2`, 2026-12-15, NRO rev f51e4c9fdb): `tools/perf-gates.sh`
-passed all nine groups on both host builds (compiled in and from the ROM;
-menus 65 screenshots equal, saves 32 passed and 0 failed, settings 60,
-qol-ui 41, qol 63, qol-w2 32 checks, both `ESMERALDA_PPU_CHECK` runs 0
+Gates (branch `qol-w2` merged with music at every speed and QoL W3 items
+9-16, 2026-12-15, NRO rev d125ce5ec9): `tools/perf-gates.sh` passed all ten
+groups on both host builds (compiled in and from the ROM; menus 65
+screenshots equal, saves 32 passed and 0 failed, settings 62, qol-ui 41,
+qol 63, qol-w2 32, qol-w3b 81 checks, both `ESMERALDA_PPU_CHECK` runs 0
 frames); `tests/translation/run.sh` passed on both; `tests/dist/` catalog
 (5,750 rows), fonts (5), songs (530) and tables (4,067 ranges, the NRO's and
 the from-ROM build's) passed; `tools/dist/leak-check.py` found 0 bytes with
 all five `--fail-on` flags and `--elf`; `tests/route/run-nx.sh` matched all
 390 log lines and 12 screenshots in Ryujinx; `tools/check-saves.sh --nro`,
-23 passed, 0 failed (a first run timed out in Ryujinx while the machine ran
-other agents' gates; the rerun passed); `tools/evidence/g7.sh` passed every
-check, its evidence unchanged. Under Ryujinx the NRO played
-`tests/qol-w2/tm.replay` (REUSABLE TMs and FORGET HMs on) and
-`evo.replay` (NO-TRADE EVOS on) to the host's run logs (60 and 37 lines),
-pictures and `qol:` lines (`docs/evidence/qol-w2/nx-boot-qol.txt`).
+23 passed, 0 failed (before the merge a first run timed out in Ryujinx while
+the machine ran other agents' gates; its rerun and the merged run passed);
+`tools/evidence/g7.sh` passed every check, its evidence unchanged. Under
+Ryujinx the NRO played `tests/qol-w2/tm.replay` (REUSABLE TMs and FORGET
+HMs on) and `evo.replay` (NO-TRADE EVOS on) to the host's run logs (60 and
+37 lines), pictures and `qol:` lines (`docs/evidence/qol-w2/nx-boot-qol.txt`).
+The W2 rows sit after W1's and before W3's rows 9-16 and EVENT TICKETS, so
+each wave's page replay keeps its path.
 
 ## Still open
 
