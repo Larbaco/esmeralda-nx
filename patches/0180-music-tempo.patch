@@ -1,0 +1,158 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 09:43:34 -0300
+Subject: [PATCH] native: the sound engine runs on the port's sound clock
+
+At speed N (ZL/ZR) the game runs N frames for each one shown. The V-Count
+and V-Blank handlers run m4aSoundVSync and m4aSoundMain in one of those N
+frames (PlatformSoundEngineRuns), so songs, cries and sound effects keep
+the GBA's tempo and pitch, and the fanfare counters count the engine's
+frames so a fanfare is heard whole. The other frames step only the music
+players' fades (m4aSoundFadesOnly), so a warp that waits for its music to
+fade takes the game's frames. At 1x every frame runs the engine.
+---
+ include/platform/port_sound.h | 19 +++++++++++++++++++
+ src/m4a.c                     | 22 ++++++++++++++++++++++
+ src/main.c                    | 13 +++++++++++++
+ src/sound.c                   | 10 ++++++++++
+ 4 files changed, 64 insertions(+)
+ create mode 100644 include/platform/port_sound.h
+
+diff --git a/include/platform/port_sound.h b/include/platform/port_sound.h
+new file mode 100644
+index 000000000..fedc7587c
+--- /dev/null
++++ b/include/platform/port_sound.h
+@@ -0,0 +1,19 @@
++#ifndef GUARD_PLATFORM_PORT_SOUND_H
++#define GUARD_PLATFORM_PORT_SOUND_H
++
++// esmeralda-nx: the sound keeps the GBA's tempo at every game speed
++// (docs/NEXT.md, "Music at every speed"). At speed N the game runs N frames
++// for each one the player sees, and the sound engine (m4aSoundVSync and
++// m4aSoundMain) runs in one of those N, so the songs and their waits follow
++// real time. At 1x it runs every frame, as on the GBA.
++
++// Non-zero when this frame's V-Count and V-Blank handlers run the sound engine.
++// The same answer for the whole frame, game code after V-Blank included.
++int PlatformSoundEngineRuns(void);
++
++// src/m4a.c: what a frame without the sound engine still does. The music
++// players' fades step, so a wait on a fade (a warp's music) takes the
++// game's frames, as at 1x.
++void m4aSoundFadesOnly(void);
++
++#endif // GUARD_PLATFORM_PORT_SOUND_H
+diff --git a/src/m4a.c b/src/m4a.c
+index 9a212e7ef..6c9d25183 100644
+--- a/src/m4a.c
++++ b/src/m4a.c
+@@ -1,5 +1,8 @@
+ #include "global.h"
+ #include "gba/m4a_internal.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/port_sound.h"
++#endif
+ 
+ extern const u8 gCgb3Vol[];
+ 
+@@ -775,6 +778,25 @@ void FadeOutBody(struct MusicPlayerInfo *mplayInfo)
+     }
+ }
+ 
++#ifdef PLATFORM_NATIVE
++// A frame without the sound engine (include/platform/port_sound.h): each
++// open player's fade steps as MPlayMain would step it; the notes wait.
++void m4aSoundFadesOnly(void)
++{
++    struct SoundInfo *soundInfo = SOUND_INFO_PTR;
++    struct MusicPlayerInfo *mplayInfo;
++
++    if (soundInfo == NULL || soundInfo->ident != ID_NUMBER || soundInfo->MPlayMainHead == NULL)
++        return;
++    for (mplayInfo = soundInfo->musicPlayerHead; mplayInfo != NULL;
++         mplayInfo = mplayInfo->MPlayMainNext != NULL ? mplayInfo->musicPlayerNext : NULL)
++    {
++        if (mplayInfo->ident == ID_NUMBER && !(mplayInfo->status & MUSICPLAYER_STATUS_PAUSE))
++            FadeOutBody(mplayInfo);
++    }
++}
++#endif
++
+ void TrkVolPitSet(struct MusicPlayerInfo *mplayInfo, struct MusicPlayerTrack *track)
+ {
+     if (track->flags & MPT_FLG_VOLSET)
+diff --git a/src/main.c b/src/main.c
+index e88f885cc..06610b194 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -24,6 +24,9 @@
+ #include "main.h"
+ #include "trainer_hill.h"
+ #include "constants/rgb.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/port_sound.h"
++#endif
+ 
+ static void VBlankIntr(void);
+ static void HBlankIntr(void);
+@@ -364,7 +367,14 @@ static void VBlankIntr(void)
+ 
+     gPcmDmaCounter = gSoundInfo.pcmDmaCounter;
+ 
++#ifdef PLATFORM_NATIVE
++    if (PlatformSoundEngineRuns())
++        m4aSoundMain();
++    else
++        m4aSoundFadesOnly();
++#else
+     m4aSoundMain();
++#endif
+     TryReceiveLinkBattleData();
+ 
+     if (!gMain.inBattle || !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_RECORDED)))
+@@ -395,6 +405,9 @@ static void VCountIntr(void)
+     if (gMain.vcountCallback)
+         gMain.vcountCallback();
+ 
++#ifdef PLATFORM_NATIVE
++    if (PlatformSoundEngineRuns())
++#endif
+     m4aSoundVSync();
+     INTR_CHECK |= INTR_FLAG_VCOUNT;
+     gMain.intrCheck |= INTR_FLAG_VCOUNT;
+diff --git a/src/sound.c b/src/sound.c
+index 171678cdd..b41f70a4c 100644
+--- a/src/sound.c
++++ b/src/sound.c
+@@ -7,6 +7,9 @@
+ #include "pokemon.h"
+ #include "constants/songs.h"
+ #include "task.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/port_sound.h"
++#endif
+ 
+ struct Fanfare
+ {
+@@ -190,6 +193,10 @@ bool8 WaitFanfare(bool8 stop)
+ {
+     if (sFanfareCounter)
+     {
++#ifdef PLATFORM_NATIVE
++        // The fanfare's length in the engine's frames (port_sound.h).
++        if (PlatformSoundEngineRuns())
++#endif
+         sFanfareCounter--;
+         return FALSE;
+     }
+@@ -240,6 +247,9 @@ static void Task_Fanfare(u8 taskId)
+ {
+     if (sFanfareCounter)
+     {
++#ifdef PLATFORM_NATIVE
++        if (PlatformSoundEngineRuns())
++#endif
+         sFanfareCounter--;
+     }
+     else
