@@ -77,4 +77,11 @@ const uint64_t *frame_stage_ns(void);
 
 uint32_t frame_count(void);
 
+/* The game's question (include/platform/port_sound.h, patch 0180): non-zero
+ * when this frame runs the sound engine, every frame at 1x and the first of
+ * each N at speed N. Its V-Count and V-Blank handlers then run m4a and the
+ * frame mixes its sound; the other frames make no sound, so the sound keeps
+ * the GBA's tempo in real time. */
+int PlatformSoundEngineRuns(void);
+
 #endif /* FRAME_H */

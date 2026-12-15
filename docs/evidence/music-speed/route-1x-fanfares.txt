@@ -1,0 +1,62 @@
+fanfare 1 (160 engine frames long) starts: game frame 16148, engine frame 16148
+fanfare ends: game frame 16308, engine frame 16308
+fanfare 0 (80 engine frames long) starts: game frame 24215, engine frame 24215
+fanfare ends: game frame 24295, engine frame 24295
+fanfare 0 (80 engine frames long) starts: game frame 24319, engine frame 24319
+fanfare ends: game frame 24399, engine frame 24399
+fanfare 4 (160 engine frames long) starts: game frame 29554, engine frame 29554
+fanfare ends: game frame 29715, engine frame 29715
+fanfare 0 (80 engine frames long) starts: game frame 33611, engine frame 33611
+fanfare ends: game frame 33691, engine frame 33691
+fanfare 0 (80 engine frames long) starts: game frame 42769, engine frame 42769
+fanfare ends: game frame 42849, engine frame 42849
+fanfare 4 (160 engine frames long) starts: game frame 45727, engine frame 45727
+fanfare ends: game frame 45888, engine frame 45888
+fanfare 1 (160 engine frames long) starts: game frame 53359, engine frame 53359
+fanfare ends: game frame 53519, engine frame 53519
+fanfare 1 (160 engine frames long) starts: game frame 54387, engine frame 54387
+fanfare ends: game frame 54547, engine frame 54547
+fanfare 1 (160 engine frames long) starts: game frame 56232, engine frame 56232
+fanfare ends: game frame 56392, engine frame 56392
+fanfare 0 (80 engine frames long) starts: game frame 59153, engine frame 59153
+fanfare ends: game frame 59233, engine frame 59233
+fanfare 0 (80 engine frames long) starts: game frame 68704, engine frame 68704
+fanfare ends: game frame 68784, engine frame 68784
+fanfare 0 (80 engine frames long) starts: game frame 68807, engine frame 68807
+fanfare ends: game frame 68887, engine frame 68887
+fanfare 4 (160 engine frames long) starts: game frame 75338, engine frame 75338
+fanfare ends: game frame 75499, engine frame 75499
+fanfare 4 (160 engine frames long) starts: game frame 85973, engine frame 85973
+fanfare ends: game frame 86134, engine frame 86134
+fanfare 0 (80 engine frames long) starts: game frame 90226, engine frame 90226
+fanfare ends: game frame 90306, engine frame 90306
+fanfare 0 (80 engine frames long) starts: game frame 97789, engine frame 97789
+fanfare ends: game frame 97869, engine frame 97869
+fanfare 1 (160 engine frames long) starts: game frame 107588, engine frame 107588
+fanfare ends: game frame 107748, engine frame 107748
+fanfare 4 (160 engine frames long) starts: game frame 111098, engine frame 111098
+fanfare ends: game frame 111259, engine frame 111259
+fanfare 0 (80 engine frames long) starts: game frame 117630, engine frame 117630
+fanfare ends: game frame 117710, engine frame 117710
+fanfare 0 (80 engine frames long) starts: game frame 128901, engine frame 128901
+fanfare ends: game frame 128981, engine frame 128981
+fanfare 4 (160 engine frames long) starts: game frame 139215, engine frame 139215
+fanfare ends: game frame 139376, engine frame 139376
+fanfare 0 (80 engine frames long) starts: game frame 146268, engine frame 146268
+fanfare ends: game frame 146348, engine frame 146348
+fanfare 4 (160 engine frames long) starts: game frame 152401, engine frame 152401
+fanfare ends: game frame 152562, engine frame 152562
+fanfare 0 (80 engine frames long) starts: game frame 165359, engine frame 165359
+fanfare ends: game frame 165439, engine frame 165439
+fanfare 0 (80 engine frames long) starts: game frame 167700, engine frame 167700
+fanfare ends: game frame 167780, engine frame 167780
+fanfare 4 (160 engine frames long) starts: game frame 169630, engine frame 169630
+fanfare ends: game frame 169791, engine frame 169791
+fanfare 0 (80 engine frames long) starts: game frame 177911, engine frame 177911
+fanfare ends: game frame 177991, engine frame 177991
+fanfare 0 (80 engine frames long) starts: game frame 188344, engine frame 188344
+fanfare ends: game frame 188424, engine frame 188424
+fanfare 5 (340 engine frames long) starts: game frame 189391, engine frame 189391
+fanfare ends: game frame 189731, engine frame 189731
+fanfare 3 (220 engine frames long) starts: game frame 190048, engine frame 190048
+fanfare ends: game frame 190268, engine frame 190268
