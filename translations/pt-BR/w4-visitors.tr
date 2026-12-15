@@ -1,0 +1,434 @@
+@ SecretBase_Text_Trainer0Intro
+< Have you made a SECRET BASE already?\p
+< I went here, there, everywhere before\n
+< choosing this place.\p
+< Since you're already here, how would\n
+< you like to battle?
+> Já fez sua BASE SECRETA?\p
+> Procurei por tudo quanto é canto até\n
+> escolher este lugar.\p
+> Já que está aqui, que tal uma batalha?
+
+@ SecretBase_Text_Trainer0AcceptBattle
+< Okay!\n
+< Here we come!
+> Beleza! Lá vamos nós!
+
+@ SecretBase_Text_Trainer0DeclineBattle
+< Hunh?\n
+< Oh, you can't now…
+> Hã? Ah, agora não dá…
+
+@ SecretBase_Text_Trainer0Defeated
+< Waaargh! You're too strong!\n
+< About me losing… Please keep it secret!
+> Aaah! Você é forte demais! Mas essa\n
+> derrota… Fica entre nós, viu?
+
+@ SecretBase_Text_Trainer0PostBattle
+< What do you think of my SECRET BASE?\n
+< Come visit me again tomorrow.
+> O que achou da minha BASE SECRETA?\n
+> Volte amanhã pra me visitar.
+
+@ SecretBase_Text_Trainer0PreChampion
+< Have you made a SECRET BASE already?\p
+< I went here, there, everywhere before\n
+< choosing this place.\p
+< Feel free to hang out!
+> Já fez sua BASE SECRETA?\p
+> Procurei por tudo quanto é canto até\n
+> escolher este lugar.\p
+> Fique à vontade!
+
+@ SecretBase_Text_Trainer5Intro
+< There're a lot of places where\n
+< you can make a SECRET BASE.\p
+< But I like this spot best.\n
+< Don't you think it's nice?\p
+< Oh, would you like to have a battle?
+> Tem um monte de lugares pra fazer uma\n
+> BASE SECRETA.\p
+> Mas é daqui que eu mais gosto. Uma\n
+> graça, não acha?\p
+> Ah, topa uma batalha?
+
+@ SecretBase_Text_Trainer5AcceptBattle
+< Okay, here goes!
+> Tá bom, lá vai!
+
+@ SecretBase_Text_Trainer5DeclineBattle
+< Oh…\n
+< You can't now, okay.
+> Ah… Agora não dá, tudo bem.
+
+@ SecretBase_Text_Trainer5Defeated
+< Hmmm… It's our loss…\n
+< But don't tell anyone!\l
+< It's a confidential secret!
+> Hum… A gente perdeu… Mas não conte pra\n
+> ninguém! É segredo absoluto!
+
+@ SecretBase_Text_Trainer5PostBattle
+< If you're in this area again,\n
+< I hope you'll visit me.
+> Se passar por aqui de novo, apareça pra\n
+> uma visita.
+
+@ SecretBase_Text_Trainer5PreChampion
+< There're a lot of places where you can\n
+< make a SECRET BASE.\p
+< But I like this spot best.\n
+< Don't you think it's nice?
+> Tem um monte de lugares pra fazer uma\n
+> BASE SECRETA.\p
+> Mas é daqui que eu mais gosto. Uma\n
+> graça, não acha?
+
+@ SecretBase_Text_Trainer1Intro
+< This is a popular spot.\n
+< It's always taken.\p
+< Oh! Were you thinking about\n
+< taking this spot, too?\p
+< I'll tell you what, you can have this\n
+< spot if you can beat me.
+> Este lugar é disputado. Tá sempre\n
+> ocupado.\p
+> Ah! Você também tava de olho nele?\p
+> Vamos fazer assim, se você me vencer, o\n
+> lugar é seu.
+
+@ SecretBase_Text_Trainer1AcceptBattle
+< Okay!\n
+< I'm going to defend my SECRET BASE!
+> Certo! Vou defender minha BASE\n
+> SECRETA!
+
+@ SecretBase_Text_Trainer1DeclineBattle
+< Hunh? Is that right?\n
+< You're not interested in this spot?
+> Ué, é mesmo? Você não quer este lugar?
+
+@ SecretBase_Text_Trainer1Defeated
+< I can't keep going!\n
+< I surrender!
+> Não dá mais! Eu me rendo!
+
+@ SecretBase_Text_Trainer1PostBattle
+< Okay, when I move one day,\n
+< this place will be yours!
+> Certo, no dia em que eu me mudar, este\n
+> lugar vai ser seu!
+
+@ SecretBase_Text_Trainer1PreChampion
+< This is a popular spot.\n
+< It's always taken.\p
+< I waited a long time for it to open.\n
+< I finally got to use it!
+> Este lugar é disputado. Tá sempre\n
+> ocupado.\p
+> Esperei um tempão até ficar livre.\n
+> Finalmente consegui!
+
+@ SecretBase_Text_Trainer6Intro
+< Welcome to my POKéMON LAB.\p
+< I carry out research on battling in\n
+< secrecy.\p
+< Would you like to see how strong I am?
+> Este é o meu LABORATÓRIO POKéMON.\p
+> Pesquiso batalhas em segredo.\p
+> Quer ver como sou forte?
+
+@ SecretBase_Text_Trainer6AcceptBattle
+< I'm going to go all out!
+> Vou dar tudo de mim!
+
+@ SecretBase_Text_Trainer6DeclineBattle
+< Oh.\n
+< Some other time, then!
+> Ah. Então fica pra outra hora!
+
+@ SecretBase_Text_Trainer6Defeated
+< Hmm… I've still got lots to learn.\n
+< I have to study some more.
+> Hum… Ainda tenho muito a aprender.\n
+> Preciso estudar mais.
+
+@ SecretBase_Text_Trainer6PostBattle
+< Thanks for battling with me.\n
+< Please come back again tomorrow.
+> Valeu pela batalha. Volte amanhã, por\n
+> favor.
+
+@ SecretBase_Text_Trainer6PreChampion
+< Welcome to my POKéMON LAB.\p
+< I carry out research on battling in\n
+< secrecy.
+> Este é o meu LABORATÓRIO POKéMON.\p
+> Pesquiso batalhas em segredo.
+
+@ SecretBase_Text_Trainer2Intro
+< A big mansion is nice, but I like this\n
+< sort of place more.\p
+< I like it because all kinds of people\n
+< come visit me.\p
+< So, how would you like a battle?
+> Uma mansão é bem legal, mas prefiro um\n
+> lugar assim.\p
+> Gosto daqui porque vem todo tipo de\n
+> gente me visitar.\p
+> E aí, que tal uma batalha?
+
+@ SecretBase_Text_Trainer2AcceptBattle
+< That's the way!
+> É assim que se faz!
+
+@ SecretBase_Text_Trainer2DeclineBattle
+< When you're ready, give me a shout!
+> Quando quiser, é só me chamar!
+
+@ SecretBase_Text_Trainer2Defeated
+< Aww! Done in!\n
+< But it's still fun to battle!
+> Ah, perdi! Mas batalhar é sempre\n
+> divertido!
+
+@ SecretBase_Text_Trainer2PostBattle
+< Well, anyway, I should go buy some\n
+< decorations and furniture.\p
+< I want my SECRET BASE to be a place\n
+< other people can enjoy.
+> Bom, acho que vou comprar uns enfeites\n
+> e uns móveis.\p
+> Quero que todo mundo se divirta na\n
+> minha BASE SECRETA.
+
+@ SecretBase_Text_Trainer2PreChampion
+< A big mansion is nice, but I like this\n
+< sort of place more.\p
+< I like it because all kinds of people\n
+< come visit me.
+> Uma mansão é bem legal, mas prefiro um\n
+> lugar assim.\p
+> Gosto daqui porque vem todo tipo de\n
+> gente me visitar.
+
+@ SecretBase_Text_Trainer7Intro
+< I simply adore shopping for decorations\n
+< and furniture.\p
+< I also love raising POKéMON just\n
+< as much.\p
+< If you would be so kind, will you battle\n
+< with my POKéMON?
+> Eu simplesmente adoro comprar enfeites\n
+> e móveis.\p
+> E adoro criar POKéMON na mesma medida.\p
+> Você faria a gentileza de batalhar com\n
+> meus POKéMON?
+
+@ SecretBase_Text_Trainer7AcceptBattle
+< Thank you.\n
+< Shall we begin?
+> Agradeço. Vamos começar?
+
+@ SecretBase_Text_Trainer7DeclineBattle
+< Oh.\n
+< How disappointing…
+> Ah. Que pena…
+
+@ SecretBase_Text_Trainer7Defeated
+< I concede…
+> Admito a derrota…
+
+@ SecretBase_Text_Trainer7PostBattle
+< That was all in good fun!\n
+< I should go enjoy shopping now.
+> Foi muito divertido! Agora vou me\n
+> divertir nas compras.
+
+@ SecretBase_Text_Trainer7PreChampion
+< I simply adore shopping for decorations\n
+< and furniture.\p
+< I also love raising POKéMON just\n
+< as much.
+> Eu simplesmente adoro comprar enfeites\n
+> e móveis.\p
+> E adoro criar POKéMON na mesma medida.
+
+@ SecretBase_Text_Trainer3Intro
+< Some people make their SECRET BASES in\n
+< hard-to-find places.\l
+< Do they want to just lie low?\p
+< But since you found me, how about we\n
+< have a battle?
+> Tem gente que monta a BASE SECRETA num\n
+> lugar difícil de achar. Será que é pra se\l
+> esconder?\p
+> Bom, já que me achou, que tal uma\n
+> batalha?
+
+@ SecretBase_Text_Trainer3AcceptBattle
+< I'm not going down easily!
+> Não vou cair tão fácil!
+
+@ SecretBase_Text_Trainer3DeclineBattle
+< Oh… Are you maybe tired from searching\n
+< for this place?
+> Ah… Será que procurar este lugar deu\n
+> muito trabalho?
+
+@ SecretBase_Text_Trainer3Defeated
+< I went down…
+> Caí…
+
+@ SecretBase_Text_Trainer3PostBattle
+< Where's your SECRET BASE?\n
+< I should go visit you there.
+> Onde fica a sua BASE SECRETA? Vou\n
+> fazer uma visita.
+
+@ SecretBase_Text_Trainer3PreChampion
+< Some people make their SECRET BASES in\n
+< hard-to-find places.\l
+< Do they want to just lie low?
+> Tem gente que monta a BASE SECRETA num\n
+> lugar difícil de achar. Será que é pra se\l
+> esconder?
+
+@ SecretBase_Text_Trainer8Intro
+< People have told me that you can get\n
+< decorations in several ways.\p
+< We should have a race to see who can\n
+< get nicer decorations and furniture!\p
+< In the meantime, want to battle?
+> Me disseram que há vários jeitos de\n
+> conseguir enfeites.\p
+> Vamos ver quem consegue os enfeites e\n
+> móveis mais bonitos primeiro!\p
+> Enquanto isso, quer batalhar?
+
+@ SecretBase_Text_Trainer8AcceptBattle
+< This is my SECRET BASE.\n
+< I can't lose!
+> Esta é a minha BASE SECRETA. Não posso\n
+> perder!
+
+@ SecretBase_Text_Trainer8DeclineBattle
+< I'll battle with you anytime.
+> Quando quiser batalhar, é só dizer.
+
+@ SecretBase_Text_Trainer8Defeated
+< Huh?\n
+< Did I just lose?
+> Hã? Eu acabei de perder?
+
+@ SecretBase_Text_Trainer8PostBattle
+< I won't lose at collecting decorations.\n
+< Come visit again!
+> Na coleção de enfeites eu não perco.\n
+> Volte sempre!
+
+@ SecretBase_Text_Trainer8PreChampion
+< People have told me that you can get\n
+< decorations in several ways.\p
+< We should have a race to see who can\n
+< get nicer decorations and furniture!
+> Me disseram que há vários jeitos de\n
+> conseguir enfeites.\p
+> Vamos ver quem consegue os enfeites e\n
+> móveis mais bonitos primeiro!
+
+@ SecretBase_Text_Trainer4Intro
+< I found a spot I liked, and I did it up\n
+< with my favorite decorations.\p
+< I raise my favorite POKéMON and grow\n
+< stronger with it.\p
+< That's what I do.\n
+< Want to battle with me?
+> Achei um cantinho que me agradou e\n
+> coloquei meus enfeites preferidos.\p
+> Crio meu POKéMON favorito e fico mais\n
+> forte junto com ele.\p
+> Essa é a minha vida. Quer batalhar\n
+> comigo?
+
+@ SecretBase_Text_Trainer4AcceptBattle
+< Show me what you're made of!
+> Mostre do que você é capaz!
+
+@ SecretBase_Text_Trainer4DeclineBattle
+< I guess there are times when you're not\n
+< into it.
+> É, às vezes a gente não tá a fim.
+
+@ SecretBase_Text_Trainer4Defeated
+< I know exactly what you're made of now.
+> Agora sei bem do que você é capaz.
+
+@ SecretBase_Text_Trainer4PostBattle
+< We can both become stronger.\n
+< Let's keep at it!
+> Podemos ficar mais fortes juntos.\n
+> Vamos continuar assim!
+
+@ SecretBase_Text_Trainer4PreChampion
+< I found a spot I liked, and I did it up\n
+< with my favorite decorations.\p
+< I raise my favorite POKéMON and grow\n
+< stronger with it.\p
+< Every day is a great day.
+> Achei um cantinho que me agradou e\n
+> coloquei meus enfeites preferidos.\p
+> Crio meu POKéMON favorito e fico mais\n
+> forte junto com ele.\p
+> Todo dia é um dia e tanto.
+
+@ SecretBase_Text_Trainer9Intro
+< You can learn a lot about the taste\n
+< and sense of people by the kinds of\l
+< decorations they have, and how they\l
+< display them.\p
+< What do you think of my taste?\n
+< Are you speechless?\p
+< Want to see my taste in battling?
+> Os enfeites que a pessoa escolhe e o\n
+> jeito de arrumar tudo dizem muito sobre\l
+> o gosto e o estilo dela.\p
+> E o meu gosto, o que achou? Ficou sem\n
+> palavras?\p
+> Quer ver meu estilo de batalha?
+
+@ SecretBase_Text_Trainer9AcceptBattle
+< There's no holding back!
+> Nada de pegar leve!
+
+@ SecretBase_Text_Trainer9DeclineBattle
+< I'll be happy to demonstrate my style\n
+< anytime.
+> Mostro meu estilo com prazer a qualquer\n
+> hora.
+
+@ SecretBase_Text_Trainer9Defeated
+< You're supremely talented!\n
+< Your power seems to be limitless…
+> Que talento extraordinário! Parece que\n
+> seu poder não tem limites…
+
+@ SecretBase_Text_Trainer9PostBattle
+< What did you think of my style?\n
+< I'll keep on polishing it!
+> O que achou do meu estilo? Vou\n
+> continuar aperfeiçoando!
+
+@ SecretBase_Text_Trainer9PreChampion
+< You can learn a lot about the taste\n
+< and sense of people by the kinds of\l
+< decorations they have, and how they\l
+< display them.\p
+< What do you think of my taste?\n
+< Are you speechless?
+> Os enfeites que a pessoa escolhe e o\n
+> jeito de arrumar tudo dizem muito sobre\l
+> o gosto e o estilo dela.\p
+> E o meu gosto, o que achou? Ficou sem\n
+> palavras?
