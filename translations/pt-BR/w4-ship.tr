@@ -1,0 +1,370 @@
+@ AbandonedShip_CaptainsOffice_Text_NoSuccessFindingScanner
+< I'm investigating this ship on behalf\n
+< of CAPT. STERN.\p
+< He also asked me to find a SCANNER,\n
+< but I haven't had any success…
+> Estou investigando este navio a pedido\n
+> do CAP. STERN.\p
+> Ele também me pediu que procurasse um\n
+> SCANNER, mas ainda não tive sorte…
+
+@ AbandonedShip_CaptainsOffice_Text_OhCanYouDeliverScanner
+< Oh! That's a SCANNER!\p
+< Listen, can I get you to deliver that\n
+< to CAPT. STERN?\p
+< I want to investigate this ship a\n
+< little more.
+> Ah! É um SCANNER!\p
+> Escute, será que você pode entregar\n
+> isso ao CAP. STERN?\p
+> Quero investigar o navio mais um pouco.
+
+@ AbandonedShip_CaptainsOffice_Text_ThisIsSSCactus
+< This ship is called S.S. CACTUS.\n
+< It seems to be from an earlier era.
+> Este navio se chama S.S. CACTUS. Parece\n
+> ser de outra época.
+
+@ AbandonedShip_Corridors_1F_Text_CharlieIntro
+< What's so funny about having my inner\n
+< tube aboard the ship?
+> Qual é a graça de eu trazer minha boia\n
+> pro navio?
+
+@ AbandonedShip_Corridors_1F_Text_CharlieDefeat
+< Whoa, you overwhelmed me!
+> Nossa, você me arrasou!
+
+@ AbandonedShip_Corridors_1F_Text_CharliePostBattle
+< It's not easy throwing POKé BALLS\n
+< while hanging on to an inner tube!
+> Não é fácil lançar POKé BOLAS e segurar\n
+> a boia ao mesmo tempo!
+
+@ AbandonedShip_Corridors_1F_Text_IsntItFunHere
+< Isn't it fun here?\n
+< I get excited just being here!
+> Aqui não é divertido? Só de estar aqui,\n
+> já fico numa animação!
+
+@ AbandonedShip_Corridors_B1F_Text_DuncanIntro
+< When we go out to sea, we SAILORS\n
+< always bring our POKéMON.\l
+< How about a quick battle?
+> Nós, MARINHEIROS, sempre levamos\n
+> nossos POKéMON quando saímos ao mar.\l
+> Que tal uma batalha rápida?
+
+@ AbandonedShip_Corridors_B1F_Text_DuncanDefeat
+< Whoops, I'm sunk!
+> Opa, fui a pique!
+
+@ AbandonedShip_Corridors_B1F_Text_DuncanPostBattle
+< The ship's bottom has sunk into the\n
+< depths.\p
+< If a POKéMON knew how to go underwater,\n
+< we might make some progress…
+> O casco do navio está lá no fundo do\n
+> mar.\p
+> Se algum POKéMON soubesse mergulhar,\n
+> talvez a gente pudesse ir mais longe…
+
+@ AbandonedShip_Corridors_B1F_Text_YayItsAShip
+< Yay!\n
+< It's a ship!
+> Oba! Um navio!
+
+@ AbandonedShip_Corridors_B1F_Text_DoorIsLocked
+< The door is locked.\p
+< “STORAGE” is painted on the door.
+> A porta está trancada.\p
+> Na porta está escrito “DEPÓSITO”.
+
+@ AbandonedShip_Corridors_B1F_Text_InsertedStorageKey
+< {PLAYER} inserted and turned the\n
+< STORAGE KEY.\p
+< The inserted KEY stuck fast,\n
+< but the door opened.
+> {PLAYER} encaixou e girou a CHAVE\n
+> CARGA.\p
+> A CHAVE ficou presa na fechadura, mas a\n
+> porta se abriu.
+
+@ AbandonedShip_Text_TheDoorIsOpen
+< The door is open.
+> A porta está aberta.
+
+@ AbandonedShip_HiddenFloorCorridors_Text_Rm1DoorIsLocked
+< The door is locked.\p
+< “RM. 1” is painted on the door.
+> A porta está trancada.\p
+> Na porta está escrito “SALA 1”.
+
+@ AbandonedShip_HiddenFloorCorridors_Text_Rm2DoorIsLocked
+< The door is locked.\p
+< “RM. 2” is painted on the door.
+> A porta está trancada.\p
+> Na porta está escrito “SALA 2”.
+
+@ AbandonedShip_HiddenFloorCorridors_Text_Rm4DoorIsLocked
+< The door is locked.\p
+< “RM. 4” is painted on the door.
+> A porta está trancada.\p
+> Na porta está escrito “SALA 4”.
+
+@ AbandonedShip_HiddenFloorCorridors_Text_Rm6DoorIsLocked
+< The door is locked.\p
+< “RM. 6” is painted on the door.
+> A porta está trancada.\p
+> Na porta está escrito “SALA 6”.
+
+@ AbandonedShip_HiddenFloorCorridors_Text_InsertedKey
+< {PLAYER} inserted and turned the\n
+< KEY.\p
+< The inserted KEY stuck fast,\n
+< but the door opened.
+> {PLAYER} encaixou e girou a CHAVE.\p
+> A CHAVE ficou presa na fechadura, mas a\n
+> porta se abriu.
+
+@ AbandonedShip_HiddenFloorRooms_Text_BrightShinyTrash
+< It's bright and shiny!\n
+< But it's just trash…
+> Como brilha! Mas é só lixo…
+
+@ AbandonedShip_Rooms2_1F_Text_DanIntro
+< DAN: While searching for treasures,\n
+< we discovered a TRAINER!
+> DAN: Estávamos procurando tesouros e\n
+> achamos um TREINADOR!
+
+@ AbandonedShip_Rooms2_1F_Text_DanDefeat
+< DAN: We couldn't win even though\n
+< we worked together…
+> DAN: Nem juntando forças conseguimos\n
+> vencer…
+
+@ AbandonedShip_Rooms2_1F_Text_DanPostBattle
+< DAN: We can't find any treasures…\n
+< I wonder if someone got them already?
+> DAN: Não achamos nenhum tesouro… Será\n
+> que alguém já levou tudo?
+
+@ AbandonedShip_Rooms2_1F_Text_DanNotEnoughMons
+< DAN: You don't even have two POKéMON.\n
+< You can't expect to beat us like that.
+> DAN: Você nem tem dois POKéMON. Não dá\n
+> pra vencer a gente assim.
+
+@ AbandonedShip_Rooms2_1F_Text_KiraIntro
+< KIRA: Oh?\n
+< We were searching for treasures.\l
+< But we discovered a TRAINER instead!
+> KIRA: Opa! A gente estava procurando\n
+> tesouros e acabou encontrando um\l
+> TREINADOR!
+
+@ AbandonedShip_Rooms2_1F_Text_KiraDefeat
+< KIRA: Ooh, so strong!
+> KIRA: Uau, que força!
+
+@ AbandonedShip_Rooms2_1F_Text_KiraPostBattle
+< KIRA: Where could the treasures be?\p
+< I've already decided what I'm buying\n
+< when we find the treasures!
+> KIRA: Onde será que estão os tesouros?\p
+> Já decidi o que vou comprar quando a\n
+> gente achar os tesouros!
+
+@ AbandonedShip_Rooms2_1F_Text_KiraNotEnoughMons
+< KIRA: Oh, you don't have two POKéMON?\n
+< We'll have to battle some other time!
+> KIRA: Ah, você não tem dois POKéMON? A\n
+> batalha vai ter que ficar pra outra\l
+> hora!
+
+@ AbandonedShip_Rooms2_1F_Text_KiraRegister
+< KIRA: Oh, you make me so angry!\n
+< I'm going to register you for that!
+> KIRA: Ah, que raiva de você! Só por isso\n
+> vou te registrar!
+
+@ AbandonedShip_Rooms2_1F_Text_DanRematchIntro
+< DAN: We've been searching for\n
+< treasures all this time.\p
+< Our POKéMON have grown stronger, too.\n
+< Let us show you, okay?
+> DAN: Passamos esse tempo todo\n
+> procurando tesouros.\p
+> Nossos POKéMON também ficaram mais\n
+> fortes. Vamos te mostrar, pode ser?
+
+@ AbandonedShip_Rooms2_1F_Text_DanRematchDefeat
+< DAN: You're strong, as usual!
+> DAN: Você está forte como sempre!
+
+@ AbandonedShip_Rooms2_1F_Text_DanPostRematch
+< DAN: We can't find any treasures,\n
+< we lose at POKéMON…\p
+< I want to go home… But if I say that,\n
+< she gets all angry with me…
+> DAN: A gente não acha tesouro nenhum,\n
+> perde nas batalhas POKéMON…\p
+> Quero ir pra casa… Mas, se eu falar isso,\n
+> ela fica uma fera comigo…
+
+@ AbandonedShip_Rooms2_1F_Text_DanRematchNotEnoughMons
+< DAN: You don't even have two POKéMON.\n
+< You can't expect to beat us like that.
+> DAN: Você nem tem dois POKéMON. Não dá\n
+> pra vencer a gente assim.
+
+@ AbandonedShip_Rooms2_1F_Text_KiraRematchIntro
+< KIRA: Oh? We meet again!\p
+< Just like us, you still haven't given up\n
+< searching for treasures, have you?\p
+< Want to make it so the loser has\n
+< to give up searching?
+> KIRA: Ora, nos encontramos de novo!\p
+> Você também não desistiu de procurar\n
+> tesouros, né?\p
+> Que tal combinar que quem perder\n
+> desiste da busca?
+
+@ AbandonedShip_Rooms2_1F_Text_KiraRematchDefeat
+< KIRA: Oh, we lost again…
+> KIRA: Ah, perdemos de novo…
+
+@ AbandonedShip_Rooms2_1F_Text_KiraPostRematch
+< KIRA: We're not leaving until we raise\n
+< our POKéMON some more and we find\l
+< the treasures here!
+> KIRA: Só vamos sair daqui quando\n
+> treinarmos mais os nossos POKéMON e\l
+> acharmos os tesouros deste navio!
+
+@ AbandonedShip_Rooms2_1F_Text_KiraRematchNotEnoughMons
+< KIRA: Oh, you don't have two POKéMON?\n
+< We'll have to battle some other time!
+> KIRA: Ah, você não tem dois POKéMON? A\n
+> batalha vai ter que ficar pra outra\l
+> hora!
+
+@ AbandonedShip_Rooms2_1F_Text_JaniIntro
+< I'm not good at swimming,\n
+< but I am good at battles!
+> Não levo jeito pra nadar, mas mando bem\n
+> nas batalhas!
+
+@ AbandonedShip_Rooms2_1F_Text_JaniDefeat
+< Oops.\n
+< That didn't go very well.
+> Opa. Essa não deu muito certo.
+
+@ AbandonedShip_Rooms2_1F_Text_JaniPostBattle
+< Walking around barefoot in this ship\n
+< is kind of gross.
+> Dá um pouco de nojo pisar neste navio\n
+> sem sapatos.
+
+@ AbandonedShip_Rooms2_1F_Text_GarrisonIntro
+< Strength and compassion…\n
+< Those are a TRAINER's treasures!
+> Força e compaixão… Esses são os\n
+> tesouros de um TREINADOR!
+
+@ AbandonedShip_Rooms2_1F_Text_GarrisonDefeat
+< Ah, there is something about you\n
+< that sparkles.
+> Ah, você tem um brilho especial.
+
+@ AbandonedShip_Rooms2_1F_Text_GarrisonPostBattle
+< In a cabin somewhere on board,\n
+< I saw something sparkle.
+> Vi algo brilhar numa das cabines do\n
+> navio.
+
+@ AbandonedShip_Rooms2_B1F_Text_PerfectPlaceToGoExploring
+< This is a perfect place to go exploring!\n
+< It's exciting here!\p
+< I bet there're amazing treasures on\n
+< board.
+> Este lugar é perfeito pra explorar! Que\n
+> emoção!\p
+> Aposto que tem tesouros incríveis a\n
+> bordo.
+
+@ AbandonedShip_Rooms_1F_Text_TakingALookAround
+< Ships of this sort are rare, so I'm\n
+< taking a look around.\p
+< Hmhm…\n
+< There appear to be other cabins…
+> É raro ver um navio desses, então vim\n
+> dar uma olhada.\p
+> Hum… Parece que há outras cabines…
+
+@ AbandonedShip_Rooms_1F_Text_ThaliaIntro
+< What on earth would compel you to\n
+< come here? You must be curious!
+> O que será que trouxe você até aqui?\n
+> Deve ter sido a curiosidade!
+
+@ AbandonedShip_Rooms_1F_Text_ThaliaDefeat
+< Not just curious, but also strong…
+> Além de curiosidade, quanta força…
+
+@ AbandonedShip_Rooms_1F_Text_ThaliaPostBattle
+< The man next door…\p
+< He says he's just sightseeing,\n
+< but I don't know about that.
+> O homem aqui ao lado…\p
+> Ele diz que só veio passear, mas sei\n
+> não…
+
+@ AbandonedShip_Rooms_1F_Text_ThaliaRegister
+< You're such a tough TRAINER!\n
+< Let me register you as a memento!
+> Você arrasou na batalha! Deixe eu\n
+> registrar seu contato de lembrança!
+
+@ AbandonedShip_Rooms_1F_Text_ThaliaRematchIntro
+< What on earth would compel you to\n
+< come back? You must really be curious!
+> O que será que fez você voltar aqui?\n
+> Haja curiosidade!
+
+@ AbandonedShip_Rooms_1F_Text_ThaliaRematchDefeat
+< Aren't you too strong?
+> Não acha que tem força demais?
+
+@ AbandonedShip_Rooms_1F_Text_ThaliaPostRematch
+< I'm sure that man's up to something!\n
+< He just acts so suspiciously!
+> Aposto que aquele homem está tramando\n
+> alguma coisa! Ele age de um jeito tão\l
+> suspeito!
+
+@ AbandonedShip_Rooms_1F_Text_DemetriusIntro
+< Waaah!\n
+< I've been found! …Huh?
+> Aaaah! Me acharam! …Ué?
+
+@ AbandonedShip_Rooms_1F_Text_DemetriusDefeat
+< Oh, you're not my mom.
+> Ah, você não é minha mãe.
+
+@ AbandonedShip_Rooms_1F_Text_DemetriusPostBattle
+< I'm in trouble with my mom, so I ran.\n
+< Keep it a secret where I am!
+> Minha mãe está brava comigo, aí eu fugi.\n
+> Não conte onde eu estou!
+
+@ AbandonedShip_Rooms_B1F_Text_GettingQueasy
+< Urrrrppp…\p
+< I'm getting queasy just being aboard\n
+< this ship…\p
+< It's not even moving, but…
+> Uuurp…\p
+> Só de estar neste navio já fico com\n
+> enjoo…\p
+> E olha que ele nem está se mexendo…
