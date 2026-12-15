@@ -26,9 +26,9 @@ Replays otherwise start with the defaults.
 
 ## Owner's decisions (2026-12-14)
 
-- **Language choice** is a runtime option. The NRO still contains the
-  English text. Distribution phase D3 will supply those bytes from the
-  verified ROM and retain the runtime overlay.
+- **Language choice** is a runtime option. The NRO loads the English text
+  from the verified ROM at boot. The same symbol addresses feed the runtime
+  overlay (D3 in `docs/DISTRIBUTION.md`).
 - **Code patches for natural Portuguese are allowed.** Examples are word
   order ("ZIGZAGOON selvagem usou…"), stat messages, and boxes where a word
   does not fit, such as MOCHILA in the battle menu. They apply to PT-BR
@@ -184,7 +184,9 @@ there, adds their widths to `src/fonts.c` and the lines to `charmap.txt`:
 The tilde is the one Game Freak drew, in each font's size, moved onto the base
 letter (`tools/translation/glyphs.py show` prints all twenty). Widths are the base
 letter's. The patch is the tool's output on the pin; `glyphs.py check` keeps
-them in step. The English game never prints the codes: `perf-gates.sh` passes
+them in step. The from-ROM build recreates these rows
+and widths at boot using the base letters in the ROM. The English game
+never prints the codes: `perf-gates.sh` passes
 with the patch in the default build.
 
 A name or nickname with one of them shows as a blank gap in mGBA and in an

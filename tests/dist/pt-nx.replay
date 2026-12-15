@@ -1,0 +1,49 @@
+# Switch only (the host skips the faded FILTER row). Start with --settings at language=pt-BR.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press DOWN
+press A until task:option_menu.c:Task_OptionMenuProcessInput max 600
+wait-until !fade max 600
+wait 10
+press R
+wait 4
+press DOWN
+press DOWN
+wait 4
+expect setting:PORT_SETTING_LANGUAGE=PORT_LANGUAGE_PT_BR
+screenshot pt-before
+press LEFT
+wait 4
+expect setting:PORT_SETTING_LANGUAGE=PORT_LANGUAGE_EN
+screenshot en
+press RIGHT
+wait 4
+expect setting:PORT_SETTING_LANGUAGE=PORT_LANGUAGE_PT_BR
+screenshot pt-again
+press B until task:main_menu.c:Task_HandleMainMenuInput & !fade max 600
+press UP
+press A until task:main_menu.c:Task_NewGameBirchSpeech_WaitToShowBirch max 600
+press A until task:main_menu.c:Task_NewGameBirchSpeech_MainSpeech max 3000
+wait 700
+press A
+wait 300
+press A
+wait 300
+press A
+wait 300
+press A
+wait 300
+press A
+wait 300
+press A
+wait 300
+screenshot speech6
+press A
+wait 300
+screenshot speech7
+press A
+wait 300
+screenshot speech8
+press A
+wait 300
+screenshot speech9
