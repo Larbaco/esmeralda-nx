@@ -1,5 +1,6 @@
 # QoL W3 item 3, the summary screen (qol_summary_ivs): stats colored by
-# nature, A cycling STATS/IVs/EVs on the skills page, HIDDEN POWER's real type.
+# nature, A cycling STATS/IVs/EVs on the skills page, the view kept across
+# Pokemon, pages and screens, HIDDEN POWER's real type.
 # Sourced by run.sh. Rectangles for summary-pixels.py are in GBA frame dots.
 PIXELS="$HERE/summary-pixels.py"
 SUMMARY_ON='qol_summary_ivs=on\n'
@@ -51,12 +52,46 @@ check "summary: the IVs title is in Portuguese" \
   pixels differs "$OUT/summary-on/skills-a.png" "$OUT/summary-pt/skills-a.png" $TITLE
 check "summary: a third A is the stats view again" \
   pixels except "$OUT/summary-on/skills-stats.png" "$OUT/summary-on/skills-stats-again.png" $PICTURE
-check "summary: leaving the page and coming back starts on STATS" \
-  pixels except "$OUT/summary-on/skills-stats.png" "$OUT/summary-on/skills-back.png" $PICTURE
-check "summary: the next Pokemon starts on STATS" \
-  pixels except "$OUT/summary-on/skills-second.png" "$OUT/summary-on/skills-second-again.png" $PICTURE
+# The view is kept: across pages, across Pokemon (the same view, pressed or kept).
+check "summary: leaving the page and coming back keeps the IVs view" \
+  pixels except "$OUT/summary-on/skills-a.png" "$OUT/summary-on/skills-back.png" $PICTURE
+check "summary: the next Pokemon keeps the IVs view, as pressing A there makes it" \
+  pixels except "$OUT/summary-on/skills-second-kept.png" "$OUT/summary-on/skills-second-ivs.png" $PICTURE
+check "summary: the kept IVs view is not the stats view" \
+  pixels differs "$OUT/summary-on/skills-second.png" "$OUT/summary-on/skills-second-kept.png" $NUMBERS_LEFT
+check "summary: the kept IVs view keeps the IVs title tab" \
+  pixels same "$OUT/summary-on/skills-a.png" "$OUT/summary-on/skills-second-kept.png" $TITLE
+check "summary: the moves page and back keeps the IVs view on the second Pokemon" \
+  pixels except "$OUT/summary-on/skills-second-ivs.png" "$OUT/summary-on/skills-second-again.png" $PICTURE
 check "summary: and the one before it, too" \
-  pixels except "$OUT/summary-on/skills-stats.png" "$OUT/summary-on/skills-first-again.png" $PICTURE
+  pixels except "$OUT/summary-on/skills-a.png" "$OUT/summary-on/skills-first-again.png" $PICTURE
+check "summary OFF: the next Pokemon and the one before are the original" \
+  pixels except "$OUT/summary-off/skills-second.png" "$OUT/summary-off/skills-second-again.png" $PICTURE
+check "summary OFF: and the first again" \
+  pixels except "$OUT/summary-off/skills-stats.png" "$OUT/summary-off/skills-first-again.png" $PICTURE
+
+# The view survives the screen: IVs, DOWN and UP, EVs, pages, B to the party menu,
+# the summary again, the view still there (summary-keep.replay asserts it).
+check "summary: the view across Pokemon, pages and screens, ON" play summary-keep summary-keep "$SAVE" "$SUMMARY_ON"
+check "summary keep: logged for another Pokemon" logged summary-keep 'summary kept view 1 for another Pokemon'
+check "summary keep: logged on the skills page" logged summary-keep 'summary kept view 2 on the skills page'
+check "summary keep: logged the screen opening on the EVs view" logged summary-keep 'summary opens on view 2'
+check "summary keep: the IVs view of the second Pokemon is kept, not pressed" \
+  pixels same "$OUT/summary-keep/iv-first.png" "$OUT/summary-keep/iv-second.png" $TITLE
+check "summary keep: the second Pokemon's numbers are its own" \
+  pixels differs "$OUT/summary-keep/iv-first.png" "$OUT/summary-keep/iv-second.png" $NUMBERS_LEFT
+check "summary keep: UP brings back the first Pokemon's IVs" \
+  pixels except "$OUT/summary-keep/iv-first.png" "$OUT/summary-keep/iv-first-again.png" $PICTURE
+check "summary keep: the EVs of the second Pokemon are kept" \
+  pixels same "$OUT/summary-keep/ev-first.png" "$OUT/summary-keep/ev-second.png" $TITLE
+check "summary keep: the moves page and back keeps the EVs" \
+  pixels except "$OUT/summary-keep/ev-first.png" "$OUT/summary-keep/ev-first-back.png" $PICTURE
+check "summary keep: the next screen opens on the EVs view" \
+  pixels except "$OUT/summary-keep/ev-first.png" "$OUT/summary-keep/ev-reopened.png" $PICTURE
+check "summary keep: pressing A from the kept EVs is the stats view" \
+  pixels differs "$OUT/summary-keep/ev-reopened.png" "$OUT/summary-keep/stats-after.png" $NUMBERS_LEFT
+check "summary keep: and the title tab is the original one" \
+  pixels differs "$OUT/summary-keep/ev-reopened.png" "$OUT/summary-keep/stats-after.png" $TITLE
 
 # The other pages are the original: ON leaves nothing of the skills page's prompt.
 check "summary: the info page is the same, ON and OFF" same "$OUT/summary-off/info.png" "$OUT/summary-on/info.png"
@@ -75,3 +110,19 @@ check "summary HP: the new move's icon changes, and only the icon" \
   pixels only "$OUT/summary-hp-off/select-move.png" "$OUT/summary-hp-on/select-move.png" 85,96,116,111
 check "summary HP: the moves page's icon changes, and only the icon" \
   pixels only "$OUT/summary-hp-off/moves.png" "$OUT/summary-hp-on/moves.png" 85,32,116,47
+
+# Key mashing (summary-mash.py): every key at any moment of the screen, closing
+# and opening it between bursts, with the toggle ON. A hang or a crash fails
+# the run (its closing `press B until` times out), and the log has the lines
+# of the kept view.
+mash() { # mash NAME SEED BURSTS SETTINGS
+  mkdir -p "$OUT/$1"
+  printf '%b' "$4" > "$OUT/$1/settings.txt"
+  python3 -I "$HERE/summary-mash.py" "$2" "$3" > "$OUT/$1/mash.replay"
+  "$BUILD/esmeralda" --headless --save "$SAVE" --settings "$OUT/$1/settings.txt" \
+    --replay "$OUT/$1/mash.replay" --replay-out "$OUT/$1" > "$OUT/$1/stdout.log" 2> "$OUT/$1/stderr.log"
+}
+check "summary: mashed keys, ON, English (seed 1)" mash summary-mash-en 1 8 "$SUMMARY_ON"
+check "summary: mashed keys, ON, Portuguese (seed 2)" mash summary-mash-pt 2 8 "${SUMMARY_ON}language=pt-BR\n"
+check "summary mash: the view was kept for another Pokemon" logged summary-mash-en 'summary kept view'
+check "summary mash: the screen opened on a kept view" logged summary-mash-pt 'summary opens on view [12]'

@@ -2,7 +2,8 @@
 # a Wurmple): the summary screen from the start menu's POKeMON. On the skills
 # page A does nothing in the original game; with the toggle ON it cycles the
 # numbers STATS -> IVs -> EVs -> STATS and the stats are colored by nature.
-# Leaving the page or changing the Pokemon goes back to STATS.
+# The view is kept when the page or the Pokemon changes (summary-keep.replay
+# goes through more of it).
 goto start
 
 label settle
@@ -52,34 +53,41 @@ press A
 wait 10
 expect u8:pokemon_summary_screen.c:sQolSummaryView=0
 screenshot skills-stats-again
-# IVs again, then LEFT and back: the page starts on STATS.
+# IVs again, then LEFT and back: the page keeps the view.
 press A
 wait 10
 expect u8:pokemon_summary_screen.c:sQolSummaryView=1
 press LEFT
 call summary-idle
-expect u8:pokemon_summary_screen.c:sQolSummaryView=0
+expect u8:pokemon_summary_screen.c:sQolSummaryView=1
 screenshot info-after
 press RIGHT
 call summary-idle
-screenshot skills-back
-# IVs, then the next Pokemon: its page starts on STATS.
-press A
-wait 10
 expect u8:pokemon_summary_screen.c:sQolSummaryView=1
+screenshot skills-back
 
 # --- The second Pokemon, on the skills page --------------------------------------
 label second
 press DOWN
 call summary-idle
-screenshot skills-second
 goto on-second if setting:PORT_SETTING_QOL_SUMMARY_IVS=PORT_QOL_ON
+screenshot skills-second
 goto moves
 
+# ON: the next Pokemon keeps the IVs view; two more A and it is its stats
+# view (a neutral nature, no colors), one more the IVs again.
 label on-second
-expect u8:pokemon_summary_screen.c:sQolSummaryView=0
+expect u8:pokemon_summary_screen.c:sQolSummaryView=1
+screenshot skills-second-kept
 press A
 wait 10
+press A
+wait 10
+expect u8:pokemon_summary_screen.c:sQolSummaryView=0
+screenshot skills-second
+press A
+wait 10
+expect u8:pokemon_summary_screen.c:sQolSummaryView=1
 screenshot skills-second-ivs
 
 # --- The moves page: no leftover from the skills page's prompt ----------------------

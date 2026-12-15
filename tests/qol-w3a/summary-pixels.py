@@ -5,6 +5,7 @@
   summary-pixels.py except A.png B.png X0,Y0,X1,Y1...   every pixel that differs
         lies inside one of the rectangles (none need differ)
   summary-pixels.py differs A.png B.png X0,Y0,X1,Y1   some pixel inside the rectangle differs
+  summary-pixels.py same A.png B.png X0,Y0,X1,Y1   every pixel inside the rectangle is equal
   summary-pixels.py color IMG.png red|blue X0,Y0,X1,Y1...   a rectangle has a
         pixel of that text color
 
@@ -45,6 +46,10 @@ def differs(a_path, b_path, area):
                                     for y in range(y0, y1 + 1) for x in range(x0, x1 + 1))
 
 
+def same(a_path, b_path, area):
+    return a_path != b_path and not differs(a_path, b_path, area) and load(a_path).size == load(b_path).size
+
+
 def color(path, name, areas):
     image = load(path)
     for x0, y0, x1, y1 in areas:
@@ -63,9 +68,14 @@ def main():
         ok = only(sys.argv[2], sys.argv[3], [rect(r) for r in sys.argv[4:]], sys.argv[1] == "only")
     elif sys.argv[1] == "differs":
         ok = differs(sys.argv[2], sys.argv[3], rect(sys.argv[4]))
+    elif sys.argv[1] == "same":
+        ok = same(sys.argv[2], sys.argv[3], rect(sys.argv[4]))
     else:
         ok = color(sys.argv[2], sys.argv[3], [rect(r) for r in sys.argv[4:]])
     sys.exit(0 if ok else 1)
 
 
-main()
+try:
+    main()
+except FileNotFoundError as error:  # the replay failed before its screenshot
+    sys.exit(f"summary-pixels.py: {error}")
