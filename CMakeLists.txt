@@ -232,6 +232,7 @@ add_custom_command(OUTPUT "${REPLAY_NAMES}"
   DEPENDS "${CMAKE_SOURCE_DIR}/tools/replay/gen_names.py" "${PRET_DIR}/data/maps/map_groups.json"
           "${PRET_DIR}/include/constants/flags.h" "${PRET_DIR}/include/constants/vars.h"
           "${PRET_DIR}/include/constants/species.h" "${PRET_DIR}/include/constants/moves.h"
+          "${PRET_DIR}/include/constants/pokemon.h"
           "${PRET_DIR}/include/constants/items.h" "${PRET_DIR}/include/constants/battle.h"
           "${PRET_DIR}/include/platform/port_settings.h"
   COMMENT "Generating the replay name table")

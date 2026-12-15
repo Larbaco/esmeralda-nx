@@ -32,8 +32,8 @@ play() { # play NAME SCRIPT SAVE SETTINGS: the replay passes (SAVE "" for a clea
   "$BUILD/esmeralda" --headless ${3:+--save "$3"} --settings "$OUT/$1/settings.txt" \
     --replay "$ROOT/tests/qol/$2.replay" --replay-out "$OUT/$1" > "$OUT/$1/stdout.log" 2> "$OUT/$1/stderr.log"
 }
-logged() { grep -q "^scene: qol: $2" "$OUT/$1/stderr.log"; }
-quiet() { ! grep -q '^scene: qol:' "$OUT/$1/stderr.log"; }
+logged() { grep -q "^qol: $2" "$OUT/$1/stderr.log"; }
+quiet() { ! grep -q '^qol:' "$OUT/$1/stderr.log"; }
 # The message box's first text line (frame rows 120-136) of two pictures.
 same_line1() {
   python3 -I - "$1" "$2" <<'EOF_PY'
@@ -103,7 +103,7 @@ check "bar speed instant: passes" play battle-instant battle "$SAVE" 'qol_bar_sp
 check "bar speed instant: EXP bars logged" logged battle-instant 'EXP bar instant'
 # A bar's last value, then -1 (done) the next frame, as the original's last two.
 check "bar speed instant: every bar in 2 frames" test -z \
-  "$(grep '^scene: qol: .* bar instant' "$OUT/battle-instant/stderr.log" | grep -v ', 2 frames at')"
+  "$(grep '^qol: .* bar instant' "$OUT/battle-instant/stderr.log" | grep -v ', 2 frames at')"
 
 # The player's healthbox, HP bar and number (frame x 196-249, y 88-107).
 same_hp() {

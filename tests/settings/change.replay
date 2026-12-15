@@ -1,8 +1,8 @@
 # The OPTION menu's port page (patch 0101): from a clean start, open it from
 # the main menu, set SCREEN to GBA and FILTER to NEAREST (the cursor skips
-# FILTER where the host has no filter), and check both pages (R turns to the
-# port page, L back); then in the field, change SCREEN from the start menu,
-# both ways. Run: tests/settings/run.sh
+# FILTER where the host has no filter), and check both pages; then in the
+# field, change SCREEN from the start menu, both ways. R turns on to the
+# QOL page and L back, so L returns from the port page to the game's. Run: tests/settings/run.sh
 
 # --- The main menu's OPTION: both pages -------------------------------------
 press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000

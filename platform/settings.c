@@ -49,18 +49,28 @@ static const char *const kLanguageNames[PORT_LANGUAGE_COUNT] = {"en", "pt-BR"};
 #endif
 
 static const char *const kStepNames[] = {"1", "2", "3", "4", "5", "6", "7", "8"};
+static const char *const kQolNames[PORT_QOL_COUNT] = {"off", "on"};
 /* A cyclic view starting at each key gives each binding its own default. */
 #define ACTION_NAMES "a", "b", "select", "start", "right", "left", "up", "down", "r", "l", "x", "y", "zl", "zr"
 static const char *const kActions[] = {ACTION_NAMES, ACTION_NAMES};
-static const char *const kOffOn[] = {"off", "on"};
 static const char *const kBarSpeedNames[PORT_BAR_SPEED_COUNT] = {"normal", "fast", "instant"};
-#define QOL(id, name) [PORT_SETTING_QOL_##id] = {"qol_" name, kOffOn, 2, true, NULL}
+#define QOL(id, name) [PORT_SETTING_QOL_##id] = {"qol_" name, kQolNames, PORT_QOL_COUNT, true, NULL}
 #define BIND(key, name) [PORT_BIND_##key] = {"bind_" name, kActions + (PORT_BIND_##key - PORT_BIND_A), PORT_BUTTON_COUNT, true, NULL}
 
 static const struct setting kSettings[PORT_SETTING_COUNT] = {
     [PORT_SETTING_SCREEN] = {"screen", kScreenNames, PORT_SCREEN_COUNT, true, apply_screen},
     [PORT_SETTING_FILTER] = {"filter", kFilterNames, PORT_FILTER_COUNT, HAS_FILTER, apply_filter},
     [PORT_SETTING_SPEED_STEP] = {"speed_step", kStepNames, 8, true, NULL},
+    [PORT_SETTING_QOL_BAG_POCKETS] = {"qol_bag_pockets_lr", kQolNames, PORT_QOL_COUNT, true, NULL},
+    [PORT_SETTING_QOL_MOVE_EFFECT] = {"qol_move_effectiveness", kQolNames, PORT_QOL_COUNT, true, NULL},
+    QOL(INSTANT_TEXT, "instant_text"),
+    [PORT_SETTING_QOL_BAR_SPEED] = {"qol_bar_speed", kBarSpeedNames, PORT_BAR_SPEED_COUNT, true, NULL},
+    QOL(HOLD_TEXT, "hold_text"),
+    QOL(RUN_INDOORS, "run_indoors"),
+    QOL(B_TOGGLES_RUN, "b_toggles_run"),
+    QOL(REPEL_PROMPT, "repel_prompt"),
+    QOL(PC_B_DROP, "pc_b_drop"),
+    QOL(EXP_SHARE_ALL, "exp_share_all"),
     BIND(A, "a"),
     BIND(B, "b"),
     BIND(SELECT, "select"),
@@ -76,14 +86,6 @@ static const struct setting kSettings[PORT_SETTING_COUNT] = {
     BIND(ZL, "zl"),
     BIND(ZR, "zr"),
     [PORT_SETTING_LANGUAGE] = {"language", kLanguageNames, PORT_LANGUAGE_COUNT, true, NULL},
-    QOL(INSTANT_TEXT, "instant_text"),
-    [PORT_SETTING_QOL_BAR_SPEED] = {"qol_bar_speed", kBarSpeedNames, PORT_BAR_SPEED_COUNT, true, NULL},
-    QOL(HOLD_TEXT, "hold_text"),
-    QOL(RUN_INDOORS, "run_indoors"),
-    QOL(B_TOGGLES_RUN, "b_toggles_run"),
-    QOL(REPEL_PROMPT, "repel_prompt"),
-    QOL(PC_B_DROP, "pc_b_drop"),
-    QOL(EXP_SHARE_ALL, "exp_share_all"),
 };
 
 static struct {

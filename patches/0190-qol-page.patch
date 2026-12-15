@@ -1,0 +1,254 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 09:50:27 -0300
+Subject: [PATCH] 0190-qol-page
+
+---
+ include/platform/port_settings.h |  26 +++++++
+ src/option_menu.c                | 113 +++++++++++++++++++++++++++++--
+ 2 files changed, 132 insertions(+), 7 deletions(-)
+
+diff --git a/include/platform/port_settings.h b/include/platform/port_settings.h
+index 1e311a739..05a61f1ab 100644
+--- a/include/platform/port_settings.h
++++ b/include/platform/port_settings.h
+@@ -12,6 +12,8 @@ enum
+     PORT_SETTING_FILTER,
+     PORT_SETTING_LANGUAGE,
+     PORT_SETTING_SPEED_STEP,
++    PORT_SETTING_QOL_BAG_POCKETS,
++    PORT_SETTING_QOL_MOVE_EFFECT,
+     PORT_BIND_A,
+     PORT_BIND_B,
+     PORT_BIND_SELECT,
+@@ -52,6 +54,30 @@ enum
+     PORT_LANGUAGE_COUNT,
+ };
+ 
++// The QoL toggles (docs/NEXT.md, "QoL in waves"): OFF is the original game.
++// PORT_SETTING_QOL_BAG_POCKETS: L and R turn the bag's pocket.
++// PORT_SETTING_QOL_MOVE_EFFECT: an effectiveness icon after each move name.
++enum
++{
++    PORT_QOL_OFF,
++    PORT_QOL_ON,
++    PORT_QOL_COUNT,
++};
++
++// What a move's icon says against the target's types.
++enum
++{
++    PORT_EFFECT_NEUTRAL,
++    PORT_EFFECT_SUPER,
++    PORT_EFFECT_NOT_VERY,
++    PORT_EFFECT_NONE,
++    PORT_EFFECT_STATUS,
++};
++
++// boot.log lines for the QoL features.
++void PlatformQolBagPocket(int key, int fromPocket);
++void PlatformQolMoveEffect(int move, int type1, int type2, int effect);
++
+ // Physical buttons in bit order. A binding stores the action's offset
+ // from its own button (zero always means the factory assignment).
+ #define PORT_BUTTON_COUNT (PORT_SETTING_COUNT - PORT_BIND_A)
+diff --git a/src/option_menu.c b/src/option_menu.c
+index 6aaf83411..e11454509 100644
+--- a/src/option_menu.c
++++ b/src/option_menu.c
+@@ -39,11 +39,15 @@
+ #define tButton1 data[9]
+ #define tButton2 data[10]
+ #define tSwapRow data[11]
++#define tQolSelection data[12]
+ 
++// R turns to the next page, L to the one before.
+ enum
+ {
+     PAGE_GAME,
+     PAGE_PORT,
++    PAGE_QOL,
++    PAGE_COUNT,
+ };
+ #endif
+ 
+@@ -95,6 +99,9 @@ static void DrawBgWindowFrames(void);
+ #ifdef PLATFORM_NATIVE
+ static void ShowOptionMenuPage(u8 taskId, u8 page);
+ static void PortOption_ProcessInput(u8 taskId);
++static void QolOption_ProcessInput(u8 taskId);
++static void TurnOptionMenuPage(u8 taskId);
++static void DrawQolOptionPage(void);
+ #endif
+ 
+ EWRAM_DATA static bool8 sArrowPressed = FALSE;
+@@ -296,6 +303,11 @@ static void Task_OptionMenuProcessInput(u8 taskId)
+         PortOption_ProcessInput(taskId);
+         return;
+     }
++    if (gTasks[taskId].tPage == PAGE_QOL)
++    {
++        QolOption_ProcessInput(taskId);
++        return;
++    }
+ #endif
+     if (JOY_NEW(A_BUTTON))
+     {
+@@ -309,7 +321,7 @@ static void Task_OptionMenuProcessInput(u8 taskId)
+ #ifdef PLATFORM_NATIVE
+     else if (JOY_NEW(L_BUTTON | R_BUTTON))
+     {
+-        ShowOptionMenuPage(taskId, PAGE_PORT);
++        TurnOptionMenuPage(taskId);
+     }
+ #endif
+     else if (JOY_NEW(DPAD_UP))
+@@ -796,6 +808,7 @@ static void DrawPortOptionValue(const u8 *text, u8 x, u8 y, u8 color, u8 shadow)
+     u8 dst[16];
+     u16 i;
+ 
++    text = PortText(text);
+     for (i = 0; *text != EOS && i < ARRAY_COUNT(dst) - 1; i++)
+         dst[i] = *(text++);
+     dst[2] = color;
+@@ -804,9 +817,8 @@ static void DrawPortOptionValue(const u8 *text, u8 x, u8 y, u8 color, u8 shadow)
+     AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, dst, x, y + 1, TEXT_SKIP_DRAW, NULL);
+ }
+ 
+-static void DrawPortOptionValues(u8 row)
++static void DrawOptionRowValues(const struct PortOptionRow *option, u8 row)
+ {
+-    const struct PortOptionRow *option = &sPortOptionRows[row];
+     const u8 *const *values = PortLanguageIsPtBr() ? option->valuesPt : option->values;
+     int value = PlatformSettingGet(option->setting);
+     u8 i, x;
+@@ -852,7 +864,7 @@ static void DrawPortOptionPage(void)
+         else
+             AddTextPrinterParameterized3(WIN_OPTIONS, FONT_NORMAL, 8, i * 16 + 1, sPortOptionFadedColors, TEXT_SKIP_DRAW,
+                                          name);
+-        DrawPortOptionValues(i);
++        DrawOptionRowValues(&sPortOptionRows[i], i);
+     }
+     PortLabel(pt ? sText_SpeedPt : sText_Speed, 8, PORT_ROW_SPEED);
+     {
+@@ -884,13 +896,20 @@ static void DrawGameOptionPage(u8 taskId)
+ // Each page keeps its own cursor.
+ static void ShowOptionMenuPage(u8 taskId, u8 page)
+ {
+-    PlatformControlEvent(page == PAGE_PORT ? "port options" : "game options");
++    static const char *const events[PAGE_COUNT] = {"game options", "port options", "qol options"};
++
++    PlatformControlEvent(events[page]);
+     gTasks[taskId].tPage = page;
+     if (page == PAGE_PORT)
+     {
+         DrawPortOptionPage();
+         HighlightOptionMenuItem(gTasks[taskId].tPortSelection);
+     }
++    else if (page == PAGE_QOL)
++    {
++        DrawQolOptionPage();
++        HighlightOptionMenuItem(gTasks[taskId].tQolSelection);
++    }
+     else
+     {
+         DrawGameOptionPage(taskId);
+@@ -978,7 +997,7 @@ static void PortOption_ProcessInput(u8 taskId)
+     }
+     else if (JOY_NEW(L_BUTTON | R_BUTTON))
+     {
+-        ShowOptionMenuPage(taskId, PAGE_GAME);
++        TurnOptionMenuPage(taskId);
+     }
+     else if (JOY_NEW(DPAD_UP | DPAD_DOWN))
+     {
+@@ -1000,8 +1019,88 @@ static void PortOption_ProcessInput(u8 taskId)
+             DrawPortOptionPage();
+             return;
+         }
+-        DrawPortOptionValues(*selection);
++        DrawOptionRowValues(&sPortOptionRows[*selection], *selection);
++        CopyWindowToVram(WIN_OPTIONS, COPYWIN_GFX);
++    }
++}
++
++// The QoL page: OFF (the original game) or ON, one row per feature.
++static const u8 sText_QolOption[] = _("QOL");
++static const u8 sText_QolOptionPt[] = _("MELHORIAS");
++static const u8 sText_QolBagPockets[] = _("L/R BAG POCKET");
++static const u8 sText_QolBagPocketsPt[] = _("L/R NA MOCHILA");
++static const u8 sText_QolMoveEffect[] = _("EFFECTIVENESS");
++static const u8 sText_QolMoveEffectPt[] = _("EFICÁCIA");
++
++static const struct PortOptionRow sQolOptionRows[] =
++{
++    {PORT_SETTING_QOL_BAG_POCKETS, sText_QolBagPockets, {gText_BattleSceneOff, gText_BattleSceneOn},
++                                   sText_QolBagPocketsPt, {gText_BattleSceneOff, gText_BattleSceneOn}},
++    {PORT_SETTING_QOL_MOVE_EFFECT, sText_QolMoveEffect, {gText_BattleSceneOff, gText_BattleSceneOn},
++                                   sText_QolMoveEffectPt, {gText_BattleSceneOff, gText_BattleSceneOn}},
++};
++
++#define QOL_ROW_CANCEL ARRAY_COUNT(sQolOptionRows)
++
++static void DrawQolOptionPage(void)
++{
++    const int pt = PortLanguageIsPtBr();
++    const u8 *hint = pt ? sText_PortPageHintPt : sText_PortPageHint;
++    u8 i;
++
++    FillWindowPixelBuffer(WIN_HEADER, PIXEL_FILL(1));
++    AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, pt ? sText_QolOptionPt : sText_QolOption, 8, 1, TEXT_SKIP_DRAW,
++                                NULL);
++    AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, hint,
++                                GetStringRightAlignXOffset(FONT_NORMAL, hint, 200), 1, TEXT_SKIP_DRAW, NULL);
++    CopyWindowToVram(WIN_HEADER, COPYWIN_FULL);
++
++    FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
++    for (i = 0; i < ARRAY_COUNT(sQolOptionRows); i++)
++    {
++        PortLabel(pt ? sQolOptionRows[i].namePt : sQolOptionRows[i].name, 8, i);
++        DrawOptionRowValues(&sQolOptionRows[i], i);
++    }
++    PortLabel(gText_OptionMenuCancel, 8, QOL_ROW_CANCEL);
++    CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
++}
++
++static void QolOption_ProcessInput(u8 taskId)
++{
++    s16 *selection = &gTasks[taskId].tQolSelection;
++
++    if (JOY_NEW(A_BUTTON))
++    {
++        if (*selection == QOL_ROW_CANCEL)
++            gTasks[taskId].func = Task_OptionMenuSave;
++    }
++    else if (JOY_NEW(B_BUTTON))
++    {
++        gTasks[taskId].func = Task_OptionMenuSave;
++    }
++    else if (JOY_NEW(L_BUTTON | R_BUTTON))
++    {
++        TurnOptionMenuPage(taskId);
++    }
++    else if (JOY_NEW(DPAD_UP | DPAD_DOWN))
++    {
++        *selection = (*selection + (JOY_NEW(DPAD_UP) ? QOL_ROW_CANCEL : 1)) % (QOL_ROW_CANCEL + 1);
++        HighlightOptionMenuItem(*selection);
++    }
++    else if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT) && *selection < QOL_ROW_CANCEL)
++    {
++        u8 setting = sQolOptionRows[*selection].setting;
++
++        PlatformSettingSet(setting, !PlatformSettingGet(setting));
++        DrawOptionRowValues(&sQolOptionRows[*selection], *selection);
+         CopyWindowToVram(WIN_OPTIONS, COPYWIN_GFX);
+     }
+ }
++
++static void TurnOptionMenuPage(u8 taskId)
++{
++    u8 step = JOY_NEW(R_BUTTON) ? 1 : PAGE_COUNT - 1;
++
++    ShowOptionMenuPage(taskId, (gTasks[taskId].tPage + step) % PAGE_COUNT);
++}
+ #endif // PLATFORM_NATIVE

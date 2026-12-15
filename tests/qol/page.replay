@@ -1,5 +1,5 @@
-# The OPTION menu's QOL page (patch 0180): R turns 1 -> 2 -> 3 -> 1, L back;
-# every row set to its last value, the list scrolls to CANCEL and back.
+# The OPTION menu's QOL page (patches 0190, 0193): R turns 1 -> 2 -> 3 -> 1,
+# L back; this part's rows set, the list scrolls to CANCEL and back.
 # Run: tests/qol/run.sh
 press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
 press START until task:main_menu.c:Task_HandleMainMenuInput max 600
@@ -20,6 +20,8 @@ screenshot option-game-again
 press L
 wait 4
 screenshot option-qol-again
+# The UI part's two rows first (tests/qol-ui), then this part's eight.
+press DOWN 2
 press LEFT
 expect setting:PORT_SETTING_QOL_INSTANT_TEXT=PORT_QOL_ON
 press DOWN
@@ -34,13 +36,13 @@ expect setting:PORT_SETTING_QOL_RUN_INDOORS=PORT_QOL_ON
 press DOWN
 press RIGHT
 expect setting:PORT_SETTING_QOL_B_TOGGLES_RUN=PORT_QOL_ON
+wait 4
+screenshot option-qol-on
 press DOWN
 press RIGHT
 expect setting:PORT_SETTING_QOL_REPEL_PROMPT=PORT_QOL_ON
 press DOWN
 press RIGHT
-wait 4
-screenshot option-qol-on
 expect setting:PORT_SETTING_QOL_PC_B_DROP=PORT_QOL_ON
 press DOWN
 press RIGHT
