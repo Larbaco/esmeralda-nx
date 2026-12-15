@@ -1,0 +1,227 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 12:45:37 -0300
+Subject: [PATCH] native: QoL HMs from the bag
+
+ON, a field move no party Pokemon knows still works when its HM is in the
+bag. CUT, ROCK SMASH, STRENGTH, WATERFALL and DIVE (and SURF's A at water)
+go through checkpartymove, which falls back to the Pokemon that uses the HM:
+one that can learn it, else the first that is not an Egg. SURF's "A at water"
+check does too, and not while surfing. FLY and FLASH are party menu actions,
+so the action is added for a Pokemon that does not know the move (each one
+that can learn the HM, or the fallback Pokemon when none can), unless the
+menu would pass eight lines. The badge checks are the game's own: the field
+scripts, GetInteractedWaterScript, the dive checks and CursorCb_FieldMove
+stay as they are, so no badge requirement is lifted. SECRET POWER (a TM) is
+left alone, and a Pokemon that knows the move behaves as before. Each use
+is logged.
+
+OFF is the original game: every new line is behind the toggle.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ include/party_menu.h       |  3 ++
+ src/field_control_avatar.c | 16 +++++++-
+ src/party_menu.c           | 76 ++++++++++++++++++++++++++++++++++++++
+ src/scrcmd.c               | 16 ++++++++
+ 4 files changed, 110 insertions(+), 1 deletion(-)
+
+diff --git a/include/party_menu.h b/include/party_menu.h
+index e5f1d43f7..23ec656e4 100644
+--- a/include/party_menu.h
++++ b/include/party_menu.h
+@@ -55,6 +55,9 @@ void ItemUseCB_PPUp(u8 taskId, TaskFunc task);
+ u16 ItemIdToBattleMoveId(u16 item);
+ bool8 IsMoveHm(u16 move);
+ bool8 MonKnowsMove(struct Pokemon *mon, u16 move);
++#ifdef PLATFORM_NATIVE
++u8 QolHmFromBagUser(u16 move);
++#endif
+ void ItemUseCB_TMHM(u8 taskId, TaskFunc task);
+ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task);
+ void ItemUseCB_SacredAsh(u8 taskId, TaskFunc task);
+diff --git a/src/field_control_avatar.c b/src/field_control_avatar.c
+index 15f1af73f..990ffabbe 100644
+--- a/src/field_control_avatar.c
++++ b/src/field_control_avatar.c
+@@ -34,6 +34,10 @@
+ #include "constants/map_types.h"
+ #include "constants/songs.h"
+ #include "constants/trainer_hill.h"
++#ifdef PLATFORM_NATIVE
++#include "party_menu.h"
++#include "constants/moves.h"
++#endif
+ 
+ static EWRAM_DATA u8 sWildEncounterImmunitySteps = 0;
+ static EWRAM_DATA u16 sPrevMetatileBehavior = 0;
+@@ -456,9 +460,19 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
+     return NULL;
+ }
+ 
++#ifdef PLATFORM_NATIVE
++// QoL HMS FROM THE BAG: PartyHasMonWithSurf, with the HM03 standing in.
++static bool8 CanSurfFromBag(void)
++{
++    return !TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING) && QolHmFromBagUser(MOVE_SURF) != PARTY_SIZE;
++}
++#else
++#define CanSurfFromBag() FALSE
++#endif
++
+ static const u8 *GetInteractedWaterScript(struct MapPosition *unused1, u8 metatileBehavior, u8 direction)
+ {
+-    if (FlagGet(FLAG_BADGE05_GET) == TRUE && PartyHasMonWithSurf() == TRUE && IsPlayerFacingSurfableFishableWater() == TRUE)
++    if (FlagGet(FLAG_BADGE05_GET) == TRUE && (PartyHasMonWithSurf() == TRUE || CanSurfFromBag()) && IsPlayerFacingSurfableFishableWater() == TRUE)
+         return EventScript_UseSurf;
+ 
+     if (MetatileBehavior_IsWaterfall(metatileBehavior) == TRUE)
+diff --git a/src/party_menu.c b/src/party_menu.c
+index 1f6e06eb1..5cb9120d9 100755
+--- a/src/party_menu.c
++++ b/src/party_menu.c
+@@ -72,6 +72,9 @@
+ #include "constants/party_menu.h"
+ #include "constants/rgb.h"
+ #include "constants/songs.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/port_settings.h"
++#endif
+ 
+ enum {
+     MENU_SUMMARY,
+@@ -334,6 +337,9 @@ static bool8 CanLearnTutorMove(u16, u8);
+ static u16 GetTutorMove(u8);
+ static bool8 ShouldUseChooseMonText(void);
+ static void SetPartyMonFieldSelectionActions(struct Pokemon *, u8);
++#ifdef PLATFORM_NATIVE
++static void AppendBagHmActions(struct Pokemon *, u8);
++#endif
+ static u8 GetPartyMenuActionsTypeInBattle(struct Pokemon *);
+ static u8 GetPartySlotEntryStatus(s8);
+ static void Task_UpdateHeldItemSprite(u8);
+@@ -2624,6 +2630,9 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
+             }
+         }
+     }
++#ifdef PLATFORM_NATIVE
++    AppendBagHmActions(mons, slotId);
++#endif
+ 
+     if (!InBattlePike())
+     {
+@@ -3730,6 +3739,10 @@ static void CursorCb_FieldMove(u8 taskId)
+         }
+         else if (sFieldMoveCursorCallbacks[fieldMove].fieldMoveFunc() == TRUE)
+         {
++#ifdef PLATFORM_NATIVE
++            if (!MonKnowsMove(&gPlayerParty[gPartyMenu.slotId], sFieldMoves[fieldMove]))
++                PlatformQolEvent("hm from bag, move %d", sFieldMoves[fieldMove]);
++#endif
+             switch (fieldMove)
+             {
+             case FIELD_MOVE_MILK_DRINK:
+@@ -4716,6 +4729,69 @@ bool8 MonKnowsMove(struct Pokemon *mon, u16 move)
+     return FALSE;
+ }
+ 
++#ifdef PLATFORM_NATIVE
++// QoL HMS FROM THE BAG: the HM that stands in for a field move no Pokemon
++// knows, ITEM_NONE unless the toggle is on, the move is an HM's and the bag
++// holds it.
++static u16 GetBagHmForMove(u16 move)
++{
++    u8 i;
++
++    if (PlatformSettingGet(PORT_SETTING_QOL_HM_FROM_BAG) != PORT_QOL_ON)
++        return ITEM_NONE;
++    for (i = 0; i < NUM_HIDDEN_MACHINES; i++)
++    {
++        if (ItemIdToBattleMoveId(ITEM_HM01 + i) == move)
++            return CheckBagHasItem(ITEM_HM01 + i, 1) ? ITEM_HM01 + i : ITEM_NONE;
++    }
++    return ITEM_NONE;
++}
++
++// The party slot that uses it: a Pokemon that can learn the HM, else the first
++// that is not an Egg. PARTY_SIZE when GetBagHmForMove finds no HM or the party
++// has no one to use it.
++u8 QolHmFromBagUser(u16 move)
++{
++    u16 item = GetBagHmForMove(move);
++    u8 i, firstNotEgg = PARTY_SIZE;
++
++    if (item == ITEM_NONE)
++        return PARTY_SIZE;
++    for (i = 0; i < PARTY_SIZE; i++)
++    {
++        if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == SPECIES_NONE)
++            break;
++        if (GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
++            continue;
++        if (CanMonLearnTMHM(&gPlayerParty[i], item - ITEM_TM01))
++            return i;
++        if (firstNotEgg == PARTY_SIZE)
++            firstNotEgg = i;
++    }
++    return firstNotEgg;
++}
++
++// FLY and FLASH are used from the party menu, so the action is added for the
++// Pokemon that does not know the move: each one that can learn the HM, or
++// the user QolHmFromBagUser picks when none can.
++static void AppendBagHmActions(struct Pokemon *mons, u8 slotId)
++{
++    static const u8 sBagHmFieldMoves[] = {FIELD_MOVE_FLY, FIELD_MOVE_FLASH};
++    u8 i;
++
++    for (i = 0; i < ARRAY_COUNT(sBagHmFieldMoves); i++)
++    {
++        u16 move = sFieldMoves[sBagHmFieldMoves[i]];
++        u16 item = GetBagHmForMove(move);
++
++        // Five actions at most here: the menu holds eight in all.
++        if (item != ITEM_NONE && !MonKnowsMove(&mons[slotId], move) && sPartyMenuInternal->numActions < 5
++         && (CanMonLearnTMHM(&mons[slotId], item - ITEM_TM01) || QolHmFromBagUser(move) == slotId))
++            AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, sBagHmFieldMoves[i] + MENU_FIELD_MOVES);
++    }
++}
++#endif
++
+ static void DisplayLearnMoveMessage(const u8 *str)
+ {
+     StringExpandPlaceholders(gStringVar4, str);
+diff --git a/src/scrcmd.c b/src/scrcmd.c
+index b4b91cbf5..2fdb84e5c 100644
+--- a/src/scrcmd.c
++++ b/src/scrcmd.c
+@@ -49,6 +49,9 @@
+ #include "tv.h"
+ #include "window.h"
+ #include "constants/event_objects.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/port_settings.h"
++#endif
+ 
+ typedef u16 (*SpecialFunc)(void);
+ typedef void (*NativeFunc)(void);
+@@ -1738,6 +1741,19 @@ bool8 ScrCmd_checkpartymove(struct ScriptContext *ctx)
+             break;
+         }
+     }
++#ifdef PLATFORM_NATIVE
++    if (gSpecialVar_Result == PARTY_SIZE)
++    {
++        u8 user = QolHmFromBagUser(move);
++
++        if (user != PARTY_SIZE)
++        {
++            gSpecialVar_Result = user;
++            gSpecialVar_0x8004 = GetMonData(&gPlayerParty[user], MON_DATA_SPECIES, NULL);
++            PlatformQolEvent("hm from bag, move %d", move);
++        }
++    }
++#endif
+     return FALSE;
+ }
+ 

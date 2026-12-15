@@ -1,0 +1,47 @@
+# REPEAT MEDICINE, a Potion, from a fixture with Mudkip at 5 of 31 HP and
+# POTIONs in the bag (3 or 1). START, BAG, the first item, USE, on Mudkip. With
+# the toggle and a POTION left the party menu stays open on Mudkip: the second
+# POTION fills it (25, 31 HP), a third has no effect and still returns to the
+# party menu, B leaves to the bag with the last POTION unused. Without the
+# toggle, or with the last POTION used, the bag is back after one.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+expect hp:0=5
+press START until task:Task_ShowStartMenu max 300
+press UP until u8:start_menu.c:sStartMenuCursorPos=0 max 300
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=2 max 300
+press A until cb2=CB2_BagMenuRun max 600
+wait 30
+wait-until !fade max 600
+press A
+wait 20
+press A until cb2=CB2_UpdatePartyMenu & !fade max 600
+wait 30
+press A
+wait 60
+goto stays if setting:PORT_SETTING_QOL_REPEAT_MEDICINE=PORT_QOL_ON & bag:ITEM_POTION
+press A until cb2=CB2_BagMenuRun & !fade max 900
+expect hp:0=25
+screenshot medicine-bag
+goto done
+label stays
+press A until task:Task_HandleChooseMonInput & !fade max 900
+wait 20
+expect cb2=CB2_UpdatePartyMenu & hp:0=25 & bag:ITEM_POTION=2
+screenshot medicine-stays
+press A
+wait 60
+press A until task:Task_HandleChooseMonInput & !fade max 900
+wait 20
+expect cb2=CB2_UpdatePartyMenu & hp:0=31 & bag:ITEM_POTION=1
+press A
+wait 60
+press A until task:Task_HandleChooseMonInput & !fade max 900
+wait 20
+expect cb2=CB2_UpdatePartyMenu & hp:0=31 & bag:ITEM_POTION=1
+screenshot medicine-no-effect
+press B until cb2=CB2_BagMenuRun & !fade max 600
+expect bag:ITEM_POTION=1
+label done

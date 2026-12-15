@@ -1,0 +1,49 @@
+# REPEAT MEDICINE, Rare Candy, from the fixture with 5 RARE CANDYs: on Wurmple
+# (level 3, slot 1). Candy 1 and 2 raise it to level 5 (a new move), candy 3
+# to 6, candy 4 to 7, where it evolves. With the toggle the party menu is
+# open for the next candy after each (also after the move and the evolution);
+# without it the first candy returns to the bag.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+expect bag:ITEM_RARE_CANDY=5 & species:1=SPECIES_WURMPLE & level:1=3
+press START until task:Task_ShowStartMenu max 300
+press UP until u8:start_menu.c:sStartMenuCursorPos=0 max 300
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=2 max 300
+press A until cb2=CB2_BagMenuRun max 600
+wait 30
+wait-until !fade max 600
+press A
+wait 20
+press A until cb2=CB2_UpdatePartyMenu & !fade max 600
+wait 30
+press RIGHT
+wait 10
+screenshot candy-party
+press A
+goto repeat if setting:PORT_SETTING_QOL_REPEAT_MEDICINE=PORT_QOL_ON
+press A until cb2=CB2_BagMenuRun & !fade max 1200
+expect bag:ITEM_RARE_CANDY=4 & level:1=4
+screenshot candy-bag
+goto done
+label repeat
+press A until level:1=4 & task:Task_HandleChooseMonInput max 1200
+expect cb2=CB2_UpdatePartyMenu & bag:ITEM_RARE_CANDY=4
+wait 20
+screenshot candy-stays-1
+press A
+press A until level:1=5 & task:Task_HandleChooseMonInput max 1200
+expect cb2=CB2_UpdatePartyMenu & bag:ITEM_RARE_CANDY=3
+wait 20
+screenshot candy-stays-2
+press A
+press A until level:1=6 & task:Task_HandleChooseMonInput max 1200
+expect cb2=CB2_UpdatePartyMenu & bag:ITEM_RARE_CANDY=2
+press A
+press A until species:1!=SPECIES_WURMPLE & cb2=CB2_UpdatePartyMenu & task:Task_HandleChooseMonInput & !fade max 3000
+expect level:1=7 & bag:ITEM_RARE_CANDY=1
+screenshot candy-evolved
+press B until cb2=CB2_BagMenuRun & !fade max 600
+expect bag:ITEM_RARE_CANDY=1
+label done

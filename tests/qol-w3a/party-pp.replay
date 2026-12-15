@@ -1,0 +1,41 @@
+# REPEAT MEDICINE, a PP item that picks a move, from a fixture with 2 PP UPs:
+# USE on Mudkip, its first move. With the toggle the party menu stays open
+# for the second PP UP (on the same move, so the bag ends empty and returns
+# to the bag after it); without it the first returns to the bag.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+expect bag:ITEM_PP_UP=2
+press START until task:Task_ShowStartMenu max 300
+press UP until u8:start_menu.c:sStartMenuCursorPos=0 max 300
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=2 max 300
+press A until cb2=CB2_BagMenuRun max 600
+wait 30
+wait-until !fade max 600
+press A
+wait 20
+press A until cb2=CB2_UpdatePartyMenu & !fade max 600
+wait 30
+press A
+wait 60
+screenshot pp-which-move
+press A
+wait 60
+goto stays if setting:PORT_SETTING_QOL_REPEAT_MEDICINE=PORT_QOL_ON
+press A until cb2=CB2_BagMenuRun & !fade max 900
+expect bag:ITEM_PP_UP=1
+screenshot pp-bag
+goto done
+label stays
+press A until task:Task_HandleChooseMonInput & !fade max 900
+wait 20
+expect cb2=CB2_UpdatePartyMenu & bag:ITEM_PP_UP=1
+screenshot pp-stays
+press A
+wait 60
+press A
+wait 60
+press A until cb2=CB2_BagMenuRun & !fade max 900
+expect !bag:ITEM_PP_UP
+label done

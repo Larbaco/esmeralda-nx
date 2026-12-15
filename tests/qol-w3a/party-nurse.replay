@@ -1,0 +1,35 @@
+# FAST HEAL, the nurse in Petalburg's Pokemon Center, from a fixture with
+# Mudkip at 5 of 31 HP. The run log's "nurse start" and "nurse done" lines
+# give the frames from the first A to the player's keys back. With the
+# toggle no key is needed to heal (no YES/NO), the bow and the farewell are
+# skipped, and a single A ends it; without it, the welcome, YES, the heal, the
+# bow and the farewell.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+expect hp:0=5
+walk-to 20 16
+wait-until field max 300
+walk-to 7 4
+face UP
+log nurse start
+press A until locked max 300
+goto fast if setting:PORT_SETTING_QOL_FAST_HEAL=PORT_QOL_ON
+press A until task:script_menu.c:Task_HandleYesNoInput max 900
+screenshot nurse-asks
+press A until !task:script_menu.c:Task_HandleYesNoInput max 300
+wait-until hp:0=31 max 2000
+press A until field & !locked max 3000
+log nurse done
+goto done
+label fast
+wait-until hp:0=31 max 2000
+expect !task:script_menu.c:Task_HandleYesNoInput
+screenshot nurse-healed
+wait 60
+screenshot nurse-restored
+press A until field & !locked max 3000
+log nurse done
+label done
+expect hp:0=31
