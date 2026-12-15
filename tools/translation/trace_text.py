@@ -61,7 +61,11 @@ def sym(addr):
     except gdb.error:
         return '?'
     m = re.match(r'(\S+?)(?: \+ (\d+))? in section', s)
-    return (m.group(1) + ('+' + m.group(2) if m.group(2) else '')) if m else s.split(' in ')[0]
+    if not m:
+        return s.split(' in ')[0]
+    # GDB can select D3's private backing storage over the game alias.
+    name = m.group(1).removesuffix('__rom')
+    return name + ('+' + m.group(2) if m.group(2) else '')
 
 
 class Tap(gdb.Breakpoint):
