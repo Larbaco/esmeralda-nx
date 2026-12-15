@@ -1,0 +1,81 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 12:35:22 -0300
+Subject: [PATCH] native: QoL reusable TMs
+
+REUSABLE TMS: teaching a TM keeps it in the bag, as teaching an HM does
+(Task_LearnedMove). The bag shows a TM without its quantity, as it shows an
+HM, and a shop does not buy one (the game's "I can't buy that"), so a TM
+given once is not lost by a sale. Buying is unchanged. The save's quantity
+is the one the player had: nothing new is stored. Each kept and refused TM
+is logged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/item_menu.c  | 11 +++++++++++
+ src/party_menu.c |  7 +++++++
+ 2 files changed, 18 insertions(+)
+
+diff --git a/src/item_menu.c b/src/item_menu.c
+index 99d0ee2e5..42b6f3dd0 100755
+--- a/src/item_menu.c
++++ b/src/item_menu.c
+@@ -2,6 +2,7 @@
+ #include "item_menu.h"
+ #ifdef PLATFORM_NATIVE
+ #include "platform/port_settings.h"
++#include "port_qol_moves.h"
+ #endif
+ #include "battle.h"
+ #include "battle_controllers.h"
+@@ -980,7 +981,12 @@ static void BagMenu_ItemPrintCallback(u8 windowId, u32 itemIndex, u8 y)
+             offset = GetStringRightAlignXOffset(FONT_NARROW, gStringVar4, 119);
+             BagMenu_Print(windowId, FONT_NARROW, gStringVar4, offset, y, 0, 0, TEXT_SKIP_DRAW, COLORID_NORMAL);
+         }
++#ifdef PLATFORM_NATIVE
++        // QoL: a reusable TM shows no quantity, as an HM.
++        else if (gBagPosition.pocket != KEYITEMS_POCKET && GetItemImportance(itemId) == FALSE && !QolTmIsReusable(itemId))
++#else
+         else if (gBagPosition.pocket != KEYITEMS_POCKET && GetItemImportance(itemId) == FALSE)
++#endif
+         {
+             // Print item quantity
+             ConvertIntToDecimalStringN(gStringVar1, itemQuantity, STR_CONV_MODE_RIGHT_ALIGN, BAG_ITEM_CAPACITY_DIGITS);
+@@ -2085,7 +2091,12 @@ static void Task_ItemContext_Sell(u8 taskId)
+ {
+     s16 *data = gTasks[taskId].data;
+ 
++#ifdef PLATFORM_NATIVE
++    // QoL: a reusable TM is not sold, as an HM is not.
++    if (GetItemPrice(gSpecialVar_ItemId) == 0 || QolReusableTm(gSpecialVar_ItemId, "not sold"))
++#else
+     if (GetItemPrice(gSpecialVar_ItemId) == 0)
++#endif
+     {
+         CopyItemName(gSpecialVar_ItemId, gStringVar2);
+         StringExpandPlaceholders(gStringVar4, gText_CantBuyKeyItem);
+diff --git a/src/party_menu.c b/src/party_menu.c
+index 1f6e06eb1..52abcd1bb 100755
+--- a/src/party_menu.c
++++ b/src/party_menu.c
+@@ -1,5 +1,8 @@
+ #include "global.h"
+ #include "malloc.h"
++#ifdef PLATFORM_NATIVE
++#include "port_qol_moves.h"
++#endif
+ #include "battle.h"
+ #include "battle_anim.h"
+ #include "battle_controllers.h"
+@@ -4776,7 +4779,11 @@ static void Task_LearnedMove(u8 taskId)
+     if (move[1] == 0)
+     {
+         AdjustFriendship(mon, FRIENDSHIP_EVENT_LEARN_TMHM);
++#ifdef PLATFORM_NATIVE
++        if (item < ITEM_HM01 && !QolReusableTm(item, "kept"))
++#else
+         if (item < ITEM_HM01)
++#endif
+             RemoveBagItem(item, 1);
+     }
+     GetMonNickname(mon, gStringVar1);

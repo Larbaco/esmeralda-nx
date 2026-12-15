@@ -1,0 +1,180 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 12:34:52 -0300
+Subject: [PATCH] native: the QOL page's W2 rows: reusable TMs, trade
+ evolutions, forget HMs
+
+Three more QoL toggles (docs/NEXT.md, QoL W2) on the QOL page, OFF by
+default (the original game), kept in settings.txt and never in the save:
+REUSABLE TMS, NO-TRADE EVOS and FORGET HMS, their settings before the
+bindings. include/port_qol_moves.h and src/port_qol_moves.c (native only)
+hold what the three need where they act, and their boot.log lines, which
+name pret's constants through PlatformQolName.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ include/platform/port_settings.h |  6 +++
+ include/port_qol_moves.h         | 20 +++++++++
+ src/option_menu.c                |  9 ++++
+ src/port_qol_moves.c             | 74 ++++++++++++++++++++++++++++++++
+ 4 files changed, 109 insertions(+)
+ create mode 100644 include/port_qol_moves.h
+ create mode 100644 src/port_qol_moves.c
+
+diff --git a/include/platform/port_settings.h b/include/platform/port_settings.h
+index 288796535..59176ad03 100644
+--- a/include/platform/port_settings.h
++++ b/include/platform/port_settings.h
+@@ -22,6 +22,9 @@ enum
+     PORT_SETTING_QOL_REPEL_PROMPT,
+     PORT_SETTING_QOL_PC_B_DROP,
+     PORT_SETTING_QOL_EXP_SHARE_ALL,
++    PORT_SETTING_QOL_REUSABLE_TMS,
++    PORT_SETTING_QOL_TRADE_EVOS,
++    PORT_SETTING_QOL_FORGET_HMS,
+     PORT_BIND_A,
+     PORT_BIND_B,
+     PORT_BIND_SELECT,
+@@ -96,6 +99,9 @@ void PlatformQolBagPocket(int key, int fromPocket);
+ void PlatformQolMoveEffect(int move, int type1, int type2, int effect);
+ // A QoL action that fired: "qol: " and format with value.
+ void PlatformQolEvent(const char *format, int value);
++// pret's constant for value without its prefix ("SURF" for "MOVE_"), for
++// the text of a PlatformQolEvent; "?" when there is none.
++const char *PlatformQolName(const char *prefix, int value);
+ 
+ // Physical buttons in bit order. A binding stores the action's offset
+ // from its own button (zero always means the factory assignment).
+diff --git a/include/port_qol_moves.h b/include/port_qol_moves.h
+new file mode 100644
+index 000000000..76f8dcfe0
+--- /dev/null
++++ b/include/port_qol_moves.h
+@@ -0,0 +1,20 @@
++#ifndef GUARD_PORT_QOL_MOVES_H
++#define GUARD_PORT_QOL_MOVES_H
++
++// esmeralda-nx's QoL W2 (docs/NEXT.md): REUSABLE TMS, NO-TRADE EVOS and
++// FORGET HMS. Off (include/platform/port_settings.h), the game is unchanged.
++
++// REUSABLE TMS: TRUE for a TM (not an HM) while the toggle is on.
++bool8 QolTmIsReusable(u16 item);
++// The same, logged as "reusable TM <item> <what>".
++bool8 QolReusableTm(u16 item, const char *what);
++// NO-TRADE EVOS: TRUE for an item some Pokemon evolves by trading while
++// holding (gEvolutionTable's EVO_TRADE_ITEM), while the toggle is on.
++bool8 QolIsTradeEvolutionItem(u16 item);
++// The boot.log line of an evolution the toggle allowed.
++void QolLogTradeEvolution(u16 species, u16 targetSpecies, u16 item);
++// FORGET HMS: whether move may not be forgotten (the game's HM check),
++// FALSE for every move while the toggle is on; log notes an HM let go.
++bool8 QolHmCantBeForgotten(u16 move, bool8 log);
++
++#endif // GUARD_PORT_QOL_MOVES_H
+diff --git a/src/option_menu.c b/src/option_menu.c
+index cab003497..b20cbd5dd 100644
+--- a/src/option_menu.c
++++ b/src/option_menu.c
+@@ -1062,6 +1062,12 @@ static const u8 sText_QolPcBDrop[] = _("PC: B DROPS");
+ static const u8 sText_QolPcBDropPt[] = _("PC: B SOLTA");
+ static const u8 sText_QolExpShareAll[] = _("EXP. SHARE ALL");
+ static const u8 sText_QolExpShareAllPt[] = _("EXP. P/ TODOS");
++static const u8 sText_QolReusableTms[] = _("REUSABLE TMs");
++static const u8 sText_QolReusableTmsPt[] = _("MT REUTILIZÁVEL");
++static const u8 sText_QolTradeEvos[] = _("NO-TRADE EVOS");
++static const u8 sText_QolTradeEvosPt[] = _("EVOL. SEM TROCA");
++static const u8 sText_QolForgetHms[] = _("FORGET HMs");
++static const u8 sText_QolForgetHmsPt[] = _("ESQUECER MO");
+ static const u8 sText_QolInstant[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}INSTANT");
+ static const u8 sText_QolInstantPt[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}IMEDIATA");
+ static const u8 sText_QolScrollUp[] = _("{UP_ARROW}");
+@@ -1086,6 +1092,9 @@ static const struct PortOptionRow sQolOptionRows[] =
+     QOL_TOGGLE(PORT_SETTING_QOL_REPEL_PROMPT, sText_QolRepelPrompt),
+     QOL_TOGGLE(PORT_SETTING_QOL_PC_B_DROP, sText_QolPcBDrop),
+     QOL_TOGGLE(PORT_SETTING_QOL_EXP_SHARE_ALL, sText_QolExpShareAll),
++    QOL_TOGGLE(PORT_SETTING_QOL_REUSABLE_TMS, sText_QolReusableTms),
++    QOL_TOGGLE(PORT_SETTING_QOL_TRADE_EVOS, sText_QolTradeEvos),
++    QOL_TOGGLE(PORT_SETTING_QOL_FORGET_HMS, sText_QolForgetHms),
+ };
+ 
+ #define QOL_ROW_CANCEL ARRAY_COUNT(sQolOptionRows)
+diff --git a/src/port_qol_moves.c b/src/port_qol_moves.c
+new file mode 100644
+index 000000000..2f809aa69
+--- /dev/null
++++ b/src/port_qol_moves.c
+@@ -0,0 +1,74 @@
++// esmeralda-nx: QoL W2 (include/port_qol_moves.h). Each runs only with its
++// toggle on (include/platform/port_settings.h); off, the game is unchanged.
++#ifdef PLATFORM_NATIVE
++#include <stdio.h>
++#include "global.h"
++#include "platform/port_settings.h"
++#include "item.h"
++#include "pokemon.h"
++#include "port_qol_moves.h"
++#include "constants/items.h"
++
++extern const struct Evolution gEvolutionTable[][EVOS_PER_MON];
++
++bool8 QolTmIsReusable(u16 item)
++{
++    return PlatformSettingGet(PORT_SETTING_QOL_REUSABLE_TMS) && item >= ITEM_TM01 && item < ITEM_HM01;
++}
++
++bool8 QolReusableTm(u16 item, const char *what)
++{
++    char event[64];
++
++    if (!QolTmIsReusable(item))
++        return FALSE;
++    snprintf(event, sizeof event, "reusable TM %s %s", PlatformQolName("ITEM_", item), what);
++    PlatformQolEvent(event, 0);
++    return TRUE;
++}
++
++bool8 QolIsTradeEvolutionItem(u16 item)
++{
++    u32 species, i;
++
++    if (!PlatformSettingGet(PORT_SETTING_QOL_TRADE_EVOS) || item == ITEM_NONE)
++        return FALSE;
++    for (species = 0; species < NUM_SPECIES; species++)
++    {
++        for (i = 0; i < EVOS_PER_MON; i++)
++        {
++            if (gEvolutionTable[species][i].method == EVO_TRADE_ITEM && gEvolutionTable[species][i].param == item)
++                return TRUE;
++        }
++    }
++    return FALSE;
++}
++
++void QolLogTradeEvolution(u16 species, u16 targetSpecies, u16 item)
++{
++    char event[96];
++
++    if (item == ITEM_NONE)
++        snprintf(event, sizeof event, "trade evolution %s -> %s, level up", PlatformQolName("SPECIES_", species),
++                 PlatformQolName("SPECIES_", targetSpecies));
++    else
++        snprintf(event, sizeof event, "trade evolution %s -> %s, item %s", PlatformQolName("SPECIES_", species),
++                 PlatformQolName("SPECIES_", targetSpecies), PlatformQolName("ITEM_", item));
++    PlatformQolEvent(event, 0);
++}
++
++bool8 QolHmCantBeForgotten(u16 move, bool8 log)
++{
++    char event[64];
++
++    if (!IsHMMove2(move))
++        return FALSE;
++    if (!PlatformSettingGet(PORT_SETTING_QOL_FORGET_HMS))
++        return TRUE;
++    if (!log)
++        return FALSE;
++    snprintf(event, sizeof event, "forget HM %s allowed", PlatformQolName("MOVE_", move));
++    PlatformQolEvent(event, 0);
++    return FALSE;
++}
++#endif

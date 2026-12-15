@@ -22,7 +22,7 @@ static void qol_log(const char *event)
 }
 
 /* pret's constant for value, without its prefix ("WATER_GUN" for MOVE_). */
-static const char *constant_name(const char *prefix, long value)
+const char *PlatformQolName(const char *prefix, int value)
 {
     size_t size = strlen(prefix);
 
@@ -57,7 +57,7 @@ void PlatformQolMoveEffect(int move, int type1, int type2, int effect)
     };
     char event[128];
 
-    snprintf(event, sizeof event, "effectiveness move=%s vs types=%s,%s -> %s", constant_name("MOVE_", move),
-             constant_name("TYPE_", type1), constant_name("TYPE_", type2), kEffects[effect]);
+    snprintf(event, sizeof event, "effectiveness move=%s vs types=%s,%s -> %s", PlatformQolName("MOVE_", move),
+             PlatformQolName("TYPE_", type1), PlatformQolName("TYPE_", type2), kEffects[effect]);
     qol_log(event);
 }
