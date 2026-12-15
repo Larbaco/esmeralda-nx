@@ -19,9 +19,11 @@ except the port's own files listed in own_assets.txt beside the table.
 import hashlib
 import os
 import sys
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from incbin import load_own_assets, site_files  # noqa: E402
+from romfonts import original_asset, width_assets  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEFAULT_OUT = os.path.join(ROOT, "platform", "dist", "rom_assets.tsv")
@@ -43,11 +45,11 @@ def main(argv):
         return 1
 
     own = load_own_assets(os.path.join(os.path.dirname(os.path.abspath(out)), "own_assets.txt"))
-    paths = sorted({path for _, path in site_files(pret)} - own)
+    widths = width_assets(Path(pret, "src/fonts.c").read_text())
+    paths = sorted(({path for _, path in site_files(pret)} - own) | widths.keys())
     rows, missing, repeated = [], [], 0
     for path in paths:
-        with open(os.path.join(pret, path), "rb") as f:
-            data = f.read()
+        data = widths.get(path) or original_asset(path, Path(pret, path).read_bytes())
         if not data:
             missing.append(path + " (empty)")
             continue

@@ -51,6 +51,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python3 -I leaves it off
+import romfonts  # noqa: E402
 from incbin import (INCBIN_RE, OPENERS, IncbinError, inc_call, is_inc, load_own_assets, load_table,  # noqa: E402
                     matching, tokens)
 
@@ -72,6 +73,7 @@ class Assets:
         self.table_path = table_path
         self.pret = pret
         self.checked = {}
+        self.widths = {}
 
     def kept(self, files):
         """True if an INC's files are all our own (compiled in as before)."""
@@ -87,8 +89,11 @@ class Assets:
         if path not in self.table:
             raise IncbinError("%s is not in %s (rerun tools/dist/gen-rom-table.py)" % (path, self.table_path))
         offset, size, sha1 = self.table[path]
-        with open(os.path.join(self.pret, path), "rb") as f:
-            data = f.read()
+        if path in self.widths:
+            data = self.widths[path]
+        else:
+            with open(os.path.join(self.pret, path), "rb") as f:
+                data = romfonts.original_asset(path, f.read())
         if len(data) != size or hashlib.sha1(data).hexdigest() != sha1:
             raise IncbinError("%s differs from %s's entry (rerun tools/dist/gen-rom-table.py)"
                               % (path, self.table_path))
@@ -274,6 +279,9 @@ def transform_item(toks, first, last, assets, text, state):
         for file in files:
             rom_offset, size = assets.entry(file)
             if size:
+                # High bit of the offset requests patch 0110 after the copy.
+                if file in assets.widths or romfonts.LATIN.fullmatch(file):
+                    rom_offset |= 1 << 31
                 sites.append(("(const char *)&%s__rom%s + %d" % (name, path, offset), rom_offset, size))
             offset += size
             total += size
@@ -328,6 +336,9 @@ def transform_item(toks, first, last, assets, text, state):
 
 def transform_c(text, assets):
     """The cpp output with every INC object made a ROM asset."""
+    if "LatinGlyphWidths" in text:
+        assets.widths = romfonts.width_assets(text)
+        text = romfonts.WIDTHS.sub(lambda m: f'{m[1]}[] = INCBIN_U8("{m[1]}")', text)
     toks = tokens(text)
     state = {}
     replacements = []
