@@ -1,0 +1,349 @@
+@ SSTidalCorridor_Text_ScottBattleFrontierInvite
+< SCOTT: Well, hi, hi!\n
+< {PLAYER}{KUN}, {PLAYER}{KUN}!\p
+< Something's come up, so I have to\n
+< disembark, but am I glad to see you!\p
+< Congratulations, LEAGUE CHAMPION!\p
+< There's a place I'd like to invite\n
+< someone like you.\p
+< It's the…\n
+< BATTLE FRONTIER!\p
+< What's the place like?\n
+< You'll understand when you see it!\p
+< I've spoken with the ship's CAPTAIN\n
+< about this.\p
+< The next time you take a ferry,\n
+< you should be able to sail to\l
+< the BATTLE FRONTIER.\p
+< Okay, {PLAYER}{KUN}, I'll be waiting for you\n
+< at the BATTLE FRONTIER!
+> SCOTT: Ora, olá, olá! {PLAYER}{KUN},\n
+> {PLAYER}{KUN}!\p
+> Surgiu um imprevisto e preciso\n
+> desembarcar, mas que bom encontrar\l
+> você!\p
+> Parabéns pelo título de CAMPEÃO da\n
+> LIGA!\p
+> Tem um lugar que eu gostaria de\n
+> convidar você pra conhecer.\p
+> É a…\n
+> FRONTEIRA DE BATALHA!\p
+> Como é lá? Você vai entender quando\n
+> vir!\p
+> Já falei com o CAPITÃO do navio sobre\n
+> isso.\p
+> Da próxima vez que pegar uma balsa,\n
+> você já vai poder ir pra FRONTEIRA DE\l
+> BATALHA.\p
+> Certo, {PLAYER}{KUN}, vou esperar você na\n
+> FRONTEIRA DE BATALHA!
+
+@ SSTidal_Text_FastCurrentsHopeYouEnjoyVoyage
+< This ferry is built to plow through\n
+< fast-running currents.\p
+< We hope you enjoy your voyage with us.\n
+< Feel free to explore the ship.
+> Esta balsa foi feita para enfrentar\n
+> correntezas fortes.\p
+> Boa viagem! Fique à vontade para\n
+> explorar o navio.
+
+@ SSTidal_Text_HopeYouEnjoyVoyage
+< We hope you enjoy your voyage on\n
+< our ferry.
+> Esperamos que aproveite a viagem a\n
+> bordo da nossa balsa.
+
+@ SSTidal_Text_MadeLandInSlateport
+< We have made land in SLATEPORT CITY.\n
+< Thank you for sailing with us.
+> Chegamos à CIDADE SLATEPORT.\n
+> Agradecemos por viajar conosco.
+
+@ SSTidal_Text_MadeLandInLilycove
+< We have made land in LILYCOVE CITY.\n
+< Thank you for sailing with us.
+> Chegamos à CIDADE LILYCOVE.\n
+> Agradecemos por viajar conosco.
+
+@ SSTidalCorridor_Text_CanRestInCabin2
+< It'll be some time before we make land,\n
+< I reckon.\p
+< You can rest up in your cabin if you'd\n
+< like. Your cabin's No. 2.\p
+< The bed in there is soft and plushy.\n
+< I can attest to how comfy it is!
+> Acho que ainda vai demorar um pouco pra\n
+> gente chegar.\p
+> Se quiser, descanse na sua cabine. É a\n
+> de nº 2.\p
+> A cama de lá é bem fofinha e macia.\n
+> Posso garantir que é uma delícia!
+
+@ SSTidalCorridor_Text_WeveArrived
+< We've arrived!
+> Chegamos!
+
+@ SSTidalCorridor_Text_VisitOtherCabins
+< Go visit other cabins.\n
+< TRAINERS bored of the boat trip will\l
+< be itching to battle.
+> Visite as outras cabines. Os\n
+> TREINADORES entediados com a viagem\l
+> devem estar loucos pra batalhar.
+
+@ SSTidalCorridor_Text_EnjoyYourCruise
+< Enjoy your cruise!
+> Aproveite o cruzeiro!
+
+@ SSTidalCorridor_Text_HorizonSpreadsBeyondPorthole
+< The horizon spreads beyond\n
+< the porthole.
+> Pela escotilha, dá pra ver o horizonte a\n
+> perder de vista.
+
+@ SSTidalCorridor_Text_BrineyWelcomeAboard
+< MR. BRINEY: Welcome aboard, {PLAYER}{KUN}!\p
+< They made me honorary captain of\n
+< the S.S. TIDAL!\p
+< You can call me CAPTAIN BRINEY now!\p
+< You know, I retired once before,\n
+< but when I saw this majestic ship…\p
+< Let me just say, it stirred my sleeping\n
+< soul as a sailor!
+> SR. BRINEY: Que bom ter você a bordo,\n
+> {PLAYER}{KUN}!\p
+> Me fizeram capitão honorário do S.S.\n
+> TIDAL!\p
+> Agora pode me chamar de CAPITÃO\n
+> BRINEY!\p
+> Sabe, eu já tinha me aposentado, mas\n
+> quando vi este navio majestoso…\p
+> Digamos que minha alma de marinheiro\n
+> despertou de um longo sono!
+
+@ SSTidalCorridor_Text_Peeko
+< PEEKO: Pihyo pihyohyo…
+> PEEKO: Pihyo pihyohyo…
+
+@ SSTidalCorridor_Text_Cabin1
+< Cabin 1
+> Cabine 1
+
+@ SSTidalCorridor_Text_Cabin2
+< Cabin 2
+> Cabine 2
+
+@ SSTidalCorridor_Text_Cabin3
+< Cabin 3
+> Cabine 3
+
+@ SSTidalCorridor_Text_Cabin4
+< Cabin 4
+> Cabine 4
+
+@ SSTidalLowerDeck_Text_PhillipIntro
+< Arrrgh! I'm fed up and dog-tired of\n
+< cleaning this huge place!\p
+< Let's have a quick battle!
+> Argh! Já cansei de limpar esse lugar\n
+> enorme! Não aguento mais!\p
+> Que tal uma batalha rapidinha?
+
+@ SSTidalLowerDeck_Text_PhillipDefeat
+< Little bro, I lost!
+> Maninho, perdi!
+
+@ SSTidalLowerDeck_Text_PhillipPostBattle
+< We're the CLEANUP BROTHERS!\p
+< The old one dumps the detergent,\n
+< and the young one does the scrubbing!
+> Somos os IRMÃOS DA LIMPEZA!\p
+> O mais velho joga o detergente e o mais\n
+> novo esfrega!
+
+@ SSTidalLowerDeck_Text_LeonardIntro
+< This is the bottom of the ship's hull.\n
+< There's plenty of room.\l
+< It'll be alright for a POKéMON battle.
+> Aqui é o fundo do casco do navio. Tem\n
+> espaço de sobra. Dá pra fazer uma\l
+> batalha POKéMON sem problema.
+
+@ SSTidalLowerDeck_Text_LeonardDefeat
+< Big bro, I lost!
+> Manão, perdi!
+
+@ SSTidalLowerDeck_Text_LeonardPostBattle
+< We're the CLEANUP BROTHERS!\p
+< The old one dumps the detergent,\n
+< and the young one does the scrubbing!
+> Somos os IRMÃOS DA LIMPEZA!\p
+> O mais velho joga o detergente e o mais\n
+> novo esfrega!
+
+@ SSTidalRooms_Text_TakeRestOnBed
+< There's a bed…\n
+< Let's take a rest.
+> Tem uma cama aqui… Hora de descansar.
+
+@ SSTidalRooms_Text_ColtonIntro
+< I often sail to LILYCOVE CITY.\p
+< I enjoy attending CONTESTS,\n
+< you see.
+> Sempre viajo pra CIDADE LILYCOVE.\p
+> É que eu adoro assistir aos CONCURSOS.
+
+@ SSTidalRooms_Text_ColtonDefeat
+< That was an enjoyable match!
+> Que batalha divertida!
+
+@ SSTidalRooms_Text_ColtonPostBattle
+< I get so excited imagining what kinds\n
+< of POKéMON I'll get to see in the next\l
+< CONTEST. The anticipation of it thrills!
+> Só de imaginar os POKéMON que vou ver\n
+> no próximo CONCURSO, já me animo. Que\l
+> expectativa!
+
+@ SSTidalRooms_Text_MicahIntro
+< Are your friends strong?
+> Seus amigos são fortes?
+
+@ SSTidalRooms_Text_MicahDefeat
+< Your friends are, indeed, strong.
+> Seus amigos são fortes mesmo.
+
+@ SSTidalRooms_Text_MicahPostBattle
+< Friends need not be human.\n
+< For me, POKéMON are treasured friends!
+> Amigos não precisam ser humanos. Meus\n
+> POKéMON são amigos preciosos!
+
+@ SSTidalRooms_Text_ThomasIntro
+< Child…\n
+< Did you knock on the door?
+> Criança… Você bateu antes de entrar?
+
+@ SSTidalRooms_Text_ThomasDefeat
+< A loss is to be accepted without haste\n
+< or panic.
+> Uma derrota se aceita com calma, sem\n
+> perder a compostura.
+
+@ SSTidalRooms_Text_ThomasPostBattle
+< To be never ruffled in any situation is\n
+< the GENTLEMAN's code of conduct.
+> Manter a calma em qualquer situação é a\n
+> regra de ouro do CAVALHEIRO.
+
+@ SSTidalRooms_Text_JedIntro
+< JED: I feel a little shy about this, but…\n
+< We'll show you our lovey-dovey power!
+> JED: Fico meio sem jeito, mas… Vamos\n
+> mostrar o poder do nosso amorzinho!
+
+@ SSTidalRooms_Text_JedDefeat
+< JED: Sigh…
+> JED: Ai, ai…
+
+@ SSTidalRooms_Text_JedPostBattle
+< JED: It's the first time that our lovey-\n
+< dovey power couldn't prevail!\l
+< You must be an awesome TRAINER!
+> JED: É a primeira vez que o poder do\n
+> nosso amorzinho não vence! Você deve\l
+> ser fera em treinar POKéMON!
+
+@ SSTidalRooms_Text_JedNotEnoughMons
+< JED: You only have one POKéMON?\n
+< Isn't that just too lonesome?
+> JED: Você só tem um POKéMON? Não dá uma\n
+> solidão danada?
+
+@ SSTidalRooms_Text_LeaIntro
+< LEA: I feel a little silly, but…\n
+< We'll show you our lovey-dovey power!
+> LEA: Me sinto meio boba, mas… Vamos\n
+> mostrar o poder do nosso amorzinho!
+
+@ SSTidalRooms_Text_LeaDefeat
+< LEA: Oh, boo!
+> LEA: Ah, poxa!
+
+@ SSTidalRooms_Text_LeaPostBattle
+< LEA: I can't believe it!\n
+< Our lovey-dovey power failed…\l
+< You must be an awesome TRAINER!
+> LEA: Não acredito! O poder do nosso\n
+> amorzinho falhou… Você deve ser fera\l
+> em treinar POKéMON!
+
+@ SSTidalRooms_Text_LeaNotEnoughMons
+< LEA: I wanted to battle…\n
+< But you don't even have two POKéMON…
+> LEA: Eu queria batalhar… Mas você nem\n
+> tem dois POKéMON…
+
+@ SSTidalRooms_Text_GarretIntro
+< Ah, you've come just in time.\p
+< I'm bored, you see.\n
+< You may entertain me.
+> Ah, chegou bem na hora.\p
+> Estou morrendo de tédio. Pode me\n
+> distrair um pouco.
+
+@ SSTidalRooms_Text_GarretDefeat
+< …That will do.
+> …Já chega.
+
+@ SSTidalRooms_Text_GarretPostBattle
+< Perhaps I shall get Father to acquire\n
+< a yacht for me.\l
+< A yacht for me and POKéMON!
+> Talvez eu peça ao papai que me compre\n
+> um iate. Um iate só pra mim e meus\l
+> POKéMON!
+
+@ SSTidalRooms_Text_NaomiIntro
+< Oh, you're such an adorable TRAINER.\n
+< Would you like to have tea?\l
+< Or would you rather battle?
+> Ah, que encanto de pessoa! Aceita um\n
+> chá? Ou prefere batalhar?
+
+@ SSTidalRooms_Text_NaomiDefeat
+< I see.\n
+< You're the active sort.
+> Entendo. Você gosta mesmo é de ação.
+
+@ SSTidalRooms_Text_NaomiPostBattle
+< A world cruise on a luxury liner has its\n
+< charms, I must say…\p
+< But, I will admit there is an appealing\n
+< side to touring HOENN by ferry.
+> Uma volta ao mundo num navio de luxo\n
+> tem seu charme, devo dizer…\p
+> Mas admito que passear por HOENN de\n
+> balsa também tem seus encantos.
+
+@ SSTidalRooms_Text_NotSuspiciousTakeThis
+< Uh… Hi! I… I'm not acting suspicious!\n
+< Uh… You can have this! For free!\p
+< It… Honestly, I didn't SNATCH it from\n
+< someone! I'd never do such a thing!\l
+< It's clean! You can use it!
+> Hã… Oi! Eu… Não tô fazendo nada\n
+> suspeito! É… Pode levar isto! De graça!\p
+> Eu… Juro que não arrebatei isso de\n
+> ninguém! Nunca faria uma coisa dessas!\l
+> É de procedência! Pode usar!
+
+@ SSTidalRooms_Text_ExplainSnatch
+< SNATCH steals the beneficial effects\n
+< of certain moves before they can be\l
+< used by a foe or ally.
+> ARREBATADOR rouba os efeitos\n
+> benéficos de certos golpes antes que\l
+> um inimigo ou aliado possa\l
+> aproveitá-los.
