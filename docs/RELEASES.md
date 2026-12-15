@@ -2,9 +2,8 @@
 
 The workflow is `.github/workflows/release.yml`, modelled on dw3-switch's
 `switch-release.yml`. `tools/dist/release.py` holds the tag rules and packs
-the files. The first public release needs the owner's steps in
-`docs/evidence/d5/audit.md` first: deleting the pre-D4 artifacts, the email
-decision and the visibility flip.
+the files. The first public release, `v0.1.0-preview.1`, was published on
+2026-12-15 (below).
 
 ## Tags
 
@@ -72,10 +71,27 @@ Locally, after `NX_APP_VERSION=0.1.0-preview.1 tools/build-nx.sh`:
 ## The D5 dry run (2026-12-15)
 
 Run 49472167900 (Actions → release, tag `v0.1.0-preview.1`, publish unticked,
-on `9977417`) passed every step and skipped the publishing step. Its three
+on `9977417`, a pre-rewrite SHA: see `docs/evidence/d5/commit-map.txt`)
+passed every step and skipped the publishing step. Its three
 files hold only the NRO and README in the SD zip, and the ELF and
 `BUILD_ID.txt` in the ELF zip. The NRO is SHA-1
 `d4034b5dbec206e4661bf638f65cba9835947dfd`, with build ID `04158a56…` (equal
 to the ELF's) and hbmenu version `0.1.0-preview.1`. Its CI leak check found
 0 bytes. Locally, `leak-check.py --rom --fail-on-rom` on the same NRO found
-0 unbudgeted bytes. No tag and no release were created.
+0 unbudgeted bytes. No tag and no release were created. The run and its
+artifact were deleted on 2026-12-15 with the other pre-rewrite runs, whose
+metadata held the old email address.
+
+## v0.1.0-preview.1 (2026-12-15)
+
+https://github.com/Larbaco/esmeralda-nx/releases/tag/v0.1.0-preview.1, a
+prerelease, published by run 49539642225 (tag push) on `8c64457`. Its three
+files: `esmeralda-nx-v0.1.0-preview.1.zip` (`switch/esmeralda-nx/README.txt`
+and `switch/esmeralda-nx/esmeraldanx.nro`), `esmeralda-nx-v0.1.0-preview.1-elf.zip`
+(`esmeralda-nx.elf`, `BUILD_ID.txt`) and `README.txt`, the release body. No
+`.gba`, `.bin` or `.sav`. The NRO is SHA-1
+`9e4a133d69ae824178603296f16a05a2b1f77a19`, build ID `614cbf34…`. On the
+NRO downloaded from the release, `leak-check.py` with the five fail flags
+found 0 bytes in every category (`--tables` pointed at a local build of the
+same commit, since the ELF zip has no build tree), and
+`--rom --fail-on-rom` found 192 bytes, all budgeted, 0 not budgeted.

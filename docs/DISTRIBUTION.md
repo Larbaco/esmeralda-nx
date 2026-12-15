@@ -19,7 +19,8 @@ not affiliated with ...".
    official box art as the icon in public releases too, as an exception to
    rule 1 (2026-12-14). It was first allowed for private
    use only (CLAUDE.md rule 1).
-3. **The repo is private.** The owner decided on 2026-12-14 that **this
+3. ~~**The repo is private.**~~ Settled by D5 (2026-12-15): this
+   repository is public. The owner decided on 2026-12-14 that **this
    repo** becomes the public one (see the pre-public audit in D5). Before
    that, the plan allowed a public repo, or a
    public release repo that holds only code and the NRO.
@@ -702,5 +703,58 @@ history, the visibility, the tag and the release.
 - **The notes:** `platform/switch/release/NOTES.md`, in English and
   Portuguese, with the own-ROM and not-affiliated lines in the dw3 style.
 - **The README:** rewritten for the public, with a PT-BR section.
-- **License:** none added. The audit recommends MIT, scoped to the files
-  written for this project.
+- **License:** none added in `d5-prep`. The owner then chose MIT, scoped
+  to the files written for this project (`LICENSE`, added in D5).
+
+## D5 — done (2026-12-15)
+
+The owner chose the audit's recommendations and had them carried out on
+2026-12-15. Evidence: `docs/evidence/d5/audit.md` ("The rewrite as run").
+
+- **Content fixes**, merged into `p1-build` before the rewrite: the scoped
+  MIT `LICENSE` (it excludes the pret submodule, `patches/`,
+  `translations/`, the icon and any game-derived data; `README.md` says so
+  in both languages), portable defaults for the Ryujinx scripts
+  (`RYU_ROOT`, `RYU_SEED`, `RYU_BIN`) and the shorter `FONTES.md`. The
+  screenshots stay, by the owner's decision.
+- **History rewrite** with `git filter-repo`: one noreply identity on every
+  commit and patch header, and no Switch user ID, LAN address or machine
+  path left in any object or message. `history-scan.py` is clean and
+  `tools/perf-gates.sh` passes on the rewritten tip in a fresh clone. Every
+  SHA changed: older SHAs in the docs map through
+  `docs/evidence/d5/commit-map.txt`. Only `main` and `p1-build` were
+  force-pushed.
+- **Actions:** the 19 pre-D4 artifacts were deleted (H1). All 23
+  pre-rewrite workflow runs were deleted too, with their logs and the 3
+  later artifacts, because the runs' metadata still showed the old email
+  address. Artifacts and logs are kept 14 days. Fork pull requests from
+  any outside contributor need approval before their workflows run.
+- **Public** since 2026-12-15.
+- **Release `v0.1.0-preview.1`:** https://github.com/Larbaco/esmeralda-nx/releases/tag/v0.1.0-preview.1, a prerelease, built by run
+  49539642225 on `8c64457`. Assets: `esmeralda-nx-v0.1.0-preview.1.zip`
+  (`switch/esmeralda-nx/esmeraldanx.nro` and `README.txt`),
+  `esmeralda-nx-v0.1.0-preview.1-elf.zip` (`esmeralda-nx.elf`,
+  `BUILD_ID.txt`) and `README.txt`. NRO SHA-1
+  `9e4a133d69ae824178603296f16a05a2b1f77a19`. The NRO downloaded from the
+  release passes `leak-check.py` with all five fail flags (0 bytes in every
+  category), and `--rom --fail-on-rom` finds 192 bytes, all budgeted, 0 not
+  budgeted.
+
+### Residual risks
+
+- GitHub still serves the pre-rewrite commits by SHA, with the old email
+  address, until its garbage collection drops them. Only GitHub Support can
+  purge them sooner ("remove cached views / dangling commits").
+- The owner's machine keeps the old history: the local-only branches, the
+  worktrees and the backup bundles. Pushing an old branch would bring the
+  old commits back.
+
+### What is left
+
+- Owner: GitHub → Settings → Emails, "Keep my email address private" and
+  "Block command line pushes that expose my email".
+- The feature track: QoL waves W1–W3, music at normal speed, the map
+  zoom-out (`docs/NEXT.md`), each shipped as a new tag.
+- The translation track: the review, then wave 4.
+- At each pret bump: regenerate the table and run `--fail-on-rom` locally
+  (above, "What is left before D5").
