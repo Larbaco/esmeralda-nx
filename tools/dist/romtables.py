@@ -47,7 +47,6 @@ import re
 import struct
 import subprocess
 import sys
-from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -462,17 +461,11 @@ def process(rows, obj_path, objcopy, c_mode):
         if hashlib.sha1(piece).hexdigest() != sha1:
             raise TableError(f"{obj_path}: {symbol}+{offset} ({size} bytes) differs from {TABLE.name}: "
                              "a patch changed it; rerun tools/dist/romtables.py table after deleting its rows")
+        if (sec, start, start + size, rom_offset, size) not in sites:
+            raise TableError(f"{obj_path}: {symbol}+{offset} ({size} bytes) has no registry entry")
         ranges.append((s[4] + start, piece, rom_offset))
         if not s[2] & SHF_WRITE or name.startswith(".data.rel.ro"):
             rename.add(name)
-    # Every zeroed range must have its registry entry, or it would stay zero.
-    entries = Counter()
-    for index, name in enumerate(obj.names):
-        if name == SITE_SECTION:
-            entries.update((rom, size) for _, rom, size in struct.iter_unpack("<QII", obj.contents(index)))
-    missing = Counter((rom_offset, len(piece)) for _, piece, rom_offset in ranges) - entries
-    if missing:
-        raise TableError(f"{obj_path}: {sum(missing.values())} ranges have no registry entry")
     blobs = bytearray()
     for at, piece, rom_offset in ranges:
         obj.data[at:at + len(piece)] = bytes(len(piece))
