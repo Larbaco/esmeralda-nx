@@ -413,8 +413,25 @@ Choices the owner may revisit:
 
 `tests/qol/run.sh` (the `qol` group of `tools/perf-gates.sh`) plays the
 page, then each scenario from the menus replay's save in Petalburg with
-every toggle off and with its toggle on. A replay given `--save` now starts
-from a copy of it. Evidence: `docs/evidence/qol-w1-field/` (`tools/evidence/qol-w1-field.sh`).
+every toggle off and with its toggle on (63 checks; `tests/qol/bars.replay`
+fails without the fix for the HP number found in review). A replay given
+`--save` now starts from a copy of it. Evidence:
+`docs/evidence/qol-w1-field/` (`tools/evidence/qol-w1-field.sh`), with the
+NRO's boot.log lines in `nx-boot-qol.txt`.
+
+Gates (branch `qol-w1-field` merged with the UI part, 2026-12-15):
+`tools/perf-gates.sh` passed all eight groups on both host builds
+(compiled in and from the ROM; menus 65 screenshots equal, saves 32 passed
+and 0 failed, settings 60, qol-ui 41, qol 63 checks, both
+`ESMERALDA_PPU_CHECK` runs 0 frames); `tests/translation/run.sh` passed on
+both; `tests/dist/` catalog (5,750 rows), fonts (5), songs (530) and
+tables (4,067 ranges) passed; `tools/dist/leak-check.py` found 0 bytes
+with all five `--fail-on` flags and `--elf`; `tests/route/run-nx.sh`
+matched all 390 log lines and 12 screenshots in Ryujinx;
+`tools/check-saves.sh --nro`, 23 passed, 0 failed; `tools/evidence/g7.sh`
+passed every check, its evidence unchanged. Under Ryujinx the NRO played
+`tests/qol/repel.replay` to the host's run log, pictures and `qol:` lines,
+and `tests/qol/page.replay` the same up to its host-only LANGUAGE step.
 
 ## Still open
 

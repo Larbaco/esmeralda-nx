@@ -1,0 +1,19 @@
+# The NRO under Ryujinx (tools/ryu-run.sh), boot.log's qol and settings lines.
+# tests/qol/page.replay: the QOL page; it stops at the LANGUAGE step, which
+# assumes the host's faded FILTER row (the Switch has FILTER). Up to there its
+# run log, the 7 pictures of the game and QOL pages and these lines equal the
+# host's (the port page differs only by FILTER, not faded).
+scene: qol options at frame 327
+scene: qol options at frame 339
+scene: qol_instant_text=on at frame 349
+scene: qol_bar_speed=instant at frame 353
+scene: qol_hold_text=on at frame 357
+scene: qol_run_indoors=on at frame 361
+scene: qol_b_toggles_run=on at frame 365
+scene: qol_repel_prompt=on at frame 373
+scene: qol_pc_b_drop=on at frame 377
+scene: qol_exp_share_all=on at frame 381
+# tests/qol/repel.replay with qol_repel_prompt=on, from tests/qol/repel-save.py's
+# fixture: run log (16 lines), both pictures and these lines equal the host's.
+qol: repel prompt, item 86 at frame 344
+qol: repel prompt: used, 100 steps at frame 645
