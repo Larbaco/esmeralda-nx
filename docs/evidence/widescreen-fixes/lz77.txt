@@ -1,0 +1,2 @@
+before: 21 LZ77 header warning(s) on tests/route/menus.replay
+after: 0 LZ77 header warning(s) on tests/route/menus.replay

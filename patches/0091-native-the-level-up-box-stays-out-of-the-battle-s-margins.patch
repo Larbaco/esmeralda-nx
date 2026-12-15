@@ -1,0 +1,90 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 00:18:58 -0300
+Subject: [PATCH] native: the level-up box stays out of the battle's margins
+
+The level-up box (Cmd_drawlvlupbox) is on BG1, against the GBA screen's
+right edge, at columns 18-29. BG1's battle map is 32 tiles across, 256
+dots, 28 fewer than the 284-dot wide frame: read on past the screen's
+edges, as patch 0090 has BG1-BG3 do, the left margin read map x 234-255
+and showed the box's right border a second time at the frame's left edge.
+While the box's corners are in BG1's buffer or its map in VRAM, BG1 draws
+nothing in the margins; the box stays where the GBA puts it. Nothing
+changes with --narrow.
+---
+ include/platform/battle_view.h |  5 +++--
+ src/battle_bg.c                | 32 +++++++++++++++++++++++++++++++-
+ 2 files changed, 34 insertions(+), 3 deletions(-)
+
+diff --git a/include/platform/battle_view.h b/include/platform/battle_view.h
+index dc8b8be44..75a3af0a3 100644
+--- a/include/platform/battle_view.h
++++ b/include/platform/battle_view.h
+@@ -22,7 +22,8 @@ int PlatformBattleViewMargin(void);
+ // to -1) at x + BGxHOFS + bias[x][0], one of the right margin (240 to 261) at
+ // x + BGxHOFS + bias[x][1], wrapping at the map's width. The platform copies
+ // the map. Only the next frame: the battle shows it again from every V-Blank
+-// handler while its screen is up.
+-void PlatformBattleViewShow(const unsigned short *bg0, const unsigned short bias[4][2]);
++// handler while its screen is up. The BGs in no_margins (bit n: BGn) draw
++// nothing in the margins instead.
++void PlatformBattleViewShow(const unsigned short *bg0, const unsigned short bias[4][2], unsigned no_margins);
+ 
+ #endif // GUARD_PLATFORM_BATTLE_VIEW_H
+diff --git a/src/battle_bg.c b/src/battle_bg.c
+index 0eda0c52d..85b54c027 100644
+--- a/src/battle_bg.c
++++ b/src/battle_bg.c
+@@ -26,6 +26,7 @@
+ #include "constants/trainers.h"
+ #ifdef PLATFORM_NATIVE
+ #include "platform/battle_view.h"
++#include "platform/port_settings.h"
+ #endif
+ 
+ struct BattleBackground
+@@ -780,6 +781,35 @@ static bool32 WidenTextbox(u16 *tilemap)
+     return TRUE;
+ }
+ 
++// The level-up box (Cmd_drawlvlupbox: HandleBattleWindow(18, 7, 29, 19,
++// WINDOW_BG1)) is on BG1, against the GBA screen's right edge. BG1's map is
++// 32 tiles (256 dots) across, 28 fewer than the wide frame, so read on past
++// the screen's edges the left margin showed the box's right border again
++// (map x 234-255: columns 29-31). True while the box's corners are in BG1's
++// buffer or in its map in VRAM: the next frame shows one of the two.
++#define LVLUP_BOX_LEFT 18
++#define LVLUP_BOX_TOP 7
++#define LVLUP_BOX_RIGHT 29
++static bool32 HasLevelUpBox(const u16 *map)
++{
++    return map != NULL
++        && map[LVLUP_BOX_TOP * TILEMAP_COLUMNS + LVLUP_BOX_LEFT] == 0x1022
++        && map[LVLUP_BOX_TOP * TILEMAP_COLUMNS + LVLUP_BOX_RIGHT] == 0x1024;
++}
++
++static bool32 LevelUpBoxShown(void)
++{
++    static bool8 sShown;
++    bool32 shown = GetBgAttribute(1, BG_ATTR_MAPBASEINDEX) == gBattleBgTemplates[1].mapBaseIndex
++        && (HasLevelUpBox(GetBgTilemapBuffer(1))
++            || HasLevelUpBox((const u16 *)BG_SCREEN_ADDR(gBattleBgTemplates[1].mapBaseIndex)));
++
++    if (shown && !sShown)
++        PlatformControlEvent("battle: level-up box, BG1 margins empty");
++    sShown = shown;
++    return shown;
++}
++
+ // From VBlankCB_Battle: the next frame is wide while BG0 is set up as the
+ // battle's and holds the text box (not, for one, under the caught Pokemon's
+ // Pokedex page, which keeps the battle's V-Blank handler and has no BG0;
+@@ -805,7 +835,7 @@ void ShowBattleWideView(void)
+         bias[3][0] = 24;
+         bias[3][1] = 512 - 24;
+     }
+-    PlatformBattleViewShow(sWideTextbox, bias);
++    PlatformBattleViewShow(sWideTextbox, bias, LevelUpBoxShown() ? 1 << 1 : 0);
+ }
+ #endif
+ 

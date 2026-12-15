@@ -13,7 +13,7 @@ Co-Authored-By: Codex <noreply@openai.com>
  #include "battle_pike.h"
  #include "battle_pyramid.h"
  #include "battle_pyramid_bag.h"
-@@ -62,7 +65,10 @@
+@@ -62,7 +65,10 @@ enum
      MENU_ACTION_PLAYER_LINK,
      MENU_ACTION_REST_FRONTIER,
      MENU_ACTION_RETIRE_FRONTIER,
@@ -23,12 +23,12 @@ Co-Authored-By: Codex <noreply@openai.com>
 +    MENU_ACTION_QUIT,
 +#endif
  };
-
+ 
  // Save status
-@@ -179,8 +185,22 @@
+@@ -179,8 +185,22 @@ static const struct WindowTemplate sWindowTemplate_PyramidPeak = {
      .baseBlock = 0x8
  };
-
+ 
 +#ifdef PLATFORM_NATIVE
 +static bool8 StartMenuQuitCallback(void);
 +static const u8 sQuit[] = _("QUIT GAME");
@@ -48,19 +48,18 @@ Co-Authored-By: Codex <noreply@openai.com>
      [MENU_ACTION_POKEDEX]         = {gText_MenuPokedex, {.u8_void = StartMenuPokedexCallback}},
      [MENU_ACTION_POKEMON]         = {gText_MenuPokemon, {.u8_void = StartMenuPokemonCallback}},
      [MENU_ACTION_BAG]             = {gText_MenuBag,     {.u8_void = StartMenuBagCallback}},
-@@ -305,6 +325,11 @@
+@@ -305,6 +325,10 @@ static void BuildStartMenuActions(void)
      {
          BuildNormalStartMenu();
      }
 +#ifdef PLATFORM_NATIVE
-+    // Keep the original window at the first entry until the player moves.
-+    if (sStartMenuCursorPos != 0)
-+        AddStartMenuAction(MENU_ACTION_QUIT);
++    // Last, so the original entries keep their indices.
++    AddStartMenuAction(MENU_ACTION_QUIT);
 +#endif
  }
-
+ 
  static void AddStartMenuAction(u8 action)
-@@ -454,12 +479,17 @@
+@@ -454,12 +478,17 @@ static bool32 PrintStartMenuActions(s8 *pIndex, u32 count)
      {
          if (sStartMenuItems[sCurrentStartMenuActions[index]].func.u8_void == StartMenuPlayerNameCallback)
          {
@@ -79,12 +78,12 @@ Co-Authored-By: Codex <noreply@openai.com>
 +            StringExpandPlaceholders(gStringVar4, text);
 +            AddTextPrinterParameterized(GetStartMenuWindowId(), FONT_NORMAL, gStringVar4, 8, (index << 4) + START_TEXT_Y, TEXT_SKIP_DRAW, NULL);
          }
-
+ 
          index++;
-@@ -469,6 +499,11 @@
+@@ -469,6 +498,11 @@ static bool32 PrintStartMenuActions(s8 *pIndex, u32 count)
              return TRUE;
          }
-
+ 
 +#ifdef PLATFORM_NATIVE
 +        // Print QUIT alongside the last original action to keep the same frame count.
 +        if (sCurrentStartMenuActions[index] == MENU_ACTION_QUIT)
@@ -93,52 +92,39 @@ Co-Authored-By: Codex <noreply@openai.com>
          count--;
      }
      while (count != 0);
-@@ -492,7 +527,12 @@
+@@ -492,7 +526,11 @@ static bool32 InitStartMenuStep(void)
          break;
      case 2:
          LoadMessageBoxAndBorderGfx();
--        DrawStdWindowFrame(AddStartMenuWindow(sNumStartMenuActions), FALSE);
 +#ifdef PLATFORM_NATIVE
-+        if (sCurrentStartMenuActions[sNumStartMenuActions - 1] == MENU_ACTION_QUIT)
-+            DrawStdWindowFrame(AddExpandedStartMenuWindow(sNumStartMenuActions), FALSE);
-+        else
++        DrawStdWindowFrame(AddExpandedStartMenuWindow(sNumStartMenuActions), FALSE);
++#else
+         DrawStdWindowFrame(AddStartMenuWindow(sNumStartMenuActions), FALSE);
 +#endif
-+            DrawStdWindowFrame(AddStartMenuWindow(sNumStartMenuActions), FALSE);
          sInitStartMenuData[1] = 0;
          sInitStartMenuData[0]++;
          break;
-@@ -508,7 +548,7 @@
+@@ -508,8 +546,16 @@ static bool32 InitStartMenuStep(void)
              sInitStartMenuData[0]++;
          break;
      case 5:
 -        sStartMenuCursorPos = InitMenuNormal(GetStartMenuWindowId(), FONT_NORMAL, 0, 9, 16, sNumStartMenuActions, sStartMenuCursorPos);
 +        sStartMenuCursorPos = InitMenuNormal(GetStartMenuWindowId(), FONT_NORMAL, 0, START_TEXT_Y, 16, sNumStartMenuActions, sStartMenuCursorPos);
          CopyWindowToVram(GetStartMenuWindowId(), COPYWIN_MAP);
++#ifdef PLATFORM_NATIVE
++        {
++            // boot.log: the menu opened with QUIT GAME, at its one width.
++            char event[] = "start menu: 0 entries, 10 tiles wide";
++            event[12] += sNumStartMenuActions;
++            PlatformControlEvent(event);
++        }
++#endif
          return TRUE;
      }
-@@ -592,6 +632,19 @@
-
- static bool8 HandleStartMenuInput(void)
- {
-+#ifdef PLATFORM_NATIVE
-+    if (JOY_NEW(DPAD_UP | DPAD_DOWN) && sCurrentStartMenuActions[sNumStartMenuActions - 1] != MENU_ACTION_QUIT)
-+    {
-+        s8 index = 0;
-+        ClearStdWindowAndFrame(GetStartMenuWindowId(), FALSE);
-+        RemoveStartMenuWindow();
-+        AddStartMenuAction(MENU_ACTION_QUIT);
-+        DrawStdWindowFrame(AddExpandedStartMenuWindow(sNumStartMenuActions), FALSE);
-+        PrintStartMenuActions(&index, sNumStartMenuActions);
-+        InitMenuNormal(GetStartMenuWindowId(), FONT_NORMAL, 0, START_TEXT_Y, 16, sNumStartMenuActions, 0);
-+        CopyWindowToVram(GetStartMenuWindowId(), COPYWIN_MAP);
-+    }
-+#endif
-     if (JOY_NEW(DPAD_UP))
-     {
-         PlaySE(SE_SELECT);
-@@ -616,6 +669,9 @@
+ 
+@@ -616,6 +662,9 @@ static bool8 HandleStartMenuInput(void)
          gMenuCallback = sStartMenuItems[sCurrentStartMenuActions[sStartMenuCursorPos]].func.u8_void;
-
+ 
          if (gMenuCallback != StartMenuSaveCallback
 +#ifdef PLATFORM_NATIVE
 +            && gMenuCallback != StartMenuQuitCallback
@@ -146,10 +132,10 @@ Co-Authored-By: Codex <noreply@openai.com>
              && gMenuCallback != StartMenuExitCallback
              && gMenuCallback != StartMenuSafariZoneRetireCallback
              && gMenuCallback != StartMenuBattlePyramidRetireCallback)
-@@ -636,6 +692,102 @@
+@@ -636,6 +685,102 @@ static bool8 HandleStartMenuInput(void)
      return FALSE;
  }
-
+ 
 +#ifdef PLATFORM_NATIVE
 +static bool8 QuitInput(void)
 +{
@@ -251,15 +237,18 @@ Co-Authored-By: Codex <noreply@openai.com>
      if (!gPaletteFade.active)
 --- a/src/menu.c
 +++ b/src/menu.c
-@@ -494,6 +494,15 @@
+@@ -494,6 +494,18 @@ u8 AddStartMenuWindow(u8 numActions)
      return sStartMenuWindowId;
  }
-
+ 
 +#ifdef PLATFORM_NATIVE
 +u8 AddExpandedStartMenuWindow(u8 numActions)
 +{
-+    // Nine choices fill the screen, without the usual top and bottom padding.
-+    sStartMenuWindowId = AddWindowParameterized(0, 19, 1, 10, numActions == 9 ? 18 : numActions * 2 + 2, 15, 0x139);
++    // QUIT GAME's labels need 10 tiles ("SAIR DO JOGO", 66 dots after the
++    // cursor's 8), in either language. Nine choices fill the screen, without
++    // the usual top and bottom padding.
++    if (sStartMenuWindowId == WINDOW_NONE)
++        sStartMenuWindowId = AddWindowParameterized(0, 19, 1, 10, numActions == 9 ? 18 : numActions * 2 + 2, 15, 0x139);
 +    return sStartMenuWindowId;
 +}
 +#endif
@@ -269,7 +258,7 @@ Co-Authored-By: Codex <noreply@openai.com>
      return sStartMenuWindowId;
 --- a/src/field_control_avatar.c
 +++ b/src/field_control_avatar.c
-@@ -74,6 +74,9 @@
+@@ -74,6 +74,9 @@ void FieldClearPlayerInput(struct FieldInput *input)
      input->pressedAButton = FALSE;
      input->checkStandardWildEncounter = FALSE;
      input->pressedStartButton = FALSE;
@@ -279,7 +268,7 @@ Co-Authored-By: Codex <noreply@openai.com>
      input->pressedSelectButton = FALSE;
      input->heldDirection = FALSE;
      input->heldDirection2 = FALSE;
-@@ -96,6 +99,9 @@
+@@ -96,6 +99,9 @@ void FieldGetPlayerInput(struct FieldInput *input, u16 newKeys, u16 heldKeys)
      {
          if (GetPlayerSpeed() != PLAYER_SPEED_FASTEST)
          {
@@ -289,7 +278,7 @@ Co-Authored-By: Codex <noreply@openai.com>
              if (newKeys & START_BUTTON)
                  input->pressedStartButton = TRUE;
              if (newKeys & SELECT_BUTTON)
-@@ -185,6 +191,11 @@
+@@ -185,6 +191,11 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
          ShowStartMenu();
          return TRUE;
      }
@@ -300,10 +289,10 @@ Co-Authored-By: Codex <noreply@openai.com>
 +#endif
      if (input->pressedSelectButton && UseRegisteredKeyItemOnField() == TRUE)
          return TRUE;
-
+ 
 --- a/include/start_menu.h
 +++ b/include/start_menu.h
-@@ -6,6 +6,9 @@
+@@ -6,6 +6,9 @@ extern bool8 (*gMenuCallback)(void);
  void ShowReturnToFieldStartMenu(void);
  void Task_ShowStartMenu(u8 taskId);
  void ShowStartMenu(void);
@@ -315,7 +304,7 @@ Co-Authored-By: Codex <noreply@openai.com>
  void CB2_SetUpSaveAfterLinkBattle(void);
 --- a/include/menu.h
 +++ b/include/menu.h
-@@ -97,6 +97,9 @@
+@@ -97,6 +97,9 @@ u8 Menu_MoveCursor(s8 cursorDelta);
  u8 Menu_MoveCursorNoWrapAround(s8 cursorDelta);
  void DrawStdWindowFrame(u8 windowId, bool8 copyToVram);
  u8 AddStartMenuWindow(u8 numActions);
@@ -327,7 +316,7 @@ Co-Authored-By: Codex <noreply@openai.com>
  void AddTextPrinterForMessage_2(bool8 allowSkippingDelayWithButtonPress);
 --- a/include/field_control_avatar.h
 +++ b/include/field_control_avatar.h
-@@ -15,7 +15,11 @@
+@@ -15,7 +15,11 @@ struct FieldInput
      bool8 input_field_1_1:1;
      bool8 input_field_1_2:1;
      bool8 input_field_1_3:1;

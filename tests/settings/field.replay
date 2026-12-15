@@ -17,6 +17,14 @@ wait 30
 expect cb2=CB2_BagMenuRun
 press B until field max 600
 press START until task:Task_ShowStartMenu max 300
+# START opens with QUIT GAME, at the width it keeps when the cursor moves.
+wait 10
+expect u8:start_menu.c:sStartMenuCursorPos=0
+expect u8:start_menu.c:sNumStartMenuActions=6
+screenshot start-first
+press DOWN
+wait 5
+screenshot start-moved
 # Save only into the replay directory, as the source of the map fixture.
 press DOWN until u8:start_menu.c:sStartMenuCursorPos=2 max 300
 press A until fn:start_menu.c:sSaveDialogCallback=start_menu.c:SaveYesNoCallback max 300
