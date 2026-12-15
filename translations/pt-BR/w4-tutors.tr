@@ -1,0 +1,384 @@
+@ MoveTutor_Text_ThisMoveCanOnlyBeLearnedOnce
+< This move can be learned only\n
+< once. Is that okay?
+> Só posso ensinar este golpe uma vez.\n
+> Tudo bem?
+
+@ MoveTutor_Text_SwaggerTeach
+< Heh! My POKéMON totally rules!\n
+< It's cooler than any POKéMON!\p
+< I was lipping off with a swagger in\n
+< my step like that when the CHAIRMAN\l
+< chewed me out.\p
+< That took the swagger out of my step.\p
+< If you'd like, I'll teach the move\n
+< SWAGGER to a POKéMON of yours.
+> Há! Meu POKéMON é o máximo! Nenhum\n
+> outro chega aos pés dele!\p
+> Eu tava me gabando assim, cheio de\n
+> arrogância, quando o PRESIDENTE me deu\l
+> uma bronca.\p
+> Aí perdi a arrogância na hora.\p
+> Se quiser, posso ensinar o golpe\n
+> ARROGÂNCIA a um POKéMON seu.
+
+@ MoveTutor_Text_SwaggerDeclined
+< What, no? Can't you get into\n
+< the spirit of things?
+> Como assim, não? Entra no clima!
+
+@ MoveTutor_Text_SwaggerWhichMon
+< All right, which POKéMON wants to\n
+< learn how to SWAGGER?
+> Certo, qual POKéMON quer aprender\n
+> ARROGÂNCIA?
+
+@ MoveTutor_Text_SwaggerTaught
+< I'll just praise my POKéMON from now\n
+< on without the swagger.
+> De agora em diante, vou elogiar meu\n
+> POKéMON sem tanta arrogância.
+
+@ MoveTutor_Text_RolloutTeach
+< Did you know that you can go from\n
+< here a long way in that direction\l
+< without changing direction?\p
+< I might even be able to roll\n
+< that way.\p
+< Do you think your POKéMON will\n
+< want to roll, too?\p
+< I can teach one the move ROLLOUT\n
+< if you'd like.
+> Sabia que dá pra sair daqui e seguir em\n
+> frente por um tempão sem fazer uma\l
+> curva?\p
+> Acho que dá até pra ir rolando.\p
+> Será que seu POKéMON também quer\n
+> rolar?\p
+> Se quiser, ensino o golpe ROLAGEM a um\n
+> deles.
+
+@ MoveTutor_Text_RolloutDeclined
+< You don't need to be shy about it.\n
+< Let's roll!
+> Não precisa ter vergonha. Vamos rolar!
+
+@ MoveTutor_Text_RolloutWhichMon
+< Ehehe, sure thing! It'd be great if\n
+< the POKéMON looked like me.
+> Ehehe, claro! Ia ser legal se fosse um\n
+> POKéMON parecido comigo.
+
+@ MoveTutor_Text_RolloutTaught
+< Rolling around in the grass makes me\n
+< happy. Come on, let's roll!
+> Adoro rolar na grama. Vem rolar comigo!
+
+@ MoveTutor_Text_FuryCutterTeach
+< There's a move that gets stronger\n
+< when you keep using it in a row.\p
+< It's a BUG-type move, and it is\n
+< wickedly cool.\p
+< It's called FURY CUTTER.\n
+< Want me to teach it to a POKéMON?
+> Tem um golpe que fica mais forte a cada\n
+> vez que você usa em sequência.\p
+> É do tipo INSETO e é legal demais.\p
+> O nome é CORTE FÚRIA. Quer que eu\n
+> ensine a um POKéMON?
+
+@ MoveTutor_Text_FuryCutterDeclined
+< We're not on the same wavelength.
+> A gente não tá na mesma sintonia.
+
+@ MoveTutor_Text_FuryCutterWhichMon
+< Yay!\n
+< Show me which POKéMON I should teach.
+> Oba! Mostre qual POKéMON eu devo\n
+> ensinar.
+
+@ MoveTutor_Text_FuryCutterTaught
+< I get a thrill watching to see if\n
+< the move keeps hitting in succession!
+> Dá uma emoção ver se o golpe vai\n
+> continuar acertando um atrás do outro!
+
+@ MoveTutor_MimicTeach
+< Ah, young one!\p
+< I am also a young one, but I mimic\n
+< the styles and speech of the elderly\l
+< folks of this town.\p
+< What do you say, young one?\n
+< Would you agree to it if I were to\l
+< offer to teach the move MIMIC?
+> Ah, minha jovem criatura!\p
+> Também sou jovem, mas imito os modos e a\n
+> fala dos mais velhos aqui da vila.\p
+> Pois então, que me diz? Aceitaria se eu\n
+> me oferecesse para ensinar o golpe\l
+> MÍMICA?
+
+@ MoveTutor_MimicDeclined
+< Oh, boo! I wanted to teach MIMIC\n
+< to your POKéMON!
+> Ah, poxa! Eu queria ensinar MÍMICA ao\n
+> seu POKéMON!
+
+@ MoveTutor_Text_MimicWhichMon
+< Fwofwo! And so I shall!\n
+< Let me see the POKéMON\l
+< you wish me to teach.
+> Hohoho! Assim será! Mostre-me o\n
+> POKéMON a quem deseja que eu ensine.
+
+@ MoveTutor_Text_MimicTaught
+< MIMIC is a move of great depth.\p
+< Could you execute it to perfection\n
+< as well as me…?
+> MÍMICA é um golpe de grande\n
+> profundidade.\p
+> Será que você conseguiria executá-lo\n
+> com tanta perfeição quanto eu…?
+
+@ MoveTutor_Text_MetronomeTeach
+< I want all sorts of things!\n
+< But I used up my allowance…\p
+< Wouldn't it be nice if there were\n
+< a spell that made money appear when\l
+< you waggle a finger?\p
+< If you want, I can teach your POKéMON\n
+< the move METRONOME.\p
+< Money won't appear, but your POKéMON\n
+< will waggle a finger. Yes?
+> Quero comprar um monte de coisas! Mas\n
+> gastei toda a minha mesada…\p
+> Já pensou se existisse uma mágica que\n
+> fizesse aparecer dinheiro só de mexer o\l
+> dedo?\p
+> Se quiser, eu ensino o golpe METRÔNOMO\n
+> ao seu POKéMON.\p
+> Não vai aparecer dinheiro, mas ele vai\n
+> mexer o dedo. Que tal?
+
+@ MoveTutor_Text_MetronomeDeclined
+< Okay. I'll be here if you change\n
+< your mind.
+> Tudo bem. Se mudar de ideia, vou estar\n
+> aqui.
+
+@ MoveTutor_Text_MetronomeWhichMon
+< Okay! I'll teach it!\n
+< Which POKéMON should I teach?
+> Tá bom! Eu ensino! Pra qual POKéMON?
+
+@ MoveTutor_Text_MetronomeTaught
+< When a POKéMON waggles its finger\n
+< like a METRONOME, all sorts of nice\l
+< things happen.\p
+< Wouldn't it be nice if we could\n
+< use it, too?
+> Quando um POKéMON mexe o dedo como um\n
+> METRÔNOMO, acontece um monte de coisas\l
+> legais.\p
+> Já pensou se a gente pudesse fazer\n
+> isso também?
+
+@ MoveTutor_Text_SleepTalkTeach
+< Humph! My wife relies on HIDDEN\n
+< POWER to stay awake.\p
+< She should just take a nap like I do,\n
+< and SLEEP TALK.\p
+< I can teach your POKéMON how to\n
+< SLEEP TALK instead. Interested?
+> Hum! Minha mulher usa PODER OCULTO pra\n
+> ficar acordada.\p
+> Podia era tirar uma soneca como eu e\n
+> falar dormindo com SONAMBULISMO.\p
+> Já que ela não quer, posso ensinar\n
+> SONAMBULISMO ao seu POKéMON. Topa?
+
+@ MoveTutor_Text_SleepTalkDeclined
+< Oh, fine, fine. You want to stay awake\n
+< with HIDDEN POWER, too…
+> Ah, tá bom, tá bom. Você também quer\n
+> espantar o sono com PODER OCULTO…
+
+@ MoveTutor_Text_SleepTalkWhichMon
+< Ah, an appreciative child!\n
+< Which POKéMON should I teach?
+> Ah, uma criança de bom gosto! Qual\n
+> POKéMON devo ensinar?
+
+@ MoveTutor_Text_SleepTalkTaught
+< I've never once gotten my wife's\n
+< coin trick right.\p
+< I would be happy if I got it right\n
+< even as I SLEEP TALK…
+> Nunca acertei o truque da moeda da\n
+> minha mulher.\p
+> Já ficava feliz se acertasse uma vez,\n
+> nem que fosse falando dormindo com\l
+> SONAMBULISMO…
+
+@ MoveTutor_Text_SubstituteTeach
+< When I see the wide world from up\n
+< here on the roof…\p
+< I think about how nice it would be\n
+< if there were more than just one me\l
+< so I could enjoy all sorts of lives.\p
+< Of course it's not possible.\n
+< Giggle…\p
+< I know! Would you be interested in\n
+< having a POKéMON learn SUBSTITUTE?
+> Quando vejo esse mundão aqui do alto do\n
+> telhado…\p
+> Fico pensando como seria bom se\n
+> houvesse várias de mim pra eu poder\l
+> viver um monte de vidas.\p
+> Claro que isso é impossível. Hihihi…\p
+> Já sei! Quer que um dos seus POKéMON\n
+> aprenda SUBSTITUIÇÃO?
+
+@ MoveTutor_Text_SubstituteDeclined
+< Oh, no?\p
+< A POKéMON can make a copy of\n
+< itself using it, you know.
+> Ah, não?\p
+> Com esse golpe, o POKéMON faz uma cópia\n
+> de si mesmo, sabia?
+
+@ MoveTutor_Text_SubstituteWhichMon
+< Giggle…\n
+< Which POKéMON do you want me to\l
+< teach SUBSTITUTE?
+> Hihihi… Pra qual POKéMON você quer que\n
+> eu ensine SUBSTITUIÇÃO?
+
+@ MoveTutor_Text_SubstituteTaught
+< We human beings should enjoy our\n
+< own lives to the utmost!\p
+< I hope you'll get that way, too!
+> Nós, seres humanos, temos que\n
+> aproveitar ao máximo a vida que temos!\p
+> Espero que você também consiga!
+
+@ MoveTutor_Text_DynamicPunchTeach
+< I can't do this anymore!\p
+< It's utterly hopeless!\p
+< I'm a FIGHTING-type TRAINER,\n
+< so I can't win at the MOSSDEEP GYM\l
+< no matter how hard I try!\p
+< Argh! Punch! Punch! Punch!\n
+< Punch! Punch! Punch!\p
+< What, don't look at me that way!\n
+< I'm only hitting the ground!\p
+< Or do you want me to teach your\n
+< POKéMON DYNAMICPUNCH?
+> Não aguento mais!\p
+> Não tem jeito!\p
+> Sou TREINADOR do tipo LUTA. Por mais\n
+> que eu tente, não consigo vencer no\l
+> GINÁSIO MOSSDEEP!\p
+> Argh! Soco! Soco! Soco! Soco! Soco!\n
+> Soco!\p
+> Ei, não me olhe assim! Só tô socando o\n
+> chão!\p
+> Ou será que você quer que eu ensine\n
+> SOCO DÍNAMO ao seu POKéMON?
+
+@ MoveTutor_Text_DynamicPunchDeclined
+< Darn! You're even making fun of me?\n
+< Punch! Punch! Punch!
+> Droga! Até você tá tirando sarro de\n
+> mim? Soco! Soco! Soco!
+
+@ MoveTutor_Text_DynamicPunchWhichMon
+< What? You do? You're a good person!\n
+< Which POKéMON should I teach?
+> O quê? Quer mesmo? Que pessoa legal!\n
+> Qual POKéMON eu ensino?
+
+@ MoveTutor_Text_DynamicPunchTaught
+< I want you to win at the MOSSDEEP GYM\n
+< using that DYNAMICPUNCH!
+> Quero ver você ganhar no GINÁSIO\n
+> MOSSDEEP com esse SOCO DÍNAMO!
+
+@ MoveTutor_Text_DoubleEdgeTeach
+< Sigh…\p
+< SOOTOPOLIS's GYM LEADER is really\n
+< lovably admirable.\p
+< But that also means I have many\n
+< rivals for his attention.\p
+< He's got appeal with a DOUBLE-EDGE.\n
+< I couldn't even catch his eye.\p
+< Please, let me teach your POKéMON\n
+< the move DOUBLE-EDGE!
+> Ai, ai…\p
+> O LÍDER do GINÁSIO SOOTOPOLIS é um\n
+> amor. Como eu o admiro!\p
+> Só que, por isso mesmo, tenho um monte\n
+> de rivais disputando a atenção dele.\p
+> Esse charme é uma faca de DOIS GUMES.\n
+> Ele nem olhou pra mim.\p
+> Por favor, deixe eu ensinar o golpe DOIS\n
+> GUMES ao seu POKéMON!
+
+@ MoveTutor_Text_DoubleEdgeDeclined
+< Oh…\n
+< Even you rejected me…
+> Ah… Até você me deu um fora…
+
+@ MoveTutor_Text_DoubleEdgeWhichMon
+< Okay, which POKéMON should I teach\n
+< DOUBLE-EDGE?
+> Certo, qual POKéMON vai aprender DOIS\n
+> GUMES?
+
+@ MoveTutor_Text_DoubleEdgeTaught
+< I won't live for love anymore!\n
+< I'll become tough!
+> Cansei de viver de amor! Agora vou ser\n
+> durona!
+
+@ MoveTutor_Text_ExplosionTeach
+< I don't intend to be going nowhere\n
+< fast in the sticks like this forever.\p
+< You watch me, I'll get out to the city\n
+< and become a huge hit.\p
+< Seriously, I'm going to cause\n
+< a huge EXPLOSION of popularity!\p
+< If you overheard that, I'll happily\n
+< teach EXPLOSION to your POKéMON!
+> Não vou passar a vida inteira sem sair\n
+> do lugar nesse fim de mundo.\p
+> Você vai ver, vou pra cidade grande e\n
+> vou fazer o maior sucesso.\p
+> É sério, minha popularidade vai ser uma\n
+> verdadeira EXPLOSÃO!\p
+> Já que ouviu tudo, vou adorar ensinar\n
+> EXPLOSÃO ao seu POKéMON!
+
+@ MoveTutor_Text_ExplosionDeclined
+< Gaah! You're turning me down because\n
+< I live in the country?
+> Argh! Só porque moro na roça você vai me\n
+> dar um fora?
+
+@ MoveTutor_Text_ExplosionWhichMon
+< Fine! An EXPLOSION it is!\n
+< Which POKéMON wants to blow up?
+> Beleza! Vai ser uma EXPLOSÃO! Qual\n
+> POKéMON quer explodir?
+
+@ MoveTutor_Text_ExplosionTaught
+< For a long time, I've taught POKéMON\n
+< how to use EXPLOSION, but I've yet\l
+< to ignite my own EXPLOSION…\p
+< Maybe it's because deep down,\n
+< I would rather stay here…
+> Faz tempo que ensino EXPLOSÃO aos\n
+> POKéMON, mas a minha EXPLOSÃO ainda\l
+> não aconteceu…\p
+> Talvez seja porque, no fundo, eu prefira\n
+> ficar aqui…
