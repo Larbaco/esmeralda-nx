@@ -151,6 +151,8 @@ printf 'bind_start=zr\n' > "$OUT/trigger.txt"
 check "7 invalid swap falls back to defaults" play invalid-swap defaults --settings "$OUT/trigger.txt"
 check "7 invalid swap logged" grep -q 'invalid bindings' "$OUT/invalid-swap/stderr.log"
 
+check "7 every two-button swap" python3 -I "$ROOT/tests/settings/button-pairs.py" "$BUILD"
+
 # The GBA frame clock continues at all speeds. Inspect one second of
 # actual mixed PCM inside each interval, clear of the transitions.
 check "8 record sound at 2x, 3x and 2x" "$BUILD/esmeralda" --headless --frames 980 --save "$OUT/audio.sav" \
