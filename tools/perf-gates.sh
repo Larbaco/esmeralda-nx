@@ -18,6 +18,8 @@
 #           L/R pockets, the move effectiveness icons) and OFF
 #   qol     tests/qol/run.sh: the field, text and battle toggles of the QOL
 #           page, each off (the original game) and on
+#   qol-w2  tests/qol-w2/run.sh: QoL W2 (reusable TMs, trade evolutions
+#           without trading, forget HMs), each off and on
 # usage: tools/perf-gates.sh [BUILD_DIR]     (needs ESMERALDA_ROM)
 # Each gate's output is in $WORK/<gate>.log.
 set -uo pipefail
@@ -64,8 +66,9 @@ saves() {
 settings() { "$ROOT/tests/settings/run.sh" "$BUILD" "$WORK/settings"; }
 qol-ui() { "$ROOT/tests/qol-ui/run.sh" "$BUILD" "$WORK/qol-ui"; }
 qol() { "$ROOT/tests/qol/run.sh" "$BUILD" "$WORK/qol"; }
+qol-w2() { "$ROOT/tests/qol-w2/run.sh" "$BUILD" "$WORK/qol-w2"; }
 
-gates=(ppu menus check-route check-menus saves settings qol-ui qol)
+gates=(ppu menus check-route check-menus saves settings qol-ui qol qol-w2)
 for gate in "${gates[@]}"; do
   ( $gate > "$WORK/$gate.log" 2>&1; echo $? > "$WORK/$gate.status" ) &
 done
