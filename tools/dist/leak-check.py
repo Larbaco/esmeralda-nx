@@ -14,7 +14,7 @@ in a run of at least 64 bytes equal to a run of a reference file:
           ROM, so CI runs it. --fail-on-incbin exits 1 when any byte equals
           an INCBIN'd file's (the from-ROM build must carry none).
           --fail-on-songs also checks mid2agb sequences with GBA and native
-          branch operands, including complete short tracks below 64 bytes.
+          branch operands, including complete sequences below 64 bytes.
   --rom   the reference is the whole ROM, so songs, text and tables count
           too. A ROM range the asset table lists (platform/dist/rom_assets.tsv,
           when there is one) takes that file's category; anything else takes a category from the
@@ -237,18 +237,21 @@ def song_leaks(pret, chunks):
     header and also check the entire GBA object, including its header."""
     from romsongs import checked_songs
 
-    refs, short = [], set()
+    refs, complete = [], set()
     for song, _, _, gba in checked_songs(pret):
         for data in (song.tracks, bytes(gba)):
             if len(data) >= MIN_RUN:
                 refs.append((song.name, data, False))
-            elif data:
-                short.add(data)
+            if data:
+                complete.add(data)
     index = build_index(refs)
     total = 0
     for _, data, _ in chunks:
         matches = [(a, b) for a, b, _, _ in find_runs(data, refs, index)]
-        for seq in short:
+        # Two versions of a song often share an anchor but diverge at
+        # the next branch. Also match whole sequences directly so neither
+        # a colliding anchor nor the minimum run length hides a copy.
+        for seq in complete:
             pos = data.find(seq)
             while pos >= 0:
                 matches.append((pos, pos + len(seq)))

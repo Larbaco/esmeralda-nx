@@ -4,6 +4,7 @@
 """
 import ctypes as c
 from pathlib import Path
+import runpy
 import struct
 import subprocess
 import sys
@@ -52,6 +53,14 @@ def check(pret, tmp):
         for i in range(song.header[0]):
             offset, = struct.unpack_from("<I", song.header, 8 + 4 * i)
             assert c.c_void_p.from_address(header + 16 + 8 * i).value == base + offset, song.name
+    # CI normally scans a clean NRO. Exercise both pointer encodings
+    # and a complete effect shorter than the checker's normal window.
+    leak = runpy.run_path(str(ROOT / "tools/dist/leak-check.py"))
+    short = next(s.tracks for s, *_ in songs if 0 < len(s.tracks) < leak["MIN_RUN"])
+    branch, _, _, raw = next(row for row in songs if row[0].slots)
+    samples = [short, branch.tracks, bytes(raw)]
+    chunks = [(0, data, "test") for data in samples + [bytes(128)]]
+    assert leak["song_leaks"](pret, chunks) == sum(map(len, samples))
     print(f"romsongs: {len(songs)} songs, {len(voices)} voicegroups, {copied.value} bytes verified")
 
 
