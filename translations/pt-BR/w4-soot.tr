@@ -1,0 +1,1293 @@
+@ SootopolisCity_Text_GymSign
+< SOOTOPOLIS CITY POKéMON GYM\n
+< LEADER: JUAN\p
+< “The GYM LEADER with the beauty\n
+< of pure water!”
+> GINÁSIO POKéMON DE SOOTOPOLIS\n
+> LÍDER: JUAN\p
+> “O LÍDER DE GINÁSIO com a beleza da\n
+> água pura!”
+
+@ SootopolisCity_Text_CitySign
+< SOOTOPOLIS CITY\p
+< “The mystical city where history\n
+< slumbers.”
+> SOOTOPOLIS\p
+> “A cidade mística onde a história\n
+> adormece.”
+
+@ SootopolisCity_Text_DoorIsClosed
+< The door is closed.
+> A porta está fechada.
+
+@ SootopolisCity_Text_PhysicallyFitLivingHere
+< Diving in the sea. Climbing up and\n
+< down stairs all the time…\p
+< If you live in this town, you end up\n
+< getting physically fit.
+> Mergulhar no mar, subir e descer\n
+> escadas o tempo todo…\p
+> Quem mora nesta cidade acaba ficando\n
+> em forma.
+
+@ SootopolisCity_Text_GiantPokemonSuddenlyAppeared
+< These giant POKéMON suddenly appeared\n
+< in the middle of the city!\p
+< And, I've never seen them before!\p
+< Why are they smashing into each\n
+< other like that?\p
+< Why can't they be friends, those\n
+< POKéMON?
+> Esses POKéMON gigantes apareceram do\n
+> nada bem no meio da cidade!\p
+> E eu nunca tinha visto nenhum dos dois!\p
+> Por que estão se chocando desse jeito?\p
+> Por que esses POKéMON não podem ser\n
+> amigos?
+
+@ SootopolisCity_Text_WhatIsThatGreenPokemon
+< What? What? What?\n
+< What is that green POKéMON?!
+> O quê? O quê? Que POKéMON verde é\n
+> aquele?!
+
+@ SootopolisCity_Text_WhereDidLegendariesGo
+< GROUDON and KYOGRE…\n
+< Where did they go?\p
+< Will they cause droughts or downpours\n
+< somewhere else?
+> GROUDON e KYOGRE… Aonde foram?\p
+> Será que vão provocar secas ou\n
+> tempestades em outro lugar?
+
+@ SootopolisCity_Text_TwoPokemonArentAngry
+< I just get this sense somehow that\n
+< the two POKéMON aren't angry.\p
+< I think… They probably can't control\n
+< their own power…
+> Por algum motivo, tenho a impressão de\n
+> que aqueles dois POKéMON não estão com\l
+> raiva.\p
+> Acho que… Eles não conseguem controlar\n
+> a própria força…
+
+@ SootopolisCity_Text_FlyingMonStoppedRampage
+< That flying POKéMON came down from\n
+< the sky and stopped the rampaging\l
+< POKéMON…
+> Aquele POKéMON voador desceu do céu e\n
+> deteve os POKéMON enfurecidos…
+
+@ SootopolisCity_Text_WonderWhatWorldIsLike
+< I… I've never been out of this city.\p
+< I wonder what the world is like on\n
+< the other side of this round sky?
+> Eu… Nunca saí desta cidade.\p
+> Como será o mundo do outro lado deste\n
+> céu redondo?
+
+@ SootopolisCity_Text_ThisIsWicked
+< Wow!\n
+< This is wicked!
+> Uau! Que loucura!
+
+@ SootopolisCity_Text_ThatWasWicked
+< Wow!\n
+< That was wicked!
+> Uau! Que loucura foi essa!
+
+@ SootopolisCity_Text_GoRedAndBlueMon
+< Go for it, red POKéMON!\n
+< Don't back off, blue POKéMON!
+> Vai, POKéMON vermelho! Não recue,\n
+> POKéMON azul!
+
+@ SootopolisCity_Text_DoYouKnowMonNames
+< … … … … … …\p
+< Hi, do you know the names of those\n
+< POKéMON fighting over there?
+> … … … … … …\p
+> Oi, sabe o nome daqueles POKéMON que\n
+> estão lutando ali?
+
+@ SootopolisCity_Text_GreenOneSettlesThings
+< I was wondering which one would win,\n
+< the red one or the blue one, but, oh no,\l
+< it's the green one that settles things!\p
+< Talk about a huge turn of events!
+> Eu aqui pensando se ia ganhar o\n
+> vermelho ou o azul e, no fim, quem\l
+> resolve tudo é o verde!\p
+> Que reviravolta!
+
+@ SootopolisCity_Text_SeeingLegendWithOwnEyes
+< There's an ancient legend that claims\n
+< the land and sea were shaped by\l
+< a colossal battle between POKéMON.\p
+< Well, I'm seeing that happen with\n
+< my very own eyes!\p
+< Whoa! I never expected to be\n
+< witness to something this huge!
+> Segundo uma lenda antiga, uma batalha\n
+> colossal entre POKéMON deu forma à\l
+> terra e ao mar.\p
+> E eu estou vendo isso acontecer com\n
+> meus próprios olhos!\p
+> Nossa! Nunca pensei que fosse\n
+> presenciar algo tão grandioso!
+
+@ SootopolisCity_Text_SawLegendWithOwnEyes
+< There's an ancient legend that claims\n
+< the land and sea were shaped by\l
+< a colossal battle between POKéMON.\p
+< Well, I saw that happen with\n
+< my very own eyes!\p
+< Whoa! I never expected to be\n
+< witness to something this huge!
+> Segundo uma lenda antiga, uma batalha\n
+> colossal entre POKéMON deu forma à\l
+> terra e ao mar.\p
+> E eu vi isso acontecer com meus\n
+> próprios olhos!\p
+> Nossa! Nunca pensei que fosse\n
+> presenciar algo tão grandioso!
+
+@ SootopolisCity_Text_BigPokemonFighting
+< A big POKéMON is fighting with\n
+< another big POKéMON!\p
+< Please, someone make them stop!
+> Um POKéMON enorme está brigando com\n
+> outro POKéMON enorme!\p
+> Por favor, alguém faça os dois pararem!
+
+@ SootopolisCity_Text_PrettyMonCameFromSky
+< A pretty POKéMON came down from\n
+< the sky…
+> Um POKéMON lindo desceu do céu…
+
+@ SootopolisCity_Text_SootopolisWillBeWrecked
+< Oh, no!\n
+< SOOTOPOLIS CITY will get wrecked!
+> Ah, não! Vão destruir SOOTOPOLIS!
+
+@ SootopolisCity_Text_SootopolisDidntGetWrecked
+< SOOTOPOLIS CITY didn't get wrecked!
+> SOOTOPOLIS escapou da destruição!
+
+@ SootopolisCity_Text_NoOrdinaryTourist
+< Hm!\n
+< You've come all the way to SOOTOPOLIS?\l
+< You're no ordinary tourist.\p
+< But I suppose that doesn't make you\n
+< an extraordinary tourist, either.
+> Hum! Veio até SOOTOPOLIS? Você não é\n
+> um turista comum.\p
+> Mas acho que isso também não faz de\n
+> você um turista extraordinário.
+
+@ SootopolisCity_Text_CityRegainedCalm
+< The city has regained its calm…
+> A cidade voltou à calma…
+
+@ SootopolisCity_Text_CaveOfOriginPleaseLeave
+< Who might you be?\p
+< This is the CAVE OF ORIGIN.\p
+< The spirits of POKéMON, becalmed at\n
+< MT. PYRE, are said to be revived here.\p
+< Please leave.
+> Quem é você?\p
+> Esta é a CAVERNA DA ORIGEM.\p
+> Dizem que os espíritos dos POKéMON que\n
+> encontram paz no MONTE PYRE voltam à\l
+> vida aqui.\p
+> Por favor, retire-se.
+
+@ SootopolisCity_Text_LeadSuperiorTrainerToCave
+< A person with a strong will and\n
+< superior talent…\p
+< A TRAINER who has knowledge and\n
+< experience of many kinds of POKéMON…\p
+< If such a person were to appear, I was\n
+< instructed by WALLACE to lead that\l
+< TRAINER to this CAVE.
+> Alguém com muita força de vontade e um\n
+> talento excepcional…\p
+> Um TREINADOR que conheça muitas\n
+> espécies de POKéMON e tenha\l
+> experiência com elas…\p
+> WALLACE me pediu que, se aparecesse\n
+> alguém assim, eu trouxesse essa pessoa\l
+> até esta CAVERNA.
+
+@ SootopolisCity_Text_AwakenedPokemonClash
+< Oh, my…\p
+< The clash between the two awakened\n
+< POKéMON was quelled by the awakening\l
+< of a third POKéMON…
+> Ora, ora…\p
+> O despertar de um terceiro POKéMON pôs\n
+> fim à luta dos dois que haviam\l
+> despertado antes…
+
+@ SootopolisCity_Text_CaveOfOriginSleepsToo
+< This is the CAVE OF ORIGIN…\p
+< With the passing of the crisis,\n
+< the cave, too, shall sleep…
+> Esta é a CAVERNA DA ORIGEM…\p
+> Agora que a crise passou, a caverna\n
+> também vai adormecer…
+
+@ SootopolisCity_Text_SootopolisSkyBeautiful
+< SOOTOPOLIS sprang up as a town in\n
+< the crater of a volcano.\p
+< If you look up at the sky, the lip of\n
+< the crater is also visible.\l
+< So, all you see is the sky in a circle.\p
+< But that's what makes the sky above\n
+< SOOTOPOLIS the most beautiful.
+> SOOTOPOLIS nasceu na cratera de um\n
+> vulcão.\p
+> Quando olha para cima, você também vê a\n
+> borda da cratera. Por isso, só vê um\l
+> círculo de céu.\p
+> Mas é isso que faz do céu de SOOTOPOLIS\n
+> o mais bonito de todos.
+
+@ SootopolisCity_Text_GiganticPokemonFight
+< When two POKéMON that gigantic\n
+< are fighting that savagely, there's\l
+< not much that we can do.
+> Com dois POKéMON gigantescos lutando\n
+> com tanta violência, pouco podemos\l
+> fazer.
+
+@ SootopolisCity_Text_FearedWorstWhenPokemonFlewDown
+< When that third POKéMON flew down,\n
+< I feared the worst.
+> Quando aquele terceiro POKéMON veio\n
+> voando lá de cima, temi o pior.
+
+@ SootopolisCity_Text_NightSkyFavoriteScenery
+< A circle of a night sky framed by\n
+< the crater of a volcano…\p
+< And in that ring, stars flicker and\n
+< blink as if they were alive…\l
+< It's my favorite scenery.
+> Um círculo de céu noturno emoldurado\n
+> pela cratera de um vulcão…\p
+> E dentro dele as estrelas cintilam como\n
+> se tivessem vida… É minha paisagem\l
+> favorita.
+
+@ SootopolisCity_Text_WeatherWentWild
+< The weather was clear this morning,\n
+< but…\p
+< All of a sudden, dark clouds brewed up,\n
+< rain started falling in sheets, and\l
+< there was thunder and lightning, too.\p
+< The weather just went completely\n
+< wild!\p
+< Is all of this because of those\n
+< POKéMON?
+> Hoje de manhã o céu estava limpo, mas…\p
+> De repente, o céu se encheu de nuvens\n
+> escuras, caiu um toró e vieram raios e\l
+> trovões.\p
+> O tempo enlouqueceu de vez!\p
+> Será que tudo isso é por causa daqueles\n
+> POKéMON?
+
+@ SootopolisCity_Text_YouBroughtFlyingMon
+< Oh?\p
+< It was you who brought that flying\n
+< POKéMON here?\p
+< Well, aren't you amazing!
+> Hein?\p
+> Foi você que trouxe aquele POKéMON\n
+> voador pra cá?\p
+> Mas você é incrível!
+
+@ SootopolisCity_Text_GroudonPleaseStop
+< MAXIE: G… GROUDON…\n
+< Please! Stop what you're doing!\p
+< I know the extent of your power now!\p
+< If you keep going, all HOENN, not just\n
+< SOOTOPOLIS, will be utterly ruined!
+> MAXIE: G… GROUDON… Por favor! Pare com\n
+> isso!\p
+> Agora sei até onde vai o seu poder!\p
+> Se continuar assim, vai destruir\n
+> SOOTOPOLIS e toda a região de HOENN!
+
+@ SootopolisCity_Text_AfterAllOurScheming
+< MAXIE: So the super-ancient POKéMON\n
+< weren't only GROUDON and KYOGRE…\p
+< After all our fruitless scheming and\n
+< frantic efforts, that one POKéMON's\l
+< simple action puts everything right\l
+< again as if nothing had happened…\p
+< Fu…\n
+< Fuhahaha…
+> MAXIE: Então GROUDON e KYOGRE não eram\n
+> os únicos POKéMON ancestrais…\p
+> Depois de tantos planos inúteis e\n
+> esforços desesperados, bastou um\l
+> gesto daquele POKéMON para tudo voltar\l
+> ao normal, como se nada tivesse\l
+> acontecido…\p
+> Ha… Hahaha…
+
+@ SootopolisCity_Text_KyogreCalmDown
+< ARCHIE: KYOGRE! What's wrong?!\n
+< Look over here! It's the RED ORB!\l
+< Calm down! KYOGRE!\p
+< … … … … … …\n
+< … … … … … …\p
+< It's no good!\n
+< It's not responding at all!
+> ARCHIE: KYOGRE! O que houve?! Olhe pra\n
+> cá! É o ORBE VERMELHO! Acalme-se,\l
+> KYOGRE!\p
+> … … … … … …\n
+> … … … … … …\p
+> Não adianta! Não reage de jeito nenhum!
+
+@ SootopolisCity_Text_TryingMeaninglessToPokemon
+< ARCHIE: KYOGRE and GROUDON both\n
+< flew off to who knows where.\p
+< The weather in HOENN has returned\n
+< to its normal state…\p
+< Haha…\n
+< Hahaha…\p
+< Maybe what we were trying to do was\n
+< something small, even meaningless,\l
+< to POKéMON…
+> ARCHIE: KYOGRE e GROUDON se foram\n
+> sabe-se lá pra onde.\p
+> O clima de HOENN voltou ao normal…\p
+> Haha… Hahaha…\p
+> Talvez o que a gente tentou fazer\n
+> fosse algo pequeno, até insignificante,\l
+> para os POKéMON…
+
+@ SootopolisCity_Text_InvolvedWithCrisisComeWithMe
+< STEVEN: Those POKéMON fighting…\n
+< GROUDON… And KYOGRE…\p
+< The two super-ancient POKéMON\n
+< were awakened from a long sleep…\p
+< And now they are smashing each other\n
+< with their uncontrollable energy…\p
+< …{PLAYER}{KUN}.\p
+< You being here now I'll take to mean\n
+< that you're prepared to become\l
+< involved in this crisis.\p
+< Well, then, there's someone that\n
+< I'd like you to meet.\p
+< Come with me, please.
+> STEVEN: Aqueles POKéMON lutando…\n
+> GROUDON… E KYOGRE…\p
+> Os dois POKéMON ancestrais foram\n
+> despertados de um longo sono…\p
+> E agora se enfrentam com uma energia\n
+> que não conseguem controlar…\p
+> …{PLAYER}{KUN}.\p
+> Se você veio até aqui, imagino que\n
+> queira ajudar a resolver esta crise.\p
+> Nesse caso, quero apresentar uma\n
+> pessoa a você.\p
+> Venha comigo, por favor.
+
+@ SootopolisCity_Text_DoesThisMakeYourFearPokemon
+< STEVEN: Listen, {PLAYER}{KUN}.\p
+< Does seeing GROUDON and KYOGRE make\n
+< you think POKéMON are to be feared?\p
+< But that's not true.\n
+< POKéMON are really more…\p
+< …Why am I asking you this?\n
+< You already know.
+> STEVEN: Escute, {PLAYER}{KUN}.\p
+> Ao ver GROUDON e KYOGRE, você acha que\n
+> devemos ter medo dos POKéMON?\p
+> Mas não é bem assim. Na verdade, os\n
+> POKéMON são mais…\p
+> …Por que estou perguntando isso? Você\n
+> já sabe.
+
+@ SootopolisCity_Text_HereWereAreHelpWallace
+< STEVEN: Okay, here we are!\p
+< Inside here you'll find someone named\n
+< WALLACE.\p
+< I think you have what's needed to\n
+< help him…
+> STEVEN: Pronto, chegamos!\p
+> Lá dentro você vai encontrar alguém\n
+> chamado WALLACE.\p
+> Acho que você tem o que é preciso para\n
+> ajudá-lo…
+
+@ SootopolisCity_Text_KnowWhatsNeededToHelpHim
+< STEVEN: I think you have what's\n
+< needed to help him…
+> STEVEN: Acho que você tem o que é\n
+> preciso para ajudá-lo…
+
+@ SootopolisCity_Text_NeverBeenToSkyPillar
+< STEVEN: The SKY PILLAR…\p
+< I've never been there.\n
+< I wonder where it could be?
+> STEVEN: O PILAR DO CÉU…\p
+> Nunca estive lá. Onde será que fica?
+
+@ SootopolisCity_Text_SoThatsRayquaza
+< STEVEN: So that's RAYQUAZA…\p
+< It's incredible how the two rampaging\n
+< POKéMON would flee from it in fear…
+> STEVEN: Então aquele é RAYQUAZA…\p
+> É incrível que aqueles dois POKéMON tão\n
+> furiosos tenham fugido de medo dele…
+
+@ SootopolisCity_Text_MaxieArchieLeft
+< STEVEN: It looks like both MAXIE and\n
+< ARCHIE have gone away somewhere.\p
+< Perhaps they've gone to MT. PYRE to\n
+< return those ORBS…
+> STEVEN: Parece que MAXIE e ARCHIE\n
+> foram embora.\p
+> Talvez tenham ido ao MONTE PYRE\n
+> devolver os ORBES…
+
+@ SootopolisCity_Text_HaventYouScaledSkyPillar
+< WALLACE: Oh?\n
+< {PLAYER}{KUN}?\p
+< Haven't you scaled the SKY PILLAR\n
+< yet?\p
+< I'm sure that you can make it to\n
+< the top of the SKY PILLAR…
+> WALLACE: Ah? {PLAYER}{KUN}?\p
+> Ainda não subiu o PILAR DO CÉU?\p
+> Tenho certeza de que você consegue\n
+> chegar ao topo do PILAR DO CÉU…
+
+@ SootopolisCity_Text_AquaMagmaDidntMeanHarm
+< WALLACE: {PLAYER}{KUN}…\p
+< The leaders of TEAM MAGMA and AQUA,\n
+< I don't think they meant harm.\p
+< It wouldn't hurt to hear what they\n
+< have to say for themselves.
+> WALLACE: {PLAYER}{KUN}…\p
+> Acho que os líderes das EQUIPES MAGMA\n
+> e AQUA não tinham más intenções.\p
+> Não custa ouvir o que eles têm a dizer.
+
+@ SootopolisCity_Text_ThankYouForHelpAcceptThis
+< WALLACE: {PLAYER}{KUN}…\n
+< My eyes didn't deceive me.\p
+< Thanks to your help, SOOTOPOLIS…\n
+< No, all of HOENN was saved.\p
+< On behalf of the people, I thank you.\p
+< This is a gift from me.\n
+< Please accept it.
+> WALLACE: {PLAYER}{KUN}… Meus olhos não me\n
+> enganaram.\p
+> Com a sua ajuda, SOOTOPOLIS… Aliás,\n
+> toda a região de HOENN foi salva.\p
+> Em nome de todos, muito obrigado.\p
+> Tenho um presente para você. Aceite,\n
+> por favor.
+
+@ SootopolisCity_Text_ExplainWaterfallGoToGym
+< That HIDDEN MACHINE contains\n
+< WATERFALL.\p
+< If you have the RAIN BADGE, a POKéMON\n
+< that has learned that HM move can\l
+< force its way up waterfalls.\p
+< And where does one get the RAIN BADGE?\n
+< You know, don't you?\p
+< That's right! You have to beat\n
+< the SOOTOPOLIS GYM LEADER.\p
+< When you're all set to go, step through\n
+< that door.
+> Essa MÁQUINA OCULTA contém CACHOEIRA.\p
+> Com a INSÍGNIA CHUVA, um POKéMON que\n
+> aprendeu esse golpe de MO pode subir\l
+> cachoeiras contra a correnteza.\p
+> E onde se consegue a INSÍGNIA CHUVA?\n
+> Você sabe, não sabe?\p
+> Isso mesmo! É preciso vencer o LÍDER DO\n
+> GINÁSIO de SOOTOPOLIS.\p
+> Assim que terminar os preparativos,\n
+> passe por aquela porta.
+
+@ SootopolisCity_Text_DazzledByMentor
+< WALLACE: I'm sure that you will be\n
+< dazzled by my mentor's breathtakingly\l
+< elegant battle style.
+> WALLACE: Tenho certeza de que a\n
+> elegância do meu mestre em batalha vai\l
+> deixar você sem fôlego.
+
+@ SootopolisCity_Gym_1F_Text_GymGuideAdvice
+< Yo! How's it going, CHAMPION-\n
+< bound {PLAYER}?\p
+< SOOTOPOLIS's GYM LEADER JUAN is\n
+< a master of WATER-type POKéMON.\p
+< And, to get to JUAN, an icy floor\n
+< will hamper your progress…\p
+< Listen, I'm sorry, but that's all the\n
+< advice that I have for you.\p
+< The rest of the way, you have to\n
+< go for it yourself!
+> E aí, {PLAYER}? A caminho do título de\n
+> CAMPEÃO?\p
+> JUAN, o LÍDER DO GINÁSIO de\n
+> SOOTOPOLIS, é mestre em POKéMON do\l
+> tipo ÁGUA.\p
+> E pra chegar até JUAN, você vai ter que\n
+> encarar um piso de gelo…\p
+> Olha, desculpe, mas essa é a única dica\n
+> que posso dar.\p
+> Daqui em diante, é com você!
+
+@ SootopolisCity_Gym_1F_Text_GymGuidePostVictory
+< Yow! You've beaten even JUAN, who\n
+< was supposedly the best in all HOENN!\p
+< Okay! Check out your TRAINER CARD.\p
+< If you've gotten all the BADGES, you're\n
+< set for the POKéMON LEAGUE challenge!
+> Nossa! Você venceu até o JUAN, que\n
+> diziam ser o melhor de toda a região de\l
+> HOENN!\p
+> Agora confira o seu CARTÃO DE\n
+> TREINADOR.\p
+> Se já tiver todas as INSÍGNIAS, pode\n
+> desafiar a LIGA POKéMON!
+
+@ SootopolisCity_Gym_1F_Text_JuanIntro
+< Let me ask you.\n
+< Did you know?\l
+< Ah, I should not be so coy.\p
+< It was I who taught WALLACE everything\n
+< there is to know about POKéMON.\p
+< Once, I had given up my position as\n
+< the GYM LEADER.\p
+< In my place, I had entrusted WALLACE\n
+< with the GYM.\p
+< However, a compelling reason arose for\n
+< me to make a comeback.\p
+< Ah, but enough chatter.\n
+< Let us begin our match, shall we?\p
+< Please, you shall bear witness to\n
+< our artistry.\p
+< A grand illusion of water sculpted\n
+< by POKéMON and myself!
+> Permita-me uma pergunta. Sabia que… Ah,\n
+> chega de mistério.\p
+> Fui eu que ensinei a WALLACE tudo que\n
+> se pode saber sobre POKéMON.\p
+> Houve uma época em que deixei o posto\n
+> de LÍDER DE GINÁSIO.\p
+> Confiei o GINÁSIO a WALLACE, que ficou\n
+> em meu lugar.\p
+> No entanto, surgiu um motivo de peso\n
+> para o meu retorno.\p
+> Ah, mas chega de conversa. Vamos\n
+> começar nossa batalha?\p
+> Peço que aprecie a nossa arte.\p
+> Uma grandiosa ilusão esculpida em água\n
+> por mim e meus POKéMON!
+
+@ SootopolisCity_Gym_1F_Text_JuanDefeat
+< Ahahaha, excellent!\n
+< Very well, you are the winner.\p
+< From you, I sense the brilliant shine\n
+< of skill that will overcome all.\p
+< However, compared with me or even\n
+< WALLACE, you are lacking in elegance.\p
+< Perhaps I should make you a loan\n
+< of my outfit?\p
+< … … … … … …\n
+< … … … … … …\p
+< Hahaha, I merely jest!\p
+< Rather than my clothes, I shall reward\n
+< you with this, the RAIN BADGE!
+> Ahahaha, excelente! Muito bem, a vitória\n
+> é sua.\p
+> Vejo em você o brilho de um talento\n
+> capaz de superar qualquer obstáculo.\p
+> Porém, em comparação comigo ou mesmo\n
+> com WALLACE, ainda lhe falta elegância.\p
+> Quem sabe eu deva lhe emprestar meu\n
+> traje?\p
+> … … … … … …\n
+> … … … … … …\p
+> Hahaha, é uma brincadeira!\p
+> Vou lhe dar algo melhor que minhas\n
+> roupas. Aqui está a INSÍGNIA CHUVA!
+
+@ SootopolisCity_Gym_1F_Text_ReceivedRainBadge
+< {PLAYER} received the RAIN BADGE\n
+< from JUAN.
+> {PLAYER} recebeu a INSÍGNIA CHUVA de\n
+> JUAN.
+
+@ SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis
+< Having the RAIN BADGE shall assure you\n
+< the full obedience of all your POKéMON\l
+< to your every command.\p
+< The RAIN BADGE also allows the use\n
+< of the HM move WATERFALL to scale\l
+< walls of cascading water.\p
+< And, so that you never forget the\n
+< battle we shared, take this…
+> Com a INSÍGNIA CHUVA, todos os seus\n
+> POKéMON obedecerão a cada ordem sua.\p
+> A INSÍGNIA CHUVA também permite usar o\n
+> golpe de MO CACHOEIRA para subir\l
+> grandes quedas-d'água.\p
+> E, para que nunca se esqueça da nossa\n
+> batalha, leve isto…
+
+@ SootopolisCity_Gym_1F_Text_ExplainWaterPulse
+< The TECHNICAL MACHINE I handed you\n
+< contains WATER PULSE.\p
+< In use, it will occasionally confuse\n
+< the target with ultrasonic waves.\p
+< … … … … … …
+> A MÁQUINA TÉCNICA que lhe entreguei\n
+> contém PULSO D'ÁGUA.\p
+> Ao usar ondas ultrassônicas, esse golpe\n
+> às vezes deixa o alvo confuso.\p
+> … … … … … …
+
+@ SootopolisCity_Gym_1F_Text_RegisteredJuan
+< Registered GYM LEADER JUAN\n
+< in the POKéNAV.
+> O LÍDER DE GINÁSIO JUAN foi registrado\n
+> no POKéNAV.
+
+@ SootopolisCity_Gym_1F_Text_JuanPostBattle
+< The TRAINERS who have gathered all\n
+< the GYM BADGES of HOENN should make\l
+< way to the ultimate destination.\p
+< The POKéMON LEAGUE.\p
+< Travel to the easternmost reaches\n
+< of HOENN, to the island EVER GRANDE.\p
+< There, you shall find the POKéMON\n
+< LEAGUE.
+> Os TREINADORES que reuniram todas as\n
+> INSÍGNIAS DE GINÁSIO de HOENN devem\l
+> seguir para o destino final.\p
+> A LIGA POKéMON.\p
+> Viaje até o extremo leste de HOENN, à\n
+> ilha de EVER GRANDE.\p
+> É lá que encontrará a LIGA POKéMON.
+
+@ SootopolisCity_Gym_1F_Text_GoGetFortreeBadge
+< There remains but one BADGE to\n
+< obtain in HOENN.\p
+< If you wish to challenge the POKéMON\n
+< LEAGUE, you must obtain the last\l
+< BADGE from the GYM in FORTREE.
+> Só falta uma INSÍGNIA para completar\n
+> sua coleção em HOENN.\p
+> Para desafiar a LIGA POKéMON,\n
+> conquiste a última INSÍGNIA no GINÁSIO\l
+> de FORTREE.
+
+@ SootopolisCity_Gym_1F_Text_GymStatue
+< SOOTOPOLIS CITY POKéMON GYM
+> GINÁSIO POKéMON DE SOOTOPOLIS
+
+@ SootopolisCity_Gym_1F_Text_GymStatueCertified
+< SOOTOPOLIS CITY POKéMON GYM\p
+< JUAN'S CERTIFIED TRAINERS:\n
+< {PLAYER}
+> GINÁSIO POKéMON DE SOOTOPOLIS\p
+> TREINADORES APROVADOS POR JUAN:\n
+> {PLAYER}
+
+@ SootopolisCity_Gym_1F_Text_JuanPreRematch
+< JUAN: Ah, this GYM had returned to its\n
+< usual state of serenity…\p
+< But our young typhoon has returned\n
+< to put us to the test again!\p
+< Well, my friend, most certainly!\p
+< I shall be delighted to dance with you\n
+< as often as you wish!
+> JUAN: Ah, este GINÁSIO já havia\n
+> recuperado a serenidade de sempre…\p
+> Mas nosso jovem tufão voltou para nos\n
+> pôr à prova!\p
+> Pois bem, com todo o prazer!\p
+> Será um deleite dançar com você\n
+> quantas vezes quiser!
+
+@ SootopolisCity_Gym_1F_Text_JuanRematchDefeat
+< Ahahaha, you are the winner!\n
+< You have defeated me again!
+> Ahahaha, a vitória é sua! Você me\n
+> derrotou novamente!
+
+@ SootopolisCity_Gym_1F_Text_JuanPostRematch
+< JUAN: If I told you to become my\n
+< apprentice, you will refuse, I am sure.\p
+< I would like to make a gift of my coat\n
+< to you.\p
+< But again, you will refuse.\n
+< I imagine that to be so.\p
+< And that, my friend, is a certain sign\n
+< of nobility!
+> JUAN: Se eu lhe propusesse ser meu\n
+> aprendiz, tenho certeza de que\l
+> recusaria.\p
+> Gostaria de lhe dar meu casaco de\n
+> presente.\p
+> Mas imagino que, mais uma vez, você\n
+> recusaria.\p
+> E isso, sem dúvida, é sinal de nobreza!
+
+@ SootopolisCity_Gym_1F_Text_JuanRematchNeedTwoMons
+< JUAN: Ah, this GYM had returned to its\n
+< usual state of serenity…\p
+< But our young typhoon has returned\n
+< to put us to the test again!\p
+< Well, my friend, most certainly!\n
+< I shall be delighted to dance with you…\p
+< Ah, no, no, no.\n
+< You have with you but one POKéMON.\p
+< I wish that you would return with\n
+< two, perhaps more, POKéMON, please.
+> JUAN: Ah, este GINÁSIO já havia\n
+> recuperado a serenidade de sempre…\p
+> Mas nosso jovem tufão voltou para nos\n
+> pôr à prova!\p
+> Pois bem, com todo o prazer! Será um\n
+> deleite dançar com você…\p
+> Ah, não, não, não. Você trouxe apenas um\n
+> POKéMON.\p
+> Por favor, volte com dois POKéMON, ou\n
+> quem sabe até mais.
+
+@ SootopolisCity_Gym_B1F_Text_AndreaIntro
+< I'll show you the sublime techniques\n
+< I learned from our LEADER JUAN!
+> Vou mostrar as técnicas sublimes que\n
+> aprendi com nosso LÍDER JUAN!
+
+@ SootopolisCity_Gym_B1F_Text_AndreaDefeat
+< Please forgive me, JUAN…
+> Por favor, me perdoe, JUAN…
+
+@ SootopolisCity_Gym_B1F_Text_AndreaPostBattle
+< Watch what happens if you crack all\n
+< the floor tiles.
+> Veja o que acontece se rachar todas as\n
+> placas do chão.
+
+@ SootopolisCity_Gym_B1F_Text_CrissyIntro
+< You came all the way here, but you won't\n
+< get to see JUAN.\p
+< Not if you lose to me, you won't!
+> Você chegou até aqui, mas não vai ver o\n
+> JUAN.\p
+> Pelo menos não se perder pra mim!
+
+@ SootopolisCity_Gym_B1F_Text_CrissyDefeat
+< You're strong!\n
+< I was fooled by your cute looks!
+> Você é forte! Essa carinha fofa me\n
+> enganou!
+
+@ SootopolisCity_Gym_B1F_Text_CrissyPostBattle
+< You might be good enough to avoid\n
+< being wiped out in one hit by JUAN.
+> Talvez você tenha talento suficiente\n
+> pra aguentar mais de um golpe do JUAN.
+
+@ SootopolisCity_Gym_B1F_Text_DaphneIntro
+< The sight of JUAN conducting\n
+< a battle…\p
+< The very beauty of it compelled me to\n
+< become a TRAINER.
+> Ver o JUAN conduzindo uma batalha…\p
+> Foi a beleza daquela cena que me fez\n
+> virar TREINADORA.
+
+@ SootopolisCity_Gym_B1F_Text_DaphneDefeat
+< You battled with more beauty than\n
+< I could muster…
+> Você batalhou com mais beleza do que eu\n
+> jamais conseguiria…
+
+@ SootopolisCity_Gym_B1F_Text_DaphnePostBattle
+< The grace you bring to battle is\n
+< fabulous.\p
+< Oh… I'm so fortunate to have found\n
+< POKéMON.
+> É fabulosa a graça que você traz à\n
+> batalha.\p
+> Ah… Que sorte a minha ter conhecido os\n
+> POKéMON.
+
+@ SootopolisCity_Gym_B1F_Text_ConnieIntro
+< I should teach you how harsh battles\n
+< can be.
+> Preciso mostrar a você como as\n
+> batalhas podem ser duras.
+
+@ SootopolisCity_Gym_B1F_Text_ConnieDefeat
+< Oh.\n
+< You're strong.
+> Ah. Você é forte.
+
+@ SootopolisCity_Gym_B1F_Text_ConniePostBattle
+< I'll tell you something good.\p
+< If you want to reach JUAN, you\n
+< need to walk on each floor tile once.
+> Vou dar uma boa dica.\p
+> Pra chegar até o JUAN, pise em cada\n
+> placa do chão uma única vez.
+
+@ SootopolisCity_Gym_B1F_Text_BridgetIntro
+< The POKéMON GYM of the highest level\n
+< in the HOENN region…\p
+< That's the SOOTOPOLIS GYM.
+> O GINÁSIO POKéMON de nível mais alto da\n
+> região de HOENN…\p
+> É o GINÁSIO DE SOOTOPOLIS.
+
+@ SootopolisCity_Gym_B1F_Text_BridgetDefeat
+< What a high level you are!
+> Que nível elevado!
+
+@ SootopolisCity_Gym_B1F_Text_BridgetPostBattle
+< Rather than being satisfied by being\n
+< in a strong GYM, I imagine training in\l
+< other places will make you stronger.\l
+< But above all, it looks more fun.
+> Em vez de me contentar com um GINÁSIO\n
+> forte, acho que vou melhorar se treinar\l
+> em outros lugares. E o melhor é que\l
+> parece mais divertido.
+
+@ SootopolisCity_Gym_B1F_Text_OliviaIntro
+< I train my POKéMON together with\n
+< JUAN.\p
+< Don't think I'm a pushover.
+> Treino meus POKéMON com o JUAN.\p
+> Não pense que vai ser fácil me vencer.
+
+@ SootopolisCity_Gym_B1F_Text_OliviaDefeat
+< I was beaten…
+> Perdi…
+
+@ SootopolisCity_Gym_B1F_Text_OliviaPostBattle
+< I think you have potential.\n
+< Why don't you stay and train with us?
+> Acho que você tem potencial. Por que\n
+> não fica e treina com a gente?
+
+@ SootopolisCity_Gym_B1F_Text_TiffanyIntro
+< A graceful glide across the ice while\n
+< crossing no lines…\p
+< A TRAINER putting on that performance\n
+< would be elegantly beautiful!
+> Deslizar pelo gelo com graça, sem cruzar\n
+> nenhuma linha…\p
+> Que espetáculo de beleza e elegância\n
+> seria ver um TREINADOR fazer isso!
+
+@ SootopolisCity_Gym_B1F_Text_TiffanyDefeat
+< Well, excuse me?!
+> Ora, como é que é?!
+
+@ SootopolisCity_Gym_B1F_Text_TiffanyPostBattle
+< This is really obvious, but how strong\n
+< you are as a TRAINER has nothing to do\l
+< with how young or old you are.
+> Parece óbvio, mas a força de um\n
+> TREINADOR não tem nada a ver com a\l
+> idade.
+
+@ SootopolisCity_Gym_B1F_Text_BethanyIntro
+< When I'm with my POKéMON, the time\n
+< flies by before you can say, “Oops!”
+> Quando estou com meus POKéMON, o tempo\n
+> voa antes que eu possa dizer “Ops!”
+
+@ SootopolisCity_Gym_B1F_Text_BethanyDefeat
+< Oops!
+> Ops!
+
+@ SootopolisCity_Gym_B1F_Text_BethanyPostBattle
+< I wish I could forget about lost causes\n
+< before I can manage an “Oops!”
+> Queria esquecer as batalhas perdidas\n
+> antes mesmo de dizer “Ops!”
+
+@ SootopolisCity_Gym_B1F_Text_AnnikaIntro
+< I can battle with really rare POKéMON\n
+< if you'd like.
+> Se quiser, posso batalhar com POKéMON\n
+> raríssimos.
+
+@ SootopolisCity_Gym_B1F_Text_AnnikaDefeat
+< Oh, there now! Did you have a good look\n
+< at my POKéMON?
+> Pronto! Deu pra ver bem os meus\n
+> POKéMON?
+
+@ SootopolisCity_Gym_B1F_Text_AnnikaPostBattle
+< I came to this GYM because JUAN\n
+< praised me for my darling POKéMON.\p
+< Oh, if only I'd met JUAN years ago\n
+< when I was younger…
+> Vim pra este GINÁSIO porque o JUAN\n
+> elogiou meus adoráveis POKéMON.\p
+> Ah, se eu tivesse conhecido o JUAN anos\n
+> atrás, quando era mais nova…
+
+@ SootopolisCity_Gym_B1F_Text_BriannaIntro
+< Giggle…\n
+< Your grim look is so charming.
+> Hehehe… Que charme essa sua cara séria.
+
+@ SootopolisCity_Gym_B1F_Text_BriannaDefeat
+< Oh, dear.\n
+< I went much too easy on you.
+> Ai, ai. Peguei leve demais com você.
+
+@ SootopolisCity_Gym_B1F_Text_BriannaPostBattle
+< You couldn't lay a finger on JUAN,\n
+< I'm sure. Giggle…
+> Tenho certeza de que você não chegaria\n
+> nem perto de acertar o JUAN. Hehehe…
+
+@ SootopolisCity_House1_Text_DevelopedThisTM
+< For thirty years I've remained in\n
+< SOOTOPOLIS honing my skills.\p
+< I developed a shattering TM.\n
+< I bequeath it to you!
+> Passei trinta anos em SOOTOPOLIS\n
+> aperfeiçoando minhas técnicas.\p
+> Criei uma MT de quebrar tudo. Deixo essa\n
+> herança pra você!
+
+@ SootopolisCity_House1_Text_ExplainBrickBreak
+< TM31 contains BRICK BREAK! It's a move\n
+< so horrible that I can't describe it.
+> A MT31 contém QUEBRA-TELHA! É um golpe\n
+> tão terrível que nem sei como\l
+> descrever.
+
+@ SootopolisCity_House1_Text_Kecleon
+< KECLEON: Puu puhyaah.
+> KECLEON: Puu piáá.
+
+@ SootopolisCity_House2_Text_DidYouKnowAboutMtPyreOrbs
+< MT. PYRE…\p
+< At its peak are two orbs placed side\n
+< by side. Did you know?
+> MONTE PYRE…\p
+> No topo dele há dois orbes lado a lado.\n
+> Sabia disso?
+
+@ SootopolisCity_House2_Text_YesTwoOrbsSideBySide
+< Yes, two orbs side by side…\p
+< The sight of them together…\n
+< It is somehow soothing…
+> Sim, dois orbes lado a lado…\p
+> Ver os dois juntos… De alguma forma,\n
+> isso traz paz…
+
+@ SootopolisCity_House2_Text_OughtToVisitAndSee
+< Is that so?\n
+< Perhaps you ought to visit and see…
+> É mesmo? Talvez você devesse ir até lá\n
+> pra ver…
+
+@ SootopolisCity_House3_Text_JuanHasManyFansDoYou
+< You're a POKéMON TRAINER, aren't you?\p
+< SOOTOPOLIS's JUAN has many fans.\n
+< Even more than his student WALLACE!\p
+< Do you have any?
+> Você treina POKéMON, não é?\p
+> O JUAN de SOOTOPOLIS tem muitos fãs.\n
+> Até mais que o aluno dele, WALLACE!\p
+> E você, tem algum fã?
+
+@ SootopolisCity_House3_Text_YouMustBePrettyStrong
+< Oh, then you must be pretty strong.
+> Ah, então você deve ser bem forte.
+
+@ SootopolisCity_House3_Text_LonesomeTryWorkingHarder
+< Oh, dear…\n
+< That's a little lonesome.\p
+< Try working a little harder to get\n
+< a fan following.
+> Ah, que pena… Deve bater uma solidão.\p
+> Tente se esforçar um pouco mais pra\n
+> conquistar uma torcida.
+
+@ SootopolisCity_House3_Text_TrainerFanClubWasWild
+< Dedicated fans come over from even\n
+< outside of HOENN.\p
+< It was really wild when I went to the\n
+< TRAINER FAN CLUB in LILYCOVE.
+> Os fãs mais dedicados vêm até de fora\n
+> de HOENN.\p
+> Foi uma loucura quando visitei o\n
+> FÃ-CLUBE DE TREINADORES em LILYCOVE.
+
+@ SootopolisCity_House4_Text_AncientTreasuresWaitingInSea
+< Listen up, and I'll tell you something\n
+< good.\p
+< There's supposed to be an ancient\n
+< ruin in the sea around here.\p
+< There could be treasures just waiting\n
+< to be discovered down there.
+> Preste atenção, vou contar uma coisa\n
+> boa.\p
+> Dizem que há ruínas antigas no mar aqui\n
+> perto.\p
+> Pode haver tesouros lá embaixo só\n
+> esperando que alguém os descubra.
+
+@ SootopolisCity_House4_Text_StrollUnderwaterWithPokemon
+< Ancient treasures…\p
+< It would be nice if they existed, but\n
+< even if they didn't, it would be so\l
+< beautiful to take an underwater\l
+< stroll with my POKéMON.
+> Tesouros antigos…\p
+> Seria bom se existissem, mas, mesmo sem\n
+> eles, seria lindo passear pelo fundo do\l
+> mar com meus POKéMON.
+
+@ SootopolisCity_House4_Text_Azumarill
+< AZUMARILL: Marurii.
+> AZUMARILL: Maruriii.
+
+@ SootopolisCity_House5_Text_SootopolisMtPyreConnection
+< There appears to be some connection\n
+< between SOOTOPOLIS and MT. PYRE.\p
+< My friends and I did some research on\n
+< it at the lab where I used to work.
+> Parece haver uma ligação entre\n
+> SOOTOPOLIS e o MONTE PYRE.\p
+> Meus amigos e eu pesquisamos isso no\n
+> laboratório onde eu trabalhava.
+
+@ SootopolisCity_House5_Text_BrotherUsedToStudySea
+< My big brother used to study the sea.
+> Meu irmão mais velho estudava o mar.
+
+@ SootopolisCity_House6_Text_FirstGuestInWhileTakeDoll
+< Hello! You're our first guest in\n
+< a good while.\p
+< You've brightened up my day, so I'll\n
+< give you a big WAILMER DOLL.
+> Olá! Fazia tempo que a gente não\n
+> recebia visitas.\p
+> Você alegrou meu dia, então vou lhe dar\n
+> um BONECO WAILMER grande.
+
+@ SootopolisCity_House6_Text_TakeGoodCareOfIt
+< Take good care of it!
+> Cuide bem dele!
+
+@ SootopolisCity_House6_Text_IllHoldItForYou
+< Oh, you want it, but not right now?\n
+< Okay, then I'll hold it for you.
+> Ah, você quer, mas agora não dá? Tudo\n
+> bem, vou guardar pra você.
+
+@ SootopolisCity_House6_Text_DontWantThisDoll
+< Are you sure?\n
+< You don't want this DOLL?
+> Tem certeza? Não quer este BONECO?
+
+@ SootopolisCity_House6_Text_LovePlushDolls
+< I love plush DOLLS!
+> Adoro BONECOS de pelúcia!
+
+@ SootopolisCity_House7_Text_CityFromEruptedVolcano
+< An underwater volcano erupted and\n
+< forced itself up from the depths.\p
+< Its crater emerged from the sea and\n
+< became filled with rainwater.\p
+< That's how SOOTOPOLIS CITY came into\n
+< being.
+> Um vulcão submarino entrou em erupção\n
+> e se ergueu das profundezas.\p
+> A cratera surgiu acima do mar e se\n
+> encheu de água da chuva.\p
+> Foi assim que nasceu SOOTOPOLIS.
+
+@ SootopolisCity_House7_Text_CaveMadeToKeepSomething
+< The cave that links SOOTOPOLIS and\n
+< the outside world…\p
+< It seems as if the cave was made to\n
+< keep something from getting out.\p
+< Or am I just imagining things?
+> A caverna que liga SOOTOPOLIS ao mundo\n
+> lá fora…\p
+> Parece que foi feita pra impedir que\n
+> alguma coisa saísse daqui.\p
+> Ou será só impressão minha?
+
+@ SootopolisCity_Mart_Text_PPUpIsGreat
+< PP UP is great!\p
+< It raises the POWER POINTS, the PP,\n
+< of a POKéMON move.
+> PP UP é ótimo!\p
+> Aumenta os PONTOS DE PODER, ou PP, de\n
+> um golpe POKéMON.
+
+@ SootopolisCity_Mart_Text_TooScaryOutside
+< What…\n
+< What is happening?\p
+< I really want to know, but it's too\n
+< scary to go outside.
+> O que… O que está acontecendo?\p
+> Queria muito saber, mas dá medo demais\n
+> sair lá fora.
+
+@ SootopolisCity_Mart_Text_FullRestoreItemOfDreams
+< Do you know FULL RESTORE?\p
+< Full restoration of HP!\n
+< Eradication of all status problems!\p
+< It's truly an item of your dreams!
+> Conhece a RESTAURAÇÃO?\p
+> Recupera todos os PS! Cura todos os\n
+> problemas de estado!\p
+> É mesmo o item dos sonhos!
+
+@ SootopolisCity_Mart_Text_DidSomethingAwaken
+< This weather…\n
+< Did something awaken?
+> Esse tempo… Será que alguma coisa\n
+> despertou?
+
+@ SootopolisCity_MysteryEventsHouse_1F_Text_OnlyAmusementWatchingBattles
+< When I was young, I traveled the world\n
+< as a POKéMON TRAINER.\p
+< Now that I've become an old buzzard,\n
+< my only amusement is watching young\l
+< TRAINERS battle.
+> Na juventude, viajei pelo mundo como\n
+> TREINADOR POKéMON.\p
+> Hoje sou um velho caduco e minha única\n
+> diversão é ver jovens TREINADORES\l
+> batalhando.
+
+@ SootopolisCity_MysteryEventsHouse_1F_Text_DoorAppearsToBeLocked
+< The door appears to be locked.
+> A porta parece estar trancada.
+
+@ SootopolisCity_MysteryEventsHouse_1F_Text_ChallengeVisitingTrainer
+< A TRAINER named {STR_VAR_1}\n
+< is visiting my home.\p
+< Would you like to challenge\n
+< {STR_VAR_1}?
+> Estou recebendo a visita de um\n
+> TREINADOR chamado {STR_VAR_1}.\p
+> Quer desafiar {STR_VAR_1}?
+
+@ SootopolisCity_MysteryEventsHouse_1F_Text_YouWontBattle
+< You won't battle? I'm disappointed\n
+< that I can't see you battle…
+> Não quer batalhar? Que pena, queria\n
+> tanto ver sua batalha…
+
+@ SootopolisCity_MysteryEventsHouse_1F_Text_KeepItTo3On3
+< Oh, good, good!\p
+< But my house isn't all that sturdy.\p
+< Could I ask you to keep it down to\n
+< a 3-on-3 match?
+> Ah, que bom, que bom!\p
+> Mas minha casa não é lá muito\n
+> resistente.\p
+> Podem limitar a batalha a três contra\n
+> três?
+
+@ SootopolisCity_MysteryEventsHouse_1F_Text_SaveProgressBeforeBattle
+< Before you two battle, you should\n
+< save your progress.
+> Antes da batalha, é melhor salvar o\n
+> progresso.
+
+@ SootopolisCity_MysteryEventsHouse_1F_Text_HopeToSeeGoodMatch
+< I hope to see a good match!
+> Espero ver uma boa batalha!
+
+@ SootopolisCity_MysteryEventsHouse_B1F_Text_MatchEndedUpDraw
+< The match ended up a draw.
+> A batalha terminou empatada.
+
+@ SootopolisCity_MysteryEventsHouse_1F_Text_BrilliantStandoff
+< So, it became a standoff.\p
+< It was a brilliant match in which\n
+< neither side conceded a step!
+> Então deu empate.\p
+> Foi uma batalha brilhante! Nenhum dos\n
+> dois lados cedeu um passo!
+
+@ SootopolisCity_MysteryEventsHouse_1F_Text_ThatWasSuperlative
+< That was superlative!\p
+< Why, it was like seeing myself in\n
+< my youth again!
+> Que espetáculo!\p
+> Foi como voltar a me ver nos tempos de\n
+> juventude!
+
+@ SootopolisCity_MysteryEventsHouse_1F_Text_TooBadForYou
+< Ah, too bad for you!\p
+< But it was a good match.\n
+< I hope you can win next time.
+> Ah, que pena!\p
+> Mas foi uma boa batalha. Espero que\n
+> vença na próxima.
+
+@ SootopolisCity_PokemonCenter_1F_Text_WallaceToughestInHoenn
+< WALLACE is rumored to be the toughest\n
+< TRAINER in the whole HOENN region.\p
+< This town's GYM is led by the TRAINER\n
+< who taught WALLACE.\p
+< But the ELITE FOUR… They're said to be\n
+< even stronger than WALLACE's mentor.\p
+< How strong could they be?
+> Dizem que WALLACE é o TREINADOR mais\n
+> forte de toda a região de HOENN.\p
+> O TREINADOR que ensinou WALLACE é o\n
+> LÍDER DO GINÁSIO daqui.\p
+> Mas a ELITE DOS QUATRO… Dizem que são\n
+> ainda mais fortes que o mestre do\l
+> WALLACE.\p
+> Que força será que eles têm?
+
+@ SootopolisCity_PokemonCenter_1F_Text_EveryoneTakenRefuge
+< Everyone in town has taken refuge\n
+< and won't come out of their homes.\p
+< Even I would rather not venture\n
+< outside.
+> Todo mundo na cidade se abrigou em casa\n
+> e não quer sair.\p
+> Eu também prefiro não me arriscar lá\n
+> fora.
+
+@ SootopolisCity_PokemonCenter_1F_Text_AlwaysBeFriendsWithPokemon
+< Whenever, wherever, and whatever\n
+< happens, I will always be friends with\l
+< POKéMON.\p
+< Because it's fun to be with POKéMON!
+> Não importa quando, onde ou o que\n
+> aconteça, minha amizade com os POKéMON\l
+> vai durar pra sempre.\p
+> É tão divertido estar com os POKéMON!
+
+@ SootopolisCity_PokemonCenter_1F_Text_ArentPokemonOurFriends
+< Aren't POKéMON our friends?\p
+< Why are they going wild this way?
+> Os POKéMON não são nossos amigos?\p
+> Por que estão tão furiosos assim?
