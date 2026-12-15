@@ -1,0 +1,93 @@
+bars-fast: scene: qol: HP bar fast, 13 frames at frame 1398
+bars-fast: scene: qol: EXP bar fast, 3 frames at frame 1619
+bars-fast: scene: qol: EXP bar fast, 2 frames at frame 1766
+bars-fast: scene: qol: HP bar fast, 14 frames at frame 3014
+bars-fast: scene: qol: EXP bar fast, 5 frames at frame 3237
+bars-fast: scene: qol: HP bar fast, 13 frames at frame 4281
+bars-fast: scene: qol: HP bar fast, 2 frames at frame 4443
+bars-instant: scene: qol: HP bar instant, 2 frames at frame 1387
+bars-instant: scene: qol: EXP bar instant, 2 frames at frame 1606
+bars-instant: scene: qol: EXP bar instant, 2 frames at frame 1752
+bars-instant: scene: qol: HP bar instant, 2 frames at frame 2922
+bars-instant: scene: qol: EXP bar instant, 2 frames at frame 3150
+bars-instant: scene: qol: HP bar instant, 2 frames at frame 4221
+bars-instant: scene: qol: EXP bar instant, 2 frames at frame 4445
+bars-instant: scene: qol: HP bar instant, 2 frames at frame 5463
+bars-instant: scene: qol: EXP bar instant, 2 frames at frame 5776
+bars-instant: scene: qol: HP bar instant, 2 frames at frame 6815
+bars-instant: scene: qol: HP bar instant, 2 frames at frame 7553
+bars-instant: scene: qol: EXP bar instant, 2 frames at frame 7777
+bars-instant: scene: qol: HP bar instant, 2 frames at frame 8936
+bars-instant: scene: qol: HP bar instant, 2 frames at frame 9494
+bars-instant: scene: qol: EXP bar instant, 2 frames at frame 9816
+bars-instant: scene: qol: HP bar instant, 2 frames at frame 10863
+bars-instant: scene: qol: HP bar instant, 2 frames at frame 11020
+battle-fast: scene: qol: HP bar fast, 13 frames at frame 1398
+battle-fast: scene: qol: EXP bar fast, 3 frames at frame 1619
+battle-fast: scene: qol: EXP bar fast, 2 frames at frame 1766
+battle-fast: scene: qol: HP bar fast, 13 frames at frame 2786
+battle-fast: scene: qol: HP bar fast, 3 frames at frame 2949
+battle-fast: scene: qol: HP bar fast, 2 frames at frame 3199
+battle-fast: scene: qol: EXP bar fast, 4 frames at frame 3429
+battle-fast: scene: qol: HP bar fast, 13 frames at frame 4467
+battle-fast: scene: qol: EXP bar fast, 4 frames at frame 4696
+battle-fast: scene: qol: HP bar fast, 12 frames at frame 6164
+battle-fast: scene: qol: HP bar fast, 3 frames at frame 6627
+battle-fast: scene: qol: EXP bar fast, 4 frames at frame 6943
+battle-fast: scene: qol: HP bar fast, 14 frames at frame 7957
+battle-fast: scene: qol: EXP bar fast, 4 frames at frame 8187
+battle-fast: scene: qol: HP bar fast, 13 frames at frame 9200
+battle-fast: scene: qol: EXP bar fast, 4 frames at frame 9429
+battle-fast: scene: qol: HP bar fast, 13 frames at frame 10747
+battle-fast: scene: qol: EXP bar fast, 4 frames at frame 11070
+battle-fast: scene: qol: HP bar fast, 13 frames at frame 12101
+battle-fast: scene: qol: EXP bar fast, 3 frames at frame 12329
+battle-fast: scene: qol: HP bar fast, 14 frames at frame 13328
+battle-fast: scene: qol: EXP bar fast, 4 frames at frame 13549
+battle-instant: scene: qol: HP bar instant, 2 frames at frame 1387
+battle-instant: scene: qol: EXP bar instant, 2 frames at frame 1606
+battle-instant: scene: qol: EXP bar instant, 2 frames at frame 1752
+battle-instant: scene: qol: HP bar instant, 2 frames at frame 2789
+battle-instant: scene: qol: HP bar instant, 2 frames at frame 3251
+battle-instant: scene: qol: EXP bar instant, 2 frames at frame 3470
+battle-instant: scene: qol: HP bar instant, 2 frames at frame 4511
+battle-instant: scene: qol: EXP bar instant, 2 frames at frame 4739
+battle-instant: scene: qol: HP bar instant, 2 frames at frame 5800
+battle-instant: scene: qol: EXP bar instant, 2 frames at frame 6028
+battle-instant: scene: qol: HP bar instant, 2 frames at frame 7096
+battle-instant: scene: qol: EXP bar instant, 2 frames at frame 7324
+battle-instant: scene: qol: HP bar instant, 2 frames at frame 8392
+battle-instant: scene: qol: EXP bar instant, 2 frames at frame 8714
+battle-instant: scene: qol: HP bar instant, 2 frames at frame 9789
+battle-instant: scene: qol: EXP bar instant, 2 frames at frame 10013
+battle-instant: scene: qol: HP bar instant, 2 frames at frame 11090
+battle-instant: scene: qol: EXP bar instant, 2 frames at frame 11318
+battle-instant: scene: qol: HP bar instant, 2 frames at frame 12341
+battle-instant: scene: qol: EXP bar instant, 2 frames at frame 12565
+battle-instant: scene: qol: HP bar instant, 2 frames at frame 14127
+battle-instant: scene: qol: EXP bar instant, 2 frames at frame 14355
+battle-instant: scene: qol: EXP bar instant, 2 frames at frame 14501
+battle-share: scene: qol: exp share 1 mons at frame 1577
+battle-share: scene: qol: exp share 1 mons at frame 3169
+battle-share: scene: qol: exp share 1 mons at frame 4624
+field-b: scene: qol: B run on at frame 304
+field-b: scene: qol: B run off at frame 362
+field-b: scene: qol: B run on at frame 589
+field-indoors: scene: qol: run indoors, map 2052 at frame 499
+page: scene: qol options at frame 327
+page: scene: qol options at frame 339
+page: scene: qol_instant_text=on at frame 345
+page: scene: qol_bar_speed=instant at frame 349
+page: scene: qol_hold_text=on at frame 353
+page: scene: qol_run_indoors=on at frame 357
+page: scene: qol_b_toggles_run=on at frame 361
+page: scene: qol_repel_prompt=on at frame 365
+page: scene: qol_pc_b_drop=on at frame 369
+page: scene: qol_exp_share_all=on at frame 377
+page: scene: qol options at frame 397
+pc-on: scene: qol: pc drop, slot 0 at frame 1220
+repel-on: scene: qol: repel prompt, item 86 at frame 344
+repel-on: scene: qol: repel prompt: used, 100 steps at frame 645
+text-hold: scene: qol: hold A/B advanced text at frame 973
+text-instant: scene: qol: instant text, window 0 at frame 1190
+text-instant: scene: qol: instant text, window 0 at frame 1200
