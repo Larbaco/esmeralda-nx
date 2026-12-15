@@ -12,7 +12,7 @@ only their pointer-free byte ranges that equal the ROM are loaded.
     romtables.py table OBJDIR ROM [OUT]   find the ranges in a build's pret objects
     romtables.py has SOURCE               exit 0 when SOURCE has rows (tools/pretcc)
     romtables.py asm [--c] SOURCE         filter assembly, stdin to stdout
-    romtables.py obj SOURCE OBJ           verify, zero and expose an assembled object
+    romtables.py obj [--c] SOURCE OBJ     verify, zero and expose an assembled object
     romtables.py --self-test
 
 The table, platform/dist/rom_tables.tsv, holds one row per range: the pret
@@ -25,7 +25,8 @@ to assembly (`-S`), and `asm` appends one registry entry per range
 ({dst, rom_offset, size} in section romasset_sites, D1's format) that names
 the symbol plus the offset; data assembly gets the same lines. After
 assembly, `obj` checks each range against the object (symbol, bounds, no
-relocation, size, SHA-1: a row that does not describe this build fails it),
+relocation, no other ROM copy, its registry entry, SHA-1: a row that does not
+describe this build fails it),
 writes zeros over the bytes and renames a read-only section that holds a
 range to a writable one, so the boot copy (platform/rom_assets.c) may write
 it. Nothing else in the object moves: section anchors and relocations stay
@@ -37,7 +38,10 @@ build tree.
 `table` merges the rows in OUT (kept when the objects already hold zeros
 there, as in a build that loads them) with the ranges it finds: every
 relocation-free run of 64+ bytes equal to the ROM (leak-check.py's anchors),
-and every whole data symbol of 16+ informative bytes found in the ROM.
+every whole data symbol of 16+ informative bytes found in the ROM, and every
+other copy of a row's bytes (16+) in the objects. Bytes a D1-D3 entry fills
+are never in a row. From scratch (after a pret bump): leave only the table's
+header, build, run `table`, build again.
 """
 
 import hashlib
