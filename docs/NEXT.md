@@ -331,6 +331,19 @@ GEODUDE (▲); and OFF at the same frames, where ON changes only pixels inside
 the move names' windows. Evidence: `docs/evidence/qol-w1/`
 (`tools/evidence/qol-w1.sh`).
 
+Gates (branch `qol-w1-ui`, 2026-12-15): `tools/perf-gates.sh` passed all
+seven groups on both host builds (compiled in and from the ROM; menus 65
+screenshots equal, settings 60 checks, saves 0 failed, qol-ui 41 checks);
+`tests/translation/run.sh` passed on both; `tests/dist/` catalog (5,750
+rows), songs (530), tables (4,067 ranges) and fonts (5) passed;
+`tools/dist/leak-check.py` found 0 bytes with all five `--fail-on` flags
+and `--elf`; `tests/route/run-nx.sh` matched all 390 log lines and 12
+screenshots in Ryujinx; the NRO with both toggles ON played the route to
+the same run log and wrote the same 447 `qol:` lines, frame for frame, as
+the Linux build (`docs/evidence/qol-w1/nx-boot-qol.txt`);
+`tools/check-saves.sh --nro`, 0 failed; `tools/evidence/g7.sh` passed every
+check, its evidence unchanged.
+
 ## Still open
 
 - **QoL:** which features to add.
