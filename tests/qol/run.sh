@@ -12,6 +12,7 @@
 #   repel   REPEL PROMPT (YES uses a REPEL)
 #   pc      PC: B DROPS (B on an empty box slot places the held Pokemon)
 #   battle  EXP. SHARE ALL (Wurmple, never sent in, levels up), BAR SPEED
+#   bars    BAR SPEED: the healthbox's HP after a hit, the same at each speed
 #   off     every toggle written as off in settings.txt: the same run as none
 # usage: tests/qol/run.sh [BUILD_DIR] [OUT_DIR]   (needs ESMERALDA_ROM)
 set -euo pipefail
@@ -100,8 +101,25 @@ check "bar speed fast: passes" play battle-fast battle "$SAVE" 'qol_bar_speed=fa
 check "bar speed fast: HP bars logged" logged battle-fast 'HP bar fast'
 check "bar speed instant: passes" play battle-instant battle "$SAVE" 'qol_bar_speed=instant\n'
 check "bar speed instant: EXP bars logged" logged battle-instant 'EXP bar instant'
-check "bar speed instant: every bar in 1 frame" test -z \
-  "$(grep '^scene: qol: .* bar instant' "$OUT/battle-instant/stderr.log" | grep -v ', 1 frames at')"
+# A bar's last value, then -1 (done) the next frame, as the original's last two.
+check "bar speed instant: every bar in 2 frames" test -z \
+  "$(grep '^scene: qol: .* bar instant' "$OUT/battle-instant/stderr.log" | grep -v ', 2 frames at')"
+
+# The player's healthbox, HP bar and number (frame x 196-249, y 88-107).
+same_hp() {
+  python3 -I - "$1" "$2" <<'EOF_PY'
+import sys
+from PIL import Image
+crop = lambda p: list(Image.open(p).convert("RGB").crop((196, 88, 250, 108)).getdata())
+sys.exit(0 if crop(sys.argv[1]) == crop(sys.argv[2]) else 1)
+EOF_PY
+}
+check "bars normal: passes (Mudkip hit, 31/33)" play bars-normal bars "$SAVE" ""
+for speed in fast instant; do
+  check "bars $speed: passes (Mudkip hit, 31/33)" play "bars-$speed" bars "$SAVE" "qol_bar_speed=$speed\n"
+  check "bars $speed: the healthbox shows the same HP as at normal speed" same_hp \
+    "$OUT/bars-normal/hit.png" "$OUT/bars-$speed/hit.png"
+done
 
 ALL_OFF='qol_instant_text=off\nqol_bar_speed=normal\nqol_hold_text=off\nqol_run_indoors=off\n'
 ALL_OFF+='qol_b_toggles_run=off\nqol_repel_prompt=off\nqol_pc_b_drop=off\nqol_exp_share_all=off\n'

@@ -1,0 +1,25 @@
+# BAR SPEED (patch 0182), from the menus replay's save in Petalburg
+# (tests/qol/run.sh): wild battles in Route 102's grass until Mudkip has
+# been hit, then its healthbox at the next action prompt. run.sh compares
+# the HP bar and number at each speed: the same 31/33.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+walk-to 29 17
+hold RIGHT until map=MAP_ROUTE102 & field max 600
+walk-to 3 5
+label find
+hold RIGHT until in_battle | x>=8 max 300
+goto found if in_battle
+hold LEFT until in_battle | x<=3 max 300
+goto find if !in_battle
+label found
+auto until choosing & hp:0<33 | !in_battle max 6000
+goto settle if in_battle
+wait-until field max 600
+goto find
+label settle
+wait 30
+expect hp:0=31
+screenshot hit

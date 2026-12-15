@@ -6,26 +6,28 @@ Subject: [PATCH] native: QoL run indoors, B toggles running, the Repel prompt
 RUN INDOORS: IsRunningDisallowed lifts the map header's no-running flag;
 the tiles that stop running still do. Logged once on each map.
 
-B TOGGLES RUN: on foot a B press turns running on or off for the session
-(not saved); B held then means the state. The bikes keep B. Each toggle is
-logged.
+B TOGGLES RUN: on foot with the Running Shoes a B press turns running on
+or off for the session (not saved); B held then means the state. The bikes
+keep B; surfing and diving ignore it. Each toggle is logged.
 
 REPEL PROMPT: when a Repel wears off and the bag has one (the one used
 last this session first, else REPEL, SUPER REPEL, MAX REPEL), a field task
-asks to use another, YES by default. YES uses it as the bag does and shows
-the game's own "used the REPEL" message; NO closes. Its text and the
+asks to use another, YES by default, taking no answer in its first 5
+frames as the scripts' YES/NO. YES uses it as the bag does and, after its
+sound, shows the game's own "used the REPEL" message; NO closes. The file
+is native only. Its text and the
 Portuguese are in the new src/port_qol.c, the port's own source (the D3
 filter's exclusions list it). Each prompt and answer is logged.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
  include/port_qol.h        |  13 ++++
- src/bike.c                |  18 ++++++
- src/field_player_avatar.c |  26 ++++++++
+ src/bike.c                |  18 +++++
+ src/field_player_avatar.c |  28 ++++++++
  src/item_use.c            |   6 ++
- src/port_qol.c            | 123 ++++++++++++++++++++++++++++++++++++++
- src/wild_encounter.c      |   7 +++
- 6 files changed, 193 insertions(+)
+ src/port_qol.c            | 140 ++++++++++++++++++++++++++++++++++++++
+ src/wild_encounter.c      |   7 ++
+ 6 files changed, 212 insertions(+)
  create mode 100644 include/port_qol.h
  create mode 100644 src/port_qol.c
 
@@ -85,7 +87,7 @@ index d8a3d1ab5..1d368ccd1 100644
          return TRUE;
      else
 diff --git a/src/field_player_avatar.c b/src/field_player_avatar.c
-index bc6ef7fe8..49ac7949d 100644
+index bc6ef7fe8..0d694d9f3 100644
 --- a/src/field_player_avatar.c
 +++ b/src/field_player_avatar.c
 @@ -29,6 +29,9 @@
@@ -98,20 +100,22 @@ index bc6ef7fe8..49ac7949d 100644
  
  #define NUM_FORCED_MOVEMENTS 18
  #define NUM_ACRO_BIKE_COLLISIONS 5
-@@ -329,9 +332,32 @@ static u8 ObjectEventCB2_NoMovement2(void)
+@@ -329,9 +332,34 @@ static u8 ObjectEventCB2_NoMovement2(void)
      return 0;
  }
  
 +#ifdef PLATFORM_NATIVE
-+// QoL B TOGGLES RUN: on foot, a B press turns running on or off, and B held
-+// means the state (the bikes keep B: the Acro Bike's wheelie). This session
-+// only, not saved.
++// QoL B TOGGLES RUN: on foot with the Running Shoes, a B press turns
++// running on or off, and B held means the state (the bikes keep B: the Acro
++// Bike's wheelie; surfing and diving ignore it). This session only, not
++// saved.
 +static bool8 sQolRunning;
 +
 +static u16 QolRunKeys(u16 newKeys, u16 heldKeys)
 +{
-+    if (!PlatformSettingGet(PORT_SETTING_QOL_B_TOGGLES_RUN)
-+     || (gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE)))
++    if (!PlatformSettingGet(PORT_SETTING_QOL_B_TOGGLES_RUN) || !FlagGet(FLAG_SYS_B_DASH)
++     || (gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE
++                                | PLAYER_AVATAR_FLAG_SURFING | PLAYER_AVATAR_FLAG_UNDERWATER)))
 +        return heldKeys;
 +    if (newKeys & B_BUTTON)
 +    {
@@ -157,12 +161,13 @@ index 1884801d6..be0f8ab54 100755
              DisplayItemMessage(taskId, FONT_NORMAL, gStringVar4, CloseItemMessage);
 diff --git a/src/port_qol.c b/src/port_qol.c
 new file mode 100644
-index 000000000..3a85f5742
+index 000000000..a8ee33d5a
 --- /dev/null
 +++ b/src/port_qol.c
-@@ -0,0 +1,123 @@
+@@ -0,0 +1,140 @@
 +// esmeralda-nx: QoL actions (include/port_qol.h). Each runs only with its
 +// toggle on (include/platform/port_settings.h); off, the game is unchanged.
++#ifdef PLATFORM_NATIVE
 +#include "global.h"
 +#include "platform/language.h"
 +#include "platform/port_settings.h"
@@ -211,11 +216,13 @@ index 000000000..3a85f5742
 +
 +#define tState data[0]
 +#define tItem  data[1]
++#define tDelay data[2]
 +
 +enum
 +{
 +    REPEL_PROMPT_ASK,
 +    REPEL_PROMPT_CHOOSE,
++    REPEL_PROMPT_SOUND,
 +    REPEL_PROMPT_USED,
 +    REPEL_PROMPT_CLOSE,
 +};
@@ -234,6 +241,12 @@ index 000000000..3a85f5742
 +        }
 +        break;
 +    case REPEL_PROMPT_CHOOSE:
++        // As the scripts' YES/NO, no answer in its first 5 frames.
++        if (task->tDelay < 5)
++        {
++            task->tDelay++;
++            break;
++        }
 +        switch (Menu_ProcessInputNoWrapClearOnChoose())
 +        {
 +        case 0:
@@ -243,14 +256,21 @@ index 000000000..3a85f5742
 +            PlaySE(SE_REPEL);
 +            PlatformQolEvent("repel prompt: used, %d steps", VarGet(VAR_REPEL_STEP_COUNT));
 +            HideFieldMessageBox();
-+            ShowFieldMessage(gText_UsedVar2WildRepelled);
-+            task->tState = REPEL_PROMPT_USED;
++            task->tState = REPEL_PROMPT_SOUND;
 +            break;
 +        case 1:
 +        case MENU_B_PRESSED:
++            PlaySE(SE_SELECT);
 +            PlatformQolEvent("repel prompt: declined", 0);
 +            task->tState = REPEL_PROMPT_CLOSE;
 +            break;
++        }
++        break;
++    case REPEL_PROMPT_SOUND:
++        if (!IsSEPlaying())
++        {
++            ShowFieldMessage(gText_UsedVar2WildRepelled);
++            task->tState = REPEL_PROMPT_USED;
 +        }
 +        break;
 +    case REPEL_PROMPT_USED:
@@ -284,6 +304,7 @@ index 000000000..3a85f5742
 +    PlatformQolEvent("repel prompt, item %d", itemId);
 +    return TRUE;
 +}
++#endif // PLATFORM_NATIVE
 diff --git a/src/wild_encounter.c b/src/wild_encounter.c
 index 0656b1985..b62e0b219 100644
 --- a/src/wild_encounter.c
