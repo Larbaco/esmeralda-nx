@@ -276,6 +276,11 @@ static long fact_u8(long address)
     return *(const u8 *)(uintptr_t)address;
 }
 
+static long fact_u16(long address)
+{
+    return *(const u16 *)(uintptr_t)address;
+}
+
 static long fact_fn(long address)
 {
     return (long)(uintptr_t)*(void (*const *)(void))(uintptr_t)address;
@@ -335,6 +340,8 @@ const struct rg_fact rg_facts[] = {
     {"task", RG_CODE, RG_NUMBER, "task:FUNCTION, 1 while a task runs it", fact_task},
     {"u8", RG_CODE, RG_NUMBER, "u8:VARIABLE, a byte variable of the game by symbol (file.c:name if static)",
      fact_u8},
+    {"u16", RG_CODE, RG_NUMBER, "u16:VARIABLE, a 16-bit variable of the game by symbol (file.c:name if static)",
+     fact_u16},
     {"fn", RG_CODE, RG_CODE, "fn:VARIABLE, a function pointer variable, compared with a function name", fact_fn},
     {"fade", RG_NONE, RG_NUMBER, "1 while a palette fade runs", fact_fade},
     {"foe_species", RG_NONE, RG_NUMBER, "the opposing Pokemon in a battle", fact_foe_species},
