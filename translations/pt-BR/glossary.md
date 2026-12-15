@@ -207,3 +207,9 @@ authority for every name; this lists the rules that built them.
 | POKéBLOCK FEEDER | COMEDOURO DE {POKEBLOCK}S | own |
 | MIND BADGE | INSÍGNIA MENTE | own |
 | RAIN BADGE | INSÍGNIA CHUVA | own |
+| VICTORY ROAD / HALL OF FAME | ESTRADA VITÓRIA / SALÃO DA FAMA | wave 1 map and menu labels |
+| BLEND MASTER | MESTRE DA MISTURA | own |
+| JUDGE / MC / appeal | JURADO / APRESENTADOR / APELO | Lilycove spectators and move menus |
+| FAVOR LADY / QUIZ LADY / CONTEST LADY | DAMA DOS FAVORES / DAMA DO QUIZ / DAMA DOS CONCURSOS | own |
+| TRAINER HILL / Time Board | COLINA TREINADOR / QUADRO DE TEMPOS | menu labels |
+| CABLE CLUB / WIRELESS CLUB / DIRECT CORNER | CLUBE DO CABO / CLUBE SEM FIO / ESPAÇO DIRETO | own |
