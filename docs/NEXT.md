@@ -504,23 +504,28 @@ fast-forward back (silent, no waits), it would be one row on the QOL page.
   their length, or 161 for the heal fanfare.
 
 **Cost.** At 8× the sound engine and the mix now run in one game frame of
-eight. G2 at 8× in Ryujinx, handheld, interleaved with the NRO before
-(`g2-8x-ab.txt`, the clean runs' medians): 0.538 ms of work per game frame
-(m4a 0.007 ms, mix 0.029 ms), 4.3 ms of each 16.7 ms display frame, at
-7.93×. The NRO before: 1.101 ms (m4a 0.053 ms, mix 0.306 ms), 8.8 ms of
-each display frame, at 7.90×. It mixed every frame and dropped what the
-device could not take. At 1× G2 passed (`g2-1x.txt`): 59.694 fps, p99
-17.169 ms, mean work 0.738 ms (m4a 0.053 ms, mix 0.245 ms), the trace the
-same as the host's. Three earlier attempts failed while other agents' gates
-loaded the host (54.9 to 58.9 fps, `g2-1x-failed-attempts.txt`). The NRO's
+eight. G2 at 8× in Ryujinx, handheld, on the merged NRO (`g2-8x.txt`, the
+trace differs because the game waits for its sounds): 7.97×, 0.519 ms of
+work per game frame (m4a 0.007 ms, mix 0.029 ms), 4.2 ms of each 16.7 ms
+display frame, 3 underruns over 7 pace resyncs. Interleaved with the NRO
+before (`g2-8x-ab.txt`, the clean runs' medians): 0.538 ms at 7.93× against
+1.101 ms (m4a 0.053 ms, mix 0.306 ms), 8.8 ms of each display frame, at
+7.90×. The NRO before mixed every frame and dropped what the device could
+not take. At 1× G2 passed on the merged NRO (`g2-1x.txt`): 59.727 fps, p99
+16.760 ms, mean work 0.677 ms (m4a 0.050 ms, mix 0.245 ms), 0 underruns,
+the trace the same as the host's. Before the merge three attempts failed
+while other agents' gates loaded the host (54.9 to 58.9 fps,
+`g2-1x-failed-attempts.txt`), and a fourth passed at 59.694 fps. The NRO's
 `boot.log` has the seven `audio: tempo locked` lines (`nx-boot-8x.txt`).
 
-**Gates** (NRO rev 4dba742513): `tools/perf-gates.sh` passed all six groups
-on both host builds; `tests/translation/run.sh` passed on both;
-`tests/dist/songs.py` verified 530 songs, and `fonts.py`, `catalog.py` and
-`tables.py` passed; `tools/dist/leak-check.py` found 0 bytes with all
-five `--fail-on` flags and `--elf`; `tests/route/run-nx.sh` matched all 390
-log lines and 12 screenshots; `tools/check-saves.sh --nro`, 0 failed.
+**Gates** (merged with QoL W1, NRO rev 5c49c85ad8): `tools/perf-gates.sh`
+passed all eight groups on both host builds; `tests/translation/run.sh`
+passed on both; `tests/dist/songs.py` verified 530 songs, and `fonts.py`,
+`catalog.py` and `tables.py` passed; `tools/dist/leak-check.py` found 0
+bytes with all five `--fail-on` flags and `--elf`; `tests/route/run-nx.sh`
+matched all 390 log lines and 12 screenshots; `tools/check-saves.sh
+--nro`, 0 failed; `tools/evidence/music-speed.sh` passed, its numbers
+unchanged by the merge.
 
 ## Still open
 
