@@ -1,0 +1,605 @@
+@ Route117_Text_DayCarePokemonHadNewMove
+< I left my POKéMON at the DAY CARE.\p
+< When I got it back, it had a new move\n
+< that I didn't teach it.\l
+< I was really, really surprised.
+> Deixei meu POKéMON na CRECHE.\p
+> Quando fui buscar, ele sabia um golpe\n
+> que eu não tinha ensinado. Foi uma\l
+> surpresa e tanto!
+
+@ Route117_Text_ArentTheseFlowersPretty
+< What do you think?\n
+< Aren't these flowers pretty?\p
+< I planted them all!
+> O que acha? As flores não são lindas?\p
+> Fui eu que plantei todas!
+
+@ Route117_Text_AirIsTastyHere
+< The air is tasty here!
+> Que ar gostoso!
+
+@ Route117_Text_RouteSignVerdanturf
+< ROUTE 117\n
+< {LEFT_ARROW} VERDANTURF TOWN
+> ROTA 117\n
+> {LEFT_ARROW} VILA VERDANTURF
+
+@ Route117_Text_RouteSignMauville
+< ROUTE 117\n
+< {RIGHT_ARROW} MAUVILLE CITY
+> ROTA 117\n
+> {RIGHT_ARROW} CIDADE MAUVILLE
+
+@ Route117_Text_DayCareSign
+< POKéMON DAY CARE\n
+< “Let us raise your POKéMON.”
+> CRECHE POKéMON\n
+> “Deixe seu POKéMON aos nossos\l
+> cuidados.”
+
+@ Route117_Text_SeeWifeIfYoudLikeMeToRaiseMon
+< I'm the DAY-CARE MAN.\p
+< I help take care of the precious\n
+< POKéMON of TRAINERS.\p
+< If you'd like me to raise your POKéMON,\n
+< have a word with my wife.
+> Sou o SENHOR DA CRECHE.\p
+> Ajudo a cuidar dos preciosos POKéMON\n
+> dos TREINADORES.\p
+> Se quiser que eu cuide do seu POKéMON,\n
+> fale com minha esposa.
+
+@ Route117_Text_DoYouWantEgg
+< Ah, it's you!\p
+< We were raising your POKéMON,\n
+< and my goodness, were we surprised!\p
+< Your POKéMON had an EGG!\p
+< We don't know how it got there,\n
+< but your POKéMON had it.\p
+< You do want it, yes?
+> Ah, é você!\p
+> Estávamos cuidando dos seus POKéMON e\n
+> tivemos uma surpresa e tanto!\p
+> Seus POKéMON estavam com um OVO!\p
+> Não sabemos como foi parar lá, mas o OVO\n
+> estava com eles.\p
+> Você quer ficar com ele, não quer?
+
+@ Route117_Text_YourMonIsDoingFine
+< Ah, it's you! Good to see you.\n
+< Your {STR_VAR_1}'s doing fine.
+> Ah, é você! Que bom te ver. Seu\n
+> {STR_VAR_1} está muito bem.
+
+@ Route117_Text_IllKeepIt
+< Well then, I'll keep it.\n
+< Thanks!
+> Então eu fico com ele. Obrigado!
+
+@ Route117_Text_YouHaveNoRoomForIt
+< You have no room for it…\n
+< Come back when you've made room.
+> Você está sem espaço… Volte quando\n
+> tiver lugar para ele.
+
+@ Route117_Text_ReceivedEgg
+< {PLAYER} received the EGG from\n
+< the DAY-CARE MAN.
+> {PLAYER} recebeu o OVO do SENHOR DA\n
+> CRECHE.
+
+@ Route117_Text_TakeGoodCareOfIt
+< Take good care of it.
+> Cuide bem dele.
+
+@ Route117_Text_FriendlyWithOtherTrainersMon
+< By the way, about your {STR_VAR_1},\n
+< it seemed to be friendly with\l
+< {STR_VAR_2}'s {STR_VAR_3}.\p
+< I may even have seen it receiving\n
+< a piece of MAIL.
+> Por falar nisso, seu {STR_VAR_1} parece\n
+> ter feito amizade com {STR_VAR_3}, de\l
+> {STR_VAR_2}.\p
+> Acho até que o vi recebendo uma CARTA.
+
+@ Route117_Text_SeeWifeIfYouWantToPickUpMon
+< If you want to pick up your POKéMON,\n
+< have a word with my wife.
+> Se quiser pegar seu POKéMON de volta,\n
+> fale com minha esposa.
+
+@ Route117_Text_YourMonsAreDoingFine
+< Ah, it's you! Your {STR_VAR_1} and\n
+< {STR_VAR_2} are doing fine.
+> Ah, é você! {STR_VAR_1} e {STR_VAR_2}\n
+> estão muito bem.
+
+@ Route117_Text_IWillKeepDoYouWantIt
+< I really will keep it.\n
+< You do want this, yes?
+> Se recusar, eu fico com ele mesmo. Você\n
+> quer levar o OVO?
+
+@ Route117_PokemonDayCare_Text_WouldYouLikeUsToRaiseAMon
+< I'm the DAY-CARE LADY.\p
+< We can raise POKéMON for you.\p
+< Would you like us to raise one?
+> Sou a SENHORA DA CRECHE.\p
+> Podemos criar POKéMON para você.\p
+> Quer deixar um aos nossos cuidados?
+
+@ Route117_PokemonDayCare_Text_WhichMonShouldWeRaise
+< Which POKéMON should we raise for\n
+< you?
+> Qual POKéMON quer deixar conosco?
+
+@ Route117_PokemonDayCare_Text_WellRaiseYourMon
+< Fine, we'll raise your {STR_VAR_1}\n
+< for a while.\p
+< Come back for it later.
+> Certo, vamos cuidar de {STR_VAR_1} por\n
+> um tempo.\p
+> Volte mais tarde para buscar.
+
+@ Route117_PokemonDayCare_Text_WeCanRaiseOneMore
+< We can raise two of your POKéMON.\n
+< Would you like us to raise one more?
+> Podemos cuidar de dois POKéMON seus.\n
+> Quer deixar mais um?
+
+@ Route117_PokemonDayCare_Text_HusbandWasLookingForYou
+< My husband was looking for you.
+> Meu marido estava te procurando.
+
+@ Route117_PokemonDayCare_Text_FineThenComeAgain
+< Oh, fine, then.\n
+< Come again.
+> Ah, tudo bem, então. Volte sempre.
+
+@ Route117_PokemonDayCare_Text_NotEnoughMoney
+< You don't have enough money…
+> Você não tem dinheiro suficiente…
+
+@ Route117_PokemonDayCare_Text_TakeOtherOneBackToo
+< Will you take back the other one,\n
+< too?
+> Quer levar o outro de volta também?
+
+@ Route117_PokemonDayCare_Text_ComeAgain
+< Fine.\n
+< Come again.
+> Certo. Volte sempre.
+
+@ Route117_PokemonDayCare_Text_GoodToSeeYou
+< Ah, it's you! Good to see you.\n
+< Your POKéMON can only be doing good!
+> Ah, é você! Que bom te ver. Seus POKéMON\n
+> só podem estar muito bem!
+
+@ Route117_PokemonDayCare_Text_YourMonHasGrownXLevels
+< By level, your {STR_VAR_1} has\n
+< grown by {STR_VAR_2}.
+> Veja quanto {STR_VAR_1} cresceu!\n
+> Níveis ganhos: {STR_VAR_2}.
+
+@ Route117_PokemonDayCare_Text_YourTeamIsFull
+< Your POKéMON team is full.\n
+< Make room, then come see me.
+> Sua equipe POKéMON está cheia. Abra\n
+> espaço e volte a falar comigo.
+
+@ Route117_PokemonDayCare_Text_TakeBackWhichMon
+< Which POKéMON will you take back?
+> Qual POKéMON vai levar de volta?
+
+@ Route117_PokemonDayCare_Text_ItWillCostX
+< If you want your {STR_VAR_1} back,\n
+< it will cost ¥{STR_VAR_2}.
+> Para levar {STR_VAR_1} de volta, você\n
+> precisa pagar ¥{STR_VAR_2}.
+
+@ Route117_PokemonDayCare_Text_HeresYourMon
+< Perfect!\n
+< Here's your POKéMON.
+> Perfeito! Aqui está seu POKéMON.
+
+@ Route117_PokemonDayCare_Text_TookBackMon
+< {PLAYER} took back {STR_VAR_1} from\n
+< the DAY-CARE LADY.
+> {PLAYER} pegou {STR_VAR_1} de volta\n
+> com a SENHORA DA CRECHE.
+
+@ Route117_PokemonDayCare_Text_YouHaveJustOneMon
+< Oh? But you have just one\n
+< POKéMON.\p
+< Come back another time.
+> Ué? Mas você só tem um POKéMON.\p
+> Volte outra hora.
+
+@ Route117_PokemonDayCare_Text_TakeYourMonBack
+< Will you take your POKéMON back?
+> Quer levar seu POKéMON de volta?
+
+@ Route117_PokemonDayCare_Text_WhatWillYouBattleWith
+< If you leave me that POKéMON,\n
+< what will you battle with?\p
+< Come back another time.
+> Se deixar esse POKéMON comigo, com qual\n
+> vai batalhar?\p
+> Volte outra hora.
+
+@ Text_EggHatchHuh
+< Huh?
+> Ué?
+
+@ Route117_PokemonDayCare_Text_YoullBeLeftWithJustOne
+< Huh?\n
+< Now, now.\p
+< If you leave that POKéMON with\n
+< me, you'll be left with just one.\p
+< You will be better off if you catch\n
+< some more, I dare say.
+> Hein? Espere um pouco.\p
+> Se deixar esse POKéMON comigo, só vai\n
+> sobrar um na sua equipe.\p
+> Acho que seria melhor pegar mais alguns.
+
+@ Route117_Text_IsaacIntro
+< Listen, could I get you to battle\n
+< the POKéMON I'm raising?
+> Pode batalhar com os POKéMON que estou\n
+> criando?
+
+@ Route117_Text_IsaacDefeat
+< You've raised yours superbly…
+> Você criou os seus muito bem…
+
+@ Route117_Text_IsaacPostBattle
+< POKéMON isn't all about power.\p
+< Polishing a unique aspect of one's\n
+< character is another way of enjoying\l
+< POKéMON.
+> A força não é tudo para os POKéMON.\p
+> Realçar um traço único da personalidade\n
+> de um POKéMON também é uma forma de se\l
+> divertir.
+
+@ Route117_Text_IsaacRegister
+< I'm going to redouble my training.\n
+< Would you come look in on us?
+> Vou treinar em dobro. Você vem ver como\n
+> a gente está indo?
+
+@ Route117_Text_IsaacRematchIntro
+< The POKéMON I've been raising are\n
+< looking good, just like before.
+> Os POKéMON que estou criando continuam\n
+> em ótima forma.
+
+@ Route117_Text_IsaacRematchDefeat
+< You know how to raise them properly.\n
+< You might have DAY CARE skills…
+> Você sabe mesmo criar POKéMON. Tem\n
+> jeito pra trabalhar na CRECHE…
+
+@ Route117_Text_IsaacPostRematch
+< Your POKéMON are growing good!\n
+< You should enter them in CONTESTS.
+> Seus POKéMON estão crescendo bem!\n
+> Devia inscrevê-los em CONCURSOS.
+
+@ Route117_Text_LydiaIntro
+< Please, allow me to evaluate if you\n
+< have raised your POKéMON properly.
+> Por favor, deixe-me avaliar se você\n
+> criou bem seus POKéMON.
+
+@ Route117_Text_LydiaDefeat
+< Yes, they are growing properly.
+> Sim, estão crescendo bem.
+
+@ Route117_Text_LydiaPostBattle
+< Try raising POKéMON with more\n
+< attention to their character traits.
+> Tente prestar mais atenção à\n
+> personalidade de cada POKéMON ao\l
+> criá-lo.
+
+@ Route117_Text_LydiaRegister
+< I'm glad I met a superb TRAINER in you.\n
+< I hope to see you again.
+> Que bom conhecer alguém com seu\n
+> talento para treinar! Espero te ver de\l
+> novo.
+
+@ Route117_Text_LydiaRematchIntro
+< Allow me to reevaluate if you have\n
+< raised your POKéMON properly.
+> Deixe-me avaliar mais uma vez como você\n
+> tem criado seus POKéMON.
+
+@ Route117_Text_LydiaRematchDefeat
+< They are growing admirably.
+> Estão crescendo admiravelmente.
+
+@ Route117_Text_LydiaPostRematch
+< POKéMON seem to like different kinds\n
+< of {POKEBLOCK}S, depending on their nature.
+> Os POKéMON parecem gostar de\n
+> diferentes tipos de {POKEBLOCK}S conforme a\l
+> natureza de cada um.
+
+@ Route117_Text_DylanIntro
+< I'm in the middle of a triathlon, but,\n
+< whatever, let's have a battle!
+> Estou no meio de um triatlo, mas quer\n
+> saber? Vamos batalhar!
+
+@ Route117_Text_DylanDefeat
+< I ran out of energy!
+> Minha energia acabou!
+
+@ Route117_Text_DylanPostBattle
+< I may have blown it…\p
+< I might have dropped to last during\n
+< that battle…
+> Acho que me dei mal…\p
+> Posso ter caído pra última posição\n
+> durante a batalha…
+
+@ Route117_Text_DylanRegister
+< POKéMON have to be strong, too?\n
+< I'd like you to train me!
+> Também é preciso ser forte nas\n
+> batalhas POKéMON? Quero treinar com\l
+> você!
+
+@ Route117_Text_DylanRematchIntro
+< I'm smack in the middle of a triathlon,\n
+< but I'm comfortably ahead.\l
+< Let's make this a quick battle!
+> Estou no meio de um triatlo, mas tenho\n
+> uma boa vantagem. Vamos fazer uma\l
+> batalha rápida!
+
+@ Route117_Text_DylanRematchDefeat
+< I ran out of energy again!
+> Minha energia acabou de novo!
+
+@ Route117_Text_DylanPostRematch
+< I was tops in swimming and cycling,\n
+< but I'm not quite that confident with\l
+< POKéMON yet.
+> Fui o melhor na natação e no ciclismo,\n
+> mas com POKéMON ainda não tenho tanta\l
+> confiança.
+
+@ Route117_Text_MariaIntro
+< I do my triathlon training with POKéMON,\n
+< so I'm pretty confident about my speed.
+> Treino para o triatlo com POKéMON,\n
+> então confio muito na minha velocidade.
+
+@ Route117_Text_MariaDefeat
+< I need to get more practices in,\n
+< I guess.
+> Acho que preciso treinar mais.
+
+@ Route117_Text_MariaPostBattle
+< Training is meaningful only if you\n
+< keep it up regularly.\p
+< Okay! I'll resume my training!\n
+< Tomorrow!
+> Treinar só vale a pena se você mantiver\n
+> a rotina.\p
+> Certo! Vou voltar a treinar! Amanhã!
+
+@ Route117_Text_MariaRegister
+< You appear to be training properly…\n
+< If you'd like, I'll battle you later!
+> Parece que você treina direitinho… Se\n
+> quiser, batalhamos outra hora!
+
+@ Route117_Text_MariaRematchIntro
+< Are you keeping up with your training?\n
+< I sure am!\l
+< Let me show you the evidence!
+> Está mantendo o ritmo dos treinos? Eu\n
+> estou! Vou te dar uma prova!
+
+@ Route117_Text_MariaRematchDefeat
+< I need to get more practices in,\n
+< I guess.
+> Acho que preciso treinar mais.
+
+@ Route117_Text_MariaPostRematch
+< I'll resume training tomorrow.\n
+< Let's battle again sometime!
+> Amanhã volto a treinar. Vamos batalhar\n
+> de novo qualquer dia!
+
+@ Route117_Text_DerekIntro
+< Once a BUG CATCHER!\n
+< And now a BUG MANIAC!\p
+< But my love for POKéMON remains\n
+< unchanged!
+> Antes, CAÇA-INSETO! Hoje, FÃ DE INSETO!\p
+> Mas meu amor pelos POKéMON continua o\n
+> mesmo!
+
+@ Route117_Text_DerekDefeat
+< My ineptitude also remains\n
+< unchanged…
+> Minha falta de jeito também continua a\n
+> mesma…
+
+@ Route117_Text_DerekPostBattle
+< All I did was follow my heart, and now\n
+< they call me a BUG MANIAC…\p
+< Still, I am an expert on BUG POKéMON,\n
+< so it's only natural that they call me\l
+< a BUG MANIAC.
+> Só segui meu coração e agora me chamam\n
+> de FÃ DE INSETO…\p
+> Mas eu entendo mesmo de POKéMON do\n
+> tipo INSETO. É natural que me chamem de\l
+> FÃ DE INSETO.
+
+@ Route117_Text_AnnaIntro
+< ANNA: I'm with my pretty junior student\n
+< partner. I have to do good!
+> ANNA: Minha parceira é uma caloura tão\n
+> fofa! Tenho que me sair bem!
+
+@ Route117_Text_AnnaDefeat
+< ANNA: I'm with my pretty junior student\n
+< partner! Let me win!
+> ANNA: Estou com minha caloura querida!\n
+> Me deixe ganhar!
+
+@ Route117_Text_AnnaPostBattle
+< ANNA: Your POKéMON have some good\n
+< combinations.\p
+< I'd say you're second only to us!
+> ANNA: Seus POKéMON formam boas duplas.\p
+> Só perdem pra nós, eu diria!
+
+@ Route117_Text_AnnaAndMegRegister
+< ANNA: We can't take this lying down!\n
+< You will come back, won't you?
+> ANNA: Não podemos deixar por isso\n
+> mesmo! Você volta, né?
+
+@ Route117_Text_AnnaNotEnoughMons
+< ANNA: If you want to battle us,\n
+< bring two POKéMON with you.
+> ANNA: Se quiser batalhar com a gente,\n
+> traga dois POKéMON.
+
+@ Route117_Text_MegIntro
+< MEG: I'm going to tag up with my super\n
+< senior student partner and beat you!
+> MEG: Eu e minha superveterana vamos\n
+> formar uma dupla e vencer você!
+
+@ Route117_Text_MegDefeat
+< MEG: Oh, no!\n
+< I'm sorry, ANNA! I let you down…
+> MEG: Ah, não! Desculpe, ANNA!\n
+> Decepcionei você…
+
+@ Route117_Text_MegPostBattle
+< MEG: I dragged ANNA down…\n
+< If I didn't, she would have won!
+> MEG: Atrapalhei a ANNA… Se não fosse\n
+> por mim, ela teria vencido!
+
+@ Route117_Text_MegNotEnoughMons
+< MEG: Do you only have one POKéMON?\n
+< We can't battle with you, then.\p
+< We want to have a 2-on-2 battle.
+> MEG: Você só tem um POKéMON? Então não\n
+> dá pra batalhar com a gente.\p
+> Queremos uma batalha de dois contra\n
+> dois.
+
+@ Route117_Text_AnnaRematchIntro
+< ANNA: I can't keep losing in front of\n
+< my junior partner, right?
+> ANNA: Não posso continuar perdendo na\n
+> frente da minha caloura, né?
+
+@ Route117_Text_AnnaRematchDefeat
+< ANNA: I couldn't get into the groove.
+> ANNA: Não consegui entrar no ritmo.
+
+@ Route117_Text_AnnaPostRematch
+< ANNA: Your POKéMON have some good\n
+< combinations.\p
+< I'd say you're second only to us!
+> ANNA: Seus POKéMON formam boas duplas.\p
+> Só perdem pra nós, eu diria!
+
+@ Route117_Text_AnnaRematchNotEnoughMons
+< ANNA: If you want to battle us,\n
+< bring two POKéMON with you.
+> ANNA: Se quiser batalhar com a gente,\n
+> traga dois POKéMON.
+
+@ Route117_Text_MegRematchIntro
+< MEG: I'm going to tag up with my\n
+< senior partner and win this time!
+> MEG: Desta vez, vou fazer dupla com a\n
+> minha veterana e vencer!
+
+@ Route117_Text_MegRematchDefeat
+< MEG: Too strong!
+> MEG: Que força!
+
+@ Route117_Text_MegPostRematch
+< MEG: I battled together with my\n
+< senior partner, but we lost…\p
+< That's so discouraging…
+> MEG: Batalhei junto com minha veterana,\n
+> mas perdemos…\p
+> Que desânimo…
+
+@ Route117_Text_MegRematchNotEnoughMons
+< MEG: Do you only have one POKéMON?\n
+< We can't battle with you, then.\p
+< We want to have a 2-on-2 battle.
+> MEG: Você só tem um POKéMON? Então não\n
+> dá pra batalhar com a gente.\p
+> Queremos uma batalha de dois contra\n
+> dois.
+
+@ Route117_Text_MelinaIntro
+< Isn't it nice? To battle while looking\n
+< at pretty flowers?
+> Não é uma delícia batalhar admirando\n
+> flores tão bonitas?
+
+@ Route117_Text_MelinaDefeat
+< Oh, that's quite impressive!
+> Nossa, que impressionante!
+
+@ Route117_Text_MelinaPostBattle
+< It feels wonderful to go for a jog\n
+< while looking at flowers.
+> É maravilhoso correr olhando as flores.
+
+@ Route117_Text_BrandiIntro
+< Let me demonstrate the power\n
+< hidden within a PSYCHIC POKéMON!
+> Vou mostrar o poder oculto de um\n
+> POKéMON do tipo PSÍQUICO!
+
+@ Route117_Text_BrandiDefeat
+< Astonishing!
+> Espantoso!
+
+@ Route117_Text_BrandiPostBattle
+< PSYCHIC POKéMON are complex.\n
+< You should try catching some.
+> POKéMON do tipo PSÍQUICO são\n
+> complexos. Tente pegar alguns.
+
+@ Route117_Text_AishaIntro
+< Concentrate on getting the win.\n
+< That's how I battle!
+> Concentre-se na vitória. É assim que eu\n
+> batalho!
+
+@ Route117_Text_AishaDefeat
+< I don't waste any time being angry\n
+< over a loss--I would rather train.
+> Não perco tempo com raiva de uma\n
+> derrota. Prefiro treinar.
+
+@ Route117_Text_AishaPostBattle
+< I think that if you worry about losing,\n
+< you're more likely to lose.
+> Acho que, quanto mais medo a gente tem\n
+> de perder, maior é a chance de perder.
