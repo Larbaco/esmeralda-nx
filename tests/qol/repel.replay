@@ -1,0 +1,25 @@
+# REPEL PROMPT (patch 0183), from tests/qol/repel-save.py's fixture: 3 REPELs
+# in the bag and 2 steps left on a Repel. Two steps right: with the toggle,
+# the prompt, YES, and a REPEL used (100 steps, 2 left in the bag); without
+# it, the game's "wore off" and nothing used.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+expect var:VAR_REPEL_STEP_COUNT=2 & bag:ITEM_REPEL=3
+hold RIGHT until locked max 120
+wait 300
+screenshot repel-wore-off
+goto prompt if setting:PORT_SETTING_QOL_REPEL_PROMPT=PORT_QOL_ON
+expect !task:port_qol.c:Task_RepelPrompt
+press A until field & !locked max 600
+expect var:VAR_REPEL_STEP_COUNT=0 & bag:ITEM_REPEL=3
+goto done
+label prompt
+expect task:port_qol.c:Task_RepelPrompt
+press A
+wait 300
+screenshot repel-used
+press A until field & !locked max 600
+expect var:VAR_REPEL_STEP_COUNT=100 & bag:ITEM_REPEL=2
+label done

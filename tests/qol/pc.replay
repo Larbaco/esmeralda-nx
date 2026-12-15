@@ -1,0 +1,51 @@
+# PC: B DROPS (patch 0184), from the menus replay's save in Petalburg
+# (tests/qol/run.sh). MOVE POKEMON: Wurmple picked up from the party, then B
+# on an empty box slot: with the toggle it is put there; without it the game
+# says a POKeMON is held, and PLACE puts it there.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+walk-to 20 16
+wait-until field max 300
+walk-to 10 2
+face UP
+press A until task:script_menu.c:Task_HandleMultichoiceInput max 600
+press A until task:pokemon_storage_system.c:Task_PCMainMenu max 600
+wait 30
+wait-until !fade max 600
+press DOWN 2
+press A until task:pokemon_storage_system.c:Task_PokeStorageMain & !fade max 600
+wait 30
+press DOWN until u8:pokemon_storage_system.c:sCursorArea=3 max 300
+press A until u8:pokemon_storage_system.c:sCursorArea=1 & task:pokemon_storage_system.c:Task_PokeStorageMain max 600
+wait 30
+press DOWN until u8:pokemon_storage_system.c:sCursorPosition=1 max 300
+press A until task:pokemon_storage_system.c:Task_OnSelectedMon max 300
+wait 10
+press A until u8:pokemon_storage_system.c:sIsMonBeingMoved=1 & task:pokemon_storage_system.c:Task_PokeStorageMain max 600
+wait 30
+screenshot pc-held
+# B in the party takes the cursor back to the box (the game's), onto the
+# empty first slot; then B again.
+press B
+wait-until u8:pokemon_storage_system.c:sCursorArea=0 & task:pokemon_storage_system.c:Task_PokeStorageMain max 600
+wait 30
+expect u8:pokemon_storage_system.c:sIsMonBeingMoved=1
+press B
+wait 30
+screenshot pc-after-b
+goto drop if setting:PORT_SETTING_QOL_PC_B_DROP=PORT_QOL_ON
+expect u8:pokemon_storage_system.c:sIsMonBeingMoved=1
+press A until task:pokemon_storage_system.c:Task_PokeStorageMain max 300
+wait 10
+press A until task:pokemon_storage_system.c:Task_OnSelectedMon max 300
+wait 10
+press A until u8:pokemon_storage_system.c:sIsMonBeingMoved=0 & task:pokemon_storage_system.c:Task_PokeStorageMain max 600
+goto placed
+label drop
+expect u8:pokemon_storage_system.c:sIsMonBeingMoved=0 & task:pokemon_storage_system.c:Task_PokeStorageMain
+label placed
+press B until task:pokemon_storage_system.c:Task_PCMainMenu & !fade max 1200
+press B until field & !locked max 1200
+expect party_count=1

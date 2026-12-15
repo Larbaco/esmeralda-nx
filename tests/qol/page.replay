@@ -1,0 +1,65 @@
+# The OPTION menu's QOL page (patches 0190, 0193): R turns 1 -> 2 -> 3 -> 1,
+# L back; this part's rows set, the list scrolls to CANCEL and back.
+# Run: tests/qol/run.sh
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press DOWN
+press A until task:option_menu.c:Task_OptionMenuProcessInput max 600
+wait-until !fade max 600
+wait 10
+screenshot option-game
+press R
+wait 4
+screenshot option-port
+press R
+wait 4
+screenshot option-qol
+press R
+wait 4
+screenshot option-game-again
+press L
+wait 4
+screenshot option-qol-again
+# The UI part's two rows first (tests/qol-ui), then this part's eight.
+press DOWN 2
+press LEFT
+expect setting:PORT_SETTING_QOL_INSTANT_TEXT=PORT_QOL_ON
+press DOWN
+press LEFT
+expect setting:PORT_SETTING_QOL_BAR_SPEED=PORT_BAR_SPEED_INSTANT
+press DOWN
+press RIGHT
+expect setting:PORT_SETTING_QOL_HOLD_TEXT=PORT_QOL_ON
+press DOWN
+press RIGHT
+expect setting:PORT_SETTING_QOL_RUN_INDOORS=PORT_QOL_ON
+press DOWN
+press RIGHT
+expect setting:PORT_SETTING_QOL_B_TOGGLES_RUN=PORT_QOL_ON
+wait 4
+screenshot option-qol-on
+press DOWN
+press RIGHT
+expect setting:PORT_SETTING_QOL_REPEL_PROMPT=PORT_QOL_ON
+press DOWN
+press RIGHT
+expect setting:PORT_SETTING_QOL_PC_B_DROP=PORT_QOL_ON
+press DOWN
+press RIGHT
+expect setting:PORT_SETTING_QOL_EXP_SHARE_ALL=PORT_QOL_ON
+press DOWN
+wait 4
+screenshot option-qol-scrolled
+press DOWN
+wait 4
+screenshot option-qol-top
+press L
+expect setting:PORT_SETTING_LANGUAGE=PORT_LANGUAGE_EN
+# On the host FILTER is skipped, so DOWN lands on LANGUAGE.
+press DOWN
+press RIGHT
+expect setting:PORT_SETTING_LANGUAGE=PORT_LANGUAGE_PT_BR
+press R
+wait 4
+screenshot option-qol-pt
+press B until task:main_menu.c:Task_HandleMainMenuInput & !fade max 600

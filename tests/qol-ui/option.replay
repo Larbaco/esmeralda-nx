@@ -1,0 +1,35 @@
+# The OPTION menu's QOL page from the main menu: R twice from the game's
+# page, both toggles ON, then L back through the port page and around.
+# Run: tests/qol-ui/run.sh
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press DOWN
+press A until task:option_menu.c:Task_OptionMenuProcessInput max 600
+wait-until !fade max 600
+wait 10
+press R
+press R
+wait 4
+screenshot qol-page
+expect setting:PORT_SETTING_QOL_BAG_POCKETS=PORT_QOL_OFF
+expect setting:PORT_SETTING_QOL_MOVE_EFFECT=PORT_QOL_OFF
+press RIGHT
+press DOWN
+press RIGHT
+wait 4
+expect setting:PORT_SETTING_QOL_BAG_POCKETS=PORT_QOL_ON
+expect setting:PORT_SETTING_QOL_MOVE_EFFECT=PORT_QOL_ON
+screenshot qol-page-on
+press L
+wait 4
+screenshot port-page
+press L
+wait 4
+screenshot game-page
+press L
+wait 4
+screenshot qol-page-again
+press R
+wait 4
+screenshot game-page-again
+press B until task:main_menu.c:Task_HandleMainMenuInput & !fade max 600

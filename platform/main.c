@@ -143,8 +143,9 @@ static void usage(FILE *out)
                   "  --dump N:PATH       after frame N, write palette RAM, VRAM, OAM and I/O raw (repeatable)\n"
                   "  --press KEYS@N[:H]  hold KEYS (e.g. START, A+B) from frame N for H frames (default %d)\n"
                   "  --audio-dump PATH   record the sound as a 65536 Hz stereo WAV\n"
-                  "  --replay PATH       play an input replay from a clean start (platform/replay.h);\n"
-                  "                      exit status 0 when it passes, 3 when it fails\n"
+                  "  --replay PATH       play an input replay from a clean start (platform/replay.h), or\n"
+                  "                      from a copy of the --save given; exit status 0 when it passes,\n"
+                  "                      3 when it fails\n"
                   "  --replay-out DIR    the replay's log, screenshots and save (default: replay-out; on the\n"
                   "                      Switch, replay/ in the run's log folder)\n"
                   "  --replay-facts      list the game facts a replay can wait on\n"
@@ -492,6 +493,25 @@ static int64_t replay_clock(void)
 static char replay_save_path[4096];
 static char replay_settings_path[4096];
 
+/* A replay given --save starts from a copy of it: the run writes only its
+ * output directory. */
+static int copy_save(const char *from, const char *to)
+{
+    static uint8_t image[128 * 1024];
+    ptrdiff_t got = -1;
+    int fd = host_file_open(from, O_RDONLY);
+
+    if (fd >= 0) {
+        got = host_file_read(fd, image, sizeof image);
+        (void)host_file_close(fd);
+    }
+    if (got != (ptrdiff_t)sizeof image || host_file_replace(to, image, sizeof image, NULL) != 0) {
+        (void)fprintf(stderr, "esmeralda: cannot copy the save %s to %s\n", from, to);
+        return -1;
+    }
+    return 0;
+}
+
 static int start_replay(void)
 {
     if (options.replay_out == NULL)
@@ -503,6 +523,8 @@ static int start_replay(void)
         (void)fprintf(stderr, "esmeralda: cannot remove %s: %s\n", replay_save_path, strerror(errno));
         return -1;
     }
+    if (options.save_given && copy_save(options.save_path, replay_save_path) != 0)
+        return -1;
     options.save_path = replay_save_path;
     if (!options.settings_given) {
         (void)snprintf(replay_settings_path, sizeof replay_settings_path, "%s/%s", options.replay_out,

@@ -27,6 +27,10 @@ to start without it.
 - **Speed and controls.** ZL/ZR step the speed from 1× to 8×. X opens the
   Hoenn map once you have the PokéNav, Y opens the bag, and START lists
   QUIT GAME. Every button can be remapped in the game's OPTION menu.
+- **Quality of life, off by default.** OPTION's QOL page turns on L/R to
+  change the bag's pocket and an effectiveness icon beside each move in
+  battle (▲ super effective, ▼ not very, ✕ no effect, a dot neutral, a
+  burst for status moves), read from the target's types only.
 - **mGBA-compatible saves.** The save is the cartridge's 128 KiB flash
   image, so it continues in mGBA (or on a cartridge) and back.
 - **Assets from your ROM.** The program checks the ROM's SHA-1 and copies
@@ -59,9 +63,11 @@ If no ROM matches, the Switch shows an error that names the folder.
 | X | Hoenn map (after you get the PokéNav) |
 | Y | bag |
 
-In OPTION, press L or R for the second page, **PORT OPTION**: SCREEN,
-FILTER, LANGUAGE, SPEED STEP, REMAP BUTTONS and RESET BUTTONS. They are
-kept in `sdmc:/switch/esmeralda-nx/settings.txt`, never in the save.
+In OPTION, press R for the second page, **PORT OPTION**: SCREEN,
+FILTER, LANGUAGE, SPEED STEP, REMAP BUTTONS and RESET BUTTONS, and R again
+for **QOL**: L/R BAG POCKET and EFFECTIVENESS, both OFF by default. L goes
+back a page. They are kept in `sdmc:/switch/esmeralda-nx/settings.txt`,
+never in the save.
 
 ### Saves
 
@@ -147,7 +153,9 @@ Nenhum arquivo do jogo vem junto.
 **Recursos:** tela 16:9 no mapa e nas batalhas; 59,73 fps (a taxa do GBA);
 idioma Português (BR) no menu OPTION, trocado na hora (tradução parcial);
 um save por usuário do Switch; velocidade de 1× a 8× em ZL/ZR, X abre o mapa,
-Y abre a mochila e todos os botões podem ser trocados; saves no formato do GBA,
+Y abre a mochila e todos os botões podem ser trocados; na página MELHORIAS,
+desligadas de início, L/R trocam o bolso da mochila e um ícone mostra a eficácia
+de cada golpe na batalha; saves no formato do GBA,
 compatíveis com o mGBA.
 
 **Instalação:**
