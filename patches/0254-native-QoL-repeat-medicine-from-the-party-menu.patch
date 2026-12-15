@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
 Date: Tue, 15 Dec 2026 12:48:59 -0300
-Subject: [PATCH 244/248] native: QoL repeat medicine from the party menu
+Subject: [PATCH 254/258] native: QoL repeat medicine from the party menu
 
 ON, a medicine (a Potion or any other HP/status item), a Rare Candy or a PP
 item (Ether, Elixir, PP UP, PP MAX) used from the field bag leaves the party
@@ -24,10 +24,10 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 40 insertions(+), 1 deletion(-)
 
 diff --git a/src/party_menu.c b/src/party_menu.c
-index 40c42150c..72dc79c09 100755
+index e2c1fa69e..6d147d595 100755
 --- a/src/party_menu.c
 +++ b/src/party_menu.c
-@@ -4623,10 +4623,35 @@ static void Task_DisplayHPRestoredMessage(u8 taskId)
+@@ -4626,10 +4626,35 @@ static void Task_DisplayHPRestoredMessage(u8 taskId)
      gTasks[taskId].func = Task_ClosePartyMenuAfterText;
  }
  
@@ -63,7 +63,7 @@ index 40c42150c..72dc79c09 100755
          if (gPartyMenuUseExitCallback == FALSE)
              sPartyMenuInternal->exitCallback = NULL;
          Task_ClosePartyMenu(taskId);
-@@ -5071,7 +5096,14 @@ static void CB2_ShowSummaryScreenToForgetMove(void)
+@@ -5078,7 +5103,14 @@ static void CB2_ShowSummaryScreenToForgetMove(void)
  
  static void CB2_ReturnToPartyMenuWhileLearningMove(void)
  {
@@ -79,7 +79,7 @@ index 40c42150c..72dc79c09 100755
  }
  
  static void Task_ReturnToPartyMenuWhileLearningMove(u8 taskId)
-@@ -5318,6 +5350,13 @@ static void PartyMenuTryEvolution(u8 taskId)
+@@ -5325,6 +5357,13 @@ static void PartyMenuTryEvolution(u8 taskId)
      {
          FreePartyPointers();
          gCB2_AfterEvolution = gPartyMenu.exitCallback;

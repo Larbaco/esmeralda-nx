@@ -17,7 +17,7 @@ used by one agent at a time.
 | Track | Order |
 |---|---|
 | **A. Distribution** (critical path) | D0+D1 (binary assets) and D2 (530 songs) were completed on 2026-12-14. D3 (English text and Latin fonts) was completed on 2026-12-15. It removed 1,013,189 ROM-matching bytes, including all 824,417 bytes of text, and the NRO lost 856,064 bytes. D4 (data tables) was completed on 2026-12-15 under the owner's option C, hybrid: the 112,992 bytes the NRO still held equal to the ROM now load from it (4,067 ranges, 171,145 bytes), and the decompiled structs with native pointers stay code. 192 bytes remain, all budgeted GCC literal pools and newlib's month table (`docs/DISTRIBUTION.md`, D4). D5 was completed on 2026-12-15: the history was audited and rewritten (the Gmail address, the Switch user ID, the LAN address and the machine paths are gone; SHAs from before then map through `docs/evidence/d5/commit-map.txt`), the old Actions runs and artifacts were deleted, the repository is public, and `v0.1.0-preview.1` is released: https://github.com/Larbaco/esmeralda-nx/releases/tag/v0.1.0-preview.1 (`docs/DISTRIBUTION.md`, D5). **Next:** releases from `main` as features land (`docs/RELEASES.md`); keep the leak check at 0 unbudgeted bytes at each pret bump. |
-| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15, below; still untested: double, Frontier and Safari battles, move animations with their own background). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (done 2026-12-15, "Music at every speed" below). 5. QoL W2. 6. QoL W3 (items 1 to 16 done 2026-12-15, below). 7. The map zoom-out, last. |
+| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15, below; still untested: double, Frontier and Safari battles, move animations with their own background). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (done 2026-12-15, "Music at every speed" below). 5. QoL W2 (done 2026-12-15, below): reusable TMs, trade evolutions without trading, forget HMs. 6. QoL W3 (items 1 to 16 done 2026-12-15, below). 7. The map zoom-out, last. |
 | **C. Translation** | Waves 1 to 3 of `docs/TRANSLATION.md` are done (2026-12-14, branch `w11-ptbr-waves`): 43,300 words, 25% of the text, and patches 0111 to 0118 for natural Portuguese behind `PortLanguageIsPtBr()`. Patches 0150–0153 add the runtime LANGUAGE setting and the catalog overlay. A native speaker's review comes next, then the art with English words (type chips, `Lv`/`HP`), then wave 4 (127,000 words, after the release or when the owner asks). D3 verified all 5,750 catalog pairs against both host builds. |
 | **Owner** | Test on the OLED: profiles, the forwarder, and the `boot.log` `profile:` lines read over FTP. D4 decided 2026-12-15 (option C). D5 keeps the box-art icon. Left from D5: turn on "Keep my email address private" and "Block command line pushes that expose my email" (GitHub → Settings → Emails; the `gh` token lacks the `user` scope), and optionally ask GitHub Support to purge the pre-rewrite commits, which GitHub still serves by SHA. |
 
@@ -104,6 +104,7 @@ Why this order:
       work changes the move menu's layout. The glyphs are drawn in the
       game's style.
   - **W2:** reusable TMs, trade evolutions without trading, forget HMs
+    (done 2026-12-15, below)
     anywhere.
   - **W3** (approved 2026-12-14): the 16 features below, from the research.
     Not in W3: the items listed as rejected, and item 14's second
@@ -438,7 +439,7 @@ and `tests/qol/page.replay` the same up to its host-only LANGUAGE step.
 
 Items 1 to 8 of W3 are eight more rows of the QOL page, after W1's ten.
 All are OFF by default, kept in `settings.txt`, never in the save; OFF is
-the original game. Patches 0240-0248; two native crashes the tests found
+the original game. Patches 0250-0258; two native crashes the tests found
 are fixed in 0065 and 0066.
 
 | QOL row (Portuguese) | `settings.txt` | ON |
@@ -653,6 +654,82 @@ passed every check, its evidence unchanged. Under Ryujinx the NRO played
 `tests/qol-w3b/party.replay` with every W3 toggle on, `relearn.replay` and
 `berries.replay` to the host's run logs, pictures and `qol:` lines
 (`docs/evidence/qol-w3b/nx-boot-qol.txt`).
+
+## QoL W2: reusable TMs, trade evolutions, forget HMs (2026-12-15)
+
+Three more rows of the QOL page, after W1's ten and before W3's rows 9-16, OFF by default, kept in
+`settings.txt` and never in the save. Patches 0240-0243;
+`src/port_qol_moves.c` holds what they share.
+
+| Page 3 row (Portuguese) | `settings.txt` | ON |
+|---|---|---|
+| REUSABLE TMs (MT REUTILIZÁVEL) | `qol_reusable_tms` | teaching a TM keeps it, as teaching an HM does. The bag shows a TM without its quantity, as it shows an HM. A shop does not buy one ("Oh, no. I can't buy that."), so a TM given once is not lost by a sale; buying is unchanged |
+| NO-TRADE EVOS (EVOL. SEM TROCA) | `qol_trade_evolutions` | KADABRA, MACHOKE, GRAVELER and HAUNTER evolve at their next level-up (a battle or a RARE CANDY), as a trade would at any level; B still stops it and an EVERSTONE prevents it. METAL COAT, KING'S ROCK, DRAGON SCALE, UP-GRADE, DEEP SEA TOOTH and DEEP SEA SCALE are used from the bag on the Pokémon as a stone is: the party shows NO USE on the others, the evolution cannot be stopped, and the item is used up, as a trade uses it up |
+| FORGET HMs (ESQUECER MO) | `qol_forget_hms` | an HM move can be forgotten for a new one wherever a move is learned: TMs, HMs, tutors and the Move Relearner (the summary screen's choice), a battle's level-up, and the evolution scenes |
+
+How they keep the save and the game valid:
+- Nothing new is stored, and no item is added: the save keeps the
+  quantities, species and moves the player has, all vanilla values, so
+  it still loads in mGBA (where a TM is consumed again).
+- The trade-evolution items come from `gEvolutionTable` (`EVO_TRADE_ITEM`),
+  so the list is the game's own.
+- The trigger follows Emerald Legacy
+  (https://mryakobo.github.io/poke-emerald-legacy-docs): a trade's item is
+  used from the bag "like a stone", and the item-less trade evolutions
+  become level-ups. Emerald Legacy puts those at fixed levels (MACHOKE and
+  GRAVELER 38, KADABRA and HAUNTER 42), which also changes difficulty; here
+  they happen at the next level-up, as soon as a trade would allow. Emerald
+  has no Link Cable item, and a new item would change what the save holds.
+- FORGET HMs leaves the Move Deleter as it is: it already deletes HM moves,
+  and it still keeps the last Pokémon that knows SURF from forgetting it.
+  Elsewhere there is no such guard: HMs stay in the bag, so an HM move can
+  be taught again to any Pokémon in the party or the PC that can learn it.
+
+Each action logs a `qol:` line (boot.log on the Switch), naming pret's
+constants: `qol: reusable TM TM06 kept`, `qol: reusable TM TM06 not sold`,
+`qol: trade evolution ONIX -> STEELIX, item METAL_COAT`,
+`qol: trade evolution KADABRA -> ALAKAZAM, level up` (when the evolution
+starts; B can still stop it),
+`qol: forget HM STRENGTH allowed` (once, at the summary's choice). Each change
+of a row logs `scene: qol_reusable_tms=on`.
+
+Choices the owner may revisit:
+- A shop refuses to buy a TM while REUSABLE TMs is ON. The other choice,
+  the vanilla price, would let a sale lose a one-off TM.
+- The item-less trade evolutions happen at the next level-up rather than
+  at Emerald Legacy's fixed levels.
+
+`tests/qol-w2/run.sh` (the `qol-w2` group of `tools/perf-gates.sh`) plays
+the page, then a fixture made from the menus replay's save
+(`tests/qol-w2/w2-save.py`: an ONIX that knows STRENGTH, TACKLE, HARDEN and
+BIND, a KADABRA, TM06, a METAL COAT and a RARE CANDY). It plays the Petalburg
+Mart's SELL and TM06 taught to ONIX, and the METAL COAT and RARE CANDY.
+Each scenario runs with its toggles off and on, then with every toggle
+written off and with the other scenario's toggles on, which give the
+original run. Replays gain `knows:MOVE_*`. The battle's and the evolution
+scenes' HM checks share `QolHmCantBeForgotten` with the summary screen but
+no replay reaches them. Evidence: `docs/evidence/qol-w2/`
+(`tools/evidence/qol-w2.sh`, with `--nx` the NRO's boot.log lines in
+`nx-boot-qol.txt`).
+
+Gates (branch `qol-w2` merged with music at every speed and QoL W3 items
+9-16, 2026-12-15, NRO rev d125ce5ec9): `tools/perf-gates.sh` passed all ten
+groups on both host builds (compiled in and from the ROM; menus 65
+screenshots equal, saves 32 passed and 0 failed, settings 62, qol-ui 41,
+qol 63, qol-w2 32, qol-w3b 81 checks, both `ESMERALDA_PPU_CHECK` runs 0
+frames); `tests/translation/run.sh` passed on both; `tests/dist/` catalog
+(5,750 rows), fonts (5), songs (530) and tables (4,067 ranges, the NRO's and
+the from-ROM build's) passed; `tools/dist/leak-check.py` found 0 bytes with
+all five `--fail-on` flags and `--elf`; `tests/route/run-nx.sh` matched all
+390 log lines and 12 screenshots in Ryujinx; `tools/check-saves.sh --nro`,
+23 passed, 0 failed (before the merge a first run timed out in Ryujinx while
+the machine ran other agents' gates; its rerun and the merged run passed);
+`tools/evidence/g7.sh` passed every check, its evidence unchanged. Under
+Ryujinx the NRO played `tests/qol-w2/tm.replay` (REUSABLE TMs and FORGET
+HMs on) and `evo.replay` (NO-TRADE EVOS on) to the host's run logs (60 and
+37 lines), pictures and `qol:` lines (`docs/evidence/qol-w2/nx-boot-qol.txt`).
+The W2 rows sit after W1's and before W3's rows 9-16 and EVENT TICKETS, so
+each wave's page replay keeps its path.
 
 ## Still open
 

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
 Date: Tue, 15 Dec 2026 12:56:35 -0300
-Subject: [PATCH 248/248] native: QoL summary screen, IVs, EVs, nature colors,
+Subject: [PATCH 258/258] native: QoL summary screen, IVs, EVs, nature colors,
  Hidden Power's type
 
 SUMMARY IV/EV, with qol_summary_ivs on. The skills page draws the numbers
@@ -25,10 +25,10 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  2 files changed, 223 insertions(+), 2 deletions(-)
 
 diff --git a/src/pokemon_summary_screen.c b/src/pokemon_summary_screen.c
-index 4c7fdc5b2..dcafd887a 100644
+index 69a659602..13f4e84a0 100644
 --- a/src/pokemon_summary_screen.c
 +++ b/src/pokemon_summary_screen.c
-@@ -46,6 +46,11 @@
+@@ -49,6 +49,11 @@
  #include "constants/region_map_sections.h"
  #include "constants/rgb.h"
  #include "constants/songs.h"
@@ -40,7 +40,7 @@ index 4c7fdc5b2..dcafd887a 100644
  
  enum {
      PSS_PAGE_INFO,
-@@ -191,6 +196,27 @@ EWRAM_DATA u8 gLastViewedMonIndex = 0;
+@@ -194,6 +199,27 @@ EWRAM_DATA u8 gLastViewedMonIndex = 0;
  static EWRAM_DATA u8 sMoveSlotToReplace = 0;
  ALIGNED(4) static EWRAM_DATA u8 sAnimDelayTaskId = 0;
  
@@ -68,7 +68,7 @@ index 4c7fdc5b2..dcafd887a 100644
  // forward declarations
  static bool8 LoadGraphics(void);
  static void CB2_InitSummaryScreen(void);
-@@ -311,6 +337,10 @@ static void DestroyMoveSelectorSprites(u8);
+@@ -314,6 +340,10 @@ static void DestroyMoveSelectorSprites(u8);
  static void SetMainMoveSelectorColor(u8);
  static void KeepMoveSelectorVisible(u8);
  static void SummaryScreen_DestroyAnimDelayTask(void);
@@ -79,7 +79,7 @@ index 4c7fdc5b2..dcafd887a 100644
  
  // const rom data
  #include "data/text/move_descriptions.h"
-@@ -1105,6 +1135,9 @@ void ShowPokemonSummaryScreen(u8 mode, void *mons, u8 monIndex, u8 maxMonIndex,
+@@ -1108,6 +1138,9 @@ void ShowPokemonSummaryScreen(u8 mode, void *mons, u8 monIndex, u8 maxMonIndex,
      sMonSummaryScreen->curMonIndex = monIndex;
      sMonSummaryScreen->maxMonIndex = maxMonIndex;
      sMonSummaryScreen->callback = callback;
@@ -89,7 +89,7 @@ index 4c7fdc5b2..dcafd887a 100644
  
      if (mode == SUMMARY_MODE_BOX)
          sMonSummaryScreen->isBoxMon = TRUE;
-@@ -1568,6 +1601,12 @@ static void Task_HandleInput(u8 taskId)
+@@ -1571,6 +1604,12 @@ static void Task_HandleInput(u8 taskId)
                      SwitchToMoveSelection(taskId);
                  }
              }
@@ -102,7 +102,7 @@ index 4c7fdc5b2..dcafd887a 100644
          }
          else if (JOY_NEW(B_BUTTON))
          {
-@@ -1679,6 +1718,13 @@ static void Task_ChangeSummaryMon(u8 taskId)
+@@ -1682,6 +1721,13 @@ static void Task_ChangeSummaryMon(u8 taskId)
          PrintMonInfo();
          break;
      case 11:
@@ -116,7 +116,7 @@ index 4c7fdc5b2..dcafd887a 100644
          PrintPageSpecificText(sMonSummaryScreen->currPageIndex);
          LimitEggSummaryPageDisplay();
          break;
-@@ -1774,6 +1820,9 @@ static void ChangePage(u8 taskId, s8 delta)
+@@ -1777,6 +1823,9 @@ static void ChangePage(u8 taskId, s8 delta)
          return;
  
      PlaySE(SE_SELECT);
@@ -126,7 +126,7 @@ index 4c7fdc5b2..dcafd887a 100644
      ClearPageWindowTilemaps(sMonSummaryScreen->currPageIndex);
      sMonSummaryScreen->currPageIndex += delta;
      data[0] = 0;
-@@ -2906,6 +2955,13 @@ static void PutPageWindowTilemaps(u8 page)
+@@ -2914,6 +2963,13 @@ static void PutPageWindowTilemaps(u8 page)
          PutWindowTilemap(PSS_LABEL_WINDOW_POKEMON_INFO_TYPE);
          break;
      case PSS_PAGE_SKILLS:
@@ -140,7 +140,7 @@ index 4c7fdc5b2..dcafd887a 100644
          PutWindowTilemap(PSS_LABEL_WINDOW_POKEMON_SKILLS_TITLE);
          PutWindowTilemap(PSS_LABEL_WINDOW_POKEMON_SKILLS_STATS_LEFT);
          PutWindowTilemap(PSS_LABEL_WINDOW_POKEMON_SKILLS_STATS_RIGHT);
-@@ -2956,6 +3012,10 @@ static void ClearPageWindowTilemaps(u8 page)
+@@ -2964,6 +3020,10 @@ static void ClearPageWindowTilemaps(u8 page)
          ClearWindowTilemap(PSS_LABEL_WINDOW_POKEMON_INFO_TYPE);
          break;
      case PSS_PAGE_SKILLS:
@@ -151,7 +151,7 @@ index 4c7fdc5b2..dcafd887a 100644
          ClearWindowTilemap(PSS_LABEL_WINDOW_POKEMON_SKILLS_STATS_LEFT);
          ClearWindowTilemap(PSS_LABEL_WINDOW_POKEMON_SKILLS_STATS_RIGHT);
          ClearWindowTilemap(PSS_LABEL_WINDOW_POKEMON_SKILLS_EXP);
-@@ -3391,8 +3451,156 @@ static void PrintRibbonCount(void)
+@@ -3399,8 +3459,156 @@ static void PrintRibbonCount(void)
      PrintTextOnWindow(AddWindowFromTemplateList(sPageSkillsTemplate, PSS_DATA_WINDOW_SKILLS_RIBBON_COUNT), text, x, 1, 0, 0);
  }
  
@@ -308,7 +308,7 @@ index 4c7fdc5b2..dcafd887a 100644
      u8 *currentHPString = Alloc(8);
      u8 *maxHPString = Alloc(8);
      u8 *attackString = Alloc(8);
-@@ -3423,6 +3631,13 @@ static void PrintLeftColumnStats(void)
+@@ -3431,6 +3639,13 @@ static void PrintLeftColumnStats(void)
  
  static void BufferRightColumnStats(void)
  {
@@ -322,7 +322,7 @@ index 4c7fdc5b2..dcafd887a 100644
      ConvertIntToDecimalStringN(gStringVar1, sMonSummaryScreen->summary.spatk, STR_CONV_MODE_RIGHT_ALIGN, 3);
      ConvertIntToDecimalStringN(gStringVar2, sMonSummaryScreen->summary.spdef, STR_CONV_MODE_RIGHT_ALIGN, 3);
      ConvertIntToDecimalStringN(gStringVar3, sMonSummaryScreen->summary.speed, STR_CONV_MODE_RIGHT_ALIGN, 3);
-@@ -3847,7 +4062,7 @@ static void SetMoveTypeIcons(void)
+@@ -3855,7 +4070,7 @@ static void SetMoveTypeIcons(void)
      for (i = 0; i < MAX_MON_MOVES; i++)
      {
          if (summary->moves[i] != MOVE_NONE)
@@ -331,7 +331,7 @@ index 4c7fdc5b2..dcafd887a 100644
          else
              SetSpriteInvisibility(i + SPRITE_ARR_ID_TYPE, TRUE);
      }
-@@ -3875,7 +4090,7 @@ static void SetNewMoveTypeIcon(void)
+@@ -3883,7 +4098,7 @@ static void SetNewMoveTypeIcon(void)
      else
      {
          if (sMonSummaryScreen->currPageIndex == PSS_PAGE_BATTLE_MOVES)

@@ -1,0 +1,58 @@
+# NO-TRADE EVOS (docs/NEXT.md, QoL W2), from tests/qol-w2/w2-save.py's fixture:
+# an ONIX, a KADABRA at level 3, a METAL COAT and a RARE CANDY first in the
+# ITEMS pocket. With the toggle the METAL COAT is used on ONIX as a stone
+# (STEELIX) and the RARE CANDY's level-up evolves KADABRA (ALAKAZAM); without
+# it the METAL COAT cannot be used and KADABRA only reaches level 4.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+expect species:0=SPECIES_ONIX & species:1=SPECIES_KADABRA & level:1=3
+expect bag:ITEM_METAL_COAT=1 & bag:ITEM_RARE_CANDY=1
+press Y until task:item_menu.c:Task_BagMenu_HandleInput & !fade max 600
+expect bag_pocket=0
+wait 30
+screenshot bag-items
+press A
+wait 10
+goto trade if setting:PORT_SETTING_QOL_TRADE_EVOS=PORT_QOL_ON
+press A
+wait 60
+screenshot metal-coat
+press B until task:item_menu.c:Task_BagMenu_HandleInput max 600
+expect species:0=SPECIES_ONIX & bag:ITEM_METAL_COAT=1
+wait 10
+press DOWN
+wait 10
+goto candy
+label trade
+press A until task:party_menu.c:Task_HandleChooseMonInput & !fade max 600
+wait 10
+screenshot metal-coat
+press A until species:0=SPECIES_STEELIX max 3000
+wait 30
+screenshot steelix
+press A until task:item_menu.c:Task_BagMenu_HandleInput & !fade max 3000
+expect bag:ITEM_METAL_COAT=0
+wait 10
+label candy
+press A
+wait 10
+press A until task:party_menu.c:Task_HandleChooseMonInput & !fade max 600
+wait 30
+press DOWN
+wait 30
+screenshot rare-candy
+press A until level:1=4 max 600
+goto evolve if setting:PORT_SETTING_QOL_TRADE_EVOS=PORT_QOL_ON
+press A until task:item_menu.c:Task_BagMenu_HandleInput & !fade max 3000
+expect species:1=SPECIES_KADABRA
+goto done
+label evolve
+press A until species:1=SPECIES_ALAKAZAM max 3000
+wait 30
+screenshot alakazam
+press A until task:item_menu.c:Task_BagMenu_HandleInput & !fade max 3000
+label done
+expect bag:ITEM_RARE_CANDY=0 & level:1=4
+press B until field & !locked max 1200

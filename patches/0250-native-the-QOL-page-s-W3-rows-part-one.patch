@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
 Date: Tue, 15 Dec 2026 11:19:59 -0300
-Subject: [PATCH 240/248] native: the QOL page's W3 rows, part one
+Subject: [PATCH 250/258] native: the QOL page's W3 rows, part one
 
 Eight more QoL toggles of W3 (docs/NEXT.md, items 1 to 8) on the QOL page,
 OFF by default (the original game), kept in settings.txt and never in the
@@ -16,13 +16,13 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  2 files changed, 32 insertions(+)
 
 diff --git a/include/platform/port_settings.h b/include/platform/port_settings.h
-index e4cfaf7a0..09f87a6d6 100644
+index fa326decb..dffb29a5e 100644
 --- a/include/platform/port_settings.h
 +++ b/include/platform/port_settings.h
-@@ -22,6 +22,14 @@ enum
-     PORT_SETTING_QOL_REPEL_PROMPT,
-     PORT_SETTING_QOL_PC_B_DROP,
-     PORT_SETTING_QOL_EXP_SHARE_ALL,
+@@ -25,6 +25,14 @@ enum
+     PORT_SETTING_QOL_REUSABLE_TMS,
+     PORT_SETTING_QOL_TRADE_EVOS,
+     PORT_SETTING_QOL_FORGET_HMS,
 +    PORT_SETTING_QOL_HM_FROM_BAG,
 +    PORT_SETTING_QOL_SURE_BITE,
 +    PORT_SETTING_QOL_SUMMARY_IVS,
@@ -35,13 +35,13 @@ index e4cfaf7a0..09f87a6d6 100644
      PORT_SETTING_QOL_SKIP_INTRO,
      PORT_SETTING_QOL_QUICK_SAVE,
 diff --git a/src/option_menu.c b/src/option_menu.c
-index a209a4c88..ff5605fb6 100644
+index 95c87eacb..bf6ef94ce 100644
 --- a/src/option_menu.c
 +++ b/src/option_menu.c
-@@ -1063,6 +1063,22 @@ static const u8 sText_QolPcBDrop[] = _("PC: B DROPS");
- static const u8 sText_QolPcBDropPt[] = _("PC: B SOLTA");
- static const u8 sText_QolExpShareAll[] = _("EXP. SHARE ALL");
- static const u8 sText_QolExpShareAllPt[] = _("EXP. P/ TODOS");
+@@ -1069,6 +1069,22 @@ static const u8 sText_QolTradeEvos[] = _("NO-TRADE EVOS");
+ static const u8 sText_QolTradeEvosPt[] = _("EVOL. SEM TROCA");
+ static const u8 sText_QolForgetHms[] = _("FORGET HMs");
+ static const u8 sText_QolForgetHmsPt[] = _("ESQUECER MO");
 +static const u8 sText_QolHmFromBag[] = _("HMs FROM BAG");
 +static const u8 sText_QolHmFromBagPt[] = _("MO DA MOCHILA");
 +static const u8 sText_QolSureBite[] = _("SURE BITE");
@@ -61,10 +61,10 @@ index a209a4c88..ff5605fb6 100644
  static const u8 sText_QolPartyShortcuts[] = _("PARTY/PC MENUS");
  static const u8 sText_QolPartyShortcutsPt[] = _("MENUS EQUIPE/PC");
  static const u8 sText_QolSkipIntro[] = _("SKIP INTRO");
-@@ -1148,6 +1164,14 @@ static const struct PortOptionRow sQolOptionRows[] =
-     QOL_TOGGLE(PORT_SETTING_QOL_REPEL_PROMPT, sText_QolRepelPrompt),
-     QOL_TOGGLE(PORT_SETTING_QOL_PC_B_DROP, sText_QolPcBDrop),
-     QOL_TOGGLE(PORT_SETTING_QOL_EXP_SHARE_ALL, sText_QolExpShareAll),
+@@ -1157,6 +1173,14 @@ static const struct PortOptionRow sQolOptionRows[] =
+     QOL_TOGGLE(PORT_SETTING_QOL_REUSABLE_TMS, sText_QolReusableTms),
+     QOL_TOGGLE(PORT_SETTING_QOL_TRADE_EVOS, sText_QolTradeEvos),
+     QOL_TOGGLE(PORT_SETTING_QOL_FORGET_HMS, sText_QolForgetHms),
 +    QOL_TOGGLE(PORT_SETTING_QOL_HM_FROM_BAG, sText_QolHmFromBag),
 +    QOL_TOGGLE(PORT_SETTING_QOL_SURE_BITE, sText_QolSureBite),
 +    QOL_TOGGLE(PORT_SETTING_QOL_SUMMARY_IVS, sText_QolSummaryIvs),

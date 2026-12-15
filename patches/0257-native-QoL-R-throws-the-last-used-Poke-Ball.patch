@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
 Date: Tue, 15 Dec 2026 12:52:46 -0300
-Subject: [PATCH 247/248] native: QoL R throws the last-used Poke Ball
+Subject: [PATCH 257/258] native: QoL R throws the last-used Poke Ball
 
 R: LAST BALL: in a wild battle's action menu, R throws a ball at once,
 without opening the bag: the ball thrown last this session if the bag still
@@ -138,18 +138,18 @@ index c2ee6bcd3..a9dcfba8b 100644
                      {
                          BtlController_EmitChooseItem(B_COMM_TO_CONTROLLER, gBattleStruct->battlerPartyOrders[gActiveBattler]);
 diff --git a/src/item_use.c b/src/item_use.c
-index be0f8ab54..87bbde916 100755
+index bba6d158f..7150e8b9b 100755
 --- a/src/item_use.c
 +++ b/src/item_use.c
-@@ -43,6 +43,7 @@
- #include "constants/songs.h"
+@@ -44,6 +44,7 @@
  #ifdef PLATFORM_NATIVE
  #include "port_qol.h"
+ #include "port_qol_moves.h"
 +#include "platform/port_settings.h"
  #endif
  
  static void SetUpItemUseCallback(u8);
-@@ -941,11 +942,43 @@ void ItemUseOutOfBattle_EvolutionStone(u8 taskId)
+@@ -946,11 +947,43 @@ void ItemUseOutOfBattle_EvolutionStone(u8 taskId)
      SetUpItemUseCallback(taskId);
  }
  

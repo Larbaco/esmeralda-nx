@@ -1,0 +1,13 @@
+evo-on: qol: trade evolution ONIX -> STEELIX, item METAL_COAT at frame 432
+evo-on: qol: trade evolution KADABRA -> ALAKAZAM, level up at frame 2332
+page: scene: qol options at frame 327
+page: scene: qol_reusable_tms=on at frame 357
+page: scene: qol_trade_evolutions=on at frame 361
+page: scene: qol_forget_hms=on at frame 365
+page: scene: qol options at frame 377
+tm-both: qol: reusable TM TM06 not sold at frame 961
+tm-both: qol: forget HM STRENGTH allowed at frame 2203
+tm-both: qol: reusable TM TM06 kept at frame 2462
+tm-forget: qol: forget HM STRENGTH allowed at frame 2211
+tm-reusable: qol: reusable TM TM06 not sold at frame 961
+tm-reusable: qol: reusable TM TM06 kept at frame 2502

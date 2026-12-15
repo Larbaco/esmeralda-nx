@@ -11,8 +11,8 @@ wait 4
 press R
 wait 4
 screenshot option-qol
-# The ten W1 rows come first.
-press DOWN 10
+# The ten W1 rows and the three W2 rows come first.
+press DOWN 13
 expect setting:PORT_SETTING_QOL_HM_FROM_BAG=PORT_QOL_OFF
 press RIGHT
 expect setting:PORT_SETTING_QOL_HM_FROM_BAG=PORT_QOL_ON
