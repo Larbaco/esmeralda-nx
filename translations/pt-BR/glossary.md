@@ -187,3 +187,4 @@ authority for every name; this lists the rules that built them.
 | KNUCKLE BADGE | INSÍGNIA PUNHO | own |
 | DEWFORD HALL | SALÃO DE DEWFORD | own |
 | trendy phrase | expressão da moda | own. Allow space for two Easy Chat words in Dewford dialogue. |
+| SEASHORE HOUSE / MR. SEA | CASA DA PRAIA / SR. MAR | own |
