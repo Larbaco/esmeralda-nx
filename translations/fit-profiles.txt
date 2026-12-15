@@ -242,6 +242,11 @@ profile story_title font=normal width=216 lines=1
 profile story_action font=normal width=208 lines=1
 use story_title key MauvilleCity_PokemonCenter_1F_Text_*Title
 use story_action key MauvilleCity_PokemonCenter_1F_Text_*Action
+# Roulette draws directly into the 24 x 4 tile window in roulette.c.
+profile roulette font=normal width=192 lines=2
+use roulette file data/scripts/roulette.inc
+var key Roulette_Text_PlayMinimumWagerIsX STR_VAR_1=6
+var key Roulette_Text_YouveWonXCoins STR_VAR_1=24
 use field file data/scripts/*
 use field file data/event_scripts.s
 use field file data/scripts/profile_man.inc
@@ -531,3 +536,16 @@ var key Route113_GlassWorkshop_Text_* STR_VAR_1=72 STR_VAR_2=24
 var key Route113_GlassWorkshop_Text_NotEnoughAshNeedX STR_VAR_1=18
 use field key FallarborTown_*
 var key FallarborTown_BattleTentLobby_Text_ReceivedPrize STR_VAR_1=78
+
+# GenerateGiddyLine joins an Easy Chat word (up to 72 dots), a copula,
+# an adjective and a final question on a new line.
+profile giddy_link font=normal width=14 lines=1
+profile giddy_end font=normal width=122 lines=1
+use giddy_link key GiddyText_Is
+use giddy_end key GiddyText_So*
+use field file data/text/mauville_man.inc
+# ScriptMenu caps multichoice answers at 28 tiles, minus the cursor.
+profile multichoice font=normal width=216 lines=1
+use multichoice file data/text/trick_house_mechadolls.inc
+# Feeder text includes the five POKéBLOCK glyphs and a color up to AZUL-CLARO.
+var key SafariZone_Text_Pokeblock* STR_VAR_1=96
