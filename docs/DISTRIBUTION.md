@@ -674,3 +674,33 @@ final tools and came out byte-identical
 - D5: the audit of the whole history (`leak-check.py` over every commit,
   the evidence screenshots, personal data), the public repository and the
   tag-driven release.
+
+## D5 — the release, prepared up to the owner's steps (2026-12-15)
+
+Branch `d5-prep`. Everything that can be undone is done. The irreversible
+and public steps are the owner's: deleting old artifacts, rewriting the
+history, the visibility, the tag and the release.
+
+- **The audit:** `docs/evidence/d5/audit.md`. The history is clean of game
+  content. All 1,164 blobs of the 179 commits on every branch have no ROM,
+  BIOS or save. None has a 64-byte run equal to the ROM, and none is a pret
+  file outside the submodule (`tools/dist/history-scan.py`, with a
+  self-test). gitleaks finds no secrets. **One high finding:** 19 Actions
+  artifacts built before D4 still hold NROs with the game's content, and
+  must be deleted before the repository is public. The owner decides on
+  the medium findings: the Gmail address in every commit and in 42 patch
+  headers, the console's Switch user ID, the home and mount paths, and the
+  LAN address. The audit gives the fix for each one, and the
+  `git filter-repo` commands with what a rewrite breaks.
+- **The workflow:** `.github/workflows/release.yml` and `docs/RELEASES.md`.
+  A `v*` tag on `main` runs the build, the self-tests and the five-flag leak
+  check. It packs the SD zip, the ELF zip and `README.txt`
+  (`tools/dist/release.py`), and publishes a release. Preview and rc tags
+  are prereleases. A manual run is a dry run unless **publish** is ticked.
+  hbmenu shows the tag's version (`NX_APP_VERSION`; a local build shows
+  `0.1.0`, as before).
+- **The notes:** `platform/switch/release/NOTES.md`, in English and
+  Portuguese, with the own-ROM and not-affiliated lines in the dw3 style.
+- **The README:** rewritten for the public, with a PT-BR section.
+- **License:** none added. The audit recommends MIT, scoped to the files
+  written for this project.

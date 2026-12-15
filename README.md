@@ -1,92 +1,160 @@
-# esmeralda-nx
+# Pokémon Emerald NX (esmeralda-nx)
 
-Pokémon Emerald (USA) compiled natively from the pret/pokeemerald
-decompilation: no emulator and no recompiler. pret's C and data run on our
-`platform/` layer, which stands in for the GBA hardware. Linux x86-64 today;
-a Switch NRO is the target (`PLAN.md`). The game runs only beside the owner's
-ROM (`CLAUDE.md` rule 1).
+A native Nintendo Switch port of Pokémon Emerald (USA), built from the
+[pret/pokeemerald](https://github.com/pret/pokeemerald) decompilation. There
+is no emulator and no recompiler: pret's C code is compiled for the Switch's
+aarch64 CPU and runs on this project's `platform/` layer, which stands in for
+the GBA hardware (memory, interrupts, DMA, the picture processor, sound, the
+BIOS calls, flash and the clock).
 
-## Build
+**No game files are included.** The program reads its graphics, sound, songs,
+text, fonts and data tables from your own ROM each time it starts, and refuses
+to start without it.
 
-Needs gcc, CMake ≥ 3.20, Ninja, Python 3, libpng and zlib headers, and
-optionally SDL2 for a window (without it the build runs headless only).
+[Português (BR) abaixo](#português-br).
+
+## Features
+
+- **Widescreen.** The overworld and battles fill a 16:9 screen (284 × 160):
+  real map tiles and people in the margins. Other screens keep the GBA's
+  picture between bars. OPTION → SCREEN = GBA gives the original 3:2.
+- **Full speed.** 59.73 fps, the GBA's own rate, measured on a Switch OLED.
+- **Português (BR).** A LANGUAGE option switches between English and
+  Brazilian Portuguese at once. The translation is partial (about a quarter
+  of the text); the rest stays in English.
+- **Switch users.** Each Switch user has their own save. The game uses the
+  user picked in HOME, or shows the user selector.
+- **Speed and controls.** ZL/ZR step the speed from 1× to 8×. X opens the
+  Hoenn map once you have the PokéNav, Y opens the bag, and START lists
+  QUIT GAME. Every button can be remapped in the game's OPTION menu.
+- **mGBA-compatible saves.** The save is the cartridge's 128 KiB flash
+  image, so it continues in mGBA (or on a cartridge) and back.
+- **Assets from your ROM.** The program checks the ROM's SHA-1 and copies
+  every asset from it at boot. The release build carries none of the game's
+  assets, songs, text or tables (`docs/DISTRIBUTION.md`).
+
+## Install on the Switch
+
+You need a Switch that runs homebrew (hbmenu) and your own dump of
+Pokémon Emerald (USA), SHA-1 `f3ae088181bf583e55daf962a92bb46f4f1d07b7`.
+
+1. Download `esmeralda-nx-<version>.zip` from the
+   [releases page](../../releases) and unzip it to the root of the SD card.
+   It creates `switch/esmeralda-nx/esmeraldanx.nro`.
+2. Copy your ROM into `sdmc:/switch/esmeralda-nx/`. Any name ending in
+   `.gba` works.
+3. Start **Pokémon Emerald NX** from hbmenu. A full-RAM start (hold R while
+   opening a game) also works.
+
+If no ROM matches, the Switch shows an error that names the folder.
+
+### Controls
+
+| Button | Action |
+|---|---|
+| D-pad or left stick | move |
+| A, B, L, R | the GBA's A, B, L, R |
+| + / − | START / SELECT |
+| ZR / ZL | speed up / down, one step per press (1× to 8×; the sound is off above 2×) |
+| X | Hoenn map (after you get the PokéNav) |
+| Y | bag |
+
+In OPTION, press L or R for the second page, **PORT OPTION**: SCREEN,
+FILTER, LANGUAGE, SPEED STEP, REMAP BUTTONS and RESET BUTTONS. They are
+kept in `sdmc:/switch/esmeralda-nx/settings.txt`, never in the save.
+
+### Saves
+
+Saving in the game writes
+`sdmc:/switch/esmeralda-nx/saves/<user>/<rom name>.sav`, in the GBA's flash
+layout, and the clock offset in `<rom name>.sav.rtc`. To continue in mGBA,
+copy the `.sav` next to the ROM with the ROM's name. To continue an mGBA save
+here, copy it into your user's folder the same way. Each run writes logs to
+`sdmc:/switch/esmeralda-nx/logs/<date-time>/`; send `crash.txt` with a bug
+report.
+
+## Build from source
+
+The Switch build needs Docker (it runs a pinned devkitA64 image), Python 3,
+make, a C compiler and the libpng headers for pret's asset tools. It needs no
+ROM.
 
 ```bash
-git submodule update --init
-cmake -S . -B build/dev -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo \
-  -DCMAKE_PREFIX_PATH=$HOME/.cache/emeraldrecomp/sdl2-2.32.10   # SDL2, optional
+git clone --recurse-submodules https://github.com/Larbaco/esmeralda-nx
+cd esmeralda-nx
+tools/build-nx.sh          # build/nx-game/esmeraldanx.nro
+tools/nx-sd-folder.sh dist # dist/switch/esmeralda-nx/: the NRO and a README
+```
+
+A Linux build is used for development and the tests. It needs gcc, CMake
+3.20 or newer, Ninja, Python 3, the libpng and zlib headers, and optionally
+SDL2 for a window:
+
+```bash
+cmake -S . -B build/dev -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
 ninja -C build/dev
+ESMERALDA_ROM=/path/to/your/emerald.gba build/dev/esmeralda
 ```
 
-The configure step copies the pinned `third_party/pokeemerald` to
-`build/dev/pret` and applies `patches/` (`docs/PATCHES.md`). The build runs
-pret's own rules for its tools and assets, compiles the 310 `src/*.c` with
-`-Werror=pointer-to-int-cast,int-to-pointer-cast,int-conversion`, assembles
-`data/*.s` and the songs with the native layout (`docs/DECISIONS.md` D1), and
-links `build/dev/esmeralda`, a position-independent executable. ccache is
-used when it is installed.
+On the keyboard: arrows move, Z = A, X = B, Enter = START, Backspace =
+SELECT, A/S = L/R, C/V = X/Y, Q/O = ZL/ZR. `build/dev/esmeralda --help`
+lists the options (headless runs, screenshots, input replays).
 
-## Run
+The configure step copies the pinned `third_party/pokeemerald` and applies
+`patches/` to the copy (`docs/PATCHES.md`); pret itself is never edited.
+mGBA running the same ROM is the reference for every frame, sound and save
+(`tools/oracle/`). The plan, the decisions and the test gates are in
+`PLAN.md`, `docs/DECISIONS.md` and `tools/perf-gates.sh`. The leak check
+(`tools/dist/leak-check.py`) runs in CI on every build and fails if game
+content is compiled into the NRO.
 
-```bash
-export ESMERALDA_ROM="/path/to/Pokemon - Emerald Version (U).gba"   # sha1 f3ae0881…
-build/dev/esmeralda                       # window: arrows, Z = A, X = B,
-                                          # Enter = Start, Backspace = Select, A/S = L/R
-build/dev/esmeralda --headless --frames 1200 --press START@600 --screenshot title.png
-```
+## Credits
 
-Frames are 284 x 160 (16:9): the overworld draws real map tiles and NPCs in
-22-dot margins on each side, and every other screen is the GBA's 240 x 160
-between black bars (`docs/WIDESCREEN.md`). `--narrow` gives the GBA's 240 x
-160 frames, which is what the mGBA comparisons use. In the game, the OPTION
-menu's second page (L or R) holds SCREEN, FILTER (Switch), LANGUAGE,
-SPEED STEP and button remapping. They live in `settings.txt` beside the
-executable (`--settings PATH`). ZL/ZR step down/up from 1× to 8×. X opens
-the region map with the PokéNav and Y opens the bag in the field. START
-then UP from the first entry selects QUIT GAME. See `docs/NEXT.md`.
+- [pret/pokeemerald](https://github.com/pret/pokeemerald): the decompilation
+  this port is built from.
+- [devkitPro](https://devkitpro.org/) (devkitA64, libnx) and
+  [SDL2](https://www.libsdl.org/) for the Switch.
+- [uehlbran/pokeemerald-expansion-native](https://github.com/uehlbran/pokeemerald-expansion-native):
+  the MIT-licensed platform modules this port copies and adapts
+  (`THIRD_PARTY.md`).
+- [mGBA](https://mgba.io/): the reference for every comparison.
+- [Bulbapedia](https://bulbapedia.bulbagarden.net/): facts and Portuguese
+  terms for the walkthrough and the glossary (`docs/walkthrough/FONTES.md`).
 
-`--help` lists the options: `--shot N:PATH` writes frame N as PNG, `--press
-KEYS@N[:H]` holds keys (`START`, `A+B`) from frame N for H frames, `--dump
-N:PATH` writes palette RAM, VRAM, OAM and I/O after frame N, `--save PATH`
-names the 128 KiB flash save (raw GBA layout, as mGBA writes it; default
-`$ESMERALDA_SAVE`, else `emerald.sav` beside the executable), `--rtc-fixed
-SECS` starts the cartridge clock at a fixed Unix time that runs with emulated
-time, `--audio-dump PATH` records the sound as a 65536 Hz WAV, `--mute`
-silences it. The clock otherwise follows the host's, plus an offset kept in
-`<save>.rtc`.
+## Legal
 
-`--replay SCRIPT` plays an input replay from a clean start: a script that
-waits on the game's state (the map, a flag, a battle's end) instead of
-counting frames, walks to tiles with a path planner and fights battles on its
-own (`platform/replay.h` has the language). `tests/route/run.sh [--twice]`
-plays `tests/route/first-gym.replay`, New Game to the Stone Badge, headless;
-`--twice` checks that two runs log the same lines and draw the same
-screenshots. `tests/route/run.sh --menus` plays `tests/route/menus.replay`
-instead: from a clean start it opens and closes every screen a player
-reaches before the first gym (start menu, PCs, mart, battles with the bag
-and a switch, nickname, signs, wall map and clock). `--replay-out DIR` gets
-the run log and the screenshots. A headless run draws only the frames a
-screenshot reads. `tests/route/run-nx.sh` plays the same route in the Switch
-NRO under Ryujinx and checks that its run log and screenshots are the Linux
-build's, byte for byte. `--trace PATH` logs every frame in which the screen,
-map, position or width changed.
+Unofficial fan project, not affiliated with or endorsed by Nintendo, Game
+Freak, Creatures or The Pokémon Company. Pokémon and all related names are
+trademarks of their owners. No game files are included: bring your own ROM,
+dumped from a cartridge you own. The code under `platform/` that this
+project copies keeps its own license (`THIRD_PARTY.md`). pret's decompilation
+has no license; see `docs/evidence/d5/audit.md` for what that means for this
+repository.
 
-`tools/evidence/p1.sh` regenerates `docs/evidence/p1/`, and
-`tools/evidence/g3.sh` regenerates `docs/evidence/g3/` and checks the
-widescreen frames (`tools/check-margins.py`). `tools/oracle/`
-builds an mGBA frame dumper with the same options; `tools/oracle/README.md`
-says how to compare.
+## Português (BR)
 
-## Status
+Port nativo de Pokémon Emerald (USA) para o Nintendo Switch, feito a partir da
+decompilação pret/pokeemerald. Não é emulador: o código C do jogo é compilado
+para o Switch e lê gráficos, sons, textos e dados da **sua** ROM ao iniciar.
+Nenhum arquivo do jogo vem junto.
 
-Boots through the copyright screen, the intro and the title screen to the
-main menu and Professor Birch's new-game speech, pixel-identical to mGBA on
-the checked frames (`tools/oracle/README.md`), and plays a new game through
-the naming screen and the truck to Littleroot Town and the player's house
-(`docs/evidence/p1/`). Sound plays through SDL2 (the m4a
-engine and the PSG, uehlbran's C translation and modules); it has not been
-compared with mGBA's yet. Saves are the cartridge's flash image: an mGBA
-save continues here and a save written here continues in mGBA
-(`tools/check-saves.sh`, `docs/evidence/g4/`). The file is replaced
-atomically, also on FAT (temporary file, fsync, remove, rename), and a save
-interrupted by a crash is recovered at the next start.
+**Recursos:** tela 16:9 no mapa e nas batalhas; 59,73 fps (a taxa do GBA);
+idioma Português (BR) no menu OPTION, trocado na hora (tradução parcial);
+um save por usuário do Switch; velocidade de 1× a 8× em ZL/ZR, X abre o mapa,
+Y abre a mochila e todos os botões podem ser trocados; saves no formato do GBA,
+compatíveis com o mGBA.
+
+**Instalação:**
+
+1. Baixe `esmeralda-nx-<versão>.zip` na página de releases e extraia na raiz
+   do cartão SD (cria `switch/esmeralda-nx/`).
+2. Copie a sua ROM de Pokémon Emerald (USA), SHA-1
+   `f3ae088181bf583e55daf962a92bb46f4f1d07b7`, para
+   `sdmc:/switch/esmeralda-nx/`, com qualquer nome terminado em `.gba`.
+3. Abra **Pokémon Emerald NX** no hbmenu.
+
+Os saves ficam em `sdmc:/switch/esmeralda-nx/saves/<usuário>/`. Para levar
+um save ao mGBA, copie o `.sav` para junto da ROM com o mesmo nome dela.
+
+Projeto de fã não oficial, sem vínculo com a Nintendo, a Game Freak, a
+Creatures ou a The Pokémon Company. Use a sua própria ROM.

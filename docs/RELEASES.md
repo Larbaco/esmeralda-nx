@@ -1,0 +1,70 @@
+# Releases
+
+The workflow is `.github/workflows/release.yml`, modelled on dw3-switch's
+`switch-release.yml`. `tools/dist/release.py` holds the tag rules and packs
+the files. The first public release needs the owner's steps in
+`docs/evidence/d5/audit.md` first: deleting the pre-D4 artifacts, the email
+decision and the visibility flip.
+
+## Tags
+
+| Tag | GitHub | hbmenu shows (15 characters at most) |
+|---|---|---|
+| `v0.1.0-preview.N` | prerelease, not latest | `0.1.0-preview.N` (`0.1.0-p.N` from N = 10) |
+| `v1.0.0-rc.N` | prerelease, not latest | `1.0.0-rc.N` |
+| `v0.1.0`, `v1.0.0` | release, marked latest | `0.1.0`, `1.0.0` |
+
+The workflow rejects any other shape. It also rejects a tag on a commit that
+is not on `main`, and a tag whose release already exists. The version comes
+from the tag (`NX_APP_VERSION`, `tools/build-nx.sh`). A local build shows
+`0.1.0`.
+
+## What a release holds
+
+Three files, and nothing else:
+
+| File | Contents |
+|---|---|
+| `esmeralda-nx-TAG.zip` | the SD folder: `switch/esmeralda-nx/esmeraldanx.nro` and `README.txt` (`tools/nx-sd-folder.sh`) |
+| `esmeralda-nx-TAG-elf.zip` | `esmeralda-nx.elf` (unstripped, for `tools/symbolize-crash.sh`) and `BUILD_ID.txt` (tag, commit, GNU build ID, NRO SHA-1) |
+| `README.txt` | the release notes, which are also the release body |
+
+Before it publishes, the job runs the same checks as `nx.yml`:
+
+1. the `romassets.py`, `romtables.py` and `release.py` self-tests;
+2. the songs and fonts checks;
+3. the ROM-free leak check, with all five flags.
+
+Packing fails when any of these holds:
+
+- a file looks like a ROM, BIOS or save, in `dist/` or inside a zip;
+- the NRO's build ID is not the ELF's;
+- the hbmenu version is not the tag's.
+
+The game files never enter the build: the NRO reads them from the player's
+ROM (`docs/DISTRIBUTION.md`).
+
+## Notes
+
+The template is `platform/switch/release/NOTES.md`. It is in English, then
+Portuguese, then the own-ROM and not-affiliated lines in both languages.
+`@TAG@`, `@NRO_SHA1@` and `@COMMIT@` are filled in when the files are
+packed. Packing fails on any other placeholder. Before each tag, edit
+Highlights and Known issues in both languages, and commit the change to
+`main`.
+
+## Publishing
+
+```sh
+git fetch origin
+git tag -a v0.1.0-preview.1 -m "First public preview" origin/main
+git push origin v0.1.0-preview.1     # starts release.yml
+```
+
+Actions → release → Run workflow, with a tag and **publish** unticked,
+is a dry run. It runs the same build and checks and keeps the three files
+as a 7-day artifact. Ticked, it publishes as a tag push does, and creates
+the tag at the chosen commit.
+
+Locally, after `NX_APP_VERSION=0.1.0-preview.1 tools/build-nx.sh`:
+`python3 -I tools/dist/release.py pack v0.1.0-preview.1 dist`.

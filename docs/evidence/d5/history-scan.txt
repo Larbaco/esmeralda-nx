@@ -1,0 +1,15 @@
+# tools/dist/history-scan.py --rom ROM (refs --all), at 1050211, 2026-12-15
+blobs scanned: 1164, 12623266 bytes, refs --all
+ROM sha1 f3ae088181bf583e55daf962a92bb46f4f1d07b7
+
+## shape (0)
+
+## ROM-equal runs of 64+ bytes (0)
+
+## pret files (0)
+
+# tools/dist/history-scan.py --rom ROM --self-test
+self-test passed
+
+# gitleaks v8.21.2 (docker zricethezav/gitleaks:v8.21.2) detect --log-opts=--all --redact
+151 commits scanned (the 27 merges carry no diff of their own; history-scan.py reads their blobs); no leaks found
