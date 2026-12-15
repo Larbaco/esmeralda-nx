@@ -1,0 +1,33 @@
+# SURE BITE (the fishing rod's dots), from a fixture of the menus replay's
+# save: the Old Rod registered, the player in Petalburg City. A at once, with
+# the dots just started, is "Not even a nibble" in the original; with the
+# toggle ON it cuts to the bite and a second A reels the Pokemon in.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+expect map=MAP_PETALBURG_CITY & x=17 & y=17 & bag:ITEM_OLD_ROD=1
+
+walk-to 7 20
+face LEFT
+wait 10
+expect x=7 & y=20 & facing=LEFT
+press SELECT
+wait-until task:field_player_avatar.c:Task_Fishing max 300
+wait 70
+press A
+wait 24
+screenshot fish-after-early-a
+goto bite if setting:PORT_SETTING_QOL_SURE_BITE=PORT_QOL_ON
+
+press B until field max 900
+expect in_battle=0
+log no battle: the original's early A
+goto done
+
+label bite
+press A until in_battle max 900
+wait 240
+screenshot fish-battle
+log wild battle from the early A
+label done

@@ -1,0 +1,122 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 12:49:59 -0300
+Subject: [PATCH] native: QoL R swaps the Mach and Acro Bikes
+
+R SWAPS BIKE: with the toggle ON, R while riding turns the Mach Bike into
+the Acro Bike and back with the game's own avatar transition, keeping the
+direction, with the bike bell. The bag's bike takes the other one's slot
+and the registered item follows if it was the old bike, as Rydel's swap
+leaves them; nothing else is saved. A press waits for the next step
+boundary (up to 16 frames) and does nothing in an Acro wheelie, hop or
+turn, on a rail, a bumpy or a muddy slope, in a forced move, on foot, or
+if the bag lacks the riding bike or already holds the other. OFF is the
+original game. Logged as qol: bike swap to ITEM.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/field_player_avatar.c | 70 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+
+diff --git a/src/field_player_avatar.c b/src/field_player_avatar.c
+index 41596b73b..f117de8a5 100644
+--- a/src/field_player_avatar.c
++++ b/src/field_player_avatar.c
+@@ -30,6 +30,7 @@
+ #include "constants/songs.h"
+ #include "constants/trainer_types.h"
+ #ifdef PLATFORM_NATIVE
++#include "item.h"
+ #include "platform/port_settings.h"
+ #endif
+ 
+@@ -352,6 +353,71 @@ static u16 QolRunKeys(u16 newKeys, u16 heldKeys)
+     }
+     return sQolRunning ? heldKeys | B_BUTTON : heldKeys & ~B_BUTTON;
+ }
++
++// QoL R SWAPS BIKE: R while riding turns the Mach Bike into the Acro Bike
++// and back, as Rydel's swap would: the bag's bike takes the other one's
++// slot and the registered item follows. A bike steps mid-tile for up to 16
++// frames, so a press waits for the next step boundary, where the game
++// takes its own avatar transitions.
++#define QOL_BIKE_SWAP_WAIT 16
++
++static u8 sQolBikeSwapWait;
++
++static bool8 QolCanSwapBike(void)
++{
++    u8 behavior = gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior;
++    u32 i;
++
++    if ((gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_FORCED_MOVE)
++     || ((gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ACRO_BIKE) && gPlayerAvatar.acroBikeState != ACRO_STATE_NORMAL)
++     || MetatileBehavior_IsMuddySlope(behavior))
++        return FALSE;
++    for (i = 0; i < NUM_ACRO_BIKE_COLLISIONS; i++)
++    {
++        if (sAcroBikeTrickMetatiles[i](behavior))
++            return FALSE;
++    }
++    return TRUE;
++}
++
++static void QolBikeSwapKeys(u16 newKeys)
++{
++    if (!PlatformSettingGet(PORT_SETTING_QOL_BIKE_SWAP))
++        return;
++    if ((newKeys & R_BUTTON) && (gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE)))
++        sQolBikeSwapWait = QOL_BIKE_SWAP_WAIT;
++    else if (sQolBikeSwapWait != 0)
++        sQolBikeSwapWait--;
++}
++
++static void QolBikeSwapAtStepBoundary(void)
++{
++    bool8 toAcro = (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_MACH_BIKE) != 0;
++    u16 from = toAcro ? ITEM_MACH_BIKE : ITEM_ACRO_BIKE;
++    u16 to = toAcro ? ITEM_ACRO_BIKE : ITEM_MACH_BIKE;
++    struct BagPocket *keyItems = &gBagPockets[KEYITEMS_POCKET];
++    u32 slot;
++
++    if (sQolBikeSwapWait == 0)
++        return;
++    sQolBikeSwapWait = 0;
++    if (!(gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
++     || !QolCanSwapBike() || CheckBagHasItem(to, 1))
++        return;
++    for (slot = 0; slot < keyItems->capacity; slot++)
++    {
++        if (keyItems->itemSlots[slot].itemId == from)
++            break;
++    }
++    if (slot == keyItems->capacity)
++        return;
++    keyItems->itemSlots[slot].itemId = to;
++    if (gSaveBlock1Ptr->registeredItem == from)
++        gSaveBlock1Ptr->registeredItem = to;
++    gPlayerAvatar.transitionFlags |= toAcro ? PLAYER_AVATAR_FLAG_ACRO_BIKE : PLAYER_AVATAR_FLAG_MACH_BIKE;
++    PlaySE(SE_BIKE_BELL);
++    PlatformQolEvent("bike swap to %d", to);
++}
+ #endif
+ 
+ void PlayerStep(u8 direction, u16 newKeys, u16 heldKeys)
+@@ -359,6 +425,7 @@ void PlayerStep(u8 direction, u16 newKeys, u16 heldKeys)
+     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+ #ifdef PLATFORM_NATIVE
+     heldKeys = QolRunKeys(newKeys, heldKeys);
++    QolBikeSwapKeys(newKeys);
+ #endif
+ 
+     HideShowWarpArrow(playerObjEvent);
+@@ -368,6 +435,9 @@ void PlayerStep(u8 direction, u16 newKeys, u16 heldKeys)
+         if (TryInterruptObjectEventSpecialAnim(playerObjEvent, direction) == 0)
+         {
+             npc_clear_strange_bits(playerObjEvent);
++#ifdef PLATFORM_NATIVE
++            QolBikeSwapAtStepBoundary();
++#endif
+             DoPlayerAvatarTransition();
+             if (TryDoMetatileBehaviorForcedMovement() == 0)
+             {

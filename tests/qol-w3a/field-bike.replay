@@ -1,0 +1,96 @@
+# R SWAPS BIKE, from a fixture of the menus replay's save: the Mach Bike
+# registered, the player in Petalburg City. The same keys with the toggle
+# off and on; the avatar's state byte (gPlayerAvatar.flags: 1 on foot, 2
+# Mach Bike, 4 Acro Bike, plus 32 while the player is controllable, which a
+# step clears) and the bag say which bike the player rides. OFF, the Mach
+# Bike stays; ON, R changes bikes standing and moving, not in a wheelie, not
+# on foot, and the registered item follows.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+expect map=MAP_PETALBURG_CITY & x=17 & y=17
+call on-foot-mach
+
+# R on foot: nothing.
+press R
+wait 20
+call on-foot-mach
+
+# The Mach Bike, standing: R.
+press SELECT
+wait 40
+expect u8:gPlayerAvatar=2 | u8:gPlayerAvatar=34
+screenshot bike-mach
+press R
+wait 40
+screenshot bike-after-r
+call at-acro
+
+# A wheelie (B held standing on the Acro Bike): R does nothing.
+hold B 8
+screenshot bike-wheelie
+hold B+R 1
+hold B 8
+wait 40
+call at-acro
+
+# Moving: R in the middle of a ride south.
+hold DOWN 16
+hold DOWN+R 1
+hold DOWN 16
+wait 100
+expect y>=18
+screenshot bike-after-moving-r
+call at-mach
+
+# Standing again: R, then off the bike with SELECT (the registered item
+# follows the swap), R on foot, SELECT mounts the registered bike.
+press R
+wait 40
+call at-acro
+press SELECT
+wait 40
+call on-foot-acro
+press R
+wait 20
+call on-foot-acro
+press SELECT
+wait 40
+call at-acro
+screenshot bike-registered
+goto done
+
+# The bike the bag holds and the avatar shows: the Mach Bike, or, as ON has
+# it after a swap, the Acro Bike (OFF never leaves the Mach Bike).
+label on-foot-mach
+expect u8:gPlayerAvatar=1 | u8:gPlayerAvatar=33
+goto bag-mach
+
+label on-foot-acro
+expect u8:gPlayerAvatar=1 | u8:gPlayerAvatar=33
+goto bag-acro
+
+label at-mach
+expect u8:gPlayerAvatar=2 | u8:gPlayerAvatar=34
+goto bag-mach
+
+label at-acro
+goto at-acro-on if setting:PORT_SETTING_QOL_BIKE_SWAP=PORT_QOL_ON
+goto at-mach
+label at-acro-on
+expect u8:gPlayerAvatar=4 | u8:gPlayerAvatar=36
+goto bag-acro
+
+label bag-mach
+expect bag:ITEM_MACH_BIKE=1 & bag:ITEM_ACRO_BIKE=0
+return
+
+label bag-acro
+goto bag-acro-on if setting:PORT_SETTING_QOL_BIKE_SWAP=PORT_QOL_ON
+goto bag-mach
+label bag-acro-on
+expect bag:ITEM_ACRO_BIKE=1 & bag:ITEM_MACH_BIKE=0
+return
+
+label done
