@@ -1,0 +1,48 @@
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Subject: [PATCH] 0160-controls
+
+Co-Authored-By: Codex <noreply@openai.com>
+---
+--- a/include/platform/port_settings.h
++++ b/include/platform/port_settings.h
+@@ -11,6 +11,21 @@
+     PORT_SETTING_SCREEN,
+     PORT_SETTING_FILTER,
+     PORT_SETTING_LANGUAGE,
++    PORT_SETTING_SPEED_STEP,
++    PORT_BIND_A,
++    PORT_BIND_B,
++    PORT_BIND_SELECT,
++    PORT_BIND_START,
++    PORT_BIND_RIGHT,
++    PORT_BIND_LEFT,
++    PORT_BIND_UP,
++    PORT_BIND_DOWN,
++    PORT_BIND_R,
++    PORT_BIND_L,
++    PORT_BIND_X,
++    PORT_BIND_Y,
++    PORT_BIND_ZL,
++    PORT_BIND_ZR,
+     PORT_SETTING_COUNT,
+ };
+
+@@ -37,6 +52,18 @@
+     PORT_LANGUAGE_COUNT,
+ };
+
++// Physical buttons in bit order. A binding stores the action's offset
++// from its own button (zero always means the factory assignment).
++#define PORT_BUTTON_COUNT (PORT_SETTING_COUNT - PORT_BIND_A)
++int PlatformButtonAction(int button);
++void PlatformSwapButtons(int first, int second);
++void PlatformResetButtons(void);
++
++enum { PORT_SHORTCUT_NONE, PORT_SHORTCUT_MAP, PORT_SHORTCUT_BAG };
++int PlatformShortcut(void);
++void PlatformControlEvent(const char *event);
++void PlatformRequestQuit(void);
++
+ // The setting's value now.
+ int PlatformSettingGet(int setting);
+ // Sets it, takes effect at once and is written to settings.txt.

@@ -22,12 +22,21 @@
 #define INPUT_DOWN 0x080u
 #define INPUT_R 0x100u
 #define INPUT_L 0x200u
+#define INPUT_X 0x400u
+#define INPUT_Y 0x800u
+#define INPUT_ZL 0x1000u
+#define INPUT_ZR 0x2000u
 #define INPUT_ALL 0x3FFu
 
-/* keys: the pressed keys, INPUT_* bits. */
+/* After a swap, wait for release before applying the new assignments. */
+void input_suppress_held(void);
+int input_speed(void);
+int input_quit_requested(void);
+
+/* keys: physical buttons. Only the ten GBA actions reach KEYINPUT. */
 void input_write_keyinput(uint16_t keys);
 
-/* A key name (A, B, SELECT, START, RIGHT, LEFT, UP, DOWN, R, L), or 0. */
+/* A key name (A, B, SELECT, START, RIGHT, LEFT, UP, DOWN, R, L, X, Y, ZL, ZR), or 0. */
 uint16_t input_key_from_name(const char *name);
 
 #endif /* INPUT_H */

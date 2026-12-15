@@ -28,6 +28,10 @@ enum {
     NX_KEY_DOWN   = 1u << 7,
     NX_KEY_R      = 1u << 8,
     NX_KEY_L      = 1u << 9,
+    NX_KEY_X      = 1u << 10,
+    NX_KEY_Y      = 1u << 11,
+    NX_KEY_ZL     = 1u << 12,
+    NX_KEY_ZR     = 1u << 13,
 };
 
 typedef struct {
@@ -89,9 +93,11 @@ int nx_host_queue_audio(const int16_t *stereo, int frames);
 /* The pad as it was read at the last frame boundary. */
 NxInput nx_host_poll_input(void);
 
-/* Frame pacing while ZR is held: mult x 59.7275 Hz; 0 = uncapped. Default 3. */
+/* Game mode: physical buttons go to the game's remapper. */
+void nx_host_set_speed(int speed);
+/* Skeleton only: frame pacing while ZR is held: mult x 59.7275 Hz; 0 = uncapped. Default 3. */
 void nx_host_set_ff_multiplier(int mult);
-/* Pacing without ZR: true = uncapped (PERF runs), false = 59.7275 Hz. */
+/* Benchmark pacing: true = uncapped (PERF runs), false = 59.7275 Hz. */
 void nx_host_set_uncapped(bool uncapped);
 void nx_host_set_filter(NxFilter filter);
 /* The pacing wait sleeps to ns before the deadline, then spins on the system

@@ -39,9 +39,11 @@ Frames are 284 x 160 (16:9): the overworld draws real map tiles and NPCs in
 22-dot margins on each side, and every other screen is the GBA's 240 x 160
 between black bars (`docs/WIDESCREEN.md`). `--narrow` gives the GBA's 240 x
 160 frames, which is what the mGBA comparisons use. In the game, the OPTION
-menu's second page (L or R) holds the port's own settings, SCREEN (WIDE or
-GBA) and, on the Switch, FILTER; they are kept in `settings.txt` beside the
-executable (`--settings PATH`), never in the save (`docs/NEXT.md`).
+menu's second page (L or R) holds SCREEN, FILTER (Switch), LANGUAGE,
+SPEED STEP and button remapping. They live in `settings.txt` beside the
+executable (`--settings PATH`). ZL/ZR step down/up from 1× to 8×. X opens
+the region map with the PokéNav and Y opens the bag in the field. START
+then UP from the first entry selects QUIT GAME. See `docs/NEXT.md`.
 
 `--help` lists the options: `--shot N:PATH` writes frame N as PNG, `--press
 KEYS@N[:H]` holds keys (`START`, `A+B`) from frame N for H frames, `--dump

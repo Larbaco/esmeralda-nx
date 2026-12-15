@@ -1,0 +1,49 @@
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until task:main_menu.c:Task_NewGameBirchSpeech_WaitToShowBirch max 600
+press A until map=MAP_INSIDE_OF_TRUCK max 20000
+wait-until field max 1200
+wait 30
+expect !flag:FLAG_SYS_POKENAV_GET
+press X
+wait 60
+expect field
+press Y
+wait-until cb2=CB2_BagMenuRun & !fade max 600
+wait 40
+screenshot bag
+press X
+wait 30
+expect cb2=CB2_BagMenuRun
+press B until field max 600
+press START until task:Task_ShowStartMenu max 300
+# Save only into the replay directory, as the source of the map fixture.
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=2 max 300
+press A until fn:start_menu.c:sSaveDialogCallback=start_menu.c:SaveYesNoCallback max 300
+wait 10
+press A until field max 3000
+press START until task:Task_ShowStartMenu max 300
+wait 10
+press UP 3
+expect u8:start_menu.c:sStartMenuCursorPos=5
+wait 5
+screenshot start
+press A
+wait-until fn:start_menu.c:gMenuCallback=start_menu.c:QuitInput max 600
+wait 10
+screenshot quit
+# Default NO, B, then YES.
+press A
+wait 15
+expect task:Task_ShowStartMenu
+press A
+wait-until fn:start_menu.c:gMenuCallback=start_menu.c:QuitInput max 600
+press B
+wait 15
+press A
+wait-until fn:start_menu.c:gMenuCallback=start_menu.c:QuitInput max 600
+press UP
+press A
+# A successful quit stops before the next command.
+wait 30
+expect !task:Task_ShowStartMenu & field

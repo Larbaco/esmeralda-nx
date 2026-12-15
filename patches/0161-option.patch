@@ -1,0 +1,225 @@
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Subject: [PATCH] 0161-option
+
+Co-Authored-By: Codex <noreply@openai.com>
+---
+--- a/src/option_menu.c
++++ b/src/option_menu.c
+@@ -18,6 +18,9 @@
+ #include "constants/rgb.h"
+ #ifdef PLATFORM_NATIVE
+ #include "platform/port_settings.h"
++#include "sound.h"
++#include "constants/songs.h"
++#include "constants/characters.h"
+ #endif
+
+ #define tMenuSelection data[0]
+@@ -30,9 +33,12 @@
+ #ifdef PLATFORM_NATIVE
+ // esmeralda-nx: a second page, the port's own settings
+ // (include/platform/port_settings.h). L or R turns the page; the first page
+-// is the game's, unchanged.
++// keeps the game's cursor and shows the shoulder buttons.
+ #define tPage data[7]
+ #define tPortSelection data[8]
++#define tButton1 data[9]
++#define tButton2 data[10]
++#define tSwapRow data[11]
+
+ enum
+ {
+@@ -654,6 +660,10 @@
+ {
+     FillWindowPixelBuffer(WIN_HEADER, PIXEL_FILL(1));
+     AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, gText_Option, 8, 1, TEXT_SKIP_DRAW, NULL);
++#ifdef PLATFORM_NATIVE
++    static const u8 hint[] = _("L/R {RIGHT_ARROW}");
++    AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, hint, 171, 1, TEXT_SKIP_DRAW, NULL);
++#endif
+     CopyWindowToVram(WIN_HEADER, COPYWIN_FULL);
+ }
+
+@@ -724,8 +734,27 @@
+ static const u8 sText_LanguageEnglish[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}ENGLISH");
+ static const u8 sText_LanguagePortuguese[] = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}PORTUGUÊS");
+
+-// A row of the port page: a setting with two values, drawn as the game's
+-// ON/OFF rows are.
++static const u8 sText_Speed[] = _("SPEED STEP");
++static const u8 sText_SpeedPt[] = _("PASSO DE VELOC.");
++static const u8 sText_Remap[] = _("REMAP BUTTONS");
++static const u8 sText_RemapPt[] = _("TROCAR BOTÕES");
++static const u8 sText_Reset[] = _("RESET BUTTONS");
++static const u8 sText_ResetPt[] = _("RESTAURAR BOTÕES");
++static const u8 sText_Swap[] = _("SWAP");
++static const u8 sText_SwapPt[] = _("TROCAR");
++static const u8 sText_Button[] = _("BUTTON");
++static const u8 sText_ButtonPt[] = _("BOTÃO");
++static const u8 sText_Action[] = _("ACTION");
++static const u8 sText_ActionPt[] = _("AÇÃO");
++static const u8 sButtonNames[][8] = {
++    _("A"), _("B"), _("SELECT"), _("START"), _("RIGHT"), _("LEFT"), _("UP"),
++    _("DOWN"), _("R"), _("L"), _("X"), _("Y"), _("ZL"), _("ZR"),
++};
++static const u8 sButtonNamesPt[][8] = {
++    _("A"), _("B"), _("SELECT"), _("START"), _("DIREITA"), _("ESQ."), _("CIMA"),
++    _("BAIXO"), _("R"), _("L"), _("X"), _("Y"), _("ZL"), _("ZR"),
++};
++
+ struct PortOptionRow
+ {
+     u8 setting;
+@@ -745,14 +774,20 @@
+                             sText_LanguagePt, {sText_LanguageEnglish, sText_LanguagePortuguese}},
+ };
+
+-#define PORT_ROW_CANCEL ARRAY_COUNT(sPortOptionRows)
++enum
++{
++    PORT_ROW_SPEED = ARRAY_COUNT(sPortOptionRows),
++    PORT_ROW_REMAP,
++    PORT_ROW_RESET,
++    PORT_ROW_CANCEL,
++};
+
+ // A setting this host has no use for is drawn faded, and the cursor skips it.
+ static const u8 sPortOptionFadedColors[] = {TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GREEN, TEXT_COLOR_WHITE};
+
+ static bool8 PortRowAvailable(u8 row)
+ {
+-    return row == PORT_ROW_CANCEL || PlatformSettingAvailable(sPortOptionRows[row].setting);
++    return row >= PORT_ROW_SPEED || PlatformSettingAvailable(sPortOptionRows[row].setting);
+ }
+
+ // DrawOptionMenuChoice with the color and shadow given.
+@@ -790,6 +825,11 @@
+     }
+ }
+
++static void PortLabel(const u8 *text, u8 x, u8 row)
++{
++    AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, text, x, row * 16 + 1, TEXT_SKIP_DRAW, NULL);
++}
++
+ static void DrawPortOptionPage(void)
+ {
+     const int pt = PortLanguageIsPtBr();
+@@ -814,6 +854,14 @@
+                                          name);
+         DrawPortOptionValues(i);
+     }
++    PortLabel(pt ? sText_SpeedPt : sText_Speed, 8, PORT_ROW_SPEED);
++    {
++        u8 speed[] = _("{COLOR RED}{SHADOW LIGHT_RED}1x");
++        speed[6] = CHAR_1 + PlatformSettingGet(PORT_SETTING_SPEED_STEP);
++        PortLabel(speed, 174, PORT_ROW_SPEED);
++    }
++    PortLabel(pt ? sText_RemapPt : sText_Remap, 8, PORT_ROW_REMAP);
++    PortLabel(pt ? sText_ResetPt : sText_Reset, 8, PORT_ROW_RESET);
+     AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, gText_OptionMenuCancel, 8, PORT_ROW_CANCEL * 16 + 1,
+                                 TEXT_SKIP_DRAW, NULL);
+     CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
+@@ -836,6 +884,7 @@
+ // Each page keeps its own cursor.
+ static void ShowOptionMenuPage(u8 taskId, u8 page)
+ {
++    PlatformControlEvent(page == PAGE_PORT ? "port options" : "game options");
+     gTasks[taskId].tPage = page;
+     if (page == PAGE_PORT)
+     {
+@@ -849,6 +898,54 @@
+     }
+ }
+
++// Swap pairs so even A, B, START and the directions remain reachable.
++static void DrawSwapPage(u8 taskId)
++{
++    struct Task *task = &gTasks[taskId];
++    bool8 pt = PortLanguageIsPtBr();
++    const u8 (*names)[8] = pt ? sButtonNamesPt : sButtonNames;
++    u8 i;
++
++    FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
++    PortLabel(pt ? sText_ButtonPt : sText_Button, 8, 0);
++    PortLabel(pt ? sText_ActionPt : sText_Action, 120, 0);
++    for (i = 0; i < 2; i++)
++    {
++        u8 button = i ? task->tButton2 : task->tButton1;
++        PortLabel(names[button], 8, i + 1);
++        PortLabel(names[PlatformButtonAction(button)], 120, i + 1);
++    }
++    PortLabel(pt ? sText_SwapPt : sText_Swap, 8, 3);
++    PortLabel(gText_OptionMenuCancel, 8, 4);
++    HighlightOptionMenuItem(task->tSwapRow + 1);
++    CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
++}
++
++static void Task_SwapButtons(u8 taskId)
++{
++    struct Task *task = &gTasks[taskId];
++    s16 row = task->tSwapRow;
++
++    if (JOY_NEW(B_BUTTON) || (row == 3 && JOY_NEW(A_BUTTON)))
++    {
++        task->func = Task_OptionMenuProcessInput;
++        ShowOptionMenuPage(taskId, PAGE_PORT);
++        return;
++    }
++    if (JOY_NEW(DPAD_UP | DPAD_DOWN))
++        task->tSwapRow = (row + (JOY_NEW(DPAD_UP) ? 3 : 1)) % 4;
++    else if (row < 2 && JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
++    {
++        s16 *button = row ? &task->tButton2 : &task->tButton1;
++        *button = (*button + (JOY_NEW(DPAD_RIGHT) ? 1 : PORT_BUTTON_COUNT - 1)) % PORT_BUTTON_COUNT;
++    }
++    else if (row == 2 && JOY_NEW(A_BUTTON))
++        PlatformSwapButtons(task->tButton1, task->tButton2);
++    else
++        return;
++    DrawSwapPage(taskId);
++}
++
+ // The port page's keys: A on CANCEL or B leaves, as on the game's page, and
+ // L or R turns back to it. LEFT and RIGHT change a setting at once
+ // (PlatformSettingSet also writes it to settings.txt).
+@@ -858,7 +955,21 @@
+
+     if (JOY_NEW(A_BUTTON))
+     {
+-        if (*selection == PORT_ROW_CANCEL)
++        if (*selection == PORT_ROW_REMAP)
++        {
++            PlatformControlEvent("remap buttons");
++            gTasks[taskId].tSwapRow = 0;
++            gTasks[taskId].tButton1 = PORT_BIND_X - PORT_BIND_A;
++            gTasks[taskId].tButton2 = PORT_BIND_Y - PORT_BIND_A;
++            gTasks[taskId].func = Task_SwapButtons;
++            DrawSwapPage(taskId);
++        }
++        else if (*selection == PORT_ROW_RESET)
++        {
++            PlatformResetButtons();
++            PlaySE(SE_SELECT);
++        }
++        else if (*selection == PORT_ROW_CANCEL)
+             gTasks[taskId].func = Task_OptionMenuSave;
+     }
+     else if (JOY_NEW(B_BUTTON))
+@@ -878,13 +989,13 @@
+         while (!PortRowAvailable(*selection));
+         HighlightOptionMenuItem(*selection);
+     }
+-    else if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT) && *selection != PORT_ROW_CANCEL)
++    else if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT) && *selection <= PORT_ROW_SPEED)
+     {
+-        u8 setting = sPortOptionRows[*selection].setting;
++        u8 setting = *selection == PORT_ROW_SPEED ? PORT_SETTING_SPEED_STEP : sPortOptionRows[*selection].setting;
+         int count = PlatformSettingValueCount(setting);
+
+         PlatformSettingSet(setting, (PlatformSettingGet(setting) + (JOY_NEW(DPAD_RIGHT) ? 1 : count - 1)) % count);
+-        if (setting == PORT_SETTING_LANGUAGE)
++        if (setting == PORT_SETTING_LANGUAGE || setting == PORT_SETTING_SPEED_STEP)
+         {
+             DrawPortOptionPage();
+             return;

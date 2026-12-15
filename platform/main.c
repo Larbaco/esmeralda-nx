@@ -566,6 +566,8 @@ static bool host_frame(uint32_t frame, const uint16_t *pixels, unsigned width)
     uint16_t keys = scripted_keys(frame);
 
     watchdog_kick();
+    if (input_quit_requested())
+        stop(0);
     pictures_drawn += pixels != NULL;
     trace_frame(frame);
     for (unsigned i = 0; i < options.shot_count; i++) {

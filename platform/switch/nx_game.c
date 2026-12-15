@@ -2,7 +2,7 @@
  * and the start-up error screen (nx_game.h).
  *
  * nx_host_present is the frame boundary: it draws, paces to 59.7275 Hz
- * (or the fast-forward multiple while ZR is held), logs the frame row and
+ * (or the selected multiple), logs the frame row and
  * reads the pad. So video_present does all of a frame's host work and
  * video_pace has none left to do.
  */
@@ -29,7 +29,8 @@
 _Static_assert(NX_KEY_A == INPUT_A && NX_KEY_B == INPUT_B && NX_KEY_SELECT == INPUT_SELECT
                    && NX_KEY_START == INPUT_START && NX_KEY_RIGHT == INPUT_RIGHT && NX_KEY_LEFT == INPUT_LEFT
                    && NX_KEY_UP == INPUT_UP && NX_KEY_DOWN == INPUT_DOWN && NX_KEY_R == INPUT_R
-                   && NX_KEY_L == INPUT_L,
+                   && NX_KEY_L == INPUT_L && NX_KEY_X == INPUT_X && NX_KEY_Y == INPUT_Y
+                   && NX_KEY_ZL == INPUT_ZL && NX_KEY_ZR == INPUT_ZR,
                "nx_host's key bits are KEYINPUT's");
 
 static bool s_started;
@@ -107,6 +108,7 @@ bool video_present(const uint16_t *pixels, unsigned width, uint16_t *held)
         stage[FRAME_STAGE_VBLANK], s_sound_main_ns, stage[FRAME_STAGE_MIX], line_workers_busy_ns(),
     };
 
+    nx_host_set_speed(input_speed());
     nx_host_set_stages(ns);
     /* The pixels may still be being drawn: only the converted rows are read. */
     if (pixels != NULL && s_present_converted)
@@ -129,7 +131,7 @@ static int host_option(char **args, int i, int count)
     const char *value = i + 1 < count ? args[i + 1] : NULL;
 
     if (strcmp(args[i], "--ff-mult") == 0 && value != NULL) {
-        nx_host_set_ff_multiplier(atoi(value));
+        nx_host_log("game: ignoring legacy --ff-mult, use SPEED STEP");
         return 2;
     }
     if (strcmp(args[i], "--pace-spin-us") == 0 && value != NULL) {

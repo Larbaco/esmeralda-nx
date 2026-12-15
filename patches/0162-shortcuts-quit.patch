@@ -1,0 +1,341 @@
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Subject: [PATCH] 0162-shortcuts-quit
+
+Co-Authored-By: Codex <noreply@openai.com>
+---
+--- a/src/start_menu.c
++++ b/src/start_menu.c
+@@ -1,4 +1,7 @@
+ #include "global.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/language.h"
++#endif
+ #include "battle_pike.h"
+ #include "battle_pyramid.h"
+ #include "battle_pyramid_bag.h"
+@@ -62,7 +65,10 @@
+     MENU_ACTION_PLAYER_LINK,
+     MENU_ACTION_REST_FRONTIER,
+     MENU_ACTION_RETIRE_FRONTIER,
+-    MENU_ACTION_PYRAMID_BAG
++    MENU_ACTION_PYRAMID_BAG,
++#ifdef PLATFORM_NATIVE
++    MENU_ACTION_QUIT,
++#endif
+ };
+
+ // Save status
+@@ -179,8 +185,22 @@
+     .baseBlock = 0x8
+ };
+
++#ifdef PLATFORM_NATIVE
++static bool8 StartMenuQuitCallback(void);
++static const u8 sQuit[] = _("QUIT GAME");
++static const u8 sQuitPt[] = _("SAIR DO JOGO");
++static const u8 sQuitPrompt[] = _("Quit the game? Progress since\nyour last save will be lost.");
++static const u8 sQuitPromptPt[] = _("Sair do jogo? Você perderá o\nprogresso desde o último save.");
++#define START_TEXT_Y (sNumStartMenuActions == 9 ? 1 : 9)
++#else
++#define START_TEXT_Y 9
++#endif
++
+ static const struct MenuAction sStartMenuItems[] =
+ {
++#ifdef PLATFORM_NATIVE
++    [MENU_ACTION_QUIT]            = {sQuit, {.u8_void = StartMenuQuitCallback}},
++#endif
+     [MENU_ACTION_POKEDEX]         = {gText_MenuPokedex, {.u8_void = StartMenuPokedexCallback}},
+     [MENU_ACTION_POKEMON]         = {gText_MenuPokemon, {.u8_void = StartMenuPokemonCallback}},
+     [MENU_ACTION_BAG]             = {gText_MenuBag,     {.u8_void = StartMenuBagCallback}},
+@@ -305,6 +325,11 @@
+     {
+         BuildNormalStartMenu();
+     }
++#ifdef PLATFORM_NATIVE
++    // Keep the original window at the first entry until the player moves.
++    if (sStartMenuCursorPos != 0)
++        AddStartMenuAction(MENU_ACTION_QUIT);
++#endif
+ }
+
+ static void AddStartMenuAction(u8 action)
+@@ -454,12 +479,17 @@
+     {
+         if (sStartMenuItems[sCurrentStartMenuActions[index]].func.u8_void == StartMenuPlayerNameCallback)
+         {
+-            PrintPlayerNameOnWindow(GetStartMenuWindowId(), sStartMenuItems[sCurrentStartMenuActions[index]].text, 8, (index << 4) + 9);
++            PrintPlayerNameOnWindow(GetStartMenuWindowId(), sStartMenuItems[sCurrentStartMenuActions[index]].text, 8, (index << 4) + START_TEXT_Y);
+         }
+         else
+         {
+-            StringExpandPlaceholders(gStringVar4, sStartMenuItems[sCurrentStartMenuActions[index]].text);
+-            AddTextPrinterParameterized(GetStartMenuWindowId(), FONT_NORMAL, gStringVar4, 8, (index << 4) + 9, TEXT_SKIP_DRAW, NULL);
++            const u8 *text = sStartMenuItems[sCurrentStartMenuActions[index]].text;
++#ifdef PLATFORM_NATIVE
++            if (text == sQuit && PortLanguageIsPtBr())
++                text = sQuitPt;
++#endif
++            StringExpandPlaceholders(gStringVar4, text);
++            AddTextPrinterParameterized(GetStartMenuWindowId(), FONT_NORMAL, gStringVar4, 8, (index << 4) + START_TEXT_Y, TEXT_SKIP_DRAW, NULL);
+         }
+
+         index++;
+@@ -469,6 +499,11 @@
+             return TRUE;
+         }
+
++#ifdef PLATFORM_NATIVE
++        // Print QUIT alongside the last original action to keep the same frame count.
++        if (sCurrentStartMenuActions[index] == MENU_ACTION_QUIT)
++            continue;
++#endif
+         count--;
+     }
+     while (count != 0);
+@@ -492,7 +527,12 @@
+         break;
+     case 2:
+         LoadMessageBoxAndBorderGfx();
+-        DrawStdWindowFrame(AddStartMenuWindow(sNumStartMenuActions), FALSE);
++#ifdef PLATFORM_NATIVE
++        if (sCurrentStartMenuActions[sNumStartMenuActions - 1] == MENU_ACTION_QUIT)
++            DrawStdWindowFrame(AddExpandedStartMenuWindow(sNumStartMenuActions), FALSE);
++        else
++#endif
++            DrawStdWindowFrame(AddStartMenuWindow(sNumStartMenuActions), FALSE);
+         sInitStartMenuData[1] = 0;
+         sInitStartMenuData[0]++;
+         break;
+@@ -508,7 +548,7 @@
+             sInitStartMenuData[0]++;
+         break;
+     case 5:
+-        sStartMenuCursorPos = InitMenuNormal(GetStartMenuWindowId(), FONT_NORMAL, 0, 9, 16, sNumStartMenuActions, sStartMenuCursorPos);
++        sStartMenuCursorPos = InitMenuNormal(GetStartMenuWindowId(), FONT_NORMAL, 0, START_TEXT_Y, 16, sNumStartMenuActions, sStartMenuCursorPos);
+         CopyWindowToVram(GetStartMenuWindowId(), COPYWIN_MAP);
+         return TRUE;
+     }
+@@ -592,6 +632,19 @@
+
+ static bool8 HandleStartMenuInput(void)
+ {
++#ifdef PLATFORM_NATIVE
++    if (JOY_NEW(DPAD_UP | DPAD_DOWN) && sCurrentStartMenuActions[sNumStartMenuActions - 1] != MENU_ACTION_QUIT)
++    {
++        s8 index = 0;
++        ClearStdWindowAndFrame(GetStartMenuWindowId(), FALSE);
++        RemoveStartMenuWindow();
++        AddStartMenuAction(MENU_ACTION_QUIT);
++        DrawStdWindowFrame(AddExpandedStartMenuWindow(sNumStartMenuActions), FALSE);
++        PrintStartMenuActions(&index, sNumStartMenuActions);
++        InitMenuNormal(GetStartMenuWindowId(), FONT_NORMAL, 0, START_TEXT_Y, 16, sNumStartMenuActions, 0);
++        CopyWindowToVram(GetStartMenuWindowId(), COPYWIN_MAP);
++    }
++#endif
+     if (JOY_NEW(DPAD_UP))
+     {
+         PlaySE(SE_SELECT);
+@@ -616,6 +669,9 @@
+         gMenuCallback = sStartMenuItems[sCurrentStartMenuActions[sStartMenuCursorPos]].func.u8_void;
+
+         if (gMenuCallback != StartMenuSaveCallback
++#ifdef PLATFORM_NATIVE
++            && gMenuCallback != StartMenuQuitCallback
++#endif
+             && gMenuCallback != StartMenuExitCallback
+             && gMenuCallback != StartMenuSafariZoneRetireCallback
+             && gMenuCallback != StartMenuBattlePyramidRetireCallback)
+@@ -636,6 +692,102 @@
+     return FALSE;
+ }
+
++#ifdef PLATFORM_NATIVE
++static bool8 QuitInput(void)
++{
++    switch (Menu_ProcessInputNoWrapClearOnChoose())
++    {
++    case 0:
++        PlatformControlEvent("quit yes");
++        PlatformRequestQuit();
++        return TRUE;
++    case 1:
++    case MENU_B_PRESSED:
++        PlatformControlEvent("quit canceled");
++        ClearDialogWindowAndFrameToTransparent(0, FALSE);
++        InitStartMenu();
++        gMenuCallback = HandleStartMenuInput;
++        break;
++    }
++    return FALSE;
++}
++
++static bool8 QuitWaitForText(void)
++{
++    if (!RunTextPrintersAndIsPrinter0Active())
++    {
++        DisplayYesNoMenuWithDefault(1);
++        PlatformControlEvent("quit confirmation");
++        gMenuCallback = QuitInput;
++    }
++    return FALSE;
++}
++
++static bool8 StartMenuQuitCallback(void)
++{
++    RemoveExtraStartMenuWindows();
++    ClearStdWindowAndFrame(GetStartMenuWindowId(), FALSE);
++    RemoveStartMenuWindow();
++    StringExpandPlaceholders(gStringVar4, PortLanguageIsPtBr() ? sQuitPromptPt : sQuitPrompt);
++    LoadMessageBoxAndFrameGfx(0, TRUE);
++    AddTextPrinterForMessage_2(TRUE);
++    gMenuCallback = QuitWaitForText;
++    return FALSE;
++}
++
++static void ReturnFromShortcut(void)
++{
++    gFieldCallback = FieldCB_ReturnToFieldNoScriptCheckMusic;
++    CB2_ReturnToField();
++}
++
++static void OpenFieldBag(void)
++{
++    GoToBagMenu(ITEMMENULOCATION_FIELD, POCKETS_COUNT, ReturnFromShortcut);
++}
++
++static void OpenFieldMap(void)
++{
++    FieldInitRegionMap(ReturnFromShortcut);
++}
++
++static void Task_OpenShortcut(u8 taskId)
++{
++    if (!gPaletteFade.active)
++    {
++        PlayRainStoppingSoundEffect();
++        CleanupOverworldWindowsAndTilemaps();
++        SetMainCallback2(gTasks[taskId].data[0] == PORT_SHORTCUT_MAP ? OpenFieldMap : OpenFieldBag);
++        DestroyTask(taskId);
++    }
++}
++
++bool8 TryFieldShortcut(void)
++{
++    int action = PlatformShortcut();
++    u8 taskId;
++
++    if (action == PORT_SHORTCUT_NONE || gPaletteFade.active || ScriptContext_IsEnabled()
++        || IsOverworldLinkActive() || InUnionRoom() || InBattlePike() || InMultiPartnerRoom()
++        || CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || GetSafariZoneFlag())
++        return FALSE;
++    if (action == PORT_SHORTCUT_MAP && !FlagGet(FLAG_SYS_POKENAV_GET))
++    {
++        PlatformControlEvent("X map unavailable");
++        return FALSE;
++    }
++    PlatformControlEvent(action == PORT_SHORTCUT_MAP ? "X open map" : "Y open bag");
++    FreezeObjectEvents();
++    PlayerFreeze();
++    StopPlayerAvatar();
++    PlaySE(SE_WIN_OPEN);
++    FadeScreen(FADE_TO_BLACK, 0);
++    taskId = CreateTask(Task_OpenShortcut, 0x50);
++    gTasks[taskId].data[0] = action;
++    return TRUE;
++}
++#endif
++
+ static bool8 StartMenuPokedexCallback(void)
+ {
+     if (!gPaletteFade.active)
+--- a/src/menu.c
++++ b/src/menu.c
+@@ -494,6 +494,15 @@
+     return sStartMenuWindowId;
+ }
+
++#ifdef PLATFORM_NATIVE
++u8 AddExpandedStartMenuWindow(u8 numActions)
++{
++    // Nine choices fill the screen, without the usual top and bottom padding.
++    sStartMenuWindowId = AddWindowParameterized(0, 19, 1, 10, numActions == 9 ? 18 : numActions * 2 + 2, 15, 0x139);
++    return sStartMenuWindowId;
++}
++#endif
++
+ u8 GetStartMenuWindowId(void)
+ {
+     return sStartMenuWindowId;
+--- a/src/field_control_avatar.c
++++ b/src/field_control_avatar.c
+@@ -74,6 +74,9 @@
+     input->pressedAButton = FALSE;
+     input->checkStandardWildEncounter = FALSE;
+     input->pressedStartButton = FALSE;
++#ifdef PLATFORM_NATIVE
++    input->allowShortcut = FALSE;
++#endif
+     input->pressedSelectButton = FALSE;
+     input->heldDirection = FALSE;
+     input->heldDirection2 = FALSE;
+@@ -96,6 +99,9 @@
+     {
+         if (GetPlayerSpeed() != PLAYER_SPEED_FASTEST)
+         {
++#ifdef PLATFORM_NATIVE
++            input->allowShortcut = TRUE;
++#endif
+             if (newKeys & START_BUTTON)
+                 input->pressedStartButton = TRUE;
+             if (newKeys & SELECT_BUTTON)
+@@ -185,6 +191,11 @@
+         ShowStartMenu();
+         return TRUE;
+     }
++#ifdef PLATFORM_NATIVE
++    // Only when START would be allowed, after warps, encounters and scripts.
++    if (input->allowShortcut && TryFieldShortcut())
++        return TRUE;
++#endif
+     if (input->pressedSelectButton && UseRegisteredKeyItemOnField() == TRUE)
+         return TRUE;
+
+--- a/include/start_menu.h
++++ b/include/start_menu.h
+@@ -6,6 +6,9 @@
+ void ShowReturnToFieldStartMenu(void);
+ void Task_ShowStartMenu(u8 taskId);
+ void ShowStartMenu(void);
++#ifdef PLATFORM_NATIVE
++bool8 TryFieldShortcut(void);
++#endif
+ void ShowBattlePyramidStartMenu(void);
+ void SaveGame(void);
+ void CB2_SetUpSaveAfterLinkBattle(void);
+--- a/include/menu.h
++++ b/include/menu.h
+@@ -97,6 +97,9 @@
+ u8 Menu_MoveCursorNoWrapAround(s8 cursorDelta);
+ void DrawStdWindowFrame(u8 windowId, bool8 copyToVram);
+ u8 AddStartMenuWindow(u8 numActions);
++#ifdef PLATFORM_NATIVE
++u8 AddExpandedStartMenuWindow(u8 numActions);
++#endif
+ u8 InitMenuNormal(u8 windowId, u8 fontId, u8 left, u8 top, u8 cursorHeight, u8 numChoices, u8 initialCursorPos);
+ void LoadMessageBoxAndFrameGfx(u8 windowId, bool8 copyToVram);
+ void AddTextPrinterForMessage_2(bool8 allowSkippingDelayWithButtonPress);
+--- a/include/field_control_avatar.h
++++ b/include/field_control_avatar.h
+@@ -15,7 +15,11 @@
+     bool8 input_field_1_1:1;
+     bool8 input_field_1_2:1;
+     bool8 input_field_1_3:1;
++#ifdef PLATFORM_NATIVE
++    bool8 allowShortcut:1;
++#else
+     bool8 input_field_1_4:1;
++#endif
+     bool8 input_field_1_5:1;
+     bool8 input_field_1_6:1;
+     bool8 input_field_1_7:1;
