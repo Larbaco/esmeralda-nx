@@ -5,9 +5,10 @@ L or R, then select LANGUAGE and press LEFT or RIGHT. The page redraws
 immediately. In Portuguese the row is IDIOMA. Both choices always read
 ENGLISH and PORTUGUÊS. The default is English.
 
-Waves 1–3 cover 43,332 source words (25.4%). Of 7,051 covered strings,
-5,750 have a catalog entry and the others intentionally keep their original
-text. Wave 4 and native-speaker review remain open.
+Waves 1–3 and the first part of wave 4 cover 47,956 of 170,504 source
+words (28.1%). Of 7,384 covered strings, 6,083 have a catalog entry.
+The other 1,301 intentionally keep their original text. Coverage includes
+kept names and labels, unlike the inventory of translatable text below.
 
 ```bash
 cmake -S . -B build/dev -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -90,7 +91,7 @@ The existing 0110 fonts work for either selection.
   types took at most 20 bytes in Portuguese and 18 in English. Each
   `BattleMsgData` packet stays 64 bytes. A new source file needs a matching include
   as in 0153. The generator diagnoses a missing include.
-- **Scripts** — 865 records. A generated list of `.global` declarations
+- **Scripts** — 1,198 records. A generated list of `.global` declarations
   exposes the labels to the table in `strings.c`. No script operand changes.
   `message` and `ShowFieldMessage` already feed the resolved pointer to
   `StringExpandPlaceholders`.
@@ -217,7 +218,7 @@ foreign POKéMON's name is the widest prefix plus ten letters.
 **The profiles are checked against pret.** `fit.py --english --slice` runs the
 English text of the slice through the same profiles: 394 of 394 pass. A
 profile that failed pret's own text would be wrong. The translation passes the
-same profiles (5,750 catalog records, 0 reported problems, including the unprofiled records described below).
+same profiles (6,083 catalog records, 0 reported problems, including the unprofiled records described below).
 
 ## 6. Waves
 
@@ -230,7 +231,7 @@ catalog has (a string kept as pret has it, like a species name, counts as done i
 | 1. Intro, menus, battle UI (`strings.c`, `battle_message.c`, the intro, save, nurse, mart, PC, SURF) | 2,246 | 7,391 | 303 str, 1,081 words (15%) / **100%** | 2,184 / 7,285 |
 | 2. Littleroot to Rustboro scripts, common scripts, place names, trainers of Routes 102-104 and 116, the PROFILE MAN | 984 | 14,979 | 241 str, 3,234 words (22%) / **100%** | 984 / 14,979 |
 | 3. Items, moves, abilities, natures, Pokédex, trainer classes, berries, ribbons | 3,821 | 20,962 | 1,253 str, 1,307 words (6%) / **100%** | 2,581 / 19,672 |
-| 4. Everything else: later maps, trainer speech, TV, Match Call, apprentices, contests, Frontier, Easy Chat, credits | 10,019 | 127,172 | 0 / 0 | 0 |
+| 4. Everything else: later maps, trainer speech, TV, Match Call, apprentices, contests, Frontier, Easy Chat, credits | 10,019 | 127,172 | 0 / **3.6%** | 333 / 4,624 |
 
 The 12 strings of the PROFILE MAN moved from wave 4 to wave 2 (`waves.txt`): `tests/route/menus.replay`
 prints them, so a first-hour player reads them. The record of how wave 3 was written: moves, abilities and
@@ -243,7 +244,7 @@ a `>` text, fits, and `trace-report.py` finds none of its strings untranslated i
 that reaches them: `tests/translation/run.sh` runs that on `first-gym.replay` and `menus.replay` (0 strings
 untranslated in the 233 and 320 they print).
 
-**Windows.** 1,306 of the 5,750 catalog strings have no fit profile: the labels and messages of screens that
+**Windows.** 1,306 of the 6,083 catalog strings have no fit profile: the labels and messages of screens that
 size themselves (menus, the Battle Frontier, Pokénav, Wonder Cards, the union room), which `fit.py --lint-width`
 checks only against the English width. Each has to be sized from pret's window templates, with the
 checker's `--english` run as proof the profile is the game's (`translations/fit-profiles.txt`
@@ -299,14 +300,24 @@ Choices that cost something and are worth a look:
 | the rival's parents | `gText_Son` is `nosso filho`, `gText_Daughter` `nossa filha`: the possessive is in the noun |
 | the player's gender | nothing that addresses the player takes a gendered ending |
 
-## 9. What remains
+## 9. Wave 4 progress (2026-12-15)
 
-Wave 4, 127,172 words in 10,019 strings: trainer speech (31,600 words), the rest of the maps, TV, Match Call,
-apprentices, contests, the Frontier, Easy Chat's 998 words, the credits. This run wrote 39,300 words
-in one session of one lead and eight workers in parallel (the English count of the strings: the lead 3,400, two
-Sonnet workers 3,200, six Opus workers 30,100, plus the first run's 4,000 and the existing text); wave 4 is
-three times that, so about three runs of the same shape. A native speaker's review comes first: it changes the style
-guide the later work follows.
+| Catalog area | Strings | Source words |
+|---|---:|---:|
+| Dewford, Brawly, Granite Cave and Routes 105–106 | 143 | 2,389 |
+| Routes 107–109, the beach and Seashore House | 134 | 1,549 |
+| Abandoned Ship | 56 | 686 |
+| **Wave 4 so far** | **333** | **4,624** |
+
+These counts include rematches and the trainers in `data/text/trainers.inc`.
+Dewford's expressions use two Easy Chat words. The field profiles reserve
+150 dots for each such phrase. The existing replays stop at the first Gym,
+so they cannot verify dialogue on the island or at sea.
+
+Wave 4 has 122,548 words in 9,686 strings left. Next comes Slateport City,
+then the inland routes, later towns and the League. Other open areas include
+TV, Match Call, apprentices, contests, the Frontier, Easy Chat and credits.
+Native-speaker review is still pending.
 
 Work that is not text:
 - the art with English words (section 10): type chips, `Lv`/`HP`/`EXP`, the summary's pane headers, the
