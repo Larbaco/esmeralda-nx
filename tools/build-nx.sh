@@ -9,6 +9,7 @@
 #
 # Both languages are in one NRO (language=en or pt-BR in settings.txt).
 # usage: tools/build-nx.sh [ninja args...]
+#   NX_APP_VERSION=0.1.0-preview.1 sets the version hbmenu shows (default 0.1.0).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 B=build/nx-game
@@ -21,7 +22,7 @@ make -C "$ROOT/$B/pret" -f "$ROOT/tools/pret_assets.mk" -j"$(nproc)" native-asse
 "$ROOT/tools/dk.sh" cmake -S . -B "$B/cmake" -G Ninja \
   -DCMAKE_TOOLCHAIN_FILE=/opt/devkitpro/cmake/Switch.cmake \
   -DCMAKE_BUILD_TYPE=Release -DPRET_DIR="/src/$B/pret" -DPRET_APPLY_PATCHES=OFF \
-  -DNX_GIT_REV="$REV" >/dev/null
+  -DNX_GIT_REV="$REV" -DNX_APP_VERSION="${NX_APP_VERSION:-0.1.0}" >/dev/null
 "$ROOT/tools/dk.sh" cmake --build "$B/cmake" -- "$@"
 cp "$ROOT/$B/cmake/esmeraldanx.nro" "$ROOT/$B/esmeraldanx.nro"
 ls -l "$ROOT/$B/esmeraldanx.nro"

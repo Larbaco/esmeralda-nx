@@ -277,6 +277,9 @@ if(NINTENDO_SWITCH)
   # libnx's specs link a PIE NRO (D1: no fixed addresses).
   set(NX_GIT_REV "unknown" CACHE STRING "Source revision shown in boot.log")
   target_compile_definitions(esmeralda PRIVATE "NX_GIT_REV=\"${NX_GIT_REV}\"")
+  # hbmenu's version (NACP display version, 15 characters at most); a release
+  # sets it from its tag (tools/dist/release.sh).
+  set(NX_APP_VERSION "0.1.0" CACHE STRING "Version shown in hbmenu")
   target_link_libraries(esmeralda PRIVATE nx_host)
   # nx_game.c times m4a's SoundMain for frames.csv.
   target_link_options(esmeralda PRIVATE -Wl,--wrap=SoundMain)
@@ -287,7 +290,7 @@ if(NINTENDO_SWITCH)
     OUTPUT "${CMAKE_BINARY_DIR}/esmeraldanx.nacp"
     NAME "Pokémon Emerald NX"
     AUTHOR "esmeralda-nx"
-    VERSION "0.1.0")
+    VERSION "${NX_APP_VERSION}")
   nx_create_nro(esmeralda
     OUTPUT "${CMAKE_BINARY_DIR}/esmeraldanx.nro"
     ICON "${CMAKE_SOURCE_DIR}/platform/switch/icon.jpg"

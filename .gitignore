@@ -7,3 +7,9 @@ build/
 __pycache__/
 *.sav
 work/
+# Never commit a save's clock, other save formats, agent session files or a
+# packed release (docs/evidence/d5/audit.md).
+*.rtc
+*.srm
+.claude/
+/dist/
