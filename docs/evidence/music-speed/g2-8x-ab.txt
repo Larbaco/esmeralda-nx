@@ -1,0 +1,8 @@
+# tools/nx-g2-ab.sh --rounds 2 --args '<ZR seven times from frame 1300>' before=<NRO 8c64457, sound off above 2x> music=<this branch's NRO>
+# 8x; the verdict column is the 1x verdict and does not apply; the music run's trace differs because the game waits for its sounds in real time
+before-handheld-1      trace: same | 473.564 fps | p99 5.343 | work mean 1.030 p50 0.714 | game 0.126 lines 0.054 ppu 0.369 vblank 0.108 m4a 0.054 mix 0.301 draw 0.020 workers 3.078 render 0.803 | cpu/frame 4.912 | host 33% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | FAIL
+music-handheld-1       trace: DIFFERS | 473.470 fps | p99 4.148 | work mean 0.538 p50 0.211 | game 0.143 lines 0.045 ppu 0.215 vblank 0.047 m4a 0.007 mix 0.029 draw 0.010 workers 2.196 render 0.493 | cpu/frame 3.228 | host 31% busy, 0.0 s at >=95%, mem pressure 0.2%, 0 pauses | FAIL
+before-handheld-2      trace: same | 469.556 fps | p99 6.995 | work mean 1.172 p50 0.852 | game 0.129 lines 0.058 ppu 0.484 vblank 0.106 m4a 0.052 mix 0.311 draw 0.033 workers 3.116 render 0.876 | cpu/frame 5.164 | host 39% busy, 0.0 s at >=95%, mem pressure 1.6%, 0 pauses | FAIL
+music-handheld-2       trace: DIFFERS | 282.735 fps | p99 33.260 | work mean 3.110 p50 1.429 | game 0.224 lines 0.077 ppu 1.702 vblank 0.087 m4a 0.014 mix 0.048 draw 0.869 workers 2.957 render 2.506 | cpu/frame 8.573 | host 62% busy, 1.5 s at >=95%, mem pressure 6.6%, 9 pauses | FAIL
+before handheld: 2 clean of 2 runs, median work mean 1.101 ms, p50 0.783 ms, 471.6 fps, cpu/frame 5.038 ms
+music handheld: 1 clean of 2 runs, median work mean 0.538 ms, p50 0.211 ms, 473.5 fps, cpu/frame 3.228 ms

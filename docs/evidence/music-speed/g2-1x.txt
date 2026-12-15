@@ -1,0 +1,18 @@
+label: music-speed-1x-r4  mode: handheld  flags: none
+nro: build/nx-game/esmeraldanx.nro (ee1c04fea7d7)
+guest run: 20261215-135659 (before: 20261215-135256)
+host cpu: mean 37% busy, 0.0 s at >=95%, cpu pressure avg10 max 6.1% (16 cpus), memory pressure full avg10 max 0.5%
+pace resyncs (whole run): 18
+trace: same as tests/g2/host-trace.txt
+g2-1x-r4/segment.csv: rows 0..7499 (warmup 0 skipped)
+GBA frame 16.7427 ms = 59.7275 fps
+1x: 7500 frames over 125.64 s, 59.694 fps
+  dt ms   p50 16.743  p95 16.743  p99 17.169  max 84.898
+  work ms p50 0.496  p95 0.927  p99 5.646  max 84.009  mean 0.738
+  draw ms p50 0.004  p95 0.010  p99 0.020  max 79.877  (7500 drawn)
+  stages ms mean/p50: game 0.133/0.037  lines 0.045/0.036  ppu 0.056/0.036  vblank 0.106/0.086  m4a 0.053/0.047  mix 0.245/0.206  draw 0.069/0.004  workers 3.312/3.088  render 2.056/1.813  other 0.082/0.075
+  frames over 16.74 ms: 7329  over 17.5 ms: 64  over 33 ms: 3
+  late ms p50 0.000  p95 0.001  p99 0.725  max 32.242
+  over 17.5 ms: 12 with work over a frame, 52 with work under
+audio: 3 underrun(s), 3366 frame(s) dropped, consumed 47946 frames/s, queue now 2069
+PASS
