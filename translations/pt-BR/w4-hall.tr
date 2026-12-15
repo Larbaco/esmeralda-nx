@@ -1,0 +1,674 @@
+@ LilycoveCity_ContestLobby_Text_ReceptionDontHavePokeblockCase
+< Hello!\p
+< This is the reception counter for\n
+< POKéMON CONTESTS.\p
+< Oh? It appears that you don't have\n
+< a {POKEBLOCK} CASE yet.\p
+< In that case, we need to provide you\n
+< with this!
+> Olá!\p
+> Esta é a recepção dos CONCURSOS\n
+> POKéMON.\p
+> Ah! Parece que você ainda não tem um\n
+> PORTA-{POKEBLOCK}.\p
+> Nesse caso, precisamos lhe dar isto!
+
+@ LilycoveCity_ContestLobby_Text_NowThatWeveClearedThatUp
+< Okay, now that we've cleared that\n
+< up…\p
+< Hello!\p
+< This is the reception counter for\n
+< POKéMON CONTESTS.
+> Muito bem, agora que resolvemos isso…\p
+> Olá!\p
+> Esta é a recepção dos CONCURSOS\n
+> POKéMON.
+
+@ LilycoveCity_ContestLobby_Text_ContestReception
+< Hello!\p
+< This is the reception counter for\n
+< POKéMON CONTESTS.
+> Olá!\p
+> Esta é a recepção dos CONCURSOS\n
+> POKéMON.
+
+@ LilycoveCity_ContestLobby_Text_CounterOnlyFor4PlayerContests
+< Hello!\p
+< This reception counter is only\n
+< for 4-player POKéMON CONTESTS.
+> Olá!\p
+> Aqui só fazemos inscrições para\n
+> CONCURSOS POKéMON de 4 jogadores.
+
+@ LilycoveCity_ContestLobby_Text_EnterContest1
+< Would you like to enter your POKéMON\n
+< in our CONTESTS?
+> Quer inscrever seu POKéMON nos nossos\n
+> CONCURSOS?
+
+@ LilycoveCity_ContestLobby_Text_WhichTopic1
+< Which topic would you like?
+> Sobre o que quer saber?
+
+@ LilycoveCity_ContestLobby_Text_ExplainContests
+< A POKéMON CONTEST involves four\n
+< TRAINERS entering one POKéMON each\l
+< in competitive judging.\p
+< A CONTEST has two stages of judging,\n
+< primary and secondary.\p
+< Primary judging is a popularity poll\n
+< involving the audience.\p
+< Secondary judging features appeals\n
+< by the POKéMON using their moves.\p
+< Plan appeals carefully to earn the\n
+< most attention of the JUDGE and\l
+< excite the audience.\l
+< Do your best to stand out.\p
+< The primary and secondary scores are\n
+< added at the end.\p
+< The POKéMON garnering the highest\n
+< score is declared the winner.
+> Em um CONCURSO POKéMON, quatro\n
+> TREINADORES inscrevem um POKéMON cada\l
+> para disputar o primeiro lugar.\p
+> Em cada CONCURSO, os POKéMON passam\n
+> por duas avaliações.\p
+> A primeira é uma votação em que a\n
+> plateia escolhe seus favoritos.\p
+> Na segunda, os POKéMON usam seus\n
+> golpes para fazer APELOS.\p
+> Planeje bem os APELOS para atrair a\n
+> atenção do JURADO e empolgar a plateia.\l
+> Faça de tudo para se destacar.\p
+> No fim, somamos as notas das duas\n
+> avaliações.\p
+> Vence o POKéMON que conseguir a maior\n
+> pontuação.
+
+@ LilycoveCity_ContestLobby_Text_ExplainContestTypes
+< There are five kinds of CONTESTS.\p
+< COOL, BEAUTY, CUTE, SMART, and\n
+< TOUGH are the five categories.\p
+< Choose the CONTEST that is right for\n
+< the POKéMON you plan to enter.
+> Há cinco tipos de CONCURSO.\p
+> As categorias são ESTILO, BELEZA,\n
+> FOFURA, ESPERTEZA e DUREZA.\p
+> Escolha o CONCURSO mais indicado para o\n
+> POKéMON que pretende inscrever.
+
+@ LilycoveCity_ContestLobby_Text_ExplainContestRanks
+< There are four ranks of POKéMON\n
+< CONTESTS.\p
+< NORMAL, SUPER, HYPER, and MASTER\n
+< are the four ranks.\p
+< In the NORMAL Rank, any POKéMON may\n
+< enter.\p
+< Any POKéMON that won a NORMAL Rank\n
+< CONTEST may move up to the SUPER Rank\l
+< in the same category.\p
+< In the same way, a SUPER Rank winner\n
+< can move up to the HYPER Rank, and\l
+< a HYPER Rank winner can advance to\l
+< the MASTER Rank in the same category.\p
+< A POKéMON that won in the MASTER Rank\n
+< may compete in the MASTER Rank as\l
+< often as its TRAINER wants.
+> Há quatro níveis de CONCURSO POKéMON.\p
+> São eles NORMAL, SUPER, HIPER e MESTRE.\p
+> Qualquer POKéMON pode participar do\n
+> NÍVEL NORMAL.\p
+> Se vencer um CONCURSO de NÍVEL NORMAL,\n
+> o POKéMON pode passar para o NÍVEL\l
+> SUPER na mesma categoria.\p
+> Da mesma forma, quem vence no NÍVEL\n
+> SUPER pode passar para o HIPER, e quem\l
+> vence no HIPER pode passar para o\l
+> MESTRE na mesma categoria.\p
+> Se vencer no NÍVEL MESTRE, o POKéMON\n
+> pode competir nesse nível quantas\l
+> vezes seu TREINADOR quiser.
+
+@ LilycoveCity_ContestLobby_Text_EnterWhichRank
+< Which Rank would you like to enter?
+> Em qual nível quer competir?
+
+@ LilycoveCity_ContestLobby_Text_EnterWhichContest1
+< Which CONTEST would you like to enter?
+> De qual CONCURSO quer participar?
+
+@ LilycoveCity_ContestLobby_Text_EnterWhichPokemon1
+< Which POKéMON would you like to enter?
+> Qual POKéMON quer inscrever?
+
+@ LilycoveCity_ContestLobby_Text_MonNotQualifiedForRank
+< I'm terribly sorry, but your POKéMON\n
+< is not qualified to compete at this\l
+< Rank yet…
+> Sinto muito, mas seu POKéMON ainda não\n
+> pode competir neste nível…
+
+@ LilycoveCity_ContestLobby_Text_EggCannotTakePart
+< I'm sorry, but an EGG cannot take part\n
+< in a POKéMON CONTEST.
+> Sinto muito, mas um OVO não pode\n
+> participar de um CONCURSO POKéMON.
+
+@ LilycoveCity_ContestLobby_Text_MonInNoConditionForContest
+< Your POKéMON appears to be in no\n
+< condition to take part in a CONTEST…
+> Seu POKéMON parece estar sem\n
+> condições de participar de um\l
+> CONCURSO…
+
+@ LilycoveCity_ContestLobby_Text_AlreadyWonEnterAnyway
+< Oh, but that RIBBON…\p
+< Your POKéMON has won this CONTEST\n
+< before, hasn't it?\p
+< Would you like to enter it in this\n
+< CONTEST anyway?
+> Ah, mas essa FITA…\p
+> Seu POKéMON já venceu este CONCURSO,\n
+> não é?\p
+> Quer inscrevê-lo neste CONCURSO mesmo\n
+> assim?
+
+@ LilycoveCity_ContestLobby_Text_ConfirmContestMon
+< Is that your CONTEST POKéMON?
+> É esse o POKéMON que vai competir?
+
+@ LilycoveCity_ContestLobby_Text_YourMonIsEntryNum4
+< Okay, your POKéMON will be entered\n
+< in this CONTEST.\p
+< Your POKéMON is Entry No. 4.\n
+< The CONTEST will begin shortly.
+> Certo, vamos inscrever seu POKéMON\n
+> neste CONCURSO.\p
+> Seu POKéMON é o participante nº 4. O\n
+> CONCURSO já vai começar.
+
+@ LilycoveCity_ContestLobby_Text_ComeThroughHere
+< Please come in through here.\n
+< Good luck!
+> Pode entrar por aqui. Boa sorte!
+
+@ LilycoveCity_ContestLobby_Text_PokemonWonWeHavePrize
+< Congratulations! Your POKéMON is the\n
+< CONTEST winner!\p
+< We have your prize right here.\n
+< Please, right this way!
+> Parabéns! Seu POKéMON venceu o\n
+> CONCURSO!\p
+> Venha por aqui para retirar seu prêmio!
+
+@ LilycoveCity_ContestLobby_Text_ComeBackForPrizeLater
+< Please come back for your prize\n
+< later on.
+> Volte mais tarde para pegar seu prêmio.
+
+@ ContestHall_Text_GettingStartedParticipantsAsFollows
+< MC: Hello! We're just getting started\n
+< with a {STR_VAR_3} Rank POKéMON\l
+< {STR_VAR_2}!\p
+< The participating TRAINERS and their\n
+< POKéMON are as follows:
+> APRESENTADOR: Olá! Vai começar o\n
+> {STR_VAR_2} POKéMON de\l
+> NÍVEL {STR_VAR_3}!\p
+> Vamos conhecer os TREINADORES e seus\n
+> POKéMON!
+
+@ ContestHall_Text_GettingStartedParticipantsAsFollowsLink
+< MC: Hello! We're just getting started\n
+< with a 4-player linked POKéMON\l
+< {STR_VAR_2}!\p
+< The participating TRAINERS and their\n
+< POKéMON are as follows:
+> APRESENTADOR: Olá! Vai começar o\n
+> {STR_VAR_2} POKéMON com 4\l
+> jogadores conectados!\p
+> Vamos conhecer os TREINADORES e seus\n
+> POKéMON!
+
+@ ContestHall_Text_EntryXTrainersMon
+< MC: Entry No. {STR_VAR_2}!\n
+< {STR_VAR_1}'s {STR_VAR_3}!
+> APRESENTADOR: Com o nº {STR_VAR_2}, {STR_VAR_3}\n
+> de {STR_VAR_1}!
+
+@ ContestHall_Text_SeenContestantsAudienceWillVote
+< MC: We've just seen the four POKéMON\n
+< contestants.\p
+< Now it's time for primary judging!\p
+< The audience will vote on their\n
+< favorite POKéMON contestants.\p
+< Without any further ado, let the\n
+< voting begin!
+> APRESENTADOR: Acabamos de conhecer os\n
+> quatro POKéMON participantes.\p
+> Chegou a hora da primeira avaliação!\p
+> A plateia vai votar nos seus POKéMON\n
+> favoritos.\p
+> Sem mais demora, que comece a votação!
+
+@ ContestHall_Text_VotingUnderWay
+< Voting under way…
+> Votação em andamento…
+
+@ ContestHall_Text_VotingCompleteLetsAppeal
+< Voting is now complete!\p
+< While the votes are being tallied,\n
+< let's move on to secondary judging!\p
+< The second stage of judging is the\n
+< much anticipated appeal time!\p
+< May the contestants amaze us with\n
+< superb appeals of dazzling moves!\p
+< Let's see a little enthusiasm!\n
+< Let's appeal!
+> Votação encerrada!\p
+> Enquanto contamos os votos, vamos à\n
+> segunda avaliação!\p
+> Chegou a hora mais esperada do\n
+> CONCURSO, a hora dos APELOS!\p
+> Que os participantes nos surpreendam\n
+> com APELOS incríveis e golpes de tirar o\l
+> fôlego!\p
+> Quero ver animação! Vamos aos APELOS!
+
+@ ContestHall_Text_ThatsItForJudging
+< MC: That's it for judging!
+> APRESENTADOR: Fim da avaliação!
+
+@ ContestHall_Text_ThankYouForAppeals
+< Thank you all for a most wonderful\n
+< display of quality appeals!\p
+< This concludes all judging!\n
+< Thank you for your fine efforts!
+> Agradeço a todos pelo belo espetáculo\n
+> de APELOS!\p
+> Encerramos aqui as avaliações!\n
+> Parabéns pelo empenho!
+
+@ ContestHall_Text_JudgeLooksReady
+< Now, all that remains is the pulse-\n
+< pounding proclamation of the winner.\p
+< The JUDGE looks ready to make\n
+< the announcement!
+> Agora só falta o momento de fazer o\n
+> coração disparar. Quem será que\l
+> venceu?\p
+> Parece que o JURADO já tem a resposta!
+
+@ ContestHall_Text_WeWillNowDeclareWinner
+< JUDGE: We will now declare the winner!
+> JURADO: Vamos anunciar o resultado!
+
+@ ContestHall_Text_CongratsTrainerXandMon
+< MC: Entry No. {STR_VAR_2}!\p
+< {STR_VAR_3} and {STR_VAR_1},\n
+< congratulations!
+> APRESENTADOR: Participante nº {STR_VAR_2}!\p
+> Parabéns, {STR_VAR_3} e {STR_VAR_1}!
+
+@ ContestHall_Text_CongratsPleaseCompeteAgain
+< MC: Congratulations!\n
+< Please do compete again!
+> APRESENTADOR: Parabéns! Voltem sempre\n
+> para competir!
+
+@ ContestHall_Text_AcceptYourPrize
+< MC: Here you are!\n
+< Please accept your prize!
+> APRESENTADOR: Aqui está! Recebam seu\n
+> prêmio!
+
+@ ContestHall_Text_ConferRibbonAsPrize
+< We confer on you this RIBBON\n
+< as your prize!
+> Como prêmio, entregamos a vocês esta\n
+> FITA!
+
+@ ContestHall_Text_ReceivedRibbon
+< {PLAYER} received a RIBBON.
+> {PLAYER} recebeu uma FITA.
+
+@ ContestHall_Text_PutRibbonOnMon
+< {PLAYER} put the RIBBON on\n
+< {STR_VAR_1}.
+> {PLAYER} colocou a FITA em {STR_VAR_1}.
+
+@ ContestHall_Text_PickUpPrizeAtCounterLater
+< Please pick up your prize at\n
+< the reception counter later.\l
+< Please do compete again!
+> Retire seu prêmio na recepção mais\n
+> tarde. Volte sempre para competir!
+
+@ ContestHall_Text_OnlyRegister4Players
+< I only register four players for\n
+< POKéMON CONTESTS.\p
+< If three other players link up, all\n
+< four may enter the same CONTEST.\p
+< Would you like to take part?
+> Aqui só faço inscrições para CONCURSOS\n
+> POKéMON de quatro jogadores.\p
+> Se você se conectar a outros três\n
+> jogadores, os quatro podem participar\l
+> do mesmo CONCURSO.\p
+> Quer participar?
+
+@ LilycoveCity_ContestLobby_Text_ProgressWillBeSaved
+< Before entering a CONTEST, your\n
+< progress will be saved.
+> Seu progresso será salvo antes de\n
+> entrar no CONCURSO.
+
+@ LilycoveCity_ContestLobby_Text_ParticipateAnotherTime
+< We hope you will participate another\n
+< time.
+> Esperamos ver você em outra ocasião.
+
+@ LilycoveCity_ContestLobby_Text_EnterContest2
+< Would you like to enter a CONTEST?
+> Quer participar de um CONCURSO?
+
+@ LilycoveCity_ContestLobby_Text_Explain4PlayerContest
+< When four players are ready, connect\n
+< over a Game Link cable, and register\l
+< with me, please.\p
+< Please choose the same CONTEST\n
+< as your fellow contestants.\p
+< The CONTEST begins as soon as all\n
+< players register their entry.\p
+< After that, the usual CONTEST rules\n
+< apply.
+> Quando os quatro jogadores estiverem a\n
+> postos, conectem-se com um cabo Game\l
+> Link e façam a inscrição comigo.\p
+> Escolha o mesmo CONCURSO que os demais\n
+> participantes.\p
+> O CONCURSO começa assim que todos os\n
+> jogadores se inscreverem.\p
+> A partir daí, valem as regras normais\n
+> dos CONCURSOS.
+
+@ LilycoveCity_ContestLobby_Text_EnterWhichContest2
+< Which CONTEST would you like to enter?
+> De qual CONCURSO quer participar?
+
+@ LilycoveCity_ContestLobby_Text_EnterWhichPokemon2
+< Which POKéMON would you like to enter?
+> Qual POKéMON quer inscrever?
+
+@ LilycoveCity_ContestLobby_Text_Transmitting
+< Transmitting…
+> Transmitindo…
+
+@ LilycoveCity_ContestLobby_Text_TransmissionError
+< Transmission error…
+> Erro de transmissão…
+
+@ LilycoveCity_ContestLobby_Text_PlayersChoseDifferentContest
+< You may have chosen a different\n
+< CONTEST than another player.
+> Talvez você tenha escolhido um\n
+> CONCURSO diferente do de outro\l
+> jogador.
+
+@ LilycoveCity_ContestLobby_Text_PlayersMadeDifferentChoice
+< You may have made a different\n
+< choice than another player.
+> Talvez você tenha feito uma escolha\n
+> diferente da de outro jogador.
+
+@ LilycoveCity_ContestLobby_Text_PleaseWaitBButtonCancel
+< Please wait.\n
+< … … B Button: Cancel
+> Aguarde.\n
+> … … Botão B: Cancelar
+
+@ LilycoveCity_ContestLobby_Text_ParticipateAnotherTime2
+< We hope you will participate another\n
+< time.
+> Esperamos ver você em outra ocasião.
+
+@ LilycoveCity_ContestLobby_Text_TransmissionErrorTryAgain
+< Transmission error.\n
+< Please try again.
+> Erro de transmissão. Tente de novo.
+
+@ LilycoveCity_ContestLobby_Text_YourMonIsEntryNumX
+< Your POKéMON will be entered in\n
+< the CONTEST.\p
+< Your POKéMON is Entry No. {STR_VAR_2}.
+> Vamos inscrever seu POKéMON no\n
+> CONCURSO.\p
+> Seu POKéMON é o participante nº {STR_VAR_2}.
+
+@ LilycoveCity_ContestLobby_Text_ContestBeginShortly
+< The CONTEST will begin shortly.
+> O CONCURSO já vai começar.
+
+@ LilycoveCity_ContestLobby_Text_LinkContestReception
+< Welcome! This is the POKéMON CONTEST\n
+< link reception counter.\p
+< You may enter CONTESTS together with\n
+< one or more friends.
+> Olá! Esta é a recepção dos CONCURSOS\n
+> POKéMON via link.\p
+> Você pode participar de CONCURSOS com\n
+> um ou mais amigos.
+
+@ LilycoveCity_ContestLobby_Text_WhichTopic2
+< Which topic would you like?
+> Sobre o que quer saber?
+
+@ LilycoveCity_ContestLobby_Text_EnterContest3
+< Would you like to enter a CONTEST?
+> Quer participar de um CONCURSO?
+
+@ LilycoveCity_ContestLobby_Text_EnterWhichContest3
+< Which CONTEST would you like to enter?
+> De qual CONCURSO quer participar?
+
+@ LilycoveCity_ContestLobby_Text_MonInNoCondition2
+< Your POKéMON appears to be in no\n
+< condition to take part in a CONTEST…
+> Seu POKéMON parece estar sem\n
+> condições de participar de um\l
+> CONCURSO…
+
+@ LilycoveCity_ContestLobby_Text_EggCannotTakePart2
+< I'm sorry, but an EGG cannot take part\n
+< in a POKéMON CONTEST.
+> Sinto muito, mas um OVO não pode\n
+> participar de um CONCURSO POKéMON.
+
+@ LilycoveCity_ContestLobby_Text_EnterWhichPokemon3
+< Which POKéMON would you like to enter?
+> Qual POKéMON quer inscrever?
+
+@ LilycoveCity_ContestLobby_Text_PleaseDecideLinkLeader
+< Please decide which of you will\n
+< become the GROUP LEADER.\p
+< The other players must then choose\n
+< “JOIN GROUP.”
+> Decidam quem será o LÍDER DO GRUPO.\p
+> Os demais jogadores devem escolher\n
+> “ENTRAR NO GRUPO”.
+
+@ LilycoveCity_ContestLobby_Text_PlayerAt4PCounterUseGMode
+< At least one player has entered using\n
+< the 4-player reception counter.\p
+< There must be four players connected\n
+< using a GBA Game Link cable.\p
+< When the four players are ready,\n
+< select G-MODE (GLOBAL MODE),\l
+< then register to enter again, please.
+> Pelo menos um jogador se inscreveu na\n
+> recepção para 4 jogadores.\p
+> É preciso conectar quatro jogadores\n
+> por cabo Game Link do GBA.\p
+> Quando os quatro estiverem a postos,\n
+> escolham o MODO G (MODO GLOBAL) e façam\l
+> a inscrição de novo.
+
+@ LilycoveCity_ContestLobby_Text_ExplainLinkContest
+< This is a CONTEST for two to four\n
+< players linked using a Wireless\l
+< Adapter or a GBA Game Link cable.\p
+< Participants are first asked to choose\n
+< the mode they wish to enter.\p
+< There are two different modes.\p
+< E-MODE (EMERALD MODE) is for\n
+< two to four players, each with a\l
+< POKéMON Emerald Game Pak.\p
+< G-MODE (GLOBAL MODE) is only for\n
+< four players, each with a POKéMON\l
+< Emerald, Ruby, or Sapphire Game Pak.\p
+< The players should discuss which mode\n
+< they want, then choose the same mode.\p
+< Once all the players have chosen\n
+< the same CONTEST in the same mode,\l
+< the entry registration is complete.\p
+< After that, a CONTEST will start in\n
+< the usual manner.
+> Este CONCURSO reúne de dois a quatro\n
+> jogadores conectados por Adaptador\l
+> Sem Fio ou cabo Game Link do GBA.\p
+> Primeiro, os participantes escolhem o\n
+> modo em que vão competir.\p
+> Há dois modos.\p
+> O MODO E (MODO EMERALD) é para dois a\n
+> quatro jogadores, cada um com um\l
+> cartucho de POKéMON Emerald.\p
+> O MODO G (MODO GLOBAL) é exclusivo para\n
+> quatro jogadores, cada um com um\l
+> cartucho de POKéMON Emerald, Ruby ou\l
+> Sapphire.\p
+> Conversem sobre o modo que preferem e\n
+> escolham o mesmo modo.\p
+> Quando todos escolherem o mesmo\n
+> CONCURSO no mesmo modo, a inscrição\l
+> estará concluída.\p
+> Então o CONCURSO começará como de\n
+> costume.
+
+@ LilycoveCity_ContestLobby_Text_ExplainEMode
+< In E-MODE (EMERALD MODE),\n
+< a LINK CONTEST can be held with\l
+< two to four players. Each player must\l
+< have a POKéMON Emerald Game Pak.\p
+< The players must be linked with each\n
+< other using Wireless Adapters or\l
+< GBA Game Link cables.\p
+< If there are fewer than four players,\n
+< TRAINERS in the hall will join to fill\l
+< the 4-player CONTEST lineup.\p
+< Please be aware that E-MODE is not\n
+< available in POKéMON Ruby or Sapphire.
+> No MODO E (MODO EMERALD), de dois a\n
+> quatro jogadores podem disputar um\l
+> CONCURSO LINK. Cada um precisa de um\l
+> cartucho de POKéMON Emerald.\p
+> Conectem-se com Adaptadores Sem Fio\n
+> ou cabos Game Link do GBA.\p
+> Se houver menos de quatro jogadores,\n
+> TREINADORES do salão vão completar o\l
+> grupo de quatro do CONCURSO.\p
+> O MODO E não está disponível em\n
+> POKéMON Ruby ou Sapphire.
+
+@ LilycoveCity_ContestLobby_Text_ExplainGMode
+< G-MODE (GLOBAL MODE) is specifically\n
+< for four players who are linked using\l
+< GBA Game Link cables.\p
+< Each player must have a POKéMON\n
+< Emerald, Ruby, or Sapphire Game Pak.\p
+< The CONTEST starts after all players\n
+< choose G-MODE (POKéMON Emerald) or\l
+< enter through the 4-player reception\l
+< counter (POKéMON Ruby or Sapphire).
+> O MODO G (MODO GLOBAL) é exclusivo para\n
+> quatro jogadores conectados por cabos\l
+> Game Link do GBA.\p
+> Cada jogador precisa de um cartucho de\n
+> POKéMON Emerald, Ruby ou Sapphire.\p
+> O CONCURSO começa quando todos\n
+> escolherem o MODO G (POKéMON Emerald)\l
+> ou se inscreverem na recepção para 4\l
+> jogadores (POKéMON Ruby ou Sapphire).
+
+@ LilycoveCity_ContestLobby_Text_NoWirelessAdapterInGMode
+< I'm terribly sorry.\p
+< G-MODE does not function\n
+< with Wireless Adapters.\p
+< Please select E-MODE or try\n
+< again using a GBA Game Link cable.
+> Sinto muito.\p
+> O MODO G não funciona com Adaptadores\n
+> Sem Fio.\p
+> Escolha o MODO E ou tente de novo com\n
+> um cabo Game Link do GBA.
+
+@ LilycoveCity_ContestLobby_Text_WhichContestMode
+< Which CONTEST MODE would you like\n
+< to enter?
+> Qual MODO DE CONCURSO quer jogar?
+
+@ ContestHall_Text_GettingStartedWireless
+< MC: Hello! We're just getting started\n
+< with a 4-player linked POKéMON\l
+< {STR_VAR_2}!
+> APRESENTADOR: Olá! Vai começar o\n
+> {STR_VAR_2} POKéMON com 4\l
+> jogadores conectados!
+
+@ ContestHall_Text_ParticipantsAsFollows
+< The participating TRAINERS and their\n
+< POKéMON are as follows:
+> Vamos conhecer os TREINADORES e seus\n
+> POKéMON!
+
+@ ContestHall_Text_WeveSeenContestants
+< MC: We've just seen the four POKéMON\n
+< contestants.\p
+< Now it's time for primary judging!
+> APRESENTADOR: Acabamos de conhecer os\n
+> quatro POKéMON participantes.\p
+> Chegou a hora da primeira avaliação!
+
+@ ContestHall_Text_AudienceWillVote
+< The audience will vote on their\n
+< favorite POKéMON contestants.
+> A plateia vai votar nos seus POKéMON\n
+> favoritos.
+
+@ ContestHall_Text_LetVotingBegin
+< Without any further ado,\n
+< let the voting begin!
+> Sem mais demora, que comece a votação!
+
+@ ContestHall_Text_VotingComplete
+< Voting is now complete!\p
+< While the votes are being tallied,\n
+< let's move on to secondary judging!
+> Votação encerrada!\p
+> Enquanto contamos os votos, vamos à\n
+> segunda avaliação!
+
+@ ContestHall_Text_SecondStageOfJudging
+< The second stage of judging is\n
+< the much-anticipated appeal time!\p
+< May the contestants amaze us with\n
+< superb appeals of dazzling moves!
+> Chegou a hora mais esperada do\n
+> CONCURSO, a hora dos APELOS!\p
+> Que os participantes nos surpreendam\n
+> com APELOS incríveis e golpes de tirar o\l
+> fôlego!
+
+@ ContestHall_Text_LetsAppeal
+< Let's see a little enthusiasm!\n
+< Let's appeal!
+> Quero ver animação! Vamos aos APELOS!
