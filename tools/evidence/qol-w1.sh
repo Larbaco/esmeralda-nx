@@ -16,9 +16,10 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 BUILD="$(realpath "${1:-$ROOT/build/dev}")"
 OUT="$ROOT/docs/evidence/qol-w1"
 WORK="$(mktemp -d)"
-trap 'rm -rf "$WORK"' EXIT
+CHECKS="$(mktemp)"
+trap 'rm -rf "$WORK" "$CHECKS"' EXIT
 
-"$ROOT/tests/qol/run.sh" "$BUILD" "$WORK" > "$WORK/checks.txt"
+"$ROOT/tests/qol/run.sh" "$BUILD" "$WORK" > "$CHECKS"
 rm -rf "$OUT"
 mkdir -p "$OUT"
 cp "$WORK/option/qol-page.png" "$OUT/qol-page.png"
@@ -35,7 +36,7 @@ done
 {
   echo "# tools/evidence/qol-w1.sh on $(git -C "$ROOT" rev-parse --short=10 HEAD) ($(date -u +%F))"
   echo
-  sed 's/^/    /' "$WORK/checks.txt"
+  sed 's/^/    /' "$CHECKS"
   echo
   echo "## Toggles (option.replay)"
   grep -h '^scene: qol' "$WORK/option/stderr.log" | sed 's/^/    /'
