@@ -26,9 +26,9 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  include/dma3.h                 |  3 ++
  include/platform/battle_view.h |  6 ++-
  src/battle_arena.c             |  9 ++++
- src/battle_bg.c                | 80 +++++++++++++++++++++++++++++++---
- src/dma3_manager.c             | 17 ++++++++
- 6 files changed, 107 insertions(+), 9 deletions(-)
+ src/battle_bg.c                | 81 +++++++++++++++++++++++++++++++---
+ src/dma3_manager.c             | 17 +++++++
+ 6 files changed, 108 insertions(+), 9 deletions(-)
 
 diff --git a/include/battle_bg.h b/include/battle_bg.h
 index 7c203f116..4a05f926b 100644
@@ -106,10 +106,18 @@ index f452ed4ec..4ad036478 100644
 +#endif
  }
 diff --git a/src/battle_bg.c b/src/battle_bg.c
-index 73e4d11a8..4f49234c1 100644
+index 73e4d11a8..b1d71ca9c 100644
 --- a/src/battle_bg.c
 +++ b/src/battle_bg.c
-@@ -742,25 +742,78 @@ static const void *sWideTextboxBuffer;
+@@ -25,6 +25,7 @@
+ #include "constants/songs.h"
+ #include "constants/trainers.h"
+ #ifdef PLATFORM_NATIVE
++#include "dma3.h"
+ #include "platform/battle_view.h"
+ #include "platform/port_settings.h"
+ #endif
+@@ -742,25 +743,78 @@ static const void *sWideTextboxBuffer;
  // loads the same text box and stays narrow). Moves only the border cells
  // still in place: windows and cursors may have been put over columns 1 and
  // 28 since the box was copied. False when the buffer does not hold the box.
@@ -193,7 +201,7 @@ index 73e4d11a8..4f49234c1 100644
          u16 *gba = &tilemap[row * TILEMAP_COLUMNS];
          u16 *wide = &sWideTextbox[row * BATTLE_VIEW_MAP_COLUMNS];
  
-@@ -776,7 +829,10 @@ static bool32 WidenTextbox(u16 *tilemap)
+@@ -776,7 +830,10 @@ static bool32 WidenTextbox(u16 *tilemap)
                  gba[SCREEN_COLUMNS - 1 - i] = box[SCREEN_COLUMNS - 3];
          }
      }
@@ -205,7 +213,7 @@ index 73e4d11a8..4f49234c1 100644
      sWideTextboxBuffer = tilemap;
      return TRUE;
  }
-@@ -841,6 +897,11 @@ void ShowBattleWideView(void)
+@@ -841,6 +898,11 @@ void ShowBattleWideView(void)
  
      if (margin == 0 || tilemap == NULL || GetBgAttribute(0, BG_ATTR_MAPBASEINDEX) != gBattleBgTemplates[0].mapBaseIndex)
          return;
@@ -217,7 +225,7 @@ index 73e4d11a8..4f49234c1 100644
      if (tilemap != sWideTextboxBuffer && !WidenTextbox(tilemap))
          return;
      // After a catch BG3 shows its platform-free half (gBattle_BG3_X 256,
-@@ -852,7 +913,12 @@ void ShowBattleWideView(void)
+@@ -852,7 +914,12 @@ void ShowBattleWideView(void)
          bias[3][0] = 24;
          bias[3][1] = 512 - 24;
      }
