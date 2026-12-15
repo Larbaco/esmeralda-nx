@@ -24,6 +24,9 @@
 #include "sound_mix.h"
 #include "timer.h"
 #include "video.h"
+#ifdef __SWITCH__
+#include "switch/nx_host.h"
+#endif
 
 /* Frames of sound queued before playback starts, so the device does not
  * starve on the first frames (uehlbran's frame.c). */
@@ -42,6 +45,9 @@ static struct {
     int widescreen_next; /* frame_set_widescreen's, -1 when none is waiting */
     uint32_t check_failures;
     uint32_t audio_frames_queued;
+    int sound_speed;    /* the speed the sound clock last saw */
+    int sound_phase;    /* frames since the sound engine last ran, mod sound_speed */
+    bool sound_runs;    /* this frame runs the sound engine (PlatformSoundEngineRuns) */
     uint64_t stage_ns[FRAME_STAGE_COUNT];
     uint64_t hook_returned_ns; /* 0 before the first frame */
     struct sound_grid grid;
@@ -59,6 +65,9 @@ int frame_init(frame_host_hook host, bool audio_to_device, const char *audio_dum
     frame.host = host;
     frame.frames = 0;
     frame.audio_frames_queued = 0;
+    frame.sound_speed = 1;
+    frame.sound_phase = 0;
+    frame.sound_runs = true;
     frame.check_lines = getenv("ESMERALDA_PPU_CHECK") != NULL;
     frame.sync_picture = true; /* until the host says what it reads */
     frame.widescreen_next = -1;
@@ -117,15 +126,38 @@ static void mix_sound(void)
     };
     sound_mix(&frame.mix, &registers, has_fifo ? frame.fifo_a : NULL, has_fifo ? frame.fifo_b : NULL, frame.psg,
               frame.mixed, grid.samples);
-    /* Keep the mixer and game clock running at every speed. */
-    if (input_speed() > 2)
-        memset(frame.mixed, 0, grid.samples * 2 * sizeof(frame.mixed[0]));
     if (audio_queue(frame.mixed, grid.samples) != 0)
         (void)fprintf(stderr, "frame: audio_queue failed\n");
     if (frame.recording && audio_dump_append(frame.mixed, grid.samples) != 0)
         frame.recording = false;
     if (++frame.audio_frames_queued == AUDIO_PREROLL_FRAMES)
         (void)audio_set_paused(false);
+}
+
+/* The sound clock (include/platform/port_sound.h, patch 0180): at speed N
+ * the sound engine and the mix run in the first of each N frames, so the
+ * sound keeps the GBA's tempo and pitch in real time. A new speed starts a
+ * new group at once. At 1x every frame runs them, as before. */
+static void sound_clock_next_frame(void)
+{
+    const int speed = input_speed();
+
+    if (speed != frame.sound_speed) {
+        frame.sound_speed = speed;
+        frame.sound_phase = 0;
+#ifdef __SWITCH__
+        nx_host_log("audio: tempo locked at speed %dx at frame %u", speed, (unsigned)frame.frames);
+#else
+        (void)fprintf(stderr, "audio: tempo locked at speed %dx at frame %u\n", speed, (unsigned)frame.frames);
+#endif
+    }
+    frame.sound_runs = frame.sound_phase == 0;
+    frame.sound_phase = (frame.sound_phase + 1) % speed;
+}
+
+int PlatformSoundEngineRuns(void)
+{
+    return frame.sound_runs;
 }
 
 void frame_power_on(void)
@@ -252,6 +284,7 @@ void frame_run(void)
     uint64_t t = start;
 
     frame.stage_ns[FRAME_STAGE_GAME] = frame.hook_returned_ns != 0 ? start - frame.hook_returned_ns : 0;
+    sound_clock_next_frame();
     if (frame.widescreen_next >= 0) {
         draw_lines_finish();
         ppu_set_widescreen(frame.widescreen_next);
@@ -282,7 +315,8 @@ void frame_run(void)
     raise_and_dispatch(lcd_status_begin_line(LCD_LINE_GAME_LOGIC));
     frame.stage_ns[FRAME_STAGE_VBLANK] = now_ns() - t;
     t += frame.stage_ns[FRAME_STAGE_VBLANK];
-    mix_sound();
+    if (frame.sound_runs)
+        mix_sound();
     frame.stage_ns[FRAME_STAGE_MIX] = now_ns() - t;
     t += frame.stage_ns[FRAME_STAGE_MIX];
     /* The hook reads the pixels, or the jobs ran inside start (no workers):

@@ -80,8 +80,7 @@ void input_write_keyinput(uint16_t physical)
         char event[64];
         speed += delta * (1 + PlatformSettingGet(PORT_SETTING_SPEED_STEP));
         speed = speed < 1 ? 1 : speed > 8 ? 8 : speed;
-        snprintf(event, sizeof event, "%s speed %dx, sound %s", delta > 0 ? "ZR" : "ZL", speed,
-                 speed > 2 ? "muted" : "enabled");
+        snprintf(event, sizeof event, "%s speed %dx", delta > 0 ? "ZR" : "ZL", speed);
         PlatformControlEvent(event);
     }
     *gba_io_u16(KEYINPUT_OFFSET) = (uint16_t)(~keys & INPUT_ALL);

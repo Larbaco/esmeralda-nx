@@ -39,7 +39,8 @@ from the checked ROM at boot (`docs/DISTRIBUTION.md`, D1).
 Pad: A, B, L, R, Plus = Start, Minus = Select, D-pad or left stick. X opens the
 region map after getting the PokéNav and Y the bag in the free overworld.
 ZL/ZR decrease/increase speed once per press, from 1× to 8×. The old
-`--ff-mult` argument is ignored. Sound is muted above 2×. See
+`--ff-mult` argument is ignored. The sound keeps its tempo at every speed
+(patch 0180, `docs/NEXT.md`, "Music at every speed"). See
 `docs/NEXT.md` for remapping and QUIT GAME. Earlier performance evidence
 below predates these controls. While fast-forwarding the host draws at
 most one frame per display refresh, and the frames it will not draw skip
