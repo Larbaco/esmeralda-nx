@@ -1,0 +1,74 @@
+# L and R in the bag (QOL "L/R BAG POCKET"), from the truck's empty bag. ON:
+# R and L turn the pocket like RIGHT and LEFT. OFF: they do nothing, as in
+# the original game. Then BUTTON MODE L=A: R still turns, L is A (A on the
+# empty pocket's CLOSE BAG closes it). Run: tests/qol/run.sh
+goto start
+
+label open-bag
+press START until task:Task_ShowStartMenu max 300
+press UP until u8:start_menu.c:sStartMenuCursorPos=0 max 300
+press A until cb2=CB2_BagMenuRun & !fade max 600
+wait 10
+return
+
+label turn
+wait 2
+wait-until !task:item_menu.c:Task_SwitchBagPocket max 300
+wait 10
+return
+
+label start
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until task:main_menu.c:Task_NewGameBirchSpeech_WaitToShowBirch max 600
+press A until map=MAP_INSIDE_OF_TRUCK max 20000
+wait-until field max 1200
+wait 30
+call open-bag
+expect bag_pocket=0
+goto off if setting:PORT_SETTING_QOL_BAG_POCKETS=PORT_QOL_OFF
+
+press R
+call turn
+expect bag_pocket=1
+screenshot bag-r
+press L
+call turn
+expect bag_pocket=0
+press L
+call turn
+expect bag_pocket=4
+screenshot bag-l-wrap
+press R
+call turn
+expect bag_pocket=0
+goto l-equals-a
+
+label off
+press R
+call turn
+expect bag_pocket=0
+press L
+call turn
+expect bag_pocket=0
+screenshot bag-off
+
+# --- BUTTON MODE L=A on the game's OPTION page ------------------------------
+label l-equals-a
+press B until field & !fade max 600
+press START until task:Task_ShowStartMenu max 300
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=3 max 300
+press A until task:option_menu.c:Task_OptionMenuProcessInput & !fade max 600
+press DOWN 4
+press RIGHT 2
+press B until field & !fade max 1200
+call open-bag
+press R
+call turn
+expect bag_pocket=0 | setting:PORT_SETTING_QOL_BAG_POCKETS=PORT_QOL_ON
+expect bag_pocket=1 | setting:PORT_SETTING_QOL_BAG_POCKETS=PORT_QOL_OFF
+press L
+wait-until cb2=CB2_Overworld & task:Task_ShowStartMenu & !fade max 600
+log L=A: L closed the bag as A
+expect bag_pocket=0 | setting:PORT_SETTING_QOL_BAG_POCKETS=PORT_QOL_ON
+expect bag_pocket=1 | setting:PORT_SETTING_QOL_BAG_POCKETS=PORT_QOL_OFF

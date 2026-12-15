@@ -3,7 +3,7 @@
 
     gen_names.py PRET_DIR OUT.c
 
-The script only collects names (MAP_*, FLAG_*, VAR_*, SPECIES_*, MOVE_*,
+The script only collects names (MAP_*, FLAG_*, VAR_*, SPECIES_*, MOVE_*, TYPE_*,
 ITEM_*, B_OUTCOME_*, PORT_*); the C compiler evaluates their values from the
 same headers the game is built with, so the table cannot drift from the game.
 """
@@ -16,6 +16,7 @@ SOURCES = [
     ("include/constants/vars.h", r"^#define\s+(VAR_\w+)\s+\S"),
     ("include/constants/species.h", r"^#define\s+(SPECIES_\w+)\s+\S"),
     ("include/constants/moves.h", r"^#define\s+(MOVE_\w+)\s+\S"),
+    ("include/constants/pokemon.h", r"^#define\s+(TYPE_\w+)\s+\S"),
     ("include/constants/items.h", r"^#define\s+(ITEM_\w+)\s+\S"),
     ("include/constants/battle.h", r"^#define\s+(B_OUTCOME_\w+)\s+\S"),
     ("include/platform/port_settings.h", r"^\s*(PORT_\w+),"),

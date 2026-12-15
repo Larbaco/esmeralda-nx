@@ -14,7 +14,7 @@
 #include "video.h"
 
 #define TEXT_MAX (16u * 1024u)
-#define NEW_FILE_HEADER "# esmeralda-nx settings: the OPTION menu, page 2 (L or R). The save is not here.\n"
+#define NEW_FILE_HEADER "# esmeralda-nx settings: the OPTION menu, pages 2 and 3 (L or R). The save is not here.\n"
 
 /* A setting: its key in the file, its values' names (value 0, the default,
  * first), whether this host uses it, and what changes at once when the
@@ -49,6 +49,7 @@ static const char *const kLanguageNames[PORT_LANGUAGE_COUNT] = {"en", "pt-BR"};
 #endif
 
 static const char *const kStepNames[] = {"1", "2", "3", "4", "5", "6", "7", "8"};
+static const char *const kQolNames[PORT_QOL_COUNT] = {"off", "on"};
 /* A cyclic view starting at each key gives each binding its own default. */
 #define ACTION_NAMES "a", "b", "select", "start", "right", "left", "up", "down", "r", "l", "x", "y", "zl", "zr"
 static const char *const kActions[] = {ACTION_NAMES, ACTION_NAMES};
@@ -58,6 +59,8 @@ static const struct setting kSettings[PORT_SETTING_COUNT] = {
     [PORT_SETTING_SCREEN] = {"screen", kScreenNames, PORT_SCREEN_COUNT, true, apply_screen},
     [PORT_SETTING_FILTER] = {"filter", kFilterNames, PORT_FILTER_COUNT, HAS_FILTER, apply_filter},
     [PORT_SETTING_SPEED_STEP] = {"speed_step", kStepNames, 8, true, NULL},
+    [PORT_SETTING_QOL_BAG_POCKETS] = {"qol_bag_pockets_lr", kQolNames, PORT_QOL_COUNT, true, NULL},
+    [PORT_SETTING_QOL_MOVE_EFFECT] = {"qol_move_effectiveness", kQolNames, PORT_QOL_COUNT, true, NULL},
     BIND(A, "a"),
     BIND(B, "b"),
     BIND(SELECT, "select"),

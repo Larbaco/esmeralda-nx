@@ -1,0 +1,21 @@
+# L/R BAG POCKET follows the button remapping: run with bind_x=r and
+# bind_r=x, so the physical X is R and turns the pocket, and the physical R
+# (now X) does not. Run: tests/qol/run.sh
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until task:main_menu.c:Task_NewGameBirchSpeech_WaitToShowBirch max 600
+press A until map=MAP_INSIDE_OF_TRUCK max 20000
+wait-until field max 1200
+wait 30
+press START until task:Task_ShowStartMenu max 300
+press UP until u8:start_menu.c:sStartMenuCursorPos=0 max 300
+press A until cb2=CB2_BagMenuRun & !fade max 600
+wait 10
+press X
+wait 2
+wait-until !task:item_menu.c:Task_SwitchBagPocket max 300
+expect bag_pocket=1
+press R
+wait 2
+wait-until !task:item_menu.c:Task_SwitchBagPocket max 300
+expect bag_pocket=1
