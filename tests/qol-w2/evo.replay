@@ -30,6 +30,8 @@ press A until task:party_menu.c:Task_HandleChooseMonInput & !fade max 600
 wait 10
 screenshot metal-coat
 press A until species:0=SPECIES_STEELIX max 3000
+wait 30
+screenshot steelix
 press A until task:item_menu.c:Task_BagMenu_HandleInput & !fade max 3000
 expect bag:ITEM_METAL_COAT=0
 wait 10
@@ -48,6 +50,8 @@ expect species:1=SPECIES_KADABRA
 goto done
 label evolve
 press A until species:1=SPECIES_ALAKAZAM max 3000
+wait 30
+screenshot alakazam
 press A until task:item_menu.c:Task_BagMenu_HandleInput & !fade max 3000
 label done
 expect bag:ITEM_RARE_CANDY=0 & level:1=4

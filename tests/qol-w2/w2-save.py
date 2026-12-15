@@ -1,6 +1,6 @@
 """A disposable QoL W2 fixture from the menus replay's GBA save: the party's
 first Pokemon (in the newest save slot, the one the game loads) becomes an ONIX that knows STRENGTH, TACKLE, HARDEN and BIND,
-the second a KADABRA; the ITEMS pocket starts with a METAL COAT and a RARE
+the second a KADABRA, each with the EXP of its level; the ITEMS pocket starts with a METAL COAT and a RARE
 CANDY, and the TM pocket holds TM06.
 
   w2-save.py IN.sav OUT.sav
@@ -38,6 +38,10 @@ def encode(name):
     return bytes(0xBB + ord(c) - ord("A") for c in name) + b"\xff" * (10 - len(name))
 
 
+# The EXP at the start of a level, by growth rate (gExperienceTables).
+GROWTH = {"ONIX": lambda n: n ** 3, "KADABRA": lambda n: 6 * n ** 3 // 5 - 15 * n ** 2 + 100 * n - 140}
+
+
 def remake(mon, species, moves):
     personality, ot_id = struct.unpack_from("<II", mon, 0)
     key = personality ^ ot_id
@@ -47,6 +51,7 @@ def remake(mon, species, moves):
     order = ORDERS[personality % 24]
     growth, attacks = 12 * order.index("G"), 12 * order.index("A")
     struct.pack_into("<H", secure, growth, SPECIES["SPECIES_" + species])
+    struct.pack_into("<I", secure, growth + 4, GROWTH[species](mon[84]))
     for i, move in enumerate(moves + ("NONE",) * (4 - len(moves))):
         struct.pack_into("<H", secure, attacks + 2 * i, MOVES["MOVE_" + move])
         secure[attacks + 8 + i] = 5 if move != "NONE" else 0
