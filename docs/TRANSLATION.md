@@ -5,8 +5,8 @@ L or R, then select LANGUAGE and press LEFT or RIGHT. The page redraws
 immediately. In Portuguese the row is IDIOMA. Both choices always read
 ENGLISH and PORTUGUÊS. The default is English.
 
-Waves 1–3 and the first part of wave 4 cover 92,194 of 170,504 source
-words (54.1%). Of 10,163 covered strings, 8,862 have a catalog entry.
+Waves 1–3 and the first part of wave 4 cover 97,624 of 170,504 source
+words (57.3%). Of 10,474 covered strings, 9,173 have a catalog entry.
 The other 1,301 intentionally keep their original text. Coverage includes
 kept names and labels, unlike the inventory of translatable text below.
 
@@ -91,7 +91,7 @@ The existing 0110 fonts work for either selection.
   types took at most 20 bytes in Portuguese and 18 in English. Each
   `BattleMsgData` packet stays 64 bytes. A new source file needs a matching include
   as in 0153. The generator diagnoses a missing include.
-- **Scripts** — 3,977 records. A generated list of `.global` declarations
+- **Scripts** — 4,288 records. A generated list of `.global` declarations
   exposes the labels to the table in `strings.c`. No script operand changes.
   `message` and `ShowFieldMessage` already feed the resolved pointer to
   `StringExpandPlaceholders`.
@@ -218,7 +218,7 @@ foreign POKéMON's name is the widest prefix plus ten letters.
 **The profiles are checked against pret.** `fit.py --english --slice` runs the
 English text of the slice through the same profiles: 394 of 394 pass. A
 profile that failed pret's own text would be wrong. The translation passes the
-same profiles (8,862 catalog records, 0 reported problems, including the unprofiled records described below).
+same profiles (9,173 catalog records, 0 reported problems, including the unprofiled records described below).
 
 ## 6. Waves
 
@@ -231,7 +231,7 @@ catalog has (a string kept as pret has it, like a species name, counts as done i
 | 1. Intro, menus, battle UI (`strings.c`, `battle_message.c`, the intro, save, nurse, mart, PC, SURF) | 2,246 | 7,391 | 303 str, 1,081 words (15%) / **100%** | 2,184 / 7,285 |
 | 2. Littleroot to Rustboro scripts, common scripts, place names, trainers of Routes 102-104 and 116, the PROFILE MAN | 984 | 14,979 | 241 str, 3,234 words (22%) / **100%** | 984 / 14,979 |
 | 3. Items, moves, abilities, natures, Pokédex, trainer classes, berries, ribbons | 3,821 | 20,962 | 1,253 str, 1,307 words (6%) / **100%** | 2,581 / 19,672 |
-| 4. Everything else: later maps, trainer speech, TV, Match Call, apprentices, contests, Frontier, Easy Chat, credits | 10,019 | 127,172 | 0 / **38.4%** | 3,112 / 48,862 |
+| 4. Everything else: later maps, trainer speech, TV, Match Call, apprentices, contests, Frontier, Easy Chat, credits | 10,019 | 127,172 | 0 / **42.7%** | 3,423 / 54,292 |
 
 The 12 strings of the PROFILE MAN moved from wave 4 to wave 2 (`waves.txt`): `tests/route/menus.replay`
 prints them, so a first-hour player reads them. The record of how wave 3 was written: moves, abilities and
@@ -244,7 +244,7 @@ a `>` text, fits, and `trace-report.py` finds none of its strings untranslated i
 that reaches them: `tests/translation/run.sh` runs that on `first-gym.replay` and `menus.replay` (0 strings
 untranslated in the 233 and 320 they print).
 
-**Windows.** 1,306 of the 8,862 catalog strings have no fit profile: the labels and messages of screens that
+**Windows.** 1,306 of the 9,173 catalog strings have no fit profile: the labels and messages of screens that
 size themselves (menus, the Battle Frontier, Pokénav, Wonder Cards, the union room), which `fit.py --lint-width`
 checks only against the English width. Each has to be sized from pret's window templates, with the
 checker's `--english` run as proof the profile is the game's (`translations/fit-profiles.txt`
@@ -332,7 +332,11 @@ Choices that cost something and are worth a look:
 | Sootopolis size records and both brothers | 16 | 280 |
 | Routes 124–125, shard trader and Shoal Cave | 98 | 1,319 |
 | Mossdeep, Gym, Space Center and wireless game instructions | 184 | 3,227 |
-| **Wave 4 so far** | **3,112** | **48,862** |
+| Seafloor Cavern, Route 128, Cave of Origin and Sky Pillar | 56 | 1,261 |
+| Sootopolis and Juan | 136 | 2,652 |
+| Trainers on Routes 126–128 | 85 | 912 |
+| Pacifidlog | 34 | 605 |
+| **Wave 4 so far** | **3,423** | **54,292** |
 
 These counts include rematches and the trainers in `data/text/trainers.inc`.
 Dewford's expressions use two Easy Chat words. The field profiles reserve
@@ -342,8 +346,8 @@ separate widths for the 36 story titles and actions in Mauville.
 `tests/translation/frontier_lists.py` expands all 1,024 possible lists of
 banned species in the Battle Tent rules using the names in pret.
 
-Wave 4 has 78,310 words in 6,907 strings left. Next up are
-the offshore caves, Sootopolis and the League. Other open areas include
+Wave 4 has 72,880 words in 6,596 strings left. Next up are
+Routes 129–134 and the League. Other open areas include
 TV, Match Call, apprentices, contests, the Frontier, Easy Chat and credits.
 Native-speaker review is still pending.
 

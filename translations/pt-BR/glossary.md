@@ -206,3 +206,4 @@ authority for every name; this lists the rules that built them.
 | POKéMON CONTEST HALL | SALÃO DE CONCURSOS POKéMON | own |
 | POKéBLOCK FEEDER | COMEDOURO DE {POKEBLOCK}S | own |
 | MIND BADGE | INSÍGNIA MENTE | own |
+| RAIN BADGE | INSÍGNIA CHUVA | own |
