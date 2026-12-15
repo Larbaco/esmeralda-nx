@@ -1,0 +1,37 @@
+MIT License
+
+Copyright (c) 2026 Larbaco
+
+Scope: this license covers only the files written for esmeralda-nx. It
+grants no rights over, and does not apply to:
+
+- the pret/pokeemerald decompilation (the `third_party/pokeemerald`
+  submodule), which has no license;
+- the patches to it (`patches/`), which are diffs of pret's code;
+- the translation catalogs and glossary derived from the game's text
+  (`translations/`);
+- the icon `platform/switch/icon.jpg`, which is Nintendo's box art;
+- any data derived from the game (graphics, sound, text, fonts, tables or
+  frames rendered from it), or any other material of Nintendo, Game Freak,
+  Creatures or The Pokémon Company.
+
+Files copied from other projects keep their own licenses (`THIRD_PARTY.md`,
+`third_party/licenses/`).
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
