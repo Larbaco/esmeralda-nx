@@ -549,3 +549,6 @@ profile multichoice font=normal width=216 lines=1
 use multichoice file data/text/trick_house_mechadolls.inc
 # Feeder text includes the five POKéBLOCK glyphs and a color up to AZUL-CLARO.
 var key SafariZone_Text_Pokeblock* STR_VAR_1=96
+# Drinks can be REFRIGERANTE. Move names are up to 12 letters.
+var key LilycoveCity_DepartmentStoreRooftop_Text_*CanOfDrinkDroppedDown STR_VAR_1=78
+var file data/maps/LilycoveCity_MoveDeletersHouse/scripts.inc STR_VAR_2=72
