@@ -3,7 +3,7 @@
 The owner set these goals on 2026-12-13 and 2026-12-14. On 2026-12-14 they
 asked for the queue to be ordered as judged best; that queue follows. The
 goals' details and the owner's decisions are further down. The settings
-base and the Switch profiles are built.
+base, Switch profiles and controls are built.
 
 ## The queue (2026-12-14)
 
@@ -17,7 +17,7 @@ used by one agent at a time.
 | Track | Order |
 |---|---|
 | **A. Distribution** (critical path) | 1. D0+D1, the binary assets from the ROM (done 2026-12-14; the five Latin fonts with ã/õ are still compiled in, `platform/dist/own_assets.txt`). 2. D2, the songs from the ROM (done 2026-12-14, 530 sequences, 587,068 matching bytes removed, 1,126,181 matching bytes remain). 3. D3, the English text from the ROM beneath the existing runtime LANGUAGE overlay. 4. D4, the owner's decision on the remaining tables. 5. D5, the release: an original icon, a public repo, the tag workflow, and the first public preview. |
-| **B. Features** | 1. Widescreen battles (done 2026-12-14; untested: double, Frontier and Safari battles, move animations with their own background, the level-up banner past column 240). 2. Controls: ZL/ZR speed 1–8× with the overlay and sound off above 2×; X map and Y bag; remapping with reset; the page-2 hint on OPTION page 1; a QUIT GAME entry in the START menu (below). 3. QoL W1, with L/R bag pockets. 4. Music at normal speed whatever the game speed (after controls, so fast-forward has sound). 5. QoL W2. 6. QoL W3. 7. The map zoom-out, last. |
+| **B. Features** | 1. Widescreen battles (done 2026-12-14; untested: double, Frontier and Safari battles, move animations with their own background, the level-up banner past column 240). 2. Controls (done 2026-12-14, see below). 3. QoL W1, with L/R bag pockets. 4. Music at normal speed whatever the game speed (after controls, so fast-forward has sound). 5. QoL W2. 6. QoL W3. 7. The map zoom-out, last. |
 | **C. Translation** | Waves 1 to 3 of `docs/TRANSLATION.md` are done (2026-12-14, branch `w11-ptbr-waves`): 43,300 words, 25% of the text, and patches 0111 to 0118 for natural Portuguese behind `PortLanguageIsPtBr()`. Patches 0150–0153 add the runtime LANGUAGE setting and the catalog overlay. A native speaker's review comes next, then the art with English words (type chips, `Lv`/`HP`), then wave 4 (127,000 words, after the release or when the owner asks). The catalog survives D3's change of how it is applied. |
 | **Owner** | Test on the OLED: profiles, the forwarder, and the `boot.log` `profile:` lines read over FTP. Before D5: the icon idea, and whether to make this repo public or create a release repo. At D4: the tables decision. |
 
@@ -60,11 +60,12 @@ Why this order:
 - **Speed:**
   - Every launch starts at 1×; the speed is not kept between sessions.
   - The current speed shows in a small overlay in the top-left corner.
-  - Speeds below 1× exist only when an option in the menu turns them on.
+  - Speeds below 1× are deferred. A future option would have to enable them.
 - **Map (X):** opens only once the player has the map; before that X does
   nothing.
 - **Bag (Y):** opens from anywhere. What "anywhere" means in battles,
-  cutscenes and other menus is still to be worked out with the owner.
+  cutscenes and other menus remains open. The initial scope is the
+  ordinary overworld with control, as detailed below.
 - **Remapping:** every button can be remapped, including the port's
   ZL/ZR/X/Y, and an option resets all of them to the defaults.
 - **Speed range:** steps from 1× to 8× (step size is the "speed step"
@@ -136,23 +137,22 @@ Why this order:
 
 ## The settings base (built 2026-12-14)
 
-**Where:** the game's OPTION menu has a second page, PORT OPTION. **L or R
-turns the page** and turns it back. A row past FRAME was the other way in;
-it would move CANCEL and change the first page, which must stay the game's.
-L and R do nothing in the original menu, so the first page keeps its six
-options, CANCEL, positions, keys and pixels (the menus replay's screenshots
-are unchanged). The first page shows no hint, for the same reason; the port
-page's header says `L/R: PAGE`. With BUTTON MODE L=A, L is A, as everywhere
-in the game, and R turns the page. B, or A on CANCEL, leaves from either
-page. Each page keeps its own cursor.
+**Where:** OPTION now shows a small L/R arrow on the first page. L or R
+switches between the game and PORT OPTION. With BUTTON MODE L=A, L still
+acts as A and R switches pages. B or A on CANCEL leaves either page. Each
+keeps its own cursor. Only the two OPTION headers changed in the menus
+replay. Both expected images were regenerated deliberately on 2026-12-14.
 
 | Page 2 row | Values | Takes effect |
 |---|---|---|
 | SCREEN | WIDE (default), GBA | at once: the next frame is 284 or 240 wide (`--narrow` is GBA for one run) |
 | FILTER | SHARP (default), NEAREST | at once; Switch only, drawn faded and skipped by the cursor elsewhere (`--filter` for one run) |
 | LANGUAGE | ENGLISH (default), PORTUGUÊS | immediately on redraw, saved as `language=en` or `language=pt-BR` |
+| SPEED STEP | 1× (default) to 8× | LEFT/RIGHT change the increment for the next ZL or ZR press |
+| REMAP BUTTONS | A opens the swap screen | choose two physical buttons with LEFT/RIGHT, move between rows with UP/DOWN, then A on SWAP exchanges the two displayed actions. B goes back |
+| RESET BUTTONS | A restores all 14 assignments | keeps SPEED STEP, SCREEN, FILTER and LANGUAGE |
 
-Screenshots: `docs/evidence/settings/`: both pages in the NRO under
+Original settings screenshots: `docs/evidence/settings/`: both pages in the NRO under
 Ryujinx (`nx-option-game.png`, `nx-option-port.png`,
 `nx-option-port-changed.png`), the port page on Linux with FILTER faded
 (`host-option-port-changed.png`), the field after each change, and a
@@ -168,7 +168,17 @@ a line, the value by name:
 screen=gba
 filter=sharp
 language=pt-BR
+speed_step=1
+bind_x=y
+bind_y=x
 ```
+
+In this example X and Y are swapped. Each `bind_<button>` names the
+action by its default button. The names are `a b select start right left
+up down r l x y zl zr`. The left stick shares the D-pad's assignments.
+Missing bindings use their original actions. If a hand edit gives two
+buttons the same action, all bindings fall back to defaults to keep
+navigation and reset reachable.
 
 A missing file, a missing key, a value it does not know (`screen=banana`),
 binary bytes or a file over 16 KiB give the default. A write keeps every
@@ -180,7 +190,7 @@ its output folder, and a `--headless` run keeps the defaults and writes
 nothing, unless `--settings` names a file: test runs never read a player's
 file.
 
-**The code:**
+### Implementation
 
 - `include/platform/port_settings.h` (patch 0100): the settings and their
   values as numbers, value 0 the default and the original game; the calls
@@ -195,46 +205,41 @@ file.
 - `tests/settings/run.sh` (a gate of `tools/perf-gates.sh`): the page, the
   file, a restart, a missing or corrupt file and an interrupted write.
 
-**Adding a setting** is three rows, here the speed step (1x to 8x):
+Port settings have a number in the patched header, a row in
+`platform/settings.c` and, for visible settings, a row in the OPTION
+patch. Zero is the default. SPEED STEP stores an index (0–7) internally,
+and the visible value (1–8) in the file. The port page now fills the
+seven available rows. QoL W1 will need another page or a submenu.
 
-```c
-// include/platform/port_settings.h (patch 0100): its number and values
-    PORT_SETTING_SPEED_STEP,          // before PORT_SETTING_COUNT
-enum { PORT_SPEED_STEP_1, PORT_SPEED_STEP_2, PORT_SPEED_STEP_4, PORT_SPEED_STEP_COUNT };
+## Controls and queued fixes (B2, 2026-12-14)
 
-// platform/settings.c: its key and value names, read where it is used
-static const char *const kSpeedStepNames[PORT_SPEED_STEP_COUNT] = {"1", "2", "4"};
-    [PORT_SETTING_SPEED_STEP] = {"speed_step", kSpeedStepNames, PORT_SPEED_STEP_COUNT, true, NULL},
-
-// src/option_menu.c (patch 0101): its row on the port page
-    {PORT_SETTING_SPEED_STEP, sText_SpeedStep, {...}},
-```
-
-The ZL/ZR code then reads `PlatformSettingGet(PORT_SETTING_SPEED_STEP)`.
-The port page draws two values a row, as the game's ON/OFF rows; a row of
-three (TEXT SPEED's layout) or of more (FRAME's `TYPE n`) adds that drawing
-to `DrawPortOptionValues`. A setting with no menu row (a remapped button
-until remapping has its screen) needs only the first two. A QoL toggle the
-game reads is the same three rows, `PlatformSettingGet` at the place it
-changes the game.
-
-## Queued fixes
-
-- **QUIT GAME in the START menu** (owner, 2026-12-14). It sits in track B,
-  step 2, because it touches the same menus.
-  - It is a START menu entry with a YES/NO confirmation: "Quit the game?
-    Progress since your last save will be lost." YES leaves cleanly to the
-    loader: the threads closed, the log flushed, `exit: done`.
-  - Today the owner closes from HOME, which kills the process, so the log's
-    last lines are lost.
-  - It goes after the original entries, so `menus.replay`'s cursor indexes
-    stay valid.
-
-- **Page 1 of OPTION shows that page 2 exists** (owner, 2026-12-14, not
-  urgent). Use a small icon, for example an "L/R" or arrow glyph in the
-  header, instead of text. This changes page 1's pixels, so the menus
-  replay's OPTION screenshots are regenerated on purpose. It is done with
-  step 2 (controls), which adds port options anyway.
+- Each ZR press adds one step and ZL subtracts one. Holding either makes
+  a single change. The result is clamped to 1×–8×. Launch always starts
+  at 1×. Above 1× SDL draws the multiplier after scaling, outside the GBA
+  frame. Above 2× the mixer keeps running but outputs silence. Normal-speed
+  music during fast-forward remains B4. The host keyboard uses C/V for
+  X/Y and Q/O for ZL/ZR.
+- X opens the field's Hoenn region map once the player has the PokéNav
+  (`FLAG_SYS_POKENAV_GET`). Y opens the field bag. Both return directly
+  to the field. For now both shortcuts require normal player control at
+  a point where START works. Scripts, fades, battles, other menus, forced
+  movement, link/Union Room, Safari, Battle Pike, Pyramid and the partner
+  room are excluded. The owner can widen these contexts later.
+- START keeps its original opening view at the first entry (including
+  the G3 screenshot). Moving the cursor expands the window to include
+  QUIT GAME after EXIT. UP from the first entry selects it directly.
+  If reopening with the cursor below the first entry, the window opens
+  expanded. The ninth entry fits by dropping the vertical padding.
+  The prompt reads “Quit the game? Progress since your last save will be
+  lost.” It defaults to NO. NO or B returns to START. YES exits
+  through the normal shutdown path without an automatic save.
+- The port logs control events to `boot.log` on Switch. See
+  `docs/evidence/controls/` for Ryujinx captures and the shutdown log.
+  The settings gate checks the English and pt-BR prompts, a replay
+  without the map, then a disposable copy of its save with the game's
+  PokéNav flag set. No fixture is shipped. It also tests
+  all 91 two-button swaps, reset, held triggers, limits and the mixed PCM
+  at 2×, 3× and 2×.
 
 ## Still open
 

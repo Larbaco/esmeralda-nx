@@ -28,3 +28,19 @@ again at 2×. Its captures show the X/Y swap, Portuguese page and Portuguese
 confirmation. It also checks that X without the PokéNav leaves the player
 in control, that NO and B each cancel, and that assignments survive a restart
 and reset.
+
+## Regression checks
+
+- All six groups of `tools/perf-gates.sh` passed. The menus replay ran
+  twice, with the same log and all 65 expected pictures. Only the two
+  OPTION headers were intentionally updated. The G3 opening view of
+  START stayed identical. Host saves passed 32 checks. Settings passed
+  56 checks, including the sweep of all 91 pairs.
+- All four runtime replays and the catalog checks in
+  `tests/translation/run.sh` passed. The two pret scanners passed.
+- D2 verified 530 songs and 176 voicegroups. With both failure flags,
+  the NRO leak checker reported zero INCBIN bytes and zero m4a sequence
+  bytes. This does not establish that the entire NRO is ROM-free.
+- In Ryujinx the 191,029-frame first-gym route matched the host's
+  390-line log and all 12 PNGs. The NRO save gate passed 23 checks.
+  The process-kill and path checks are host-only.
