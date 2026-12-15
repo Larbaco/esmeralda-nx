@@ -16,15 +16,16 @@ used by one agent at a time.
 
 | Track | Order |
 |---|---|
-| **A. Distribution** (critical path) | D0+D1 (binary assets) and D2 (530 songs) were completed on 2026-12-14. D3 (English text and Latin fonts) was completed on 2026-12-15. It removed 1,013,189 ROM-matching bytes, including all 824,417 bytes of text, and the NRO lost 856,064 bytes. The NRO keeps 112,992 bytes: 112,643 in tables and script data, 272 non-string bytes in text-named symbols and 77 at asset edges. D4 is the owner's decision on the remaining data tables. D5 is the history audit, making this repository public and the tag-driven preview release. |
+| **A. Distribution** (critical path) | D0+D1 (binary assets) and D2 (530 songs) were completed on 2026-12-14. D3 (English text and Latin fonts) was completed on 2026-12-15. It removed 1,013,189 ROM-matching bytes, including all 824,417 bytes of text, and the NRO lost 856,064 bytes. D4 (data tables) was completed on 2026-12-15 under the owner's option C, hybrid: the 112,992 bytes the NRO still held equal to the ROM now load from it (4,067 ranges, 171,145 bytes), and the decompiled structs with native pointers stay code. 192 bytes remain, all budgeted GCC literal pools and newlib's month table (`docs/DISTRIBUTION.md`, D4). **Next: D5**, the history audit, making this repository public and the tag-driven preview release. |
 | **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15, below; still untested: double, Frontier and Safari battles, move animations with their own background). 2. Controls (done 2026-12-14, see below). 3. QoL W1, with L/R bag pockets. 4. Music at normal speed whatever the game speed (after controls, so fast-forward has sound). 5. QoL W2. 6. QoL W3. 7. The map zoom-out, last. |
 | **C. Translation** | Waves 1 to 3 of `docs/TRANSLATION.md` are done (2026-12-14, branch `w11-ptbr-waves`): 43,300 words, 25% of the text, and patches 0111 to 0118 for natural Portuguese behind `PortLanguageIsPtBr()`. Patches 0150–0153 add the runtime LANGUAGE setting and the catalog overlay. A native speaker's review comes next, then the art with English words (type chips, `Lv`/`HP`), then wave 4 (127,000 words, after the release or when the owner asks). D3 verified all 5,750 catalog pairs against both host builds. |
-| **Owner** | Test on the OLED: profiles, the forwarder, and the `boot.log` `profile:` lines read over FTP. At D4, decide which remaining tables to load from ROM and which may ship with the code. D5 keeps the box-art icon and requires the pre-public audit of this repo. |
+| **Owner** | Test on the OLED: profiles, the forwarder, and the `boot.log` `profile:` lines read over FTP. D4 decided 2026-12-15 (option C). D5 keeps the box-art icon and requires the pre-public audit of this repo. |
 
 Why this order:
-- **Before the release:** D4 covers the remaining tables, including learnsets,
-  experience, egg moves and other fixed-layout data. See the D3 measurements
-  in `docs/DISTRIBUTION.md` for the scope and limits of the scan.
+- **Before the release:** D5's audit of the whole history, then the public
+  repository and the tag-driven release. D4 left no unbudgeted byte equal
+  to the ROM in the NRO. The leak check's limits and the D4 budget are in
+  `docs/DISTRIBUTION.md`.
   Controls come before QoL because QoL W1 adds options to the same OPTION page and the bag shortcut
   shares the bag code.
 - **Music after controls:** the sound-off-above-2× rule makes fast-forward
