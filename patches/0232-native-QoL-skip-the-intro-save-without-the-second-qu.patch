@@ -1,0 +1,179 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 12:56:52 -0300
+Subject: [PATCH] native: QoL skip the intro, save without the second question,
+ fast warps
+
+---
+ src/field_screen_effect.c | 25 +++++++++++++++++++++----
+ src/intro.c               | 21 +++++++++++++++++++++
+ src/overworld.c           |  9 +++++++++
+ src/start_menu.c          | 13 +++++++++++++
+ 4 files changed, 64 insertions(+), 4 deletions(-)
+
+diff --git a/src/field_screen_effect.c b/src/field_screen_effect.c
+index bd354c8a4..056613685 100644
+--- a/src/field_screen_effect.c
++++ b/src/field_screen_effect.c
+@@ -34,6 +34,9 @@
+ #include "constants/rgb.h"
+ #include "trainer_hill.h"
+ #include "fldeff.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/port_settings.h"
++#endif
+ 
+ static void Task_ExitNonAnimDoor(u8);
+ static void Task_ExitNonDoor(u8);
+@@ -71,6 +74,20 @@ static void FillPalBufferBlack(void)
+     CpuFastFill16(RGB_BLACK, gPlttBufferFaded, PLTT_SIZE);
+ }
+ 
++#ifdef PLATFORM_NATIVE
++// FAST WARPS: a warp's fade takes two steps each way, not eight. A negative
++// delay adds to the fade's step (2), which is 4 bits: 15 is the largest.
++static s8 WarpFadeDelay(const char *event)
++{
++    if (!PlatformSettingGet(PORT_SETTING_QOL_FAST_WARPS))
++        return 0;
++    PlatformQolEvent(event, 0);
++    return -13;
++}
++#else
++#define WarpFadeDelay(event) 0
++#endif
++
+ void WarpFadeInScreen(void)
+ {
+     u8 previousMapType = GetLastUsedWarpMapType();
+@@ -78,11 +95,11 @@ void WarpFadeInScreen(void)
+     {
+     case 0:
+         FillPalBufferBlack();
+-        FadeScreen(FADE_FROM_BLACK, 0);
++        FadeScreen(FADE_FROM_BLACK, WarpFadeDelay("fast warp: fade in"));
+         break;
+     case 1:
+         FillPalBufferWhite();
+-        FadeScreen(FADE_FROM_WHITE, 0);
++        FadeScreen(FADE_FROM_WHITE, WarpFadeDelay("fast warp: fade in"));
+     }
+ }
+ 
+@@ -104,10 +121,10 @@ void WarpFadeOutScreen(void)
+     switch (GetMapPairFadeToType(currentMapType, GetDestinationWarpMapHeader()->mapType))
+     {
+     case 0:
+-        FadeScreen(FADE_TO_BLACK, 0);
++        FadeScreen(FADE_TO_BLACK, WarpFadeDelay("fast warp: fade out"));
+         break;
+     case 1:
+-        FadeScreen(FADE_TO_WHITE, 0);
++        FadeScreen(FADE_TO_WHITE, WarpFadeDelay("fast warp: fade out"));
+     }
+ }
+ 
+diff --git a/src/intro.c b/src/intro.c
+index 713931006..2c96994a4 100644
+--- a/src/intro.c
++++ b/src/intro.c
+@@ -25,6 +25,9 @@
+ #include "title_screen.h"
+ #include "constants/rgb.h"
+ #include "constants/battle_anim.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/port_settings.h"
++#endif
+ 
+ /*
+     The intro is grouped into the following scenes
+@@ -1146,6 +1149,17 @@ static u8 SetUpCopyrightScreen(void)
+ 
+ void CB2_InitCopyrightScreenAfterBootup(void)
+ {
++#ifdef PLATFORM_NATIVE
++    // SKIP INTRO: the set-up frame, then straight to the intro's end, as a
++    // key pressed in its first frame does; the save loads as below.
++    const bool8 skip = PlatformSettingGet(PORT_SETTING_QOL_SKIP_INTRO);
++
++    if (skip && gMain.state == COPYRIGHT_INITIALIZE + 1)
++    {
++        ResetPaletteFade();
++        gMain.state = COPYRIGHT_START_INTRO;
++    }
++#endif
+     if (!SetUpCopyrightScreen())
+     {
+         SetSaveBlocksPointers(GetSaveBlocksPointersBaseOffset());
+@@ -1156,6 +1170,13 @@ void CB2_InitCopyrightScreenAfterBootup(void)
+             Sav2_ClearSetDefault();
+         SetPokemonCryStereo(gSaveBlock2Ptr->optionsSound);
+         InitHeap(gHeap, HEAP_SIZE);
++#ifdef PLATFORM_NATIVE
++        if (skip)
++        {
++            PlatformQolEvent("skip intro", 0);
++            SetMainCallback2(MainCB2_EndIntro);
++        }
++#endif
+     }
+ }
+ 
+diff --git a/src/overworld.c b/src/overworld.c
+index b54c3e8c1..27884db8d 100644
+--- a/src/overworld.c
++++ b/src/overworld.c
+@@ -66,6 +66,9 @@
+ #include "constants/songs.h"
+ #include "constants/trainer_hill.h"
+ #include "constants/weather.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/port_settings.h"
++#endif
+ 
+ struct CableClubPlayer
+ {
+@@ -1207,6 +1210,12 @@ void Overworld_ChangeMusicTo(u16 newMusic)
+ u8 GetMapMusicFadeoutSpeed(void)
+ {
+     const struct MapHeader *mapHeader = GetDestinationWarpMapHeader();
++#ifdef PLATFORM_NATIVE
++    // FAST WARPS: the old map's music fades in 16 frames, as the screen's
++    // fade no longer waits for 32 or 64.
++    if (PlatformSettingGet(PORT_SETTING_QOL_FAST_WARPS))
++        return 1;
++#endif
+     if (IsMapTypeIndoors(mapHeader->mapType) == TRUE)
+         return 2;
+     else
+diff --git a/src/start_menu.c b/src/start_menu.c
+index a1282c378..8edb3a1bf 100644
+--- a/src/start_menu.c
++++ b/src/start_menu.c
+@@ -49,6 +49,9 @@
+ #include "constants/battle_frontier.h"
+ #include "constants/rgb.h"
+ #include "constants/songs.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/port_settings.h"
++#endif
+ 
+ // Menu actions
+ enum
+@@ -1179,6 +1182,16 @@ static u8 SaveConfirmInputCallback(void)
+ // A different save file exists
+ static u8 SaveFileExistsCallback(void)
+ {
++#ifdef PLATFORM_NATIVE
++    // QUICK SAVE: the same file is overwritten without asking twice; a
++    // different file still asks.
++    if (gDifferentSaveFile != TRUE && PlatformSettingGet(PORT_SETTING_QOL_QUICK_SAVE))
++    {
++        PlatformQolEvent("quick save", 0);
++        sSaveDialogCallback = SaveSavingMessageCallback;
++        return SAVE_IN_PROGRESS;
++    }
++#endif
+     if (gDifferentSaveFile == TRUE)
+     {
+         ShowSaveMessage(gText_DifferentSaveFile, SaveConfirmOverwriteDefaultNoCallback);
