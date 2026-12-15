@@ -236,6 +236,12 @@ use berrydesc key src/berry.c:sBerryDescription*
 # Speech printed in the field's message box.
 use field file data/text/trainers.inc
 use field file data/text/berries.inc
+# PrintStoryList caps the window at 28 tiles and prints after an 8-dot cursor.
+# The action goes in STR_VAR_2 on its own line before the eight-digit counter.
+profile story_title font=normal width=216 lines=1
+profile story_action font=normal width=208 lines=1
+use story_title key MauvilleCity_PokemonCenter_1F_Text_*Title
+use story_action key MauvilleCity_PokemonCenter_1F_Text_*Action
 use field file data/scripts/*
 use field file data/event_scripts.s
 use field file data/scripts/profile_man.inc
@@ -499,3 +505,29 @@ use berry_label key gText_FirmSlash
 # Dewford's trend is two Easy Chat words, each up to 12 letters, plus a space.
 var file data/maps/DewfordTown/scripts.inc STR_VAR_1=150 STR_VAR_2=150
 var file data/maps/DewfordTown_Hall/scripts.inc STR_VAR_1=150 STR_VAR_2=150
+
+# Field conversations shared between the Slateport maps, TV and the tent.
+use field key SlateportCity_*
+var key SlateportCity_Text_ExchangeBerryPowderForItem STR_VAR_1=78
+var key SlateportCity_BattleTentLobby_Text_ReceivedPrize STR_VAR_1=78
+
+# DetermineCyclingRoadResults includes the fractional part and the seconds suffix.
+var key Route110_Text_CyclingChallengeResultSummary STR_VAR_2=84
+var key Route110_Text_BestRecord STR_VAR_2=84
+# Game Corner confirmations use a TM with a move, or a doll name.
+var key MauvilleCity_GameCorner_Text_SoYourChoiceIsTheTMX STR_VAR_2=72
+var key MauvilleCity_GameCorner_Text_SoYourChoiceIsX STR_VAR_1=96
+var key MauvilleCity_GameCorner_Text_NoRoomForPlacingDecor STR_VAR_1=96
+var key MauvilleCity_PokemonCenter_1F_Text_YouveNoRoomForThis STR_VAR_2=48
+var key MauvilleCity_PokemonCenter_1F_Text_SoWellTradeTheseDecor STR_VAR_2=90 STR_VAR_3=90
+var key MauvilleCity_PokemonCenter_1F_Text_YouDidStatXTimes STR_VAR_2=208
+use field key VerdanturfTown_*
+use field key BattleTentLobby_Text_ExplainLevelRules
+# IncrementGameStat saturates at 0xFFFFFF (8 digits). Trainer names are 7 letters.
+var key MauvilleCity_PokemonCenter_1F_Text_*Story STR_VAR_1=48 STR_VAR_3=42
+var key MauvilleCity_PokemonCenter_1F_Text_HaveYouHeardOfWord STR_VAR_1=72
+# Glass Workshop items include both flutes and furniture.
+var key Route113_GlassWorkshop_Text_* STR_VAR_1=72 STR_VAR_2=24
+var key Route113_GlassWorkshop_Text_NotEnoughAshNeedX STR_VAR_1=18
+use field key FallarborTown_*
+var key FallarborTown_BattleTentLobby_Text_ReceivedPrize STR_VAR_1=78
