@@ -80,7 +80,8 @@ int PlatformBattleViewMargin(void)
     return ppu_line_width() == PPU_VIEW_WIDTH ? PPU_VIEW_MARGIN : 0;
 }
 
-void PlatformBattleViewShow(const unsigned short *bg0, const unsigned short bias[4][2], unsigned no_margins)
+void PlatformBattleViewShow(const unsigned short *bg0, const unsigned short bias[4][2], unsigned no_margins,
+                            unsigned first_block)
 {
     struct ppu_wide_view view = {
         .margin = {PPU_MARGIN_WIDE_MAP, PPU_MARGIN_OWN_MAP, PPU_MARGIN_OWN_MAP, PPU_MARGIN_OWN_MAP},
@@ -91,9 +92,12 @@ void PlatformBattleViewShow(const unsigned short *bg0, const unsigned short bias
         if (no_margins & (1u << bg)) {
             view.margin[bg] = PPU_MARGIN_NONE;
             view.map[bg] = NULL;
-        } else if (bg == 3) {
+        } else if (bg == 3 && bg3_margin != PPU_MARGIN_OWN_MAP) {
             view.margin[bg] = bg3_margin;
             view.wrap[bg] = bg3_wrap;
+        } else if (bg > 0 && (first_block & (1u << bg))) {
+            view.margin[bg] = PPU_MARGIN_OWN_WRAP;
+            view.wrap[bg] = 256;
         }
     }
     memcpy(view.hofs_bias, bias, sizeof view.hofs_bias);

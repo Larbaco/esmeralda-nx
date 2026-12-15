@@ -116,6 +116,18 @@ black frame, or on a faded one whose margins are black.
   read on past the screen, the margins would show the platforms' tips
   (column 29 rows 6-9, column 0 rows 12-13), so there they read the plain
   half 24 dots in from the screen's edges.
+- **A move's own background** (patch 0093: PSYCHIC, NIGHT SHADE, THUNDER,
+  GUILLOTINE...) replaces the environment in BG3's first screen block, and
+  the second block keeps the environment's right half. While one is loaded
+  BG3's margins extend the move's picture instead of reading on past the
+  screen (`PlatformBattleViewMoveBg`, `platform/battle_view.c`): a block
+  that repeats (every 32 columns or fewer) wraps at 256 dots, as the GBA
+  shows these backgrounds when an animation scrolls them; when only the 30
+  columns the GBA shows repeat (PSYCHIC: columns 30-31 hold other tiles),
+  their pattern repeats; a picture that does not repeat (CRUNCH's vignette,
+  HYPER FANG's rays) is mirrored at the screen's edges, with no seam.
+  FISSURE's map fills both blocks and reads its own. The PPU margin kinds
+  are `PPU_MARGIN_OWN_WRAP` and `PPU_MARGIN_OWN_MIRROR` (`platform/ppu.h`).
 - **The text box and the menus** (BG0) reach both edges. The first time
   the battle's V-Blank handler shows a new copy of the box in BG0's buffer,
   each box row's two outer columns on each side (the border: the message
@@ -243,12 +255,12 @@ Battles:
 - Screens opened from a battle stay pillarboxed: the bag, the party and
   the summary, the Pokedex page after a catch, the naming screen, and the
   evolution scene after a battle (with the GBA's text box).
-- Checked on the two replays only: wild and trainer battles in grass,
-  Petalburg Woods and Roxanne's gym, the moves those Pokemon use. Double,
-  link, Battle Frontier and safari battles, the trade evolution and move
-  animations with a BG background beyond the route's are not run; their BGs
-  draw their own maps in the margins, which shows what lies past the GBA's
-  edge of each map.
+- Checked on the two replays and on `tests/wide-battles2` (fixtures made
+  from the menus replay's save, `docs/NEXT.md` "Wide battles 2"): every
+  move background a battle loads, SURF and HYPER BEAM, a double battle, the
+  level-up banner, a Safari battle, and the Battle Frontier, contest and
+  partner cases that file lists. Link battles need a link and are not run;
+  the trade evolution is not run.
 - A window that reaches the GBA's right edge on BG1 or BG2 ends there, as
   the GBA puts it: the level-up box (BG1 columns 18-29) and the level-up
   banner (BG2 columns 18-29) have the scene beside them in the right

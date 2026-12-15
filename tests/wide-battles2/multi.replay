@@ -1,0 +1,95 @@
+# A multi battle with an in-game partner (tests/wide-battles2/run.sh,
+# case-multi.sh): Mossdeep's Space Center, second floor, where STEVEN fights
+# MAXIE and TABITHA beside the player (BATTLE_TYPE_INGAME_PARTNER |
+# BATTLE_TYPE_MULTI | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_TWO_OPPONENTS), the
+# battle that uses the link battles' multi layout: the partner's Pokemon on
+# the player's side, two opposing trainers, party screens that show both
+# teams. The fixture's Space Center has the grunts beaten and STEVEN already
+# talked to, so A on him asks "Are you ready?"; the player's party is a
+# level 5 WURMPLE that the foes faint and a level 100 BLAZIKEN.
+# The script: ready, YES, the party's two Pokemon chosen (ENTER on each,
+# then CONFIRM), the battle's party screen and intro, the first turn by hand
+# (the action menu, the party screen from it, FIGHT, the move menu, the
+# target), then the automatic player, which stops when the party screen
+# asks for the next Pokemon (the lead fainted: the second is sent out), to
+# the battle's end, and the scene after it.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+expect map=MAP_MOSSDEEP_CITY_SPACE_CENTER_2F
+walk-to 2 8
+face LEFT
+press A until task:script_menu.c:Task_HandleYesNoInput max 1200
+wait 20
+screenshot ready
+press A
+
+# ChooseHalfPartyForBattle: ENTER the first Pokemon, then the second.
+press A until task:party_menu.c:Task_HandleChooseMonInput max 1200
+wait 30
+screenshot choose-half
+press A
+wait 30
+press A
+wait 30
+press DOWN
+press A
+wait 30
+press A
+wait 30
+screenshot choose-half-entered
+press START
+wait 20
+press A
+
+# The battle: the transition, the multi party screen, the intro.
+press A until cb2=CB2_InitBattle max 3000
+log multi battle starts
+expect u16:gPartnerTrainerId != 0
+wait-until cb2=CB2_UpdatePartyMenu max 900
+wait 40
+screenshot multi-party
+press A until choosing max 3000
+wait 20
+screenshot action
+expect u8:gBattlersCount = 4
+
+# The first turn: the party screen from the action menu, FIGHT, the move
+# menu, the move on the first foe.
+press DOWN
+press A
+wait-until cb2=CB2_UpdatePartyMenu max 900
+wait 40
+screenshot battle-party
+press B until choosing max 900
+wait 20
+press UP
+press A
+wait 30
+screenshot move-menu
+press A
+wait 30
+screenshot target
+press A
+
+# The rest by the automatic player; when the lead has fainted, the party
+# screen (the multi layout, no CANCEL way out) sends the second one out.
+label fight
+auto until !in_battle | cb2=CB2_UpdatePartyMenu max 20000
+goto over if !in_battle
+log the lead fainted: the party screen
+wait 60
+screenshot switch-party
+press RIGHT
+press A
+wait 40
+screenshot switch-menu
+press A
+wait 100
+screenshot switch-done
+goto fight
+label over
+log multi battle over
+wait 300
+screenshot after

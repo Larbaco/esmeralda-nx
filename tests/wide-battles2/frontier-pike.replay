@@ -1,0 +1,112 @@
+# Battle Frontier, Battle Pike (tests/wide-battles2/case-frontier.sh): from a
+# fixture in the Pike's lobby, the challenge at Lv. 50 with three strong
+# Pokemon (the fixture's stats are a test's knob), then four rooms of the
+# hallway. Each room is picked at the three-door room (the centre door, left,
+# right, centre; which room lies behind a door is the game's own draw, the
+# same on every run): the Pike's wild Pokemon room (the player walks its
+# length and fights what comes), a healing room, and a room with a trainer
+# (a battle in the Pike's rules).
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+# The attendant stands one tile up.
+face UP
+call challenge
+call pick3
+# "Okay to save before entering?": yes; then the game's own save prompt.
+press A until task:Task_HandleYesNoInput max 900
+wait 20
+press A
+wait 20
+press A until map=MAP_BATTLE_FRONTIER_BATTLE_PIKE_THREE_PATH_ROOM max 3000
+log frontier: pike: first three-door room
+call pathC
+call room
+call pathL
+call room
+call pathR
+call room
+call pathC
+call room
+log frontier: pike: four rooms done
+wait 100
+screenshot last-room
+goto end
+
+# Walk to a door of the three-door room (the doors are at x = 2, 6 and 10) and
+# through it, after the room's own talk (a hint, the attendant).
+label pathL
+call doors
+walk-to 2 4
+hold UP until map!=MAP_BATTLE_FRONTIER_BATTLE_PIKE_THREE_PATH_ROOM max 600
+return
+label pathC
+call doors
+walk-to 6 4
+hold UP until map!=MAP_BATTLE_FRONTIER_BATTLE_PIKE_THREE_PATH_ROOM max 600
+return
+label pathR
+call doors
+walk-to 10 4
+hold UP until map!=MAP_BATTLE_FRONTIER_BATTLE_PIKE_THREE_PATH_ROOM max 600
+return
+label doors
+wait 80
+press A until field & !locked max 3000
+screenshot doors
+return
+
+# A room: its talk (a trainer's, a nurse's) until the player is free or a
+# battle begins; a trainer's battle, then the walk to the room's far door,
+# which a wild Pokemon room makes a walk with its battles.
+label room
+wait 80
+press A until in_battle | field & !locked max 4000
+goto fight if in_battle
+label leave
+walk-to 4 4 max 9000
+hold UP until map=MAP_BATTLE_FRONTIER_BATTLE_PIKE_THREE_PATH_ROOM max 600
+return
+label fight
+log frontier: pike: trainer battle
+auto until !in_battle max 20000
+press A until field & !locked max 3000
+goto leave
+
+# The attendant's menu (CHALLENGE), then the level mode (LV. 50).
+label challenge
+press A until task:script_menu.c:Task_HandleMultichoiceInput max 900
+wait 20
+press A
+wait 10
+wait-until !task:script_menu.c:Task_HandleMultichoiceInput max 100
+press A until task:script_menu.c:Task_HandleMultichoiceInput max 900
+wait 20
+press A
+wait 10
+return
+
+# The party menu: the first three Pokemon, ENTER each, then CONFIRM.
+label pick3
+press A until cb2=CB2_UpdatePartyMenu max 900
+wait 60
+press A
+wait 30
+press A
+wait 30
+press DOWN
+press A
+wait 30
+press A
+wait 30
+press DOWN
+press A
+wait 30
+press A
+wait 30
+press A
+wait 60
+return
+
+label end

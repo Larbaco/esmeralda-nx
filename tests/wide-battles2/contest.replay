@@ -1,0 +1,309 @@
+# A Pokemon Contest, entered and played to the end of its results screen
+# (tests/wide-battles2/run.sh, case-contest.sh): Lilycove's contest lobby, the
+# receptionist (ENTER, NORMAL rank, COOL contest, the lead), the lead's walk
+# to the Cool hall, the hall's introduction of the four entries (the overworld
+# map, in the hall's own field), the five rounds of appeals (the move
+# selection, each contestant's move animation in contest mode, the judge, the
+# hearts and the applause), "all out of appeal time", and the results
+# screen's announcements down to the winner's banner.
+# The lead is a level 30 ALAKAZAM that knows four moves with an animation of
+# their own, one in each round, from the second round on the next one down
+# the list (the cursor wraps: the fifth round plays the first move again).
+# The run ends in the results screen, before it exits: leaving it natively
+# crashes (Task_FlashStarsAndHearts, contest_util.c, still runs after
+# Task_EndShowContestResults freed the results; on the GBA that reads the
+# BIOS at address 0, here it is a NULL dereference).
+# The five rounds are one routine, written out for the screenshots' names.
+goto start
+
+# One menu: its first entry. The task exists a frame before the box is drawn.
+label multichoice
+press A until task:script_menu.c:Task_HandleMultichoiceInput max 1200
+wait 20
+press A
+wait-until !task:script_menu.c:Task_HandleMultichoiceInput max 200
+return
+
+label start
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+expect map=MAP_LILYCOVE_CITY_CONTEST_LOBBY
+
+# The receptionist: ENTER, then the rank (NORMAL), the contest (COOL) and
+# the Pokemon (the first). A menu takes the A that opens it a few frames
+# after its task starts.
+face UP
+call multichoice
+call multichoice
+call multichoice
+press A until task:party_menu.c:Task_HandleChooseMonInput max 1200
+wait 30
+screenshot lobby-party
+press A
+wait 30
+press A
+press A until map=MAP_CONTEST_HALL_COOL max 3000
+log in the Cool contest hall
+wait 120
+screenshot hall-start
+
+# The hall's introduction of the entries, to the first screen of the contest.
+press A until cb2=CB2_ContestMain max 8000
+log contest begins
+
+# --- round 1
+wait-until task:contest.c:Task_TryShowMoveSelectScreen max 3000
+wait 10
+screenshot round1-text
+press A
+wait-until task:contest.c:Task_HandleMoveSelectInput | task:contest.c:Task_DoAppeals max 900
+goto round1-appeals if task:contest.c:Task_DoAppeals
+wait 30
+screenshot round1-select
+press A
+label round1-appeals
+wait-until task:contest.c:Task_DoAppeals max 2000
+wait-until u8:gAnimScriptActive | task:contest.c:Task_UpdateHeartSliders max 3000
+goto round1-hearts if task:contest.c:Task_UpdateHeartSliders
+wait 40
+screenshot round1-appeal1
+wait-until !u8:gAnimScriptActive max 600
+wait-until u8:gAnimScriptActive | task:contest.c:Task_UpdateHeartSliders max 3000
+goto round1-hearts if task:contest.c:Task_UpdateHeartSliders
+wait 40
+screenshot round1-appeal2
+wait-until !u8:gAnimScriptActive max 600
+wait-until u8:gAnimScriptActive | task:contest.c:Task_UpdateHeartSliders max 3000
+goto round1-hearts if task:contest.c:Task_UpdateHeartSliders
+wait 40
+screenshot round1-appeal3
+wait-until !u8:gAnimScriptActive max 600
+wait-until u8:gAnimScriptActive | task:contest.c:Task_UpdateHeartSliders max 3000
+goto round1-hearts if task:contest.c:Task_UpdateHeartSliders
+wait 40
+screenshot round1-appeal4
+wait-until !u8:gAnimScriptActive max 600
+wait-until task:contest.c:Task_UpdateHeartSliders max 3000
+label round1-hearts
+wait 30
+screenshot round1-hearts
+wait-until task:contest.c:Task_PrintRoundResultText max 3000
+wait 80
+screenshot round1-result
+press A until task:contest.c:Task_DisplayAppealNumberText | task:contest.c:Task_WaitForOutOfTimeMsg max 3000
+
+# --- round 2
+wait-until task:contest.c:Task_TryShowMoveSelectScreen max 3000
+wait 10
+screenshot round2-text
+press A
+wait-until task:contest.c:Task_HandleMoveSelectInput | task:contest.c:Task_DoAppeals max 900
+goto round2-appeals if task:contest.c:Task_DoAppeals
+wait 30
+screenshot round2-select
+press DOWN
+wait 10
+screenshot round2-select-down
+press A
+label round2-appeals
+wait-until task:contest.c:Task_DoAppeals max 2000
+wait-until u8:gAnimScriptActive | task:contest.c:Task_UpdateHeartSliders max 3000
+goto round2-hearts if task:contest.c:Task_UpdateHeartSliders
+wait 40
+screenshot round2-appeal1
+wait-until !u8:gAnimScriptActive max 600
+wait-until u8:gAnimScriptActive | task:contest.c:Task_UpdateHeartSliders max 3000
+goto round2-hearts if task:contest.c:Task_UpdateHeartSliders
+wait 40
+screenshot round2-appeal2
+wait-until !u8:gAnimScriptActive max 600
+wait-until u8:gAnimScriptActive | task:contest.c:Task_UpdateHeartSliders max 3000
+goto round2-hearts if task:contest.c:Task_UpdateHeartSliders
+wait 40
+screenshot round2-appeal3
+wait-until !u8:gAnimScriptActive max 600
+wait-until u8:gAnimScriptActive | task:contest.c:Task_UpdateHeartSliders max 3000
+goto round2-hearts if task:contest.c:Task_UpdateHeartSliders
+wait 40
+screenshot round2-appeal4
+wait-until !u8:gAnimScriptActive max 600
+wait-until task:contest.c:Task_UpdateHeartSliders max 3000
+label round2-hearts
+wait 30
+screenshot round2-hearts
+wait-until task:contest.c:Task_PrintRoundResultText max 3000
+wait 80
+screenshot round2-result
+press A until task:contest.c:Task_DisplayAppealNumberText | task:contest.c:Task_WaitForOutOfTimeMsg max 3000
+
+# --- round 3
+wait-until task:contest.c:Task_TryShowMoveSelectScreen max 3000
+wait 10
+screenshot round3-text
+press A
+wait-until task:contest.c:Task_HandleMoveSelectInput | task:contest.c:Task_DoAppeals max 900
+goto round3-appeals if task:contest.c:Task_DoAppeals
+wait 30
+screenshot round3-select
+press DOWN
+wait 10
+screenshot round3-select-down
+press A
+label round3-appeals
+wait-until task:contest.c:Task_DoAppeals max 2000
+wait-until u8:gAnimScriptActive | task:contest.c:Task_UpdateHeartSliders max 3000
+goto round3-hearts if task:contest.c:Task_UpdateHeartSliders
+wait 40
+screenshot round3-appeal1
+wait-until !u8:gAnimScriptActive max 600
+wait-until u8:gAnimScriptActive | task:contest.c:Task_UpdateHeartSliders max 3000
+goto round3-hearts if task:contest.c:Task_UpdateHeartSliders
+wait 40
+screenshot round3-appeal2
+wait-until !u8:gAnimScriptActive max 600
+wait-until u8:gAnimScriptActive | task:contest.c:Task_UpdateHeartSliders max 3000
+goto round3-hearts if task:contest.c:Task_UpdateHeartSliders
+wait 40
+screenshot round3-appeal3
+wait-until !u8:gAnimScriptActive max 600
+wait-until u8:gAnimScriptActive | task:contest.c:Task_UpdateHeartSliders max 3000
+goto round3-hearts if task:contest.c:Task_UpdateHeartSliders
+wait 40
+screenshot round3-appeal4
+wait-until !u8:gAnimScriptActive max 600
+wait-until task:contest.c:Task_UpdateHeartSliders max 3000
+label round3-hearts
+wait 30
+screenshot round3-hearts
+wait-until task:contest.c:Task_PrintRoundResultText max 3000
+wait 80
+screenshot round3-result
+press A until task:contest.c:Task_DisplayAppealNumberText | task:contest.c:Task_WaitForOutOfTimeMsg max 3000
+
+# --- round 4
+wait-until task:contest.c:Task_TryShowMoveSelectScreen max 3000
+wait 10
+screenshot round4-text
+press A
+wait-until task:contest.c:Task_HandleMoveSelectInput | task:contest.c:Task_DoAppeals max 900
+goto round4-appeals if task:contest.c:Task_DoAppeals
+wait 30
+screenshot round4-select
+press DOWN
+wait 10
+screenshot round4-select-down
+press A
+label round4-appeals
+wait-until task:contest.c:Task_DoAppeals max 2000
+wait-until u8:gAnimScriptActive | task:contest.c:Task_UpdateHeartSliders max 3000
+goto round4-hearts if task:contest.c:Task_UpdateHeartSliders
+wait 40
+screenshot round4-appeal1
+wait-until !u8:gAnimScriptActive max 600
+wait-until u8:gAnimScriptActive | task:contest.c:Task_UpdateHeartSliders max 3000
+goto round4-hearts if task:contest.c:Task_UpdateHeartSliders
+wait 40
+screenshot round4-appeal2
+wait-until !u8:gAnimScriptActive max 600
+wait-until u8:gAnimScriptActive | task:contest.c:Task_UpdateHeartSliders max 3000
+goto round4-hearts if task:contest.c:Task_UpdateHeartSliders
+wait 40
+screenshot round4-appeal3
+wait-until !u8:gAnimScriptActive max 600
+wait-until u8:gAnimScriptActive | task:contest.c:Task_UpdateHeartSliders max 3000
+goto round4-hearts if task:contest.c:Task_UpdateHeartSliders
+wait 40
+screenshot round4-appeal4
+wait-until !u8:gAnimScriptActive max 600
+wait-until task:contest.c:Task_UpdateHeartSliders max 3000
+label round4-hearts
+wait 30
+screenshot round4-hearts
+wait-until task:contest.c:Task_PrintRoundResultText max 3000
+wait 80
+screenshot round4-result
+press A until task:contest.c:Task_DisplayAppealNumberText | task:contest.c:Task_WaitForOutOfTimeMsg max 3000
+
+# --- round 5
+wait-until task:contest.c:Task_TryShowMoveSelectScreen max 3000
+wait 10
+screenshot round5-text
+press A
+wait-until task:contest.c:Task_HandleMoveSelectInput | task:contest.c:Task_DoAppeals max 900
+goto round5-appeals if task:contest.c:Task_DoAppeals
+wait 30
+screenshot round5-select
+press DOWN
+wait 10
+screenshot round5-select-down
+press A
+label round5-appeals
+wait-until task:contest.c:Task_DoAppeals max 2000
+wait-until u8:gAnimScriptActive | task:contest.c:Task_UpdateHeartSliders max 3000
+goto round5-hearts if task:contest.c:Task_UpdateHeartSliders
+wait 40
+screenshot round5-appeal1
+wait-until !u8:gAnimScriptActive max 600
+wait-until u8:gAnimScriptActive | task:contest.c:Task_UpdateHeartSliders max 3000
+goto round5-hearts if task:contest.c:Task_UpdateHeartSliders
+wait 40
+screenshot round5-appeal2
+wait-until !u8:gAnimScriptActive max 600
+wait-until u8:gAnimScriptActive | task:contest.c:Task_UpdateHeartSliders max 3000
+goto round5-hearts if task:contest.c:Task_UpdateHeartSliders
+wait 40
+screenshot round5-appeal3
+wait-until !u8:gAnimScriptActive max 600
+wait-until u8:gAnimScriptActive | task:contest.c:Task_UpdateHeartSliders max 3000
+goto round5-hearts if task:contest.c:Task_UpdateHeartSliders
+wait 40
+screenshot round5-appeal4
+wait-until !u8:gAnimScriptActive max 600
+wait-until task:contest.c:Task_UpdateHeartSliders max 3000
+label round5-hearts
+wait 30
+screenshot round5-hearts
+wait-until task:contest.c:Task_PrintRoundResultText max 3000
+wait 80
+screenshot round5-result
+press A until task:contest.c:Task_DisplayAppealNumberText | task:contest.c:Task_WaitForOutOfTimeMsg max 3000
+
+# --- the end of the appeals: "all out of appeal time", the curtain, the fade
+# out of the contest, the hall's announcement, the results screen.
+wait 20
+screenshot out-of-time
+press A until cb2!=CB2_ContestMain max 3000
+log contest over
+press A until cb2=CB2_ShowContestResults max 6000
+log results screen
+wait-until task:contest_util.c:Task_AnnouncePreliminaryResults max 600
+wait 60
+screenshot results-announce
+wait-until task:contest_util.c:Task_ShowPreliminaryResults max 1200
+wait 150
+screenshot results-preliminary
+wait-until task:contest_util.c:Task_ShowRound2Results max 2400
+wait 150
+screenshot results-round2
+wait-until task:contest_util.c:Task_AnnounceWinner max 2400
+wait 120
+screenshot results-winner
+wait-until task:contest_util.c:Task_ShowWinnerMonBanner max 2400
+wait 120
+screenshot results-banner
+# The winner's banner and the confetti, then the screen waits for an A: it
+# is not pressed.
+wait-until task:contest_util.c:Task_SetSeenWinnerMon max 3000
+wait 20
+screenshot results-final
+log results screen done
+
+# A leaves the results screen (patch 0069: the port crashed here), then the
+# hall's congratulations and the ribbon, back to the lobby.
+press A until cb2!=CB2_ShowContestResults max 3000
+log left the results screen
+press A until map=MAP_LILYCOVE_CITY_CONTEST_LOBBY & field max 12000
+screenshot lobby-after
+log back in the lobby

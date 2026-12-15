@@ -1,0 +1,37 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 16:26:21 -0300
+Subject: [PATCH] native: the contest results' flashing after their data is
+ freed
+
+Task_FlashStarsAndHearts is never destroyed. Leaving the results screen,
+Task_EndShowContestResults frees sContestResults in the same RunTasks
+pass, and the flashing task then wrote through NULL (the GBA writes into
+its BIOS, which ignores it) until the field's set-up resets the tasks:
+the port crashed after every contest. The task now skips that write
+once the data is freed; its palette blends run as on the GBA. Found by
+tests/wide-battles2 (contest).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/contest_util.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/src/contest_util.c b/src/contest_util.c
+index 3eebef9d7..c0ba0a71a 100644
+--- a/src/contest_util.c
++++ b/src/contest_util.c
+@@ -1098,6 +1098,13 @@ static void Task_FlashStarsAndHearts(u8 taskId)
+         BlendPalette(BG_PLTT_ID(6) + 14, 1, gTasks[taskId].tCoeff, RGB(30, 29, 29));
+     }
+ 
++#ifdef PLATFORM_NATIVE
++    // Nothing destroys this task: it runs on after Task_EndShowContestResults
++    // freed sContestResults in the same RunTasks, and until the field's set-up
++    // resets the tasks. The GBA writes through NULL into its BIOS (ignored).
++    if (sContestResults == NULL)
++        return;
++#endif
+     if (gTasks[taskId].tCoeff == 0)
+         sContestResults->data->pointsFlashing = FALSE;
+     else

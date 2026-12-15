@@ -1,0 +1,258 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 16:25:47 -0300
+Subject: [PATCH] native: the Battle Arena's referee box and BG2 in the wide
+ frame
+
+The Battle Arena draws its referee's box over the message box and erases
+it back (DrawArenaRefereeTextBox, EraseArenaRefereeTextBox) in BG0's
+buffer. Patch 0090 widens a box once per buffer, so after the first
+erase the box kept the GBA's border at the screen's edges beside the one
+moved to the frame's edges (a double border on every Arena battle frame
+after the first judgment). Each now asks for the box to be widened again
+(BattleViewTextboxChanged), and the referee's box is widened as the
+message box is (its border to the frame's edges).
+
+The Arena also gives BG2 the buffer BG1 has, 256 x 512 dots: read as
+BG2's 512 x 256 map, its second block (never shown on the GBA) holds
+BG1's lower half, the Arena's windows, and the right margin showed the
+first letters of the move names there. In the Arena BG2's margins read
+its first block only (PlatformBattleViewShow's first_block). Found by
+tests/wide-battles2 (frontier-arena). Nothing changes with --narrow.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ include/battle_bg.h            |  1 +
+ include/dma3.h                 |  3 ++
+ include/platform/battle_view.h |  6 ++-
+ src/battle_arena.c             |  9 ++++
+ src/battle_bg.c                | 80 +++++++++++++++++++++++++++++++---
+ src/dma3_manager.c             | 17 ++++++++
+ 6 files changed, 107 insertions(+), 9 deletions(-)
+
+diff --git a/include/battle_bg.h b/include/battle_bg.h
+index 7c203f116..4a05f926b 100644
+--- a/include/battle_bg.h
++++ b/include/battle_bg.h
+@@ -12,6 +12,7 @@ bool8 LoadChosenBattleElement(u8 caseId);
+ #ifdef PLATFORM_NATIVE
+ void ShowBattleWideView(void);
+ void BattleViewMoveBgLoaded(u16 bgId, const u32 *tilemap);
++void BattleViewTextboxChanged(void);
+ #endif
+ 
+ #endif // GUARD_BATTLE_BG_H
+diff --git a/include/dma3.h b/include/dma3.h
+index 8eff34f55..86945ad5b 100644
+--- a/include/dma3.h
++++ b/include/dma3.h
+@@ -47,6 +47,9 @@
+ #define Dma3FillLarge32_(value, dest, size) Dma3FillLarge_(value, dest, size, 32)
+ 
+ void ClearDma3Requests(void);
++#ifdef PLATFORM_NATIVE
++bool8 IsDma3CopyQueuedFrom(const void *src);
++#endif
+ void ProcessDma3Requests(void);
+ s16 RequestDma3Copy(const void *src, void *dest, u16 size, u8 mode);
+ s16 RequestDma3Fill(s32 value, void *dest, u16 size, u8 mode);
+diff --git a/include/platform/battle_view.h b/include/platform/battle_view.h
+index 8058dc0fc..c5381eff3 100644
+--- a/include/platform/battle_view.h
++++ b/include/platform/battle_view.h
+@@ -23,8 +23,10 @@ int PlatformBattleViewMargin(void);
+ // x + BGxHOFS + bias[x][1], wrapping at the map's width. The platform copies
+ // the map. Only the next frame: the battle shows it again from every V-Blank
+ // handler while its screen is up. The BGs in no_margins (bit n: BGn) draw
+-// nothing in the margins instead.
+-void PlatformBattleViewShow(const unsigned short *bg0, const unsigned short bias[4][2], unsigned no_margins);
++// nothing in the margins instead; those in first_block read only their map's
++// first screen block, wrapping at 256 dots as a 256-dot BG would.
++void PlatformBattleViewShow(const unsigned short *bg0, const unsigned short bias[4][2], unsigned no_margins,
++                            unsigned first_block);
+ 
+ // A move's background id, just loaded into BG3's map (map: its first screen
+ // block, columns x rows entries, 32 or 64 across), or -1 and NULL when the
+diff --git a/src/battle_arena.c b/src/battle_arena.c
+index f452ed4ec..4ad036478 100644
+--- a/src/battle_arena.c
++++ b/src/battle_arena.c
+@@ -5,6 +5,9 @@
+ #include "battle_setup.h"
+ #include "battle_tower.h"
+ #include "bg.h"
++#ifdef PLATFORM_NATIVE
++#include "battle_bg.h"
++#endif
+ #include "decompress.h"
+ #include "event_data.h"
+ #include "frontier_util.h"
+@@ -791,6 +794,9 @@ void DrawArenaRefereeTextBox(void)
+     FillBgTilemapBufferRect(0, 0x834, 2,  19, width - 2, 1, palNum);
+     FillBgTilemapBufferRect(0, 0x835, 28, 19, 1,  1, palNum);
+     FillBgTilemapBufferRect(0, 0x836, 29, 19, 1,  1, palNum);
++#ifdef PLATFORM_NATIVE
++    BattleViewTextboxChanged();
++#endif
+ }
+ 
+ void EraseArenaRefereeTextBox(void)
+@@ -816,4 +822,7 @@ void EraseArenaRefereeTextBox(void)
+     FillBgTilemapBufferRect(0, 0xF, 2, 19, width, 1, palNum);
+     FillBgTilemapBufferRect(0, 0x10, 28, 19, 1, 1, palNum);
+     FillBgTilemapBufferRect(0, 0x11, 29, 19, 1, 1, palNum);
++#ifdef PLATFORM_NATIVE
++    BattleViewTextboxChanged();
++#endif
+ }
+diff --git a/src/battle_bg.c b/src/battle_bg.c
+index 73e4d11a8..4f49234c1 100644
+--- a/src/battle_bg.c
++++ b/src/battle_bg.c
+@@ -742,25 +742,78 @@ static const void *sWideTextboxBuffer;
+ // loads the same text box and stays narrow). Moves only the border cells
+ // still in place: windows and cursors may have been put over columns 1 and
+ // 28 since the box was copied. False when the buffer does not hold the box.
+-static bool32 WidenTextbox(u16 *tilemap)
++// The Battle Arena's referee box (DrawArenaRefereeTextBox) over the message
++// box's rows 14-19: the text box with those rows as that function draws them.
++static u16 sRefereeBox[BATTLE_VIEW_MAP_ROWS * TILEMAP_COLUMNS];
++
++static void LoadRefereeBox(void)
+ {
+-    u32 row, i;
++    static const u16 edges[3][5] = {
++        // columns 0, 1, 2-27, 28, 29 of row 14, rows 15-18, row 19
++        {0x31, 0x33, 0x34, 0x35, 0x36},
++        {0x37, 0x39, 0x39, 0x39, 0x3A},
++        {0x831, 0x833, 0x834, 0x835, 0x836},
++    };
++    u32 row, column;
+ 
++    memcpy(sRefereeBox, sTextbox, sizeof(sRefereeBox));
++    for (row = 14; row <= 19; row++)
++    {
++        const u16 *edge = edges[row == 14 ? 0 : row == 19 ? 2 : 1];
++        for (column = 0; column < SCREEN_COLUMNS; column++)
++        {
++            u32 kind = column < 2 ? column : column < 28 ? 2 : column - 25;
++            sRefereeBox[row * TILEMAP_COLUMNS + column] = edge[kind] | (7 << 12);
++        }
++    }
++}
++
++static bool32 WidenTextboxWith(u16 *tilemap, const u16 *template);
++static bool8 sTextboxRedrawn;
++
++// The message box or, in the Battle Arena, the referee's box.
++static bool32 WidenTextbox(u16 *tilemap)
++{
+     if (!sTextboxLoaded)
+     {
+         LZDecompressWram(gBattleTextboxTilemap, sTextbox);
++        LoadRefereeBox();
+         sTextboxLoaded = TRUE;
+     }
++    return WidenTextboxWith(tilemap, sTextbox)
++        || ((gBattleTypeFlags & BATTLE_TYPE_ARENA) && WidenTextboxWith(tilemap, sRefereeBox));
++}
++
++// The Battle Arena's referee box is drawn over the message box and erased
++// back to it (DrawArenaRefereeTextBox, EraseArenaRefereeTextBox) in the same
++// buffer: each is a new box to widen, or the GBA's border would stay at the
++// screen's edges beside the moved one.
++// It is widened when the game queues the buffer's copy to VRAM, so the box
++// changes on screen in the frame it does on the GBA (the Arena draws it some
++// frames before it copies it).
++
++void BattleViewTextboxChanged(void)
++{
++    sTextboxRedrawn = TRUE;
++}
++
++static bool32 WidenTextboxWith(u16 *tilemap, const u16 *template)
++{
++    u32 row, i;
++
+     for (row = 0; row < BATTLE_VIEW_MAP_ROWS; row++)
+     {
+-        const u16 *box = &sTextbox[row * TILEMAP_COLUMNS];
+-        if (box[0] != 0 && tilemap[row * TILEMAP_COLUMNS] != box[0])
++        const u16 *box = &template[row * TILEMAP_COLUMNS];
++        u16 first = tilemap[row * TILEMAP_COLUMNS];
++        // A row widened before keeps the fill where its border was: the
++        // Arena's referee box redraws rows 14-19 only.
++        if (box[0] != 0 && first != box[0] && !(box[SCREEN_COLUMNS - 1] != 0 && first == box[2]))
+             return FALSE;
+     }
+     memset(sWideTextbox, 0xFF, sizeof(sWideTextbox));
+     for (row = 0; row < BATTLE_VIEW_MAP_ROWS; row++)
+     {
+-        const u16 *box = &sTextbox[row * TILEMAP_COLUMNS];
++        const u16 *box = &template[row * TILEMAP_COLUMNS];
+         u16 *gba = &tilemap[row * TILEMAP_COLUMNS];
+         u16 *wide = &sWideTextbox[row * BATTLE_VIEW_MAP_COLUMNS];
+ 
+@@ -776,7 +829,10 @@ static bool32 WidenTextbox(u16 *tilemap)
+                 gba[SCREEN_COLUMNS - 1 - i] = box[SCREEN_COLUMNS - 3];
+         }
+     }
+-    CopyBgTilemapBufferToVram(0); // in this V-Blank: the DMA3 queue runs after the handler
++    // In this V-Blank: the DMA3 queue runs after the handler (a copy the game
++    // has queued already reads the widened buffer).
++    if (!IsDma3CopyQueuedFrom(tilemap))
++        CopyBgTilemapBufferToVram(0);
+     sWideTextboxBuffer = tilemap;
+     return TRUE;
+ }
+@@ -841,6 +897,11 @@ void ShowBattleWideView(void)
+ 
+     if (margin == 0 || tilemap == NULL || GetBgAttribute(0, BG_ATTR_MAPBASEINDEX) != gBattleBgTemplates[0].mapBaseIndex)
+         return;
++    if (sTextboxRedrawn && IsDma3CopyQueuedFrom(tilemap))
++    {
++        sTextboxRedrawn = FALSE;
++        sWideTextboxBuffer = NULL;
++    }
+     if (tilemap != sWideTextboxBuffer && !WidenTextbox(tilemap))
+         return;
+     // After a catch BG3 shows its platform-free half (gBattle_BG3_X 256,
+@@ -852,7 +913,12 @@ void ShowBattleWideView(void)
+         bias[3][0] = 24;
+         bias[3][1] = 512 - 24;
+     }
+-    PlatformBattleViewShow(sWideTextbox, bias, LevelUpBoxShown() ? 1 << 1 : 0);
++    // The Battle Arena gives BG2 the buffer BG1 has (BattleInitBgsAndWindows),
++    // 256 x 512 dots: as BG2's 512 x 256 map its second block, which the GBA
++    // never shows, holds BG1's lower half (the Arena's windows), and the right
++    // margin showed their tiles. BG2 reads its first block there.
++    PlatformBattleViewShow(sWideTextbox, bias, LevelUpBoxShown() ? 1 << 1 : 0,
++                           (gBattleTypeFlags & BATTLE_TYPE_ARENA) ? 1 << 2 : 0);
+ }
+ #endif
+ 
+diff --git a/src/dma3_manager.c b/src/dma3_manager.c
+index d774efe8c..472602820 100644
+--- a/src/dma3_manager.c
++++ b/src/dma3_manager.c
+@@ -181,3 +181,20 @@ s16 CheckForSpaceForDma3Request(s16 index)
+         return 0;
+     }
+ }
++
++#ifdef PLATFORM_NATIVE
++// Whether a copy from src waits in the queue (ProcessDma3Requests reads src
++// then, in the next V-Blank).
++bool8 IsDma3CopyQueuedFrom(const void *src)
++{
++    int i;
++
++    for (i = 0; i < MAX_DMA_REQUESTS; i++)
++    {
++        if (sDma3Requests[i].size != 0 && sDma3Requests[i].src == src
++         && (sDma3Requests[i].mode == DMA_REQUEST_COPY32 || sDma3Requests[i].mode == DMA_REQUEST_COPY16))
++            return TRUE;
++    }
++    return FALSE;
++}
++#endif
