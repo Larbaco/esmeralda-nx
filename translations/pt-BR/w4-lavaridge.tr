@@ -1,0 +1,672 @@
+@ LavaridgeTown_Text_MayNiceBadgesTakeThis
+< MAY: {PLAYER}{KUN}! Long time no see!\p
+< Oh? While I visited the hot springs,\n
+< you got the LAVARIDGE GYM BADGE.\p
+< You must have collected\n
+< good POKéMON…\l
+< No, I believe you raised some.\p
+< I guess it would be okay for you to\n
+< have this.
+> MAY: {PLAYER}{KUN}! Quanto tempo!\p
+> Ué? Enquanto eu estava nas águas\n
+> termais, você ganhou a INSÍGNIA DO\l
+> GINÁSIO de LAVARIDGE!\p
+> Você deve ter capturado ótimos\n
+> POKéMON… Não, acho que foi você que os\l
+> criou tão bem.\p
+> Acho que já posso te dar isto.
+
+@ LavaridgeTown_Text_MayExplainGoGogglesChallengeDad
+< MAY: With those GO-GOGGLES, you'll\n
+< have no trouble getting through the\l
+< desert near ROUTE 111.\p
+< But, wow, {PLAYER}{KUN}…\n
+< Challenging GYMS…\p
+< You're trying hard because you don't\n
+< want to lose to me, I bet!\p
+< {PLAYER}{KUN}, I think I should challenge\n
+< your dad in PETALBURG GYM.\p
+< See you again!
+> MAY: Com os ÓCULOS AREIA, você vai\n
+> atravessar o deserto perto da ROTA 111\l
+> sem problema.\p
+> Mas, puxa, {PLAYER}{KUN}… Até desafiando\n
+> GINÁSIOS…\p
+> Aposto que está se esforçando tanto\n
+> porque não quer perder pra mim!\p
+> {PLAYER}{KUN}, acho que vou desafiar seu pai\n
+> no GINÁSIO DE PETALBURG.\p
+> Até mais!
+
+@ LavaridgeTown_Text_BrendanNiceBadgesTakeThis
+< BRENDAN: {PLAYER}, hey, it's been a while.\n
+< How's it going?\p
+< Hmm…\n
+< That's a decent collection of BADGES.\p
+< All right, then.\n
+< You may as well have this.
+> BRENDAN: Ei, {PLAYER}, quanto tempo!\n
+> Tudo bem?\p
+> Hum… Até que sua coleção de INSÍGNIAS\n
+> está boa.\p
+> Muito bem. Pode ficar com isto.
+
+@ LavaridgeTown_Text_BrendanExplainGoGogglesChallengeDad
+< BRENDAN: Keep those with you if you're\n
+< planning on going into that desert near\l
+< ROUTE 111.\p
+< There should be some POKéMON that\n
+< are exclusively desert-dwellers.\l
+< You might look around for those.\p
+< As for me…\n
+< I'm considering challenging NORMAN,\l
+< the GYM LEADER of PETALBURG.\p
+< Unlike you, {PLAYER}, your dad looks like\n
+< he really is tough.\p
+< See you around!
+> BRENDAN: Leve isso com você se for ao\n
+> deserto perto da ROTA 111.\p
+> Deve ter POKéMON que só vivem no\n
+> deserto. Vale a pena dar uma procurada.\p
+> Quanto a mim… Estou pensando em\n
+> desafiar NORMAN, o LÍDER DO GINÁSIO de\l
+> PETALBURG.\p
+> Ao contrário de você, {PLAYER}, seu pai\n
+> parece ser durão de verdade.\p
+> A gente se vê!
+
+@ LavaridgeTown_Text_HaveEggWillYouTakeIt
+< I have here an EGG.\p
+< I'd hoped to hatch it by covering it in\n
+< hot sand by the hot springs.\l
+< But that doesn't seem to be enough…\p
+< I've heard it would be best if it were\n
+< kept together with POKéMON and\l
+< carried about.\p
+< You are a TRAINER, yes?\n
+< And your POKéMON radiate vitality.\p
+< So, what say you?\n
+< Will you take this EGG to hatch?
+> Tenho um OVO aqui.\p
+> Achei que ia chocar se eu o cobrisse com\n
+> a areia quente perto das águas termais.\l
+> Mas parece que só isso não basta…\p
+> Ouvi dizer que o melhor é levar o OVO pra\n
+> passear junto com outros POKéMON.\p
+> Você treina POKéMON, não é? E os seus\n
+> estão cheios de vida.\p
+> Então, o que me diz? Quer levar este OVO\n
+> pra chocar?
+
+@ LavaridgeTown_Text_HopeYoullWalkPlentyWithEgg
+< Good! I hope you'll walk plenty with\n
+< this here EGG!
+> Ótimo! Espero que você ande bastante\n
+> com esse OVO!
+
+@ LavaridgeTown_Text_ReceivedTheEgg
+< {PLAYER} received the EGG.
+> {PLAYER} recebeu o OVO.
+
+@ LavaridgeTown_Text_NoRoomForThisEgg
+< Oh? You've too many POKéMON.\n
+< There's no room for this EGG…
+> Ué? Você está com POKéMON demais. Não\n
+> sobrou espaço pro OVO…
+
+@ LavaridgeTown_Text_AsYouWishThen
+< As you wish, then…\p
+< If you have a change of heart about\n
+< hatching this EGG, I will be here.
+> Como quiser, então…\p
+> Se mudar de ideia e quiser chocar este\n
+> OVO, estarei aqui.
+
+@ LavaridgeTown_Text_EverySoOftenEggFoundAtDayCare
+< Every so often, an EGG will be found at\n
+< the POKéMON DAY CARE.\p
+< Or at least that's how the rumor goes.
+> De vez em quando, aparece um OVO na\n
+> CRECHE POKéMON.\p
+> Pelo menos é o que dizem por aí.
+
+@ LavaridgeTown_Text_HotSpringsNeverRunDry
+< We draw as much hot water as we need,\n
+< and yet the hot springs never run dry.\p
+< Isn't it magical?\p
+< These hot springs appear near active\n
+< volcanoes. Veins of water under the\l
+< ground are heated by magma to well up\l
+< as hot springs.
+> Por mais água quente que a gente tire,\n
+> as fontes nunca secam.\p
+> Não é uma coisa mágica?\p
+> Essas fontes aparecem perto de\n
+> vulcões ativos. O magma aquece os veios\l
+> de água no subsolo e a água brota\l
+> quentinha na superfície.
+
+@ LavaridgeTown_Text_PokemonNippedBackside
+< Being buried in this hot sand is…\n
+< Sigh…\p
+< So warm and heavenly…\p
+< Eh? Gyaah! Ouch!\p
+< A POKéMON nipped my backside!
+> Ficar debaixo dessa areia quente é…\n
+> Ahhh…\p
+> Que calorzinho gostoso…\p
+> Hein? Aaai! Ai!\p
+> Um POKéMON beliscou meu traseiro!
+
+@ LavaridgeTown_Text_OhYouLikeHotSprings
+< Oh, you like hot springs, do you?\p
+< That's surprising for one as young\n
+< as you.
+> Ah, então você gosta de águas termais?\p
+> Que surpresa, com tão pouca idade!
+
+@ LavaridgeTown_Text_BatheInHotSpringsEveryDay
+< I bathe in the hot springs every day.\p
+< I want to become a beautiful and strong\n
+< GYM LEADER like FLANNERY.
+> Tomo banho nas águas termais todo dia.\p
+> Quero ser uma LÍDER DE GINÁSIO bonita\n
+> e forte como a FLANNERY.
+
+@ LavaridgeTown_Text_IfPokemonInHotSprings
+< If people put POKéMON in hot springs,\n
+< it might be seriously strange.\p
+< Why, it might be an electric bath, or\n
+< a bubble bath, or even a lava bath…
+> Se deixassem os POKéMON entrar nas\n
+> águas termais, ia ser muito estranho.\p
+> Podia virar um banho de choque, de\n
+> espuma ou até de lava…
+
+@ LavaridgeTown_Text_HotSpringsClaims
+< They're claiming that these hot springs\n
+< are good for calming nervous tension,\l
+< relieving aching muscles, solving\l
+< romantic problems, and attracting\l
+< money…
+> Dizem que essas águas termais acalmam\n
+> os nervos, aliviam as dores musculares,\l
+> resolvem problemas de amor e até atraem\l
+> dinheiro…
+
+@ LavaridgeTown_Text_TownSign
+< LAVARIDGE TOWN\p
+< “POKéMON CENTER HOT SPRINGS\n
+< An excellent place for relaxing!”
+> VILA LAVARIDGE\p
+> “ÁGUAS TERMAIS DO CENTRO POKéMON\n
+> Um ótimo lugar pra relaxar!”
+
+@ LavaridgeTown_Text_GymSign
+< LAVARIDGE TOWN POKéMON GYM\n
+< LEADER: FLANNERY\l
+< “One with a fiery passion that burns!”
+> GINÁSIO POKéMON DA VILA LAVARIDGE\n
+> LÍDER: FLANNERY\l
+> “Uma paixão que arde em chamas!”
+
+@ LavaridgeTown_Text_HerbShopSign
+< POKéMON HERB SHOP\n
+< “Bitter taste--better cure!”
+> LOJA DE ERVAS POKéMON\n
+> “Quanto mais amargo, melhor o remédio!”
+
+@ LavaridgeTown_Gym_1F_Text_GymGuideAdvice
+< Hey, how's it going, CHAMPION-\n
+< bound {PLAYER}?\p
+< LAVARIDGE's GYM LEADER FLANNERY\n
+< uses FIRE-type POKéMON.\p
+< Her passion for POKéMON burns stronger\n
+< and hotter than a volcano.\p
+< Don't get too close to her--you'll burn!\n
+< Hose her down with water and then\l
+< go for it!
+> E aí, {PLAYER}? A caminho do título de\n
+> CAMPEÃO?\p
+> FLANNERY, a LÍDER DO GINÁSIO de\n
+> LAVARIDGE, usa POKéMON do tipo FOGO.\p
+> A paixão dela pelos POKéMON arde mais\n
+> que um vulcão.\p
+> Não chegue muito perto ou vai se\n
+> queimar! Dê um banho de água fria nela e\l
+> mande ver!
+
+@ LavaridgeTown_Gym_1F_Text_GymGuidePostVictory
+< Yow! That was a scorching-hot battle!
+> Uau! Essa batalha foi de ferver!
+
+@ LavaridgeTown_Gym_1F_Text_ColeIntro
+< Owowowowow!\n
+< Yikes, it's hot!
+> Ai, ai, ai! Como queima!
+
+@ LavaridgeTown_Gym_1F_Text_ColeDefeat
+< I'm blinded by sweat in my eyes…
+> O suor nos olhos não me deixa enxergar…
+
+@ LavaridgeTown_Gym_1F_Text_ColePostBattle
+< Being buried in hot sand promotes\n
+< circulation.\p
+< It's effective for healing pain in\n
+< your joints.
+> Ficar debaixo da areia quente melhora a\n
+> circulação.\p
+> É ótimo pra aliviar dores nas\n
+> articulações.
+
+@ LavaridgeTown_Gym_1F_Text_AxleIntro
+< I'm trying to relieve my stress.\n
+< Don't come along and stress me out!
+> Estou tentando relaxar. Não venha me\n
+> estressar!
+
+@ LavaridgeTown_Gym_1F_Text_AxleDefeat
+< I hope FLANNERY flames you good!
+> Tomara que a FLANNERY faça você virar\n
+> churrasquinho!
+
+@ LavaridgeTown_Gym_1F_Text_AxlePostBattle
+< Haaah… Whew…\p
+< If you spend too much time buried in\n
+< hot sand, it tuckers you out…
+> Ahhh… Ufa…\p
+> Ficar muito tempo debaixo da areia\n
+> quente acaba com a gente…
+
+@ LavaridgeTown_Gym_B1F_Text_KeeganIntro
+< You must be getting tired by now.\n
+< You'd like to rest in the hot sand,\l
+< wouldn't you?\p
+< But you should know that maintaining\n
+< your willpower is an important ability\l
+< for all TRAINERS.
+> A essa altura, o cansaço já deve ter\n
+> batido. Que tal descansar na areia\l
+> quente?\p
+> Mas saiba que manter a força de\n
+> vontade é essencial pra todo\l
+> TREINADOR.
+
+@ LavaridgeTown_Gym_B1F_Text_KeeganDefeat
+< Play with fire, and be burned…
+> Quem brinca com fogo se queima…
+
+@ LavaridgeTown_Gym_B1F_Text_KeeganPostBattle
+< Your skill is real…\n
+< But our LEADER FLANNERY is strong.\p
+< If you don't watch yourself, you'll be\n
+< burned seriously.
+> Você tem talento mesmo… Mas a nossa\n
+> LÍDER FLANNERY é forte.\p
+> Se não tomar cuidado, vai se queimar pra\n
+> valer.
+
+@ LavaridgeTown_Gym_1F_Text_GeraldIntro
+< Can your POKéMON withstand\n
+< 392-degree heat?
+> Seus POKéMON aguentam um calor de 200\n
+> graus Celsius?
+
+@ LavaridgeTown_Gym_1F_Text_GeraldDefeat
+< It didn't burn hotly enough…
+> Faltou esquentar mais um pouco…
+
+@ LavaridgeTown_Gym_1F_Text_GeraldPostBattle
+< The temperature of magma is\n
+< 392 degrees.\p
+< Your POKéMON beat me, so they should\n
+< easily survive in magma.
+> A temperatura do magma é de 200 graus\n
+> Celsius.\p
+> Seus POKéMON me venceram, então devem\n
+> aguentar o magma sem problema.
+
+@ LavaridgeTown_Gym_1F_Text_DanielleIntro
+< Um…\n
+< Okay, I'll battle with you.
+> Hum… Está bem, vou batalhar com você.
+
+@ LavaridgeTown_Gym_1F_Text_DanielleDefeat
+< Oh, but you're too strong.
+> Ah, mas você é forte demais.
+
+@ LavaridgeTown_Gym_1F_Text_DaniellePostBattle
+< I'm going to be a pretty and strong\n
+< TRAINER just like FLANNERY.
+> Vou ser uma TREINADORA bonita e forte\n
+> como a FLANNERY.
+
+@ LavaridgeTown_Gym_B1F_Text_JaceIntro
+< Come on, get with it!\n
+< Let's go before my feelings cool!
+> Vamos, anime-se! Antes que o meu\n
+> entusiasmo esfrie!
+
+@ LavaridgeTown_Gym_B1F_Text_JaceDefeat
+< It's so hot, and yet my heart is\n
+< clutched by ice…
+> Faz tanto calor, mas meu coração virou\n
+> uma pedra de gelo…
+
+@ LavaridgeTown_Gym_B1F_Text_JacePostBattle
+< The way the battling spirit burns\n
+< within you, you may stand a chance\l
+< against our LEADER.
+> Com essa chama de batalha que arde em\n
+> você, talvez tenha uma chance contra a\l
+> nossa LÍDER.
+
+@ LavaridgeTown_Gym_B1F_Text_JeffIntro
+< See how the flames blaze wildly?\n
+< They flare in anticipation of my win!
+> Viu como as chamas estão altas? Já\n
+> estão comemorando a minha vitória!
+
+@ LavaridgeTown_Gym_B1F_Text_JeffDefeat
+< Something didn't go right.
+> Alguma coisa deu errado.
+
+@ LavaridgeTown_Gym_B1F_Text_JeffPostBattle
+< Well, so what? I say so what?\n
+< I can walk on hot coals barefoot!\p
+< …Don't even think about trying it!
+> E daí? E daí, hein? Eu ando em brasa\n
+> viva de pés descalços!\p
+> …Nem pense em tentar!
+
+@ LavaridgeTown_Gym_B1F_Text_EliIntro
+< As much as I love mountains,\n
+< I especially love volcanoes.
+> Adoro montanhas, mas minha paixão\n
+> mesmo são os vulcões.
+
+@ LavaridgeTown_Gym_B1F_Text_EliDefeat
+< Well, it seems to me I lost without\n
+< ever being in control.
+> Pois é, perdi sem nem ter a chance de\n
+> tomar as rédeas da batalha.
+
+@ LavaridgeTown_Gym_B1F_Text_EliPostBattle
+< I stay here because I became a fan\n
+< of FLANNERY's power.\p
+< Hehehehe.
+> Virei fã da força da FLANNERY e acabei\n
+> ficando por aqui.\p
+> Hehehe.
+
+@ LavaridgeTown_Gym_1F_Text_FlanneryIntro
+< Welcome… No, wait.\p
+< Puny TRAINER, how good to see you've\n
+< made it here!\p
+< I have been entrusted with the…\n
+< No, wait.\p
+< I am FLANNERY, and I'm the GYM\n
+< LEADER here!\p
+< Uh…\n
+< Dare not underestimate me, though\l
+< I have been LEADER only a short time!\p
+< With skills inherited from my grand-\n
+< father, I shall, uh…demonstrate the\l
+< hot moves we have honed on this land!
+> Boas-vindas… Não, espere.\p
+> TREINADOR insignificante, que bom que\n
+> conseguiu chegar até aqui!\p
+> A mim foi confiada a… Não, espere.\p
+> Sou FLANNERY, a LÍDER deste GINÁSIO!\p
+> Ahn… Não ouse me subestimar só porque\n
+> assumi o posto de LÍDER há pouco\l
+> tempo!\p
+> Com as técnicas que herdei do meu avô,\n
+> vou, ahn… demonstrar os golpes\l
+> ardentes que aperfeiçoamos nesta\l
+> terra!
+
+@ LavaridgeTown_Gym_1F_Text_FlanneryDefeat
+< Oh…\n
+< I guess I was trying too hard…\p
+< I… I've only recently become\n
+< a GYM LEADER.\p
+< I tried too hard to be someone\n
+< I'm not.\p
+< I have to do things my natural way. If\n
+< I don't, my POKéMON will be confused.\p
+< Thanks for teaching me that.\n
+< For that, you deserve this.
+> Ah… Acho que exagerei um pouco…\p
+> Eu… Faz pouco tempo que virei LÍDER DE\n
+> GINÁSIO.\p
+> Fiz tanta força pra ser alguém que não\n
+> sou…\p
+> Tenho que fazer as coisas do meu jeito.\n
+> Senão, meus POKéMON vão ficar\l
+> confusos.\p
+> Obrigada por me ensinar isso. Você\n
+> merece isto.
+
+@ LavaridgeTown_Gym_1F_Text_ReceivedHeatBadge
+< {PLAYER} received the HEAT BADGE\n
+< from FLANNERY.
+> {PLAYER} recebeu a INSÍGNIA CALOR de\n
+> FLANNERY.
+
+@ LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis
+< If you have a HEAT BADGE, all POKéMON\n
+< up to Level 50, even those you get in\l
+< trades from other people, will obey\l
+< you completely.\p
+< And, it lets POKéMON use the HM move\n
+< STRENGTH outside of battle.\p
+< This is a token of my appreciation.\n
+< Don't be shy about taking it!
+> Com a INSÍGNIA CALOR, todos os POKéMON\n
+> até o nível 50 vão obedecer a você, até\l
+> os que vieram de trocas.\p
+> Seus POKéMON também vão poder usar o\n
+> golpe de MO FORÇA fora das batalhas.\p
+> Aqui vai uma lembrancinha de\n
+> agradecimento. Pode pegar sem\l
+> cerimônia!
+
+@ LavaridgeTown_Gym_1F_Text_ExplainOverheat
+< That TM50 contains OVERHEAT.\p
+< That move inflicts serious damage on\n
+< the opponent.\p
+< But it also sharply cuts the SP. ATK\n
+< of the POKéMON using it. It might not\l
+< be suitable for longer battles.
+> Essa MT50 contém SUPERAQUECER.\p
+> É um golpe que causa muito dano ao\n
+> adversário.\p
+> Mas também reduz muito o AT. ESP. de\n
+> quem o usa. Talvez não seja uma boa\l
+> escolha em batalhas longas.
+
+@ LavaridgeTown_Gym_1F_Text_RegisteredFlannery
+< Registered GYM LEADER FLANNERY\n
+< in the POKéNAV.
+> A LÍDER DE GINÁSIO FLANNERY foi\n
+> registrada no POKéNAV.
+
+@ LavaridgeTown_Gym_1F_Text_FlanneryPostBattle
+< Your power reminds me of someone…\p
+< Oh! I know! You battle like NORMAN,\n
+< the GYM LEADER of PETALBURG.
+> Sua força me lembra alguém…\p
+> Ah, já sei! Você batalha como o NORMAN,\n
+> o LÍDER DO GINÁSIO de PETALBURG.
+
+@ LavaridgeTown_Gym_1F_Text_GymStatue
+< LAVARIDGE TOWN POKéMON GYM
+> GINÁSIO POKéMON DA VILA LAVARIDGE
+
+@ LavaridgeTown_Gym_1F_Text_GymStatueCertified
+< LAVARIDGE TOWN POKéMON GYM\p
+< FLANNERY'S CERTIFIED TRAINERS:\n
+< {PLAYER}
+> GINÁSIO POKéMON DA VILA LAVARIDGE\p
+> TREINADORES APROVADOS POR FLANNERY:\n
+> {PLAYER}
+
+@ LavaridgeTown_Gym_1F_Text_FlanneryPreRematch
+< FLANNERY: Losing a battle isn't going\n
+< to deflate me.\p
+< I love POKéMON.\n
+< I love to battle.\l
+< And… I love this GYM!\p
+< Let's exchange superhot moves\n
+< in another battle!
+> FLANNERY: Não é uma derrota que vai\n
+> apagar meu fogo.\p
+> Eu amo os POKéMON. Amo batalhar. E… amo\n
+> este GINÁSIO!\p
+> Vamos trocar golpes ardentes em mais\n
+> uma batalha!
+
+@ LavaridgeTown_Gym_1F_Text_FlanneryRematchDefeat
+< Whew!\n
+< On the verge of eruption!
+> Ufa! Quase entrei em erupção!
+
+@ LavaridgeTown_Gym_1F_Text_FlanneryPostRematch
+< FLANNERY: I lost the match,\n
+< but I'm completely satisfied.\p
+< It's not often I get to enjoy a battle\n
+< this heated.\p
+< Let's have another one like this\n
+< again sometime!
+> FLANNERY: Perdi a batalha, mas estou\n
+> muito satisfeita.\p
+> Não é sempre que posso curtir uma\n
+> batalha tão acirrada.\p
+> Vamos repetir a dose qualquer dia!
+
+@ LavaridgeTown_Gym_1F_Text_FlanneryRematchNeedTwoMons
+< FLANNERY: Losing a battle isn't going\n
+< to deflate me.\p
+< I love POKéMON.\n
+< I love to battle.\l
+< And… I love this GYM!\p
+< Let's exchange superhot moves\n
+< in another battle!\p
+< Oh, wait. Do you only have one POKéMON\n
+< that can battle?\p
+< I hate to say this, but when you come\n
+< see me, bring at least two POKéMON.
+> FLANNERY: Não é uma derrota que vai\n
+> apagar meu fogo.\p
+> Eu amo os POKéMON. Amo batalhar. E… amo\n
+> este GINÁSIO!\p
+> Vamos trocar golpes ardentes em mais\n
+> uma batalha!\p
+> Ah, espere. Só tem um POKéMON em\n
+> condições de batalhar?\p
+> Sinto muito, mas, quando vier me ver,\n
+> traga pelo menos dois POKéMON.
+
+@ LavaridgeTown_HerbShop_Text_WelcomeToHerbShop
+< Welcome to the HERB SHOP, home of\n
+< effective and inexpensive medicine!
+> Boas-vindas à LOJA DE ERVAS! Aqui tem\n
+> remédio bom e barato!
+
+@ LavaridgeTown_HerbShop_Text_YouveComeToLookAtHerbalMedicine
+< You've come to look at herbal medicine\n
+< in LAVARIDGE?\p
+< That's rather commendable.\p
+< I like you! Take this!
+> Veio a LAVARIDGE em busca de remédios à\n
+> base de ervas?\p
+> Que bela iniciativa!\p
+> Gostei de você! Tome isto!
+
+@ LavaridgeTown_HerbShop_Text_ExplainCharcoal
+< That CHARCOAL I gave you, it's used\n
+< for making herbal medicine.\p
+< It also does wonders when held by\n
+< a POKéMON.\p
+< It intensifies the power of FIRE-type\n
+< moves.
+> O CARVÃO que eu dei a você serve pra\n
+> fazer remédios à base de ervas.\p
+> Também faz maravilhas nas mãos de um\n
+> POKéMON.\p
+> Aumenta o poder dos golpes do tipo\n
+> FOGO.
+
+@ LavaridgeTown_HerbShop_Text_HerbalMedicineWorksButMonWillDislike
+< Herbal medicine works impressively well.\n
+< But your POKéMON will dislike you for it.\l
+< It must be horribly bitter!
+> Os remédios de ervas são ótimos, mas\n
+> seus POKéMON vão ficar de mal com você.\l
+> Devem ser amargos de doer!
+
+@ LavaridgeTown_House_Text_WifeWarmingEggInHotSprings
+< My wife's warming an EGG in the hot\n
+< springs. This is what she told me.\p
+< She left two POKéMON with the DAY CARE.\n
+< And they discovered that EGG!
+> Minha esposa está aquecendo um OVO nas\n
+> águas termais. Sabe o que ela me\l
+> contou?\p
+> Ela deixou dois POKéMON na CRECHE. E foi\n
+> lá que acharam esse OVO!
+
+@ LavaridgeTown_House_Text_Zigzagoon
+< ZIGZAGOON: Pshoo!
+> ZIGZAGOON: Pchuuu!
+
+@ LavaridgeTown_Mart_Text_XSpeedFirstStrike
+< Use X SPEED to add to a POKéMON's\n
+< SPEED in battle.\p
+< That will help it get in the first\n
+< strike--a decided advantage!
+> Use RAPIDEZ X pra aumentar a\n
+> VELOCIDADE de um POKéMON na batalha.\p
+> Assim ele tem mais chance de atacar\n
+> primeiro. Que vantagem!
+
+@ LavaridgeTown_Mart_Text_LocalSpecialtyOnMtChimney
+< On MT. CHIMNEY's peak, there's a local\n
+< specialty that you can buy only there.\p
+< Give it to a POKéMON--it will be elated.
+> Lá no alto do MONTE CHIMNEY tem uma\n
+> iguaria que só se vende por lá.\p
+> Dê a um POKéMON e veja só a alegria dele.
+
+@ LavaridgeTown_PokemonCenter_1F_Text_TrainersPokemonSpendTimeTogether
+< I think POKéMON get closer to their\n
+< TRAINERS if they spend time together.\p
+< The longer the better.\n
+< That's what I think.
+> Acho que os POKéMON se apegam mais aos\n
+> TREINADORES quando passam tempo\l
+> juntos.\p
+> Quanto mais tempo, melhor. É o que eu\n
+> acho.
+
+@ LavaridgeTown_PokemonCenter_1F_Text_HotSpringCanInvigorate
+< It's sort of magical how just sitting\n
+< in a hot-spring pool can invigorate.\p
+< I wish I could let my POKéMON\n
+< soak, too.
+> É quase mágica. Só de sentar numa\n
+> piscina de águas termais, a gente\l
+> recupera as forças.\p
+> Queria poder deixar meus POKéMON de\n
+> molho também.
+
+@ LavaridgeTown_PokemonCenter_1F_Text_TrainersShouldRestToo
+< Hohoho! Hey, kid, you can reach\n
+< the hot springs from here.\p
+< If POKéMON are getting rest, so too\n
+< should their TRAINERS.
+> Hohoho! Ei, criança, é por aqui que se\n
+> chega às águas termais.\p
+> Se os POKéMON descansam, os\n
+> TREINADORES também merecem.
