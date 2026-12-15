@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Binary assets from the player's ROM (docs/DISTRIBUTION.md, phase D1).
+"""Binary assets from the player's ROM (docs/DISTRIBUTION.md, D1 and D3).
 
 pret's C pulls binary files into arrays with INCBIN_U8/16/32 and
 INCGFX_U8/16/32, which tools/preproc expands into initializer lists, and its
@@ -36,6 +36,9 @@ it. An INC inside a larger initializer (a row of a palette table, a struct
 member) is located by its designator path; a positional INC is allowed only
 where every element of its brace level is one, so the path is an index.
 
+D3 feeds the same filters with encoded strings as virtual files. Their
+content hashes resolve to ROM offsets in rom_text.tsv (romtext.py).
+
 Assembly: `.incbin "path"` becomes `.space SIZE` under a local label, plus a
 registry entry in the same section, and the file's read-only sections become
 .data so the boot copy may write them.
@@ -51,6 +54,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python3 -I leaves it off
+import romtext  # noqa: E402
 import romfonts  # noqa: E402
 from incbin import (INCBIN_RE, OPENERS, IncbinError, inc_call, is_inc, load_own_assets, load_table,  # noqa: E402
                     matching, tokens)
@@ -74,6 +78,12 @@ class Assets:
         self.pret = pret
         self.checked = {}
         self.widths = {}
+        self.index = romtext.TextIndex()
+
+    def text_asset(self, data):
+        path = "text/" + romtext.digest(data)
+        self.checked[path] = self.index.entry(data)
+        return path
 
     def kept(self, files):
         """True if an INC's files are all our own (compiled in as before)."""
@@ -271,7 +281,7 @@ def transform_item(toks, first, last, assets, text, state):
     in_inc = set(k for (i, j), _ in found for k in range(i, j))
     only_incs = all(toks[k].text in ("{", "}", ",") for k in range(init_start, init_end) if k not in in_inc)
 
-    sites = []
+    sites, checks = [], []
     pieces, cursor = [], toks[init_start].start
     for (i, j), path in found:
         unit, files, _ = inc_call(toks, i)
@@ -290,6 +300,8 @@ def transform_item(toks, first, last, assets, text, state):
         count = total // unit
         if count == 0:
             raise IncbinError("%s: an empty INC" % name)
+        if files[0].startswith("text/"):
+            checks.append(f'_Static_assert(sizeof({name}__rom{path}) >= {count}, "text exceeds {name}");')
         zeros = "{[%d] = 0}" % (count - 1) if whole and one_dim else "{" + ",".join(["0"] * count) + "}"
         pieces.append(text[cursor:toks[i].start])
         pieces.append(zeros)
@@ -323,6 +335,7 @@ def transform_item(toks, first, last, assets, text, state):
         out.append("struct romasset_site__ { const void *dst; unsigned int rom_offset, size; };")
         state["struct"] = True
     out.append("static %s %s__rom%s %s = %s;" % (storage_type, name, dims_text, storage_attrs, initializer))
+    out.extend(checks)
     out.append("extern %s %s%s%s;" % (" ".join(base), name, extern_dims, extern_attrs))
     directives = ([".globl %s" % name] if not is_static else []) + [".type %s, %%object" % name,
                                                                      ".set %s, %s__rom" % (name, name)]
@@ -339,6 +352,16 @@ def transform_c(text, assets):
     if "LatinGlyphWidths" in text:
         assets.widths = romfonts.width_assets(text)
         text = romfonts.WIDTHS.sub(lambda m: f'{m[1]}[] = INCBIN_U8("{m[1]}")', text)
+    # Reuse the declaration and subobject handling below. A synthetic
+    # path is resolved only in memory, before pret expands the other INCs.
+    parts, cursor = [], 0
+    for a, b, data in romtext.c_literals(text, assets.pret):
+        if data:
+            parts.extend((text[cursor:a], f'INCBIN_U8("{assets.text_asset(data)}")',
+                          "\n" * text.count("\n", a, b)))
+            cursor = b
+    if parts:
+        text = "".join(parts) + text[cursor:]
     toks = tokens(text)
     state = {}
     replacements = []
@@ -371,7 +394,8 @@ BARE_RODATA_RE = re.compile(r'^(\s*)\.rodata\s*$')
 
 
 def transform_asm(lines, assets):
-    lines = list(lines)
+    lines = [f'.incbin "{assets.text_asset(line)}"\n' if isinstance(line, bytes) else line
+             for line in romtext.asm_blocks(lines)]
     if not any(INCBIN_RE.match(line) for line in lines):
         return lines
     out, label = [], 0

@@ -1,0 +1,42 @@
+--- a/tools/preproc/preproc.cpp
++++ b/tools/preproc/preproc.cpp
+@@ -20,6 +20,7 @@
+
+ #include <string>
+ #include <stack>
++#include <cstdlib>
+ #include <unistd.h>
+ #include "preproc.h"
+ #include "asm_file.h"
+@@ -39,7 +40,9 @@
+ {
+     if (length > 0)
+     {
+-        std::printf("\t.byte ");
++        // Let the native ROM filter distinguish strings and Braille
++        // from ordinary script operands, even after cpp and includes.
++        std::printf(std::getenv("ESMERALDA_MARK_TEXT") ? "\t.romtext " : "\t.byte ");
+         for (int i = 0; i < length; i++)
+         {
+             std::printf("0x%02X", s[i]);
+--- a/src/field_player_avatar.c
++++ b/src/field_player_avatar.c
+@@ -1805,9 +1805,18 @@
+     return TRUE;
+ }
+
++#ifdef PLATFORM_NATIVE
++// Boot fills ROM text in storage with process lifetime.
++static const u8 sFishingDot[] = _("·");
++#endif
++
+ static bool8 Fishing_ShowDots(struct Task *task)
+ {
++#ifdef PLATFORM_NATIVE
++    const u8 *dot = sFishingDot;
++#else
+     const u8 dot[] = _("·");
++#endif
+
+     AlignFishingAnimationFrames();
+     task->tFrameCounter++;

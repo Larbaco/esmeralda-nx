@@ -2,6 +2,7 @@
 # Assembles pret data for the host with the native data layout (D1).
 #
 #   pretas data   <pret> <data/X.s> <out.o> [cpp flags]  preproc | cpp | preproc | filter | as
+#   pretas text   <pret> <data/X.s>          marked script text for D3 and CI
 #   pretas song   <pret> <song.s>   <out.o> <MPlayDef dir>  filter | as
 #   pretas plain  <in.s> <out.s>                           filter only (MPlayDef.s)
 #
@@ -25,8 +26,14 @@ romassets() {
 }
 
 case $mode in
-  data)
-    pret=$1 src=$2 out=$(realpath -m "$3"); shift 3
+  data|text)
+    if [[ $mode == text || -n ${ESMERALDA_ROM_TABLE:-} ]]; then
+      export ESMERALDA_MARK_TEXT=1
+    fi
+    pret=$1 src=$2; shift 2
+    if [[ $mode == data ]]; then
+      out=$(realpath -m "$1"); shift
+    fi
     kind=data
     case $src in data/maps.s|data/map_events.s) kind=mapjson ;; esac
     cd "$pret"
@@ -34,8 +41,11 @@ case $mode in
       | cc -E -I include "$@" - \
       | "$PREPROC" -ie "$src" charmap.txt \
       | filter --pointer-size 8 --input "$kind" --source "$src" \
-      | romassets \
-      | "$AS" --noexecstack --defsym PLATFORM_NATIVE=1 -o "$out"
+      | if [[ $mode == text ]]; then
+          cat
+        else
+          romassets | "$AS" --noexecstack --defsym PLATFORM_NATIVE=1 -o "$out"
+        fi
     ;;
   song)
     pret=$1 src=$2 out=$(realpath -m "$3") inc=$(realpath -m "$4")
