@@ -1,0 +1,189 @@
+@ gTest_MissedTurn
+< Missed turn
+> Perdeu a vez
+
+@ gText_LinkStandby4
+< Link standby!
+> Aguardando conexão!
+
+@ gText_WinnerIsPlayersMonCongrats
+< The winner is {STR_VAR_1}'s {STR_VAR_2}!\n
+< Congratulations!
+> Vitória de {STR_VAR_2} de {STR_VAR_1}!\n
+> Parabéns!
+
+@ gText_WinnerIsPlayersMon
+< The winner is {STR_VAR_1}'s {STR_VAR_2}!{PAUSE_UNTIL_PRESS}
+> Vitória de {STR_VAR_2} de {STR_VAR_1}!{PAUSE_UNTIL_PRESS}
+
+@ gText_PrimaryJudgingNumX
+< Primary judging: No. {STR_VAR_1}{PAUSE_UNTIL_PRESS}
+> Primeira avaliação: nº {STR_VAR_1}{PAUSE_UNTIL_PRESS}
+
+@ gText_SecondaryJudgingNumX
+< Secondary judging: No. {STR_VAR_1}{PAUSE_UNTIL_PRESS}
+> Segunda avaliação: nº {STR_VAR_1}{PAUSE_UNTIL_PRESS}
+
+@ gText_SetEventNumX
+< Set event: No. {STR_VAR_1}{PAUSE_UNTIL_PRESS}
+> Evento definido: nº {STR_VAR_1}{PAUSE_UNTIL_PRESS}
+
+@ gText_MoveUsedMostOften
+< The move used most often:\n
+< {STR_VAR_1}{PAUSE_UNTIL_PRESS}
+> Golpe mais usado:\n
+> {STR_VAR_1}{PAUSE_UNTIL_PRESS}
+
+@ gText_MostImpressiveMon
+< The most impressive POKéMON:\n
+< {STR_VAR_1}'s {STR_VAR_2}{PAUSE_UNTIL_PRESS}
+> POKéMON de maior destaque:\n
+> {STR_VAR_2} de {STR_VAR_1}{PAUSE_UNTIL_PRESS}
+
+@ gText_SetEventNumX2
+< Set event: No. {STR_VAR_1}{PAUSE_UNTIL_PRESS}
+> Evento definido: nº {STR_VAR_1}{PAUSE_UNTIL_PRESS}
+
+@ gText_LinkTVProgramWillNotBeMadeTrainerLost
+< A link TV program will not be made\n
+< because the TRAINER lost.{PAUSE_UNTIL_PRESS}
+> O TREINADOR perdeu. Não haverá\n
+> programa de TV via link.{PAUSE_UNTIL_PRESS}
+
+@ gContestHallPaintingCaption
+< {STR_VAR_1}\n
+< {STR_VAR_2}'s {STR_VAR_3}
+> {STR_VAR_1}\n
+> {STR_VAR_3} de {STR_VAR_2}
+
+@ gContestPaintingContest
+< CONTEST
+> CONCURSO
+
+@ gContestRankNormal
+< NORMAL RANK
+> NÍVEL NORMAL
+
+@ gContestRankSuper
+< SUPER RANK
+> NÍVEL SUPER
+
+@ gContestRankHyper
+< HYPER RANK
+> NÍVEL HIPER
+
+@ gContestRankMaster
+< MASTER RANK
+> NÍVEL MESTRE
+
+@ gContestLink
+< LINK
+> LINK
+
+@ gContestCoolness
+< COOLNESS
+> ESTILO
+
+@ gContestBeauty
+< BEAUTY
+> BELEZA
+
+@ gContestCuteness
+< CUTENESS
+> FOFURA
+
+@ gContestSmartness
+< SMARTNESS
+> ESPERTEZA
+
+@ gContestToughness
+< TOUGHNESS
+> DUREZA
+
+@ gContestPaintingCool1
+< Nonstop supercool--\n
+< the inestimable {STR_VAR_1}
+> Estilo que não acaba mais!\n
+> O inestimável {STR_VAR_1}
+
+@ gContestPaintingCool2
+< Hey, there!\n
+< The good-looking POKéMON {STR_VAR_1}
+> Olha só!\n
+> O charme de {STR_VAR_1}
+
+@ gContestPaintingCool3
+< The marvelous, wonderful, and\n
+< very great {STR_VAR_1}
+> A grandeza e a maravilha\n
+> de {STR_VAR_1}
+
+@ gContestPaintingBeauty1
+< This century's last Venus--\n
+< the beautiful {STR_VAR_1}
+> A última Vênus do século\n
+> A beleza de {STR_VAR_1}
+
+@ gContestPaintingBeauty2
+< {STR_VAR_1}'s dazzling,\n
+< glittering smile
+> O sorriso radiante\n
+> de {STR_VAR_1}
+
+@ gContestPaintingBeauty3
+< POKéMON CENTER's super idol--\n
+< the incomparable {STR_VAR_1}
+> Ídolo do CENTRO POKéMON\n
+> O incomparável {STR_VAR_1}
+
+@ gContestPaintingCute1
+< The lovely and sweet {STR_VAR_1}
+> Doce e adorável {STR_VAR_1}
+
+@ gContestPaintingCute2
+< The pretty {STR_VAR_1}'s\n
+< winning portrait
+> Retrato da vitória\n
+> A graça de {STR_VAR_1}
+
+@ gContestPaintingCute3
+< Give us a wink!\n
+< The cutie POKéMON {STR_VAR_1}
+> Uma piscadinha, por favor!\n
+> Que fofura, {STR_VAR_1}!
+
+@ gContestPaintingSmart1
+< The smartness maestro--\n
+< the wise POKéMON {STR_VAR_1}
+> Mestre da esperteza\n
+> O sábio {STR_VAR_1}
+
+@ gContestPaintingSmart2
+< {STR_VAR_1}--the one chosen\n
+< above all POKéMON
+> {STR_VAR_1}, a escolha\n
+> entre todos os POKéMON
+
+@ gContestPaintingSmart3
+< The excellent {STR_VAR_1}'s\n
+< moment of elegance
+> Um momento de elegância\n
+> do magnífico {STR_VAR_1}
+
+@ gContestPaintingTough1
+< The powerfully muscular\n
+< speedster {STR_VAR_1}
+> Um velocista cheio de músculos\n
+> {STR_VAR_1}
+
+@ gContestPaintingTough2
+< The strong, stronger, and\n
+< strongest {STR_VAR_1}
+> Forte, mais forte, fortíssimo!\n
+> {STR_VAR_1}
+
+@ gContestPaintingTough3
+< The mighty tough\n
+< hyper POKéMON {STR_VAR_1}
+> Dureza sem igual\n
+> O super POKéMON {STR_VAR_1}
