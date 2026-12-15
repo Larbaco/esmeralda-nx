@@ -16,7 +16,7 @@ face LEFT
 press A until locked max 300
 wait 150
 press A
-wait 90
+wait 240
 screenshot bagpc-message
 press A until field & !locked max 1200
 expect bag:ITEM_POTION=0

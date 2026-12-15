@@ -433,6 +433,62 @@ passed every check, its evidence unchanged. Under Ryujinx the NRO played
 `tests/qol/repel.replay` to the host's run log, pictures and `qol:` lines,
 and `tests/qol/page.replay` the same up to its host-only LANGUAGE step.
 
+## QoL W3, items 9-16 (2026-12-15)
+
+Items 9 to 16 of W3: nine more rows of the QOL page and an EVENT TICKETS
+action, after the earlier rows. All nine toggles are OFF by default and
+kept in `settings.txt`, never in the save. Patches 0230-0233;
+`src/port_qol_w3b.c` holds the tickets, the full bag's fallback and the
+party menu's new words, `data/scripts/port_qol_berry.inc` the berry tree's
+short script.
+
+| Item | Page 3 row (Portuguese) | `settings.txt` | ON |
+|---|---|---|---|
+| 9 | PARTY/PC MENUS (MENUS EQUIPE/PC) | `qol_party_pc_shortcuts` | in the field's party menu SELECT starts SWITCH on the Pokemon under the cursor and a second SELECT swaps; NICKNAME after ITEM for a Pokemon the Name Rater would rename (the player's own, not an Egg); MOVE POKéMON first in the PC's menu |
+| 10 | SKIP INTRO (PULAR ABERTURA) | `qol_skip_intro` | the title screen at frame 38 instead of about 3200: the copyright screen's set-up frame, the save loaded, then the intro's end |
+| 10 | QUICK SAVE (SALVAR DIRETO) | `qol_quick_save` | saving over the same file does not ask "There is already a saved file"; a different file still asks |
+| 10 | FAST WARPS (PASSAGEM RÁPIDA) | `qol_fast_warps` | a warp's fade takes 2 steps each way instead of 8, and the old map's music fades in 16 frames instead of 32 or 64: a door in and a mat out take 222 frames, not 310 |
+| 11 | POISON: 1 HP (VENENO: 1 HP) | `qol_poison_survive` | the field poison takes no HP below 1 and does not flash for a Pokemon at 1, which stays poisoned |
+| 12 | QUICK BERRIES (FRUTAS RÁPIDAS) | `qol_quick_berries` | a tree's berries are picked with one message and no question; an empty patch opens the bag's BERRIES at once (B plants nothing); with the WAILMER PAIL a growing plant is watered with no message; in the BERRY BLENDER every berry goes in at once (124 frames sooner with three players) |
+| 13 | REMATCH CALLS (SÓ REVANCHES) | `qol_rematch_calls_only` | a registered trainer calls only to ask for a rematch (the pret wiki's `Get-Match-Calls-Only-If-Caller-Wants-a-Rematch`) |
+| 14 | FULL BAG TO PC (EXCESSO P/ O PC) | `qol_full_bag_to_pc` | an item a script gives or the player finds, with no room in its pocket, goes to the PC's item storage: "The BAG is full, so the POTION went to the PC." Not Key Items, not in the Battle Pyramid, not shop purchases |
+| 15 | PARTY RELEARN (RELEMBRAR GOLPE) | `qol_party_relearn` | RELEARN in the field's party menu while the bag has a HEART SCALE and the Pokemon a move to relearn: the Move Relearner, then back to the party; a move learned costs one HEART SCALE |
+| 16 | EVENT TICKETS (BILHETES EVENTO) | none: an action | A asks "GET THE EVENT TICKETS?" in the header and NO/YES in the row, NO first; YES gives the EON TICKET, AURORA TICKET, MYSTIC TICKET and OLD SEA MAP with their ship and "received" flags, as the Mystery Gift scripts do. A ticket the player has, was given, or whose Pokemon was met is skipped. Only with a game loaded (OPTION from START); from the title screen the row is faded. The flags and items go in the save when the player saves: the save stays valid and holds event content |
+
+boot.log lines: `scene: qol_skip_intro=on` for each change, and
+`qol: party select: switch from slot 0`, `qol: party nickname, slot 0`,
+`qol: pc menu: MOVE POKEMON first`, `qol: skip intro`, `qol: quick save`,
+`qol: fast warp: fade out` / `fade in`, `qol: poison left slot 0 at 1 HP`,
+`qol: quick berries: tree 11`, `qol: quick berries: 3 berries thrown at
+once`, `qol: match call skipped, trainer 318` or `rematch`, `qol: full bag:
+item 13 sent to the PC`, `qol: party relearn: learned, HEART SCALE paid,
+slot 0`, `qol: event tickets: asked`, `declined`, `gave item 275`, `4
+given`.
+
+Choices the owner may revisit:
+- Item 10 is three rows: skipping the intro, the second save question and
+  the warp fades are separate preferences, and SKIP INTRO changes the boot
+  frames.
+- The party menu's action window holds nine entries. A Pokemon with four
+  field moves shows NICKNAME and not RELEARN.
+- NICKNAME follows the Name Rater's rule (the player's own Pokemon) but
+  airs no Name Rater TV show.
+- FULL BAG TO PC covers what scripts give and items found, not shop
+  purchases, which still say the bag is full.
+- QUICK BERRIES waters at once even a plant already watered at this
+  stage, so its growth message shows only without the WAILMER PAIL.
+- SKIP INTRO skips only the boot's intro; the title screen's idle replay
+  of the intro is unchanged.
+
+`tests/qol-w3b/run.sh` (the `qol-w3b` group of `tools/perf-gates.sh`) plays
+the page from START and from the title screen, then each scenario off and
+on, from the menus replay's save or a fixture `tests/qol-w3b/fixture.py`
+makes from it (a HEART SCALE and a forgotten GROWL, a poisoned Mudkip at 2
+HP, berry trees on Route 104, a continue-game warp to Lilycove's Contest
+lobby with a POKéBLOCK CASE, CALVIN registered, a full ITEMS pocket), with
+every W3 toggle on, and written off. Evidence: `docs/evidence/qol-w3b/`
+(`tools/evidence/qol-w3b.sh`).
+
 ## Still open
 
 - **QoL:** which features to add.
