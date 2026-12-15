@@ -1,0 +1,151 @@
+@ SootopolisCity_LotadAndSeedotHouse_Text_PleaseShowMeBigSeedot
+< Do you know the POKéMON SEEDOT?\n
+< It's hardly ever seen in SOOTOPOLIS.\p
+< Anyway, I love big SEEDOT.\n
+< The bigger the better.\p
+< But my younger brother, he says that\n
+< LOTAD is bigger.\p
+< That's silly.\n
+< SEEDOT has to be bigger than that!\p
+< Huh? Do you have a SEEDOT with you?\n
+< P-p-please, show me!
+> Conhece o POKéMON SEEDOT? É muito raro\n
+> ver um em SOOTOPOLIS.\p
+> Pois eu adoro SEEDOT grandes. Quanto\n
+> maior, melhor.\p
+> Mas meu irmão mais novo diz que o LOTAD\n
+> é maior.\p
+> Que bobagem! Claro que o SEEDOT é\n
+> maior!\p
+> Hein? Tem um SEEDOT com você? P-por\n
+> favor, me mostre!
+
+@ SootopolisCity_LotadAndSeedotHouse_Text_GoshMightBeBiggerThanLotad
+< {STR_VAR_2} inches!\n
+< Oh, my gosh, this is a big one!\p
+< It might even beat the big LOTAD\n
+< my younger brother saw!\p
+< Thanks for showing me.\n
+< This is my thanks!
+> {STR_VAR_2} cm! Nossa, esse é dos grandes!\p
+> Talvez até ganhe do LOTAD enorme que\n
+> meu irmão mais novo viu!\p
+> Valeu por me mostrar. Aceite isto como\n
+> agradecimento!
+
+@ SootopolisCity_LotadAndSeedotHouse_Text_ReceivedPotion1
+< {PLAYER} received a POTION.
+> {PLAYER} recebeu uma POÇÃO.
+
+@ SootopolisCity_LotadAndSeedotHouse_Text_BagCrammedFull1
+< Hunh?\n
+< Your BAG is crammed full.
+> Hein? Sua MOCHILA está lotada.
+
+@ SootopolisCity_LotadAndSeedotHouse_Text_SeenBiggerSeedot
+< {STR_VAR_2} inches, is it?\p
+< Hmm… I've seen a bigger SEEDOT\n
+< than this one.
+> {STR_VAR_2} cm, é?\p
+> Hum… Já vi um SEEDOT maior que esse.
+
+@ SootopolisCity_LotadAndSeedotHouse_Text_ThatsNotSeedot
+< Oh, now this is quite something…\n
+< But it's not a SEEDOT!
+> Ora, mas que beleza… Só que não é um\n
+> SEEDOT!
+
+@ SootopolisCity_LotadAndSeedotHouse_Text_DontHaveBigSeedot
+< You don't have a big SEEDOT?\n
+< That's too bad…\p
+< If you get a big SEEDOT, please\n
+< come show me.
+> Não tem um SEEDOT grande? Que pena…\p
+> Se conseguir um SEEDOT grande, venha\n
+> me mostrar, por favor.
+
+@ SootopolisCity_LotadAndSeedotHouse_Text_BiggestSeedotInHistory
+< The biggest SEEDOT in history!\n
+< {STR_VAR_2}'s {STR_VAR_3}-inch giant!\p
+< A SEEDOT bigger than a LOTAD\n
+< always wanted!
+> O maior SEEDOT da história! O gigante de\n
+> {STR_VAR_2} mede {STR_VAR_3} cm!\p
+> Procura-se sempre um SEEDOT maior que\n
+> um LOTAD!
+
+@ SootopolisCity_LotadAndSeedotHouse_Text_PleaseShowMeBigLotad
+< Do you know the POKéMON LOTAD?\n
+< It's rarely seen in SOOTOPOLIS.\p
+< I love, I mean love, big LOTAD!\p
+< My big brother says that SEEDOT is\n
+< bigger.\p
+< But that's wrong! Everyone knows that\n
+< LOTAD is a lot bigger.\p
+< Hunh? Do you have a LOTAD?\n
+< P-p-please show me!
+> Conhece o POKéMON LOTAD? É raro ver um\n
+> em SOOTOPOLIS.\p
+> Eu adoro, mas adoro mesmo, LOTAD\n
+> grandes!\p
+> Meu irmão mais velho diz que o SEEDOT é\n
+> maior.\p
+> Mas está errado! Todo mundo sabe que o\n
+> LOTAD é muito maior.\p
+> Hein? Você tem um LOTAD? P-por favor,\n
+> me mostre!
+
+@ SootopolisCity_LotadAndSeedotHouse_Text_WowMightBeBiggerThanSeedot
+< {STR_VAR_2} inches!\n
+< Wow, that is big!\p
+< It might be even bigger than the huge\n
+< SEEDOT my big brother saw.\p
+< Thanks for showing me!\n
+< This is my thanks!
+> {STR_VAR_2} cm! Uau, que tamanho!\p
+> Talvez seja até maior que o SEEDOT\n
+> enorme que meu irmão mais velho viu.\p
+> Valeu por me mostrar! Aceite isto como\n
+> agradecimento!
+
+@ SootopolisCity_LotadAndSeedotHouse_Text_ReceivedPotion2
+< {PLAYER} received a POTION.
+> {PLAYER} recebeu uma POÇÃO.
+
+@ SootopolisCity_LotadAndSeedotHouse_Text_BagCrammedFull2
+< Hunh?\n
+< Your BAG is crammed full.
+> Hein? Sua MOCHILA está lotada.
+
+@ SootopolisCity_LotadAndSeedotHouse_Text_SeenBiggerLotad
+< {STR_VAR_2} inches?\p
+< Hmm… I've seen a bigger LOTAD\n
+< than this one here.
+> {STR_VAR_2} cm?\p
+> Hum… Já vi um LOTAD maior que esse.
+
+@ SootopolisCity_LotadAndSeedotHouse_Text_ThatsNotLotad
+< Well, isn't this something!\n
+< But it's no LOTAD!
+> Ora, mas que beleza! Só que não é um\n
+> LOTAD!
+
+@ SootopolisCity_LotadAndSeedotHouse_Text_DontHaveBigLotad
+< Don't you have a big LOTAD?\n
+< How disappointing…\p
+< If you get a big LOTAD, please\n
+< come show me!
+> Não tem um LOTAD grande? Que\n
+> decepção…\p
+> Se conseguir um LOTAD grande, venha me\n
+> mostrar, por favor!
+
+@ SootopolisCity_LotadAndSeedotHouse_Text_BiggestLotadInHistory
+< The biggest LOTAD in history!\n
+< {STR_VAR_2}'s {STR_VAR_3}-inch colossus!\p
+< A LOTAD bigger than a SEEDOT\n
+< always wanted!
+> O maior LOTAD da história! O colosso de\n
+> {STR_VAR_2} mede {STR_VAR_3} cm!\p
+> Procura-se sempre um LOTAD maior que\n
+> um SEEDOT!

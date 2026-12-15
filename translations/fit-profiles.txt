@@ -552,3 +552,8 @@ var key SafariZone_Text_Pokeblock* STR_VAR_1=96
 # Drinks can be REFRIGERANTE. Move names are up to 12 letters.
 var key LilycoveCity_DepartmentStoreRooftop_Text_*CanOfDrinkDroppedDown STR_VAR_1=78
 var file data/maps/LilycoveCity_MoveDeletersHouse/scripts.inc STR_VAR_2=72
+use field file data/text/shoal_cave.inc
+var key Route124_DivingTreasureHuntersHouse_Text_* STR_VAR_1=78 STR_VAR_2=78
+use field key MossdeepCity_GameCorner_1F_Text_*
+# STR_VAR_2 is a player name or a measurement. STR_VAR_3 is a measurement.
+var file data/maps/SootopolisCity_LotadAndSeedotHouse/scripts.inc STR_VAR_2=48 STR_VAR_3=30

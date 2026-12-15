@@ -1,0 +1,35 @@
+Subject: [PATCH] Show Sootopolis size records in centimeters in Portuguese
+
+diff --git a/src/pokemon_size_record.c b/src/pokemon_size_record.c
+--- a/src/pokemon_size_record.c
++++ b/src/pokemon_size_record.c
+@@ -9,4 +9,7 @@
+ #include "constants/party_menu.h"
+ #include "constants/pokemon_size_record.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/language.h"
++#endif
+
+ #define DEFAULT_MAX_SIZE 0x8000 // was 0x8100 in Ruby/Sapphire
+@@ -91,10 +94,18 @@
+ {
+ #ifdef UNITS_IMPERIAL
+-    //Convert size from centimeters to inches
+-    size = (f64)(size * 10) / (CM_PER_INCH * 10);
++    // GetMonSize gives tenths of a centimeter. Only convert for display.
++#ifdef PLATFORM_NATIVE
++    if (!PortLanguageIsPtBr())
++#endif
++        size = (f64)(size * 10) / (CM_PER_INCH * 10);
+ #endif
+
+     string = ConvertIntToDecimalStringN(string, size / 10, STR_CONV_MODE_LEFT_ALIGN, 8);
+-    string = StringAppend(string, gText_DecimalPoint);
++#ifdef PLATFORM_NATIVE
++    if (PortLanguageIsPtBr())
++        *string++ = CHAR_COMMA;
++    else
++#endif
++        string = StringAppend(string, gText_DecimalPoint);
+     ConvertIntToDecimalStringN(string, size % 10, STR_CONV_MODE_LEFT_ALIGN, 1);
+ }

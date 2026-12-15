@@ -348,8 +348,7 @@ Work that is not text:
 - the art with English words (section 10): type chips, `Lv`/`HP`/`EXP`, the summary's pane headers, the
   trainer card, the Pokédex's tabs, the title screen. They need localized graphics;
 - fit profiles for the 1,306 strings that have none;
-- the berries' bare names (`CHERI`) and the Mossdeep scripts that print a Lotad's size in inches
-  (`gSpecialVar` in inches) and the Berry Powder/Contest "inches" texts are wave 4's code;
+- the berries' bare names (`CHERI`) stay as listed in the glossary.
 - the naming screen has no `ã`/`õ` keys by the owner's decision, so a nickname cannot spell them.
 
 ## 10. Code that differs by language
@@ -367,6 +366,11 @@ Patch 0151 puts every language-specific branch in 0112–0118 behind
 | 0116 | `FRUTAS CHERI` | the code writes "<name> BERRIES" |
 | 0117 | a berry's size in `cm` | the tag screen converts to inches |
 | 0118 | `Apelido de WURMPLE?` | the nickname screen prints the species before the title |
+| 0155 | The Sootopolis size records show `50,0 cm` for a default LOTAD or SEEDOT | `FormatMonSizeRecord` converts to inches in English. The saved hash and size comparisons are independent of language. |
+
+`tests/dist/catalog.py` initializes both records in memory and checks their
+linked game readers in each build, switching languages without reinitializing
+the records (`19.6` → `50,0` → `19.6`).
 
 What the catalog solved alone: `MOCHILA` in the battle menu is 2 dots too wide
 for its column, so it is printed in the narrow font
