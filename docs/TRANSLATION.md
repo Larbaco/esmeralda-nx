@@ -91,8 +91,9 @@ The existing 0110 fonts work for either selection.
   types took at most 20 bytes in Portuguese and 18 in English. Each
   `BattleMsgData` packet stays 64 bytes. A new source file needs a matching include
   as in 0153. The generator diagnoses a missing include.
-- **Scripts** — 5,300 records. A generated list of `.global` declarations
-  exposes the labels to the table in `strings.c`. No script operand changes.
+- **Scripts** — 5,300 records. Generated `.global` declarations expose the labels
+  to the table in `strings.c`. Patch 0156 gives `mystery_gift.s` its own
+  list for the 20 labels defined outside `event_scripts.s`. No script operand changes.
   `message` and `ShowFieldMessage` already feed the resolved pointer to
   `StringExpandPlaceholders`.
 - **Places** — 212 records. The key is the name pointer in
