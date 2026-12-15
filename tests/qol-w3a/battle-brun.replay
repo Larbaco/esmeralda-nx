@@ -1,0 +1,42 @@
+# B TO RUN (qol_b_to_run), from the menus replay's save in Petalburg: a wild
+# battle in Route 102's grass. In the action menu B is a press that does
+# nothing in the original; with the toggle ON it takes the cursor to RUN
+# (the game's cursor 3), a second B changes nothing, and A then runs.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+walk-to 29 17
+hold RIGHT until map=MAP_ROUTE102 & field max 600
+walk-to 3 5
+label find
+hold RIGHT until in_battle | x>=8 max 300
+goto found if in_battle
+hold LEFT until in_battle | x<=3 max 300
+goto find if !in_battle
+label found
+auto until choosing max 3000
+wait 30
+expect u8:gActionSelectionCursor=0
+screenshot menu
+press B
+wait 20
+screenshot after-b
+expect in_battle
+goto on if setting:PORT_SETTING_QOL_B_TO_RUN=PORT_QOL_ON
+expect u8:gActionSelectionCursor=0
+log B did nothing: the original
+goto done
+
+label on
+expect u8:gActionSelectionCursor=3
+press B
+wait 20
+screenshot after-b2
+expect in_battle
+expect u8:gActionSelectionCursor=3
+press A until !in_battle max 3000
+wait-until field max 3000
+log B took the cursor to RUN and A ran
+
+label done

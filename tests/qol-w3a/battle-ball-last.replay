@@ -1,0 +1,76 @@
+# R: LAST BALL (qol_last_ball), the last ball thrown: from a fixture of the
+# menus replay's save with 2 GREAT BALLs added. A GREAT BALL is thrown from the
+# bag in a wild battle in Route 102's grass; in the next action menu (the same
+# battle if the Pokemon broke free, else a new one) R throws a GREAT BALL, the
+# bag's last. In the next one the bag has none, so R throws the first ball of
+# the pocket, a POKe BALL. OFF, R does nothing in any of them.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+walk-to 29 17
+hold RIGHT until map=MAP_ROUTE102 & field max 600
+walk-to 3 5
+call to-action-menu
+expect bag:ITEM_GREAT_BALL=2 & bag:ITEM_POKE_BALL=14
+
+# BAG, the POKe BALLS pocket, the GREAT BALL (the pocket's third), USE.
+press RIGHT
+press A until cb2=CB2_BagMenuRun max 300
+wait 30
+wait-until !fade max 600
+label pocket
+goto pocket-done if bag_pocket=1
+press RIGHT
+wait-until !task:item_menu.c:Task_SwitchBagPocket max 300
+goto pocket
+label pocket-done
+wait 10
+press DOWN 2
+wait 10
+screenshot bag-great-ball
+press A until cb2!=CB2_BagMenuRun max 300
+wait-until bag:ITEM_GREAT_BALL=1 max 600
+auto until choosing | !in_battle & field max 6000
+call to-action-menu
+expect bag:ITEM_GREAT_BALL=1
+screenshot menu
+press R
+wait 6
+goto on if setting:PORT_SETTING_QOL_LAST_BALL=PORT_QOL_ON
+wait 30
+screenshot after-r
+expect in_battle & choosing
+expect bag:ITEM_GREAT_BALL=1 & bag:ITEM_POKE_BALL=14
+log R did nothing: the original
+goto done
+
+label on
+expect bag:ITEM_GREAT_BALL=0 & bag:ITEM_POKE_BALL=14
+wait 24
+screenshot throw-great-ball
+auto until choosing | !in_battle & field max 6000
+call to-action-menu
+press R
+wait 6
+expect bag:ITEM_GREAT_BALL=0 & bag:ITEM_POKE_BALL=13
+log R threw the last ball, then the first of the pocket
+auto until choosing | !in_battle & field max 6000
+goto done
+
+# From anywhere on Route 102's row 5 to a wild battle's action menu (a
+# battle that is already running counts).
+label to-action-menu
+goto in-battle if in_battle
+wait-until field max 600
+label find
+hold RIGHT until in_battle | x>=8 max 300
+goto in-battle if in_battle
+hold LEFT until in_battle | x<=3 max 300
+goto find if !in_battle
+label in-battle
+auto until choosing max 3000
+wait 30
+return
+
+label done
