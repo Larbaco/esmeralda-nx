@@ -11,6 +11,7 @@
 #      (defaults.replay), and no file is written;
 #   5. an interrupted write: a whole settings.txt.tmp without settings.txt is
 #      recovered, a short one dropped.
+#   6-8. field shortcuts, quit, speed, remapping, reset and mixed sound.
 # usage: tests/settings/run.sh [BUILD_DIR] [OUT_DIR]   (needs ESMERALDA_ROM)
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -105,6 +106,63 @@ rm -f "$FILE"
 printf 'screen=gb' > "$FILE.tmp"
 check "5 a short settings.txt.tmp is dropped" play dropped defaults --settings "$FILE"
 check "5 and removed" test ! -e "$FILE.tmp"
+
+# Controls are physical presses. A swapped pair must work after reopening
+# the settings file, including actions that never reach GBA KEYINPUT.
+check "6 defaults and field shortcuts, quit prompt" play field field
+check "6 map locked before PokéNav" grep -q 'scene: X map unavailable' "$OUT/field/stderr.log"
+check "6 NO and B cancel" test "$(grep -c 'scene: quit canceled' "$OUT/field/stderr.log")" = 2
+check "6 YES exits" grep -q 'scene: quit yes' "$OUT/field/stderr.log"
+printf 'language=pt-BR\n' > "$OUT/pt.txt"
+check "6 Portuguese field controls" play field-pt field --settings "$OUT/pt.txt"
+check "6 translated confirmation" test "$(sha256sum < "$OUT/field/quit.png")" != "$(sha256sum < "$OUT/field-pt/quit.png")"
+check "6 Portuguese YES exits" grep -q 'scene: quit yes' "$OUT/field-pt/stderr.log"
+
+check "7 change step and swap X/Y" play controls controls --settings "$FILE"
+check "7 step stored" grep -qx speed_step=3 "$FILE"
+check "7 X stored" grep -qx bind_x=y "$FILE"
+check "7 Y stored" grep -qx bind_y=x "$FILE"
+check "7 held trigger steps once, clamp at 1 and 8" test \
+  "$(awk '/^scene: Z[LR] speed/ {sub(/,$/, "", $4); print $4}' "$OUT/controls/stderr.log" | paste -sd,)" = 4x,7x,8x,8x,5x,2x,1x,1x,4x
+# The fixture is a copy of this test's save with the vanilla PokéNav flag.
+python3 -I "$ROOT/tests/settings/map-save.py" "$OUT/field/replay.sav" "$OUT/nav.sav"
+check "7 restart with swapped controls" "$BUILD/esmeralda" --headless --save "$OUT/nav.sav" \
+  --settings "$FILE" --rtc-fixed 1767268800 --press START@600 --press START@1150 --press A@1300 \
+  --press Y@1550 --press B@1700 --press X@1880 --press B@2040 --frames 2150 --trace "$OUT/nav.trace" \
+  2> "$OUT/nav.log"
+check "7 Y opens the map with PokéNav" grep -q ' MCB2_FieldUpdateRegionMap ' "$OUT/nav.trace"
+check "7 X opens the bag" grep -q ' CB2_BagMenuRun ' "$OUT/nav.trace"
+check "7 both return to the field" test "$(grep -c ' ReturnFromShortcut ' "$OUT/nav.trace")" = 2
+check "7 reset buttons" play reset reset --settings "$FILE"
+check "7 restart at 1x, step still 3" grep -q 'ZR speed 4x' "$OUT/reset/stderr.log"
+check "7 all defaults saved" awk -F= '/^bind_/ {if (substr($1,6)!=$2) bad++; n++} END {exit bad || n!=14}' "$FILE"
+check "7 reset survives restart" play restored field --settings "$FILE"
+check "7 restored X is map again" grep -q 'scene: X map unavailable' "$OUT/restored/stderr.log"
+
+# Swap a port action with an original GBA button, then try an invalid
+# file that would leave the player without START.
+printf 'bind_start=zr\nbind_zr=start\n' > "$OUT/trigger.txt"
+check "7 START acts as ZR and ZR as START" "$BUILD/esmeralda" --headless --save "$OUT/trigger.sav" \
+  --settings "$OUT/trigger.txt" --press START@400:30 --press ZR@600 --press ZR@1150 --frames 1250 \
+  --trace "$OUT/trigger.trace" 2> "$OUT/trigger.log"
+check "7 button swap reaches main menu" grep -q ' CB2_MainMenu ' "$OUT/trigger.trace"
+check "7 START stepped once" test "$(grep -c 'ZR speed 2x' "$OUT/trigger.log")" = 1
+printf 'bind_start=zr\n' > "$OUT/trigger.txt"
+check "7 invalid swap falls back to defaults" play invalid-swap defaults --settings "$OUT/trigger.txt"
+check "7 invalid swap logged" grep -q 'invalid bindings' "$OUT/invalid-swap/stderr.log"
+
+# The GBA frame clock continues at all speeds. Inspect one second of
+# actual mixed PCM inside each interval, clear of the transitions.
+check "8 record sound at 2x, 3x and 2x" "$BUILD/esmeralda" --headless --frames 980 --save "$OUT/audio.sav" \
+  --press START@600 --press ZR@700:16 --press ZR@800 --press ZL@900 --audio-dump "$OUT/sound.wav"
+check "8 mute only above 2x and resume" python3 -I - "$OUT/sound.wav" <<'EOF_AUDIO'
+import sys, wave
+with wave.open(sys.argv[1]) as f:
+    for frame, audible in [(710, True), (810, False), (910, True)]:
+        f.setpos(frame * 280896 * f.getframerate() // 16777216)
+        samples = f.readframes(f.getframerate())
+        assert len(samples) == f.getframerate() * 4 and any(samples) == audible
+EOF_AUDIO
 
 if ((failed)); then echo "== settings: FAILED (logs in $OUT)"; exit 1; fi
 echo "== settings: all passed"

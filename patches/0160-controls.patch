@@ -26,11 +26,11 @@ Co-Authored-By: Codex <noreply@openai.com>
 +    PORT_BIND_ZR,
      PORT_SETTING_COUNT,
  };
- 
+
 @@ -37,6 +52,18 @@
      PORT_LANGUAGE_COUNT,
  };
- 
+
 +// Physical buttons in bit order. A binding stores the action's offset
 +// from its own button (zero always means the factory assignment).
 +#define PORT_BUTTON_COUNT (PORT_SETTING_COUNT - PORT_BIND_A)

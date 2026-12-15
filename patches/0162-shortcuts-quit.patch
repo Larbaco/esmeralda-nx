@@ -23,12 +23,12 @@ Co-Authored-By: Codex <noreply@openai.com>
 +    MENU_ACTION_QUIT,
 +#endif
  };
- 
+
  // Save status
 @@ -179,8 +185,22 @@
      .baseBlock = 0x8
  };
- 
+
 +#ifdef PLATFORM_NATIVE
 +static bool8 StartMenuQuitCallback(void);
 +static const u8 sQuit[] = _("QUIT GAME");
@@ -58,7 +58,7 @@ Co-Authored-By: Codex <noreply@openai.com>
 +        AddStartMenuAction(MENU_ACTION_QUIT);
 +#endif
  }
- 
+
  static void AddStartMenuAction(u8 action)
 @@ -454,12 +479,17 @@
      {
@@ -79,12 +79,12 @@ Co-Authored-By: Codex <noreply@openai.com>
 +            StringExpandPlaceholders(gStringVar4, text);
 +            AddTextPrinterParameterized(GetStartMenuWindowId(), FONT_NORMAL, gStringVar4, 8, (index << 4) + START_TEXT_Y, TEXT_SKIP_DRAW, NULL);
          }
- 
+
          index++;
 @@ -469,6 +499,11 @@
              return TRUE;
          }
- 
+
 +#ifdef PLATFORM_NATIVE
 +        // Print QUIT alongside the last original action to keep the same frame count.
 +        if (sCurrentStartMenuActions[index] == MENU_ACTION_QUIT)
@@ -117,7 +117,7 @@ Co-Authored-By: Codex <noreply@openai.com>
          return TRUE;
      }
 @@ -592,6 +632,19 @@
- 
+
  static bool8 HandleStartMenuInput(void)
  {
 +#ifdef PLATFORM_NATIVE
@@ -138,7 +138,7 @@ Co-Authored-By: Codex <noreply@openai.com>
          PlaySE(SE_SELECT);
 @@ -616,6 +669,9 @@
          gMenuCallback = sStartMenuItems[sCurrentStartMenuActions[sStartMenuCursorPos]].func.u8_void;
- 
+
          if (gMenuCallback != StartMenuSaveCallback
 +#ifdef PLATFORM_NATIVE
 +            && gMenuCallback != StartMenuQuitCallback
@@ -149,7 +149,7 @@ Co-Authored-By: Codex <noreply@openai.com>
 @@ -636,6 +692,102 @@
      return FALSE;
  }
- 
+
 +#ifdef PLATFORM_NATIVE
 +static bool8 QuitInput(void)
 +{
@@ -254,7 +254,7 @@ Co-Authored-By: Codex <noreply@openai.com>
 @@ -494,6 +494,15 @@
      return sStartMenuWindowId;
  }
- 
+
 +#ifdef PLATFORM_NATIVE
 +u8 AddExpandedStartMenuWindow(u8 numActions)
 +{
@@ -300,7 +300,7 @@ Co-Authored-By: Codex <noreply@openai.com>
 +#endif
      if (input->pressedSelectButton && UseRegisteredKeyItemOnField() == TRUE)
          return TRUE;
- 
+
 --- a/include/start_menu.h
 +++ b/include/start_menu.h
 @@ -6,6 +6,9 @@

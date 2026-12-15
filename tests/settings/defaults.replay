@@ -7,3 +7,4 @@ wait 2
 expect wide
 press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
 screenshot title
+expect setting:PORT_SETTING_SPEED_STEP=0

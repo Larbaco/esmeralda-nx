@@ -1,0 +1,26 @@
+# Only on the host: FILTER is skipped.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press DOWN
+press A until task:option_menu.c:Task_OptionMenuProcessInput max 600
+press R
+press DOWN 2
+press RIGHT 2
+expect setting:PORT_SETTING_SPEED_STEP=2
+wait 4
+screenshot step
+press DOWN
+press A
+expect task:option_menu.c:Task_SwapButtons
+press DOWN 2
+press A
+wait 4
+screenshot swapped
+press B
+press B until task:main_menu.c:Task_HandleMainMenuInput & !fade max 600
+hold ZR 16
+wait 2
+press ZR 3
+press ZL 4
+# End at 4x. The next run must start at 1x.
+press ZR

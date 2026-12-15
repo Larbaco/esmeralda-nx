@@ -1,0 +1,12 @@
+expect setting:PORT_SETTING_SPEED_STEP=2
+press ZR
+press ZL
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press DOWN
+press A until task:option_menu.c:Task_OptionMenuProcessInput max 600
+press R
+press UP 2
+press A
+wait 5
+expect setting:PORT_SETTING_SPEED_STEP=2
