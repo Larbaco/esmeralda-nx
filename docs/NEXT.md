@@ -17,7 +17,7 @@ used by one agent at a time.
 | Track | Order |
 |---|---|
 | **A. Distribution** (critical path) | D0+D1 (binary assets) and D2 (530 songs) were completed on 2026-12-14. D3 (English text and Latin fonts) was completed on 2026-12-15. It removed 1,013,189 ROM-matching bytes, including all 824,417 bytes of text, and the NRO lost 856,064 bytes. D4 (data tables) was completed on 2026-12-15 under the owner's option C, hybrid: the 112,992 bytes the NRO still held equal to the ROM now load from it (4,067 ranges, 171,145 bytes), and the decompiled structs with native pointers stay code. 192 bytes remain, all budgeted GCC literal pools and newlib's month table (`docs/DISTRIBUTION.md`, D4). D5 was completed on 2026-12-15: the history was audited and rewritten (the Gmail address, the Switch user ID, the LAN address and the machine paths are gone; SHAs from before then map through `docs/evidence/d5/commit-map.txt`), the old Actions runs and artifacts were deleted, the repository is public, and `v0.1.0-preview.1` is released: https://github.com/Larbaco/esmeralda-nx/releases/tag/v0.1.0-preview.1 (`docs/DISTRIBUTION.md`, D5). **Next:** releases from `main` as features land (`docs/RELEASES.md`); keep the leak check at 0 unbudgeted bytes at each pret bump. |
-| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15, below; still untested: double, Frontier and Safari battles, move animations with their own background). 2. Controls (done 2026-12-14, see below). 3. QoL W1, with L/R bag pockets. 4. Music at normal speed whatever the game speed (after controls, so fast-forward has sound). 5. QoL W2. 6. QoL W3. 7. The map zoom-out, last. |
+| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15, below; still untested: double, Frontier and Safari battles, move animations with their own background). 2. Controls (done 2026-12-14, see below). 3. QoL W1: the field, text and battle part done 2026-12-15 (the QOL page, below); L/R bag pockets and the move effectiveness icon add their rows to it. 4. Music at normal speed whatever the game speed (after controls, so fast-forward has sound). 5. QoL W2. 6. QoL W3. 7. The map zoom-out, last. |
 | **C. Translation** | Waves 1 to 3 of `docs/TRANSLATION.md` are done (2026-12-14, branch `w11-ptbr-waves`): 43,300 words, 25% of the text, and patches 0111 to 0118 for natural Portuguese behind `PortLanguageIsPtBr()`. Patches 0150–0153 add the runtime LANGUAGE setting and the catalog overlay. A native speaker's review comes next, then the art with English words (type chips, `Lv`/`HP`), then wave 4 (127,000 words, after the release or when the owner asks). D3 verified all 5,750 catalog pairs against both host builds. |
 | **Owner** | Test on the OLED: profiles, the forwarder, and the `boot.log` `profile:` lines read over FTP. D4 decided 2026-12-15 (option C). D5 keeps the box-art icon. Left from D5: turn on "Keep my email address private" and "Block command line pushes that expose my email" (GitHub → Settings → Emails; the `gh` token lacks the `user` scope), and optionally ask GitHub Support to purge the pre-rewrite commits, which GitHub still serves by SHA. |
 
@@ -139,10 +139,11 @@ Why this order:
 
 ## The settings base (built 2026-12-14)
 
-**Where:** OPTION now shows a small L/R arrow on the first page. L or R
-switches between the game and PORT OPTION. With BUTTON MODE L=A, L still
-acts as A and R switches pages. B or A on CANCEL leaves either page. Each
-keeps its own cursor. Only the two OPTION headers changed in the menus
+**Where:** OPTION now shows a small L/R arrow on the first page. R turns
+to the next page, the game's, PORT OPTION, then QOL (page 3, QoL W1,
+2026-12-15), and back to the game's; L turns back. With BUTTON MODE L=A, L
+still acts as A and R turns the pages. B or A on CANCEL leaves any page.
+Each keeps its own cursor. Only the two OPTION headers changed in the menus
 replay. Both expected images were regenerated deliberately on 2026-12-14.
 
 | Page 2 row | Values | Takes effect |
@@ -166,7 +167,7 @@ and beside the executable elsewhere, or `--settings PATH`. Text, one setting
 a line, the value by name:
 
 ```
-# esmeralda-nx settings: the OPTION menu, page 2 (L or R). The save is not here.
+# esmeralda-nx settings: the OPTION menu, pages 2 and 3 (L or R). The save is not here.
 screen=gba
 filter=sharp
 language=pt-BR
@@ -210,8 +211,38 @@ file.
 Port settings have a number in the patched header, a row in
 `platform/settings.c` and, for visible settings, a row in the OPTION
 patch. Zero is the default. SPEED STEP stores an index (0–7) internally,
-and the visible value (1–8) in the file. The port page now fills the
-seven available rows. QoL W1 will need another page or a submenu.
+and the visible value (1–8) in the file. The port page fills its seven
+rows; the QoL toggles have their own page, which scrolls.
+
+### Adding a setting
+
+A QoL toggle (or any port setting) is one number and a row in each of
+three tables, and the place it acts:
+
+1. `include/platform/port_settings.h`: a `PORT_SETTING_*` before
+   `PORT_SETTING_COUNT`, never among the `PORT_BIND_*`. Value 0 is the
+   default and the original game; a toggle uses `PORT_QOL_OFF` and
+   `PORT_QOL_ON`, other values get their own enum (`PORT_BAR_SPEED_*`).
+2. `platform/settings.c`: its row in `kSettings`, the key and its values'
+   names in `settings.txt`, value 0 first. A toggle is
+   `QOL(ID, "name")`: key `qol_name`, values `off` and `on`.
+3. `src/option_menu.c`: a row of `sQolOptionRows` (patch 0180): the
+   setting, its English and Portuguese labels (92 dots at most; measure
+   with `tools/translation/textlib.py`), and its values. A toggle reuses
+   the game's ON and OFF (`sQolOffOn`, Portuguese through `PortText`). A
+   setting with more than two values shows the one in effect; its names
+   are given in both languages (`sQolBarSpeeds`). The page scrolls, so a
+   row needs nothing else.
+4. Where it acts: `PlatformSettingGet(PORT_SETTING_*)` under
+   `#ifdef PLATFORM_NATIVE`, and `PlatformQolEvent("what, %d", n)` each
+   time it fires (a `scene: qol:` line; boot.log on the Switch).
+5. New text goes only in the port's own sources (`OWN` in
+   `tools/dist/romtext.py`: `option_menu.c`, `start_menu.c`,
+   `port_qol.c`), and never as a literal equal to a ROM string: the leak
+   check fails on one. Point at the game's symbol instead.
+6. A test in `tests/qol/run.sh`: a replay that branches on
+   `setting:PORT_SETTING_*` and asserts the change, played off and on, and
+   its `qol:` line in the log.
 
 ## Controls and queued fixes (B2, 2026-12-14)
 
@@ -283,6 +314,46 @@ passed on both; `tools/dist/leak-check.py` found 0 bytes with all four
 level-up boxes logged; `tools/check-saves.sh --nro`, 0 failed;
 `tools/evidence/g7.sh` passed every check on both replays, its evidence
 unchanged.
+
+## QoL W1: field, text and battle (2026-12-15)
+
+The field, text and battle part of W1, on OPTION page 3 (QOL). All eight
+are OFF by default, kept in `settings.txt`, never in the save. Patches
+0180-0184; `src/port_qol.c` holds the Repel prompt and its text. The rest
+of W1 (L/R bag pockets, the move effectiveness icon) adds its rows to the
+same page.
+
+| Page 3 row (Portuguese) | Values | `settings.txt` | ON |
+|---|---|---|---|
+| INSTANT TEXT (TEXTO IMEDIATO) | OFF, ON | `qol_instant_text` | a 4th text speed above FAST: each page prints in one frame; `{PAUSE}` codes still wait. The save's TEXT SPEED is untouched, so mGBA shows the save's speed |
+| BAR SPEED (VEL. DAS BARRAS) | NORMAL, FAST, INSTANT | `qol_bar_speed` | HP and EXP bars take 4 steps a frame, or all of them; the HP number ends on the same value |
+| HOLD A/B TEXT (SEGURAR A/B) | OFF, ON | `qol_hold_text` | A or B held turns message pages and closes boxes, at the key repeat's pace: after 40 frames, then every 5, so the press that opens a message does not skip it. B held to run also turns pages (B TOGGLES RUN frees B) |
+| RUN INDOORS (CORRER DENTRO) | OFF, ON | `qol_run_indoors` | the map header's no-running flag is lifted; tiles that stop running still do |
+| B TOGGLES RUN (B LIGA CORRIDA) | OFF, ON | `qol_b_toggles_run` | on foot with the Running Shoes a B press turns running on or off, for the session; the bikes keep B (the Acro Bike's wheelie), surfing and diving ignore it |
+| REPEL PROMPT (OUTRO REPELENTE) | OFF, ON | `qol_repel_prompt` | when a Repel wears off and the bag has one: "REPEL's effect wore off… Use another REPEL?", YES by default (no answer in its first 5 frames, as the game's YES/NO). It offers the Repel used last this session, else REPEL, SUPER REPEL, MAX REPEL. YES shows the game's own "used the REPEL" message |
+| PC: B DROPS (PC: B SOLTA) | OFF, ON | `qol_pc_b_drop` | in MOVE POKéMON, B with a Pokémon held on an empty box slot places it, as PLACE does (the game says "You're holding a POKéMON!"). In the party, B still takes the cursor to the box |
+| EXP. SHARE ALL (EXP. P/ TODOS) | OFF, ON | `qol_exp_share_all` | every Pokémon not sent in gets half the EXP, held item or not; those sent in get what they would with no Exp. Share held. Lucky Egg, trainer and traded bonuses apply; Eggs and an in-game partner's Pokémon get none. Each prints the game's "gained N EXP." line |
+
+Every change of a row and every action logs a `scene:` line (boot.log on
+the Switch): `qol_instant_text=on`, `qol: instant text, window 0`,
+`qol: HP bar fast, 13 frames`, `qol: hold A/B advanced text`,
+`qol: run indoors, map 2052`, `qol: B run on`, `qol: repel prompt, item 86`,
+`qol: repel prompt: used, 100 steps` or `: declined`, `qol: pc drop, slot 0`,
+`qol: exp share 1 mons`.
+
+Choices the owner may revisit:
+- INSTANT TEXT is a row of page 3, not a 4th value of page 1's TEXT
+  SPEED, so page 1 stays as the game draws it; ON overrides TEXT SPEED.
+- EXP. SHARE ALL keeps Emerald's split among the Pokémon sent in (the 6th
+  generation gives each of them the whole) and prints one line per
+  Pokémon, as a held Exp. Share does.
+- B TOGGLES RUN and the Repel the prompt offers first are remembered for
+  the session only: nothing goes in the save or `settings.txt`.
+
+`tests/qol/run.sh` (the `qol` group of `tools/perf-gates.sh`) plays the
+page, then each scenario from the menus replay's save in Petalburg with
+every toggle off and with its toggle on. A replay given `--save` now starts
+from a copy of it. Evidence: `docs/evidence/qol-w1/`.
 
 ## Still open
 

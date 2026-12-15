@@ -370,7 +370,8 @@ objects, 9,519,361 source bytes**, in 7.2 ms in the Ryujinx route after
   species, moves and struct members. Compile-time checks bound each copy.
   The fishing dot was an automatic array and now has static storage.
   At this pin the port's new UI in `option_menu.c` and `start_menu.c`,
-  plus generated Portuguese literals, are the only source exclusions.
+  the QoL actions' text in `port_qol.c` (QoL W1, 2026-12-15), plus
+  generated Portuguese literals, are the only source exclusions.
   Replay exports skip private backing objects and registry records.
 - The address keys of patches 0150–0153 still point to the game's English
   symbols. There is no persisted address to rekey. Run
