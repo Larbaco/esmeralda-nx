@@ -1,0 +1,28 @@
+# FULL BAG TO PC (tests/qol-w3b/run.sh), from a fixture of the menus replay's
+# save: Petalburg's cutscenes seen and the ITEMS pocket full (30 kinds, no
+# POTION). The hidden POTION on Route 104: without the toggle "too bad, the
+# BAG is full" and it stays hidden; with it the POTION goes to the PC, with
+# the port's message.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field & !fade max 600
+walk-to 0 13
+hold LEFT until map=MAP_ROUTE104 max 300
+wait-until field & !fade max 600
+expect !flag:FLAG_HIDDEN_ITEM_ROUTE_104_POTION & bag:ITEM_POTION=0
+walk-to 15 55
+face LEFT
+press A until locked max 300
+wait 150
+press A
+wait 240
+screenshot bagpc-message
+press A until field & !locked max 1200
+expect bag:ITEM_POTION=0
+goto on if setting:PORT_SETTING_QOL_BAG_TO_PC=PORT_QOL_ON
+expect !flag:FLAG_HIDDEN_ITEM_ROUTE_104_POTION
+goto done
+label on
+expect flag:FLAG_HIDDEN_ITEM_ROUTE_104_POTION
+label done

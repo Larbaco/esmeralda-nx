@@ -1,0 +1,50 @@
+# QUICK BERRIES, the trees (tests/qol-w3b/run.sh), from a fixture of the menus
+# replay's save: Petalburg's cutscenes seen, the WAILMER PAIL and a CHERI
+# BERRY in the bag, and on Route 104 an ORAN tree with 3 berries, an empty
+# patch and a PECHA just planted. With the toggle: the berries picked with
+# one message and no question, the patch opens the bag at once, the PECHA is
+# watered with no message; without it, the game's questions.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field & !fade max 600
+walk-to 0 13
+hold LEFT until map=MAP_ROUTE104 max 300
+wait-until field & !fade max 600
+expect bag:ITEM_ORAN_BERRY=2 & bag:ITEM_CHERI_BERRY=1
+walk-to 22 42
+face UP
+goto quick if setting:PORT_SETTING_QOL_QUICK_BERRIES=PORT_QOL_ON
+
+press A until task:script_menu.c:Task_HandleYesNoInput max 600
+expect bag:ITEM_ORAN_BERRY=2
+press A until field & !locked max 1200
+expect bag:ITEM_ORAN_BERRY=5
+walk-to 23 42
+face UP
+press A until task:script_menu.c:Task_HandleYesNoInput max 600
+press A until cb2=CB2_BagMenuRun & !fade max 600
+press A until field & !locked & bag:ITEM_CHERI_BERRY=0 max 1200
+walk-to 24 42
+face UP
+press A until task:script_menu.c:Task_HandleYesNoInput max 600
+press A until field & !locked max 1200
+goto done
+
+label quick
+press A
+wait 90
+screenshot berry-picked
+expect bag:ITEM_ORAN_BERRY=5 & !task:script_menu.c:Task_HandleYesNoInput
+press A until field & !locked max 1200
+walk-to 23 42
+face UP
+press A
+wait-until cb2=CB2_BagMenuRun & !fade max 600
+press A until field & !locked & bag:ITEM_CHERI_BERRY=0 max 1200
+walk-to 24 42
+face UP
+press A
+wait-until locked max 60
+wait-until field & !locked max 600
+label done

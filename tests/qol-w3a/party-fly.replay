@@ -1,0 +1,44 @@
+# HMS FROM THE BAG, FLY in the party menu: the fixture has HM02 in the bag
+# (and the Wing badge, or not), but no Pokemon knows FLY. The lead's action
+# menu with the toggle has FLY (second line, after SUMMARY); with the badge,
+# A on it opens the Fly map, and A there flies to Petalburg City (leaving
+# the map crashed the native build before patch 0065, a Pokemon knowing FLY
+# too);
+# without the badge, the game's "can't use until a new badge" and the party menu stays.
+# Without the toggle the second line is SWITCH.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+expect bag:ITEM_HM02=1
+press START until task:Task_ShowStartMenu max 300
+press UP until u8:start_menu.c:sStartMenuCursorPos=0 max 300
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=1 max 300
+press A until cb2=CB2_UpdatePartyMenu max 600
+wait 30
+wait-until !fade max 600
+press A until task:party_menu.c:Task_HandleSelectionMenuInput max 300
+wait 20
+screenshot party-actions
+press DOWN
+wait 10
+screenshot party-second-action
+press A
+wait 100
+goto fly if setting:PORT_SETTING_QOL_HM_FROM_BAG=PORT_QOL_ON
+expect cb2!=region_map.c:CB2_FlyMap
+screenshot party-no-fly
+goto done
+label fly
+goto badge if flag:FLAG_BADGE06_GET
+expect cb2!=region_map.c:CB2_FlyMap & cb2=CB2_UpdatePartyMenu
+screenshot party-fly-no-badge
+goto done
+label badge
+expect cb2=region_map.c:CB2_FlyMap
+screenshot party-fly-map
+press A until cb2=CB2_Overworld max 600
+wait-until field max 900
+expect map=MAP_PETALBURG_CITY
+screenshot party-fly-landed
+label done

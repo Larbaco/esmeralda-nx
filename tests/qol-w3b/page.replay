@@ -1,0 +1,92 @@
+# The QOL page's W3 rows 9-16 (tests/qol-w3b/run.sh), from the menus
+# replay's save, OPTION opened from START: each toggle turned ON from the
+# list's end upwards (UP from the first row wraps to CANCEL), then EVENT
+# TICKETS: A asks, B declines; A, RIGHT to YES, A gives the four tickets.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field & !fade max 600
+press START until task:Task_ShowStartMenu max 300
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=5 max 300
+press A until task:option_menu.c:Task_OptionMenuProcessInput max 600
+wait-until !fade max 600
+press R
+wait 4
+press R
+wait 4
+# CANCEL, then EVENT TICKETS
+press UP 2
+wait 4
+screenshot tickets-row
+press A
+wait 4
+expect u8:option_menu.c:sTicketsAsking=1 & u8:option_menu.c:sTicketsYes=0
+screenshot tickets-ask
+press B
+wait 4
+expect u8:option_menu.c:sTicketsAsking=0 & bag:ITEM_EON_TICKET=0
+press A
+wait 4
+press RIGHT
+wait 4
+expect u8:option_menu.c:sTicketsYes=1
+screenshot tickets-yes
+press A
+wait 4
+expect u8:option_menu.c:sTicketsAsking=0
+expect bag:ITEM_EON_TICKET=1 & bag:ITEM_AURORA_TICKET=1 & bag:ITEM_MYSTIC_TICKET=1 & bag:ITEM_OLD_SEA_MAP=1
+expect flag:FLAG_ENABLE_SHIP_SOUTHERN_ISLAND & flag:FLAG_ENABLE_SHIP_BIRTH_ISLAND & flag:FLAG_ENABLE_SHIP_NAVEL_ROCK & flag:FLAG_ENABLE_SHIP_FARAWAY_ISLAND
+expect flag:FLAG_RECEIVED_AURORA_TICKET & flag:FLAG_RECEIVED_MYSTIC_TICKET & flag:FLAG_RECEIVED_OLD_SEA_MAP
+# A second time gives nothing.
+press A
+wait 4
+press RIGHT
+wait 4
+press A
+wait 4
+expect bag:ITEM_EON_TICKET=1
+press UP
+press RIGHT
+expect setting:PORT_SETTING_QOL_PARTY_RELEARN=PORT_QOL_ON
+press UP
+press RIGHT
+expect setting:PORT_SETTING_QOL_BAG_TO_PC=PORT_QOL_ON
+press UP
+press RIGHT
+expect setting:PORT_SETTING_QOL_REMATCH_CALLS=PORT_QOL_ON
+press UP
+press RIGHT
+expect setting:PORT_SETTING_QOL_QUICK_BERRIES=PORT_QOL_ON
+press UP
+press RIGHT
+expect setting:PORT_SETTING_QOL_POISON_SURVIVE=PORT_QOL_ON
+press UP
+press RIGHT
+expect setting:PORT_SETTING_QOL_FAST_WARPS=PORT_QOL_ON
+press UP
+press RIGHT
+expect setting:PORT_SETTING_QOL_QUICK_SAVE=PORT_QOL_ON
+press UP
+press RIGHT
+expect setting:PORT_SETTING_QOL_SKIP_INTRO=PORT_QOL_ON
+press UP
+press RIGHT
+expect setting:PORT_SETTING_QOL_PARTY_SHORTCUTS=PORT_QOL_ON
+wait 4
+screenshot w3b-rows-on
+press L
+expect setting:PORT_SETTING_LANGUAGE=PORT_LANGUAGE_EN
+press DOWN
+press RIGHT
+expect setting:PORT_SETTING_LANGUAGE=PORT_LANGUAGE_PT_BR
+press R
+wait 4
+screenshot w3b-rows-pt
+press DOWN 9
+wait 4
+press A
+wait 4
+screenshot tickets-ask-pt
+press B
+wait 4
+press B until cb2=CB2_Overworld & !fade max 1200

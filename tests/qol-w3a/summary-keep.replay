@@ -1,0 +1,91 @@
+# QoL W3 SUMMARY IV/EV (patch 0259): the view the player chose stays while the
+# Pokemon, the page and the screen change. From the menus replay's save in
+# Petalburg (a Mudkip and a Wurmple), the toggle ON. Before 0259 each change
+# went back to STATS and the first `expect` after it failed.
+goto start
+
+label settle
+wait 30
+wait-until !fade max 600
+return
+
+# After a page or Pokemon change: the scroll and the redraw are done.
+label summary-idle
+wait 30
+wait-until task:pokemon_summary_screen.c:Task_HandleInput & !fade max 300
+return
+
+label start
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+press START until task:Task_ShowStartMenu max 300
+press UP until u8:start_menu.c:sStartMenuCursorPos=0 max 300
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=1 max 300
+press A until cb2=CB2_UpdatePartyMenu max 600
+call settle
+press A until task:party_menu.c:Task_HandleSelectionMenuInput max 300
+call settle
+press A until task:pokemon_summary_screen.c:Task_HandleInput max 600
+call settle
+expect u8:pokemon_summary_screen.c:sQolSummaryView=0
+
+# --- The IVs view, then the next Pokemon and back ------------------------------
+press RIGHT
+call summary-idle
+press A
+wait 10
+expect u8:pokemon_summary_screen.c:sQolSummaryView=1
+screenshot iv-first
+press DOWN
+call summary-idle
+expect u8:pokemon_summary_screen.c:sQolSummaryView=1
+screenshot iv-second
+press UP
+call summary-idle
+expect u8:pokemon_summary_screen.c:sQolSummaryView=1
+screenshot iv-first-again
+
+# --- The EVs view: the next Pokemon, the moves page, the info page ------------------
+press A
+wait 10
+expect u8:pokemon_summary_screen.c:sQolSummaryView=2
+screenshot ev-first
+press DOWN
+call summary-idle
+expect u8:pokemon_summary_screen.c:sQolSummaryView=2
+screenshot ev-second
+press UP
+call summary-idle
+expect u8:pokemon_summary_screen.c:sQolSummaryView=2
+press RIGHT
+call summary-idle
+expect u8:pokemon_summary_screen.c:sQolSummaryView=2
+press LEFT
+call summary-idle
+expect u8:pokemon_summary_screen.c:sQolSummaryView=2
+screenshot ev-first-back
+press LEFT
+call summary-idle
+expect u8:pokemon_summary_screen.c:sQolSummaryView=2
+press RIGHT
+call summary-idle
+expect u8:pokemon_summary_screen.c:sQolSummaryView=2
+
+# --- Leaving the summary screen and coming back --------------------------------------
+press B until cb2=CB2_UpdatePartyMenu max 900
+call settle
+expect u8:pokemon_summary_screen.c:sQolSummaryView=2
+press A until task:pokemon_summary_screen.c:Task_HandleInput max 600
+call settle
+expect u8:pokemon_summary_screen.c:sQolSummaryView=2
+press RIGHT
+call summary-idle
+screenshot ev-reopened
+
+# --- A from the kept EVs is the stats view -------------------------------------------
+press A
+wait 10
+expect u8:pokemon_summary_screen.c:sQolSummaryView=0
+screenshot stats-after

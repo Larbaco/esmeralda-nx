@@ -1,0 +1,50 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 19:13:42 -0300
+Subject: [PATCH] native: the summary screen puts no tilemap for a window it
+ has not made
+
+PutPageWindowTilemaps puts the tilemap of all eight data windows, and a
+page makes only some of them: the others are WINDOW_NONE (0xFF), which
+indexes gWindows far past its end (UBSAN, "index 255 out of bounds for
+type Window [32]", on every page change). The GBA reads its RAM there and
+nothing happens. Natively the 16 bytes are another object's: in the NRO
+gMPlayTrack_SE2's ninth track, zero unless that sound effect uses nine
+tracks. A first byte under 4 there would put a tilemap from the
+neighbour's bytes (tilemapLeft, tilemapTop, width and height are one byte
+each, up to 255 entries beyond a 32x32 buffer). The loop skips WINDOW_NONE.
+Nothing is drawn differently.
+
+Found by running the summary screen under -fsanitize=undefined while
+looking for the owner's IV screen "crash". That run's logs show no crash
+and this read is harmless in the NRO's layout, so it is not the cause
+(docs/NEXT.md, QoL W3 items 1 to 8).
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ src/pokemon_summary_screen.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/src/pokemon_summary_screen.c b/src/pokemon_summary_screen.c
+index 582fd59..02944a7 100644
+--- a/src/pokemon_summary_screen.c
++++ b/src/pokemon_summary_screen.c
+@@ -3006,7 +3006,18 @@ static void PutPageWindowTilemaps(u8 page)
+     }
+ 
+     for (i = 0; i < ARRAY_COUNT(sMonSummaryScreen->windowIds); i++)
++    {
++#ifdef PLATFORM_NATIVE
++        // A page uses some of the eight data windows, the others are
++        // WINDOW_NONE. gWindows[WINDOW_NONE] is 223 entries past the array:
++        // the GBA reads its RAM there, natively it is another object's bytes
++        // (the sound engine's last track in the NRO), put on a BG tilemap
++        // when the first byte is under 4.
++        if (sMonSummaryScreen->windowIds[i] == WINDOW_NONE)
++            continue;
++#endif
+         PutWindowTilemap(sMonSummaryScreen->windowIds[i]);
++    }
+ 
+     ScheduleBgCopyTilemapToVram(0);
+ }

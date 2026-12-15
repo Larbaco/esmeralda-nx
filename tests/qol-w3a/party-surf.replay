@@ -1,0 +1,26 @@
+# HMS FROM THE BAG, SURF: the fixture has HM03 in the bag, with the Balance
+# badge or without it, and no party Pokemon knows SURF. Facing Petalburg's
+# pond: with the toggle and the badge, A asks to surf and YES surfs; without
+# the toggle, or without the badge, A does nothing and the player stays on
+# land.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+expect bag:ITEM_HM03=1
+walk-to 7 20
+face LEFT
+expect x=7 & y=20
+goto asked if setting:PORT_SETTING_QOL_HM_FROM_BAG=PORT_QOL_ON & flag:FLAG_BADGE05_GET
+press A
+wait 120
+expect field & !locked & x=7
+screenshot surf-off
+goto done
+label asked
+press A until task:script_menu.c:Task_HandleYesNoInput max 300
+screenshot surf-asked
+press A until field & !locked max 900
+expect x=6
+screenshot surf-on
+label done

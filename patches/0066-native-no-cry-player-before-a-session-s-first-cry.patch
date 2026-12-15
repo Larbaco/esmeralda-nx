@@ -1,0 +1,68 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 12:59:56 -0300
+Subject: [PATCH] native: no cry player before a session's first cry
+
+gMPlay_PokemonCry is NULL until a cry plays. Stopping the cry, or asking
+whether one plays, read through it: the GBA reads its BIOS there, the port
+crashed. Teaching a TM over a move from the bag before any cry of the
+session closes the summary screen with StopCryAndClearCrySongs. Native
+only: nothing to stop, nothing playing. Found while testing the QoL W3
+summary screen.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/sound.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/src/sound.c b/src/sound.c
+index 171678cdd..b88ca304c 100644
+--- a/src/sound.c
++++ b/src/sound.c
+@@ -507,20 +507,34 @@ bool8 IsCryFinished(void)
+     }
+ }
+ 
++// Before a session's first cry there is no cry player (the GBA reads its
++// BIOS through NULL): nothing to stop, nothing playing. Found by teaching a
++// TM over a move from the bag before any cry, which stops the cry as the
++// summary screen closes.
+ void StopCryAndClearCrySongs(void)
+ {
++#ifdef PLATFORM_NATIVE
++    if (gMPlay_PokemonCry != NULL)
++#endif
+     m4aMPlayStop(gMPlay_PokemonCry);
+     ClearPokemonCrySongs();
+ }
+ 
+ void StopCry(void)
+ {
++#ifdef PLATFORM_NATIVE
++    if (gMPlay_PokemonCry != NULL)
++#endif
+     m4aMPlayStop(gMPlay_PokemonCry);
+ }
+ 
+ bool8 IsCryPlayingOrClearCrySongs(void)
+ {
++#ifdef PLATFORM_NATIVE
++    if (gMPlay_PokemonCry != NULL && IsPokemonCryPlaying(gMPlay_PokemonCry))
++#else
+     if (IsPokemonCryPlaying(gMPlay_PokemonCry))
++#endif
+     {
+         return TRUE;
+     }
+@@ -533,7 +547,11 @@ bool8 IsCryPlayingOrClearCrySongs(void)
+ 
+ bool8 IsCryPlaying(void)
+ {
++#ifdef PLATFORM_NATIVE
++    if (gMPlay_PokemonCry != NULL && IsPokemonCryPlaying(gMPlay_PokemonCry))
++#else
+     if (IsPokemonCryPlaying(gMPlay_PokemonCry))
++#endif
+         return TRUE;
+     else
+         return FALSE;

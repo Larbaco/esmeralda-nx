@@ -1,0 +1,40 @@
+# R: LAST BALL (qol_last_ball), the first throw of a session, from the menus
+# replay's save in Petalburg: a wild battle in Route 102's grass. With no ball
+# thrown yet, R throws the first ball of the POKe BALLS pocket (a POKe BALL)
+# at once, without the bag; OFF, R does nothing in the action menu.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+walk-to 29 17
+hold RIGHT until map=MAP_ROUTE102 & field max 600
+walk-to 3 5
+label find
+hold RIGHT until in_battle | x>=8 max 300
+goto found if in_battle
+hold LEFT until in_battle | x<=3 max 300
+goto find if !in_battle
+label found
+auto until choosing max 3000
+wait 30
+expect bag:ITEM_POKE_BALL=14
+screenshot menu
+press R
+wait 6
+goto on if setting:PORT_SETTING_QOL_LAST_BALL=PORT_QOL_ON
+wait 30
+screenshot after-r
+expect in_battle & choosing
+expect bag:ITEM_POKE_BALL=14
+log R did nothing: the original
+goto done
+
+label on
+expect bag:ITEM_POKE_BALL=13
+wait 24
+screenshot throw
+auto until choosing | !in_battle & field max 6000
+expect bag:ITEM_POKE_BALL=13
+log R threw a POKe BALL
+
+label done

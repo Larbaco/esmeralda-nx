@@ -1,0 +1,78 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 11:19:59 -0300
+Subject: [PATCH 250/258] native: the QOL page's W3 rows, part one
+
+Eight more QoL toggles of W3 (docs/NEXT.md, items 1 to 8) on the QOL page,
+OFF by default (the original game), kept in settings.txt and never in the
+save: HMs FROM BAG, SURE BITE, SUMMARY IV/EV, R SWAPS BIKE, REPEAT
+MEDICINE, FAST NURSE, B TO RUN and R: LAST BALL. Their settings go before
+the bindings; each row reuses the game's OFF and ON.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ include/platform/port_settings.h |  8 ++++++++
+ src/option_menu.c                | 24 ++++++++++++++++++++++++
+ 2 files changed, 32 insertions(+)
+
+diff --git a/include/platform/port_settings.h b/include/platform/port_settings.h
+index fa326decb..dffb29a5e 100644
+--- a/include/platform/port_settings.h
++++ b/include/platform/port_settings.h
+@@ -25,6 +25,14 @@ enum
+     PORT_SETTING_QOL_REUSABLE_TMS,
+     PORT_SETTING_QOL_TRADE_EVOS,
+     PORT_SETTING_QOL_FORGET_HMS,
++    PORT_SETTING_QOL_HM_FROM_BAG,
++    PORT_SETTING_QOL_SURE_BITE,
++    PORT_SETTING_QOL_SUMMARY_IVS,
++    PORT_SETTING_QOL_BIKE_SWAP,
++    PORT_SETTING_QOL_REPEAT_MEDICINE,
++    PORT_SETTING_QOL_FAST_HEAL,
++    PORT_SETTING_QOL_B_TO_RUN,
++    PORT_SETTING_QOL_LAST_BALL,
+     PORT_SETTING_QOL_PARTY_SHORTCUTS,
+     PORT_SETTING_QOL_SKIP_INTRO,
+     PORT_SETTING_QOL_QUICK_SAVE,
+diff --git a/src/option_menu.c b/src/option_menu.c
+index 95c87eacb..bf6ef94ce 100644
+--- a/src/option_menu.c
++++ b/src/option_menu.c
+@@ -1069,6 +1069,22 @@ static const u8 sText_QolTradeEvos[] = _("NO-TRADE EVOS");
+ static const u8 sText_QolTradeEvosPt[] = _("EVOL. SEM TROCA");
+ static const u8 sText_QolForgetHms[] = _("FORGET HMs");
+ static const u8 sText_QolForgetHmsPt[] = _("ESQUECER MO");
++static const u8 sText_QolHmFromBag[] = _("HMs FROM BAG");
++static const u8 sText_QolHmFromBagPt[] = _("MO DA MOCHILA");
++static const u8 sText_QolSureBite[] = _("SURE BITE");
++static const u8 sText_QolSureBitePt[] = _("PESCA CERTA");
++static const u8 sText_QolSummaryIvs[] = _("SUMMARY IV/EV");
++static const u8 sText_QolSummaryIvsPt[] = _("RESUMO IV/EV");
++static const u8 sText_QolBikeSwap[] = _("R SWAPS BIKE");
++static const u8 sText_QolBikeSwapPt[] = _("R TROCA BICI.");
++static const u8 sText_QolRepeatMedicine[] = _("REPEAT MEDICINE");
++static const u8 sText_QolRepeatMedicinePt[] = _("REPETIR REMÉDIO");
++static const u8 sText_QolFastHeal[] = _("FAST NURSE");
++static const u8 sText_QolFastHealPt[] = _("CURA RÁPIDA");
++static const u8 sText_QolBToRun[] = _("B TO RUN");
++static const u8 sText_QolBToRunPt[] = _("B VAI P/ FUGIR");
++static const u8 sText_QolLastBall[] = _("R: LAST BALL");
++static const u8 sText_QolLastBallPt[] = _("R: ÚLTIMA BOLA");
+ static const u8 sText_QolPartyShortcuts[] = _("PARTY/PC MENUS");
+ static const u8 sText_QolPartyShortcutsPt[] = _("MENUS EQUIPE/PC");
+ static const u8 sText_QolSkipIntro[] = _("SKIP INTRO");
+@@ -1157,6 +1173,14 @@ static const struct PortOptionRow sQolOptionRows[] =
+     QOL_TOGGLE(PORT_SETTING_QOL_REUSABLE_TMS, sText_QolReusableTms),
+     QOL_TOGGLE(PORT_SETTING_QOL_TRADE_EVOS, sText_QolTradeEvos),
+     QOL_TOGGLE(PORT_SETTING_QOL_FORGET_HMS, sText_QolForgetHms),
++    QOL_TOGGLE(PORT_SETTING_QOL_HM_FROM_BAG, sText_QolHmFromBag),
++    QOL_TOGGLE(PORT_SETTING_QOL_SURE_BITE, sText_QolSureBite),
++    QOL_TOGGLE(PORT_SETTING_QOL_SUMMARY_IVS, sText_QolSummaryIvs),
++    QOL_TOGGLE(PORT_SETTING_QOL_BIKE_SWAP, sText_QolBikeSwap),
++    QOL_TOGGLE(PORT_SETTING_QOL_REPEAT_MEDICINE, sText_QolRepeatMedicine),
++    QOL_TOGGLE(PORT_SETTING_QOL_FAST_HEAL, sText_QolFastHeal),
++    QOL_TOGGLE(PORT_SETTING_QOL_B_TO_RUN, sText_QolBToRun),
++    QOL_TOGGLE(PORT_SETTING_QOL_LAST_BALL, sText_QolLastBall),
+     QOL_TOGGLE(PORT_SETTING_QOL_PARTY_SHORTCUTS, sText_QolPartyShortcuts),
+     QOL_TOGGLE(PORT_SETTING_QOL_SKIP_INTRO, sText_QolSkipIntro),
+     QOL_TOGGLE(PORT_SETTING_QOL_QUICK_SAVE, sText_QolQuickSave),

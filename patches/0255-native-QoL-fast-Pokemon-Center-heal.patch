@@ -1,0 +1,138 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 12:53:16 -0300
+Subject: [PATCH 255/258] native: QoL fast Pokemon Center heal
+
+ON, the nurse heals without the wait. The scripts run as they are, so the
+heal itself (the healing machine, HealPlayerParty, the stat, the Pokerus and
+Gold Card branches, every flag and var) is the original's, minus what only
+talks and waits:
+ - her question, "Would you like to rest your POKeMON?" (and the Gold Card's
+   "You want the usual?"), is answered YES without showing it;
+ - "Okay, I'll take your POKeMON for a few seconds." is not shown;
+ - her bow and "We hope to see you again!" are skipped, so "Thank you for
+   waiting. We've restored your POKeMON to full health." waits for one A.
+The Gold Card's first visit, its "Would you like to..." text and its YES/NO,
+are untouched, and so is the farewell after NO there (only the farewell
+that follows a skipped bow is skipped). It is done in the script commands
+(callstd, message, applymovement) because data/ must not change; each skip is
+logged.
+
+OFF is the original game: every new line is behind the toggle.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/scrcmd.c | 72 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+
+diff --git a/src/scrcmd.c b/src/scrcmd.c
+index a4ef61c71..cb432c44f 100644
+--- a/src/scrcmd.c
++++ b/src/scrcmd.c
+@@ -52,6 +52,7 @@
+ #ifdef PLATFORM_NATIVE
+ #include "port_qol_w3b.h"
+ #include "platform/port_settings.h"
++#include "constants/event_object_movement.h"
+ #endif
+ 
+ typedef u16 (*SpecialFunc)(void);
+@@ -83,6 +84,67 @@ extern const SpecialFunc gSpecials[];
+ extern const u8 *gStdScripts[];
+ extern const u8 *gStdScripts_End[];
+ 
++#ifdef PLATFORM_NATIVE
++extern const u8 gText_WouldYouLikeToRestYourPkmn[];
++extern const u8 gText_YouWantTheUsual[];
++extern const u8 gText_IllTakeYourPkmn[];
++extern const u8 gText_IllTakeYourPkmn2[];
++extern const u8 gText_WeHopeToSeeYouAgain[];
++extern const u8 gText_WeHopeToSeeYouAgain2[];
++
++// The std script a msgbox with a YES/NO calls, and the answer YES leaves in
++// VAR_RESULT (MSGBOX_YESNO and YES, asm/macros/event.inc).
++#define STD_MSGBOX_YESNO 5
++#define YES 1
++
++// QoL FAST HEAL: the nurse's scripts (data/scripts/pkmn_center_nurse.inc) run
++// as they are, minus what only talks and waits: her question (answered YES),
++// "I'll take your POKeMON", her bow and her farewell. The bow arms the
++// farewell's skip, so the farewell after NO to the Gold Card question still
++// shows.
++static bool8 sQolNurseBowSkipped;
++
++static bool8 QolNurseAnswersYes(u8 index, const u8 *text)
++{
++    if (index != STD_MSGBOX_YESNO || !PlatformSettingGet(PORT_SETTING_QOL_FAST_HEAL))
++        return FALSE;
++    if (text != gText_WouldYouLikeToRestYourPkmn && text != gText_YouWantTheUsual)
++        return FALSE;
++    gSpecialVar_Result = YES;
++    PlatformQolEvent("fast heal, %d", text == gText_YouWantTheUsual);
++    return TRUE;
++}
++
++static bool8 QolNurseSkipsBow(const u8 *movement)
++{
++    if (movement[0] != MOVEMENT_ACTION_NURSE_JOY_BOW_DOWN || !PlatformSettingGet(PORT_SETTING_QOL_FAST_HEAL))
++        return FALSE;
++    sQolNurseBowSkipped = TRUE;
++    PlatformQolEvent("fast heal: no bow, %d", 0);
++    return TRUE;
++}
++
++static bool8 QolNurseSkipsMessage(const u8 *text)
++{
++    bool8 afterBow = sQolNurseBowSkipped;
++
++    sQolNurseBowSkipped = FALSE;
++    if (!PlatformSettingGet(PORT_SETTING_QOL_FAST_HEAL))
++        return FALSE;
++    if (text == gText_IllTakeYourPkmn || text == gText_IllTakeYourPkmn2)
++    {
++        PlatformQolEvent("fast heal: no hand-over line, %d", 0);
++        return TRUE;
++    }
++    if (afterBow && (text == gText_WeHopeToSeeYouAgain || text == gText_WeHopeToSeeYouAgain2))
++    {
++        PlatformQolEvent("fast heal: no farewell, %d", 0);
++        return TRUE;
++    }
++    return FALSE;
++}
++#endif
++
+ static void CloseBrailleWindow(void);
+ 
+ // This is defined in here so the optimizer can't see its value when compiling
+@@ -263,6 +325,10 @@ bool8 ScrCmd_callstd(struct ScriptContext *ctx)
+     u8 index = ScriptReadByte(ctx);
+     const u8 **ptr = &gStdScripts[index];
+ 
++#ifdef PLATFORM_NATIVE
++    if (QolNurseAnswersYes(index, (const u8 *)ctx->data[0]))
++        return FALSE;
++#endif
+     if (ptr < gStdScripts_End)
+         ScriptCall(ctx, *ptr);
+     return FALSE;
+@@ -1018,6 +1084,10 @@ bool8 ScrCmd_applymovement(struct ScriptContext *ctx)
+     u16 localId = VarGet(ScriptReadHalfword(ctx));
+     const void *movementScript = (const void *)ScriptReadPtr(ctx);
+ 
++#ifdef PLATFORM_NATIVE
++    if (QolNurseSkipsBow(movementScript))
++        return FALSE;
++#endif
+     ScriptMovement_StartObjectMovementScript(localId, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, movementScript);
+     sMovingNpcId = localId;
+     return FALSE;
+@@ -1293,6 +1363,8 @@ bool8 ScrCmd_message(struct ScriptContext *ctx)
+     if (msg == NULL)
+         msg = (const u8 *)ctx->data[0];
+ #ifdef PLATFORM_NATIVE
++    if (QolNurseSkipsMessage(msg))
++        return FALSE;
+     msg = QolItemMessage(msg);
+ #endif
+     ShowFieldMessage(msg);

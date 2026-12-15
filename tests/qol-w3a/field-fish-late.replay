@@ -1,0 +1,36 @@
+# SURE BITE (reeling late): the rod registered in the fixture, A never
+# pressed until the bite is long past its timeout. The original: "Not even a
+# nibble" or "It got away". With the toggle ON the line waits for A.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+expect map=MAP_PETALBURG_CITY & x=17 & y=17
+
+walk-to 7 20
+face LEFT
+wait 10
+expect x=7 & y=20 & facing=LEFT
+# 2 frames in, the seed gives a cast that bites: the original shows "It got
+# away", not "Not even a nibble".
+wait 2
+press SELECT
+wait-until task:field_player_avatar.c:Task_Fishing max 300
+goto bite if setting:PORT_SETTING_QOL_SURE_BITE=PORT_QOL_ON
+
+wait 450
+screenshot fish-late-result
+press B until field max 900
+expect in_battle=0
+log no battle: the original's late reel
+goto done
+
+label bite
+wait 600
+expect task:field_player_avatar.c:Task_Fishing
+screenshot fish-bite-waiting
+press A until in_battle max 900
+wait 240
+screenshot fish-battle
+log wild battle from the late reel
+label done

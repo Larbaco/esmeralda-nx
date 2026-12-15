@@ -1,0 +1,89 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 12:44:21 -0300
+Subject: [PATCH 256/258] native: QoL B moves the battle cursor to RUN
+
+B TO RUN: in a wild battle's action menu, and in the Safari Zone's, B
+takes the cursor to RUN instead of doing nothing; a second B changes
+nothing (no sound, no log). It does not run: A on RUN does. In doubles the
+second Pokemon's B still cancels the first one's action as the original
+does, and trainer battles keep B as they are. Logged with the slot the
+cursor left. With the toggle OFF the code path is the original.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ include/battle_controllers.h   |  1 +
+ src/battle_controller_player.c | 23 +++++++++++++++++++++++
+ src/battle_controller_safari.c |  6 ++++++
+ 3 files changed, 30 insertions(+)
+
+diff --git a/include/battle_controllers.h b/include/battle_controllers.h
+index e4b368b89..7f912fca1 100644
+--- a/include/battle_controllers.h
++++ b/include/battle_controllers.h
+@@ -308,6 +308,7 @@ void CB2_SetUpReshowBattleScreenAfterMenu2(void);
+ void Task_PlayerController_RestoreBgmAfterCry(u8 taskId);
+ void ActionSelectionCreateCursorAt(u8 cursorPosition, u8 baseTileNum);
+ void ActionSelectionDestroyCursorAt(u8 cursorPosition);
++void QolActionCursorToRun(void); // native only: QoL B TO RUN
+ void InitMoveSelectionsVarsAndStrings(void);
+ 
+ // recorded player controller
+diff --git a/src/battle_controller_player.c b/src/battle_controller_player.c
+index a7072fd16..9d44c2c14 100644
+--- a/src/battle_controller_player.c
++++ b/src/battle_controller_player.c
+@@ -239,6 +239,23 @@ static void CompleteOnBankSpritePosX_0(void)
+         PlayerBufferExecCompleted();
+ }
+ 
++#ifdef PLATFORM_NATIVE
++// QoL B TO RUN: B takes the action menu's cursor to RUN (the bottom right
++// slot). Already there, B does nothing more.
++void QolActionCursorToRun(void)
++{
++    u8 from = gActionSelectionCursor[gActiveBattler];
++
++    if (PlatformSettingGet(PORT_SETTING_QOL_B_TO_RUN) != PORT_QOL_ON || from == 3)
++        return;
++    PlatformQolEvent("b to run, %d", from);
++    PlaySE(SE_SELECT);
++    ActionSelectionDestroyCursorAt(from);
++    gActionSelectionCursor[gActiveBattler] = 3;
++    ActionSelectionCreateCursorAt(3, 0);
++}
++#endif
++
+ static void HandleInputChooseAction(void)
+ {
+     u16 itemId = gBattleBufferA[gActiveBattler][2] | (gBattleBufferA[gActiveBattler][3] << 8);
+@@ -331,6 +348,12 @@ static void HandleInputChooseAction(void)
+             BtlController_EmitTwoReturnValues(B_COMM_TO_ENGINE, B_ACTION_CANCEL_PARTNER, 0);
+             PlayerBufferExecCompleted();
+         }
++#ifdef PLATFORM_NATIVE
++        else if (JOY_NEW(B_BUTTON) && !(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
++        {
++            QolActionCursorToRun();
++        }
++#endif
+     }
+     else if (JOY_NEW(START_BUTTON))
+     {
+diff --git a/src/battle_controller_safari.c b/src/battle_controller_safari.c
+index c432fcbb6..290474868 100644
+--- a/src/battle_controller_safari.c
++++ b/src/battle_controller_safari.c
+@@ -230,6 +230,12 @@ static void HandleInputChooseAction(void)
+             ActionSelectionCreateCursorAt(gActionSelectionCursor[gActiveBattler], 0);
+         }
+     }
++#ifdef PLATFORM_NATIVE
++    else if (JOY_NEW(B_BUTTON))
++    {
++        QolActionCursorToRun();
++    }
++#endif
+ }
+ 
+ static void CompleteOnBattlerSpriteCallbackDummy(void)
