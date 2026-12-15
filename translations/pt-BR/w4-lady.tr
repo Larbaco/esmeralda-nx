@@ -1,0 +1,376 @@
+@ LilycoveCity_PokemonCenter_1F_Text_ImTheFavorLady
+< I'm the FAVOR LADY…
+> Sou a DAMA DOS FAVORES…
+
+@ LilycoveCity_PokemonCenter_1F_Text_ObsessedWithThing
+< I've recently developed an obsession\n
+< for {STR_VAR_1} things…
+> Ultimamente só penso em conseguir algo\n
+> {STR_VAR_1}…
+
+@ LilycoveCity_PokemonCenter_1F_Text_ThankYouForLastTime
+< Oh…\n
+< Thank you for last time…
+> Ah… Obrigada pelo outro dia…
+
+@ LilycoveCity_PokemonCenter_1F_Text_PlayerGaveMeBadThing
+< Before, I think it was {STR_VAR_3}…\p
+< {STR_VAR_3} gave me one {STR_VAR_2},\n
+< saying it was {STR_VAR_1}.\p
+< But it wasn't {STR_VAR_1}.\n
+< Not in the least bit.
+> Outro dia, acho que foi {STR_VAR_3}…\p
+> {STR_VAR_3} me deu um item,\n
+> {STR_VAR_2}, dizendo que era\l
+> {STR_VAR_1}.\p
+> Mas não era nada {STR_VAR_1}. Nem um\n
+> pouquinho.
+
+@ LilycoveCity_PokemonCenter_1F_Text_PlayerGaveMeGreatThing
+< Before, {STR_VAR_3} gave me a very\n
+< {STR_VAR_1} {STR_VAR_2}.\p
+< I cherish it now.
+> Da outra vez, {STR_VAR_3} me deu um item\n
+> bem {STR_VAR_1}, {STR_VAR_2}.\p
+> Guardo com muito carinho.
+
+@ LilycoveCity_PokemonCenter_1F_Text_WillYouShareThing
+< Listen, if you have anything that\n
+< is {STR_VAR_1}, will you share it\l
+< with me?
+> Escute, se tiver algum item\n
+> {STR_VAR_1}, você me dá?
+
+@ LilycoveCity_PokemonCenter_1F_Text_WhatWillYouGiveMe
+< …Really?\n
+< What will you give me?
+> …É mesmo? O que você vai me dar?
+
+@ LilycoveCity_PokemonCenter_1F_Text_IsThatSoGoodbye
+< Is that so?\n
+< Then, it's good-bye…
+> É mesmo? Então, até logo…
+
+@ LilycoveCity_PokemonCenter_1F_Text_NotWillingToShare
+< Oh…\n
+< You're not willing to share?
+> Ah… Não quer dividir comigo?
+
+@ LilycoveCity_PokemonCenter_1F_Text_IllTryToCherishIt
+< Oh?\n
+< That {STR_VAR_2} is {STR_VAR_1}?\p
+< …Oh, is that right?\p
+< Well, I owe you a thanks anyway.\n
+< I'll try to cherish it…
+> Hã? Você acha que esse item,\n
+> {STR_VAR_2}, é {STR_VAR_1}?\p
+> …Ah, é mesmo?\p
+> Bom, obrigada de qualquer forma. Vou\n
+> tentar dar valor a ele…
+
+@ LilycoveCity_PokemonCenter_1F_Text_IWillCherishThis
+< Oh…\p
+< That's a quite {STR_VAR_1}\n
+< {STR_VAR_2}…\p
+< Isn't it nice?\n
+< It's so dreamy…\p
+< Thank you…\n
+< I will cherish this…
+> Ah…\p
+> Que item {STR_VAR_1}! É\n
+> {STR_VAR_2}…\p
+> Que lindo, não acha? Parece até um\n
+> sonho…\p
+> Obrigada… Vou guardar com carinho…
+
+@ LilycoveCity_PokemonCenter_1F_Text_IWillTreasureThis
+< …Oh, oh, oh…\p
+< This is amazing!\n
+< This really is {STR_VAR_1}!\p
+< I never knew that one {STR_VAR_2}\n
+< could be this {STR_VAR_1}!\p
+< Thank you!\p
+< I will treasure this for the rest\n
+< of my life!
+> …Ah, ah, ah…\p
+> Que incrível! Isso sim é que é\n
+> {STR_VAR_1}!\p
+> Nunca imaginei que um item como\n
+> {STR_VAR_2} pudesse ser tão\l
+> {STR_VAR_1}!\p
+> Obrigada!\p
+> Vou guardar pro resto da vida!
+
+@ LilycoveCity_PokemonCenter_1F_Text_IllGiveYouThisInReturn
+< I'll give you this wonderful item in\n
+< return for your fabulous gift.\p
+< I hope you will cherish it…
+> Em troca desse presente fabuloso, vou\n
+> te dar este item maravilhoso.\p
+> Espero que guarde com carinho…
+
+@ LilycoveCity_PokemonCenter_1F_Text_YouDontHaveSpaceForIt
+< Oh, you can't have it if you don't have\n
+< the space for it.\p
+< Please come see me when you get\n
+< your BAG organized…
+> Ah, sem espaço não dá pra levar.\p
+> Volte a falar comigo quando arrumar a\n
+> MOCHILA…
+
+@ LilycoveCity_PokemonCenter_1F_Text_ImTheQuizLady
+< I'm the QUIZ LADY!\n
+< I love quizzes!
+> Sou a DAMA DO QUIZ! Adoro perguntas e\n
+> respostas!
+
+@ LilycoveCity_PokemonCenter_1F_Text_WaitingToTakeYourQuiz
+< Oh?\p
+< I'm waiting for a challenger to answer\n
+< the quiz you made.\p
+< We can chat another time, okay?
+> Ah!\p
+> Estou esperando alguém vir responder à\n
+> pergunta que você criou.\p
+> A gente conversa outra hora, tá?
+
+@ LilycoveCity_PokemonCenter_1F_Text_WaitingForChallenger
+< I'm waiting for someone to challenge\n
+< a quiz this {STR_VAR_1} thought up!
+> Estou esperando alguém encarar a\n
+> pergunta de {STR_VAR_1}!
+
+@ LilycoveCity_PokemonCenter_1F_Text_TakeQuizChallenge
+< If you answer correctly, you can win\n
+< fabulous prizes!\p
+< Would you like to take the quiz\n
+< challenge?
+> Se acertar, pode ganhar prêmios\n
+> fabulosos!\p
+> Topa o desafio do QUIZ?
+
+@ LilycoveCity_PokemonCenter_1F_Text_HowBoringBye
+< Oh, how boring!\n
+< Bye-bye!
+> Ah, que sem graça! Tchauzinho!
+
+@ LilycoveCity_PokemonCenter_1F_Text_YoureGoingToQuit
+< Awww!\n
+< You're going to quit?
+> Ah, não! Vai desistir?
+
+@ LilycoveCity_PokemonCenter_1F_Text_TakeTheQuizAnotherTime
+< Please take the quiz challenge\n
+< another time!
+> Volte outra hora pra encarar o QUIZ!
+
+@ LilycoveCity_PokemonCenter_1F_Text_YouGotItRight
+< You're amazing! You've got it right!\n
+< You're one sharp customer!
+> Incrível! Você acertou! Que raciocínio\n
+> rápido!
+
+@ LilycoveCity_PokemonCenter_1F_Text_YouGotItRightYouveWonPersonsPrize
+< Congratulations!\n
+< You've got the quiz right!\p
+< You've won a prize provided by\n
+< {STR_VAR_1}!
+> Parabéns! Você acertou a resposta!\p
+> Você ganhou um prêmio oferecido por\n
+> {STR_VAR_1}!
+
+@ LilycoveCity_PokemonCenter_1F_Text_XReceivedOneY
+< {STR_VAR_1} received\n
+< one {STR_VAR_2}!
+> {STR_VAR_1} recebeu {STR_VAR_2}!
+
+@ LilycoveCity_PokemonCenter_1F_Text_YourBagIsFilledUp
+< Oh? Your BAG is filled up!\n
+< Come see me when you have room.
+> Ah! Sua MOCHILA está cheia! Volte\n
+> quando tiver espaço.
+
+@ LilycoveCity_PokemonCenter_1F_Text_WrongTheCorrectAnswerIs
+< Hmm… Wrong!\n
+< The correct answer is “{STR_VAR_3}”!
+> Hum… Errou! A resposta certa é\n
+> “{STR_VAR_3}”!
+
+@ LilycoveCity_PokemonCenter_1F_Text_IGetToKeepPrize
+< Too bad!\p
+< I get to keep the quiz prize\n
+< {STR_VAR_1} now!
+> Que pena!\p
+> Agora o prêmio do QUIZ fica comigo!\n
+> Ganhei {STR_VAR_1}!
+
+@ LilycoveCity_PokemonCenter_1F_Text_MakeYourOwnQuiz
+< Listen, listen!\n
+< Would you like to make your own quiz?
+> Escute só! Quer criar sua própria\n
+> pergunta pro QUIZ?
+
+@ LilycoveCity_PokemonCenter_1F_Text_MaybeNextTime
+< Oh, I see…\n
+< Well, maybe next time!
+> Ah, entendi… Quem sabe na próxima!
+
+@ LilycoveCity_PokemonCenter_1F_Text_PickYourPrize
+< Okay, the first thing you have to do\n
+< is pick the prize for the person that\l
+< answers your quiz correctly.\p
+< But beware, if the person taking\n
+< the quiz can't get it right, I get to\l
+< keep the prize!
+> Certo, primeiro escolha o prêmio pra\n
+> quem acertar a resposta.\p
+> Mas atenção! Se a pessoa errar, eu fico\n
+> com o prêmio!
+
+@ LilycoveCity_PokemonCenter_1F_Text_QuitChoosingPrize
+< If you don't choose a prize,\n
+< your quiz can't be made.\p
+< Are you going to quit making\n
+< your quiz?
+> Se não escolher um prêmio, você não\n
+> pode criar uma pergunta.\p
+> Quer desistir de criar a pergunta?
+
+@ LilycoveCity_PokemonCenter_1F_Text_WriteYourQuiz
+< Oh, how nice!\n
+< That's a wonderful prize!\p
+< Next, you need to write your quiz\n
+< question and its answer.
+> Que legal! Que prêmio maravilhoso!\p
+> Agora escreva a pergunta e a resposta.
+
+@ LilycoveCity_PokemonCenter_1F_Text_QuitWritingQuizQuestion
+< Are you going to quit writing\n
+< your quiz question?
+> Quer desistir de escrever a pergunta?
+
+@ LilycoveCity_PokemonCenter_1F_Text_QuitWritingQuizAnswer
+< Are you going to quit choosing\n
+< your quiz answer?
+> Quer desistir de escolher a resposta?
+
+@ LilycoveCity_PokemonCenter_1F_Text_IllLookForAChallenger
+< Thank you!\n
+< You've put together a nice quiz.\p
+< I'll go look for someone who'll take\n
+< your quiz challenge right away.
+> Obrigada! Gostei da sua pergunta.\p
+> Já vou procurar alguém pra encarar o\n
+> desafio.
+
+@ LilycoveCity_PokemonCenter_1F_Text_ImTheContestLady
+< I'm the CONTEST LADY!\n
+< I sure do love CONTESTS!
+> Sou a DAMA DOS CONCURSOS! Eu adoro\n
+> CONCURSOS!
+
+@ LilycoveCity_PokemonCenter_1F_Text_ThankForPokeblock
+< Thanks for your {POKEBLOCK} before!
+> Obrigada pelo {POKEBLOCK} do outro dia!
+
+@ LilycoveCity_PokemonCenter_1F_Text_MyFriendDisplaysQuality
+< This is my friend {STR_VAR_1}!\n
+< It's the epitome of {STR_VAR_2}!\p
+< But I think that it will display\n
+< even more {STR_VAR_2}!
+> Este é meu amigo {STR_VAR_1}! Um\n
+> verdadeiro exemplo de {STR_VAR_2}!\p
+> Mas acho que ele ainda pode mostrar\n
+> muito mais {STR_VAR_2}!
+
+@ LilycoveCity_PokemonCenter_1F_Text_DontHaveAPokeblockCase
+< So, I need your help!\p
+< Please, may I have one {POKEBLOCK}?\n
+< All I'm asking for is one!\p
+< …Oh, but…\n
+< Don't you have a {POKEBLOCK} CASE?\l
+< That's no good. Next time, then!
+> Por isso, preciso da sua ajuda!\p
+> Pode me dar um {POKEBLOCK}, por favor? Só um!\p
+> …Ah, mas… Você não tem um\n
+> PORTA-{POKEBLOCK}? Então não dá. Fica pra\l
+> próxima!
+
+@ LilycoveCity_PokemonCenter_1F_Text_AskingForOnePokeblock
+< So, I need your help!\p
+< Please, may I have one {POKEBLOCK}?\n
+< All I'm asking for is one!
+> Por isso, preciso da sua ajuda!\p
+> Pode me dar um {POKEBLOCK}, por favor? Só um!
+
+@ LilycoveCity_PokemonCenter_1F_Text_ICantHaveOnePokeblock
+< Awww!\n
+< I can't have one {POKEBLOCK}?!
+> Ah, poxa! Nem um {POKEBLOCK} pra mim?!
+
+@ LilycoveCity_PokemonCenter_1F_Text_WhatACheapskate
+< Sheesh!\n
+< What a cheapskate!
+> Puxa! Que mão de vaca!
+
+@ LilycoveCity_PokemonCenter_1F_Text_IllUseYourPokeblock
+< Yay!\n
+< Thank you!\p
+< I'll feed my POKéMON your {POKEBLOCK}\n
+< right away.
+> Oba! Obrigada!\p
+> Vou dar seu {POKEBLOCK} pro meu POKéMON\n
+> agora mesmo.
+
+@ LilycoveCity_PokemonCenter_1F_Text_NoChangeThanks
+< …It doesn't seem to have changed\n
+< in any way at all…\p
+< Hmm…\p
+< Oh, well!\n
+< Thank you very much!
+> …Parece que não mudou nadinha…\p
+> Hum…\p
+> Ah, tudo bem! Muito obrigada!
+
+@ LilycoveCity_PokemonCenter_1F_Text_ReallyImprovedThanks
+< Oh, yay!\n
+< It's really delighted!\p
+< I think it really improved {STR_VAR_1}'s\n
+< {STR_VAR_2} quality, too.\p
+< Thank you so much!
+> Oba! Ele adorou!\p
+> E acho que {STR_VAR_1} melhorou muito\n
+> em {STR_VAR_2}!\p
+> Muito obrigada!
+
+@ LilycoveCity_PokemonCenter_1F_Text_ReadyToEnterContests
+< Hmm…\p
+< I think we may be ready to enter\n
+< some CONTESTS.\p
+< If you see us in one somewhere,\n
+< I hope you'll cheer for us.
+> Hum…\p
+> Acho que já podemos participar de uns\n
+> CONCURSOS.\p
+> Se nos vir em algum deles, torça pela\n
+> gente!
+
+@ LilycoveCity_PokemonCenter_1F_Text_Zigzagoon
+< {STR_VAR_1}: Guguuh!
+> {STR_VAR_1}: Guguu!
+
+@ LilycoveCity_PokemonCenter_1F_Text_Kecleon
+< {STR_VAR_1}: Igigigiiih!
+> {STR_VAR_1}: Iguiguiguiii!
+
+@ LilycoveCity_PokemonCenter_1F_Text_Poochyena
+< {STR_VAR_1}: Baaarun…
+> {STR_VAR_1}: Baaarun…
+
+@ LilycoveCity_PokemonCenter_1F_Text_Pikachu
+< {STR_VAR_1}: Pikka!
+> {STR_VAR_1}: Pikka!
+
+@ LilycoveCity_PokemonCenter_1F_Text_Skitty
+< {STR_VAR_1}: Umyaaaan!
+> {STR_VAR_1}: Umiaaau!
