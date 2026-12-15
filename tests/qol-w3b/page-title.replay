@@ -1,0 +1,16 @@
+# EVENT TICKETS from the title screen's OPTION, with no game loaded: the row
+# is faded and A asks nothing (tests/qol-w3b/run.sh).
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press DOWN
+press A until task:option_menu.c:Task_OptionMenuProcessInput max 600
+wait-until !fade max 600
+press L
+wait 4
+press UP 2
+wait 4
+screenshot tickets-faded
+press A
+wait 4
+expect u8:option_menu.c:sTicketsAsking=0
+press B until task:main_menu.c:Task_HandleMainMenuInput & !fade max 600

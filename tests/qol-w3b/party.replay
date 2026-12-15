@@ -1,0 +1,60 @@
+# PARTY/PC MENUS and QUICK SAVE (tests/qol-w3b/run.sh), from the menus
+# replay's save in Petalburg: SELECT on Mudkip, then on Wurmple, swaps them
+# with the toggle (nothing without it); NICKNAME renames the lead (one letter
+# deleted); then SAVE, where QUICK SAVE skips "There is already a saved
+# file", and run.sh reads the nickname back from the save.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+press START until task:Task_ShowStartMenu max 300
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=1 max 300
+press A until cb2=CB2_UpdatePartyMenu max 600
+wait 30
+wait-until !fade max 600
+expect species:0=SPECIES_MUDKIP & species:1=SPECIES_WURMPLE
+press SELECT
+wait 20
+press DOWN
+wait 10
+press SELECT
+wait 90
+screenshot party-select
+goto swapped if setting:PORT_SETTING_QOL_PARTY_SHORTCUTS=PORT_QOL_ON
+expect species:0=SPECIES_MUDKIP & species:1=SPECIES_WURMPLE
+press B until cb2=CB2_Overworld & task:Task_ShowStartMenu & !fade max 1200
+goto save
+label swapped
+expect species:0=SPECIES_WURMPLE & species:1=SPECIES_MUDKIP
+press UP
+wait 10
+press A until task:party_menu.c:Task_HandleSelectionMenuInput max 300
+wait 10
+screenshot party-actions
+# SUMMARY, SWITCH, ITEM, NICKNAME, CANCEL
+press DOWN 3
+press A until cb2=naming_screen.c:CB2_NamingScreen max 600
+wait 30
+wait-until !fade max 600
+press B
+wait 10
+press START
+wait 10
+press A until cb2=CB2_UpdatePartyMenu & !fade max 900
+wait 30
+screenshot party-renamed
+press B until cb2=CB2_Overworld & task:Task_ShowStartMenu & !fade max 1200
+label save
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=4 max 300
+press A until fn:start_menu.c:sSaveDialogCallback=start_menu.c:SaveYesNoCallback max 300
+wait 10
+wait-until fn:start_menu.c:sSaveDialogCallback=start_menu.c:SaveConfirmInputCallback max 300
+press A until fn:start_menu.c:sSaveDialogCallback!=start_menu.c:SaveConfirmInputCallback max 300
+goto quick if setting:PORT_SETTING_QOL_QUICK_SAVE=PORT_QOL_ON
+wait-until fn:start_menu.c:sSaveDialogCallback=start_menu.c:SaveOverwriteInputCallback max 600
+goto saving
+label quick
+wait-until fn:start_menu.c:sSaveDialogCallback=start_menu.c:SaveSuccessCallback max 600
+label saving
+press A until field & !locked max 3000
+expect cb2=CB2_Overworld
