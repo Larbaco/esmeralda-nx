@@ -19,7 +19,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  2 files changed, 77 insertions(+), 2 deletions(-)
 
 diff --git a/src/battle_interface.c b/src/battle_interface.c
-index 486b740f9..6ba17eddd 100644
+index 486b740f9..31b0545eb 100644
 --- a/src/battle_interface.c
 +++ b/src/battle_interface.c
 @@ -25,6 +25,9 @@
@@ -37,8 +37,8 @@ index 486b740f9..6ba17eddd 100644
  #define B_HEALTHBAR_PIXELS 48
  
 +#ifdef PLATFORM_NATIVE
-+// QoL BAR SPEED: how many of the bar's steps one frame takes; the first
-+// frame of a bar is logged, its last with the frames it took.
++// QoL BAR SPEED: how many of the bar's steps one frame takes. A bar that
++// moves is logged when it stops, with the frames it took.
 +static s32 QolBarSteps(u8 battler, u8 whichBar, s32 currentBarValue)
 +{
 +    static const char *const events[2][PORT_BAR_SPEED_COUNT] =
@@ -54,7 +54,7 @@ index 486b740f9..6ba17eddd 100644
 +        return 1;
 +    if (currentBarValue == -32768)
 +        sFrames[battler][bar] = 0;
-+    else if (currentBarValue == -1)
++    else if (currentBarValue == -1 && gBattleSpritesDataPtr->battleBars[battler].receivedValue != 0)
 +        PlatformQolEvent(events[bar][speed], sFrames[battler][bar]);
 +    sFrames[battler][bar]++;
 +    return speed == PORT_BAR_SPEED_FAST ? 4 : 0x10000;

@@ -1,0 +1,40 @@
+# B TOGGLES RUN and RUN INDOORS (patch 0183), from the menus replay's save in
+# Petalburg (tests/qol/run.sh): steps covered in a fixed number of frames.
+# Each toggle's lines run with it ON; off, the game's walking.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+expect map=MAP_PETALBURG_CITY & x=17 & y=17
+
+# A tap of B, then RIGHT held 40 frames: 2 tiles walking, 4 running.
+press B
+hold RIGHT 40
+wait 16
+log after B and RIGHT
+goto toggled if setting:PORT_SETTING_QOL_B_TOGGLES_RUN=PORT_QOL_ON
+expect x<=19
+goto toggle-done
+label toggled
+expect x>=21
+# B again: walking.
+press B
+hold RIGHT 32
+wait 16
+expect x<=23
+label toggle-done
+
+# The Pokemon Center (no running): from its mat, B+UP held 32 frames: 2
+# tiles walking, 4 running.
+walk-to 20 16
+wait-until field max 300
+expect map=MAP_PETALBURG_CITY_POKEMON_CENTER_1F & y=8
+hold B+UP 32
+wait 16
+log after B+UP indoors
+goto indoors if setting:PORT_SETTING_QOL_RUN_INDOORS=PORT_QOL_ON
+expect y>=6
+goto indoors-done
+label indoors
+expect y<=4
+label indoors-done

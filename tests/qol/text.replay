@@ -1,0 +1,27 @@
+# INSTANT TEXT and HOLD A/B TEXT (patch 0181), from the menus replay's save in
+# Petalburg (tests/qol/run.sh). The nurse's welcome at MID speed: its first
+# page 20 and 240 frames after it opens (run.sh compares the first line: the
+# same with INSTANT TEXT); then A held: with HOLD A/B TEXT the pages turn to
+# her YES/NO, without it the first page waits.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+walk-to 20 16
+wait-until field max 300
+walk-to 7 4
+face UP
+press A until locked max 300
+wait 20
+screenshot nurse-20
+wait 220
+screenshot nurse-240
+goto held if setting:PORT_SETTING_QOL_HOLD_TEXT=PORT_QOL_ON
+hold A 400
+expect !task:script_menu.c:Task_HandleYesNoInput
+press A until task:script_menu.c:Task_HandleYesNoInput max 900
+goto asked
+label held
+hold A until task:script_menu.c:Task_HandleYesNoInput max 900
+label asked
+press B until field & !locked max 900
