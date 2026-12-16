@@ -17,7 +17,7 @@ used by one agent at a time.
 | Track | Order |
 |---|---|
 | **A. Distribution** (critical path) | D0+D1 (binary assets) and D2 (530 songs) were completed on 2026-12-14. D3 (English text and Latin fonts) was completed on 2026-12-15. It removed 1,013,189 ROM-matching bytes, including all 824,417 bytes of text, and the NRO lost 856,064 bytes. D4 (data tables) was completed on 2026-12-15 under the owner's option C, hybrid: the 112,992 bytes the NRO still held equal to the ROM now load from it (4,067 ranges, 171,145 bytes), and the decompiled structs with native pointers stay code. 192 bytes remain, all budgeted GCC literal pools and newlib's month table (`docs/DISTRIBUTION.md`, D4). D5 was completed on 2026-12-15: the history was audited and rewritten (the Gmail address, the Switch user ID, the LAN address and the machine paths are gone; SHAs from before then map through `docs/evidence/d5/commit-map.txt`), the old Actions runs and artifacts were deleted, the repository is public, and `v0.1.0-preview.1` is released: https://github.com/Larbaco/esmeralda-nx/releases/tag/v0.1.0-preview.1 (`docs/DISTRIBUTION.md`, D5). **Next:** releases from `main` as features land (`docs/RELEASES.md`); keep the leak check at 0 unbudgeted bytes at each pret bump. |
-| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15, below; still untested: double, Frontier and Safari battles, move animations with their own background). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (done 2026-12-15, "Music at every speed" below). 5. QoL W2 (done 2026-12-15, below): reusable TMs, trade evolutions without trading, forget HMs. 6. QoL W3 (items 1 to 16 done 2026-12-15, below). 7. The map zoom-out, last. |
+| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15, below; still untested: double, Frontier and Safari battles, move animations with their own background). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (done 2026-12-15, "Music at every speed" below). 5. QoL W2 (done 2026-12-15, below): reusable TMs, trade evolutions without trading, forget HMs. 6. QoL W3 (items 1 to 16 done 2026-12-15, below); INSTANT TEXT no longer waits for fanfares (fixed 2026-12-15, "INSTANT TEXT and the fanfares" below). 7. The map zoom-out, last. |
 | **C. Translation** | Waves 1 to 3 of `docs/TRANSLATION.md` are done (2026-12-14, branch `w11-ptbr-waves`): 43,300 words, 25% of the text, and patches 0111 to 0118 for natural Portuguese behind `PortLanguageIsPtBr()`. Patches 0150–0153 add the runtime LANGUAGE setting and the catalog overlay. Wave 4 started on 2026-12-15 and covers the story from Dewford to the Hall of Fame, plus contests, Secret Bases, the S.S. Tidal and Trainer Hill (67,312 more words, 64.9% total coverage). Native-speaker review and artwork with English words remain open. D3 verified all 5,750 catalog pairs against both host builds. |
 | **Owner** | Test on the OLED: profiles, the forwarder, and the `boot.log` `profile:` lines read over FTP. D4 decided 2026-12-15 (option C). D5 keeps the box-art icon. Left from D5: turn on "Keep my email address private" and "Block command line pushes that expose my email" (GitHub → Settings → Emails; the `gh` token lacks the `user` scope), and optionally ask GitHub Support to purge the pre-rewrite commits, which GitHub still serves by SHA. |
 
@@ -387,7 +387,7 @@ holds the Repel prompt and its text.
 
 | Page 3 row (Portuguese) | Values | `settings.txt` | ON |
 |---|---|---|---|
-| INSTANT TEXT (TEXTO IMEDIATO) | OFF, ON | `qol_instant_text` | a 4th text speed above FAST: each page prints in one frame; `{PAUSE}` codes still wait. The save's TEXT SPEED is untouched, so mGBA shows the save's speed |
+| INSTANT TEXT (TEXTO IMEDIATO) | OFF, ON | `qol_instant_text` | a 4th text speed above FAST: each page prints in one frame; `{PAUSE}` codes still wait. The save's TEXT SPEED is untouched, so mGBA shows the save's speed. A message is not held by its fanfare ("INSTANT TEXT and the fanfares", 2026-12-15) |
 | BAR SPEED (VEL. DAS BARRAS) | NORMAL, FAST, INSTANT | `qol_bar_speed` | HP and EXP bars take 4 steps a frame, or all of them; the HP number ends on the same value |
 | HOLD A/B TEXT (SEGURAR A/B) | OFF, ON | `qol_hold_text` | A or B held turns message pages and closes boxes, at the key repeat's pace: after 40 frames, then every 5, so the press that opens a message does not skip it. B held to run also turns pages (B TOGGLES RUN frees B) |
 | RUN INDOORS (CORRER DENTRO) | OFF, ON | `qol_run_indoors` | the map header's no-running flag is lifted; tiles that stop running still do |
@@ -572,6 +572,90 @@ passed and 0 failed; `tools/evidence/g7.sh` passed every check, its
 evidence unchanged. Under Ryujinx the NRO played the FAST NURSE, R SWAPS
 BIKE and R: LAST BALL scenarios to the host's run logs and `qol:` lines
 (`docs/evidence/qol-w3a/nx-boot-qol.txt`).
+
+## INSTANT TEXT and the fanfares (2026-12-15)
+
+The owner's OLED run: with INSTANT TEXT on, some messages could not be
+answered for a while after they showed, for example the text after picking
+a berry tree.
+
+**Cause.** The scripts wait for the fanfare before they take a button. The
+berry tree runs `message` "picked", `playfanfare MUS_OBTAIN_BERRY`,
+`waitmessage`, `waitfanfare`, `waitbuttonpress`
+(`data/scripts/berry_tree.inc`). INSTANT TEXT prints the text in one frame,
+then `waitfanfare` holds the script for the fanfare's 120 frames and A does
+nothing. At normal text speed the printing hid most of that wait. Since
+"Music at every speed" the fanfare counts in real time, so at 8x the wait
+is 960 game frames: two seconds on screen at every speed.
+
+**The waits found** (88 `waitfanfare` in pret's scripts, and the game's C):
+
+| Case | Fanfare | How the game waits |
+|---|---|---|
+| berry tree (and QUICK BERRIES' script) | MUS_OBTAIN_BERRY | `waitfanfare` before `waitbuttonpress` |
+| item ball, hidden item, gift (`giveitem`), key item, decoration, TM | MUS_OBTAIN_ITEM, MUS_OBTAIN_TMHM | "found one" or "obtained" shown, `waitfanfare`, then "put away" replaces it (`obtain_item.inc`) |
+| badge | MUS_OBTAIN_BADGE | "received the badge", `Common_EventScript_PlayGymBadgeFanfare` |
+| Match Call registration, Pokédex, starter, Frontier symbols | MUS_REGISTER_MATCH_CALL and others | after a `msgbox` the player has answered, or before the next text |
+| battle level-up and learned move | MUS_LEVEL_UP | `{WAIT_SE}` in "grew to LV." and "learned", which waits for the fanfare on the SE2 player |
+| RARE CANDY, a move learned from the party menu | MUS_LEVEL_UP | the party menu's own `WaitFanfare` (no fanfare task) or `IsFanfareTaskInactive` before A |
+| Move Relearner, evolution scene's learned move, Egg hatching | MUS_LEVEL_UP, MUS_EVOLVED | the fanfare before A, or before the next text |
+| Pokémon Center | MUS_HEAL | the Poké Ball animation waits for it (`field_effect.c`); no text waits for a press. Unchanged: FAST NURSE shortens the nurse |
+
+`delay`, `waitse` and `waitmoncry` were checked. `delay` times cutscenes
+between messages. `waitse` comes before the message (`Std_FindItem` waits
+for the A press's sound). `waitmoncry` after a Pokémon's cry and its
+`msgbox` (38 scripts) can hold the answered box for the rest of the cry,
+under a second; it is left as the game does it. The trade's evolution
+scene, the minigames, the contest and Mystery Gift are unchanged.
+
+**Fix** (patch 0261, active only with INSTANT TEXT on). A wait on a
+fanfare ends when the player can answer the message. The fanfare plays to
+its end and the music resumes after it, as `Task_Fanfare` resumes it:
+
+- `waitfanfare`: after a message the player answered, or before a
+  `waitbuttonpress`, it goes on at once. When the script replaces the
+  message next ("found one", "obtained", the badge), A or B ends it once
+  the text has printed, as for any other page. With no message up (a
+  cutscene) it waits as before.
+- `{WAIT_SE}` held only by the fanfare goes on; another sound still waits.
+- The party menu's level-up stats and learned move, the Move Relearner,
+  the evolution scene's learned move and an Egg's hatching take A at once.
+
+The skipped fanfare is counted down every frame from `VBlankIntr`, not by
+the task: a screen that resets the tasks (the bag, the party menu, a
+battle) would otherwise end `Task_Fanfare` and leave the music paused, and
+a RARE CANDY's fanfare has no task. `IsFanfareTaskInactive` stays false
+until it ends, so a warp's new music waits for it as it waits for any
+fanfare. A second fanfare restarts the one fanfare player: two berry trees
+picked in a row play one fanfare at a time, the second from its start.
+Each skip logs `qol: fanfare wait skipped (MUS_OBTAIN_BERRY)` (boot.log on
+the Switch). A separate QoL row was not added: answering a printed message
+at once is what INSTANT TEXT is for, and with the toggle off the game is
+unchanged.
+
+Choices the owner may revisit:
+- A battle that starts during the fanfare's last second (a trainer's eyes
+  or grass) stops it, as a battle stops every sound; the music is the
+  battle's.
+- A fanfare after an answered message goes on even with the screen faded
+  to black (a heal outside a Pokémon Center,
+  `Common_EventScript_OutOfCenterPartyHeal`): the screen fades back in
+  while the jingle plays. A fanfare with no message up still waits.
+
+`tests/qol-fanfare/run.sh` (the `qol-fanfare` group of
+`tools/perf-gates.sh`) plays three scenarios from fixtures of the menus
+replay's save, with the toggle off and on, at 1x and at 8x: two berry
+trees on Route 104, the second picked during the first fanfare; the POKé
+BALL on Route 104 ("found one", then "put away" during the fanfare); a RARE
+CANDY on Wurmple (the stats during the fanfare, then the bag's screen
+change before it ends). Each asserts that off the player moves after the
+fanfare and on before it, and that the music plays again at the end. Then
+`first-gym.replay` with the toggle on: it passes, logs 23 skips (16
+MUS_LEVEL_UP, 5 MUS_OBTAIN_ITEM, MUS_OBTAIN_TMHM, MUS_OBTAIN_BADGE) and
+ends with the music playing. The ON scenarios fail on the build before the
+fix at their first `expect` after the message. New replay facts:
+`bgm_paused`, `se2_playing`, `u16:VARIABLE`, and `MUS_*` names. Evidence:
+`docs/evidence/qol-fanfare/` (`tools/evidence/qol-fanfare.sh`).
 
 ## Music at every speed (B4, 2026-12-15)
 

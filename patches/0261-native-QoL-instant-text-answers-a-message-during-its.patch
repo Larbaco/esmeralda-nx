@@ -1,0 +1,439 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 21:50:13 -0300
+Subject: [PATCH] native: QoL instant text answers a message during its fanfare
+
+With INSTANT TEXT on, a message no longer waits for the fanfare under it
+(the owner's OLED run: a berry tree's "picked" text could not be answered
+for two seconds). The fanfare plays to its end in the background and the
+map or battle music resumes after it, as Task_Fanfare resumes it; a
+V-Blank countdown keeps that going when a screen's ResetTasks ends the
+task, or when the party menu plays a fanfare with no task.
+
+- waitfanfare: a message answered (waitbuttonpress), or one the next
+  command waits on a press for (berry trees), goes on at once; one the
+  script replaces next ("found one", "obtained", a badge) takes A or B once
+  printed; with no message up (a cutscene) the fanfare is waited for.
+- {WAIT_SE} held only by the fanfare on SE2 (a battle's level-up and
+  learned move) goes on.
+- The party menu's level-up stats and learned move, the Move Relearner,
+  the evolution scene's learned move and an Egg hatching do not wait.
+
+Each skipped fanfare logs "qol: fanfare wait skipped (MUS_x)". Off, the
+game is unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ include/sound.h       |  5 ++++
+ src/egg_hatch.c       | 12 ++++++++
+ src/evolution_scene.c |  5 ++++
+ src/main.c            |  1 +
+ src/move_relearner.c  |  5 ++++
+ src/party_menu.c      | 13 ++++++++
+ src/scrcmd.c          | 66 +++++++++++++++++++++++++++++++++++++++-
+ src/sound.c           | 70 +++++++++++++++++++++++++++++++++++++++++--
+ src/text.c            |  5 ++++
+ 9 files changed, 179 insertions(+), 3 deletions(-)
+
+diff --git a/include/sound.h b/include/sound.h
+index b39a730..4343956 100644
+--- a/include/sound.h
++++ b/include/sound.h
+@@ -18,6 +18,11 @@ bool8 WaitFanfare(bool8 stop);
+ void StopFanfareByFanfareNum(u8 fanfareNum);
+ void PlayFanfare(u16 songNum);
+ bool8 IsFanfareTaskInactive(void);
++#ifdef PLATFORM_NATIVE
++bool8 QolSkipFanfareWait(void);
++bool8 QolSkipFanfareSEWait(void);
++void FanfareInBackgroundVBlank(void);
++#endif
+ void FadeInNewBGM(u16 songNum, u8 speed);
+ void FadeOutBGMTemporarily(u8 speed);
+ bool8 IsBGMPausedOrStopped(void);
+diff --git a/src/egg_hatch.c b/src/egg_hatch.c
+index 8816d7a..cfaf9a0 100644
+--- a/src/egg_hatch.c
++++ b/src/egg_hatch.c
+@@ -659,6 +659,17 @@ static void CB2_EggHatch(void)
+         PutWindowTilemap(sEggHatchData->windowId);
+         CopyWindowToVram(sEggHatchData->windowId, COPYWIN_FULL);
+         break;
++#ifdef PLATFORM_NATIVE
++    // QoL INSTANT TEXT: A or B ends the wait on the fanfare (sound.c).
++    case 6:
++        if (IsFanfareTaskInactive() || (JOY_NEW(A_BUTTON | B_BUTTON) && QolSkipFanfareWait()))
++            sEggHatchData->state++;
++        break;
++    case 7: // Twice?
++        if (IsFanfareTaskInactive() || QolSkipFanfareWait())
++            sEggHatchData->state++;
++        break;
++#else
+     case 6:
+         if (IsFanfareTaskInactive())
+             sEggHatchData->state++;
+@@ -667,6 +678,7 @@ static void CB2_EggHatch(void)
+         if (IsFanfareTaskInactive())
+             sEggHatchData->state++;
+         break;
++#endif
+     case 8:
+         // Ready the nickname prompt
+         GetMonNickname2(&gPlayerParty[sEggHatchData->eggPartyId], gStringVar1);
+diff --git a/src/evolution_scene.c b/src/evolution_scene.c
+index 9658cc4..ad40826 100644
+--- a/src/evolution_scene.c
++++ b/src/evolution_scene.c
+@@ -863,7 +863,12 @@ static void Task_EvolutionScene(u8 taskId)
+         }
+         break;
+     case EVOSTATE_TRY_LEARN_ANOTHER_MOVE:
++#ifdef PLATFORM_NATIVE
++        // QoL INSTANT TEXT: not for the level-up fanfare alone (sound.c).
++        if (!IsTextPrinterActive(0) && (!IsSEPlaying() || QolSkipFanfareSEWait()) && --gTasks[taskId].tLearnsFirstMove == 0)
++#else
+         if (!IsTextPrinterActive(0) && !IsSEPlaying() && --gTasks[taskId].tLearnsFirstMove == 0)
++#endif
+             gTasks[taskId].tState = EVOSTATE_TRY_LEARN_MOVE;
+         break;
+     case EVOSTATE_REPLACE_MOVE:
+diff --git a/src/main.c b/src/main.c
+index 06610b1..147553b 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -372,6 +372,7 @@ static void VBlankIntr(void)
+         m4aSoundMain();
+     else
+         m4aSoundFadesOnly();
++    FanfareInBackgroundVBlank();
+ #else
+     m4aSoundMain();
+ #endif
+diff --git a/src/move_relearner.c b/src/move_relearner.c
+index 8feca21..1209e94 100644
+--- a/src/move_relearner.c
++++ b/src/move_relearner.c
+@@ -755,7 +755,12 @@ static void DoMoveRelearnerMain(void)
+         }
+         break;
+     case MENU_STATE_WAIT_FOR_FANFARE:
++#ifdef PLATFORM_NATIVE
++        // QoL INSTANT TEXT: the fanfare does not hold the message (sound.c).
++        if (IsFanfareTaskInactive() || QolSkipFanfareWait())
++#else
+         if (IsFanfareTaskInactive())
++#endif
+         {
+             sMoveRelearnerStruct->state = MENU_STATE_WAIT_FOR_A_BUTTON;
+         }
+diff --git a/src/party_menu.c b/src/party_menu.c
+index 6d147d5..9689543 100755
+--- a/src/party_menu.c
++++ b/src/party_menu.c
+@@ -5046,7 +5046,12 @@ static void Task_DoLearnedMoveFanfareAfterText(u8 taskId)
+ 
+ static void Task_LearnNextMoveOrClosePartyMenu(u8 taskId)
+ {
++#ifdef PLATFORM_NATIVE
++    // QoL INSTANT TEXT: the fanfare does not hold the message (sound.c).
++    if ((IsFanfareTaskInactive() || QolSkipFanfareWait()) && ((JOY_NEW(A_BUTTON)) || (JOY_NEW(B_BUTTON))))
++#else
+     if (IsFanfareTaskInactive() && ((JOY_NEW(A_BUTTON)) || (JOY_NEW(B_BUTTON))))
++#endif
+     {
+         if (gPartyMenu.data[1] == 1)
+         {
+@@ -5264,7 +5269,11 @@ static void UpdateMonDisplayInfoAfterRareCandy(u8 slot, struct Pokemon *mon)
+ 
+ static void Task_DisplayLevelUpStatsPg1(u8 taskId)
+ {
++#ifdef PLATFORM_NATIVE
++    if ((WaitFanfare(FALSE) || QolSkipFanfareWait()) && IsPartyMenuTextPrinterActive() != TRUE && ((JOY_NEW(A_BUTTON)) || (JOY_NEW(B_BUTTON))))
++#else
+     if (WaitFanfare(FALSE) && IsPartyMenuTextPrinterActive() != TRUE && ((JOY_NEW(A_BUTTON)) || (JOY_NEW(B_BUTTON))))
++#endif
+     {
+         PlaySE(SE_SELECT);
+         DisplayLevelUpStatsPg1(taskId);
+@@ -5305,7 +5314,11 @@ static void Task_TryLearnNewMoves(u8 taskId)
+ {
+     u16 learnMove;
+ 
++#ifdef PLATFORM_NATIVE
++    if ((WaitFanfare(FALSE) || QolSkipFanfareWait()) && ((JOY_NEW(A_BUTTON)) || (JOY_NEW(B_BUTTON))))
++#else
+     if (WaitFanfare(FALSE) && ((JOY_NEW(A_BUTTON)) || (JOY_NEW(B_BUTTON))))
++#endif
+     {
+         RemoveLevelUpStatsWindow();
+         learnMove = MonTryLearningNewMove(&gPlayerParty[gPartyMenu.slotId], TRUE);
+diff --git a/src/scrcmd.c b/src/scrcmd.c
+index cb432c4..d21cafe 100644
+--- a/src/scrcmd.c
++++ b/src/scrcmd.c
+@@ -84,6 +84,13 @@ extern const SpecialFunc gSpecials[];
+ extern const u8 *gStdScripts[];
+ extern const u8 *gStdScripts_End[];
+ 
++#ifdef PLATFORM_NATIVE
++// QoL INSTANT TEXT, for waitfanfare: whether a field message is up and
++// whether the player has answered it (waitbuttonpress).
++enum { QOL_MESSAGE_NONE, QOL_MESSAGE_SHOWN, QOL_MESSAGE_ANSWERED };
++static u8 sQolMessage;
++#endif
++
+ #ifdef PLATFORM_NATIVE
+ extern const u8 gText_WouldYouLikeToRestYourPkmn[];
+ extern const u8 gText_YouWantTheUsual[];
+@@ -1021,8 +1028,45 @@ static bool8 WaitForFanfareFinish(void)
+     return IsFanfareTaskInactive();
+ }
+ 
++#ifdef PLATFORM_NATIVE
++bool8 ScrCmd_waitbuttonpress(struct ScriptContext *ctx);
++
++// A message the script replaces once the fanfare ends: A or B, after it
++// has printed, ends the wait too.
++static bool8 WaitForFanfareOrAnswer(void)
++{
++    if (IsFanfareTaskInactive())
++        return TRUE;
++    if (IsFieldMessageBoxHidden() && TextAdvancePressed() && QolSkipFanfareWait())
++    {
++        sQolMessage = QOL_MESSAGE_ANSWERED;
++        return TRUE;
++    }
++    return FALSE;
++}
++#endif
++
+ bool8 ScrCmd_waitfanfare(struct ScriptContext *ctx)
+ {
++#ifdef PLATFORM_NATIVE
++    // QoL INSTANT TEXT: with a message up, the player decides. A message
++    // answered, or one the next command waits on a press for, does not wait
++    // for the fanfare; one the script replaces next waits for A or B. With no
++    // message up (a cutscene) the fanfare is waited for, as the game does.
++    if (PlatformSettingGet(PORT_SETTING_QOL_INSTANT_TEXT) && sQolMessage != QOL_MESSAGE_NONE)
++    {
++        u8 next = *ctx->scriptPtr;
++        bool8 pressNext = ctx->cmdTable + next < ctx->cmdTableEnd && ctx->cmdTable[next] == ScrCmd_waitbuttonpress;
++
++        if (sQolMessage == QOL_MESSAGE_SHOWN && !pressNext)
++        {
++            SetupNativeScript(ctx, WaitForFanfareOrAnswer);
++            return TRUE;
++        }
++        if (QolSkipFanfareWait())
++            return FALSE;
++    }
++#endif
+     SetupNativeScript(ctx, WaitForFanfareFinish);
+     return TRUE;
+ }
+@@ -1334,6 +1378,9 @@ bool8 ScrCmd_releaseall(struct ScriptContext *ctx)
+ {
+     u8 playerObjectId;
+ 
++#ifdef PLATFORM_NATIVE
++    sQolMessage = QOL_MESSAGE_NONE;
++#endif
+     HideFieldMessageBox();
+     playerObjectId = GetObjectEventIdByLocalIdAndMap(LOCALID_PLAYER, 0, 0);
+     ObjectEventClearHeldMovementIfFinished(&gObjectEvents[playerObjectId]);
+@@ -1346,6 +1393,9 @@ bool8 ScrCmd_release(struct ScriptContext *ctx)
+ {
+     u8 playerObjectId;
+ 
++#ifdef PLATFORM_NATIVE
++    sQolMessage = QOL_MESSAGE_NONE;
++#endif
+     HideFieldMessageBox();
+     if (gObjectEvents[gSelectedObjectEvent].active)
+         ObjectEventClearHeldMovementIfFinished(&gObjectEvents[gSelectedObjectEvent]);
+@@ -1366,6 +1416,7 @@ bool8 ScrCmd_message(struct ScriptContext *ctx)
+     if (QolNurseSkipsMessage(msg))
+         return FALSE;
+     msg = QolItemMessage(msg);
++    sQolMessage = QOL_MESSAGE_SHOWN;
+ #endif
+     ShowFieldMessage(msg);
+     return FALSE;
+@@ -1389,6 +1440,9 @@ bool8 ScrCmd_messageautoscroll(struct ScriptContext *ctx)
+         msg = (const u8 *)ctx->data[0];
+     gTextFlags.autoScroll = TRUE;
+     gTextFlags.forceMidTextSpeed = TRUE;
++#ifdef PLATFORM_NATIVE
++    sQolMessage = QOL_MESSAGE_SHOWN;
++#endif
+     ShowFieldAutoScrollMessage(msg);
+     return FALSE;
+ }
+@@ -1414,6 +1468,9 @@ bool8 ScrCmd_waitmessage(struct ScriptContext *ctx)
+ 
+ bool8 ScrCmd_closemessage(struct ScriptContext *ctx)
+ {
++#ifdef PLATFORM_NATIVE
++    sQolMessage = QOL_MESSAGE_NONE;
++#endif
+     HideFieldMessageBox();
+     return FALSE;
+ }
+@@ -1421,7 +1478,11 @@ bool8 ScrCmd_closemessage(struct ScriptContext *ctx)
+ static bool8 WaitForAorBPress(void)
+ {
+ #ifdef PLATFORM_NATIVE
+-    return TextAdvancePressed();
++    if (!TextAdvancePressed())
++        return FALSE;
++    if (sQolMessage == QOL_MESSAGE_SHOWN)
++        sQolMessage = QOL_MESSAGE_ANSWERED;
++    return TRUE;
+ #endif
+     if (JOY_NEW(A_BUTTON))
+         return TRUE;
+@@ -1642,6 +1703,9 @@ bool8 ScrCmd_closebraillemessage(struct ScriptContext *ctx)
+ 
+ bool8 ScrCmd_vmessage(struct ScriptContext *ctx)
+ {
++#ifdef PLATFORM_NATIVE
++    sQolMessage = QOL_MESSAGE_SHOWN;
++#endif
+     ShowFieldMessage(ScriptReadVPtr(ctx));
+     return FALSE;
+ }
+diff --git a/src/sound.c b/src/sound.c
+index 3efc56d..38075d0 100644
+--- a/src/sound.c
++++ b/src/sound.c
+@@ -8,6 +8,8 @@
+ #include "constants/songs.h"
+ #include "task.h"
+ #ifdef PLATFORM_NATIVE
++#include <stdio.h>
++#include "platform/port_settings.h"
+ #include "platform/port_sound.h"
+ #endif
+ 
+@@ -25,6 +27,13 @@ static u16 sNextMapMusic;
+ static u8 sMapMusicState;
+ static u8 sMapMusicFadeInSpeed;
+ static u16 sFanfareCounter;
++#ifdef PLATFORM_NATIVE
++// QoL INSTANT TEXT: the fanfare playing, and whether a wait on it was skipped.
++// A skipped fanfare plays on; FanfareInBackgroundVBlank counts it down and
++// resumes the BGM, as Task_Fanfare would, also after a screen's ResetTasks.
++static u16 sFanfareSong;
++static bool8 sFanfareInBackground;
++#endif
+ 
+ COMMON_DATA bool8 gDisableMusic = 0;
+ 
+@@ -186,6 +195,10 @@ void PlayFanfareByFanfareNum(u8 fanfareNum)
+     m4aMPlayStop(&gMPlayInfo_BGM);
+     songNum = sFanfares[fanfareNum].songNum;
+     sFanfareCounter = sFanfares[fanfareNum].duration;
++#ifdef PLATFORM_NATIVE
++    sFanfareSong = songNum;
++    sFanfareInBackground = FALSE;
++#endif
+     m4aSongNumStart(songNum);
+ }
+ 
+@@ -195,7 +208,7 @@ bool8 WaitFanfare(bool8 stop)
+     {
+ #ifdef PLATFORM_NATIVE
+         // The fanfare's length in the engine's frames (port_sound.h).
+-        if (PlatformSoundEngineRuns())
++        if (PlatformSoundEngineRuns() && !sFanfareInBackground)
+ #endif
+         sFanfareCounter--;
+         return FALSE;
+@@ -240,15 +253,68 @@ bool8 IsFanfareTaskInactive(void)
+ {
+     if (FuncIsActiveTask(Task_Fanfare) == TRUE)
+         return FALSE;
++#ifdef PLATFORM_NATIVE
++    if (sFanfareInBackground)
++        return FALSE;
++#endif
++    return TRUE;
++}
++
++#ifdef PLATFORM_NATIVE
++// QoL INSTANT TEXT: a wait on the fanfare playing ends now. The fanfare plays
++// to its end in the background and the BGM resumes then. FALSE when the
++// toggle is off or no fanfare is left to wait for.
++bool8 QolSkipFanfareWait(void)
++{
++    char event[64];
++
++    if (!PlatformSettingGet(PORT_SETTING_QOL_INSTANT_TEXT) || sFanfareCounter == 0)
++        return FALSE;
++    if (!sFanfareInBackground)
++    {
++        sFanfareInBackground = TRUE;
++        snprintf(event, sizeof event, "fanfare wait skipped (MUS_%s)", PlatformQolName("MUS_", sFanfareSong));
++        PlatformQolEvent(event, 0);
++    }
+     return TRUE;
+ }
+ 
++// A text's {WAIT_SE} that only the fanfare holds (on the SE2 player, with
++// SE1 silent) ends as QolSkipFanfareWait does.
++bool8 QolSkipFanfareSEWait(void)
++{
++    if ((gMPlayInfo_SE1.status & MUSICPLAYER_STATUS_TRACK) && !(gMPlayInfo_SE1.status & MUSICPLAYER_STATUS_PAUSE))
++        return FALSE;
++    if (gMPlayInfo_SE2.songHeader != gSongTable[sFanfareSong].header)
++        return FALSE;
++    return QolSkipFanfareWait();
++}
++
++// Every frame, from VBlankIntr: a skipped fanfare's countdown, in the
++// engine's frames as Task_Fanfare counts it.
++void FanfareInBackgroundVBlank(void)
++{
++    if (!sFanfareInBackground)
++        return;
++    if (sFanfareCounter)
++    {
++        if (PlatformSoundEngineRuns())
++            sFanfareCounter--;
++    }
++    else
++    {
++        m4aMPlayContinue(&gMPlayInfo_BGM);
++        sFanfareInBackground = FALSE;
++    }
++}
++#endif
++
+ static void Task_Fanfare(u8 taskId)
+ {
+     if (sFanfareCounter)
+     {
+ #ifdef PLATFORM_NATIVE
+-        if (PlatformSoundEngineRuns())
++        if (PlatformSoundEngineRuns() && !sFanfareInBackground)
+ #endif
+         sFanfareCounter--;
+     }
+diff --git a/src/text.c b/src/text.c
+index fe22351..8ae6297 100644
+--- a/src/text.c
++++ b/src/text.c
+@@ -1271,7 +1271,12 @@ static u16 RenderText(struct TextPrinter *textPrinter)
+         }
+         return RENDER_UPDATE;
+     case RENDER_STATE_WAIT_SE:
++#ifdef PLATFORM_NATIVE
++        // QoL INSTANT TEXT: not for a fanfare alone (sound.c).
++        if (!IsSEPlaying() || QolSkipFanfareSEWait())
++#else
+         if (!IsSEPlaying())
++#endif
+             textPrinter->state = RENDER_STATE_HANDLE_CHAR;
+         return RENDER_UPDATE;
+     case RENDER_STATE_PAUSE:
