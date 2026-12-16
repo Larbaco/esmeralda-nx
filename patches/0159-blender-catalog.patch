@@ -3,15 +3,17 @@ Subject: [PATCH] Localize Berry Blender results and the berry update program
 diff --git a/src/berry_blender.c b/src/berry_blender.c
 --- a/src/berry_blender.c
 +++ b/src/berry_blender.c
-@@ -40,6 +40,7 @@
- #include "constants/songs.h"
- #ifdef PLATFORM_NATIVE
- #include "platform/port_settings.h"
+@@ -1,6 +1,9 @@
+ #include "global.h"
+ #include "overworld.h"
+ #include "berry_blender.h"
++#ifdef PLATFORM_NATIVE
 +#include "platform/language.h"
- #endif
-
- enum {
-@@ -3472,6 +3473,23 @@
++#endif
+ #include "bg.h"
+ #include "window.h"
+ #include "task.h"
+@@ -3452,6 +3455,23 @@
          gSaveBlock1Ptr->berryBlenderRecords[sBerryBlender->numPlayers - 2] = sBerryBlender->maxRPM;
  }
 
@@ -35,7 +37,7 @@ diff --git a/src/berry_blender.c b/src/berry_blender.c
  static bool8 PrintBlendingResults(void)
  {
      u16 i;
-@@ -3529,9 +3547,8 @@
+@@ -3509,9 +3529,8 @@
                  StringAppend(sBerryBlender->stringVar, gLinkPlayers[place].name);
                  Blender_AddTextPrinter(WIN_RESULTS, sBerryBlender->stringVar, 8, yPos, TEXT_SKIP_DRAW, 3);
 
@@ -47,7 +49,7 @@ diff --git a/src/berry_blender.c b/src/berry_blender.c
                  Blender_AddTextPrinter(WIN_RESULTS, sBerryBlender->stringVar, 0x54, yPos, TEXT_SKIP_DRAW, 3);
              }
 
-@@ -3922,3 +3939,7 @@
+@@ -3902,3 +3921,7 @@
 
      return FALSE;
  }
