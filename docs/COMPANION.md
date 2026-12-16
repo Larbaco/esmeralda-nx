@@ -870,28 +870,72 @@ theme; `server-*.log` (the game's `companion:` lines, addresses redacted);
 
 ## 7. Performance and power
 
-- Per frame (always): one branch and, when sampling is due, an atomic load. At
-  OFF: nothing.
-- Per sample (about 10 Hz, only while a client is watching): 0.1-0.3 ms on the
-  game thread (inferred; measured in phase 2 by `companion_ms`).
-- Server thread: wakes every 250 ms to check the quit flag and the address
-  (about 4 bsd calls a second, tens of us each) and once per new `seq` per
-  client (one `send` of 3-5 KiB, under 0.1 ms): under 0.5% of one core with 4
-  clients. It runs on core 2 at priority 0x32, below the render, worker and
-  log threads there.
-- Memory: 3 x 8 KiB mailbox, up to 4 x 8 KiB client buffers, 64 KiB thread
-  stack, and the libnx socket transfer memory (16 KiB TCP buffers, one session,
-  `sb_efficiency` 1, against the defaults of 0x8000/0x10000 with 0x40000
-  maxima, `sb_efficiency` 4 and 3 sessions that the probe logged). The
-  process-memory delta Ryujinx reported was 0, so the real figure is
-  UNVERIFIED; check `heap probe` and the `memory N MiB` boot line on the
-  console (Ryujinx gives 3,285 MiB; an applet-mode hbmenu start has less, and
-  how much was not checked).
-- Battery: the radio is already on whenever the Switch is connected; what
-  changes is that it cannot idle deeply while a client holds an SSE
-  connection (a ping every 15 s). UNVERIFIED. The server logs `battery N%`
-  (psm) every minute so one 30-minute handheld test, toggle OFF against ON with
-  a phone connected, measures it.
+Measured 2026-12-16 on the G2 segment in Ryujinx (handheld, 1x, 7,500 frames from
+the Route 101 save with three battles), interleaved rounds of `tools/nx-g2-ab.sh`;
+every run and its host load are in `docs/evidence/companion/frames-ab.txt`.
+Variants: **base** the NRO before the feature, **off** the feature with COMPANION
+OFF, **onidle** ON with no client, **on** ON with a client that holds one event
+stream and asks `/api/state` ten times a second. The host was shared with other
+jobs (load 2-9), so only "clean" runs are quoted in the table: under 5 s at 95%
+CPU and no 100 ms pause.
+
+| Run (clean ones) | fps | p99 of dt | work mean | companion_ms (sampled frames) |
+|---|---|---|---|---|
+| base, 5 runs | 59.727 | 16.749-16.855 (median 16.751) | 0.637-0.703 ms | none |
+| off, 2 runs (first NRO) | 59.727 | 16.750, 17.222 | 0.649, 0.754 ms | none |
+| onidle, final NRO, 2 runs | 59.727 | 16.872, 17.120 | 0.645, 0.703 ms | none (nothing asks) |
+| **on, final NRO, 2 runs** | **59.727** | **17.032, 17.050** | **0.671, 0.681 ms** | n 1,250 each, p50 0.104 ms, p99 0.250 and 0.200, max 3.2 and 3.1 |
+| on, first NRO, 4 clean runs | 59.69-59.73 | 17.36-17.79 | 0.71-0.81 ms | p50 0.103-0.106, p99 0.25-0.80, max 2.6-3.8 |
+
+Reading, each point with the number that supports it:
+
+- **The sample is cheap and the frame rate does not move.** A sample takes about
+  0.104 ms at the median (0.2-0.25 ms at p99 on the final NRO, 3 ms at worst: the
+  first one after a scene change) and happens once in six frames, against a
+  16.74 ms frame whose game-thread work is 0.5-0.7 ms: about 0.017 ms a frame on
+  average, below the spread of the base's own mean (0.637-0.703). Every clean run
+  kept 59.727 fps. The p99 of the sample is under the 0.5 ms the design asked
+  for on the final NRO; the first NRO's 0.7-0.8 ms runs came with host bursts.
+  The limit is the ~150 `GetMonData` calls (each decrypts and re-encrypts 48
+  bytes) and 2.4 KB of text, inferred, not profiled; the figure is for an
+  emulated A57 on this x86 host, and the console's own is UNVERIFIED.
+- **What the server costs is jitter, not work.** The p99 of the frame time
+  rises by 0.28-0.30 ms with it ON (17.03-17.05 against 16.75), and `onidle`,
+  where nothing is asked and nothing is sampled, shows the same rise (16.87-17.12).
+  So the rise comes from the server thread existing and waking, not from sampling
+  or from clients: in Ryujinx every guest thread is a host thread and every poll,
+  nifm and applet call is an emulated service call. Making the wake-ups rarer
+  (idle poll 250 ms, with a stream 100 ms, address and applet once a second,
+  against 100, 50 and 250 ms) took the rise from 0.6-1.0 ms to 0.3 ms. On the
+  console the game thread runs alone on core 0 and the server on core 2 below the
+  render and log threads (priority 0x32), so no such contention is expected;
+  that is UNVERIFIED, and `companion_ms` and `late_ms` in the OLED's `frames.csv`
+  and `boot.log` are how to see it.
+- **G2's limit (p99 <= 17.5 ms) holds with the feature ON** on the final NRO
+  (17.03 and 17.05) and failed on the first NRO in three of its four clean runs
+  (17.53, 17.62, 17.79; the fourth was 17.36): that is why the wake-ups were
+  lengthened.
+- **OFF is the original game** (no thread, no socket, no nifm; section 6 proves
+  it). Three of the five `off` runs were lost to the host's load; the two clean
+  ones are 16.750 and 17.222 against base's 16.749-16.751 in the same rounds.
+
+Other costs:
+
+- Per frame (always): one branch and, when sampling is due, one clock read. At
+  OFF: the first line returns.
+- Server thread: wakes four times a second with nobody connected (a stop is
+  noticed within 250 ms) and ten with a stream open, one `send` of 2.4 KB (a
+  few KB at most) per new snapshot, which changes once a second at least
+  while a game runs (play time).
+- Memory: 3 x 8 KiB mailbox, 4 x 8 KiB client buffers, a 64 KiB thread stack,
+  the 146 KB bundle in the NRO's data, and libnx's socket transfer memory (16 KiB
+  fixed TCP buffers, one session, `sb_efficiency` 1). The Ryujinx run ends with
+  `heap probe (final): 0 borrowed`; the console's `memory N MiB` boot line and
+  its heap probe are the check (UNVERIFIED there).
+- Battery: the radio is already on whenever the Switch is connected; with a
+  client, an event stream keeps it from idling deeply (a heartbeat every 15 s).
+  UNVERIFIED. The server logs `battery N%` (psm) every minute so one 30-minute
+  handheld test, OFF against ON with a phone connected, measures it.
 
 ## 8. Phases and roadmap
 
