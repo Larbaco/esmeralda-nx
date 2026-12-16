@@ -1,0 +1,87 @@
+# The Easy Chat picker in group mode and in alphabet mode, with screenshots
+# (tools/evidence/easychat-sort.sh runs it in English and in Portuguese, from
+# tests/easychat-sort/run.sh's fixture: every group unlocked).
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field & !fade max 600
+walk-to 11 3
+face UP
+press A until task:script_menu.c:Task_HandleMultichoiceInput max 900
+press A until cb2=CB2_EasyChatScreen max 600
+wait 30
+wait-until !fade max 600
+# Group mode: the groups, the MOVES 1 group (move names) and the CONDITIONS group.
+press A
+wait 40
+screenshot groups
+press DOWN
+wait 8
+press DOWN
+wait 8
+press DOWN
+wait 8
+press DOWN
+wait 8
+press DOWN
+wait 8
+press DOWN
+wait 8
+press DOWN
+wait 8
+press DOWN
+wait 8
+press DOWN
+wait 8
+wait 10
+screenshot groups-moves
+press A
+wait 40
+screenshot group-moves
+press DOWN
+wait 8
+press DOWN
+wait 8
+press DOWN
+wait 8
+screenshot group-moves-scrolled
+press B
+wait 30
+# Alphabet mode (SELECT): the keyboard, then A, E and C.
+press SELECT
+wait 40
+screenshot alphabet
+press A
+wait 40
+screenshot letter-a
+press B
+wait 30
+press RIGHT
+wait 8
+press RIGHT
+wait 8
+press RIGHT
+wait 8
+press RIGHT
+wait 8
+press A
+wait 40
+screenshot letter-e
+press B
+wait 30
+press LEFT
+wait 8
+press LEFT
+wait 8
+press A
+wait 40
+screenshot letter-c
+press DOWN
+wait 8
+press DOWN
+wait 8
+press DOWN
+wait 8
+press DOWN
+wait 8
+screenshot letter-c-scrolled

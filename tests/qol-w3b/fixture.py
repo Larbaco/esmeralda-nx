@@ -13,6 +13,8 @@ EDIT is one of (names are pret constants):
   nomove:SLOT:MOVE_X        forget the move (moves after it shift up)
   warp:MAP_X:X:Y            continue the game at (X, Y) of the map (the continue-game warp)
   tree:BERRY_TREE_X:STAGE:ITEM_X:YIELD   a berry tree's state, not growing
+  dex:seen                  every one of the 386 Pokemon seen, nationalMagic set (VAR_NATIONAL_DEX=770
+                            and FLAG_SYS_NATIONAL_DEX are the National Pokedex's other two conditions)
 Edits the newest valid slot (the one the game loads), fixing each sector's
 checksum.
 """
@@ -174,6 +176,16 @@ def edit_slot(image, slot, edits):
             u8(0x0E, 0xFF)
             u16(0x10, int(args[1]))
             u16(0x12, int(args[2]))
+        elif kind == "dex":
+            assert args == ["seen"]
+            seen = bytes([0xFF] * 48 + [0x03])  # 386 Pokemon
+            dex = starts[0] + 0x18  # SaveBlock2.pokedex: nationalMagic at +2, seen[52] at +0x44
+            image[dex + 2] = 0xDA
+            image[dex + 0x44:dex + 0x44 + len(seen)] = seen
+            touched.add(0)
+            for i, byte in enumerate(seen):  # a seen flag also needs SaveBlock1.seen1 and seen2
+                u8(0x988 + i, byte)
+                u8(0x3B24 + i, byte)
         elif kind == "tree":
             tree = BERRY_TREES + 8 * C(args[0])
             berry = C(args[2]) - C("FIRST_BERRY_INDEX") + 1 if args[2] != "NONE" else 0

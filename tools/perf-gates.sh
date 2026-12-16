@@ -32,6 +32,11 @@
 #   companion
 #           tests/companion/run.sh: the LAN companion app (the server alone, the
 #           snapshot builder, both together over sockets, the server OFF)
+#   easychat-sort
+#           tests/easychat-sort/run.sh: the Easy Chat picker's alphabetical
+#           lists and groups in English (pret's order) and Portuguese (the
+#           catalog's text, ignoring case and accents), against the lists
+#           tools/translation/easychat_order.py computes; the save holds IDs
 # usage: tools/perf-gates.sh [BUILD_DIR]     (needs ESMERALDA_ROM)
 # Each gate's output is in $WORK/<gate>.log.
 set -uo pipefail
@@ -83,10 +88,11 @@ qol-w2() { "$ROOT/tests/qol-w2/run.sh" "$BUILD" "$WORK/qol-w2"; }
 qol-w3a() { "$ROOT/tests/qol-w3a/run.sh" "$BUILD" "$WORK/qol-w3a"; }
 qol-fanfare() { "$ROOT/tests/qol-fanfare/run.sh" "$BUILD" "$WORK/qol-fanfare"; }
 companion() { "$ROOT/tests/companion/run.sh" "$BUILD" "$WORK/companion"; }
+easychat-sort() { "$ROOT/tests/easychat-sort/run.sh" "$BUILD" "$WORK/easychat-sort"; }
 
 wide-battles2() { "$ROOT/tests/wide-battles2/run.sh" "$BUILD" "$WORK/wide-battles2"; }
 
-gates=(ppu menus check-route check-menus saves settings qol-ui qol qol-w2 qol-w3b qol-w3a wide-battles2 qol-fanfare companion)
+gates=(ppu menus check-route check-menus saves settings qol-ui qol qol-w2 qol-w3b qol-w3a wide-battles2 qol-fanfare easychat-sort companion)
 for gate in "${gates[@]}"; do
   ( $gate > "$WORK/$gate.log" 2>&1; echo $? > "$WORK/$gate.status" ) &
 done

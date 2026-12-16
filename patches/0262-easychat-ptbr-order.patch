@@ -1,0 +1,296 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 04:28:50 -0300
+Subject: [PATCH] ptbr: the Easy Chat picker orders and groups words by the
+ Portuguese text
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+In PT-BR the alphabetical lists and the words of each group follow the
+catalog's text, ignoring case and accents (A, Á, Â, Ã and À sort as A, Ç as
+C), instead of pret's compiled English tables, which file a Portuguese word
+under its English initial. The lists are built when the picker opens, from the
+English tables' unlocked words: a stable merge sort by folded text, then each
+word goes under its own initial (Others for a non-letter). The Pokemon groups
+keep their order, as species names are not translated. English runs pret's
+loop unchanged.
+
+Words are IDs and only the order the picker lists changes, so the save is the
+same. ESMERALDA_EASYCHAT_DUMP writes the IDs of every list for
+tests/easychat-sort.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ include/platform/language.h |   9 ++
+ src/easy_chat.c             | 210 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 219 insertions(+)
+
+diff --git a/include/platform/language.h b/include/platform/language.h
+index 2a4289a1f..c8cb80bad 100644
+--- a/include/platform/language.h
++++ b/include/platform/language.h
+@@ -17,4 +17,13 @@ struct PortTranslation
+ 
+ const unsigned char *PortText(const unsigned char *source);
+ 
++// boot.log for the Easy Chat picker (platform/easychat.c): the order each
++// opening built. With ESMERALDA_EASYCHAT_DUMP set (host runs only)
++// PlatformEasyChatDumping is 1 and PlatformEasyChatList writes the word IDs of
++// a list: kind 'l' is an alphabet letter (0 is Others, 1 to 26 are A to Z),
++// kind 'g' a group in group mode (EC_GROUP_*).
++void PlatformEasyChatOrder(int ptbr, int total);
++int PlatformEasyChatDumping(void);
++void PlatformEasyChatList(char kind, int index, const unsigned short *words, int count);
++
+ #endif // GUARD_PLATFORM_LANGUAGE_H
+diff --git a/src/easy_chat.c b/src/easy_chat.c
+index c826a36b7..ec3c8b3c7 100644
+--- a/src/easy_chat.c
++++ b/src/easy_chat.c
+@@ -32,6 +32,9 @@
+ #include "constants/mauville_old_man.h"
+ #include "constants/songs.h"
+ #include "constants/rgb.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/language.h"
++#endif
+ 
+ static EWRAM_DATA struct EasyChatScreen *sEasyChatScreen = NULL;
+ static EWRAM_DATA struct EasyChatScreenControl *sScreenControl = NULL;
+@@ -215,6 +218,10 @@ static bool8 EasyChatIsNationalPokedexEnabled(void);
+ static u16 GetRandomUnlockedEasyChatPokemon(void);
+ static void SetUnlockedEasyChatGroups(void);
+ static void SetUnlockedWordsByAlphabet(void);
++#ifdef PLATFORM_NATIVE
++static void PortLogAlphabetWords(void);
++static void PortLogGroupWords(void);
++#endif
+ static u8 *CopyEasyChatWordPadded(u8 *, u16, u16);
+ static u8 IsEasyChatWordUnlocked(u16);
+ static u16 SetSelectedWordGroup_GroupMode(u16);
+@@ -5603,6 +5610,9 @@ static bool8 InitEasyChatScreenWordData(void)
+ 
+     SetUnlockedEasyChatGroups();
+     SetUnlockedWordsByAlphabet();
++#ifdef PLATFORM_NATIVE
++    PortLogGroupWords();
++#endif
+     return TRUE;
+ }
+ 
+@@ -5724,7 +5734,202 @@ static void SetUnlockedWordsByAlphabet(void)
+             words += numToProcess;
+         }
+     }
++
++#ifdef PLATFORM_NATIVE
++    PortLogAlphabetWords();
++#endif
++}
++
++#ifdef PLATFORM_NATIVE
++// Portuguese order (docs/TRANSLATION.md, "The Easy Chat picker's order"). The
++// compiled lists file a word by its English initial and order. In PT-BR the
++// picker orders by the Portuguese text, ignoring case and accents, so a word
++// sits under its own initial. Words are IDs, so only the order the picker
++// lists changes: the save is the same.
++struct PortSortWord
++{
++    u16 word;
++    u16 order; // the English position, so equal texts keep it
++};
++
++// Enough for every word of every unlocked group (1,747 at most).
++#define PORT_MAX_SORT_WORDS 2048
++
++// The letter a character sorts as: accents folded, case ignored. A space is
++// 1 and other punctuation 2 (both before digits and letters), the end of the
++// text 0 (a prefix sorts first).
++static u8 PortSortFold(u8 c)
++{
++    switch (c)
++    {
++    case 0x01 ... 0x03: case 0x16: case 0x17: case 0x2F: case 0x30: case 0x68:
++        return 'A'; // À Á Â à á Ã ã â
++    case 0x04: case 0x19:
++        return 'C'; // Ç ç
++    case 0x05 ... 0x08: case 0x1A ... 0x1D:
++        return 'E'; // È É Ê Ë è é ê ë
++    case 0x09: case 0x0B: case 0x0C: case 0x1E: case 0x20: case 0x21: case 0x5A: case 0x6F:
++        return 'I'; // Ì Î Ï ì î ï Í í
++    case 0x0D ... 0x10: case 0x22 ... 0x25: case 0x31: case 0x32:
++        return 'O'; // Ò Ó Ô Œ ò ó ô œ Õ õ
++    case 0x11 ... 0x13: case 0x26 ... 0x28:
++        return 'U'; // Ù Ú Û ù ú û
++    case 0x14: case 0x29:
++        return 'N'; // Ñ ñ
++    case 0x53: case 0x55:
++        return 'P'; // {PK}, {POKEBLOCK}
++    case CHAR_SPACE:
++        return 1;
++    case EOS:
++        return 0;
++    }
++
++    if (c >= CHAR_A && c <= CHAR_Z)
++        return 'A' + (c - CHAR_A);
++    if (c >= CHAR_a && c <= CHAR_z)
++        return 'A' + (c - CHAR_a);
++    if (c >= CHAR_0 && c <= CHAR_9)
++        return '0' + (c - CHAR_0);
++    return 2;
++}
++
++static const u8 *PortSortText(u16 word)
++{
++    return PortText(GetEasyChatWord(EC_GROUP(word), EC_INDEX(word)));
++}
++
++// 0 is Others, 1 to 26 the letters A to Z.
++static u8 PortSortLetter(u16 word)
++{
++    u8 c = PortSortFold(PortSortText(word)[0]);
++
++    return c >= 'A' && c <= 'Z' ? c - 'A' + 1 : 0;
++}
++
++// Words sort by their text; equal texts keep their English order.
++static bool8 PortWordComesAfter(const struct PortSortWord *x, const struct PortSortWord *y)
++{
++    const u8 *s = PortSortText(x->word), *t = PortSortText(y->word);
++
++    for (; *s != EOS || *t != EOS; s++, t++)
++    {
++        u8 c = PortSortFold(*s), d = PortSortFold(*t);
++
++        if (c != d)
++            return c > d;
++    }
++
++    return x->order > y->order;
++}
++
++// A bottom-up merge sort; scratch holds count words.
++static void PortSortWords(struct PortSortWord *words, struct PortSortWord *scratch, u32 count)
++{
++    u32 width, left, i, j, k, mid, end;
++
++    for (width = 1; width < count; width *= 2)
++    {
++        for (left = 0; left < count; left += 2 * width)
++        {
++            mid = left + width < count ? left + width : count;
++            end = left + 2 * width < count ? left + 2 * width : count;
++            for (i = left, j = mid, k = left; k < end; k++)
++            {
++                if (i < mid && (j >= end || !PortWordComesAfter(&words[i], &words[j])))
++                    scratch[k] = words[i++];
++                else
++                    scratch[k] = words[j++];
++            }
++        }
++
++        for (k = 0; k < count; k++)
++            words[k] = scratch[k];
++    }
++}
++
++// The lists the English tables built, refiled by the Portuguese text.
++static void PortOrderAlphabetWords(void)
++{
++    static struct PortSortWord words[PORT_MAX_SORT_WORDS], scratch[PORT_MAX_SORT_WORDS];
++    u32 i, j, count = 0;
++
++    for (i = 0; i < EC_NUM_ALPHABET_GROUPS; i++)
++    {
++        for (j = 0; j < sWordData->numUnlockedAlphabetWords[i] && count < PORT_MAX_SORT_WORDS; j++, count++)
++        {
++            words[count].word = sWordData->unlockedAlphabetWords[i][j];
++            words[count].order = count;
++        }
++    }
++
++    PortSortWords(words, scratch, count);
++    for (i = 0; i < EC_NUM_ALPHABET_GROUPS; i++)
++        sWordData->numUnlockedAlphabetWords[i] = 0;
++
++    for (i = 0; i < count; i++)
++    {
++        u8 letter = PortSortLetter(words[i].word);
++
++        if (sWordData->numUnlockedAlphabetWords[letter] < EC_MAX_WORDS_IN_GROUP)
++            sWordData->unlockedAlphabetWords[letter][sWordData->numUnlockedAlphabetWords[letter]++] = words[i].word;
++    }
++}
++
++// The words of a group, by their Portuguese text. The Pokemon groups keep the
++// species names, which no language translates.
++static void PortOrderGroupWords(u16 groupId)
++{
++    struct PortSortWord words[EC_MAX_WORDS_IN_GROUP], scratch[EC_MAX_WORDS_IN_GROUP];
++    u32 i;
++
++    if (groupId == EC_GROUP_POKEMON || groupId == EC_GROUP_POKEMON_NATIONAL)
++        return;
++
++    for (i = 0; i < sWordData->numSelectedGroupWords; i++)
++    {
++        words[i].word = sWordData->selectedGroupWords[i];
++        words[i].order = i;
++    }
++
++    PortSortWords(words, scratch, sWordData->numSelectedGroupWords);
++    for (i = 0; i < sWordData->numSelectedGroupWords; i++)
++        sWordData->selectedGroupWords[i] = words[i].word;
++}
++
++// boot.log, and with ESMERALDA_EASYCHAT_DUMP the IDs of every list the picker
++// can show, for tests/easychat-sort.
++static void PortLogAlphabetWords(void)
++{
++    u32 i, total = 0;
++
++    if (PortLanguageIsPtBr())
++        PortOrderAlphabetWords();
++
++    for (i = 0; i < EC_NUM_ALPHABET_GROUPS; i++)
++    {
++        total += sWordData->numUnlockedAlphabetWords[i];
++        PlatformEasyChatList('l', i, sWordData->unlockedAlphabetWords[i], sWordData->numUnlockedAlphabetWords[i]);
++    }
++
++    PlatformEasyChatOrder(PortLanguageIsPtBr(), total);
++}
++
++static void PortLogGroupWords(void)
++{
++    u32 i;
++
++    if (!PlatformEasyChatDumping())
++        return;
++
++    for (i = 0; i < sWordData->numUnlockedGroups; i++)
++    {
++        u8 groupId = sWordData->unlockedGroupIds[i];
++
++        SetSelectedWordGroup(FALSE, groupId);
++        PlatformEasyChatList('g', groupId, sWordData->selectedGroupWords, sWordData->numSelectedGroupWords);
++    }
+ }
++#endif // PLATFORM_NATIVE
+ 
+ static void SetSelectedWordGroup(bool32 inAlphabetMode, u16 groupId)
+ {
+@@ -5732,6 +5937,11 @@ static void SetSelectedWordGroup(bool32 inAlphabetMode, u16 groupId)
+         sWordData->numSelectedGroupWords = SetSelectedWordGroup_GroupMode(groupId);
+     else
+         sWordData->numSelectedGroupWords = SetSelectedWordGroup_AlphabetMode(groupId);
++
++#ifdef PLATFORM_NATIVE
++    if (!inAlphabetMode && PortLanguageIsPtBr())
++        PortOrderGroupWords(groupId);
++#endif
+ }
+ 
+ static u16 GetWordFromSelectedGroup(u16 index)

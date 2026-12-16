@@ -1,0 +1,40 @@
+# The first word of the letter C written into the profile, and the game saved
+# (tests/easychat-sort/run.sh). The save holds the word's ID, which is the
+# same ID the other language lists under another letter: the order the
+# picker shows never reaches the save.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field & !fade max 600
+walk-to 11 3
+face UP
+press A until task:script_menu.c:Task_HandleMultichoiceInput max 900
+press A until cb2=CB2_EasyChatScreen max 600
+wait 30
+wait-until !fade max 600
+# The first slot, the alphabet keyboard (SELECT), the letter C, its first word.
+press A
+wait 40
+press SELECT
+wait 40
+press RIGHT 2
+press A
+wait 40
+screenshot letter-c
+press A
+wait 40
+screenshot phrase
+# START, then YES: the profile is written.
+press START
+wait 40
+press A until cb2=CB2_Overworld max 600
+press A until field max 1200
+expect cb2=CB2_Overworld
+log profile written
+press START until task:Task_ShowStartMenu max 300
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=4 max 300
+press A until fn:start_menu.c:sSaveDialogCallback=start_menu.c:SaveYesNoCallback max 300
+wait 10
+press A until field max 3000
+expect cb2=CB2_Overworld
+log saved
