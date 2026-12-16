@@ -36,6 +36,11 @@ profile yesno2 font=normal width=40 lines=2
 # A YES/NO menu entry.
 profile yesno font=normal width=40 lines=1
 
+# The Battle Frontier move tutors' description window (src/field_specials.c, ShowBattleFrontierTutorWindow): 12 x 6 tiles,
+# printed at x=0 in the normal font, three lines. Before the global map rule below, so pret's English passes it too.
+profile tutor_desc font=normal width=96 lines=3
+use tutor_desc key BattleFrontier_Lounge7_Text_*Desc
+
 use field file data/maps/*
 use field file data/text/birch_speech.inc
 use field file data/text/pkmn_center_nurse.inc
