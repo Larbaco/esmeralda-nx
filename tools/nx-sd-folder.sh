@@ -59,6 +59,13 @@ A, use R. Use ↑/↓ para escolher a linha e ←/→ para trocar o valor.
   duas primeiras linhas. Confira as ações à direita e pressione A em
   SWAP (TROCAR). B volta. RESET BUTTONS (RESTAURAR BOTÕES) restaura os
   14 comandos ao pressionar A, mantendo as outras opções.
+- COMPANION (SEGUNDA TELA), desligada de início: com ela ligada, a linha
+  abaixo mostra um endereço (por exemplo 192.168.1.5:8765). Abra-o no
+  navegador de um celular ou tablet na MESMA rede Wi-Fi para ver a equipe, a
+  batalha, o local, o treinador e a mochila ao vivo (docs/COMPANION.md).
+  Só mostra, não controla o jogo. Qualquer aparelho nessa rede pode ver
+  enquanto estiver ligada. Cada passo do teste no console está na seção 9 do
+  docs/COMPANION.md; as linhas "companion:" do boot.log dizem o que houve.
 Essas opções valem para todos os perfis e ficam em
 sd:/switch/esmeralda-nx/settings.txt, separadas do save.
 
