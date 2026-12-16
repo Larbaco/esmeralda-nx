@@ -1,0 +1,28 @@
+# The companion snapshot in a wild battle (tests/companion/state.sh): Route
+# 102's grass from the fixture save, the action menu, then the automatic
+# player to the battle's end. The snapshots are logged by --companion-log.
+# Language: platform/replay.h.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+walk-to 29 17
+hold RIGHT until map=MAP_ROUTE102 & field max 600
+label find
+hold RIGHT until in_battle | x>=8 max 300
+goto found if in_battle
+hold LEFT until in_battle | x<=1 max 300
+goto find if !in_battle
+label found
+auto until choosing max 3000
+log the action menu
+wait 90
+press A
+wait 60
+log the move menu
+wait 30
+press B
+wait 30
+battle-auto
+log the battle is over
+wait 90

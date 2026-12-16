@@ -1,0 +1,9 @@
+# The companion snapshot before a game exists (tests/companion/state.sh): the
+# title screen, the main menu (the Continue screen when the run has a save)
+# and, with no save, the new-game speech to the truck. Every snapshot before
+# the truck is "title", whatever is in RAM. Language: platform/replay.h.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+wait 30
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+wait 120
+log main menu

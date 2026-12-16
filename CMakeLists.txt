@@ -253,6 +253,17 @@ add_custom_command(OUTPUT "${COMPANION_WEB}"
   COMMENT "Embedding the companion app's web bundle")
 list(APPEND PLATFORM_SOURCES "${COMPANION_WEB}")
 
+# The companion app's charmap table: the game's text bytes as UTF-8 strings,
+# generated from pret's own charmap.txt so no accent is typed by hand.
+set(COMPANION_CHARMAP "${CMAKE_BINARY_DIR}/companion_charmap.h")
+add_custom_command(OUTPUT "${COMPANION_CHARMAP}"
+  COMMAND python3 -I "${CMAKE_SOURCE_DIR}/tools/companion/gen_charmap.py" "${PRET_DIR}/charmap.txt" "${COMPANION_CHARMAP}"
+  DEPENDS "${CMAKE_SOURCE_DIR}/tools/companion/gen_charmap.py" "${PRET_DIR}/charmap.txt"
+  COMMENT "Generating the companion app's charmap table")
+list(APPEND PLATFORM_SOURCES "${COMPANION_CHARMAP}")
+set_source_files_properties("${CMAKE_SOURCE_DIR}/platform/companion_text.c" PROPERTIES
+  OBJECT_DEPENDS "${COMPANION_CHARMAP}" INCLUDE_DIRECTORIES "${CMAKE_BINARY_DIR}")
+
 # pret's flash driver and RTC talk to cartridge hardware; platform/flash.c
 # and platform/rtc_siirtc.c replace them at link time.
 set(PRET_REPLACED_REGEX "/src/(agb_flash|agb_flash_1m|agb_flash_mx|agb_flash_le|siirtc)(\\.c)?\\.o$")

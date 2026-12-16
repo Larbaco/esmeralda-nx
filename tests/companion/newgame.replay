@@ -1,0 +1,11 @@
+# The companion snapshot through the new-game speech (tests/companion/state.sh):
+# from a clean start to the truck. The speech, the naming screen and the
+# Birch intro are "title"; the truck is the first "field". Language:
+# platform/replay.h (the speech as tests/route/first-gym.replay plays it).
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until task:main_menu.c:Task_NewGameBirchSpeech_WaitToShowBirch max 600
+wait-until task:main_menu.c:Task_NewGameBirchSpeech_ThisIsAPokemon max 1200
+press A until map=MAP_INSIDE_OF_TRUCK max 20000
+wait-until field max 1200
+wait 120

@@ -1,0 +1,24 @@
+# The companion snapshot on the title, the continue screen and the field
+# (tests/companion/state.sh): from a fixture save with a party of six (an Egg,
+# a poisoned Pokemon, a Japanese-language one), a full-ish bag and money. The
+# snapshots are logged by --companion-log; the checks read that log.
+# Language: platform/replay.h.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+wait 60
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+wait 90
+log continue screen
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+log field
+expect species:0=SPECIES_MUDKIP & level:0=12 & party_count=6 & bag:ITEM_POTION=5 & bag:ITEM_TM28=1
+wait 90
+# The start menu and the bag over the field are still the field.
+press START until task:Task_ShowStartMenu max 300
+wait 30
+press B until field max 300
+# Out of town: a new map and a new place name.
+walk-to 29 17
+hold RIGHT until map=MAP_ROUTE102 & field max 600
+log route 102
+wait 90

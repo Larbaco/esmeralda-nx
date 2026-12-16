@@ -1,12 +1,832 @@
-/* STUB, replaced by the state worker (docs/COMPANION.md section 4.1). */
-#include "companion_state.h"
-
+/*
+ * companion_state.c: the companion app's snapshot (companion_state.h), the
+ * wire format of docs/COMPANION.md section 4.1. GAME THREAD ONLY, and the one
+ * file of the companion that includes pret's headers.
+ *
+ * The rules this file keeps (docs/COMPANION.md 2.3 and 5.2):
+ *  - It changes nothing the game does. It calls only pret functions that
+ *    write nothing but their own destination: GetMonData (which decrypts and
+ *    re-encrypts the mon it reads, as every read of the game does), the name
+ *    tables through PortText, GetMapName into a local buffer, GetMoney.
+ *    Not GetMonAbility (it writes gLastUsedAbility), not GetSetPokedexFlag
+ *    (it clears bits that disagree), not QolMoveEffect (it reads
+ *    gActiveBattler, which is scratch).
+ *  - The save blocks move: gSaveBlock1Ptr and gSaveBlock2Ptr are read afresh
+ *    on every sample and never kept.
+ *  - It shows what the game shows and nothing more: the foe is listed only
+ *    while its health box is drawn, only as that box shows it; an egg is an
+ *    egg; IVs, EVs, Hidden Power's real type, effectiveness and the foe's
+ *    types follow the QoL settings that show the same on the game's screens.
+ */
+#include <stdbool.h>
 #include <stdio.h>
 #include <string.h>
 
+#include "global.h"
+#include "battle.h"
+#include "battle_interface.h"
+#include "battle_main.h"
+#include "data.h"
+#include "event_data.h"
+#include "item.h"
+#include "main.h"
+#include "money.h"
+#include "overworld.h"
+#include "party_menu.h"
+#include "pokemon.h"
+#include "pokemon_icon.h"
+#include "pokemon_summary_screen.h"
+#include "region_map.h"
+#include "graphics.h"
+#include "sprite.h"
+#include "string_util.h"
+#include "constants/abilities.h"
+#include "constants/battle.h"
+#include "constants/battle_move_effects.h"
+#include "constants/battle_script_commands.h"
+#include "constants/characters.h"
+#include "constants/flags.h"
+#include "constants/item.h"
+#include "constants/items.h"
+#include "constants/map_groups.h"
+#include "constants/moves.h"
+#include "constants/pokemon.h"
+#include "constants/region_map_sections.h"
+#include "constants/species.h"
+#include "platform/language.h"
+#include "platform/port_settings.h"
+
+#include "companion_json.h"
+#include "companion_mailbox.h"
+#include "companion_state.h"
+#include "companion_text.h"
+#include "replay_symbols.h"
+
+#define SCHEMA_VERSION 1
+#define NAME_UTF8_SIZE 64 /* a 10-letter name has at most 40 bytes of UTF-8 */
+#define BAR_PIXELS 48     /* the health box's bar (battle_interface.c B_HEALTHBAR_PIXELS) */
+
+/* The settings that change what a snapshot may say, read once per build. */
+struct view {
+    bool ptbr;
+    bool ivs;        /* qol_summary_ivs: IVs, EVs and Hidden Power's real type */
+    bool effect;     /* qol_move_effectiveness: the foe's types and each move's eff */
+};
+
+/* --- text: the game's charmap to UTF-8 --------------------------------------- */
+
+static unsigned ext_ctrl_length(uint8_t code)
+{
+    return GetExtCtrlCodeLength(code);
+}
+
+static void game_text(const u8 *s, size_t max, char *out, size_t cap)
+{
+    companion_text_utf8(s, max, out, cap, ext_ctrl_length);
+}
+
+/* A game text in the language the game shows: PortText picks the Portuguese row. */
+static void put_game_text(struct jw *w, const u8 *source, size_t max)
+{
+    char text[NAME_UTF8_SIZE];
+
+    game_text(PortText(source), max, text, sizeof text);
+    jw_str(w, text);
+}
+
+#define PUT_ROW(w, row) put_game_text(w, row, sizeof(row))
+
+/* --- small readers ------------------------------------------------------------ */
+
+static const char *status_text(u32 status1)
+{
+    if (status1 & STATUS1_SLEEP)
+        return "SLP";
+    if (status1 & STATUS1_PSN_ANY)
+        return "PSN";
+    if (status1 & STATUS1_BURN)
+        return "BRN";
+    if (status1 & STATUS1_FREEZE)
+        return "FRZ";
+    if (status1 & STATUS1_PARALYSIS)
+        return "PAR";
+    return "";
+}
+
+static const char *gender_text(u8 gender)
+{
+    return gender == MON_MALE ? "M" : gender == MON_FEMALE ? "F" : "";
+}
+
+static void put_type_name(struct jw *w, u8 type)
+{
+    PUT_ROW(w, gTypeNames[type < NUMBER_OF_MON_TYPES ? type : TYPE_MYSTERY]);
+}
+
+static void put_move_name(struct jw *w, u16 move)
+{
+    PUT_ROW(w, gMoveNames[move < MOVES_COUNT ? move : MOVE_NONE]);
+}
+
+/* The type Hidden Power shows for these IVs (pokemon_summary_screen.c
+ * QolSummaryMoveType, the same as Cmd_hiddenpowercalc). */
+static u8 hidden_power_type(u32 hp, u32 atk, u32 def, u32 spe, u32 spa, u32 spd)
+{
+    u8 bits = (hp & 1) | ((atk & 1) << 1) | ((def & 1) << 2) | ((spe & 1) << 3) | ((spa & 1) << 4) | ((spd & 1) << 5);
+    u8 type = ((NUMBER_OF_MON_TYPES - 3) * bits) / 63 + 1;
+
+    return type >= TYPE_MYSTERY ? type + 1 : type;
+}
+
+/* The six IVs of one Pokemon, in the order of the wire format. */
+struct ivs {
+    u8 hp, atk, def, spa, spd, spe;
+};
+
+static u8 hidden_power_of(const struct ivs *iv)
+{
+    return hidden_power_type(iv->hp, iv->atk, iv->def, iv->spe, iv->spa, iv->spd);
+}
+
+/* A move's type id as the game's move menu draws it: Hidden Power's own type
+ * (Normal) unless qol_summary_ivs shows the real one. */
+static u8 shown_move_type(const struct view *v, u16 move, const struct ivs *iv)
+{
+    if (v->ivs && gBattleMoves[move].effect == EFFECT_HIDDEN_POWER)
+        return hidden_power_of(iv);
+    return gBattleMoves[move].type;
+}
+
+static void put_stat_set(struct jw *w, const char *key, u8 hp, u8 atk, u8 def, u8 spa, u8 spd, u8 spe)
+{
+    jw_key(w, key);
+    jw_obj_begin(w);
+    jw_kint(w, "hp", hp);
+    jw_kint(w, "atk", atk);
+    jw_kint(w, "def", def);
+    jw_kint(w, "spa", spa);
+    jw_kint(w, "spd", spd);
+    jw_kint(w, "spe", spe);
+    jw_obj_end(w);
+}
+
+/* --- the party ---------------------------------------------------------------- */
+
+/* One move: name, type id, PP and PP with PP Ups (the fields of a move menu). */
+static void put_move(struct jw *w, const struct view *v, u16 move, const struct ivs *iv, u8 pp, u8 ppBonuses,
+                     u8 index)
+{
+    jw_key(w, "n");
+    put_move_name(w, move);
+    jw_kint(w, "t", shown_move_type(v, move, iv));
+    jw_kint(w, "pp", pp);
+    jw_kint(w, "max", CalculatePPWithBonus(move, ppBonuses, index));
+}
+
+static struct ivs read_ivs(struct Pokemon *mon)
+{
+    return (struct ivs){
+        .hp = GetMonData(mon, MON_DATA_HP_IV),
+        .atk = GetMonData(mon, MON_DATA_ATK_IV),
+        .def = GetMonData(mon, MON_DATA_DEF_IV),
+        .spa = GetMonData(mon, MON_DATA_SPATK_IV),
+        .spd = GetMonData(mon, MON_DATA_SPDEF_IV),
+        .spe = GetMonData(mon, MON_DATA_SPEED_IV),
+    };
+}
+
+/* name, nick, gender of a party Pokemon (not an egg): what the party list and the health box show */
+static void put_names(struct jw *w, struct Pokemon *mon, u16 species)
+{
+    u8 nick[POKEMON_NAME_LENGTH * 2 + 4];
+    char text[NAME_UTF8_SIZE];
+
+    jw_key(w, "name");
+    PUT_ROW(w, gSpeciesNames[species]);
+    GetMonData(mon, MON_DATA_NICKNAME, nick);
+    game_text(nick, sizeof nick, text, sizeof text);
+    jw_kstr(w, "nick", text);
+}
+
+static u16 icon_of(struct Pokemon *mon, u16 species)
+{
+    return GetIconSpecies(species, GetMonData(mon, MON_DATA_PERSONALITY));
+}
+
+static void put_party_mon(struct jw *w, const struct view *v, u8 slot, struct Pokemon *mon)
+{
+    u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+    u16 item;
+    u8 ppBonuses;
+    struct ivs iv = {0};
+    const struct SpeciesInfo *info;
+    u8 ability;
+
+    if (species == SPECIES_NONE || species > SPECIES_EGG)
+        return;
+    jw_obj_begin(w);
+    jw_kint(w, "slot", slot);
+    if (species == SPECIES_EGG) {
+        jw_kint(w, "icon", SPECIES_EGG);
+        jw_kbool(w, "egg", true);
+        jw_obj_end(w);
+        return;
+    }
+    info = &gSpeciesInfo[species];
+    item = GetMonData(mon, MON_DATA_HELD_ITEM);
+    ppBonuses = GetMonData(mon, MON_DATA_PP_BONUSES);
+    if (v->ivs)
+        iv = read_ivs(mon);
+    jw_kint(w, "icon", icon_of(mon, species));
+    jw_kbool(w, "egg", false);
+    jw_kint(w, "species", species);
+    put_names(w, mon, species);
+    jw_kint(w, "lv", GetMonData(mon, MON_DATA_LEVEL));
+    jw_kint(w, "hp", GetMonData(mon, MON_DATA_HP));
+    jw_kint(w, "max", GetMonData(mon, MON_DATA_MAX_HP));
+    jw_kstr(w, "status", status_text(GetMonData(mon, MON_DATA_STATUS)));
+    jw_kstr(w, "gender", gender_text(GetMonGender(mon)));
+    jw_key(w, "item");
+    if (item == ITEM_NONE || item >= ITEMS_COUNT)
+        jw_str(w, "");
+    else
+        put_game_text(w, GetItemName(item), ITEM_NAME_LENGTH + 1);
+    jw_key(w, "types");
+    jw_arr_begin(w);
+    jw_int(w, info->types[0]);
+    if (info->types[1] != info->types[0])
+        jw_int(w, info->types[1]);
+    jw_arr_end(w);
+    ability = info->abilities[GetMonData(mon, MON_DATA_ABILITY_NUM) ? 1 : 0];
+    jw_key(w, "ability");
+    PUT_ROW(w, gAbilityNames[ability < ABILITIES_COUNT ? ability : ABILITY_NONE]);
+    jw_key(w, "nature");
+    put_game_text(w, gNatureNamePointers[GetNature(mon)], 16);
+    jw_key(w, "stats");
+    jw_obj_begin(w);
+    jw_kint(w, "atk", GetMonData(mon, MON_DATA_ATK));
+    jw_kint(w, "def", GetMonData(mon, MON_DATA_DEF));
+    jw_kint(w, "spa", GetMonData(mon, MON_DATA_SPATK));
+    jw_kint(w, "spd", GetMonData(mon, MON_DATA_SPDEF));
+    jw_kint(w, "spe", GetMonData(mon, MON_DATA_SPEED));
+    jw_obj_end(w);
+    jw_key(w, "moves");
+    jw_arr_begin(w);
+    for (u8 i = 0; i < MAX_MON_MOVES; i++) {
+        u16 move = GetMonData(mon, MON_DATA_MOVE1 + i);
+
+        if (move == MOVE_NONE || move >= MOVES_COUNT)
+            continue;
+        jw_obj_begin(w);
+        put_move(w, v, move, &iv, GetMonData(mon, MON_DATA_PP1 + i), ppBonuses, i);
+        jw_obj_end(w);
+    }
+    jw_arr_end(w);
+    if (v->ivs) {
+        put_stat_set(w, "ivs", iv.hp, iv.atk, iv.def, iv.spa, iv.spd, iv.spe);
+        put_stat_set(w, "evs", GetMonData(mon, MON_DATA_HP_EV), GetMonData(mon, MON_DATA_ATK_EV),
+                     GetMonData(mon, MON_DATA_DEF_EV), GetMonData(mon, MON_DATA_SPATK_EV),
+                     GetMonData(mon, MON_DATA_SPDEF_EV), GetMonData(mon, MON_DATA_SPEED_EV));
+    }
+    jw_obj_end(w);
+}
+
+static void put_party(struct jw *w, const struct view *v)
+{
+    u8 count = gPlayerPartyCount < PARTY_SIZE ? gPlayerPartyCount : PARTY_SIZE;
+
+    jw_arr_begin(w);
+    for (u8 i = 0; i < count; i++)
+        put_party_mon(w, v, i, &gPlayerParty[i]);
+    jw_arr_end(w);
+}
+
+/* --- the trainer card, the place, the bag -------------------------------------- */
+
+/*
+ * The Pokedex bit of species n (national number) as GetSetPokedexFlag reads
+ * it, without its clean-up: a bit counts only when the copies of it agree.
+ */
+static bool dex_bit(u16 national, bool owned)
+{
+    u16 index;
+    u8 mask, seen, caught, seen1, seen2;
+
+    if (national == 0 || national > NATIONAL_DEX_COUNT)
+        return false;
+    index = (national - 1) / 8;
+    mask = 1 << ((national - 1) % 8);
+    seen = gSaveBlock2Ptr->pokedex.seen[index] & mask;
+    caught = gSaveBlock2Ptr->pokedex.owned[index] & mask;
+    seen1 = gSaveBlock1Ptr->seen1[index] & mask;
+    seen2 = gSaveBlock1Ptr->seen2[index] & mask;
+    if (owned)
+        return caught && caught == seen && caught == seen1 && caught == seen2;
+    return seen && seen == seen1 && seen == seen2;
+}
+
+/* The count the trainer card prints (trainer_card.c GetCaughtMonsCount): the
+ * National Pokedex when it is enabled, else the Hoenn one. */
+static unsigned dex_count(bool owned)
+{
+    unsigned count = 0;
+
+    if (IsNationalPokedexEnabled()) {
+        for (u16 i = 1; i <= NATIONAL_DEX_COUNT; i++)
+            count += dex_bit(i, owned);
+    } else {
+        for (u16 i = 1; i <= HOENN_DEX_COUNT; i++)
+            count += dex_bit(HoennToNationalOrder(i), owned);
+    }
+    return count;
+}
+
+static void put_trainer(struct jw *w)
+{
+    static const u16 badge_flags[NUM_BADGES] = {FLAG_BADGE01_GET, FLAG_BADGE02_GET, FLAG_BADGE03_GET,
+                                                FLAG_BADGE04_GET, FLAG_BADGE05_GET, FLAG_BADGE06_GET,
+                                                FLAG_BADGE07_GET, FLAG_BADGE08_GET};
+    const struct SaveBlock2 *sb2 = gSaveBlock2Ptr;
+    char name[NAME_UTF8_SIZE];
+    unsigned hours = sb2->playTimeHours, minutes = sb2->playTimeMinutes, seconds = sb2->playTimeSeconds;
+
+    game_text(sb2->playerName, sizeof sb2->playerName, name, sizeof name);
+    jw_obj_begin(w);
+    jw_kstr(w, "name", name);
+    jw_kstr(w, "gender", sb2->playerGender == FEMALE ? "F" : "M");
+    jw_kint(w, "id", (sb2->playerTrainerId[1] << 8) | sb2->playerTrainerId[0]);
+    jw_kint(w, "money", GetMoney(&gSaveBlock1Ptr->money));
+    jw_key(w, "badges");
+    jw_arr_begin(w);
+    for (unsigned i = 0; i < NUM_BADGES; i++)
+        jw_int(w, FlagGet(badge_flags[i]) ? 1 : 0);
+    jw_arr_end(w);
+    jw_key(w, "play");
+    jw_arr_begin(w);
+    if (hours > 999) {
+        hours = 999;
+        minutes = 59;
+        seconds = 59;
+    }
+    jw_int(w, hours);
+    jw_int(w, minutes > 59 ? 59 : minutes);
+    jw_int(w, seconds > 59 ? 59 : seconds);
+    jw_arr_end(w);
+    jw_key(w, "dex");
+    if (FlagGet(FLAG_SYS_POKEDEX_GET)) {
+        jw_obj_begin(w);
+        jw_kint(w, "seen", dex_count(false));
+        jw_kint(w, "owned", dex_count(true));
+        jw_obj_end(w);
+    } else {
+        jw_null(w);
+    }
+    jw_obj_end(w);
+}
+
+/* The place, as the area popup names it. */
+struct where {
+    u8 mapsec;
+    char map[NAME_UTF8_SIZE];
+};
+
+/*
+ * While a map loads (DoMapLoadLoop) the location already names the new map
+ * and the map header is still the old one; the two agree once it is loaded.
+ * Until then the last place read is kept: stale is better than early. A load
+ * takes about a second at most, so after 5 seconds of disagreement the
+ * location is believed.
+ */
+#define WHERE_HOLD_SAMPLES 50
+
+static const struct where *read_where(void)
+{
+    static struct where last;
+    static bool have_last;
+    static unsigned disagreements;
+    u8 mapsec;
+
+    if (gSaveBlock1Ptr->location.mapGroup >= MAP_GROUPS_COUNT)
+        return have_last ? &last : NULL;
+    mapsec = GetCurrentRegionMapSectionId();
+    disagreements = mapsec == gMapHeader.regionMapSectionId ? 0 : disagreements + 1;
+    if (have_last && disagreements > 0 && disagreements < WHERE_HOLD_SAMPLES)
+        return &last;
+    if (!have_last || mapsec != last.mapsec) {
+        u8 name[48];
+
+        last.mapsec = mapsec;
+        last.map[0] = '\0';
+        if (mapsec < MAPSEC_NONE) {
+            GetMapName(name, mapsec, 0);
+            game_text(name, sizeof name, last.map, sizeof last.map);
+        }
+        have_last = true;
+    }
+    return &last;
+}
+
+static void put_where(struct jw *w)
+{
+    const struct where *where = read_where();
+
+    if (where == NULL) {
+        jw_null(w);
+        return;
+    }
+    jw_obj_begin(w);
+    jw_kstr(w, "map", where->map);
+    jw_kint(w, "mapsec", where->mapsec);
+    jw_obj_end(w);
+}
+
+static void put_bag_pocket(struct jw *w, u8 pocket)
+{
+    static const char *const keys[] = {NULL, "items", "balls", "tms", "berries", "key"};
+    u8 capacity = gBagPockets[pocket - 1].capacity;
+
+    jw_key(w, keys[pocket]);
+    jw_arr_begin(w);
+    for (u16 pos = 0; pos < capacity; pos++) {
+        u16 item = BagGetItemIdByPocketPosition(pocket, pos);
+        u16 quantity = BagGetQuantityByPocketPosition(pocket, pos);
+
+        if (item == ITEM_NONE || item >= ITEMS_COUNT || quantity == 0)
+            continue;
+        jw_obj_begin(w);
+        jw_key(w, "n");
+        put_game_text(w, GetItemName(item), ITEM_NAME_LENGTH + 1);
+        if (pocket != POCKET_KEY_ITEMS)
+            jw_kint(w, "q", quantity);
+        if (pocket == POCKET_TM_HM && item >= ITEM_TM01 && item <= ITEM_HM08) {
+            jw_key(w, "mv");
+            put_move_name(w, ItemIdToBattleMoveId(item));
+        }
+        jw_obj_end(w);
+    }
+    jw_arr_end(w);
+}
+
+static void put_bag(struct jw *w)
+{
+    jw_obj_begin(w);
+    for (u8 pocket = POCKET_ITEMS; pocket <= POCKET_KEY_ITEMS; pocket++)
+        put_bag_pocket(w, pocket);
+    jw_obj_end(w);
+}
+
+/* --- the battle ----------------------------------------------------------------- */
+
+/*
+ * The health box of a battler is on screen once the game has made its sprite
+ * visible (SetHealthboxSpriteVisible: wild Pokemon, a trainer's send-out, a
+ * switch-in) and until it hides it again (a faint, a switch-out). The
+ * snapshot lists a battler, the foe above all, only in that time.
+ */
+static bool healthbox_drawn(u8 battler)
+{
+    u8 sprite_id;
+
+    if (gBattleSpritesDataPtr == NULL || battler >= gBattlersCount || battler >= MAX_BATTLERS_COUNT)
+        return false;
+    sprite_id = gHealthboxSpriteIds[battler];
+    return sprite_id < MAX_SPRITES && gSprites[sprite_id].inUse && !gSprites[sprite_id].invisible;
+}
+
+/*
+ * The status icon of a battler runs behind its status1: SetMoveEffect writes
+ * the status, the effect's script then plays the status animation and prints
+ * the message, and only after it the icon changes. The snapshot keeps the
+ * status it showed before from the moment the script stands at its
+ * statusanimation command until the animation ends (statusAnimActive), so the
+ * phone shows the status when the game starts to say it, not before. The
+ * message and the icon come a little later (docs/evidence/companion/state-verification.txt).
+ */
+static u32 sShownStatus1[MAX_BATTLERS_COUNT];
+
+static u32 shown_status1(u8 battler)
+{
+    bool pending = gBattleSpritesDataPtr->healthBoxesData[battler].statusAnimActive
+                   || (gBattlescriptCurrInstr != NULL && *gBattlescriptCurrInstr == B_SCR_OP_STATUSANIMATION);
+
+    if (!pending)
+        sShownStatus1[battler] = gBattleMons[battler].status1;
+    return sShownStatus1[battler];
+}
+
+/* The type a move has for the attacker as the in-game effectiveness icon
+ * takes it (battle_controller_player.c QolMoveType, which reads gActiveBattler). */
+static u8 battler_move_type(u8 attacker, u16 move)
+{
+    const struct BattlePokemon *mon = &gBattleMons[attacker];
+
+    if (gBattleMoves[move].effect == EFFECT_HIDDEN_POWER)
+        return hidden_power_type(mon->hpIV, mon->attackIV, mon->defenseIV, mon->speedIV, mon->spAttackIV,
+                                 mon->spDefenseIV);
+    if (gBattleMoves[move].effect == EFFECT_WEATHER_BALL) {
+        if (gBattleWeather & B_WEATHER_RAIN)
+            return TYPE_WATER;
+        if (gBattleWeather & B_WEATHER_SANDSTORM)
+            return TYPE_ROCK;
+        if (gBattleWeather & B_WEATHER_SUN)
+            return TYPE_FIRE;
+        if (gBattleWeather & B_WEATHER_HAIL)
+            return TYPE_ICE;
+    }
+    return gBattleMoves[move].type;
+}
+
+/* The type chart as Cmd_typecalc reads it, without abilities
+ * (battle_controller_player.c QolMoveEffect, which reads gActiveBattler). */
+static u8 move_effect(u8 attacker, u16 move, u8 target)
+{
+    u8 move_type = battler_move_type(attacker, move);
+    u8 type1 = gBattleMons[target].types[0], type2 = gBattleMons[target].types[1];
+    u16 multiplier = TYPE_MUL_NORMAL;
+
+    if (gBattleMoves[move].power == 0)
+        return PORT_EFFECT_STATUS;
+    for (u32 i = 0; TYPE_EFFECT_ATK_TYPE(i) != TYPE_ENDTABLE; i += 3) {
+        if (TYPE_EFFECT_ATK_TYPE(i) == TYPE_FORESIGHT) {
+            if (gBattleMons[target].status2 & STATUS2_FORESIGHT)
+                break;
+            continue;
+        }
+        if (TYPE_EFFECT_ATK_TYPE(i) != move_type)
+            continue;
+        if (TYPE_EFFECT_DEF_TYPE(i) == type1)
+            multiplier = multiplier * TYPE_EFFECT_MULTIPLIER(i) / TYPE_MUL_NORMAL;
+        if (TYPE_EFFECT_DEF_TYPE(i) == type2 && type1 != type2)
+            multiplier = multiplier * TYPE_EFFECT_MULTIPLIER(i) / TYPE_MUL_NORMAL;
+    }
+    if (multiplier == 0)
+        return PORT_EFFECT_NONE;
+    switch (gBattleMoves[move].effect) {
+    case EFFECT_LEVEL_DAMAGE:
+    case EFFECT_SONICBOOM:
+    case EFFECT_DRAGON_RAGE:
+    case EFFECT_SUPER_FANG:
+    case EFFECT_PSYWAVE:
+    case EFFECT_ENDEAVOR:
+    case EFFECT_OHKO:
+    case EFFECT_COUNTER:
+    case EFFECT_MIRROR_COAT:
+    case EFFECT_BIDE:
+        return PORT_EFFECT_NEUTRAL;
+    }
+    if (multiplier > TYPE_MUL_NORMAL)
+        return PORT_EFFECT_SUPER;
+    if (multiplier < TYPE_MUL_NORMAL)
+        return PORT_EFFECT_NOT_VERY;
+    return PORT_EFFECT_NEUTRAL;
+}
+
+/* A battler's party Pokemon, the player's own or the foe's, or NULL when the
+ * party index or the species make no sense (a stale or half-set battle). */
+static struct Pokemon *battler_mon(u8 battler, u16 *species)
+{
+    u16 index = gBattlerPartyIndexes[battler];
+    struct Pokemon *mon;
+
+    if (index >= PARTY_SIZE)
+        return NULL;
+    mon = GET_BATTLER_SIDE2(battler) == B_SIDE_PLAYER ? &gPlayerParty[index] : &gEnemyParty[index];
+    *species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+    return *species == SPECIES_NONE || *species >= SPECIES_EGG ? NULL : mon;
+}
+
+/* The battlers of one side whose health box is drawn, in battler order. */
+static unsigned drawn_battlers(u8 side, u8 *list)
+{
+    unsigned count = 0;
+
+    for (u8 b = 0; b < MAX_BATTLERS_COUNT; b++) {
+        u16 species = SPECIES_NONE;
+
+        if (GET_BATTLER_SIDE2(b) == side && healthbox_drawn(b) && gBattleMons[b].species != SPECIES_NONE
+            && battler_mon(b, &species) != NULL)
+            list[count++] = b;
+    }
+    return count;
+}
+
+static const char *battle_kind(void)
+{
+    if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
+        return "safari";
+    if (gBattleTypeFlags & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_EREADER_TRAINER
+                            | BATTLE_TYPE_WALLY_TUTORIAL | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED))
+        return "other";
+    return gBattleTypeFlags & BATTLE_TYPE_TRAINER ? "trainer" : "wild";
+}
+
+static void put_you(struct jw *w, const struct view *v, u8 battler, const u8 *foes, unsigned foe_count)
+{
+    const struct BattlePokemon *bm = &gBattleMons[battler];
+    const struct ivs iv = {bm->hpIV, bm->attackIV, bm->defenseIV, bm->spAttackIV, bm->spDefenseIV, bm->speedIV};
+    u16 species = SPECIES_NONE;
+    struct Pokemon *mon = battler_mon(battler, &species);
+
+    jw_obj_begin(w);
+    jw_kint(w, "slot", gBattlerPartyIndexes[battler]);
+    jw_kint(w, "icon", icon_of(mon, species));
+    put_names(w, mon, species);
+    jw_kint(w, "lv", bm->level);
+    jw_kint(w, "hp", bm->hp);
+    jw_kint(w, "max", bm->maxHP);
+    jw_kstr(w, "status", status_text(shown_status1(battler)));
+    jw_kstr(w, "gender", gender_text(GetMonGender(mon)));
+    jw_key(w, "moves");
+    jw_arr_begin(w);
+    for (u8 i = 0; i < MAX_MON_MOVES; i++) {
+        u16 move = bm->moves[i];
+
+        if (move == MOVE_NONE || move >= MOVES_COUNT)
+            continue;
+        jw_obj_begin(w);
+        put_move(w, v, move, &iv, bm->pp[i], bm->ppBonuses, i);
+        if (v->effect) {
+            jw_key(w, "eff");
+            jw_arr_begin(w);
+            for (unsigned f = 0; f < foe_count; f++)
+                jw_int(w, move_effect(battler, move, foes[f]));
+            jw_arr_end(w);
+        }
+        jw_obj_end(w);
+    }
+    jw_arr_end(w);
+    jw_obj_end(w);
+}
+
+/* The foe as its health box shows it: name, level, gender, status, and the
+ * bar's pixels, never the numbers behind them. */
+static void put_foe(struct jw *w, const struct view *v, u8 battler)
+{
+    u16 species = SPECIES_NONE, max;
+    struct Pokemon *mon = battler_mon(battler, &species);
+
+    max = GetMonData(mon, MON_DATA_MAX_HP);
+    jw_obj_begin(w);
+    jw_kint(w, "icon", icon_of(mon, species));
+    jw_key(w, "name");
+    PUT_ROW(w, gSpeciesNames[species]);
+    jw_kint(w, "lv", GetMonData(mon, MON_DATA_LEVEL));
+    jw_kint(w, "bar", max == 0 ? 0 : GetScaledHPFraction(GetMonData(mon, MON_DATA_HP), max, BAR_PIXELS));
+    jw_kstr(w, "status", status_text(shown_status1(battler)));
+    jw_kstr(w, "gender", gender_text(GetMonGender(mon)));
+    if (v->effect) {
+        const struct BattlePokemon *bm = &gBattleMons[battler];
+
+        jw_key(w, "types");
+        jw_arr_begin(w);
+        jw_int(w, bm->types[0]);
+        if (bm->types[1] != bm->types[0])
+            jw_int(w, bm->types[1]);
+        jw_arr_end(w);
+    }
+    jw_obj_end(w);
+}
+
+static void put_battle(struct jw *w, const struct view *v)
+{
+    u8 you[MAX_BATTLERS_COUNT], foe[MAX_BATTLERS_COUNT];
+    unsigned you_count = gBattleTypeFlags & BATTLE_TYPE_SAFARI ? 0 : drawn_battlers(B_SIDE_PLAYER, you);
+    unsigned foe_count = drawn_battlers(B_SIDE_OPPONENT, foe);
+
+    jw_obj_begin(w);
+    jw_kstr(w, "kind", battle_kind());
+    jw_kbool(w, "double", (gBattleTypeFlags & BATTLE_TYPE_DOUBLE) != 0);
+    jw_key(w, "you");
+    jw_arr_begin(w);
+    for (unsigned i = 0; i < you_count; i++)
+        put_you(w, v, you[i], foe, foe_count);
+    jw_arr_end(w);
+    jw_key(w, "foe");
+    jw_arr_begin(w);
+    for (unsigned i = 0; i < foe_count; i++)
+        put_foe(w, v, foe[i]);
+    jw_arr_end(w);
+    jw_obj_end(w);
+}
+
+/* --- the scene ------------------------------------------------------------------ */
+
+/*
+ * The intro, the title, the main menu (its Continue screen, the new-game
+ * speech and the naming screen the speech opens) belong to no game yet,
+ * although the save is already in RAM (LoadGameSave at the copyright
+ * screen). Two signs say so. The play-time counter is stopped until a game
+ * starts (PlayTimeCounter_Start in CB2_NewGame and CB2_ContinueSavedGame;
+ * its state is a static of play_time.c, found through the symbol table once).
+ * After a soft reset the counter may still run, so the main callback's source
+ * file says it too: the intro, title and main menu files.
+ */
+static bool no_game_yet(void)
+{
+    static const volatile u8 *counter;
+    static bool counter_looked_up;
+    static MainCallback last_callback;
+    static bool last_in_title_files;
+    MainCallback callback = gMain.callback2;
+
+    if (!counter_looked_up) {
+        counter = replay_symbol_find("play_time.c:sPlayTimeCounterState");
+        counter_looked_up = true;
+    }
+    if (counter != NULL && *counter == 0)
+        return true;
+    if (callback != last_callback) {
+        last_callback = callback;
+        last_in_title_files = false;
+        for (unsigned i = 0; i < replay_symbol_count; i++) {
+            const struct replay_symbol *s = &replay_symbols[i];
+
+            if (s->address != (const void *)callback)
+                continue;
+            last_in_title_files = strcmp(s->file, "intro.c") == 0 || strcmp(s->file, "title_screen.c") == 0
+                                  || strcmp(s->file, "main_menu.c") == 0;
+            break;
+        }
+    }
+    return last_in_title_files;
+}
+
+enum scene { SCENE_TITLE, SCENE_FIELD, SCENE_BATTLE };
+
+static enum scene current_scene(void)
+{
+    if (gSaveBlock1Ptr == NULL || gSaveBlock2Ptr == NULL || no_game_yet())
+        return SCENE_TITLE;
+    return gMain.inBattle ? SCENE_BATTLE : SCENE_FIELD;
+}
+
+static void put_types(struct jw *w)
+{
+    jw_key(w, "types");
+    jw_arr_begin(w);
+    for (u8 t = 0; t < NUMBER_OF_MON_TYPES; t++)
+        put_type_name(w, t);
+    jw_arr_end(w);
+}
+
 size_t companion_state_build(char *out, size_t cap, uint32_t seq)
 {
-    return (size_t)snprintf(out, cap, "{\"v\":1,\"seq\":%u,\"lang\":\"en\",\"scene\":\"title\"}", (unsigned)seq);
+    static const char *const scene_names[] = {"title", "field", "battle"};
+    struct view view = {
+        .ptbr = PlatformSettingGet(PORT_SETTING_LANGUAGE) == PORT_LANGUAGE_PT_BR,
+        .ivs = PlatformSettingGet(PORT_SETTING_QOL_SUMMARY_IVS) == PORT_QOL_ON,
+        .effect = PlatformSettingGet(PORT_SETTING_QOL_MOVE_EFFECT) == PORT_QOL_ON,
+    };
+    enum scene scene = current_scene();
+    struct jw w;
+    struct jw_mark before_bag;
+
+    jw_init(&w, out, cap > COMPANION_JSON_MAX + 1 ? COMPANION_JSON_MAX + 1 : cap);
+    if (scene != SCENE_BATTLE)
+        memset(sShownStatus1, 0, sizeof sShownStatus1);
+    jw_obj_begin(&w);
+    jw_kint(&w, "v", SCHEMA_VERSION);
+    jw_kint(&w, "seq", seq);
+    jw_kstr(&w, "lang", view.ptbr ? "pt-BR" : "en");
+    jw_kstr(&w, "scene", scene_names[scene]);
+    put_types(&w);
+    jw_key(&w, "trainer");
+    if (scene == SCENE_TITLE)
+        jw_null(&w);
+    else
+        put_trainer(&w);
+    jw_key(&w, "where");
+    if (scene == SCENE_TITLE)
+        jw_null(&w);
+    else
+        put_where(&w);
+    jw_key(&w, "party");
+    if (scene == SCENE_TITLE)
+        jw_null(&w);
+    else
+        put_party(&w, &view);
+    jw_key(&w, "battle");
+    if (scene == SCENE_BATTLE)
+        put_battle(&w, &view);
+    else
+        jw_null(&w);
+    if (w.overflow)
+        return 0; /* nothing but the bag may be dropped */
+    before_bag = jw_mark(&w);
+    jw_key(&w, "bag");
+    if (scene == SCENE_TITLE)
+        jw_null(&w);
+    else
+        put_bag(&w);
+    jw_obj_end(&w);
+    if (w.overflow) {
+        jw_rollback(&w, &before_bag);
+        jw_key(&w, "bag");
+        jw_null(&w);
+        jw_kbool(&w, "truncated", true);
+        jw_obj_end(&w);
+    }
+    return w.overflow ? 0 : w.len;
 }
 
 const char *companion_state_body(const char *json)
@@ -16,10 +836,22 @@ const char *companion_state_body(const char *json)
     return p == NULL ? json : strchr(p, ',') + 1;
 }
 
+/* --- icons (any thread) ----------------------------------------------------------- */
+
+#define ICON_PALETTES 3
+#define ICON_PALETTE_BYTES 32
+#define ICON_TILE_BYTES 1024
+
 size_t companion_state_icon(unsigned id, uint8_t *out, size_t cap)
 {
-    (void)id;
-    (void)out;
-    (void)cap;
-    return 0;
+    unsigned palette;
+
+    if (out == NULL || cap < ICON_PALETTE_BYTES + ICON_TILE_BYTES || id == SPECIES_NONE || id > SPECIES_UNOWN_Z)
+        return 0;
+    palette = gMonIconPaletteIndices[id];
+    if (palette >= ICON_PALETTES || gMonIconTable[id] == NULL)
+        return 0;
+    memcpy(out, gMonIconPalettes[palette], ICON_PALETTE_BYTES);
+    memcpy(out + ICON_PALETTE_BYTES, gMonIconTable[id], ICON_TILE_BYTES);
+    return ICON_PALETTE_BYTES + ICON_TILE_BYTES;
 }

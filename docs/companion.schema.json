@@ -1,0 +1,220 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "esmeralda-nx companion snapshot, wire format v1 (docs/COMPANION.md section 4.1)",
+  "description": "One snapshot text. The checker tools/companion/check-schema.py reads a subset of draft-07 (type, properties, required, items, enum, minimum, maximum, minItems, maxItems, additionalProperties, plus $ref/definitions and oneOf) and adds the rules a schema cannot say: tools/companion/check-schema.py --help.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v", "seq", "lang", "scene", "types", "trainer", "where", "party", "battle", "bag"],
+  "properties": {
+    "v": {"type": "integer", "enum": [1]},
+    "seq": {"type": "integer", "minimum": 1},
+    "lang": {"type": "string", "enum": ["en", "pt-BR"]},
+    "scene": {"type": "string", "enum": ["title", "field", "battle"]},
+    "types": {"type": "array", "minItems": 18, "maxItems": 18, "items": {"type": "string"}},
+    "trainer": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["name", "gender", "id", "money", "badges", "play", "dex"],
+      "properties": {
+        "name": {"type": "string"},
+        "gender": {"type": "string", "enum": ["M", "F"]},
+        "id": {"type": "integer", "minimum": 0, "maximum": 65535},
+        "money": {"type": "integer", "minimum": 0, "maximum": 999999},
+        "badges": {"type": "array", "minItems": 8, "maxItems": 8, "items": {"type": "integer", "minimum": 0, "maximum": 1}},
+        "play": {
+          "type": "array", "minItems": 3, "maxItems": 3,
+          "items": [
+            {"type": "integer", "minimum": 0, "maximum": 999},
+            {"type": "integer", "minimum": 0, "maximum": 59},
+            {"type": "integer", "minimum": 0, "maximum": 59}
+          ]
+        },
+        "dex": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["seen", "owned"],
+          "properties": {
+            "seen": {"type": "integer", "minimum": 0, "maximum": 386},
+            "owned": {"type": "integer", "minimum": 0, "maximum": 386}
+          }
+        }
+      }
+    },
+    "where": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["map", "mapsec"],
+      "properties": {
+        "map": {"type": "string"},
+        "mapsec": {"type": "integer", "minimum": 0, "maximum": 255}
+      }
+    },
+    "party": {
+      "type": ["array", "null"],
+      "maxItems": 6,
+      "items": {
+        "oneOf": [{"$ref": "#/definitions/egg"}, {"$ref": "#/definitions/mon"}]
+      }
+    },
+    "battle": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["kind", "double", "you", "foe"],
+      "properties": {
+        "kind": {"type": "string", "enum": ["wild", "trainer", "safari", "other"]},
+        "double": {"type": "boolean"},
+        "you": {"type": "array", "maxItems": 2, "items": {"$ref": "#/definitions/battler"}},
+        "foe": {"type": "array", "maxItems": 2, "items": {"$ref": "#/definitions/foe"}}
+      }
+    },
+    "bag": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["items", "balls", "tms", "berries", "key"],
+      "properties": {
+        "items": {"type": "array", "maxItems": 30, "items": {"$ref": "#/definitions/stack"}},
+        "balls": {"type": "array", "maxItems": 16, "items": {"$ref": "#/definitions/stack"}},
+        "tms": {"type": "array", "maxItems": 64, "items": {"$ref": "#/definitions/tm"}},
+        "berries": {"type": "array", "maxItems": 46, "items": {"$ref": "#/definitions/stack"}},
+        "key": {"type": "array", "maxItems": 30, "items": {"$ref": "#/definitions/keyitem"}}
+      }
+    },
+    "truncated": {"type": "boolean", "enum": [true]}
+  },
+  "definitions": {
+    "typeId": {"type": "integer", "minimum": 0, "maximum": 17},
+    "status": {"type": "string", "enum": ["", "SLP", "PSN", "PAR", "BRN", "FRZ"]},
+    "gender": {"type": "string", "enum": ["M", "F", ""]},
+    "egg": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slot", "icon", "egg"],
+      "properties": {
+        "slot": {"type": "integer", "minimum": 0, "maximum": 5},
+        "icon": {"type": "integer", "enum": [412]},
+        "egg": {"type": "boolean", "enum": [true]}
+      }
+    },
+    "move": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["n", "t", "pp", "max"],
+      "properties": {
+        "n": {"type": "string"},
+        "t": {"$ref": "#/definitions/typeId"},
+        "pp": {"type": "integer", "minimum": 0, "maximum": 64},
+        "max": {"type": "integer", "minimum": 1, "maximum": 64},
+        "eff": {"type": "array", "maxItems": 2, "items": {"type": "integer", "minimum": 0, "maximum": 4}}
+      }
+    },
+    "statSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hp", "atk", "def", "spa", "spd", "spe"],
+      "properties": {
+        "hp": {"type": "integer", "minimum": 0, "maximum": 255},
+        "atk": {"type": "integer", "minimum": 0, "maximum": 255},
+        "def": {"type": "integer", "minimum": 0, "maximum": 255},
+        "spa": {"type": "integer", "minimum": 0, "maximum": 255},
+        "spd": {"type": "integer", "minimum": 0, "maximum": 255},
+        "spe": {"type": "integer", "minimum": 0, "maximum": 255}
+      }
+    },
+    "mon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slot", "icon", "egg", "species", "name", "nick", "lv", "hp", "max", "status", "gender", "item",
+                   "types", "ability", "nature", "stats", "moves"],
+      "properties": {
+        "slot": {"type": "integer", "minimum": 0, "maximum": 5},
+        "icon": {"type": "integer", "minimum": 1, "maximum": 437},
+        "egg": {"type": "boolean", "enum": [false]},
+        "species": {"type": "integer", "minimum": 1, "maximum": 411},
+        "name": {"type": "string"},
+        "nick": {"type": "string"},
+        "lv": {"type": "integer", "minimum": 1, "maximum": 100},
+        "hp": {"type": "integer", "minimum": 0, "maximum": 999},
+        "max": {"type": "integer", "minimum": 1, "maximum": 999},
+        "status": {"$ref": "#/definitions/status"},
+        "gender": {"$ref": "#/definitions/gender"},
+        "item": {"type": "string"},
+        "types": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"$ref": "#/definitions/typeId"}},
+        "ability": {"type": "string"},
+        "nature": {"type": "string"},
+        "stats": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["atk", "def", "spa", "spd", "spe"],
+          "properties": {
+            "atk": {"type": "integer", "minimum": 0, "maximum": 999},
+            "def": {"type": "integer", "minimum": 0, "maximum": 999},
+            "spa": {"type": "integer", "minimum": 0, "maximum": 999},
+            "spd": {"type": "integer", "minimum": 0, "maximum": 999},
+            "spe": {"type": "integer", "minimum": 0, "maximum": 999}
+          }
+        },
+        "moves": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"$ref": "#/definitions/move"}},
+        "ivs": {"$ref": "#/definitions/statSet"},
+        "evs": {"$ref": "#/definitions/statSet"}
+      }
+    },
+    "battler": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slot", "icon", "name", "nick", "lv", "hp", "max", "status", "gender", "moves"],
+      "properties": {
+        "slot": {"type": "integer", "minimum": 0, "maximum": 5},
+        "icon": {"type": "integer", "minimum": 1, "maximum": 437},
+        "name": {"type": "string"},
+        "nick": {"type": "string"},
+        "lv": {"type": "integer", "minimum": 1, "maximum": 100},
+        "hp": {"type": "integer", "minimum": 0, "maximum": 999},
+        "max": {"type": "integer", "minimum": 1, "maximum": 999},
+        "status": {"$ref": "#/definitions/status"},
+        "gender": {"$ref": "#/definitions/gender"},
+        "moves": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"$ref": "#/definitions/move"}}
+      }
+    },
+    "foe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["icon", "name", "lv", "bar", "status", "gender"],
+      "properties": {
+        "icon": {"type": "integer", "minimum": 1, "maximum": 437},
+        "name": {"type": "string"},
+        "lv": {"type": "integer", "minimum": 1, "maximum": 100},
+        "bar": {"type": "integer", "minimum": 0, "maximum": 48},
+        "status": {"$ref": "#/definitions/status"},
+        "gender": {"$ref": "#/definitions/gender"},
+        "types": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"$ref": "#/definitions/typeId"}}
+      }
+    },
+    "stack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["n", "q"],
+      "properties": {
+        "n": {"type": "string"},
+        "q": {"type": "integer", "minimum": 1, "maximum": 999}
+      }
+    },
+    "tm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["n", "q", "mv"],
+      "properties": {
+        "n": {"type": "string"},
+        "q": {"type": "integer", "minimum": 1, "maximum": 999},
+        "mv": {"type": "string"}
+      }
+    },
+    "keyitem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["n"],
+      "properties": {
+        "n": {"type": "string"}
+      }
+    }
+  }
+}

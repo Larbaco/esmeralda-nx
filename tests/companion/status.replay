@@ -1,0 +1,25 @@
+# A status move in a wild battle (tests/companion/state.sh): from a fixture
+# whose lead knows THUNDER WAVE, Route 102's grass, the action menu, FIGHT,
+# THUNDER WAVE; the foe is paralyzed (its move animation, then the message)
+# and the snapshot shows PAR once the game has played the animation.
+# Language: platform/replay.h.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+walk-to 29 17
+hold RIGHT until map=MAP_ROUTE102 & field max 600
+label find
+hold RIGHT until in_battle | x>=8 max 300
+goto found if in_battle
+hold LEFT until in_battle | x<=1 max 300
+goto find if !in_battle
+label found
+auto until choosing max 3000
+wait 60
+press A
+wait 30
+press A
+wait-until !choosing max 100
+wait 400
+log the status has been announced
