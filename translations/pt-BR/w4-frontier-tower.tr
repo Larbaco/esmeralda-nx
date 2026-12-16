@@ -1,0 +1,3728 @@
+@ BattleFrontier_BattleTowerBattleRoom_Text_RestoreMonsToFullHealth
+< We will restore your POKéMON to\n
+< full health.
+> Vamos restaurar toda a saúde dos\n
+> seus POKéMON.
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_ReadyForOpponent
+% var STR_VAR_1=16
+< You will be facing opponent no. {STR_VAR_1}.\n
+< Are you ready?
+> Seu próximo adversário é o nº {STR_VAR_1}.\n
+> Tudo pronto?
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_ReadyFor2ndOpponent
+< You will be facing opponent no. 2.\n
+< Are you ready?
+> Seu próximo adversário é o nº 2.\n
+> Tudo pronto?
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_ReadyFor3rdOpponent
+< You will be facing opponent no. 3.\n
+< Are you ready?
+> Seu próximo adversário é o nº 3.\n
+> Tudo pronto?
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_ReadyFor4thOpponent
+< You will be facing opponent no. 4.\n
+< Are you ready?
+> Seu próximo adversário é o nº 4.\n
+> Tudo pronto?
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_ReadyFor5thOpponent
+< You will be facing opponent no. 5.\n
+< Are you ready?
+> Seu próximo adversário é o nº 5.\n
+> Tudo pronto?
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_ReadyFor6thOpponent
+< You will be facing opponent no. 6.\n
+< Are you ready?
+> Seu próximo adversário é o nº 6.\n
+> Tudo pronto?
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_ReadyFor7thOpponent
+< You will be facing opponent no. 7.\n
+< Are you ready?
+> Seu próximo adversário é o nº 7.\n
+> Tudo pronto?
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_RecordYourBattle
+< Record your battle on your\n
+< FRONTIER PASS?
+> Registrar sua batalha no seu\n
+> PASSE DA FRONTEIRA?
+
+@ BattleFrontier_BattleTowerLobby_Text_BattleRecordedOnPass
+< {PLAYER}'s battle was recorded\n
+< on the FRONTIER PASS.
+> A batalha de {PLAYER} foi registrada\n
+> no PASSE DA FRONTEIRA.
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_SaveAndQuitGame
+< Would you like to save and\n
+< quit the game?
+> Quer salvar o jogo e sair?
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_SavingPleaseWait
+< Saving your battle data.\n
+< Please wait.
+> Salvando os dados da batalha.\n
+> Aguarde.
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_CancelYourChallenge
+< Would you like to cancel your BATTLE\n
+< ROOM challenge?
+> Quer cancelar seu desafio da\n
+> SALA DE BATALHA?
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_RecordCouldntBeSaved
+< There was an error of some sort.\n
+< Your record could not be saved.
+> Ocorreu algum tipo de erro.\n
+> Não foi possível salvar seu registro.
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_SalonMaidenOnHerWay
+< Excuse me, but…\p
+< Our leader, the SALON MAIDEN, is on\n
+< her way here in hopes of battling you.\p
+< She should be arriving very shortly.
+> Com licença, mas…\p
+> Nossa líder, a DONZELA DO SALÃO, está\n
+> a caminho na esperança de batalhar\l
+> com você.\p
+> Ela deve chegar em instantes.
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_ReadyForSalonMaiden
+< You will be facing the SALON MAIDEN.\n
+< Are you prepared?
+> Você vai enfrentar a DONZELA DO SALÃO.\n
+> Tudo preparado?
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_GreetingsImAnabel
+< Greetings…\n
+< My name is ANABEL.\p
+< I am the SALON MAIDEN, and I am in\n
+< charge of running the BATTLE TOWER…\p
+< I have heard several rumors\n
+< about you…\p
+< In all honesty, what I have heard does\n
+< not seem attractive in any way…\p
+< The reason I've come to see you…\n
+< Well, there is but one reason…
+> Saudações…\n
+> Meu nome é ANABEL.\p
+> Sou a DONZELA DO SALÃO e administro\n
+> a TORRE DE BATALHA…\p
+> Ouvi vários boatos a seu respeito…\p
+> Para ser sincera, o que ouvi não\n
+> parece nada atraente…\p
+> O motivo de eu ter vindo ver você…\n
+> Bem, é um só…
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_LetMeSeeYourTalent
+< Let me see your talent in\n
+< its entirety…
+> Deixe-me ver todo o seu talento…
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_AnabelTalentShallBeRecognized
+< ANABEL: Fufufu, nicely done…\p
+< Your FRONTIER PASS, please…\n
+< Your talent shall be recognized.
+> ANABEL: Fufufu, muito bem…\p
+> Seu PASSE DA FRONTEIRA, por favor…\n
+> Seu talento será reconhecido.
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_ReceivedAbilitySymbol
+< The Ability Symbol was embossed on\n
+< the FRONTIER PASS!
+> O Símbolo de Habilidade foi gravado\n
+> no PASSE DA FRONTEIRA!
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_UntilNextTime
+< … … … … … …\p
+< You have confidence in your POKéMON\n
+< battling talent, don't you?\p
+< I urge you to keep battling and\n
+< keep on winning.\p
+< I will be waiting for you.\n
+< Until the next time we meet…
+> … … … … … …\p
+> Você confia no talento de batalha dos\n
+> seus POKéMON, não é?\p
+> Peço que continue batalhando e\n
+> continue vencendo.\p
+> Estarei esperando por você.\n
+> Até o nosso próximo encontro…
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_AnabelYouCameBack
+< ANABEL: You really did come back to\n
+< see me…\p
+< … … … … … …\p
+< You've won straight matches to see me…\n
+< I won't have to hold back against you…\p
+< It's been too long now…\p
+< Too long since I've been able to battle\n
+< without thinking about anything…
+> ANABEL: Você realmente voltou para\n
+> me ver…\p
+> … … … … … …\p
+> Você venceu várias partidas só para\n
+> me ver…\l
+> Não preciso me conter contra você…\p
+> Faz tempo demais…\p
+> Tempo demais desde que pude batalhar\n
+> sem pensar em nada…
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_LetsBeginShallWe
+< Let's begin, shall we?
+> Vamos começar, então?
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_AnabelCongratsYourPassPlease
+< ANABEL: Fufu, congratulations…\n
+< Your FRONTIER PASS, please…
+> ANABEL: Fufu, parabéns…\n
+> Seu PASSE DA FRONTEIRA, por favor…
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_AbilitySymbolTookGoldenShine
+< The Ability Symbol took on\n
+< a golden shine!
+> O Símbolo de Habilidade ganhou um\n
+> brilho dourado!
+
+@ BattleFrontier_BattleTowerBattleRoom_Text_WishICouldBattleYouAgain
+< That was fun…\p
+< I have never had a POKéMON battle\n
+< so enjoyable before…\p
+< I wish I could battle with you again…
+> Foi divertido…\p
+> Nunca tive uma batalha POKéMON tão\n
+> agradável…\p
+> Queria batalhar com você outra vez…
+
+@ BattleFrontier_BattleTowerLobby_Text_DirectYouToBattleRoom
+< I'll direct you to your BATTLE ROOM now.
+> Vou levar você até a sua SALA DE\n
+> BATALHA agora.
+
+@ BattleFrontier_BattleTowerLobby_Text_DidntSaveBeforeQuitting
+< Excuse me!\p
+< You didn't save before you quit your\n
+< challenge last time.\p
+< Because of that, your challenge so far\n
+< has been disqualified. Sorry!
+> Com licença!\p
+> Da última vez, você saiu do desafio\n
+> sem salvar o jogo.\p
+> Por isso, seu desafio foi anulado.\n
+> Sinto muito!
+
+@ BattleFrontier_BattleTowerLobby_Text_CongratsBeatenSeven
+< Congratulations!\n
+< You've beaten all seven TRAINERS!\p
+> Parabéns!\n
+> Você venceu os sete TREINADORES!\p
+
+@ BattleFrontier_BattleTowerLobby_Text_EarnedFabulousPrize
+< For beating seven TRAINERS in a row,\n
+< you have earned this fabulous prize!\p
+> Por vencer sete TREINADORES seguidos,\n
+> você ganhou este prêmio fabuloso!\p
+
+@ BattleFrontier_BattleTowerLobby_Text_ReceivedPrize
+% var STR_VAR_1=80
+< {PLAYER} received the prize\n
+< {STR_VAR_1}.
+> {PLAYER} recebeu o prêmio:\n
+> {STR_VAR_1}.
+
+@ BattleFrontier_BattleTowerLobby_Text_BagFullMakeRoom
+< Oh, your BAG appears to be full.\p
+< Please make room in your BAG, then come\n
+< see me.
+> Oh, parece que sua MOCHILA está cheia.\p
+> Abra espaço na MOCHILA e venha falar\n
+> comigo.
+
+@ BattleFrontier_BattleTowerLobby_Text_ThankYouForPlaying
+< Thank you for playing!\p
+> Agradecemos por jogar!\p
+
+@ BattleFrontier_BattleTowerLobby_Text_RecordWillBeSaved
+< Your record will be saved.\n
+< Please wait.
+> Seu registro será salvo.\n
+> Aguarde.
+
+@ BattleFrontier_BattleTowerLobby_Text_WeveBeenWaitingForYou
+< We've been waiting for you!\p
+> Estávamos esperando por você!\p
+
+@ BattleFrontier_BattleTowerLobby_Text_ProgressWillBeSaved
+< Before entering a BATTLE ROOM, your\n
+< progress will be saved. Please wait.
+> Antes de entrar na SALA DE BATALHA,\n
+> o jogo será salvo. Aguarde.
+
+@ BattleFrontier_BattleTowerLobby_Text_AboutToFace50thTrainer
+< You're finally about to face the\n
+< 50th TRAINER.\p
+< From here on, every time you beat seven\n
+< TRAINERS in a row, your POKéMON will\l
+< receive a commemorative RIBBON.\p
+< Good luck!
+> Você está prestes a enfrentar o\n
+> 50º TREINADOR.\p
+> Daqui em diante, a cada sete\n
+> TREINADORES vencidos em sequência,\l
+> seus POKéMON receberão uma FITA\l
+> comemorativa.\p
+> Boa sorte!
+
+@ BattleFrontier_BattleTowerLobby_Text_HereAreSomeRibbons
+< Here are some RIBBONS for beating\n
+< seven tough TRAINERS in a row.\p
+< {PLAYER} received some RIBBONS!
+> Aqui estão algumas FITAS por vencer\n
+> sete TREINADORES difíceis seguidos.\p
+> {PLAYER} recebeu algumas FITAS!
+
+@ BattleFrontier_BattleTowerLobby_Text_PutRibbonOnMons
+< {PLAYER} put the RIBBONS on\n
+< the challenger POKéMON.
+> {PLAYER} colocou as FITAS nos POKéMON\n
+> que participaram do desafio.
+
+@ BattleFrontier_BattleTowerLobby_Text_DescribeFeelingsAboutBattleTower
+< Excuse me, do you have a moment?\p
+< Can you describe your feelings when\n
+< you're about to begin a BATTLE TOWER\l
+< match, or when you've either won or\l
+< lost a match?
+> Com licença, tem um instante?\p
+> Pode descrever o que sente ao começar\n
+> uma partida na TORRE DE BATALHA, ou\l
+> ao ganhar ou perder uma partida?
+
+@ BattleFrontier_BattleTowerLobby_Text_FeelWhatWhenYouBegin
+< Okay, what are your feelings when\n
+< you're about to begin a match?
+> Certo, o que você sente ao começar\n
+> uma partida?
+
+@ BattleFrontier_BattleTowerLobby_Text_FeelWhatWhenYouveWon
+< What do you feel when you've won\n
+< a match?
+> O que você sente ao ganhar uma\n
+> partida?
+
+@ BattleFrontier_BattleTowerLobby_Text_FeelWhatWhenYouveLost
+< Can I hear about your feelings when\n
+< you have lost a match?
+> Posso saber o que você sente ao\n
+> perder uma partida?
+
+@ BattleFrontier_BattleTowerLobby_Text_DontThinkMuchAboutIt
+< Oh, so you don't think much about it?\n
+< You're one cool customer.
+> Ah, então você nem pensa nisso?\n
+> Que sangue-frio!
+
+@ BattleFrontier_BattleTowerLobby_Text_ChangedYourMind
+< Hunh? You changed your mind?\n
+< I guess you're fickle.
+> Hã? Mudou de ideia?\n
+> Você é bem inconstante.
+
+@ BattleFrontier_BattleTowerLobby_Text_ThatsHowYouFeel
+< Okay, so that's how you feel?\n
+< That's quite original.\p
+< Thanks!
+> Certo, então é isso que você sente?\n
+> É bem original.\p
+> Valeu!
+
+@ BattleFrontier_BattleTowerLobby_Text_WinsInRowRecorded
+< The number of matches you win in a row\n
+< is recorded.\p
+< I'd better not get beaten in\n
+< an embarrassing way!
+> O número de partidas vencidas em\n
+> sequência fica registrado.\p
+> Melhor eu não perder de forma\n
+> vergonhosa!
+
+@ BattleFrontier_BattleTowerLobby_Text_CanLeaveUntilLossOrSevenWins
+< Once you've entered the BATTLE TOWER,\n
+< you can't leave until you either lose\l
+< or you beat seven TRAINERS in a row.\p
+< You'd best be certain that you're up\n
+< to the challenge.
+> Depois de entrar na TORRE DE BATALHA,\n
+> você só sai se perder ou vencer sete\l
+> TREINADORES seguidos.\p
+> Tenha certeza de que está à altura do\n
+> desafio.
+
+@ BattleFrontier_BattleTowerLobby_Text_DoubleBattleRoomConstruction
+< Welcome to the BATTLE TOWER\n
+< DOUBLE BATTLE CORNER!\p
+< Unfortunately, the BATTLE ROOMS\n
+< are still under construction.\p
+< Please come back when the work\n
+< is completed.
+> Boas-vindas ao ESPAÇO DE BATALHA\n
+> DUPLA da TORRE DE BATALHA!\p
+> Infelizmente, as SALAS DE BATALHA\n
+> ainda estão em obras.\p
+> Volte quando a obra estiver pronta.
+
+@ BattleFrontier_BattleTowerLobby_Text_MultiBattleRoomConstruction
+< Welcome to the BATTLE TOWER\n
+< MULTI BATTLE CORNER!\p
+< Unfortunately, the BATTLE ROOMS\n
+< are still under construction.\p
+< Please come back when the work\n
+< is completed.
+> Boas-vindas ao ESPAÇO DE BATALHA\n
+> MÚLTIPLA da TORRE DE BATALHA!\p
+> Infelizmente, as SALAS DE BATALHA\n
+> ainda estão em obras.\p
+> Volte quando a obra estiver pronta.
+
+@ BattleFrontier_BattleTowerLobby_Text_LookForwardToAnotherChallenge
+< We look forward to seeing you on\n
+< another challenge!
+> Esperamos ver você em outro\n
+> desafio!
+
+@ BattleFrontier_BattleTowerLobby_Text_WhichLevelMode
+< The BATTLE ROOM offers two levels\n
+< of challenge, Level 50 and Open Level.\l
+< Which is your choice?
+> A SALA DE BATALHA tem dois níveis de\n
+> desafio: Nível 50 e Nível Livre.\l
+> Qual você escolhe?
+
+@ BattleFrontier_BattleTowerLobby_Text_PleaseSelectMons
+< Please select the POKéMON you wish\n
+< to enter.
+> Escolha os POKéMON que deseja\n
+> inscrever.
+
+@ BattleFrontier_BattleTowerLobby_Text_OkayToSaveBeforeEntering
+< Before entering a BATTLE ROOM, your\n
+< progress must be saved. Is that okay?
+> Antes de entrar na SALA DE BATALHA,\n
+> é preciso salvar o jogo. Tudo bem?
+
+@ BattleFrontier_BattleTowerLobby_Text_ShowYouToBattleRoom
+< I will now show you to the\n
+< {STR_VAR_1} BATTLE ROOM.
+> Vou levar você até a SALA DE\n
+> BATALHA {STR_VAR_1}.
+
+@ BattleFrontier_BattleTowerLobby_Text_RecordLastMatch
+< Shall I record your last BATTLE TOWER\n
+< match on your FRONTIER PASS?
+> Registrar sua última partida da TORRE\n
+> DE BATALHA no PASSE DA FRONTEIRA?
+
+@ BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50
+% var STR_VAR_2=16
+< Excuse me!\p
+< You don't have {STR_VAR_2} eligible POKéMON.\p
+< You must have {STR_VAR_2} different POKéMON\n
+< of Level 50 or less to enter.\p
+< They also must be holding different\n
+< kinds of items.\p
+< EGGS{STR_VAR_1} ineligible.\p
+< Please come see me when you are ready.
+> Com licença!\p
+> Você não tem {STR_VAR_2} POKéMON\n
+> elegíveis.\p
+> Para participar, é preciso ter\n
+> {STR_VAR_2} POKéMON diferentes de Nível 50 ou\l
+> menos.\p
+> Eles também devem segurar itens\n
+> de tipos diferentes.\p
+> OVOS{STR_VAR_1} proibidos.\p
+> Venha falar comigo quando tudo\n
+> estiver pronto.
+
+@ BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpen
+% var STR_VAR_2=16
+< Excuse me!\p
+< You don't have {STR_VAR_2} eligible POKéMON.\p
+< You must have {STR_VAR_2} different POKéMON\n
+< to enter.\p
+< They also must be holding different\n
+< kinds of items.\p
+< EGGS{STR_VAR_1} ineligible.\p
+< Please come see me when you are ready.
+> Com licença!\p
+> Você não tem {STR_VAR_2} POKéMON\n
+> elegíveis.\p
+> Para participar, é preciso ter\n
+> {STR_VAR_2} POKéMON diferentes.\p
+> Eles também devem segurar itens\n
+> de tipos diferentes.\p
+> OVOS{STR_VAR_1} proibidos.\p
+> Venha falar comigo quando tudo\n
+> estiver pronto.
+
+@ BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Singles
+< Excuse me!\p
+< You don't have three eligible POKéMON.\p
+< You must have three different POKéMON\n
+< of Level 50 or less to enter.\p
+< They also must be holding different\n
+< kinds of items.\p
+< EGGS{STR_VAR_1} ineligible.\p
+< Please come see me when you are ready.
+> Com licença!\p
+> Você não tem três POKéMON elegíveis.\p
+> Para participar, é preciso ter três\n
+> POKéMON diferentes de Nível 50 ou\l
+> menos.\p
+> Eles também devem segurar itens\n
+> de tipos diferentes.\p
+> OVOS{STR_VAR_1} proibidos.\p
+> Venha falar comigo quando tudo\n
+> estiver pronto.
+
+@ BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenSingles
+< Excuse me!\p
+< You don't have three eligible POKéMON.\p
+< You must have three different POKéMON\n
+< to enter.\p
+< They also must be holding different\n
+< kinds of items.\p
+< EGGS{STR_VAR_1} ineligible.\p
+< Please come see me when you are ready.
+> Com licença!\p
+> Você não tem três POKéMON elegíveis.\p
+> Para participar, é preciso ter três\n
+> POKéMON diferentes.\p
+> Eles também devem segurar itens\n
+> de tipos diferentes.\p
+> OVOS{STR_VAR_1} proibidos.\p
+> Venha falar comigo quando tudo\n
+> estiver pronto.
+
+@ BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Doubles
+< Excuse me!\p
+< You don't have four eligible POKéMON.\p
+< You must have four different POKéMON\n
+< of Level 50 or less to enter.\p
+< They also must be holding different\n
+< kinds of items.\p
+< EGGS{STR_VAR_1} ineligible.\p
+< Please come see me when you are ready.
+> Com licença!\p
+> Você não tem quatro POKéMON elegíveis.\p
+> Para participar, é preciso ter quatro\n
+> POKéMON diferentes de Nível 50 ou\l
+> menos.\p
+> Eles também devem segurar itens\n
+> de tipos diferentes.\p
+> OVOS{STR_VAR_1} proibidos.\p
+> Venha falar comigo quando tudo\n
+> estiver pronto.
+
+@ BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenDoubles
+< Excuse me!\p
+< You don't have four eligible POKéMON.\p
+< You must have four different POKéMON\n
+< to enter.\p
+< They also must be holding different\n
+< kinds of items.\p
+< EGGS{STR_VAR_1} ineligible.\p
+< Please come see me when you are ready.
+> Com licença!\p
+> Você não tem quatro POKéMON elegíveis.\p
+> Para participar, é preciso ter quatro\n
+> POKéMON diferentes.\p
+> Eles também devem segurar itens\n
+> de tipos diferentes.\p
+> OVOS{STR_VAR_1} proibidos.\p
+> Venha falar comigo quando tudo\n
+> estiver pronto.
+
+@ BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLv50Multis
+< Excuse me!\p
+< You don't have two eligible POKéMON.\p
+< You must have two different POKéMON\n
+< of Level 50 or less to enter.\p
+< They also must be holding different\n
+< kinds of items.\p
+< EGGS{STR_VAR_1} ineligible.\p
+< Please come see me when you are ready.
+> Com licença!\p
+> Você não tem dois POKéMON elegíveis.\p
+> Para participar, é preciso ter dois\n
+> POKéMON diferentes de Nível 50 ou\l
+> menos.\p
+> Eles também devem segurar itens\n
+> de tipos diferentes.\p
+> OVOS{STR_VAR_1} proibidos.\p
+> Venha falar comigo quando tudo\n
+> estiver pronto.
+
+@ BattleFrontier_BattleTowerLobby_Text_NotEnoughValidMonsLvOpenMultis
+< Excuse me!\p
+< You don't have two eligible POKéMON.\p
+< You must have two different POKéMON\n
+< to enter.\p
+< They also must be holding different\n
+< kinds of items.\p
+< EGGS{STR_VAR_1} ineligible.\p
+< Please come see me when you are ready.
+> Com licença!\p
+> Você não tem dois POKéMON elegíveis.\p
+> Para participar, é preciso ter dois\n
+> POKéMON diferentes.\p
+> Eles também devem segurar itens\n
+> de tipos diferentes.\p
+> OVOS{STR_VAR_1} proibidos.\p
+> Venha falar comigo quando tudo\n
+> estiver pronto.
+
+@ BattleFrontier_BattleTowerLobby_Text_WelcomSingleBattle
+< Where the talents of TRAINERS\n
+< are put to the test!\p
+< Welcome to the BATTLE TOWER!\p
+< I am your guide to the SINGLE\n
+< BATTLE ROOMS.
+> Onde o talento dos TREINADORES é posto\n
+> à prova!\p
+> Boas-vindas à TORRE DE BATALHA!\p
+> Sou o guia das SALAS DE BATALHA\n
+> SIMPLES.
+
+@ BattleFrontier_BattleTowerLobby_Text_TakeSinglesChallenge
+< Would you like to take the SINGLE\n
+< BATTLE ROOM challenge?
+> Quer encarar o desafio da SALA DE\n
+> BATALHA SIMPLES?
+
+@ BattleFrontier_BattleTowerLobby_Text_ExplainSinglesChallenge
+< The BATTLE TOWER's SINGLE BATTLE\n
+< ROOMS are facilities for conducting\l
+< SINGLE BATTLES with three POKéMON.\p
+< There are many SINGLE BATTLE ROOMS\n
+< in the BATTLE TOWER for team battles.\p
+< In each of the SINGLE BATTLE ROOMS,\n
+< seven TRAINERS await your challenge.\p
+< If you manage to defeat all seven,\n
+< you will earn Battle Points.\p
+< If you want to interrupt your\n
+< challenge, please save the game.\p
+< If you don't save before interrupting,\n
+< you will be disqualified.
+> As SALAS DE BATALHA SIMPLES da TORRE\n
+> DE BATALHA são locais para BATALHAS\l
+> SIMPLES com três POKéMON.\p
+> A TORRE tem muitas SALAS DE BATALHA\n
+> SIMPLES, onde se batalha em equipe.\p
+> Em cada SALA DE BATALHA SIMPLES,\n
+> sete TREINADORES aguardam você.\p
+> Se derrotar os sete, você ganhará\n
+> Pontos de Batalha.\p
+> Se quiser interromper o desafio,\n
+> salve o jogo.\p
+> Se não salvar antes de interromper,\n
+> seu desafio será anulado.
+
+@ BattleFrontier_BattleTowerLobby_Text_SelectThreeMons
+< Now please select the three POKéMON\n
+< that are to be entered.
+> Agora escolha os três POKéMON que\n
+> vão participar.
+
+@ BattleFrontier_BattleTowerLobby_Text_WelcomeDoubleBattle
+< Where the talents of TRAINERS\n
+< are put to the test!\p
+< Welcome to the BATTLE TOWER!\p
+< I am your guide to the DOUBLE\n
+< BATTLE ROOMS.
+> Onde o talento dos TREINADORES é posto\n
+> à prova!\p
+> Boas-vindas à TORRE DE BATALHA!\p
+> Sou o guia das SALAS DE BATALHA\n
+> DUPLA.
+
+@ BattleFrontier_BattleTowerLobby_Text_TakeDoublesChallenge
+< Would you like to take the DOUBLE\n
+< BATTLE ROOM challenge?
+> Quer encarar o desafio da SALA DE\n
+> BATALHA DUPLA?
+
+@ BattleFrontier_BattleTowerLobby_Text_ExplainDoublesChallenge
+< The BATTLE TOWER's DOUBLE BATTLE\n
+< ROOMS are facilities for conducting\l
+< DOUBLE BATTLES with four POKéMON.\p
+< There are many DOUBLE BATTLE ROOMS\n
+< in the BATTLE TOWER for team battles.\p
+< In each of the DOUBLE BATTLE ROOMS,\n
+< seven TRAINERS await your challenge.\p
+< If you manage to defeat all seven,\n
+< you will earn Battle Points.\p
+< If you want to interrupt your\n
+< challenge, please save the game.\p
+< If you don't save before interrupting,\n
+< you will be disqualified.
+> As SALAS DE BATALHA DUPLA da TORRE\n
+> DE BATALHA são locais para BATALHAS\l
+> DUPLAS com quatro POKéMON.\p
+> A TORRE tem muitas SALAS DE BATALHA\n
+> DUPLA, onde se batalha em equipe.\p
+> Em cada SALA DE BATALHA DUPLA,\n
+> sete TREINADORES aguardam você.\p
+> Se derrotar os sete, você ganhará\n
+> Pontos de Batalha.\p
+> Se quiser interromper o desafio,\n
+> salve o jogo.\p
+> Se não salvar antes de interromper,\n
+> seu desafio será anulado.
+
+@ BattleFrontier_BattleTowerLobby_Text_PleaseSelectFourMons
+< Now please select the four POKéMON\n
+< that are to be entered.
+> Agora escolha os quatro POKéMON que\n
+> vão participar.
+
+@ BattleFrontier_BattleTowerLobby_Text_WelcomeMultiBattle
+< Where the talents of TRAINERS\n
+< are put to the test!\p
+< Welcome to the BATTLE TOWER!\p
+< I am your guide to the MULTI\n
+< BATTLE ROOMS.
+> Onde o talento dos TREINADORES é posto\n
+> à prova!\p
+> Boas-vindas à TORRE DE BATALHA!\p
+> Sou o guia das SALAS DE BATALHA\n
+> MÚLTIPLA.
+
+@ BattleFrontier_BattleTowerLobby_Text_TakeMultisChallenge
+< Would you like to take the MULTI\n
+< BATTLE ROOM challenge?
+> Quer encarar o desafio da SALA DE\n
+> BATALHA MÚLTIPLA?
+
+@ BattleFrontier_BattleTowerLobby_Text_ExplainMultisChallenge
+< The BATTLE TOWER's MULTI BATTLE\n
+< ROOMS are facilities for conducting\l
+< MULTI BATTLES.\p
+< For MULTI BATTLES, you must partner\n
+< with a TRAINER in the TOWER and enter\l
+< with two POKéMON each.\p
+< Inside the TOWER is a room named\n
+< the BATTLE SALON where you may meet\l
+< other TRAINERS.\p
+< There, you must find a TRAINER to act\n
+< as your partner in MULTI BATTLES.\p
+< Once you have partnered up, you will\n
+< be shown to a MULTI BATTLE ROOM.\p
+< In the MULTI BATTLE ROOM, seven\n
+< tag teams await your challenge.\p
+< If you manage to defeat all seven\n
+< teams, you will earn Battle Points.\p
+< If you want to interrupt your\n
+< challenge, please save the game.\p
+< If you don't save before interrupting,\n
+< you will be disqualified.
+> As SALAS DE BATALHA MÚLTIPLA da TORRE\n
+> DE BATALHA são locais para BATALHAS\l
+> MÚLTIPLAS.\p
+> Nas BATALHAS MÚLTIPLAS, você forma\n
+> dupla com um TREINADOR da TORRE e cada\l
+> um entra com dois POKéMON.\p
+> Dentro da TORRE há uma sala chamada\n
+> SALÃO DE BATALHA, onde você pode\l
+> conhecer outros TREINADORES.\p
+> Lá, você deve escolher um TREINADOR\n
+> para ser sua dupla nas BATALHAS\l
+> MÚLTIPLAS.\p
+> Quando a dupla estiver formada, vou\n
+> levar vocês a uma SALA DE BATALHA\l
+> MÚLTIPLA.\p
+> Na SALA DE BATALHA MÚLTIPLA, sete\n
+> duplas aguardam seu desafio.\p
+> Se derrotar as sete duplas, você\n
+> ganhará Pontos de Batalha.\p
+> Se quiser interromper o desafio,\n
+> salve o jogo.\p
+> Se não salvar antes de interromper,\n
+> seu desafio será anulado.
+
+@ BattleFrontier_BattleTowerLobby_Text_PleaseSelectTwoMons
+< Now please select the two POKéMON\n
+< that are to be entered.
+> Agora escolha os dois POKéMON que\n
+> vão participar.
+
+@ BattleFrontier_BattleTowerLobby_Text_WelcomeLinkMultiBattle
+< Where the talents of TRAINERS\n
+< are put to the test!\p
+< Welcome to the BATTLE TOWER!\p
+< I am your guide to the LINK MULTI\n
+< BATTLE ROOMS.
+> Onde o talento dos TREINADORES é posto\n
+> à prova!\p
+> Boas-vindas à TORRE DE BATALHA!\p
+> Sou o guia das SALAS DE BATALHA\n
+> MÚLTIPLA LINK.
+
+@ BattleFrontier_BattleTowerLobby_Text_TakeLinkMultisChallenge
+< Would you like to take the LINK MULTI\n
+< BATTLE ROOM challenge?
+> Quer encarar o desafio da SALA DE\n
+> BATALHA MÚLTIPLA LINK?
+
+@ BattleFrontier_BattleTowerLobby_Text_ExplainLinkMultisChallenge
+< The BATTLE TOWER's MULTI BATTLE\n
+< ROOMS are facilities for conducting\l
+< MULTI BATTLES with a friend.\p
+< You must link with your friend using\n
+< Wireless Adapters or a Game Boy\l
+< Advance Game Link cable.\p
+< You must partner with your friend and\n
+< enter two different kinds of POKéMON.\p
+< There are many MULTI BATTLE ROOMS\n
+< in the BATTLE TOWER for team battles.\p
+< In a MULTI BATTLE ROOM, seven\n
+< tag teams await you and your friend\l
+< to make a tag-team challenge.\p
+< If you manage to defeat all seven\n
+< teams, you will earn Battle Points.\p
+< Please beware that unlike other ROOMS,\n
+< you may not interrupt your challenge.\p
+< Once you start, you must battle seven\n
+< MULTI BATTLES in a row nonstop.
+> As SALAS DE BATALHA MÚLTIPLA da TORRE\n
+> DE BATALHA são locais para BATALHAS\l
+> MÚLTIPLAS com um amigo.\p
+> É preciso conectar-se ao amigo com\n
+> Adaptadores Sem Fio ou com um cabo\l
+> Game Link do GBA.\p
+> Você deve formar dupla com o amigo e\n
+> inscrever dois POKéMON diferentes.\p
+> A TORRE tem muitas SALAS DE BATALHA\n
+> MÚLTIPLA, onde se batalha em equipe.\p
+> Em uma SALA DE BATALHA MÚLTIPLA, sete\n
+> duplas esperam por você e seu amigo\l
+> para um desafio em dupla.\p
+> Se derrotarem as sete duplas, vocês\n
+> ganharão Pontos de Batalha.\p
+> Atenção: ao contrário das outras SALAS,\n
+> não é possível interromper o desafio.\p
+> Depois de começar, vocês terão de\n
+> enfrentar sete BATALHAS MÚLTIPLAS\l
+> seguidas, sem parar.
+
+@ BattleFrontier_BattleTowerLobby_Text_PleaseSelectTwoMons2
+< Now please select the two POKéMON\n
+< that are to be entered.
+> Agora escolha os dois POKéMON que\n
+> vão participar.
+
+@ BattleFrontier_BattleTowerLobby_Text_ChoseSameMonAsFriend
+< You have chosen the same kind of\n
+< POKéMON as your friend.\p
+< Please choose two POKéMON different\n
+< from your friend's, match the level\l
+< you wish to enter, and register again.
+> Você escolheu o mesmo tipo de POKéMON\n
+> que seu amigo.\p
+> Escolha dois POKéMON diferentes dos do\n
+> seu amigo, combine o nível em que\l
+> querem entrar e registre de novo.
+
+@ BattleFrontier_BattleTowerLobby_Text_LinkMultiOnlyForTwoPlayers
+< The LINK MULTI BATTLE ROOM challenge\n
+< is only for two linked players.
+> O desafio da SALA DE BATALHA\n
+> MÚLTIPLA LINK é só para dois\l
+> jogadores conectados.
+
+@ BattleFrontier_BattleTowerLobby_Text_FriendAlsoSelectedMon
+< Your friend has also selected\n
+< the POKéMON {STR_VAR_1}.
+> Seu amigo também escolheu o POKéMON\n
+> {STR_VAR_1}.
+
+@ BattleFrontier_BattleTowerLobby_Text_FriendAlsoSelectedMons
+< Your friend has also selected the\n
+< POKéMON {STR_VAR_1} and {STR_VAR_2}.
+> Seu amigo também escolheu os POKéMON\n
+> {STR_VAR_1} e {STR_VAR_2}.
+
+@ BattleFrontier_BattleTowerLobby_Text_FriendChoseDifferentLvlMode
+< Your friend has chosen a different\n
+< battle level.
+> Seu amigo escolheu um nível de\n
+> batalha diferente.
+
+@ BattleFrontier_BattleTowerLobby_Text_FriendChoseDifferentLvlModeSameMon
+< Your friend has chosen a different\n
+< battle level.\p
+< Your friend has also selected\n
+< the POKéMON {STR_VAR_1}.
+> Seu amigo escolheu um nível de\n
+> batalha diferente.\p
+> Seu amigo também escolheu o POKéMON\n
+> {STR_VAR_1}.
+
+@ BattleFrontier_BattleTowerLobby_Text_FriendChoseDifferentLvlModeSameMons
+< Your friend has chosen a different\n
+< battle level.\p
+< Your friend has also selected the\n
+< POKéMON {STR_VAR_1} and {STR_VAR_2}.
+> Seu amigo escolheu um nível de\n
+> batalha diferente.\p
+> Seu amigo também escolheu os POKéMON\n
+> {STR_VAR_1} e {STR_VAR_2}.
+
+@ BattleFrontier_BattleTowerLobby_Text_ChooseDifferentMonsMatchLvlMode
+< Please choose two POKéMON different\n
+< from your friend's, match the level\l
+< you wish to enter, and register again.
+> Escolha dois POKéMON diferentes dos do\n
+> seu amigo, combine o nível em que\l
+> querem entrar e registre de novo.
+
+@ BattleFrontier_BattleTowerLobby_Text_SaveGameBeforeShowingIn
+< I will save the game before\n
+< showing you in. Please wait.
+> Vou salvar o jogo antes de levar você\n
+> lá dentro. Aguarde.
+
+@ BattleFrontier_BattleTowerLobby_Text_CongratsDefeatedMaiden
+< Congratulations!\n
+< You have defeated the SALON MAIDEN\l
+< and swept seven TRAINERS!
+> Parabéns!\n
+> Você derrotou a DONZELA DO SALÃO e\l
+> venceu sete TREINADORES!
+
+@ BattleFrontier_BattleTowerLobby_Text_AwardYouTheseBattlePoints
+< In recognition of your infinite talent,\n
+< we award you these Battle Point(s).
+> Em reconhecimento ao seu talento\n
+> infinito, concedemos a você estes\l
+> Pontos de Batalha.
+
+@ BattleFrontier_Text_ObtainedXBattlePoints
+< {PLAYER} obtained {STR_VAR_1} Battle Point(s).
+> {PLAYER} obteve {STR_VAR_1} Ponto(s) de\n
+> Batalha.
+
+@ BattleFrontier_BattleTowerLobby_Text_RulesAreListed
+< The BATTLE TOWER rules are listed.
+> As regras da TORRE DE BATALHA estão\n
+> listadas.
+
+@ BattleFrontier_BattleTowerLobby_Text_ReadWhichHeading
+< Which heading do you want to read?
+> Qual título você quer ler?
+
+@ BattleFrontier_BattleTowerLobby_Text_ExplainTowerRules
+< The BATTLE TOWER is a facility where\n
+< four types of battles are waged--\l
+< SINGLE BATTLE, DOUBLE BATTLE, MULTI\l
+< BATTLE, and LINK MULTI BATTLE.\p
+< For each of these types, there are\n
+< separate BATTLE ROOMS.\p
+< Please speak with a guide offering\n
+< the type of battle you wish to enter.
+> A TORRE DE BATALHA é um local onde\n
+> acontecem quatro tipos de batalha:\l
+> BATALHA SIMPLES, BATALHA DUPLA,\l
+> BATALHA MÚLTIPLA e BATALHA MÚLTIPLA\l
+> LINK.\p
+> Cada tipo tem SALAS DE BATALHA\n
+> separadas.\p
+> Fale com o guia do tipo de batalha\n
+> que deseja disputar.
+
+@ BattleFrontier_BattleTowerLobby_Text_ExplainMonRules
+< Depending on the BATTLE ROOM you are\n
+< entering, you will be required to take\l
+< a certain number of POKéMON.\p
+< The SINGLE BATTLE mode requires\n
+< three POKéMON.\p
+< The DOUBLE BATTLE mode requires four,\n
+< and the MULTI modes both require two.
+> Dependendo da SALA DE BATALHA em que\n
+> entrar, será exigido um número certo\l
+> de POKéMON.\p
+> O modo BATALHA SIMPLES exige três\n
+> POKéMON.\p
+> O modo BATALHA DUPLA exige quatro, e\n
+> os modos MÚLTIPLOS exigem dois.
+
+@ BattleFrontier_BattleTowerLobby_Text_ExplainSalonRules
+< The BATTLE SALON is where you must\n
+< find a partner to form a tag team for\l
+< the MULTI BATTLE ROOM challenge.\p
+< Choose the best partner for you by\n
+< examining other TRAINERS'\l
+< POKéMON and their moves.\p
+< You may choose a new tag partner\n
+< after winning seven straight matches.
+> O SALÃO DE BATALHA é onde você deve\n
+> encontrar uma dupla para o desafio da\l
+> SALA DE BATALHA MÚLTIPLA.\p
+> Escolha a melhor dupla analisando os\n
+> POKéMON e os golpes de outros\l
+> TREINADORES.\p
+> Você pode escolher uma nova dupla\n
+> depois de vencer sete partidas\l
+> seguidas.
+
+@ BattleFrontier_BattleTowerLobby_Text_ExplainMultiLinkRules
+< The LINK MULTI BATTLE Mode is for two\n
+< friends to mount a challenge together.\p
+< You and your friend must be linked with\n
+< Wireless Adapters or a GBA Game Link\l
+< cable.\p
+< You must choose two POKéMON at\n
+< the registration counter.\p
+< These POKéMON must be different\n
+< from those of your friend.\p
+< You may not interrupt this challenge\n
+< in the middle, unlike other modes.
+> O modo BATALHA MÚLTIPLA LINK é para\n
+> dois amigos enfrentarem um desafio\l
+> juntos.\p
+> Você e seu amigo devem se conectar\n
+> com Adaptadores Sem Fio ou um cabo\l
+> Game Link do GBA.\p
+> Você deve escolher dois POKéMON no\n
+> balcão de inscrição.\p
+> Esses POKéMON devem ser diferentes\n
+> dos do seu amigo.\p
+> Ao contrário dos outros modos, não é\n
+> possível interromper este desafio.
+
+@ BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor2ndOpponentSet
+< The 2nd set of opponents is next.\n
+< Are you ready?
+> A próxima é a 2ª dupla de adversários.\n
+> Tudo pronto?
+
+@ BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor3rdOpponentSet
+< The 3rd set of opponents is next.\n
+< Are you ready?
+> A próxima é a 3ª dupla de adversários.\n
+> Tudo pronto?
+
+@ BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor4thOpponentSet
+< The 4th set of opponents is next.\n
+< Are you ready?
+> A próxima é a 4ª dupla de adversários.\n
+> Tudo pronto?
+
+@ BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor5thOpponentSet
+< The 5th set of opponents is next.\n
+< Are you ready?
+> A próxima é a 5ª dupla de adversários.\n
+> Tudo pronto?
+
+@ BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor6thOpponentSet
+< The 6th set of opponents is next.\n
+< Are you ready?
+> A próxima é a 6ª dupla de adversários.\n
+> Tudo pronto?
+
+@ BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyFor7thOpponentSet
+< The 7th set of opponents is next.\n
+< Are you ready?
+> A próxima é a 7ª dupla de adversários.\n
+> Tudo pronto?
+
+@ BattleFrontier_BattleTowerMultiBattleRoom_Text_2ndOpponentSetNext
+< The 2nd set of opponents is next.\n
+< Do your best!
+> A próxima é a 2ª dupla de adversários.\n
+> Dê o seu melhor!
+
+@ BattleFrontier_BattleTowerMultiBattleRoom_Text_3rdOpponentSetNext
+< The 3rd set of opponents is next.\n
+< Do your best!
+> A próxima é a 3ª dupla de adversários.\n
+> Dê o seu melhor!
+
+@ BattleFrontier_BattleTowerMultiBattleRoom_Text_4thOpponentSetNext
+< The 4th set of opponents is next.\n
+< Do your best!
+> A próxima é a 4ª dupla de adversários.\n
+> Dê o seu melhor!
+
+@ BattleFrontier_BattleTowerMultiBattleRoom_Text_5thOpponentSetNext
+< The 5th set of opponents is next.\n
+< Do your best!
+> A próxima é a 5ª dupla de adversários.\n
+> Dê o seu melhor!
+
+@ BattleFrontier_BattleTowerMultiBattleRoom_Text_6thOpponentSetNext
+< The 6th set of opponents is next.\n
+< Do your best!
+> A próxima é a 6ª dupla de adversários.\n
+> Dê o seu melhor!
+
+@ BattleFrontier_BattleTowerMultiBattleRoom_Text_7thOpponentSetNext
+< The 7th set of opponents is next.\n
+< Do your best!
+> A próxima é a 7ª dupla de adversários.\n
+> Dê o seu melhor!
+
+@ gText_LinkStandby3
+< Link standby…
+> Aguardando conexão…
+
+@ gText_YourPartnerHasRetired
+< Your partner has retired.\p
+< Your BATTLE ROOM challenge\n
+< will be canceled.
+> Sua dupla desistiu.\p
+> O desafio da SALA DE BATALHA será\n
+> cancelado.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PleaseFindPartner
+< Please find a partner from out of\n
+< the TRAINERS gathered here.
+> Encontre uma dupla entre os\n
+> TREINADORES aqui reunidos.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_QuitLookingForPartner
+< {PLAYER}, you have not found a partner\n
+< for your tag team.\p
+< Would you like to quit looking and\n
+< return to the reception counter?
+> {PLAYER}, você ainda não encontrou\n
+> uma dupla para a sua equipe.\p
+> Quer desistir da busca e voltar ao\n
+> balcão de recepção?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PleaseFindPartner2
+< Then, please find a partner from\n
+< the TRAINERS gathered here.
+> Então encontre uma dupla entre os\n
+> TREINADORES aqui reunidos.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_ThankYouForChoosingPartner
+< Thank you for choosing a partner.\p
+< I will now show you to your\n
+< MULTI BATTLE ROOM.
+> Agradecemos por escolher uma dupla.\p
+> Agora vou levar vocês à sua SALA DE\n
+> BATALHA MÚLTIPLA.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_UnusedApprentice1Intro
+% var STR_VAR_1=42
+% var STR_VAR_2=18
+% var STR_VAR_3=42
+< I'm {STR_VAR_1}'s no. {STR_VAR_2} apprentice.\n
+< You can call me {STR_VAR_3}!
+> Sou o aprendiz nº {STR_VAR_2} de {STR_VAR_1}.\n
+> Pode me chamar de {STR_VAR_3}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_UnusedApprentice1Mon1
+< On {STR_VAR_1}'s advice, I brought\n
+< one {STR_VAR_3} with {STR_VAR_2} and
+> Por conselho de {STR_VAR_1}, trouxe\n
+> um {STR_VAR_3} com {STR_VAR_2} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_UnusedApprentice1Mon2Ask
+< one {STR_VAR_2} with {STR_VAR_1}.\p
+< Please, let me join you as a tag team.
+> um {STR_VAR_2} com {STR_VAR_1}.\p
+> Por favor, deixe-me formar dupla\n
+> com você.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_UnusedApprentice1Accept
+< Thank you!\n
+< I'll go register right now.
+> Valeu!\n
+> Vou me registrar agora mesmo.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_UnusedApprentice1Reject
+< I really wanted to form a tag team\n
+< with you, {PLAYER}…
+> Eu queria muito formar dupla com\n
+> você, {PLAYER}…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_UnusedApprentice2Intro
+% var STR_VAR_1=42
+% var STR_VAR_2=18
+% var STR_VAR_3=42
+< I am {STR_VAR_1}'s no. {STR_VAR_2} apprentice.\n
+< My name is {STR_VAR_3}.
+> Sou o aprendiz nº {STR_VAR_2} de {STR_VAR_1}.\n
+> Meu nome é {STR_VAR_3}.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_UnusedApprentice2Mon1
+% var STR_VAR_1=42
+< I got advice from {STR_VAR_1} and chose\n
+< one {STR_VAR_3} with {STR_VAR_2} and
+> Segui o conselho de {STR_VAR_1} e escolhi\n
+> um {STR_VAR_3} com {STR_VAR_2} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_UnusedApprentice2Mon2Ask
+< one {STR_VAR_2} with {STR_VAR_1}.\p
+< Please, let's form a tag team!
+> um {STR_VAR_2} com {STR_VAR_1}.\p
+> Por favor, vamos formar uma dupla!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_UnusedApprentice2Accept
+< Thank you very much!\n
+< I'll be done with registration quickly!
+> Valeu mesmo!\n
+> O registro será rapidinho!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_UnusedApprentice2Reject
+< {PLAYER}, I was hoping that I could\n
+< partner up with you…
+> {PLAYER}, eu esperava poder formar\n
+> dupla com você…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice1Intro
+% var STR_VAR_1=42
+% var STR_VAR_2=18
+% var STR_VAR_3=42
+< Um, my name's {STR_VAR_3}, and I'm\n
+< {STR_VAR_1}'s no. {STR_VAR_2} apprentice.\p
+< Snivel…\p
+< I'm sorry!\n
+< This tension is making me cry…
+> Hum, meu nome é {STR_VAR_3} e sou o\n
+> aprendiz nº {STR_VAR_2} de {STR_VAR_1}.\p
+> Snif…\p
+> Desculpa!\n
+> Esse nervosismo me faz chorar…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice1Mon1
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< {STR_VAR_3} advised me, so I have\n
+< one {STR_VAR_2} with {STR_VAR_1} and
+> {STR_VAR_3} me aconselhou, então tenho\n
+> um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice1Mon2Ask
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< one {STR_VAR_2} with {STR_VAR_1}.\p
+< Snivel…\n
+< Please, please team up with me!
+> um {STR_VAR_2} com {STR_VAR_1}.\p
+> Snif…\n
+> Por favor, por favor, seja minha dupla!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice1Accept
+< Oh, really? You will?\n
+< Awesome! Wicked! Awoooh!\p
+< Oh… I'm sorry…\n
+< I'm so happy, I'm crying…\p
+< I'll go register right away.\n
+< Please don't go away!
+> Ah, é sério? Você aceita?\n
+> Que demais! Irado! Uoooh!\p
+> Ah… desculpa…\n
+> Estou tão feliz que estou chorando…\p
+> Vou me registrar agora mesmo.\n
+> Não vá embora, tá?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice1Reject
+< Oh, b-but…\n
+< Sob… Waaaaah!
+> Ah, m-mas…\n
+> Buááá… Uaaaaah!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice2Intro
+% var STR_VAR_1=42
+% var STR_VAR_2=18
+% var STR_VAR_3=42
+< Hi, there! I'm {STR_VAR_3}!\n
+< I'm {STR_VAR_1}'s no. {STR_VAR_2} apprentice!
+> Oi! Eu sou {STR_VAR_3}!\n
+> Sou o aprendiz nº {STR_VAR_2} de {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice2Mon1
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< {STR_VAR_3} recommended my crew.\n
+< One {STR_VAR_2} with {STR_VAR_1} and
+> {STR_VAR_3} recomendou a minha turma.\n
+> Um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice2Mon2Ask
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< one {STR_VAR_2} with {STR_VAR_1},\n
+< that's what I have! Cool, huh?\p
+< So come on!\n
+< Let's form a tag team!
+> um {STR_VAR_2} com {STR_VAR_1},\n
+> é isso que eu tenho! Legal, né?\p
+> Então vamos nessa!\n
+> Vamos formar dupla!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice2Accept
+< Yay! Great!\n
+< Okay, I'll go register, okay?
+> Oba! Beleza!\n
+> Vou me registrar, tá?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice2Reject
+< Aww, why?\n
+< I wanted to team up, {PLAYER}!
+> Ah, por quê?\n
+> Eu queria formar dupla, {PLAYER}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice3Intro
+% var STR_VAR_1=42
+% var STR_VAR_2=18
+% var STR_VAR_3=42
+< I'm {STR_VAR_3}, the no. {STR_VAR_2} apprentice\n
+< of the famous {STR_VAR_1}!
+> Sou {STR_VAR_3}, aprendiz nº {STR_VAR_2} de\n
+> {STR_VAR_1}, uma verdadeira celebridade!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice3Mon1
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< I looked to {STR_VAR_3} for advice.\n
+< One {STR_VAR_1}-using {STR_VAR_2}
+> Pedi conselhos a {STR_VAR_3}.\n
+> Um {STR_VAR_2} que usa {STR_VAR_1}
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice3Mon2Ask
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< and one {STR_VAR_2} with {STR_VAR_1},\n
+< that's my pair.\p
+< Please, will you join me in\n
+< a tag team?
+> e um {STR_VAR_2} com {STR_VAR_1},\n
+> esse é o meu par.\p
+> Por favor, quer formar dupla\n
+> comigo?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice3Accept
+< Thank you!\n
+< I'll register right away!
+> Obrigado!\n
+> Vou me registrar já!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice3Reject
+< {PLAYER}, I had been hoping to join\n
+< you in a tag team…
+> {PLAYER}, eu esperava formar dupla\n
+> com você…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice4Intro
+% var STR_VAR_1=42
+% var STR_VAR_2=18
+% var STR_VAR_3=42
+< Um… I'm sincerely happy that you\n
+< would take the time to talk to me.\p
+< I'm {STR_VAR_3}.\n
+< I'm {STR_VAR_1}'s no. {STR_VAR_2} apprentice…
+> Hum… fico muito feliz por você ter\n
+> parado para falar comigo.\p
+> Sou {STR_VAR_3}.\n
+> Sou a aprendiz nº {STR_VAR_2} de {STR_VAR_1}…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice4Mon1
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< {STR_VAR_3} gave me advice.\n
+< I'm very grateful for it.\p
+< I have a team of one {STR_VAR_2}\n
+< with {STR_VAR_1} and
+> {STR_VAR_3} me deu conselhos.\n
+> Sou muito grata.\p
+> Minha equipe tem um {STR_VAR_2} com\n
+> {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice4Mon2Ask
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< one {STR_VAR_2} with {STR_VAR_1}.\n
+< I know I'm asking a lot…\p
+< I don't think you'll be willing to,\n
+< but may I join you as a partner?
+> um {STR_VAR_2} com {STR_VAR_1}.\n
+> Sei que estou pedindo muito…\p
+> Acho que você não vai querer, mas…\n
+> posso ser a sua dupla?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice4Accept
+< Really? I can't believe it!\n
+< I can't believe you'll let me join you!\l
+< I… I won't let you down!\p
+< Um… If it's really okay, I'll go register\n
+< right this instant!
+> Sério? Não acredito!\n
+> Não acredito que você aceitou!\l
+> E-eu não vou decepcionar você!\p
+> Hum… Se for mesmo tudo bem, vou me\n
+> registrar agora mesmo!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice4Reject
+< Oh…\n
+< I didn't think I was good enough…
+> Ah…\n
+> Eu não achei que fosse boa o bastante…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice5Intro
+% var STR_VAR_1=42
+% var STR_VAR_2=18
+% var STR_VAR_3=42
+< Hi, I'm {STR_VAR_3}.\n
+< I'm {STR_VAR_1}'s no. {STR_VAR_2} apprentice!
+> Oi, eu sou {STR_VAR_3}.\n
+> Sou a aprendiz nº {STR_VAR_2} de {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice5Mon1
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< {STR_VAR_3} told me that it would be\n
+< good to make this team:\l
+< one {STR_VAR_1}-using {STR_VAR_2}
+> {STR_VAR_3} disse que seria bom montar\n
+> este time:\l
+> um {STR_VAR_2} que usa {STR_VAR_1}
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice5Mon2Ask
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< and one {STR_VAR_2} that knows how\n
+< to use {STR_VAR_1}.\p
+< Not bad, huh?\n
+< Want me to team up with you?
+> e um {STR_VAR_2} que sabe usar\n
+> {STR_VAR_1}.\p
+> Nada mal, né?\n
+> Quer que eu forme dupla com você?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice5Accept
+< Okay, glad to join you!\n
+< I hope you won't mess things up for me!\l
+< I'll do my registration now.
+> Beleza, topo!\n
+> Só espero que você não atrapalhe!\l
+> Vou fazer meu registro agora.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice5Reject
+< Huh? Why did you turn me down?\n
+< You're no judge of character!
+> Hã? Por que me recusou?\n
+> Você não sabe avaliar ninguém!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice6Intro
+% var STR_VAR_1=42
+% var STR_VAR_2=18
+% var STR_VAR_3=42
+< I'm {STR_VAR_3} and I'm a TRIATHLETE.\n
+< I'm busy every day what with jogging,\l
+< training, and rapping.\p
+< I also happen to be {STR_VAR_1}'s\n
+< no. {STR_VAR_2} apprentice.
+> Sou {STR_VAR_3} e sou TRIATLETA.\n
+> Todo dia é correria: corrida,\l
+> treino e rap.\p
+> Aliás, também sou o aprendiz nº {STR_VAR_2}\n
+> de {STR_VAR_1}.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice6Mon1
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< This is what {STR_VAR_3} recommended.\n
+< One {STR_VAR_1}-using {STR_VAR_2}
+> Foi isto que {STR_VAR_3} recomendou.\n
+> Um {STR_VAR_2} que usa {STR_VAR_1}
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice6Mon2Ask
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< and one {STR_VAR_1}-using\n
+< {STR_VAR_2}.\p
+< I put a lot of effort into raising\n
+< them, even though I'm busy.\p
+< Let's form a tag team\n
+< and give it a go!
+> e um {STR_VAR_2} que usa\n
+> {STR_VAR_1}.\p
+> Me dediquei muito a criar os dois,\n
+> mesmo com a correria.\p
+> Vamos formar dupla e mandar ver!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice6Accept
+< Thanks, that's the spirit!\n
+< Hang tight while I go register, okay?
+> Valeu, esse é o espírito!\n
+> Aguenta aí que eu vou me registrar, tá?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice6Reject
+< I took time from my busy schedule\n
+< to be here! Give me a break!
+> Tirei um tempo da minha agenda lotada\n
+> para vir aqui! Me dá um desconto!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice7Intro
+% var STR_VAR_1=42
+% var STR_VAR_2=18
+% var STR_VAR_3=42
+< Hi!\n
+< How's it going?\p
+< I'm {STR_VAR_3}, {STR_VAR_1}'s\n
+< no. {STR_VAR_2} apprentice. Glad to meet you!
+> Oi!\n
+> Tudo bem?\p
+> Sou {STR_VAR_3}, aprendiz nº {STR_VAR_2}\n
+> de {STR_VAR_1}. Prazer em conhecer!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice7Mon1
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< Listen, listen! You have to hear about\n
+< the POKéMON {STR_VAR_3} recommended.\l
+< One {STR_VAR_2} with {STR_VAR_1} and
+> Escuta, escuta! Você tem que saber dos\n
+> POKéMON que {STR_VAR_3} recomendou.\l
+> Um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice7Mon2Ask
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< one {STR_VAR_2} with {STR_VAR_1}.\n
+< Of course I raised them superbly!\p
+< So, want to team up?\n
+< I'm sure it'll be a great combo!
+> um {STR_VAR_2} com {STR_VAR_1}.\n
+> É claro que criei os dois super bem!\p
+> Então, quer formar dupla?\n
+> Vai ser uma combinação e tanto!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice7Accept
+< Yay, I think this will be fun!\n
+< I'll go register!
+> Eba, vai ser divertido!\n
+> Vou me registrar!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice7Reject
+< Oh, you're mean!\n
+< I come recommended, you know.
+> Ai, que maldade!\n
+> Eu vim recomendada, sabia?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice8Intro
+% var STR_VAR_1=42
+% var STR_VAR_2=18
+% var STR_VAR_3=42
+< Please let me introduce myself.\n
+< I am {STR_VAR_3}.\p
+< I serve as {STR_VAR_1}'s\n
+< no. {STR_VAR_2} apprentice.
+> Permita que eu me apresente.\n
+> Meu nome é {STR_VAR_3}.\p
+> Tenho a honra de ser a aprendiz\n
+> nº {STR_VAR_2} de {STR_VAR_1}.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice8Mon1
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< I sought the sage advice of\n
+< {STR_VAR_3} and raised my team\l
+< of one {STR_VAR_2} with {STR_VAR_1}
+> Busquei o sábio conselho de\n
+> {STR_VAR_3} e montei minha equipe\l
+> com um {STR_VAR_2} com {STR_VAR_1}
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice8Mon2Ask
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< and one {STR_VAR_2} with {STR_VAR_1}.\p
+< Please agree to a tag team with me!
+> e um {STR_VAR_2} com {STR_VAR_1}.\p
+> Por favor, aceite formar dupla comigo!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice8Accept
+< Oh… I'm delighted!\n
+< I promise to give you my best!\p
+< Of course I will register us!\n
+< Please wait!
+> Ah… estou encantada!\n
+> Prometo dar o meu melhor!\p
+> É claro que farei a inscrição!\n
+> Por favor, aguarde!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice8Reject
+< I had been hoping to join you,\n
+< {PLAYER}…
+> Eu esperava poder me juntar a você,\n
+> {PLAYER}…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice9Intro
+% var STR_VAR_1=42
+% var STR_VAR_2=18
+% var STR_VAR_3=42
+< Eek! You spoke to me!\n
+< I… I'm overjoyed!\p
+< I'm {STR_VAR_3}! I'm {STR_VAR_1}'s\n
+< no. {STR_VAR_2} apprentice!
+> Ai! Você falou comigo!\n
+> E-eu estou radiante!\p
+> Sou {STR_VAR_3}! Sou a aprendiz\n
+> nº {STR_VAR_2} de {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice9Mon1
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< On {STR_VAR_3}'s advice, I trained\n
+< one {STR_VAR_1}-using {STR_VAR_2}
+> Por conselho de {STR_VAR_3}, treinei\n
+> um {STR_VAR_2} que usa {STR_VAR_1}
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice9Mon2Ask
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< and one {STR_VAR_1}-using\n
+< {STR_VAR_2}.\p
+< Please, can you grant me my wish?\n
+< I want to be your tag-team partner!
+> e um {STR_VAR_2} que usa\n
+> {STR_VAR_1}.\p
+> Por favor, pode realizar o meu desejo?\n
+> Quero ser a sua dupla!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice9Accept
+< Eek! I… I feel giddy!\n
+< Thank you so much!\l
+< I'll go register us right away!
+> Ai! E-eu estou até tonta!\n
+> Muito, muito obrigada!\l
+> Vou fazer o registro agora mesmo!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice9Reject
+< Waaah! Don't you feel any pity?\n
+< But that makes you cooler…
+> Uaaaah! Você não tem dó de mim?\n
+> Mas isso te deixa ainda mais legal…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice10Intro
+% var STR_VAR_1=42
+% var STR_VAR_2=18
+% var STR_VAR_3=42
+< Yeehaw! I'm {STR_VAR_1}'s\n
+< no. {STR_VAR_2} apprentice!\p
+< {STR_VAR_3}'s my name, hello, hello!
+> Iupi! Sou o aprendiz nº {STR_VAR_2}\n
+> de {STR_VAR_1}!\p
+> Meu nome é {STR_VAR_3}, olá, olá!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice10Mon1
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< My mentor {STR_VAR_3} recommended\n
+< one {STR_VAR_1}-master {STR_VAR_2}
+> {STR_VAR_3} me recomendou\n
+> um {STR_VAR_2} mestre em {STR_VAR_1}
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice10Mon2Ask
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< and one {STR_VAR_1}-master\n
+< {STR_VAR_2}.\p
+< Good stuff, huh?\n
+< You'll partner with me, won't you?
+> e um {STR_VAR_2} mestre em\n
+> {STR_VAR_1}.\p
+> Coisa boa, né?\n
+> Você vai ser minha dupla, não vai?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice10Accept
+< Okay, excellent!\n
+< I'll get the registration done quickly!
+> Beleza, excelente!\n
+> Vou resolver o registro rapidinho!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice10Reject
+< Gwaaah!\n
+< You're a calculating one, {PLAYER}!
+> Guaaaah!\n
+> Você é calculista, {PLAYER}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice11Intro
+% var STR_VAR_1=42
+% var STR_VAR_2=18
+% var STR_VAR_3=42
+< Hey! There's big trouble! This is\n
+< the BATTLE TOWER's last day!\p
+< … … … … … …\n
+< I'm only joking!\p
+< People call me {STR_VAR_3} and I do, too!\n
+< I'm {STR_VAR_1}'s 1,000th apprentice!\l
+< Actually, I'm no. {STR_VAR_2}!
+> Ei! Problemão! Hoje é o último dia da\n
+> TORRE DE BATALHA!\p
+> … … … … … …\n
+> Brincadeira!\p
+> Me chamam de {STR_VAR_3} e eu também!\n
+> Sou o milésimo aprendiz de {STR_VAR_1}!\l
+> Na verdade, sou o nº {STR_VAR_2}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice11Mon1
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< {STR_VAR_3} gave me some advice.\n
+< {STR_VAR_2} with {STR_VAR_1} and
+> {STR_VAR_3} me deu uns conselhos.\n
+> {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice11Mon2Ask
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< {STR_VAR_2} with {STR_VAR_1}.\n
+< I've got ten of each kind!\l
+< Actually, just one of each!\p
+< How about it?\n
+< Want to try tag battles with me?
+> {STR_VAR_2} com {STR_VAR_1}.\n
+> Tenho dez de cada!\l
+> Na verdade, só um de cada!\p
+> Que tal?\n
+> Quer tentar batalhas em dupla comigo?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice11Accept
+< Yippee!\n
+< I'll give you a POKéMON as my thanks!\p
+< Just joking! But I will really go do\n
+< the registration, okay?
+> Oba!\n
+> Vou te dar um POKéMON de presente!\p
+> Brincadeira! Mas vou mesmo fazer o\n
+> registro, tá?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice11Reject
+< Oh, that's so cold! I'll have to wreck\n
+< the BATTLE TOWER for that!\p
+< Of course I won't!
+> Ai, que frieza! Vou acabar com a\n
+> TORRE DE BATALHA por causa disso!\p
+> É claro que não vou!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice12Intro
+% var STR_VAR_1=42
+% var STR_VAR_2=18
+% var STR_VAR_3=42
+< Hey, there, I'm rockin' and a-rollin'!\n
+< POKéMON, I be controllin'!\p
+< I'm {STR_VAR_3} the rappin' SAILOR.\n
+< Don't be mistakin' me for no wailer!\p
+< I'm {STR_VAR_1}'s no. {STR_VAR_2} apprentice.\n
+< Me, you shouldn't be quick to dismiss!
+> E aí, no ritmo eu vou chegar!\n
+> Os POKéMON, eu sei comandar!\p
+> Sou {STR_VAR_3}, MARINHEIRO do rimão,\n
+> não me confunda com um qualquer, não!\p
+> Aprendiz nº {STR_VAR_2} de {STR_VAR_1}, tá ligado?\n
+> Não me dispense assim, sem ser provado!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice12Mon1
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< With the advice of {STR_VAR_3} I did\n
+< abide, put together my team of pride!\l
+< One {STR_VAR_1}-using {STR_VAR_2}
+> O conselho de {STR_VAR_3} eu segui,\n
+> meu time de orgulho eu reuni!\l
+> Um {STR_VAR_2} que usa {STR_VAR_1}
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice12Mon2Ask
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< and one {STR_VAR_1}-using\n
+< {STR_VAR_2}!\p
+< Our meeting we should commemorate,\n
+< with a tag-team victory to celebrate!
+> e um {STR_VAR_2} que usa\n
+> {STR_VAR_1}!\p
+> Pra esse encontro comemorar,\n
+> uma vitória em dupla vamos buscar!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice12Accept
+< Hey, hey, I like your style!\n
+< Our registration, I will go file!
+> Ei, ei, gostei do seu estilo!\n
+> O registro eu faço já, tranquilo!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice12Reject
+< Oh, hey, {PLAYER}, now that's cold!\n
+< If I may be so bold!
+> Ô, {PLAYER}, que frieza, hein?\n
+> Desculpa a ousadia, mas não faz bem!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice13Intro
+% var STR_VAR_1=42
+% var STR_VAR_2=18
+% var STR_VAR_3=42
+< Yippee-yahoo!\n
+< Oh, don't run! I was just having fun!\p
+< Howdy! I'm {STR_VAR_3}!\n
+< I'm {STR_VAR_1}'s no. {STR_VAR_2} apprentice!
+> Iupi, iupi!\n
+> Ah, não foge! Era só brincadeira, ora!\p
+> E aí! Eu sou {STR_VAR_3}!\n
+> Sou o aprendiz nº {STR_VAR_2} de {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice13Mon1
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< {STR_VAR_3} told me what to do.\n
+< So one {STR_VAR_1}-using {STR_VAR_2}
+> {STR_VAR_3} me disse o que fazer.\n
+> Um {STR_VAR_2} que usa {STR_VAR_1}
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice13Mon2Ask
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< and one {STR_VAR_1}-using\n
+< {STR_VAR_2}, I did choose.\p
+< So, what do you say?\n
+< Come on, make my day!\p
+< Please, I'm begging you!\n
+< Let me join you, don't leave me blue!
+> e um {STR_VAR_2} que usa\n
+> {STR_VAR_1}, eu fui escolher.\p
+> E aí, o que me diz?\n
+> Vem, me faz feliz!\p
+> Por favor, eu imploro!\n
+> Deixa eu ir, não me deixa no choro!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice13Accept
+< Yeahah! Luck is with me!\n
+< It sure makes me happy!\p
+< Before we go join the fray,\n
+< I'll go register right away!
+> Êêêê! A sorte está comigo!\n
+> Que felicidade, amigo!\p
+> Antes de entrar na batalha,\n
+> vou registrar sem falha!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice13Reject
+< You're turning me down?\n
+< {PLAYER}, you're making me frown!
+> Vai me dar um fora?\n
+> {PLAYER}, assim meu coração chora!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice14Intro
+% var STR_VAR_1=42
+% var STR_VAR_2=18
+% var STR_VAR_3=42
+< Cough!\p
+< Oh, sorry, I have a cold.\n
+< My POKéMON are fine, though.\p
+< My name's {STR_VAR_3}, {STR_VAR_1}'s\n
+< no. {STR_VAR_2} apprentice. Cough!
+> Cof!\p
+> Ah, desculpe, estou resfriado.\n
+> Mas meus POKéMON estão bem.\p
+> Meu nome é {STR_VAR_3}, aprendiz nº\n
+> {STR_VAR_2} de {STR_VAR_1}. Cof!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice14Mon1
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< I took {STR_VAR_3}'s advice to heart\n
+< and put together my team of\l
+< one {STR_VAR_2} with {STR_VAR_1} and
+> Levei a sério o conselho de {STR_VAR_3}\n
+> e montei minha equipe com\l
+> um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice14Mon2Ask
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< one {STR_VAR_2} with {STR_VAR_1}.\p
+< I trained them every day,\n
+< even in wind and rain.\p
+< That's why I have this cold,\n
+< I think.\p
+< That's what I'm about.\n
+< Want to be my tag partner?
+> um {STR_VAR_2} com {STR_VAR_1}.\p
+> Treinei os dois todo dia,\n
+> mesmo com vento e chuva.\p
+> Acho que é por isso que estou\n
+> resfriado.\p
+> É assim que eu sou.\n
+> Quer ser minha dupla?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice14Accept
+< Thanks, I appreciate this!\n
+< Cough, cough!\l
+< Hang on while I go register.
+> Valeu, agradeço!\n
+> Cof, cof!\l
+> Aguarde um pouco, vou me registrar.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice14Reject
+< Oh, you won't?\n
+< {PLAYER}, I think we'd make a good pair.
+> Ah, não vai?\n
+> {PLAYER}, acho que formaríamos\l
+> uma boa dupla.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice15Intro
+% var STR_VAR_1=42
+% var STR_VAR_2=18
+% var STR_VAR_3=42
+< Oh, hello!\n
+< This is nerve-racking.\p
+< I'm {STR_VAR_3}.\n
+< I'm the no. {STR_VAR_2} apprentice of {STR_VAR_1}.
+> Ah, olá!\n
+> Que nervoso.\p
+> Eu sou {STR_VAR_3}.\n
+> Sou o aprendiz nº {STR_VAR_2} de {STR_VAR_1}.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice15Mon1
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< {STR_VAR_3} said this team'll be good--\n
+< one {STR_VAR_2} with {STR_VAR_1} and
+> {STR_VAR_3} disse que este time é bom:\n
+> um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice15Mon2Ask
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< one {STR_VAR_2} with {STR_VAR_1}.\p
+< I'm feeling self-conscious about this,\n
+< but will you let me join you?
+> um {STR_VAR_2} com {STR_VAR_1}.\p
+> Estou meio sem jeito de pedir,\n
+> mas você me deixa ser sua dupla?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice15Accept
+< Oh, gee, thank you!\n
+< I feel bashful, but I'll do my best!\p
+< I'll go get the registration done.
+> Ai, nossa, obrigado!\n
+> Estou tímido, mas vou dar o meu melhor!\p
+> Vou fazer o registro.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice15Reject
+< Oh, please don't say no!\n
+< I feel self-conscious enough already…
+> Ah, por favor, não diga não!\n
+> Já estou sem graça o bastante…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice16Intro
+% var STR_VAR_1=42
+% var STR_VAR_2=18
+% var STR_VAR_3=42
+< I am {STR_VAR_3}, and that's no lie.\n
+< I am {STR_VAR_1}'s no. {STR_VAR_2} apprentice.
+> Sou {STR_VAR_3}, e não é mentira.\n
+> Sou o aprendiz nº {STR_VAR_2} de {STR_VAR_1}.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice16Mon1
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< {STR_VAR_3} recommended my team.\p
+< Since the advice sounded sincere,\n
+< I decided to bring with me\l
+< my {STR_VAR_1}-using {STR_VAR_2} and
+> {STR_VAR_3} recomendou a minha equipe.\p
+> Como o conselho soou sincero,\n
+> decidi trazer comigo\l
+> meu {STR_VAR_2} que usa {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice16Mon2Ask
+% var STR_VAR_1=72
+% var STR_VAR_3=42
+< my {STR_VAR_1}-using {STR_VAR_2}.\p
+< If possible, I would like you to accept\n
+< me as your tag-team partner.
+> meu {STR_VAR_2} que usa {STR_VAR_1}.\p
+> Se possível, gostaria que me aceitasse\n
+> como a sua dupla.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice16Accept
+< You really will accept me?\n
+< It would be too terrible otherwise.\p
+< But since you've agreed, this is fine.\n
+< I shall go register the both of us.
+> Você realmente me aceita?\n
+> Seria terrível se não aceitasse.\p
+> Mas, já que concordou, está tudo bem.\n
+> Vou registrar nós dois.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_Apprentice16Reject
+< Hm? Now why would you refuse?\n
+< Is this your idea of a joke?
+> Hm? Por que me recusaria?\n
+> Isso é alguma piada sua?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_LassIntro
+% var STR_VAR_1=42
+< I'm {STR_VAR_1}, and I'm a LASS!
+> Sou {STR_VAR_1}, e sou uma GAROTA!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_LassMon1
+% var STR_VAR_1=72
+< What I have are one {STR_VAR_2}\n
+< that uses {STR_VAR_1} and one
+> Eu tenho um {STR_VAR_2}\n
+> que usa {STR_VAR_1} e um
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_LassMon2Ask
+% var STR_VAR_1=72
+< {STR_VAR_2} that uses {STR_VAR_1}.\n
+< Those are what I have with me.\p
+< Will you be my partner?
+> {STR_VAR_2} que usa {STR_VAR_1}.\n
+> É isso que eu trouxe comigo.\p
+> Quer ser minha dupla?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_LassAccept
+< Thank you!\n
+< I'll go do the registration!
+> Obrigada!\n
+> Vou fazer o registro!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_LassReject
+< You don't want to be my partner?\n
+< You'll regret it later!
+> Não quer ser minha dupla?\n
+> Vai se arrepender depois!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_YoungsterIntro
+% var STR_VAR_1=42
+< Hello!\p
+< I'm YOUNGSTER {STR_VAR_1}!
+> Olá!\p
+> Sou o JOVEM {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_YoungsterMon1
+% var STR_VAR_1=72
+< Want to know what I have?\n
+< One {STR_VAR_2} with {STR_VAR_1} and
+> Quer saber o que eu tenho?\n
+> Um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_YoungsterMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}!\p
+< You'll be my tag-team partner,\n
+< won't you?
+> um {STR_VAR_2} com {STR_VAR_1}!\p
+> Você vai ser minha dupla,\n
+> não vai?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_YoungsterAccept
+< Yay!\n
+< I'll go and register, okay?
+> Oba!\n
+> Vou me registrar, tá?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_YoungsterReject
+< Aww! If you'd form a tag team with\n
+< my POKéMON, we'd be unstoppable!
+> Aah! Com os meus POKéMON ao seu\n
+> lado, seríamos imparáveis!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_HikerIntro
+% var STR_VAR_1=42
+< Yahoo!\n
+< I'm HIKER {STR_VAR_1}!
+> Iupi!\n
+> Sou o MONTANHISTA {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_HikerMon1
+% var STR_VAR_1=72
+< Know what I have with me?\n
+< My {STR_VAR_1}-using {STR_VAR_2} and
+> Sabe o que eu trouxe?\n
+> Meu {STR_VAR_2} que usa {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_HikerMon2Ask
+% var STR_VAR_1=72
+< my {STR_VAR_1}-using {STR_VAR_2}!\p
+< Sounds good, eh?\n
+< Want to form a tag team?
+> meu {STR_VAR_2} que usa {STR_VAR_1}!\p
+> Bacana, né?\n
+> Quer formar dupla?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_HikerAccept
+< Yahoo!\n
+< I'll go do the registering, then.
+> Iupi!\n
+> Então vou fazer o registro.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_HikerReject
+< I would've liked to battle with you\n
+< at my side.
+> Eu queria muito ter batalhado\n
+> ao seu lado.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BeautyIntro
+% var STR_VAR_1=42
+< Hello!\n
+< I'm {STR_VAR_1}, and I'm a BEAUTY!
+> Olá!\n
+> Sou {STR_VAR_1}, e sou uma MODELO!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BeautyMon1
+% var STR_VAR_1=72
+< Do you know what I've been raising?\n
+< One {STR_VAR_2} with {STR_VAR_1} and
+> Sabe o que venho criando?\n
+> Um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BeautyMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}!\p
+< What do you think?\n
+< Want to make a tag team together?
+> um {STR_VAR_2} com {STR_VAR_1}!\p
+> O que acha?\n
+> Quer formar dupla comigo?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BeautyAccept
+< Wonderful!\n
+< I'll get the registration done now!
+> Maravilha!\n
+> Vou fazer o registro agora!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BeautyReject
+< How disappointing!\p
+< We two together--we would've been\n
+< the best!
+> Que decepção!\p
+> Nossa dupla seria a melhor de todas!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_FishermanIntro
+% var STR_VAR_1=42
+< Yo!\p
+< You know who I am?\n
+< I'm {STR_VAR_1} the FISHERMAN!
+> E aí!\p
+> Sabe quem eu sou?\n
+> Sou {STR_VAR_1}, o PESCADOR!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_FishermanMon1
+% var STR_VAR_1=72
+< I've got with me a team of one\n
+< {STR_VAR_1}-using {STR_VAR_2} and
+> Tenho uma equipe com um\n
+> {STR_VAR_2} que usa {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_FishermanMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_1}-using {STR_VAR_2}.\p
+< So, how about it?\n
+< Will you battle at my side?
+> um {STR_VAR_2} que usa {STR_VAR_1}.\p
+> E então, que tal?\n
+> Vai batalhar ao meu lado?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_FishermanAccept
+< Good, good!\n
+< Leave it up to me!\p
+< I'll go and register us now.
+> Boa, boa!\n
+> Pode deixar comigo!\p
+> Vou registrar a gente agora.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_FishermanReject
+< We matched up perfectly, too…
+> A gente combinava tão bem…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_LadyIntro
+% var STR_VAR_1=42
+< Glad to make your acquaintance.\n
+< I am {STR_VAR_1}, a LADY.
+> Encantada em conhecer você.\n
+> Sou {STR_VAR_1}, uma DAMA.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_LadyMon1
+% var STR_VAR_1=72
+< I am accompanied by a team of\n
+< one {STR_VAR_2} with {STR_VAR_1} and
+> Estou acompanhada de uma equipe com\n
+> um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_LadyMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}.\p
+< I hope I meet your approval.\n
+< For I wish to have you as my partner.
+> um {STR_VAR_2} com {STR_VAR_1}.\p
+> Espero ter a sua aprovação,\n
+> pois desejo ter você como dupla.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_LadyAccept
+< I thank you sincerely.\n
+< I shall handle the registration.
+> Agradeço sinceramente.\n
+> Cuidarei do registro.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_LadyReject
+< I'm sure that you will regret not\n
+< having me as your partner.
+> Tenho certeza de que você se\n
+> arrependerá de não me ter como dupla.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CyclingTriathleteFIntro
+% var STR_VAR_1=42
+< I'm TRIATHLETE {STR_VAR_1}!
+> Sou a TRIATLETA {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CyclingTriathleteFMon1
+% var STR_VAR_1=72
+< What I have…\n
+< One {STR_VAR_2} with {STR_VAR_1} and
+> O que eu tenho…\n
+> Um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CyclingTriathleteFMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}!\n
+< That's my pair!\p
+< Please?\n
+< Will you form a tag team with me?
+> um {STR_VAR_2} com {STR_VAR_1}!\n
+> Esse é o meu par!\p
+> Por favor?\n
+> Você forma dupla comigo?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CyclingTriathleteFAccept
+< Gee, thanks!\n
+< I'll go register at the counter.
+> Nossa, valeu!\n
+> Vou me registrar no balcão.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CyclingTriathleteFReject
+< We two together, we would've been\n
+< tough for certain!
+> Juntos, a gente seria\n
+> super forte, com certeza!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BugCatcherIntro
+% var STR_VAR_1=42
+< Hiya!\n
+< I'm BUG CATCHER {STR_VAR_1}!
+> Oi, oi!\n
+> Sou o CAÇA-INSETO {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BugCatcherMon1
+% var STR_VAR_1=72
+< Check out what I have!\n
+< One {STR_VAR_2} with {STR_VAR_1} and
+> Olha o que eu tenho!\n
+> Um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BugCatcherMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}!\p
+< So, listen!\n
+< Do you want to form a tag team?
+> um {STR_VAR_2} com {STR_VAR_1}!\p
+> Então, escuta!\n
+> Quer formar dupla comigo?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BugCatcherAccept
+< Gotcha!\p
+< I'll go do the registration stuff\n
+< at the counter.
+> Beleza!\p
+> Vou resolver o registro lá no\n
+> balcão.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BugCatcherReject
+< Aww, my POKéMON are awesome.\n
+< I hope you won't regret this!
+> Poxa, meus POKéMON são demais.\n
+> Espero que você não se arrependa!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SchoolKidMIntro
+% var STR_VAR_1=42
+< Good day!\n
+< I'm SCHOOL KID {STR_VAR_1}!
+> Saudações!\n
+> Sou o ESTUDANTE {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SchoolKidMMon1
+% var STR_VAR_1=72
+< What I've been raising are one\n
+< {STR_VAR_2} that uses {STR_VAR_1}
+> O que venho criando são um\n
+> {STR_VAR_2} que usa {STR_VAR_1}
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SchoolKidMMon2Ask
+% var STR_VAR_1=72
+< and one {STR_VAR_2} that uses\n
+< {STR_VAR_1}.\p
+< Not too bad, don't you think?\n
+< Would you care to form a tag team?
+> e um {STR_VAR_2} que usa\n
+> {STR_VAR_1}.\p
+> Nada mal, não acha?\n
+> Quer formar dupla comigo?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SchoolKidMAccept
+< Thank you very much!\n
+< I'll get done with the registration.
+> Muito obrigado!\n
+> Vou resolver o registro.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SchoolKidMReject
+< That's too bad…\p
+< I was hoping that I could learn\n
+< from you as your partner…
+> Que pena…\p
+> Eu esperava aprender com você como\n
+> sua dupla…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_RichBoyIntro
+% var STR_VAR_1=42
+< Yo! Let me tell you who I am!\n
+< I'm RICH BOY {STR_VAR_1}!
+> E aí! Vou dizer quem eu sou!\n
+> Sou o MENINO RICO {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_RichBoyMon1
+% var STR_VAR_1=72
+< Guess what I got!\n
+< One {STR_VAR_2} with {STR_VAR_1} and
+> Adivinha o que eu tenho!\n
+> Um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_RichBoyMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}!\p
+< I'm willing to offer you the chance\n
+< to be in a tag team with me.
+> um {STR_VAR_2} com {STR_VAR_1}!\p
+> Estou disposto a lhe dar a chance\n
+> de formar dupla comigo.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_RichBoyAccept
+< Smart move!\p
+< I'll finish up the registration\n
+< process quick!
+> Decisão inteligente!\p
+> Vou concluir o registro\n
+> rapidinho!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_RichBoyReject
+< You'd turn me of all people down?\n
+< You'll regret that decision for sure!
+> Você recusaria logo a mim?\n
+> Vai se arrepender dessa decisão!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BlackBeltIntro
+% var STR_VAR_1=42
+< Hiyah!\n
+< I am BLACK BELT {STR_VAR_1}.
+> Hiá!\n
+> Sou o FAIXA PRETA {STR_VAR_1}.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BlackBeltMon1
+% var STR_VAR_1=72
+< As my companions, I have\n
+< one {STR_VAR_2} using {STR_VAR_1}
+> Como companheiros, tenho\n
+> um {STR_VAR_2} que usa {STR_VAR_1}
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BlackBeltMon2Ask
+% var STR_VAR_1=72
+< and one {STR_VAR_2} using\n
+< {STR_VAR_1}.\p
+< Please, grant me my wish!\n
+< Allow me to be your tag partner!
+> e um {STR_VAR_2} que usa\n
+> {STR_VAR_1}.\p
+> Por favor, realize o meu desejo!\n
+> Permita-me ser a sua dupla!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BlackBeltAccept
+< Hiyah!\n
+< I will go register forthwith!
+> Hiá!\n
+> Vou me registrar imediatamente!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BlackBeltReject
+< I see… I hope for an opportunity\n
+< the next time we meet…
+> Entendo… Espero ter uma oportunidade\n
+> quando nos encontrarmos de novo…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_TuberFIntro
+% var STR_VAR_1=42
+< Hi, there!\n
+< I'm {STR_VAR_1}, and I'm a TUBER!
+> Oi!\n
+> Sou {STR_VAR_1}, uma BANHISTA!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_TuberFMon1
+% var STR_VAR_1=72
+< I'll tell you what I have.\n
+< One {STR_VAR_2} with {STR_VAR_1} and
+> Vou te contar o que eu tenho.\n
+> Um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_TuberFMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}!\n
+< May I please be on your tag team?
+> um {STR_VAR_2} com {STR_VAR_1}!\n
+> Posso fazer dupla com você?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_TuberFAccept
+< Thank you!\n
+< I'll go register us now!
+> Obrigada!\n
+> Vou registrar a gente agora!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_TuberFReject
+< If we'd become partners, we could\n
+< have been so strong!
+> Se a gente fosse dupla, poderíamos\n
+> ser tão fortes!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_HexManiacIntro
+% var STR_VAR_1=42
+< Greetings…\n
+< I am HEX MANIAC {STR_VAR_1}…
+> Saudações…\n
+> Sou a FEITICEIRA {STR_VAR_1}…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_HexManiacMon1
+% var STR_VAR_1=72
+< I bear with me one {STR_VAR_1}-using\n
+< {STR_VAR_2} together with one
+> Trago comigo um {STR_VAR_2} que usa\n
+> {STR_VAR_1}, junto com um
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_HexManiacMon2Ask
+% var STR_VAR_1=72
+< {STR_VAR_1}-using {STR_VAR_2}…\p
+< I beseech you…\n
+< Join me in a tag team…
+> {STR_VAR_2} que usa {STR_VAR_1}…\p
+> Eu lhe suplico…\n
+> Forme dupla comigo…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_HexManiacAccept
+< I thank you…\n
+< I shall register us…
+> Agradeço…\n
+> Eu nos registrarei…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_HexManiacReject
+< I so longed to join you…
+> Eu tanto queria me juntar a você…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PkmnBreederMIntro
+% var STR_VAR_1=42
+< How do you do? I'm {STR_VAR_1},\n
+< and I'm a POKéMON BREEDER!
+> Como vai? Sou {STR_VAR_1},\n
+> o CRIADOR POKéMON!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PkmnBreederMMon1
+% var STR_VAR_1=72
+< I'm raising a couple good ones!\n
+< One {STR_VAR_2} with {STR_VAR_1} and
+> Estou criando uns bons!\n
+> Um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PkmnBreederMMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}!\p
+< How about it?\n
+< Feel like making a tag team with me?
+> um {STR_VAR_2} com {STR_VAR_1}!\p
+> Que tal?\n
+> Bora formar dupla comigo?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PkmnBreederMAccept
+< Thank you kindly!\p
+< I'll go take care of the registration\n
+< stuff, so you wait right here!
+> Muito obrigado!\p
+> Vou cuidar do registro, então\n
+> espere bem aqui!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PkmnBreederMReject
+< I was looking forward to being\n
+< your partner…
+> Eu estava ansioso para ser\n
+> a sua dupla…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_RunningTriathleteFIntro
+% var STR_VAR_1=42
+< Well, hello!\n
+< I'm TRIATHLETE {STR_VAR_1}!
+> Olá, olá!\n
+> Sou a TRIATLETA {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_RunningTriathleteFMon1
+% var STR_VAR_1=72
+< Want to know what I run with?\n
+< One {STR_VAR_2} with {STR_VAR_1} and
+> Quer saber com quem eu corro?\n
+> Um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_RunningTriathleteFMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}!\p
+< Well?\n
+< Want to be in a tag team with me?
+> um {STR_VAR_2} com {STR_VAR_1}!\p
+> E aí?\n
+> Quer formar dupla comigo?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_RunningTriathleteFAccept
+< Good going!\p
+< I'll be quick and get the registration\n
+< all done!
+> Boa!\p
+> Vou ser rápida e resolver o registro\n
+> voando!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_RunningTriathleteFReject
+< You and me, we would've been tops.\n
+< It's too bad…
+> Nós seríamos os melhores.\n
+> Que pena…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_RunningTriathleteMIntro
+% var STR_VAR_1=42
+< Hey, there! My name's {STR_VAR_1}!\n
+< I'm a TRIATHLETE!
+> Ei! Meu nome é {STR_VAR_1}!\n
+> Sou TRIATLETA!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_RunningTriathleteMMon1
+% var STR_VAR_1=72
+< I go on runs with my durable team--\n
+< one {STR_VAR_2} with {STR_VAR_1} and
+> Corro com a minha equipe resistente:\n
+> um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_RunningTriathleteMMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}!\p
+< Not too shabby, huh?\n
+< We should be in a tag team together!
+> um {STR_VAR_2} com {STR_VAR_1}!\p
+> Nada mal, hein?\n
+> A gente devia formar uma dupla!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_RunningTriathleteMAccept
+< All right!\n
+< I'll go register in a flash!
+> Beleza!\n
+> Vou me registrar num instante!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_RunningTriathleteMReject
+< I really wanted to battle as your\n
+< tag-team partner…
+> Eu queria muito batalhar como\n
+> a sua dupla…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BattleGirlIntro
+% var STR_VAR_1=42
+< I'm BATTLE GIRL {STR_VAR_1}!
+> Sou a LUTADORA {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BattleGirlMon1
+% var STR_VAR_1=72
+< I've been toughening up one\n
+< {STR_VAR_1}-using {STR_VAR_2} and
+> Venho fortalecendo um\n
+> {STR_VAR_2} que usa {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BattleGirlMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_1}-using {STR_VAR_2}!\p
+< Do you like that combo?\n
+< How about you and me join up?
+> um {STR_VAR_2} que usa {STR_VAR_1}!\p
+> Gostou da combinação?\n
+> Que tal a gente se juntar?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BattleGirlAccept
+< Why, thanks!\p
+< I'll get the registration done\n
+< right now!
+> Nossa, valeu!\p
+> Vou fazer o registro agora\n
+> mesmo!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BattleGirlReject
+< With you, I thought we could form\n
+< the ultimate tag team…
+> Com você, achei que formaríamos\n
+> a dupla definitiva…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CyclingTriathleteMIntro
+% var STR_VAR_1=42
+< I'm TRIATHLETE {STR_VAR_1}!
+> Sou o TRIATLETA {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CyclingTriathleteMMon1
+% var STR_VAR_1=72
+< I've been running with one {STR_VAR_2}\n
+< that knows how to use {STR_VAR_1}
+> Tenho corrido com um {STR_VAR_2}\n
+> que sabe usar {STR_VAR_1}
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CyclingTriathleteMMon2Ask
+% var STR_VAR_1=72
+< and one {STR_VAR_2} with {STR_VAR_1}!\p
+< We could be in a tag team.\n
+< Wouldn't that be great?
+> e um {STR_VAR_2} com {STR_VAR_1}!\p
+> A gente podia formar dupla.\n
+> Seria demais, né?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CyclingTriathleteMAccept
+< Thank you!\p
+< I'll go register us, and that's\n
+< right now!
+> Valeu!\p
+> Vou registrar a gente, e já é\n
+> agora!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CyclingTriathleteMReject
+< Aww, that's too bad. We would've been\n
+< the toughest tag team around!
+> Poxa, que pena. Seríamos a dupla\n
+> mais forte da região!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_TuberMIntro
+% var STR_VAR_1=42
+< Me?\n
+< I'm TUBER {STR_VAR_1}!
+> Eu?\n
+> Sou o BANHISTA {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_TuberMMon1
+% var STR_VAR_1=72
+< What do I have with me?\n
+< One {STR_VAR_2} with {STR_VAR_1} and
+> O que eu trouxe comigo?\n
+> Um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_TuberMMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}!\p
+< Hey?\n
+< You'll team up with me, right?
+> um {STR_VAR_2} com {STR_VAR_1}!\p
+> E aí?\n
+> Você vai formar dupla comigo, né?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_TuberMAccept
+< Okay!\p
+< I'll go register!\n
+< Let's be excellent together!
+> Beleza!\p
+> Vou me registrar!\n
+> Vamos arrasar juntos!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_TuberMReject
+< My POKéMON are tough for sure…\n
+< It's too bad you don't want to team up.
+> Meus POKéMON são fortes, com certeza…\n
+> Pena que você não quer formar dupla.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_GuitaristIntro
+% var STR_VAR_1=42
+< Yay-hey!\n
+< Call me GUITARIST {STR_VAR_1}!
+> Iê-iê!\n
+> Me chame de GUITARRISTA {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_GuitaristMon1
+% var STR_VAR_1=72
+< Check out my entourage!\n
+< One {STR_VAR_2} with {STR_VAR_1} and
+> Olha só a minha banda!\n
+> Um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_GuitaristMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}!\p
+< Yay-hey! Pretty wild, huh?\n
+< We'll have to do a duet in a tag team!
+> um {STR_VAR_2} com {STR_VAR_1}!\p
+> Iê-iê! Selvagem, né?\n
+> Temos que fazer um dueto em dupla!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_GuitaristAccept
+< Yay-hey! Right on!\n
+< I'll do that registration stuff now!
+> Iê-iê! Isso aí!\n
+> Vou fazer esse registro agora!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_GuitaristReject
+< My POKéMON rock hard!\n
+< You'll be sorry, I tell you!
+> Meus POKéMON arrasam no rock!\n
+> Você vai se arrepender, pode crer!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_GentlemanIntro
+% var STR_VAR_1=42
+< Pleased to meet you.\n
+< I am {STR_VAR_1}, a GENTLEMAN.
+> Muito prazer.\n
+> Sou {STR_VAR_1}, um CAVALHEIRO.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_GentlemanMon1
+% var STR_VAR_1=72
+< I am accompanied by my trusted\n
+< {STR_VAR_1}-using {STR_VAR_2} and
+> Estou acompanhado do meu fiel\n
+> {STR_VAR_2} que usa {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_GentlemanMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_1}-using {STR_VAR_2}.\p
+< May I ask you to join me in a tag-team\n
+< partnership arrangement?
+> um {STR_VAR_2} que usa {STR_VAR_1}.\p
+> Posso lhe pedir que se una a mim em\n
+> uma parceria de dupla?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_GentlemanAccept
+< Ah, I thank you for your trust.\n
+< I shall be done with the registration.
+> Ah, agradeço a sua confiança.\n
+> Vou concluir o registro.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_GentlemanReject
+< That is most unfortunate…\p
+< I shall look forward to the next\n
+< opportunity…
+> Que lástima…\p
+> Aguardarei a próxima\n
+> oportunidade…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanMIntro
+% var STR_VAR_1=42
+< Hello, I'm {STR_VAR_1},\n
+< and I'm a POKéFAN.
+> Olá, sou {STR_VAR_1},\n
+> e sou POKéFÃ.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanMMon1
+% var STR_VAR_1=72
+< I have with me now one {STR_VAR_2}\n
+< that knows the move {STR_VAR_1} and
+> Tenho comigo agora um {STR_VAR_2}\n
+> que sabe o golpe {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanMMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}.\p
+< Do you like what you see?\n
+< Why don't you be my tag partner?
+> um {STR_VAR_2} com {STR_VAR_1}.\p
+> Gostou do que viu?\n
+> Que tal ser a minha dupla?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanMAccept
+< Thank you!\n
+< I'll look after the registration!
+> Obrigado!\n
+> Eu cuido do registro!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanMReject
+< My POKéMON are top grade…\n
+< It's too bad you can't appreciate that.
+> Meus POKéMON são de primeira…\n
+> Que pena que você não valoriza isso.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_ExpertMIntro
+% var STR_VAR_1=42
+< Hm!\n
+< I am {STR_VAR_1}, and an EXPERT am I!
+> Hm!\n
+> Sou {STR_VAR_1}, e um ESPECIALISTA sou!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_ExpertMMon1
+% var STR_VAR_1=72
+< The POKéMON that I've toughened up are\n
+< one {STR_VAR_2} with {STR_VAR_1} and
+> Os POKéMON que fortaleci são\n
+> um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_ExpertMMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}!\p
+< What say you to a tag team with me?
+> um {STR_VAR_2} com {STR_VAR_1}!\p
+> O que diz de formar dupla comigo?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_ExpertMAccept
+< Hm!\n
+< I shall register us right away!\l
+< Let us both do our best!
+> Hm!\n
+> Vou nos registrar já!\l
+> Vamos dar o nosso melhor!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_ExpertMReject
+< I will hope that your choice is\n
+< indeed correct…
+> Espero que a sua escolha esteja\n
+> mesmo certa…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_ExpertFIntro
+% var STR_VAR_1=42
+< Hello, hello.\n
+< I'm {STR_VAR_1}, and I'm an EXPERT.
+> Olá, olá.\n
+> Sou {STR_VAR_1}, e sou uma ESPECIALISTA.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_ExpertFMon1
+% var STR_VAR_1=72
+< I've raised my POKéMON thoroughly.\n
+< One {STR_VAR_2} with {STR_VAR_1} and
+> Criei meus POKéMON com esmero.\n
+> Um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_ExpertFMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}--\n
+< they're what I have.\p
+< Wouldn't you like to team up with me?
+> um {STR_VAR_2} com {STR_VAR_1}:\n
+> é o que tenho.\p
+> Não gostaria de formar dupla comigo?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_ExpertFAccept
+< Good, good.\n
+< I'll see to the registration right away.
+> Bom, muito bom.\n
+> Cuido do registro agora mesmo.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_ExpertFReject
+< Perhaps we can form a team the next\n
+< time we meet.
+> Talvez possamos formar dupla da\n
+> próxima vez.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_DragonTamerIntro
+% var STR_VAR_1=42
+< I'm DRAGON TAMER {STR_VAR_1}!
+> Sou o DOMA-DRAGÃO {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_DragonTamerMon1
+% var STR_VAR_1=72
+< The team I've been toughening up is\n
+< one {STR_VAR_2} with {STR_VAR_1} and
+> A equipe que venho fortalecendo tem\n
+> um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_DragonTamerMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}!\p
+< How about it?\n
+< Want to be my partner?
+> um {STR_VAR_2} com {STR_VAR_1}!\p
+> Que tal?\n
+> Quer ser a minha dupla?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_DragonTamerAccept
+< Okay, I'll give it my best!\n
+< I'll go register now, all right?
+> Beleza, vou dar o meu melhor!\n
+> Vou me registrar agora, tá?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_DragonTamerReject
+< You're not going to find many tougher\n
+< partners than me!
+> Você não vai achar muitas duplas\n
+> mais fortes do que eu!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BirdKeeperIntro
+% var STR_VAR_1=42
+< I'm BIRD KEEPER {STR_VAR_1}!
+> Sou o ORNITÓLOGO {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BirdKeeperMon1
+% var STR_VAR_1=72
+< What POKéMON do I have?\n
+< One {STR_VAR_2} with {STR_VAR_1} and
+> Que POKéMON eu tenho?\n
+> Um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BirdKeeperMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}.\p
+< Don't you think we'd make a decent\n
+< tag team?
+> um {STR_VAR_2} com {STR_VAR_1}.\p
+> Não acha que formaríamos uma dupla\n
+> bacana?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BirdKeeperAccept
+< Great, thanks!\n
+< I'll look after the registration!
+> Ótimo, valeu!\n
+> Eu cuido do registro!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BirdKeeperReject
+< My POKéMON and I are strong.\n
+< What a letdown.
+> Meus POKéMON e eu somos fortes.\n
+> Que decepção.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_NinjaBoyIntro
+% var STR_VAR_1=42
+< I'm NINJA BOY {STR_VAR_1}!
+> Sou o MENINO NINJA {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_NinjaBoyMon1
+% var STR_VAR_1=72
+< My POKéMON team consists of one\n
+< {STR_VAR_2} with {STR_VAR_1} and
+> Minha equipe POKéMON tem um\n
+> {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_NinjaBoyMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}!\p
+< Let's be in a tag team together!
+> um {STR_VAR_2} com {STR_VAR_1}!\p
+> Vamos formar dupla!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_NinjaBoyAccept
+< Yay!\n
+< Let me go register!
+> Oba!\n
+> Deixa que eu me registro!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_NinjaBoyReject
+< You'll regret not having my tough\n
+< POKéMON on your side!
+> Você vai se arrepender de não ter meus\n
+> POKéMON fortes ao seu lado!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_ParasolLadyIntro
+% var STR_VAR_1=42
+< Hello!\n
+< I'm PARASOL LADY {STR_VAR_1}!
+> Olá!\n
+> Sou a DAMA PRAIANA {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_ParasolLadyMon1
+% var STR_VAR_1=72
+< Escorting me now are my {STR_VAR_2}\n
+< that uses {STR_VAR_1} and
+> Me escoltam agora o meu {STR_VAR_2}\n
+> que usa {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_ParasolLadyMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} that uses\n
+< {STR_VAR_1}.\p
+< Aren't they nice?\n
+< Care to join us in a tag team?
+> um {STR_VAR_2} que usa\n
+> {STR_VAR_1}.\p
+> Não são lindos?\n
+> Quer formar dupla com a gente?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_ParasolLadyAccept
+< Thanks a bunch!\p
+< I'll go register at the counter.\n
+< Let's not disappoint each other!
+> Muito obrigada!\p
+> Vou me registrar no balcão.\n
+> Vamos fazer bonito!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_ParasolLadyReject
+< My POKéMON are tremendously strong.\n
+< How disappointing…
+> Meus POKéMON são super fortes.\n
+> Que decepção…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BugManiacIntro
+% var STR_VAR_1=42
+< Hello.\n
+< I'm {STR_VAR_1}, and I'm a BUG MANIAC!
+> Olá.\n
+> Sou {STR_VAR_1}, um FÃ DE INSETO!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BugManiacMon1
+% var STR_VAR_1=72
+< I have found my POKéMON, yes.\n
+< One {STR_VAR_2} with {STR_VAR_1} and
+> Encontrei os meus POKéMON, sim.\n
+> Um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BugManiacMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}--\n
+< they are what I found.\p
+< Could I interest you in forming\n
+< a tag team?
+> um {STR_VAR_2} com {STR_VAR_1}:\n
+> foi o que encontrei.\p
+> Posso lhe interessar em formar\n
+> uma dupla?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BugManiacAccept
+< Okay!\n
+< Understood!\p
+< I won't be long with the registration!
+> Certo!\n
+> Entendido!\p
+> Não vou demorar com o registro!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_BugManiacReject
+< With the POKéMON I found, we wouldn't\n
+< have lost…
+> Com os POKéMON que encontrei, não\n
+> teríamos perdido…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SailorIntro
+% var STR_VAR_1=42
+< Ahoy, there!\n
+< I'm SAILOR {STR_VAR_1}!
+> Ei, grumete!\n
+> Sou o MARINHEIRO {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SailorMon1
+% var STR_VAR_1=72
+< Let me show you my pride and joy!\n
+< One {STR_VAR_2} with {STR_VAR_1} and
+> Deixa eu te mostrar meu orgulho!\n
+> Um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SailorMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}!\p
+< Of course you're not going to turn\n
+< me down. We will team up, right?
+> um {STR_VAR_2} com {STR_VAR_1}!\p
+> É claro que você não vai me\n
+> recusar. Vamos formar dupla, certo?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SailorAccept
+< I didn't expect any less!\n
+< I'll go register now.
+> Não esperava menos!\n
+> Vou me registrar agora.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SailorReject
+< We would've stormed through\n
+< the opposition! Too bad!
+> A gente teria varrido a\n
+> oposição! Que pena!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CollectorIntro
+% var STR_VAR_1=42
+< Hi, I'm {STR_VAR_1}.\n
+< I'm a COLLECTOR.
+> Oi, sou {STR_VAR_1}.\n
+> Sou um COLECIONADOR.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CollectorMon1
+% var STR_VAR_1=72
+< The jewels in my collection are\n
+< my {STR_VAR_2} with {STR_VAR_1} and
+> As joias da minha coleção são\n
+> o meu {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CollectorMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}!\p
+< Swell, huh?\n
+< We should be in a team together.
+> um {STR_VAR_2} com {STR_VAR_1}!\p
+> Maravilhosos, né?\n
+> A gente devia formar dupla.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CollectorAccept
+< Oh, yeah!\p
+< Well, let's not waste any time.\n
+< I'll go register the two of us.
+> Isso aí!\p
+> Bem, vamos sem perder tempo.\n
+> Vou registrar nós dois.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CollectorReject
+< Well, that's upsetting.\n
+< You don't appreciate my POKéMON.
+> Que chato.\n
+> Você não dá valor aos meus POKéMON.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PkmnRangerMIntro
+% var STR_VAR_1=42
+< Howdy, I'm {STR_VAR_1}.\n
+< I'm a POKéMON RANGER.
+> E aí, sou {STR_VAR_1}.\n
+> Sou um GUARDA POKéMON.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PkmnRangerMMon1
+% var STR_VAR_1=72
+< Keeping me company are one\n
+< {STR_VAR_1}-using {STR_VAR_2} and
+> Me fazem companhia um\n
+> {STR_VAR_2} que usa {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PkmnRangerMMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}!\p
+< Don't you think we'd make an impressive\n
+< tag team?
+> um {STR_VAR_2} com {STR_VAR_1}!\p
+> Não acha que formaríamos uma dupla\n
+> impressionante?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PkmnRangerMAccept
+< That's super!\n
+< I'll deal with the registration now.
+> Show!\n
+> Vou cuidar do registro agora.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PkmnRangerMReject
+< Next time, choose my POKéMON,\n
+< will you?
+> Da próxima vez, escolha os meus\n
+> POKéMON, tá?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PkmnRangerFIntro
+% var STR_VAR_1=42
+< My name's {STR_VAR_1}.\n
+< I'm a POKéMON RANGER!
+> Meu nome é {STR_VAR_1}.\n
+> Sou uma GUARDA POKéMON!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PkmnRangerFMon1
+% var STR_VAR_1=72
+< Let me tell you about my team. I have\n
+< one {STR_VAR_2} with {STR_VAR_1} and
+> Deixa eu falar da minha equipe. Tenho\n
+> um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PkmnRangerFMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}!\p
+< How would you like to form a tag team\n
+< with my little posse?
+> um {STR_VAR_2} com {STR_VAR_1}!\p
+> Que tal formar dupla com a minha\n
+> turminha?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PkmnRangerFAccept
+< We'll be at our best!\n
+< I'll get the registration done quick!
+> Vamos dar o nosso melhor!\n
+> Vou resolver o registro rapidinho!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PkmnRangerFReject
+< I hope you'll choose my POKéMON\n
+< next time.
+> Espero que escolha os meus POKéMON\n
+> da próxima vez.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_AromaLadyIntro
+% var STR_VAR_1=42
+< Pleased to meet you. I'm {STR_VAR_1}.\n
+< I consider myself an AROMA LADY.
+> Prazer em conhecer você. Sou {STR_VAR_1}.\n
+> Me considero uma DAMA AROMA.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_AromaLadyMon1
+% var STR_VAR_1=72
+< I travel with one {STR_VAR_2}\n
+< that uses {STR_VAR_1} and
+> Viajo com um {STR_VAR_2}\n
+> que usa {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_AromaLadyMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} that uses\n
+< {STR_VAR_1}.\p
+< I hope they strike your fancy.\n
+< Would you care to be my partner?
+> um {STR_VAR_2} que usa\n
+> {STR_VAR_1}.\p
+> Espero que lhe agradem.\n
+> Gostaria de ser a minha dupla?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_AromaLadyAccept
+< I'm honored by your acceptance.\n
+< I will go register right this instant.
+> Sinto-me honrada com a sua aceitação.\n
+> Vou me registrar agora mesmo.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_AromaLadyReject
+< It would be wonderful if we could form\n
+< a tag team the next time we meet.
+> Seria maravilhoso se formássemos\n
+> uma dupla da próxima vez.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_RuinManiacIntro
+% var STR_VAR_1=42
+< Want to know who I am?\n
+< I'm {STR_VAR_1}, the RUIN MANIAC!
+> Quer saber quem eu sou?\n
+> Sou {STR_VAR_1}, o ARQUEÓLOGO!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_RuinManiacMon1
+% var STR_VAR_1=72
+< The POKéMON that I have with me are\n
+< one {STR_VAR_2} with {STR_VAR_1} and
+> Os POKéMON que trouxe comigo são\n
+> um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_RuinManiacMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}!\p
+< Intriguing, eh?\n
+< How about you and I partner up?
+> um {STR_VAR_2} com {STR_VAR_1}!\p
+> Intrigante, hein?\n
+> Que tal fazermos dupla?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_RuinManiacAccept
+< That's a sound decision!\n
+< I'll go do the registration paperwork.
+> Decisão acertada!\n
+> Vou cuidar da papelada do registro.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_RuinManiacReject
+< Hmm…\n
+< I think my POKéMON are tough…
+> Hmm…\n
+> Acho que meus POKéMON são fortes…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CoolTrainerMIntro
+% var STR_VAR_1=42
+< I'm COOLTRAINER {STR_VAR_1}!
+> Sou TREINADOR ÁS {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CoolTrainerMMon1
+% var STR_VAR_1=72
+< The POKéMON I have right now are one\n
+< {STR_VAR_2} with {STR_VAR_1} and
+> Os POKéMON que tenho agora são um\n
+> {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CoolTrainerMMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}.\n
+< Cool, huh?\p
+< Don't you think it'd be pretty cool\n
+< if we made a tag team?
+> um {STR_VAR_2} com {STR_VAR_1}.\n
+> Irado, né?\p
+> Não seria irado se\n
+> formássemos uma dupla?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CoolTrainerMAccept
+< Cool!\n
+< I'll go do the registration in a flash!
+> Irado!\n
+> Vou fazer o registro num instante!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CoolTrainerMReject
+< I thought that we'd make just\n
+< the greatest team ever.
+> Achei que formaríamos a melhor\n
+> equipe de todas.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CoolTrainerFIntro
+% var STR_VAR_1=42
+< I'm COOLTRAINER {STR_VAR_1}!
+> Sou TREINADOR ÁS {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CoolTrainerFMon1
+% var STR_VAR_1=72
+< The team I've been raising has one\n
+< {STR_VAR_2} with {STR_VAR_1} and
+> A equipe que venho criando tem um\n
+> {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CoolTrainerFMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}.\p
+< Does that sound okay?\n
+< How about we become tag partners?
+> um {STR_VAR_2} com {STR_VAR_1}.\p
+> O que acha?\n
+> Que tal virarmos dupla?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CoolTrainerFAccept
+< Sounds A-OK!\n
+< I'd better do the registration.
+> Perfeito!\n
+> É melhor eu fazer o registro.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CoolTrainerFReject
+< I was thinking how we would be\n
+< one tough team…
+> Eu estava pensando que seríamos\n
+> uma equipe e tanto…
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokemaniacIntro
+% var STR_VAR_1=42
+< Heyo!\n
+< I'm {STR_VAR_1}, the POKéMANIAC!
+> Opa!\n
+> Sou {STR_VAR_1}, o POKéMANÍACO!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokemaniacMon1
+% var STR_VAR_1=72
+< What does a guy like me have?\n
+< One {STR_VAR_2} with {STR_VAR_1} and
+> O que um cara como eu tem?\n
+> Um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokemaniacMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1},\n
+< that's what!\p
+< Let's do it!\n
+< We'll stomp around as a tag team!
+> um {STR_VAR_2} com {STR_VAR_1},\n
+> é isso aí!\p
+> Bora lá!\n
+> Vamos pisar firme como uma dupla!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokemaniacAccept
+< Good call!\n
+< I'll register the both of us!
+> Boa escolha!\n
+> Vou registrar nós dois!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokemaniacReject
+< My POKéMON are brutal!\n
+< It's not my fault if you regret this!
+> Meus POKéMON são brutais!\n
+> Não me culpe se você se arrepender!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_KindlerIntro
+% var STR_VAR_1=42
+< Yo, there!\n
+< I'm KINDLER {STR_VAR_1}!
+> E aí!\n
+> Sou o COSPE-FOGO {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_KindlerMon1
+% var STR_VAR_1=72
+< You know what my training cooked up?\n
+< One {STR_VAR_2} with {STR_VAR_1} and
+> Sabe o que o meu treino cozinhou?\n
+> Um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_KindlerMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}!\p
+< Well, what do you say?\n
+< Want to form a tag team?
+> um {STR_VAR_2} com {STR_VAR_1}!\p
+> E então, o que me diz?\n
+> Quer formar dupla?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_KindlerAccept
+< All right!\n
+< I'll get on with the registration.
+> Beleza!\n
+> Vou cuidar do registro.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_KindlerReject
+< Promise you'll partner up with me\n
+< the next time we run into each other.
+> Promete que vai formar dupla comigo\n
+> da próxima vez que nos esbarrarmos.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CamperIntro
+% var STR_VAR_1=42
+< I'm {STR_VAR_1}, and I'm a CAMPER!
+> Sou {STR_VAR_1}, e sou um ESCOTEIRO!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CamperMon1
+% var STR_VAR_1=72
+< I've been raising one {STR_VAR_1}-\n
+< using {STR_VAR_2} and one
+> Venho criando um {STR_VAR_2}\n
+> que usa {STR_VAR_1} e um
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CamperMon2Ask
+% var STR_VAR_1=72
+< {STR_VAR_1}-using {STR_VAR_2}.\p
+< Do you think it'd be fun to team up?\n
+< I bet it would be!
+> {STR_VAR_2} que usa {STR_VAR_1}.\p
+> Acha que seria divertido formar dupla?\n
+> Aposto que seria!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CamperAccept
+< Yeah!\n
+< Off I go to register!
+> É isso!\n
+> Lá vou eu me registrar!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_CamperReject
+< Next time, okay?\n
+< I want to be on your team.
+> Na próxima, tá?\n
+> Quero estar na sua equipe.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PicnickerIntro
+% var STR_VAR_1=42
+< Hello!\n
+< I'm {STR_VAR_1}, and I'm a PICNICKER!
+> Olá!\n
+> Sou {STR_VAR_1}, e sou uma ESCOTEIRA!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PicnickerMon1
+% var STR_VAR_1=72
+< The POKéMON I've been taking are\n
+< one {STR_VAR_2} with {STR_VAR_1} and
+> Os POKéMON que tenho levado são\n
+> um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PicnickerMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}.\p
+< Are you interested in joining me\n
+< on a tag team?
+> um {STR_VAR_2} com {STR_VAR_1}.\p
+> Tem interesse em formar dupla\n
+> comigo?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PicnickerAccept
+< Why, thank you!\n
+< I will do the registration now.
+> Ora, obrigada!\n
+> Vou fazer o registro agora.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PicnickerReject
+< It would be nice if I could join you\n
+< some other time.
+> Seria legal se eu pudesse me juntar\n
+> a você outra hora.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PsychicMIntro
+% var STR_VAR_1=42
+< I'm PSYCHIC {STR_VAR_1}!
+> Sou o MÉDIUM {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PsychicMMon1
+% var STR_VAR_1=72
+< The twosome I've been raising are\n
+< one {STR_VAR_2} with {STR_VAR_1} and
+> Os dois que venho criando são\n
+> um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PsychicMMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}.\p
+< Would you like to form a tag team\n
+< with me?
+> um {STR_VAR_2} com {STR_VAR_1}.\p
+> Quer formar dupla\n
+> comigo?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PsychicMAccept
+< Sure thing!\n
+< I'll take care of the registration!
+> Claro!\n
+> Cuido do registro!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PsychicMReject
+< If we meet again, that's when I'd like\n
+< to team up with you.
+> Se nos encontrarmos de novo, aí sim\n
+> quero formar dupla com você.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PsychicFIntro
+% var STR_VAR_1=42
+< I'm {STR_VAR_1}.\n
+< I'm a PSYCHIC.
+> Sou {STR_VAR_1}.\n
+> Sou uma MÉDIUM.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PsychicFMon1
+% var STR_VAR_1=72
+< One {STR_VAR_2} with {STR_VAR_1} and
+> Um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PsychicFMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}--\n
+< they're my disciples.\p
+< Doesn't the idea of forming a tag-team\n
+< partnership intrigue you?
+> um {STR_VAR_2} com {STR_VAR_1}:\n
+> são os meus discípulos.\p
+> A ideia de formar uma dupla\n
+> não desperta a sua curiosidade?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PsychicFAccept
+< Thank you.\n
+< I'll go deal with the registration.
+> Obrigada.\n
+> Vou cuidar do registro.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PsychicFReject
+< I hope there will be another chance\n
+< to forge an alliance.
+> Espero que haja outra chance de\n
+> forjar uma aliança.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SchoolKidFIntro
+% var STR_VAR_1=42
+< I'm SCHOOL KID {STR_VAR_1}!
+> Sou a ESTUDANTE {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SchoolKidFMon1
+% var STR_VAR_1=72
+< One {STR_VAR_1}-using {STR_VAR_2}
+> Um {STR_VAR_2} que usa {STR_VAR_1}
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SchoolKidFMon2Ask
+% var STR_VAR_1=72
+< and one {STR_VAR_1}-using\n
+< {STR_VAR_2} are my POKéMON pair.\p
+< May I please be your partner on\n
+< a tag team?
+> e um {STR_VAR_2} que usa\n
+> {STR_VAR_1} são o meu par de POKéMON.\p
+> Posso ser a sua dupla?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SchoolKidFAccept
+< Ooh, thank you!\n
+< I'll register at the counter right away!
+> Oba, obrigada!\n
+> Vou me registrar no balcão já!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SchoolKidFReject
+< Please?\n
+< May I join you the next time?
+> Por favor?\n
+> Posso ir com você da próxima vez?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PkmnBreederFIntro
+% var STR_VAR_1=42
+< Hiya! The name's {STR_VAR_1}!\n
+< I'm a POKéMON BREEDER!
+> Oi! Meu nome é {STR_VAR_1}!\n
+> Sou uma CRIADORA POKéMON!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PkmnBreederFMon1
+% var STR_VAR_1=72
+< The POKéMON I've raised are one\n
+< {STR_VAR_1}-using {STR_VAR_2} and
+> Os POKéMON que criei são um\n
+> {STR_VAR_2} que usa {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PkmnBreederFMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_1}-using {STR_VAR_2}.\p
+< Sound interesting?\n
+< How about we form a tag team, then?
+> um {STR_VAR_2} que usa {STR_VAR_1}.\p
+> Interessante, né?\n
+> Então que tal formarmos dupla?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PkmnBreederFAccept
+< All righty!\n
+< You leave the registration to me!
+> Beleza!\n
+> Deixa o registro comigo!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PkmnBreederFReject
+< You have to team up with me next time,\n
+< all right?
+> Da próxima vez você tem que formar\n
+> dupla comigo, tá?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanFIntro
+% var STR_VAR_1=42
+< I'm {STR_VAR_1}, and I'm proud to say\n
+< that I am a POKéFAN.
+> Sou {STR_VAR_1}, e tenho orgulho de\n
+> dizer que sou POKéFÃ.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanFMon1
+% var STR_VAR_1=72
+< The darling POKéMON I've raised are\n
+< one {STR_VAR_2} with {STR_VAR_1} and
+> Os queridinhos que criei são\n
+> um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanFMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}.\p
+< Aren't they just the cutest?\n
+< We ought to make a team!
+> um {STR_VAR_2} com {STR_VAR_1}.\p
+> Não são fofos demais?\n
+> A gente tem que formar uma dupla!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanFAccept
+< Thank you, dear!\n
+< I'll be on my way to register!
+> Obrigada, meu bem!\n
+> Já vou me registrar!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_PokefanFReject
+< My darling POKéMON are the best,\n
+< I'll have you know. How annoying!
+> Meus queridinhos são os melhores,\n
+> viu? Que coisa chata!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SwimmerFIntro
+% var STR_VAR_1=42
+< Hi, I'm SWIMMER {STR_VAR_1}.
+> Oi, sou a NADADORA {STR_VAR_1}.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SwimmerFMon1
+% var STR_VAR_1=72
+< One {STR_VAR_1}-using {STR_VAR_2}
+> Um {STR_VAR_2} que usa {STR_VAR_1}
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SwimmerFMon2Ask
+% var STR_VAR_1=72
+< and one {STR_VAR_1}-using\n
+< {STR_VAR_2} are what I've trained.\p
+< You and me, let's make a tag team.
+> e um {STR_VAR_2} que usa\n
+> {STR_VAR_1} são os que treinei.\p
+> Eu e você, vamos formar uma dupla.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SwimmerFAccept
+< That's cool!\n
+< I'll register the two of us.
+> Legal!\n
+> Vou registrar a gente.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SwimmerFReject
+< If we meet again, you owe me\n
+< a tag team!
+> Se nos encontrarmos de novo, você me\n
+> deve uma dupla!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SwimmingTriathleteMIntro
+% var STR_VAR_1=42
+< What's happening?\n
+< I'm {STR_VAR_1}, and I'm a TRIATHLETE.
+> E aí, tudo certo?\n
+> Sou {STR_VAR_1}, TRIATLETA.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SwimmingTriathleteMMon1
+% var STR_VAR_1=72
+< I got a couple decent POKéMON.\n
+< One {STR_VAR_2} with {STR_VAR_1} and
+> Tenho uns POKéMON bacanas.\n
+> Um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SwimmingTriathleteMMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}!\p
+< It'd be neat if we made a tag team\n
+< together, so how about it?
+> um {STR_VAR_2} com {STR_VAR_1}!\p
+> Seria legal formarmos dupla, então\n
+> que tal?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SwimmingTriathleteMAccept
+< Right on!\n
+< You wait while I register, okay?
+> Isso aí!\n
+> Espera enquanto eu me registro, tá?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SwimmingTriathleteMReject
+< I expect you'll let me join you\n
+< next time, how's that?
+> Espero que me deixe ir com você\n
+> da próxima vez, combinado?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SwimmingTriathleteFIntro
+% var STR_VAR_1=42
+< I'm the TRIATHLETE {STR_VAR_1}!
+> Sou a TRIATLETA {STR_VAR_1}!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SwimmingTriathleteFMon1
+% var STR_VAR_1=72
+< One {STR_VAR_2} with {STR_VAR_1} and
+> Um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SwimmingTriathleteFMon2Ask
+% var STR_VAR_1=72
+< another {STR_VAR_2} that knows how\n
+< to use {STR_VAR_1}. That's my pair.\p
+< What do you think?\n
+< We'd make a good team, I'd say.
+> outro {STR_VAR_2} que sabe usar\n
+> {STR_VAR_1}. Esse é o meu par.\p
+> O que acha?\n
+> Seríamos uma boa equipe, eu diria.
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SwimmingTriathleteFAccept
+< I like that answer!\n
+< I'll get done with registration fast!
+> Gostei dessa resposta!\n
+> Vou resolver o registro rapidinho!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SwimmingTriathleteFReject
+< You'll give me another chance to form\n
+< a partnership, won't you?
+> Você vai me dar outra chance de\n
+> formar dupla, não vai?
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SwimmerMIntro
+% var STR_VAR_1=42
+< Hi, there! Hello!\n
+< I'm {STR_VAR_1}, and I'm a SWIMMER!
+> Oi, oi, olá!\n
+> Sou {STR_VAR_1}, o NADADOR!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SwimmerMMon1
+% var STR_VAR_1=72
+< Check out what I've been raising!\n
+< One {STR_VAR_2} with {STR_VAR_1} and
+> Olha o que eu venho criando!\n
+> Um {STR_VAR_2} com {STR_VAR_1} e
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SwimmerMMon2Ask
+% var STR_VAR_1=72
+< one {STR_VAR_2} with {STR_VAR_1}!\p
+< Sweet, huh?\n
+< It'd be sweet to form a team, too!
+> um {STR_VAR_2} com {STR_VAR_1}!\p
+> Massa, né?\n
+> Seria massa formar uma dupla também!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SwimmerMAccept
+< Much obliged!\n
+< I'll get this registration thing done!
+> Muito obrigado!\n
+> Vou resolver esse registro!
+
+@ BattleFrontier_BattleTowerMultiPartnerRoom_Text_SwimmerMReject
+< If we meet again, you have to team up\n
+< with me. You'll do that, right?
+> Se nos encontrarmos de novo, você tem\n
+> que formar dupla comigo. Combinado?
+
