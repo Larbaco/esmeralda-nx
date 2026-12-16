@@ -2,12 +2,45 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080b11" media="(prefers-color-scheme: dark)">
 <title>Companion</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
 </head>
-<body>
-<p id="status">Companion placeholder</p>
-<script src="/app.js"></script>
+<body class="nodata">
+<div class="top">
+  <header class="bar">
+    <h1 id="title">Companion</h1>
+    <span id="dot" class="dot idle" role="img" aria-label=""></span>
+    <button id="theme" class="theme" type="button"></button>
+  </header>
+  <div id="banner" class="banner" role="status" aria-live="polite" hidden></div>
+</div>
+
+<main id="main">
+  <section id="msg" class="msg" aria-live="polite">
+    <h2 id="msg-title"></h2>
+    <p id="msg-hint"></p>
+  </section>
+  <section id="p-party" class="panel" role="tabpanel" aria-labelledby="t-party" hidden></section>
+  <section id="p-battle" class="panel" role="tabpanel" aria-labelledby="t-battle" hidden></section>
+  <section id="p-where" class="panel" role="tabpanel" aria-labelledby="t-where" hidden></section>
+  <section id="p-trainer" class="panel" role="tabpanel" aria-labelledby="t-trainer" hidden></section>
+  <section id="p-bag" class="panel" role="tabpanel" aria-labelledby="t-bag" hidden></section>
+</main>
+
+<nav id="tabs" class="tabs" role="tablist">
+  <button id="t-party" class="tab" type="button" role="tab" data-tab="party" aria-selected="true">Party</button>
+  <button id="t-battle" class="tab" type="button" role="tab" data-tab="battle" aria-selected="false">Battle</button>
+  <button id="t-where" class="tab" type="button" role="tab" data-tab="where" aria-selected="false">Where</button>
+  <button id="t-trainer" class="tab" type="button" role="tab" data-tab="trainer" aria-selected="false">Trainer</button>
+  <button id="t-bag" class="tab" type="button" role="tab" data-tab="bag" aria-selected="false">Bag</button>
+</nav>
+
+<noscript><p class="msg">This page needs JavaScript. Esta p&aacute;gina precisa de JavaScript.</p></noscript>
 </body>
 </html>
