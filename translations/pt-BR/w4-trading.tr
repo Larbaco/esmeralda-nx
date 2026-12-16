@@ -1,0 +1,132 @@
+@ src/data/trade.h:sText_SpaceMove
+<  MOVE
+>  GOLPE
+
+@ src/data/trade.h:sText_Lv
+< Lv. 
+> NV. 
+
+@ src/data/trade.h:sText_IsThisTradeOkay
+< Is this trade okay?
+> Confirma a troca?
+
+@ src/data/trade.h:sText_Cancel
+< CANCEL
+> CANCELAR
+
+@ src/data/trade.h:sText_ChooseAPkmn
+< Choose a POKéMON.
+> Escolha um POKéMON.
+
+@ src/data/trade.h:sText_Summary
+< SUMMARY
+> RESUMO
+
+@ src/data/trade.h:sText_Trade
+< TRADE
+> TROCAR
+
+@ src/data/trade.h:sText_CancelTrade
+< Cancel trade?
+> Cancelar a troca?
+
+@ src/data/trade.h:sText_Summary2
+< SUMMARY
+> RESUMO
+
+@ src/data/trade.h:sText_Trade2
+< TRADE
+> TROCAR
+
+@ src/data/trade.h:sText_CommunicationStandby
+< {COLOR DARK_GRAY}{HIGHLIGHT WHITE}{SHADOW LIGHT_GRAY}Communication standby…\n
+< Please wait.
+> {COLOR DARK_GRAY}{HIGHLIGHT WHITE}{SHADOW LIGHT_GRAY}Aguardando conexão…\n
+> Por favor, espere.
+
+@ src/data/trade.h:sText_TheTradeHasBeenCanceled
+< {COLOR DARK_GRAY}{HIGHLIGHT WHITE}{SHADOW LIGHT_GRAY}The trade has\n
+< been canceled.
+> {COLOR DARK_GRAY}{HIGHLIGHT WHITE}{SHADOW LIGHT_GRAY}A troca foi cancelada.
+
+@ src/data/trade.h:sText_OnlyPkmnForBattle
+< That's your only\n
+< POKéMON for battle.
+> Esse é seu único POKéMON em\n
+> condições de batalhar.
+
+@ src/data/trade.h:sText_WaitingForYourFriend
+< {COLOR DARK_GRAY}{HIGHLIGHT WHITE}{SHADOW LIGHT_GRAY}Waiting for your friend\n
+< to finish…
+> {COLOR DARK_GRAY}{HIGHLIGHT WHITE}{SHADOW LIGHT_GRAY}Esperando seu amigo terminar…
+
+@ src/data/trade.h:sText_YourFriendWantsToTrade
+< Your friend wants\n
+< to trade POKéMON.
+> Seu amigo quer trocar POKéMON.
+
+@ gText_MysteryEventBerry
+< Obtained a {STR_VAR_2} BERRY!\n
+< Dad has it at PETALBURG GYM.
+> Você ganhou a FRUTA {STR_VAR_2}!\n
+> Com seu pai no GIN. PETALBURG.
+
+@ gText_MysteryEventBerryTransform
+< The {STR_VAR_1} BERRY transformed into\n
+< one {STR_VAR_2} BERRY.
+> A FRUTA {STR_VAR_1} virou uma FRUTA\n
+> {STR_VAR_2}.
+
+@ gText_MysteryEventBerryObtained
+< The {STR_VAR_1} BERRY has already been\n
+< obtained.
+> Você já recebeu a FRUTA {STR_VAR_1}.
+
+@ gText_MysteryEventSpecialRibbon
+< A special RIBBON was awarded to\n
+< your party POKéMON.
+> Os POKéMON da sua equipe\n
+> receberam uma FITA especial.
+
+@ gText_MysteryEventNationalDex
+< The POKéDEX has been upgraded\n
+< with the NATIONAL MODE.
+> A POKéDEX recebeu o MODO\n
+> NACIONAL.
+
+@ gText_MysteryEventRareWord
+< A rare word has been added.
+> Uma palavra rara foi adicionada.
+
+@ gText_MysteryEventSentOver
+< {STR_VAR_1} was sent over!
+> Envio de {STR_VAR_1} concluído!
+
+@ gText_MysteryEventFullParty
+< Your party is full.\n
+< {STR_VAR_1} could not be sent over.
+> Sua equipe está cheia.\n
+> Não deu pra enviar {STR_VAR_1}.
+
+@ gText_MysteryEventNewTrainer
+< A new TRAINER has arrived in\n
+< HOENN.
+> Um novo TREINADOR chegou a\n
+> HOENN.
+
+@ gText_MysteryEventNewAdversaryInBattleTower
+< A new adversary has arrived in the\n
+< BATTLE TOWER.
+> Um novo adversário chegou à\n
+> TORRE DE BATALHA.
+
+@ gText_MysteryEventCantBeUsed
+< This data can't be used in\n
+< this version.
+> Estes dados não podem ser\n
+> usados nesta versão.
+
+@ src/mystery_gift_scripts.c:sText_CanceledReadingCard
+< Canceled reading\n
+< the Card.
+> Leitura do cartão cancelada.

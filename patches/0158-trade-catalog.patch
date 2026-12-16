@@ -1,0 +1,35 @@
+Subject: [PATCH] Include translated trade and event messages
+
+diff --git a/src/data/trade.h b/src/data/trade.h
+--- a/src/data/trade.h
++++ b/src/data/trade.h
+@@ -1203,3 +1203,7 @@
+     {16, -1},
+     {}
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_trade_h.inc"
++#endif
+diff --git a/src/mystery_event_msg.c b/src/mystery_event_msg.c
+--- a/src/mystery_event_msg.c
++++ b/src/mystery_event_msg.c
+@@ -11,3 +11,7 @@
+ const u8 gText_MysteryEventNewTrainer[] = _("A new TRAINER has arrived in\nHOENN.");
+ const u8 gText_MysteryEventNewAdversaryInBattleTower[] = _("A new adversary has arrived in the\nBATTLE TOWER.");
+ const u8 gText_MysteryEventCantBeUsed[] = _("This data can't be used in\nthis version.");
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_mystery_event_msg_c.inc"
++#endif
+diff --git a/src/mystery_gift_scripts.c b/src/mystery_gift_scripts.c
+--- a/src/mystery_gift_scripts.c
++++ b/src/mystery_gift_scripts.c
+@@ -215,3 +215,7 @@
+     {SVR_GOTO_IF_EQ, HAS_NO_CARD, sServerScript_SendCard},
+     {SVR_GOTO, .ptr = sServerScript_HasCard} // HAS_SAME_CARD
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_mystery_gift_scripts_c.inc"
++#endif
