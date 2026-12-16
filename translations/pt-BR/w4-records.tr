@@ -1,0 +1,1108 @@
+@ MatchCall_BattleFrontierStreakText1
+< Hi! This is {STR_VAR_1}.\n
+< I heard the news!\p
+< They say you did excellent at\n
+< the {STR_VAR_2}.\p
+< It's awesome, {STR_VAR_3} straight wins?\n
+< See you!
+> Oi! Aqui é {STR_VAR_1}. Soube da\n
+> novidade!\p
+> Dizem que você arrasou! O lugar se\n
+> chama {STR_VAR_2},\l
+> né?\p
+> Que incrível! {STR_VAR_3} vitórias\n
+> seguidas? Até mais!
+
+@ MatchCall_BattleFrontierRecordStreakText1
+< Hi! This is {STR_VAR_1}.\n
+< I heard the news!\p
+< They say you did excellent at\n
+< the {STR_VAR_2}.\p
+< It's awesome--{STR_VAR_3} straight wins?\n
+< See you!
+> Oi! Aqui é {STR_VAR_1}. Soube da\n
+> novidade!\p
+> Dizem que você arrasou! O lugar se\n
+> chama {STR_VAR_2},\l
+> né?\p
+> Que incrível! {STR_VAR_3} vitórias\n
+> seguidas? Até mais!
+
+@ MatchCall_BattleFrontierStreakText2
+< Hello, it's {STR_VAR_1}!\n
+< I heard about you!\p
+< They said you won {STR_VAR_3} straight\n
+< battles at the {STR_VAR_2}.\p
+< That's special! I should try\n
+< harder, too! See you!
+> Olá, aqui é {STR_VAR_1}! Ouvi falar\n
+> de você!\p
+> Dizem que você venceu {STR_VAR_3}\n
+> batalhas seguidas em um lugar\l
+> chamado\l
+> {STR_VAR_2}.\p
+> Que feito! Também preciso me\n
+> esforçar mais! Até mais!
+
+@ MatchCall_BattleFrontierRecordStreakText2
+< Hello, it's {STR_VAR_1}!\n
+< I heard about you!\p
+< They said you won {STR_VAR_3} straight\n
+< battles at the {STR_VAR_2}.\p
+< That's special! I should try\n
+< harder, too! See you!
+> Olá, aqui é {STR_VAR_1}! Ouvi falar\n
+> de você!\p
+> Dizem que você venceu {STR_VAR_3}\n
+> batalhas seguidas em um lugar\l
+> chamado\l
+> {STR_VAR_2}.\p
+> Que feito! Também preciso me\n
+> esforçar mais! Até mais!
+
+@ MatchCall_BattleFrontierStreakText3
+< Hey there, {PLAYER}!\n
+< It's me, {STR_VAR_1}.\p
+< I heard you went on a tear at\n
+< the {STR_VAR_2}!\p
+< A big {STR_VAR_3}-win streak…\n
+< That is a big record, isn't it?\p
+< I'd better get it together, too!\n
+< Catch you soon!
+> E aí, {PLAYER}! Sou eu, {STR_VAR_1}.\p
+> Ouvi dizer que você arrasou por lá!\n
+> Foi no desafio de\l
+> {STR_VAR_2}, né?\p
+> Uma sequência de {STR_VAR_3} vitórias… É\n
+> um baita recorde, hein?\p
+> Preciso tomar jeito também! Até já!
+
+@ MatchCall_BattleFrontierRecordStreakText3
+< Hey there, {PLAYER}!\n
+< It's me, {STR_VAR_1}.\p
+< I heard you went on a tear at\n
+< the {STR_VAR_2}!\p
+< A big {STR_VAR_3}-win streak…\n
+< That is a big record, isn't it?\p
+< I'd better get it together, too!\n
+< Catch you soon!
+> E aí, {PLAYER}! Sou eu, {STR_VAR_1}.\p
+> Ouvi dizer que você arrasou por lá!\n
+> Foi no desafio de\l
+> {STR_VAR_2}, né?\p
+> Uma sequência de {STR_VAR_3} vitórias… É\n
+> um baita recorde, hein?\p
+> Preciso tomar jeito também! Até já!
+
+@ MatchCall_BattleFrontierStreakText4
+< Hey, {PLAYER}{KUN}.\n
+< {STR_VAR_1} here. What's up?\p
+< There's a rumor going around that\n
+< you strung together {STR_VAR_3} straight\l
+< wins at the {STR_VAR_2}.\p
+< I'd better step it up, too.\n
+< See you!
+> Ei, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\n
+> Tudo bem?\p
+> Tem um boato de que você conseguiu\n
+> {STR_VAR_3} vitórias seguidas no desafio\l
+> de {STR_VAR_2}.\p
+> Também preciso caprichar mais. Até\n
+> mais!
+
+@ MatchCall_BattleFrontierRecordStreakText4
+< Hey, {PLAYER}{KUN}.\n
+< {STR_VAR_1} here. What's up?\p
+< There's a rumor going around that\n
+< you strung together {STR_VAR_3} straight\l
+< wins at the {STR_VAR_2}.\p
+< I'd better step it up, too.\n
+< See you!
+> Ei, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\n
+> Tudo bem?\p
+> Tem um boato de que você conseguiu\n
+> {STR_VAR_3} vitórias seguidas no desafio\l
+> de {STR_VAR_2}.\p
+> Também preciso caprichar mais. Até\n
+> mais!
+
+@ MatchCall_BattleFrontierStreakText5
+< Hiya, {PLAYER}{KUN}!\n
+< It's {STR_VAR_1}.\p
+< You were at the {STR_VAR_2}\n
+< and won {STR_VAR_3} battles in a row?\l
+< Isn't that something!\p
+< I'd better work on my POKéMON more.\n
+< See you soon!
+> Opa, {PLAYER}{KUN}! Aqui é {STR_VAR_1}.\p
+> Você foi ao desafio de\n
+> {STR_VAR_2} e\l
+> venceu {STR_VAR_3} batalhas seguidas?\l
+> Que coisa!\p
+> Preciso treinar mais meus POKéMON.\n
+> Até já!
+
+@ MatchCall_BattleFrontierRecordStreakText5
+< Hiya, {PLAYER}{KUN}!\n
+< It's {STR_VAR_1}.\p
+< You were at the {STR_VAR_2}\n
+< and won {STR_VAR_3} battles in a row?\l
+< Isn't that something!\p
+< Me? I'd say I'm coming along.\n
+< See you soon!
+> Opa, {PLAYER}{KUN}! Aqui é {STR_VAR_1}.\p
+> Você foi ao desafio de\n
+> {STR_VAR_2} e\l
+> venceu {STR_VAR_3} batalhas seguidas?\l
+> Que coisa!\p
+> Eu? Até que estou progredindo. Até\n
+> já!
+
+@ MatchCall_BattleFrontierStreakText6
+< Hey, {PLAYER}{KUN}.\n
+< {STR_VAR_1} here. How are you?\p
+< By the way, I heard you pulled off\n
+< the feat of {STR_VAR_3} straight wins at\l
+< the {STR_VAR_2}.\p
+< That inspires me to focus on\n
+< raising my team.
+> Ei, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\n
+> Como vai?\p
+> Por falar nisso, soube que você\n
+> conseguiu a façanha de vencer\l
+> {STR_VAR_3} vezes seguidas no desafio\l
+> de {STR_VAR_2}.\p
+> Isso me dá vontade de me dedicar\n
+> mais ao treino da minha equipe.
+
+@ MatchCall_BattleFrontierRecordStreakText6
+< Hey, {PLAYER}{KUN}.\n
+< {STR_VAR_1} here. How are you?\p
+< By the way, I heard you pulled off\n
+< the feat of {STR_VAR_3} straight wins at\l
+< the {STR_VAR_2}.\p
+< I'd better try harder myself!\n
+< See you soon!
+> Ei, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\n
+> Como vai?\p
+> Por falar nisso, soube que você\n
+> conseguiu a façanha de vencer\l
+> {STR_VAR_3} vezes seguidas no desafio\l
+> de {STR_VAR_2}.\p
+> Também preciso me esforçar mais!\n
+> Até já!
+
+@ MatchCall_BattleFrontierStreakText7
+< …Er, {PLAYER}{KUN}?\n
+< {STR_VAR_1} here…\p
+< Oh, yeah, you were over at\n
+< the {STR_VAR_2}, right?\p
+< And you won {STR_VAR_3} battles in a row.\p
+< Oh, there goes a rare POKéMON!\n
+< I have to go!
+> …É… {PLAYER}{KUN}? Aqui é {STR_VAR_1}…\p
+> Ah, é, você participou do desafio\n
+> de {STR_VAR_2}, né?\p
+> E venceu {STR_VAR_3} batalhas seguidas.\p
+> Opa, ali vai um POKéMON raro! Tenho\n
+> que ir!
+
+@ MatchCall_BattleFrontierRecordStreakText7
+< …Er, {PLAYER}{KUN}?\n
+< {STR_VAR_1} here…\p
+< Oh, yeah, you were over at\n
+< the {STR_VAR_2}, right?\p
+< And you won {STR_VAR_3} battles in a row.\p
+< Oh, there goes a rare POKéMON!\n
+< I have to go!
+> …É… {PLAYER}{KUN}? Aqui é {STR_VAR_1}…\p
+> Ah, é, você participou do desafio\n
+> de {STR_VAR_2}, né?\p
+> E venceu {STR_VAR_3} batalhas seguidas.\p
+> Opa, ali vai um POKéMON raro! Tenho\n
+> que ir!
+
+@ MatchCall_BattleFrontierStreakText8
+< Oh, {PLAYER}{KUN}, how do you do?\n
+< This is {STR_VAR_1} speaking.\l
+< I hope you're doing well.\p
+< Oh, but, you are. I've heard that\n
+< you won {STR_VAR_3} matches in a row at\l
+< the {STR_VAR_2}.\p
+< That's very impressive!\n
+< I hope you stay successful.
+> Ah, {PLAYER}{KUN}, como vai? Quem fala é\n
+> {STR_VAR_1}. Espero que esteja\l
+> tudo bem.\p
+> Ah, mas claro que está. Soube que\n
+> venceu {STR_VAR_3} batalhas seguidas no\l
+> desafio de\l
+> {STR_VAR_2}.\p
+> Impressionante! Espero que\n
+> continue fazendo sucesso.
+
+@ MatchCall_BattleFrontierRecordStreakText8
+< Oh, {PLAYER}{KUN}, how do you do?\n
+< This is {STR_VAR_1} speaking.\l
+< I hope you're doing well.\p
+< Oh, but, you are. I've heard that\n
+< you won {STR_VAR_3} matches in a row at\l
+< the {STR_VAR_2}.\p
+< That's very impressive!\n
+< I'd better work on my POKéMON, too!
+> Ah, {PLAYER}{KUN}, como vai? Quem fala é\n
+> {STR_VAR_1}. Espero que esteja\l
+> tudo bem.\p
+> Ah, mas claro que está. Soube que\n
+> venceu {STR_VAR_3} batalhas seguidas no\l
+> desafio de\l
+> {STR_VAR_2}.\p
+> Impressionante! Preciso treinar\n
+> meus POKéMON também!
+
+@ MatchCall_BattleFrontierStreakText9
+< Oh, {PLAYER}{KUN}, hi there!\n
+< This is {STR_VAR_1}!\p
+< I heard! Your {STR_VAR_3}-win streak at\n
+< the {STR_VAR_2}!\p
+< That is so cool!\n
+< I'd better try harder, too!
+> Ah, oi, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}!\p
+> Eu soube! {STR_VAR_3} vitórias seguidas\n
+> no desafio de\l
+> {STR_VAR_2}!\p
+> Que demais! Também preciso me\n
+> esforçar mais!
+
+@ MatchCall_BattleFrontierRecordStreakText9
+< Oh, {PLAYER}{KUN}, hi there!\n
+< This is {STR_VAR_1}!\p
+< I heard! Your {STR_VAR_3}-win streak at\n
+< the {STR_VAR_2}!\p
+< That is so cool!\n
+< I'd better try harder, too!
+> Ah, oi, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}!\p
+> Eu soube! {STR_VAR_3} vitórias seguidas\n
+> no desafio de\l
+> {STR_VAR_2}!\p
+> Que demais! Também preciso me\n
+> esforçar mais!
+
+@ MatchCall_BattleFrontierStreakText10
+< Oh, {PLAYER}{KUN}, hello…\n
+< This is {STR_VAR_1}.\p
+< You won {STR_VAR_3} straight battles at\n
+< the {STR_VAR_2}?\p
+< That's quite the accomplishment.\n
+< I need to work harder.
+> Ah, olá, {PLAYER}{KUN}… Aqui é\n
+> {STR_VAR_1}.\p
+> Você venceu {STR_VAR_3} batalhas\n
+> seguidas no desafio de\l
+> {STR_VAR_2}?\p
+> Que conquista e tanto. Preciso me\n
+> esforçar mais.
+
+@ MatchCall_BattleFrontierRecordStreakText10
+< Oh, {PLAYER}{KUN}, hello…\n
+< This is {STR_VAR_1}.\p
+< You won {STR_VAR_3} straight battles at\n
+< the {STR_VAR_2}?\p
+< That's quite the accomplishment.\n
+< I need to work harder.
+> Ah, olá, {PLAYER}{KUN}… Aqui é\n
+> {STR_VAR_1}.\p
+> Você venceu {STR_VAR_3} batalhas\n
+> seguidas no desafio de\l
+> {STR_VAR_2}?\p
+> Que conquista e tanto. Preciso me\n
+> esforçar mais.
+
+@ MatchCall_BattleFrontierStreakText11
+< Ah, {PLAYER}{KUN}.\n
+< This is {STR_VAR_1}.\p
+< I hear you're the terror of\n
+< the {STR_VAR_2}?\p
+< You won, what, {STR_VAR_3} matches in\n
+< a row?\p
+< You're good, you.\n
+< I wonder how many I can win?
+> Ah, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\p
+> Pelo que ouvi, é só falar em\n
+> {STR_VAR_2} que já\l
+> lembram de você!\p
+> Foram quantas? {STR_VAR_3} vitórias\n
+> seguidas?\p
+> Você manda bem, hein? Quantas será\n
+> que eu consigo?
+
+@ MatchCall_BattleFrontierRecordStreakText11
+< Ah, {PLAYER}{KUN}.\n
+< This is {STR_VAR_1}.\p
+< I hear you're the terror of\n
+< the {STR_VAR_2}?\p
+< You won, what, {STR_VAR_3} matches in\n
+< a row?\p
+< You're good, you.\n
+< I wonder how many I can win?
+> Ah, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\p
+> Pelo que ouvi, é só falar em\n
+> {STR_VAR_2} que já\l
+> lembram de você!\p
+> Foram quantas? {STR_VAR_3} vitórias\n
+> seguidas?\p
+> Você manda bem, hein? Quantas será\n
+> que eu consigo?
+
+@ MatchCall_BattleFrontierStreakText12
+< Hello, {PLAYER}{KUN}.\n
+< It's me, {STR_VAR_1}.\l
+< Are you keeping well?\p
+< Someone passed on word about you.\n
+< How you won {STR_VAR_3} straight battles\l
+< at a place named {STR_VAR_2}?\p
+< That's quite the tale.\n
+< See you!
+> Olá, {PLAYER}{KUN}. Sou eu, {STR_VAR_1}.\n
+> Está tudo bem?\p
+> Me contaram uma história sua. Você\n
+> venceu {STR_VAR_3} batalhas seguidas\l
+> num lugar chamado\l
+> {STR_VAR_2}?\p
+> Que história e tanto! Até mais!
+
+@ MatchCall_BattleFrontierRecordStreakText12
+< Hello, {PLAYER}{KUN}.\n
+< It's me, {STR_VAR_1}.\l
+< Are you keeping well?\p
+< Someone passed on word about you.\n
+< How you won {STR_VAR_3} straight battles\l
+< at a place named {STR_VAR_2}?\p
+< That's quite the tale.\n
+< See you!
+> Olá, {PLAYER}{KUN}. Sou eu, {STR_VAR_1}.\n
+> Está tudo bem?\p
+> Me contaram uma história sua. Você\n
+> venceu {STR_VAR_3} batalhas seguidas\l
+> num lugar chamado\l
+> {STR_VAR_2}?\p
+> Que história e tanto! Até mais!
+
+@ MatchCall_BattleFrontierStreakText13
+< Ah, hello, {PLAYER}{KUN}!\n
+< This is {STR_VAR_1}!\l
+< I hope you've been keeping well.\p
+< They say you won {STR_VAR_3} straight\n
+< battles at the {STR_VAR_2}.\p
+< I admire your energy!\n
+< Bye now.
+> Ah, olá, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}! Espero que esteja\l
+> tudo bem.\p
+> Dizem que você venceu {STR_VAR_3}\n
+> batalhas seguidas no desafio de\l
+> {STR_VAR_2}.\p
+> Admiro sua energia! Tchau!
+
+@ MatchCall_BattleFrontierRecordStreakText13
+< Ah, hello, {PLAYER}{KUN}!\n
+< This is {STR_VAR_1}!\l
+< I hope you've been keeping well.\p
+< They say you won {STR_VAR_3} straight\n
+< battles at the {STR_VAR_2}.\p
+< I admire your energy!\n
+< Bye now.
+> Ah, olá, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}! Espero que esteja\l
+> tudo bem.\p
+> Dizem que você venceu {STR_VAR_3}\n
+> batalhas seguidas no desafio de\l
+> {STR_VAR_2}.\p
+> Admiro sua energia! Tchau!
+
+@ MatchCall_BattleFrontierStreakText14
+< Oh, hi, {PLAYER}{KUN}.\n
+< This is {STR_VAR_1}.\p
+< I heard about you!\n
+< Didn't you just win {STR_VAR_3} battles in\l
+< a row at the {STR_VAR_2}?\p
+< You're an inspiration!\n
+< Bye-bye!
+> Ah, oi, {PLAYER}{KUN}. Aqui é\n
+> {STR_VAR_1}.\p
+> Fiquei sabendo! Você não acabou de\n
+> vencer {STR_VAR_3} batalhas seguidas no\l
+> desafio de\l
+> {STR_VAR_2}?\p
+> Você é uma inspiração! Tchauzinho!
+
+@ MatchCall_BattleFrontierRecordStreakText14
+< Oh, hi, {PLAYER}{KUN}.\n
+< This is {STR_VAR_1}.\l
+< I heard about you!\p
+< Didn't you just win {STR_VAR_3} battles in\n
+< a row at the {STR_VAR_2}?\p
+< You're an inspiration!\n
+< Bye-bye!
+> Ah, oi, {PLAYER}{KUN}. Aqui é\n
+> {STR_VAR_1}. Fiquei sabendo!\p
+> Você não acabou de vencer {STR_VAR_3}\n
+> batalhas seguidas no desafio de\l
+> {STR_VAR_2}?\p
+> Você é uma inspiração! Tchauzinho!
+
+@ MatchCall_BattleDomeText1
+< Hi! {PLAYER}?\n
+< Hello, this is {STR_VAR_1}!\l
+< I heard the news!\p
+< You became the champion at\n
+< the {STR_VAR_2} {STR_VAR_3} times?\p
+< It's awesome! I have to do better!\n
+< See you!
+> Oi! {PLAYER}? Alô, aqui é\n
+> {STR_VAR_1}! Soube da novidade!\p
+> Você conquistou o título da\n
+> {STR_VAR_2} {STR_VAR_3}\l
+> vezes?\p
+> Incrível! Preciso melhorar! Até\n
+> mais!
+
+@ MatchCall_BattleDomeText2
+< Hello, it's {STR_VAR_1}!\n
+< I heard about you!\p
+< They said you won {STR_VAR_3} titles\n
+< at the {STR_VAR_2}.\p
+< That's super! I wonder if I can\n
+< become a champion?
+> Olá, aqui é {STR_VAR_1}! Ouvi falar\n
+> de você!\p
+> Dizem que você ganhou {STR_VAR_3}\n
+> títulos na\l
+> {STR_VAR_2}.\p
+> Que maravilha! Será que consigo\n
+> ganhar um título?
+
+@ MatchCall_BattleDomeText3
+< Hey there, {PLAYER}!\n
+< It's me, {STR_VAR_1}.\l
+< How's it going?\p
+< I heard you won events {STR_VAR_3} times\n
+< at the {STR_VAR_2}!\p
+< Make it one more next time!\n
+< Catch you soon!
+> E aí, {PLAYER}! Sou eu, {STR_VAR_1}.\n
+> Tudo bem?\p
+> Soube que você ganhou {STR_VAR_3}\n
+> títulos na\l
+> {STR_VAR_2}!\p
+> Na próxima, ganhe mais um! Até já!
+
+@ MatchCall_BattleDomeText4
+< Hey, {PLAYER}{KUN}.\n
+< {STR_VAR_1} here.\p
+< I heard you became the champion\n
+< at the {STR_VAR_2} {STR_VAR_3} times.\p
+< Sounds like you're working hard.\n
+< I'll try to keep up!
+> Ei, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\p
+> Ouvi dizer que você ganhou {STR_VAR_3}\n
+> títulos na\l
+> {STR_VAR_2}.\p
+> Pelo visto você está dando duro.\n
+> Vou tentar acompanhar!
+
+@ MatchCall_BattleDomeText5
+< Hiya, {PLAYER}{KUN}!\n
+< It's {STR_VAR_1}.\p
+< I heard you won {STR_VAR_3} times\n
+< outright at the {STR_VAR_2}.\p
+< I'd better get with it, too!\n
+< See you soon!
+> Opa, {PLAYER}{KUN}! Aqui é {STR_VAR_1}.\p
+> Me falaram que você ganhou {STR_VAR_3}\n
+> títulos na\l
+> {STR_VAR_2}.\p
+> Preciso tomar jeito também! Até já!
+
+@ MatchCall_BattleDomeText6
+< Hey, {PLAYER}{KUN}?\n
+< {STR_VAR_1} here. How are you?\p
+< By the way, I heard you became\n
+< the champion {STR_VAR_3} times at\l
+< the {STR_VAR_2}.\p
+< I'd better raise my POKéMON before\n
+< you pull farther ahead.
+> Ei, {PLAYER}{KUN}? Aqui é {STR_VAR_1}.\n
+> Como vai?\p
+> Por falar nisso, fiquei sabendo que\n
+> você ganhou {STR_VAR_3} títulos na\l
+> {STR_VAR_2}.\p
+> Vou treinar meus POKéMON antes\n
+> que você se distancie mais ainda.
+
+@ MatchCall_BattleDomeText7
+< {PLAYER}{KUN}?\n
+< {STR_VAR_1} here.\p
+< You were at the {STR_VAR_2}\n
+< and became the champ {STR_VAR_3} times?\p
+< That's neat. By the way, have you\n
+< caught any rare POKéMON lately?\p
+< Oh, is that right.\n
+< Okay, bye.
+> {PLAYER}{KUN}? Aqui é {STR_VAR_1}.\p
+> Você ganhou {STR_VAR_3} títulos na\n
+> {STR_VAR_2}?\p
+> Que legal. Aliás, pegou algum\n
+> POKéMON raro ultimamente?\p
+> Ah, é mesmo? Bom, tchau.
+
+@ MatchCall_BattleDomeText8
+< Oh, {PLAYER}{KUN}, how do you do?\n
+< This is {STR_VAR_1} speaking.\l
+< I hope you're doing well.\l
+< Oh, but, you are.\p
+< I've heard that you won {STR_VAR_3} titles\n
+< at the {STR_VAR_2}.\p
+< I must raise my POKéMON like you.\n
+< See you again.
+> Ah, {PLAYER}{KUN}, como vai? Quem fala é\n
+> {STR_VAR_1}. Espero que esteja\l
+> tudo bem. Ah, mas claro que está.\p
+> Soube que você ganhou {STR_VAR_3}\n
+> títulos na\l
+> {STR_VAR_2}.\p
+> Preciso treinar meus POKéMON como\n
+> você. Até a próxima.
+
+@ MatchCall_BattleDomeText9
+< Oh, {PLAYER}{KUN}, hi there!\n
+< This is {STR_VAR_1}!\p
+< I heard! You took the title\n
+< {STR_VAR_3} times at the {STR_VAR_2}!\p
+< That is so cool!\n
+< I'd better try harder, too!
+> Ah, oi, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}!\p
+> Eu soube! Você ganhou {STR_VAR_3}\n
+> títulos na\l
+> {STR_VAR_2}!\p
+> Que demais! Também preciso me\n
+> esforçar mais!
+
+@ MatchCall_BattleDomeText10
+< Oh, {PLAYER}{KUN}, hello.\n
+< This is {STR_VAR_1}.\p
+< You won {STR_VAR_3} straight times at\n
+< the {STR_VAR_2}?\p
+< That's quite the accomplishment.\n
+< I need to work harder.
+> Ah, olá, {PLAYER}{KUN}. Aqui é\n
+> {STR_VAR_1}.\p
+> Você venceu {STR_VAR_3} vezes seguidas\n
+> na {STR_VAR_2}?\p
+> Que conquista e tanto. Preciso me\n
+> esforçar mais.
+
+@ MatchCall_BattleDomeText11
+< Ah, {PLAYER}{KUN}.\n
+< This is {STR_VAR_1}.\p
+< I hear you're the terror of\n
+< the {STR_VAR_2}?\p
+< You won, what, {STR_VAR_3} straight times\n
+< now?\p
+< I wonder if I can ever become\n
+< a champion?\p
+< …Pretty well impossible?\n
+< Well, see you!
+> Ah, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\p
+> Dizem que você é o terror da\n
+> {STR_VAR_2}!\p
+> Quantas vezes já venceu? {STR_VAR_3}\n
+> seguidas?\p
+> Será que um dia consigo conquistar\n
+> o título?\p
+> …Quase impossível? Bom, até mais!
+
+@ MatchCall_BattleDomeText12
+< Hello, {PLAYER}{KUN}.\n
+< It's me, {STR_VAR_1}.\l
+< Are you keeping well?\p
+< You've won {STR_VAR_3} events at a place\n
+< named {STR_VAR_2}?\p
+< That's quite the tale.\n
+< See you!
+> Olá, {PLAYER}{KUN}. Sou eu, {STR_VAR_1}.\n
+> Está tudo bem?\p
+> Você ganhou {STR_VAR_3} títulos num\n
+> lugar chamado\l
+> {STR_VAR_2}?\p
+> Que história e tanto! Até mais!
+
+@ MatchCall_BattleDomeText13
+< Ah, hello, {PLAYER}{KUN}!\n
+< This is {STR_VAR_1}!\l
+< I hope you've been keeping well.\p
+< They say you won {STR_VAR_3} events\n
+< at the {STR_VAR_2}?\p
+< I admire your energy!\n
+< Bye now.
+> Ah, olá, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}! Espero que esteja\l
+> tudo bem.\p
+> Dizem que você ganhou {STR_VAR_3}\n
+> títulos na\l
+> {STR_VAR_2}?\p
+> Admiro sua energia! Tchau!
+
+@ MatchCall_BattleDomeText14
+< Oh, hi, {PLAYER}{KUN}.\n
+< This is {STR_VAR_1}.\l
+< I heard about you!\p
+< Didn't you win {STR_VAR_3} titles\n
+< at the {STR_VAR_2}?\p
+< You're an inspiration!\n
+< See you again!
+> Ah, oi, {PLAYER}{KUN}. Aqui é\n
+> {STR_VAR_1}. Fiquei sabendo!\p
+> Não foi você que ganhou {STR_VAR_3}\n
+> títulos na\l
+> {STR_VAR_2}?\p
+> Você é uma inspiração! Até a\n
+> próxima!
+
+@ MatchCall_BattlePikeText1
+< Hi! {PLAYER}?\n
+< Hello, this is {STR_VAR_1}!\l
+< I heard the news!\p
+< You got through {STR_VAR_3} rooms\n
+< at the {STR_VAR_2}!\p
+< That's awesome!\n
+< See you!
+> Oi! {PLAYER}? Alô, aqui é\n
+> {STR_VAR_1}! Soube da novidade!\p
+> Você passou por {STR_VAR_3} salas no\n
+> {STR_VAR_2}!\p
+> Que demais! Até mais!
+
+@ MatchCall_BattlePikeText2
+< Hello, it's {STR_VAR_1}!\n
+< I heard about you!\p
+< They said you won your way through\n
+< {STR_VAR_3} rooms at the {STR_VAR_2}.\p
+< I have to try much harder!\n
+< Bye!
+> Olá, aqui é {STR_VAR_1}! Ouvi falar\n
+> de você!\p
+> Dizem que você passou por {STR_VAR_3}\n
+> salas no\l
+> {STR_VAR_2}.\p
+> Preciso me esforçar muito mais!\n
+> Tchau!
+
+@ MatchCall_BattlePikeText3
+< Hey there, {PLAYER}!\n
+< It's me, {STR_VAR_1}.\l
+< How's it going?\p
+< I heard you won through {STR_VAR_3} rooms\n
+< at the {STR_VAR_2}!\p
+< Try to do even better next time!\n
+< Catch you soon!
+> E aí, {PLAYER}! Sou eu, {STR_VAR_1}.\n
+> Tudo bem?\p
+> Soube que você passou por {STR_VAR_3}\n
+> salas no\l
+> {STR_VAR_2}!\p
+> Tente ir ainda melhor na próxima!\n
+> Até já!
+
+@ MatchCall_BattlePikeText4
+< Hey, {PLAYER}{KUN}.\n
+< {STR_VAR_1} here.\p
+< I heard you blew through {STR_VAR_3} rooms\n
+< at the {STR_VAR_2}.\p
+< I'd better train my POKéMON and\n
+< try to keep up!
+> Ei, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\p
+> Ouvi dizer que você passou por\n
+> {STR_VAR_3} salas no\l
+> {STR_VAR_2}.\p
+> Preciso treinar meus POKéMON pra\n
+> não ficar pra trás!
+
+@ MatchCall_BattlePikeText5
+< Hiya, {PLAYER}{KUN}!\n
+< It's {STR_VAR_1}.\p
+< I heard you got past {STR_VAR_3} rooms\n
+< at the {STR_VAR_2}.\p
+< I'd better get with it, too!\n
+< See you soon!
+> Opa, {PLAYER}{KUN}! Aqui é {STR_VAR_1}.\p
+> Me falaram que você passou por\n
+> {STR_VAR_3} salas no\l
+> {STR_VAR_2}.\p
+> Preciso tomar jeito também! Até já!
+
+@ MatchCall_BattlePikeText6
+< Hey, {PLAYER}{KUN}?\n
+< {STR_VAR_1} here. How are you?\p
+< By the way, I heard you got through\n
+< {STR_VAR_3} rooms at the {STR_VAR_2}.\p
+< I'd better raise my POKéMON before\n
+< you pull further ahead.
+> Ei, {PLAYER}{KUN}? Aqui é {STR_VAR_1}.\n
+> Como vai?\p
+> Por falar nisso, fiquei sabendo que\n
+> você passou por {STR_VAR_3} salas no\l
+> {STR_VAR_2}.\p
+> Vou treinar meus POKéMON antes\n
+> que você se distancie mais ainda.
+
+@ MatchCall_BattlePikeText7
+< {PLAYER}{KUN}?\n
+< {STR_VAR_1} here.\p
+< You were at the {STR_VAR_2}\n
+< and won your way past {STR_VAR_3} rooms?\p
+< That's wicked.\p
+< Oh, there goes a rare POKéMON!\n
+< Okay, bye.
+> {PLAYER}{KUN}? Aqui é {STR_VAR_1}.\p
+> Você passou por {STR_VAR_3} salas no\n
+> {STR_VAR_2}?\p
+> Que demais!\p
+> Olha, lá vai um POKéMON raro! Bom,\n
+> tchau.
+
+@ MatchCall_BattlePikeText8
+< Oh, {PLAYER}{KUN}, how do you do?\n
+< This is {STR_VAR_1} speaking.\l
+< I hope you're doing well.\l
+< Oh, but, you are.\p
+< I've heard that you got through\n
+< {STR_VAR_3} rooms at the {STR_VAR_2}.\p
+< That's quite impressive!\n
+< I must raise my POKéMON like you.\l
+< See you again.
+> Ah, {PLAYER}{KUN}, como vai? Quem fala é\n
+> {STR_VAR_1}. Espero que esteja\l
+> tudo bem. Ah, mas claro que está.\p
+> Soube que você passou por {STR_VAR_3}\n
+> salas no\l
+> {STR_VAR_2}.\p
+> Impressionante! Preciso treinar\n
+> meus POKéMON como você. Até a\l
+> próxima.
+
+@ MatchCall_BattlePikeText9
+< Oh, {PLAYER}{KUN}, hi there!\n
+< This is {STR_VAR_1}!\p
+< I heard! You won your way through\n
+< {STR_VAR_3} rooms at the {STR_VAR_2}!\p
+< That is so cool!\n
+< I'd better try harder, too!
+> Ah, oi, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}!\p
+> Eu soube! Você passou por {STR_VAR_3}\n
+> salas no\l
+> {STR_VAR_2}!\p
+> Que demais! Também preciso me\n
+> esforçar mais!
+
+@ MatchCall_BattlePikeText10
+< Oh, {PLAYER}{KUN}, hello.\n
+< This is {STR_VAR_1}.\p
+< You won your way past {STR_VAR_3} rooms\n
+< at the {STR_VAR_2}?\p
+< That's quite the accomplishment.\n
+< I need to work harder.
+> Ah, olá, {PLAYER}{KUN}. Aqui é\n
+> {STR_VAR_1}.\p
+> Você passou por {STR_VAR_3} salas no\n
+> {STR_VAR_2}?\p
+> Que conquista e tanto. Preciso me\n
+> esforçar mais.
+
+@ MatchCall_BattlePikeText11
+< Ah, {PLAYER}{KUN}.\n
+< This is {STR_VAR_1}.\p
+< I hear you're the terror of\n
+< the {STR_VAR_2}?\p
+< You got through, what, {STR_VAR_3} rooms?\n
+< That's gotta count for something.\p
+< I wonder if I can ever become\n
+< a champion?\p
+< …Pretty well impossible?\n
+< Well, see you!
+> Ah, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\p
+> Dizem que você é o terror do\n
+> {STR_VAR_2}!\p
+> Você passou por quantas salas?\n
+> {STR_VAR_3}? Já é um feito e tanto.\p
+> Será que um dia consigo conquistar\n
+> o título?\p
+> …Quase impossível? Bom, até mais!
+
+@ MatchCall_BattlePikeText12
+< Hello, {PLAYER}{KUN}.\n
+< It's me, {STR_VAR_1}.\l
+< Are you keeping well?\p
+< You've won through {STR_VAR_3} rooms at\n
+< a place named {STR_VAR_2}?\p
+< That's quite the tale.\n
+< See you!
+> Olá, {PLAYER}{KUN}. Sou eu, {STR_VAR_1}.\n
+> Está tudo bem?\p
+> Você passou por {STR_VAR_3} salas num\n
+> lugar chamado\l
+> {STR_VAR_2}?\p
+> Que história e tanto! Até mais!
+
+@ MatchCall_BattlePikeText13
+< Ah, hello, {PLAYER}{KUN}!\n
+< This is {STR_VAR_1}!\l
+< I hope you've been keeping well.\p
+< They say you won in {STR_VAR_3} rooms\n
+< at the {STR_VAR_2}?\p
+< I admire your energy!\n
+< Bye now.
+> Ah, olá, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}! Espero que esteja\l
+> tudo bem.\p
+> Dizem que você passou por {STR_VAR_3}\n
+> salas no\l
+> {STR_VAR_2}?\p
+> Admiro sua energia! Tchau!
+
+@ MatchCall_BattlePikeText14
+< Oh, hi, {PLAYER}{KUN}.\n
+< This is {STR_VAR_1}.\l
+< I heard about you!\p
+< Didn't you get through {STR_VAR_3} rooms\n
+< at the {STR_VAR_2}?\p
+< You're an inspiration!\n
+< See you again!
+> Ah, oi, {PLAYER}{KUN}. Aqui é\n
+> {STR_VAR_1}. Fiquei sabendo!\p
+> Não foi você que passou por {STR_VAR_3}\n
+> salas no\l
+> {STR_VAR_2}?\p
+> Você é uma inspiração! Até a\n
+> próxima!
+
+@ MatchCall_BattlePyramidText1
+< Hi! {PLAYER}?\n
+< Hello, this is {STR_VAR_1}!\l
+< I heard the news!\p
+< You climbed {STR_VAR_3} floors inside\n
+< the {STR_VAR_2}, right?\p
+< That's awesome!\n
+< I should try that challenge.
+> Oi! {PLAYER}? Alô, aqui é\n
+> {STR_VAR_1}! Soube da novidade!\p
+> Você subiu {STR_VAR_3} andares na\n
+> {STR_VAR_2}, né?\p
+> Que demais! Eu devia tentar esse\n
+> desafio.
+
+@ MatchCall_BattlePyramidText2
+< Hello, it's {STR_VAR_1}!\n
+< I heard about you!\p
+< They said you won your way through\n
+< {STR_VAR_3} floors in the {STR_VAR_2}.\p
+< Wow, that's fantastic!\n
+< I'd better raise my POKéMON, too!
+> Olá, aqui é {STR_VAR_1}! Ouvi falar\n
+> de você!\p
+> Dizem que você subiu {STR_VAR_3} andares\n
+> na {STR_VAR_2}.\p
+> Nossa, que fantástico! Preciso\n
+> treinar meus POKéMON também!
+
+@ MatchCall_BattlePyramidText3
+< Hey there, {PLAYER}!\n
+< It's me, {STR_VAR_1}.\l
+< How's it going?\p
+< I heard you climbed {STR_VAR_3} floors\n
+< in the {STR_VAR_2}!\p
+< Try to do even better next time!\n
+< Catch you soon!
+> E aí, {PLAYER}! Sou eu, {STR_VAR_1}.\n
+> Tudo bem?\p
+> Soube que você subiu {STR_VAR_3}\n
+> andares na\l
+> {STR_VAR_2}!\p
+> Tente ir ainda melhor na próxima!\n
+> Até já!
+
+@ MatchCall_BattlePyramidText4
+< Hey, {PLAYER}{KUN}.\n
+< {STR_VAR_1} here.\p
+< I heard you scaled {STR_VAR_3} floors\n
+< in the {STR_VAR_2}.\p
+< I'd better work hard and try\n
+< to keep up!
+> Ei, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\p
+> Ouvi dizer que você subiu {STR_VAR_3}\n
+> andares na\l
+> {STR_VAR_2}.\p
+> Preciso dar duro pra não ficar pra\n
+> trás!
+
+@ MatchCall_BattlePyramidText5
+< Hiya, {PLAYER}{KUN}!\n
+< It's {STR_VAR_1}.\p
+< I heard you climbed {STR_VAR_3} floors\n
+< in the {STR_VAR_2}.\p
+< I'd better get with it, too!\n
+< See you soon!
+> Opa, {PLAYER}{KUN}! Aqui é {STR_VAR_1}.\p
+> Me falaram que você subiu {STR_VAR_3}\n
+> andares na\l
+> {STR_VAR_2}.\p
+> Preciso tomar jeito também! Até já!
+
+@ MatchCall_BattlePyramidText6
+< Hey, {PLAYER}{KUN}?\n
+< {STR_VAR_1} here. How are you?\p
+< By the way, I heard you got through\n
+< {STR_VAR_3} floors in the {STR_VAR_2}.\p
+< I'd better raise my POKéMON before\n
+< you pull further ahead.
+> Ei, {PLAYER}{KUN}? Aqui é {STR_VAR_1}.\n
+> Como vai?\p
+> Por falar nisso, fiquei sabendo que\n
+> você subiu {STR_VAR_3} andares na\l
+> {STR_VAR_2}.\p
+> Vou treinar meus POKéMON antes\n
+> que você se distancie mais ainda.
+
+@ MatchCall_BattlePyramidText7
+< {PLAYER}{KUN}?\n
+< {STR_VAR_1} here.\p
+< You were at the {STR_VAR_2}\n
+< and won your way up {STR_VAR_3} floors?\p
+< Neat. Were there any rare POKéMON\n
+< there?\p
+< No, huh?\n
+< Okay, bye.
+> {PLAYER}{KUN}? Aqui é {STR_VAR_1}.\p
+> Você subiu {STR_VAR_3} andares na\n
+> {STR_VAR_2}?\p
+> Que legal. Tinha algum POKéMON raro\n
+> lá?\p
+> Não, hein? Bom, tchau.
+
+@ MatchCall_BattlePyramidText8
+< Oh, {PLAYER}{KUN}, how do you do?\n
+< This is {STR_VAR_1} speaking.\l
+< I hope you're doing well.\l
+< Oh, but, you are.\p
+< I've heard that you got through\n
+< {STR_VAR_3} floors in the {STR_VAR_2}.\p
+< That's quite impressive!\n
+< I must raise my POKéMON like you.\l
+< See you again.
+> Ah, {PLAYER}{KUN}, como vai? Quem fala é\n
+> {STR_VAR_1}. Espero que esteja\l
+> tudo bem. Ah, mas claro que está.\p
+> Soube que você subiu {STR_VAR_3}\n
+> andares na\l
+> {STR_VAR_2}.\p
+> Impressionante! Preciso treinar\n
+> meus POKéMON como você. Até a\l
+> próxima.
+
+@ MatchCall_BattlePyramidText9
+< Oh, {PLAYER}{KUN}, hi there!\n
+< This is {STR_VAR_1}!\p
+< I heard! You won your way through\n
+< {STR_VAR_3} floors in the {STR_VAR_2}!\p
+< That is so cool!\n
+< I'd better try harder, too!
+> Ah, oi, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}!\p
+> Eu soube! Você subiu {STR_VAR_3} andares\n
+> na {STR_VAR_2}!\p
+> Que demais! Também preciso me\n
+> esforçar mais!
+
+@ MatchCall_BattlePyramidText10
+< Oh, {PLAYER}{KUN}, hello.\n
+< This is {STR_VAR_1}.\p
+< You climbed {STR_VAR_3} floors inside\n
+< the {STR_VAR_2}?\p
+< That's quite the accomplishment.\n
+< I need to work harder.
+> Ah, olá, {PLAYER}{KUN}. Aqui é\n
+> {STR_VAR_1}.\p
+> Você subiu {STR_VAR_3} andares na\n
+> {STR_VAR_2}?\p
+> Que conquista e tanto. Preciso me\n
+> esforçar mais.
+
+@ MatchCall_BattlePyramidText11
+< Ah, {PLAYER}{KUN}.\n
+< This is {STR_VAR_1}.\p
+< I hear you're the terror of\n
+< the {STR_VAR_2}?\p
+< You rose through, what, {STR_VAR_3} floors?\n
+< That's gotta count for something.\p
+< I wonder if I can ever become\n
+< a champion?\p
+< …Pretty well impossible?\n
+< Well, see you!
+> Ah, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\p
+> Dizem que você é o terror da\n
+> {STR_VAR_2}!\p
+> Você subiu quantos andares?\n
+> {STR_VAR_3}? Já é um feito e tanto.\p
+> Será que um dia consigo conquistar\n
+> o título?\p
+> …Quase impossível? Bom, até mais!
+
+@ MatchCall_BattlePyramidText12
+< Hello, {PLAYER}{KUN}.\n
+< It's me, {STR_VAR_1}.\l
+< Are you keeping well?\p
+< You've won through {STR_VAR_3} floors in\n
+< a place named {STR_VAR_2}?\p
+< That's quite the tale.\n
+< See you!
+> Olá, {PLAYER}{KUN}. Sou eu, {STR_VAR_1}.\n
+> Está tudo bem?\p
+> Você subiu {STR_VAR_3} andares num lugar\n
+> chamado\l
+> {STR_VAR_2}?\p
+> Que história e tanto! Até mais!
+
+@ MatchCall_BattlePyramidText13
+< Ah, hello, {PLAYER}{KUN}!\n
+< This is {STR_VAR_1}!\l
+< I hope you've been keeping well.\p
+< They say you climbed {STR_VAR_3} floors\n
+< in the {STR_VAR_2}?\p
+< I admire your energy!\n
+< Bye now.
+> Ah, olá, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}! Espero que esteja\l
+> tudo bem.\p
+> Dizem que você subiu {STR_VAR_3} andares\n
+> na {STR_VAR_2}?\p
+> Admiro sua energia! Tchau!
+
+@ MatchCall_BattlePyramidText14
+< Oh, hi, {PLAYER}{KUN}.\n
+< This is {STR_VAR_1}.\l
+< I heard about you!\p
+< Didn't you get through {STR_VAR_3} floors\n
+< in the {STR_VAR_2}?\p
+< You're an inspiration!\n
+< See you again!
+> Ah, oi, {PLAYER}{KUN}. Aqui é\n
+> {STR_VAR_1}. Fiquei sabendo!\p
+> Não foi você que subiu {STR_VAR_3}\n
+> andares na\l
+> {STR_VAR_2}?\p
+> Você é uma inspiração! Até a\n
+> próxima!

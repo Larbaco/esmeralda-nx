@@ -1,0 +1,1638 @@
+@ MatchCall_Text_Mom1
+< MOM: Your father and you…\n
+< Everyone is captivated by POKéMON.\p
+< What is the charm of POKéMON?\p
+< Me?\n
+< I adore POKéMON that help me with\l
+< my everyday chores.
+> MÃE: Seu pai, você… Todo mundo é\n
+> apaixonado por POKéMON.\p
+> O que será que os POKéMON têm de\n
+> tão especial?\p
+> Eu? Adoro os POKéMON que me ajudam\n
+> nas tarefas de casa.
+
+@ MatchCall_Text_Mom2
+< MOM: Hi, {PLAYER}!\n
+< Your father keeps himself locked\l
+< away in the PETALBURG GYM.\p
+< He comes home every so often.\n
+< But he goes back to the GYM when\l
+< he's eaten everything he can.\p
+< I'm guessing that losing to you\n
+< was a big blow to his pride!
+> MÃE: Oi, {PLAYER}! Seu pai vive\n
+> trancado no GINÁSIO PETALBURG.\p
+> De vez em quando vem pra casa. Mas\n
+> é só comer tudo o que aguenta e já\l
+> volta pro GINÁSIO.\p
+> Acho que perder pra você mexeu\n
+> bastante com o orgulho dele!
+
+@ MatchCall_Text_Mom3
+< MOM: {PLAYER}…\n
+< Don't worry about me or the house.\p
+< Wear those RUNNING SHOES until\n
+< they fall apart, honey!
+> MÃE: {PLAYER}… Não se preocupe\n
+> comigo nem com a casa.\p
+> Use esses TÊNIS DE CORRIDA até\n
+> gastar a sola, meu bem!
+
+@ MatchCall_Text_Roxanne_Preparing
+< ROXANNE: Oh, hello, {PLAYER}!\p
+< I've been hard at work retraining\n
+< since we met.\p
+< I will still need some more time\n
+< before I can reopen the GYM.\p
+< But when I do, please visit my GYM\n
+< for a rematch!
+> ROXANNE: Ah, olá, {PLAYER}!\p
+> Desde que nos conhecemos, voltei a\n
+> treinar com afinco.\p
+> Ainda preciso de mais tempo para\n
+> reabrir o GINÁSIO.\p
+> Mas, quando reabrir, venha ao meu\n
+> GINÁSIO para uma revanche!
+
+@ MatchCall_Text_Roxanne_PreparingPostGame
+< ROXANNE: Is this {PLAYER}?\n
+< Congratulations!\l
+< I've been hearing about you!\p
+< As for me, I need some more time\n
+< before I can reopen the GYM.\p
+< But when I do, please visit my GYM\n
+< for a rematch!
+> ROXANNE: É você, {PLAYER}?\n
+> Parabéns! Tenho ouvido falar de\l
+> você!\p
+> Quanto a mim, ainda preciso de mais\n
+> tempo para reabrir o GINÁSIO.\p
+> Mas, quando reabrir, venha ao meu\n
+> GINÁSIO para uma revanche!
+
+@ MatchCall_Text_Roxanne_RematchReady
+< ROXANNE: {PLAYER}!\n
+< My GYM is ready!\p
+< Please visit RUSTBORO whenever\n
+< you can!
+> ROXANNE: {PLAYER}! Meu GINÁSIO já\n
+> está pronto!\p
+> Venha a RUSTBORO quando puder!
+
+@ MatchCall_Text_Roxanne_PostRematch
+< ROXANNE: At the RUSTBORO GYM,\n
+< the fact that we battled, {PLAYER},\l
+< is a matter of pride.
+> ROXANNE: Para nós do GINÁSIO\n
+> RUSTBORO, é um orgulho ter\l
+> batalhado com você, {PLAYER}.
+
+@ MatchCall_Text_Brawly_Preparing
+< BRAWLY: Hey, there, {PLAYER}{KUN}!\p
+< I learned a lot from the battle we\n
+< had together.\p
+< I intend to do my training over,\n
+< then reopen the GYM.\p
+< It's going to take some time before\n
+< I'm ready to run the GYM again.\p
+< But if I can reopen the GYM,\n
+< I want you to challenge us again.
+> BRAWLY: E aí, {PLAYER}{KUN}!\p
+> Aprendi muito com a nossa batalha.\p
+> Quero recomeçar meu treino e\n
+> depois reabrir o GINÁSIO.\p
+> Ainda vou demorar um pouco pra\n
+> voltar a comandar o GINÁSIO.\p
+> Mas, quando eu conseguir reabrir,\n
+> quero que venha nos desafiar de\l
+> novo.
+
+@ MatchCall_Text_Brawly_PreparingPostGame
+< BRAWLY: Hey, {PLAYER}{KUN}!\n
+< Congratulations!\p
+< Word about your exploits arrived\n
+< on tidal winds!\p
+< It appears as if I need to work on\n
+< my training some more.\p
+< It's going to take some time before\n
+< I'm ready to run the GYM again.\p
+< But if I can reopen the GYM,\n
+< I want you to challenge us again.
+> BRAWLY: E aí, {PLAYER}{KUN}! Parabéns!\p
+> A brisa do mar trouxe notícias das\n
+> suas façanhas!\p
+> Pelo visto, preciso treinar mais um\n
+> pouco.\p
+> Ainda vou demorar um pouco pra\n
+> voltar a comandar o GINÁSIO.\p
+> Mas, quando eu conseguir reabrir,\n
+> quero que venha nos desafiar de\l
+> novo.
+
+@ MatchCall_Text_Brawly_RematchReady
+< BRAWLY: Hey, {PLAYER}{KUN}!\n
+< My GYM's ready for action!\p
+< Come back to DEWFORD anytime\n
+< for another challenge!
+> BRAWLY: Ei, {PLAYER}{KUN}! Meu GINÁSIO\n
+> já tá pronto pra ação!\p
+> Volte a DEWFORD quando quiser\n
+> encarar outro desafio!
+
+@ MatchCall_Text_Brawly_PostRematch
+< BRAWLY: {PLAYER}{KUN}, I don't think\n
+< I'll ever get bored of battling you!
+> BRAWLY: {PLAYER}{KUN}, acho que nunca\n
+> vou enjoar de batalhar com você!
+
+@ MatchCall_Text_Wattson_Preparing
+< WATTSON: Oh, it's you!\p
+< After you left, I've been redoing\n
+< my training from scratch.\p
+< I'd say I could use a wee bit more\n
+< time to reopen my GYM.\p
+< You'll have to wait till then!\n
+< Wahahahaha!
+> WATTSON: Ah, é você!\p
+> Depois que você foi embora,\n
+> recomecei meu treino do zero.\p
+> Acho que preciso de mais um\n
+> tempinho pra reabrir o GINÁSIO.\p
+> Vai ter que esperar até lá!\n
+> Uahahahaha!
+
+@ MatchCall_Text_Wattson_PreparingPostGame
+< WATTSON: Wahahahaha!\p
+< You've really done it, haven't you?\n
+< I've been getting word about you!\p
+< It seems I need to retrain some\n
+< more still.\p
+< I'd say I could use a wee bit more\n
+< time to reopen my GYM.\p
+< You'll have to wait till then!\n
+< Wahahahaha!
+> WATTSON: Uahahahaha!\p
+> Você conseguiu mesmo, hein? Andei\n
+> recebendo notícias suas!\p
+> Pelo visto, ainda preciso treinar\n
+> mais um pouco.\p
+> Acho que preciso de mais um\n
+> tempinho pra reabrir o GINÁSIO.\p
+> Vai ter que esperar até lá!\n
+> Uahahahaha!
+
+@ MatchCall_Text_Wattson_RematchReady
+< WATTSON: Oh, it's you!\n
+< My GYM's ready!\p
+< Visit MAUVILLE anytime!\n
+< Wahahahaha!
+> WATTSON: Ah, é você! Meu GINÁSIO já\n
+> está pronto!\p
+> Venha a MAUVILLE quando quiser!\n
+> Uahahahaha!
+
+@ MatchCall_Text_Wattson_PostRematch
+< WATTSON: Wahahaha!\p
+< A battle with you is always charged\n
+< with shocking power!
+> WATTSON: Uahahaha!\p
+> Uma batalha com você é sempre uma\n
+> descarga de energia eletrizante!
+
+@ MatchCall_Text_Flannery_Preparing
+< FLANNERY: {PLAYER}…\p
+< When we battled, I learned exactly\n
+< how immature I was.\p
+< But I'm not done yet!\p
+< I'm going to redo my training and\n
+< reopen the GYM.\p
+< When the time comes, {PLAYER},\n
+< please challenge us again.
+> FLANNERY: {PLAYER}…\p
+> Nossa batalha me fez ver o quanto\n
+> eu ainda era imatura.\p
+> Mas não vou parar por aqui!\p
+> Vou recomeçar meu treino e reabrir\n
+> o GINÁSIO.\p
+> Quando chegar a hora, {PLAYER},\n
+> venha nos desafiar de novo.
+
+@ MatchCall_Text_Flannery_PreparingPostGame
+< FLANNERY: Hello, {PLAYER}?\n
+< Congratulations!\p
+< Word of your success has reached\n
+< us like the heat of a volcano!\p
+< Our training is coming along very\n
+< well here.\p
+< When the GYM's ready, a mark will\n
+< appear beside my name in the\l
+< MATCH CALL list.
+> FLANNERY: Alô, {PLAYER}? Parabéns!\p
+> A notícia do seu sucesso chegou\n
+> aqui com o calor de um vulcão!\p
+> Nosso treino vai muito bem.\p
+> Quando o GINÁSIO estiver pronto,\n
+> vai aparecer uma marca ao lado do\l
+> meu nome na lista do MATCH CALL.
+
+@ MatchCall_Text_Flannery_RematchReady
+< FLANNERY: Oh, {PLAYER}?\n
+< Our GYM's ready!\p
+< Come to LAVARIDGE for a soak\n
+< in the hot spring and a challenge!
+> FLANNERY: Ah, {PLAYER}? Nosso\n
+> GINÁSIO já está pronto!\p
+> Venha a LAVARIDGE tomar um banho\n
+> nas águas termais e encarar um\l
+> desafio!
+
+@ MatchCall_Text_Flannery_PostRematch
+< FLANNERY: {PLAYER}…\n
+< I'm positive that you keep getting\l
+< better at training every time.
+> FLANNERY: {PLAYER}… Tenho\n
+> certeza de que, a cada dia, você\l
+> treina melhor seus POKéMON.
+
+@ MatchCall_Text_Winona_Preparing
+< WINONA: Hello, {PLAYER}!\p
+< Thanks to our battle, I've come\n
+< to understand my weak points!\p
+< When I reopen the GYM, I won't go\n
+< down in defeat again!
+> WINONA: Olá, {PLAYER}!\p
+> Graças à nossa batalha, entendi\n
+> quais são meus pontos fracos!\p
+> Quando eu reabrir o GINÁSIO, não\n
+> vou perder de novo!
+
+@ MatchCall_Text_Winona_PreparingPostGame
+< WINONA: You've done it, {PLAYER}!\p
+< News about the new CHAMPION\n
+< has reached us in FORTREE!\p
+< But… The next time we battle,\n
+< it's not going to end the same way.
+> WINONA: Você conseguiu, {PLAYER}!\p
+> A notícia de que o título de\n
+> CAMPEÃO mudou de mãos chegou a\l
+> FORTREE!\p
+> Mas… Da próxima vez que\n
+> batalharmos, o resultado vai ser\l
+> diferente.
+
+@ MatchCall_Text_Winona_RematchReady
+< WINONA: Is this {PLAYER}?\n
+< Our GYM is back in operation!\p
+< We're waiting for you in FORTREE!
+> WINONA: É você, {PLAYER}? Nosso\n
+> GINÁSIO voltou a funcionar!\p
+> Estamos esperando você em\n
+> FORTREE!
+
+@ MatchCall_Text_Winona_PostRematch
+< WINONA: {PLAYER}…\n
+< Though I have lost, my wings will\l
+< never break.\p
+< Yes, in exactly the same way that\n
+< you never lost sight of your dream.
+> WINONA: {PLAYER}… Mesmo na\n
+> derrota, minhas asas jamais se\l
+> partirão.\p
+> Assim como você nunca perdeu seu\n
+> sonho de vista.
+
+@ MatchCall_Text_TateLiza_Preparing
+< TATE: Oh! You're…\n
+< LIZA: {PLAYER}!\p
+< TATE: We're in training again…\n
+< LIZA: So we can reopen our GYM!\p
+< TATE: When our GYM is ready…\n
+< LIZA: When our GYM is ready…\p
+< TATE: A mark'll appear by our name…\n
+< LIZA: On the MATCH CALL list.
+> TATE: Ah! É…\n
+> LIZA: {PLAYER}!\p
+> TATE: Voltamos a treinar…\n
+> LIZA: Pra reabrir o GINÁSIO!\p
+> TATE: Quando estiver pronto…\n
+> LIZA: Quando estiver pronto…\p
+> TATE: Vão marcar nosso nome…\n
+> LIZA: Na lista do MATCH CALL.
+
+@ MatchCall_Text_TateLiza_PreparingPostGame
+< TATE: {PLAYER}, congratulations!\n
+< LIZA: {PLAYER}, congratulations!\p
+< TATE: The two of us are…\n
+< LIZA: Still in training!\p
+< TATE: We need some more time, but…\n
+< LIZA: When our GYM is ready…\p
+< TATE: A mark'll appear by our name…\n
+< LIZA: On the MATCH CALL list.
+> TATE: {PLAYER}, parabéns!\n
+> LIZA: {PLAYER}, parabéns!\p
+> TATE: Nós dois…\n
+> LIZA: Ainda estamos treinando!\p
+> TATE: Vai demorar um pouco…\n
+> LIZA: Mas quando tudo ficar\l
+> pronto…\p
+> TATE: Vão marcar nosso nome…\n
+> LIZA: Na lista do MATCH CALL.
+
+@ MatchCall_Text_TateLiza_RematchReady
+< TATE: {PLAYER}!\n
+< LIZA: {PLAYER}!\p
+< TATE: Our GYM is ready!\n
+< LIZA: Our GYM is ready!\p
+< TATE: Please come visit…\n
+< LIZA: MOSSDEEP anytime!
+> TATE: {PLAYER}!\n
+> LIZA: {PLAYER}!\p
+> TATE: O GINÁSIO tá pronto!\n
+> LIZA: O GINÁSIO tá pronto!\p
+> TATE: Venha nos ver…\n
+> LIZA: Em MOSSDEEP quando quiser!
+
+@ MatchCall_Text_TateLiza_PostRematch
+< TATE: {PLAYER}, the battle we had…\n
+< LIZA: Is an invaluable experience.\p
+< TATE: It would be nice if…\n
+< LIZA: We could all battle again!
+> TATE: {PLAYER}, nossa batalha…\n
+> LIZA: Foi uma experiência sem\l
+> preço.\p
+> TATE: Seria tão legal se…\n
+> LIZA: A gente batalhasse de novo!
+
+@ MatchCall_Text_Juan_Preparing
+< JUAN: Hmm…\n
+< {PLAYER}{KUN}… Was it?\p
+< Our battle together--it brought\n
+< to me memories of when I first\l
+< encountered WALLACE.\p
+< Perhaps you are a genius who may\n
+< yet surpass WALLACE!
+> JUAN: Hum… {PLAYER}{KUN}… É isso?\p
+> Nossa batalha me fez lembrar do\n
+> meu primeiro encontro com WALLACE.\p
+> Talvez seu talento seja tão grande\n
+> que um dia você supere até\l
+> WALLACE!
+
+@ MatchCall_Text_Juan_PreparingPostGame
+< JUAN: Fufu… {PLAYER}{KUN}…\n
+< You've finally achieved your goal.\p
+< My eye for appraising talent wasn't\n
+< mistaken…\p
+< I wish for another chance to meet\n
+< you, for you have scaled the peak\l
+< of power and prestige.
+> JUAN: Fufu… {PLAYER}{KUN}… Você enfim\n
+> alcançou sua meta.\p
+> Minha intuição para reconhecer\n
+> talentos não me enganou…\p
+> Espero ter outra chance de\n
+> encontrar você, que chegou ao auge\l
+> do poder e do prestígio.
+
+@ MatchCall_Text_Juan_RematchReady
+< JUAN: Hoho… {PLAYER}{KUN}…\p
+< Our SOOTOPOLIS GYM has finally\n
+< reopened.\p
+< If you wish to see me, you are\n
+< welcome to visit anytime.
+> JUAN: Hoho… {PLAYER}{KUN}…\p
+> Nosso GINÁSIO SOOTOPOLIS\n
+> finalmente reabriu.\p
+> Se quiser me ver, terei prazer em\n
+> receber sua visita a qualquer hora.
+
+@ MatchCall_Text_Juan_PostRematch
+< JUAN: {PLAYER}{KUN}…\p
+< Like the finest music, the battles\n
+< we wage together strike chords\l
+< of inspiration in my heart…\p
+< When I close my eyes, I see visions\n
+< of you soaring with the melody…
+> JUAN: {PLAYER}{KUN}…\p
+> Como a mais bela música, nossas\n
+> batalhas fazem vibrar as cordas da\l
+> inspiração em meu coração…\p
+> Quando fecho os olhos, vejo você\n
+> voando ao som da melodia…
+
+@ MatchCall_Text_Sidney
+< SIDNEY: Yo, {PLAYER}!\p
+< If you want to battle with me\n
+< again, you come on back whenever\l
+< you like to the POKéMON LEAGUE.\p
+< I'll always be here!\n
+< I'll be waiting!
+> SIDNEY: E aí, {PLAYER}!\p
+> Se quiser batalhar comigo de novo,\n
+> volte à LIGA POKéMON quando der\l
+> vontade.\p
+> Vou estar sempre aqui! Tô te\n
+> esperando!
+
+@ MatchCall_Text_Phoebe
+< PHOEBE: Hi, {PLAYER}!\p
+< How about coming back here again\n
+< sometime?\p
+< I'd like to see how much tighter\n
+< your bond has grown with your\l
+< POKéMON.
+> PHOEBE: Oi, {PLAYER}!\p
+> Que tal voltar aqui qualquer dia?\p
+> Quero ver como ficou mais forte o\n
+> laço entre você e seus POKéMON.
+
+@ MatchCall_Text_Glacia
+< GLACIA: Hello, {PLAYER}.\p
+< I trust you haven't become\n
+< complacent with your power?\p
+< If you feel the need to cool your\n
+< hot emotions just a little, do come\l
+< to the POKéMON LEAGUE…
+> GLACIA: Olá, {PLAYER}.\p
+> Espero que tanta força não tenha\n
+> feito você se acomodar.\p
+> Se precisar esfriar um pouco essas\n
+> emoções ardentes, venha à LIGA\l
+> POKéMON…
+
+@ MatchCall_Text_Drake
+< DRAKE: That voice… {PLAYER}, is it?\n
+< You sound well…\p
+< I understand that there is now\n
+< a facility called the BATTLE\l
+< FRONTIER that tests the skills of\l
+< TRAINERS.\p
+< However, if you wish to have real\n
+< battles, there is no substitute for\l
+< the POKéMON LEAGUE!\p
+< Don't you agree, {PLAYER}?
+> DRAKE: Essa voz… É você, {PLAYER}?\n
+> Parece que vai bem…\p
+> Soube que agora há um lugar\n
+> chamado FRONTEIRA DE BATALHA que\l
+> põe à prova a habilidade dos\l
+> TREINADORES.\p
+> Mas, para quem quer batalhas de\n
+> verdade, nada substitui a LIGA\l
+> POKéMON!\p
+> Não concorda, {PLAYER}?
+
+@ MatchCall_Text_Wallace
+< WALLACE: Hello, {PLAYER}{KUN}.\n
+< Have you met STEVEN?\p
+< He is…\n
+< Actually incredibly skilled.\p
+< However, he's an odd soul who\n
+< rarely battles.\p
+< Instead, he would rather look for\n
+< rare stones.\p
+< I'm sure he's digging in a cave or\n
+< a craggy mountain somewhere.\p
+< But what is a rare stone exactly?\n
+< All I can think of is a METEORITE…
+> WALLACE: Olá, {PLAYER}{KUN}. Já conhece\n
+> STEVEN?\p
+> Ele é… incrivelmente talentoso, na\n
+> verdade.\p
+> Mas é uma figura curiosa. Quase\n
+> nunca batalha.\p
+> Prefere procurar pedras raras.\p
+> Aposto que está escavando alguma\n
+> caverna ou montanha rochosa por\l
+> aí.\p
+> Mas o que é uma pedra rara, afinal?\n
+> Só consigo pensar em um\l
+> METEORITO…
+
+@ MatchCall_Text_MayRayquazaCall
+< … … … … … …\n
+< … … … … … Beep!\p
+< MAY: Hi, {PLAYER}{KUN}!\p
+< I was just in PACIFIDLOG a little\n
+< while ago.\p
+< I saw a giant green POKéMON\n
+< flying high in the sky.\p
+< I…\n
+< I've never seen anything like it.\p
+< I wonder what it was.\n
+< Is this maybe a major discovery?\p
+< … … … … … …\n
+< … … … … … Click!
+> … … … … … … … … … … … Bip!\p
+> MAY: Oi, {PLAYER}{KUN}!\p
+> Eu estava em PACIFIDLOG agora há\n
+> pouco.\p
+> Vi um POKéMON verde gigante voando\n
+> lá no alto.\p
+> Eu… Eu nunca tinha visto nada\n
+> igual.\p
+> O que será que era? Será que fiz\n
+> uma grande descoberta?\p
+> … … … … … … … … … … … Clic!
+
+@ MatchCall_Text_BrendanRayquazaCall
+< … … … … … …\n
+< … … … … … Beep!\p
+< BRENDAN: Hey, {PLAYER}!\n
+< I was in PACIFIDLOG just now.\p
+< I saw this huge green POKéMON\n
+< flying across the sky.\p
+< I've never seen anything that\n
+< amazing before.\p
+< I wish you could've seen it,\n
+< {PLAYER}.\p
+< … … … … … …\n
+< … … … … … Click!
+> … … … … … … … … … … … Bip!\p
+> BRENDAN: Ei, {PLAYER}! Eu estava\n
+> em PACIFIDLOG agora há pouco.\p
+> Vi um POKéMON verde enorme\n
+> cruzando o céu.\p
+> Nunca vi nada tão incrível.\p
+> Queria que você tivesse visto,\n
+> {PLAYER}.\p
+> … … … … … … … … … … … Clic!
+
+@ MatchCall_Text_May1
+< MAY: Hi, {PLAYER}{KUN}!\p
+< MR. BRINEY retired as a SAILOR,\n
+< but I still see him out on the sea\l
+< with his pet PEEKO sometimes.\p
+< He must love the sea still.
+> MAY: Oi, {PLAYER}{KUN}!\p
+> O SR. BRINEY se aposentou como\n
+> MARINHEIRO, mas às vezes ainda\l
+> vejo ele no mar com a PEEKO, sua\l
+> companheira.\p
+> Ele ainda deve amar o mar.
+
+@ MatchCall_Text_May2
+< MAY: Hi, {PLAYER}{KUN}!\p
+< You know how little towns like\n
+< PETALBURG and DEWFORD have GYMS?\p
+< For some reason, the big port of\n
+< SLATEPORT doesn't have a GYM.\p
+< When they finally build a GYM there,\n
+< I should apply to be the LEADER.
+> MAY: Oi, {PLAYER}{KUN}!\p
+> Sabe como até lugares pequenos\n
+> como PETALBURG e DEWFORD têm\l
+> GINÁSIOS?\p
+> Por algum motivo, SLATEPORT, com\n
+> aquele porto enorme, não tem\l
+> GINÁSIO.\p
+> Quando construírem um lá, acho que\n
+> vou me candidatar a LÍDER.
+
+@ MatchCall_Text_May3
+< MAY: Hi, {PLAYER}{KUN}!\p
+< Do you remember a man named\n
+< the CUTTER in RUSTBORO?\l
+< He had a house there, remember?\p
+< Well, I found out his younger\n
+< brother lives in MAUVILLE.\p
+< Can you guess his name?\p
+< … … … … … …\n
+< … … … … … …\p
+< The ROCK SMASH GUY!
+> MAY: Oi, {PLAYER}{KUN}!\p
+> Lembra de um homem chamado\n
+> CORTADOR em RUSTBORO? Ele tinha\l
+> uma casa lá, lembra?\p
+> Pois descobri que o irmão mais novo\n
+> dele mora em MAUVILLE.\p
+> Adivinha como ele se chama?\p
+> … … … … … … … … … … … …\p
+> O CARA DO ESMAGA-PEDRA!
+
+@ MatchCall_Text_May4
+< MAY: {PLAYER}{KUN}?\p
+< RUSTURF TUNNEL…\n
+< They named it that because it\l
+< joins RUSTBORO and VERDANTURF.
+> MAY: {PLAYER}{KUN}?\p
+> TÚNEL RUSTURF… Deram esse nome\n
+> porque ele liga RUSTBORO a\l
+> VERDANTURF.
+
+@ MatchCall_Text_May5
+< MAY: {PLAYER}{KUN}, how are you?\p
+< I'm out on ROUTE 111 now.\p
+< I'm going to get a rest at an old\n
+< lady's house.\p
+< She lives just north of\n
+< the desert.
+> MAY: {PLAYER}{KUN}, como vai?\p
+> Estou na ROTA 111 agora.\p
+> Vou descansar na casa de uma\n
+> senhora.\p
+> Ela mora logo ao norte do deserto.
+
+@ MatchCall_Text_May6
+< MAY: Hi, {PLAYER}{KUN}!\p
+< Did you know about the MIRAGE\n
+< TOWER in the desert?\p
+< They say, like a mirage, it seems\n
+< to mysteriously come and go.\p
+< I wish I could see it.
+> MAY: Oi, {PLAYER}{KUN}!\p
+> Já ouviu falar da TORRE MIRAGE no\n
+> deserto?\p
+> Dizem que, como uma miragem, ela\n
+> aparece e desaparece\l
+> misteriosamente.\p
+> Queria tanto ver…
+
+@ MatchCall_Text_May7
+< MAY: {PLAYER}{KUN}, yahoo!\n
+< I'm on ROUTE 119 now.\p
+< There's a big river here, and\n
+< it often rains.\p
+< I got soaked!
+> MAY: {PLAYER}{KUN}, oba! Estou na ROTA\n
+> 119 agora.\p
+> Tem um rio enorme aqui e chove\n
+> bastante.\p
+> Fiquei encharcada!
+
+@ MatchCall_Text_May8
+< MAY: {PLAYER}{KUN}, hi.\p
+< MT. PYRE is a memorial to POKéMON\n
+< whose lives have ended.\p
+< Maybe as a result, it's infested\n
+< with many GHOST-type POKéMON!
+> MAY: Oi, {PLAYER}{KUN}.\p
+> O MONTE PYRE é um memorial aos\n
+> POKéMON que já partiram.\p
+> Talvez seja por isso que ele é\n
+> cheio de POKéMON do tipo FANTASMA!
+
+@ MatchCall_Text_May9
+< MAY: Hi, {PLAYER}{KUN}!\p
+< I was thinking of going to the hot\n
+< spring in LAVARIDGE.\p
+< But on the way, around JAGGED\n
+< PASS, I ran into some bad-looking\l
+< characters. The mood was ugly!
+> MAY: Oi, {PLAYER}{KUN}!\p
+> Eu estava pensando em ir às águas\n
+> termais de LAVARIDGE.\p
+> Mas no caminho, perto da PASSAGEM\n
+> ÍNGREME, encontrei uns sujeitos\l
+> mal-encarados. Que clima pesado!
+
+@ MatchCall_Text_May10
+< MAY: Hi, {PLAYER}{KUN}!\n
+< Did you see the news?\p
+< They say CAPT. STERN discovered\n
+< the SEAFLOOR CAVERN while on his\l
+< submarine expedition.
+> MAY: Oi, {PLAYER}{KUN}! Viu o noticiário?\p
+> Dizem que o CAP. STERN descobriu a\n
+> CAVERNA SEAFLOOR numa expedição\l
+> de submarino.
+
+@ MatchCall_Text_May11
+< MAY: Hi, {PLAYER}{KUN}!\n
+< Don't you think it's neat?\p
+< Even if you don't have a boat,\n
+< you can cross the sea using\l
+< a POKéMON's move.\p
+< Did you know there's more?\p
+< There's a POKéMON move that lets\n
+< you go to the bottom of the sea.
+> MAY: Oi, {PLAYER}{KUN}! Não acha\n
+> incrível?\p
+> Mesmo sem barco, dá pra atravessar\n
+> o mar usando um golpe de POKéMON.\p
+> E sabe o que mais?\p
+> Tem um golpe de POKéMON que leva\n
+> você até o fundo do mar.
+
+@ MatchCall_Text_May12
+< MAY: Hi, {PLAYER}{KUN}!\n
+< Hope things are okay!\p
+< Have you been on the sea and\n
+< found your way to the other side\l
+< blocked?\p
+< Try diving deep underwater and\n
+< following trenches.\p
+< When you get to the other side,\n
+< come up to the surface. Easy!
+> MAY: Oi, {PLAYER}{KUN}! Espero que\n
+> esteja tudo bem!\p
+> Já aconteceu de estar no mar e\n
+> encontrar o caminho pro outro lado\l
+> bloqueado?\p
+> Tente mergulhar bem fundo e seguir\n
+> as valas submarinas.\p
+> Quando chegar do outro lado, volte\n
+> à superfície. Fácil!
+
+@ MatchCall_Text_May13
+< MAY: Hi, {PLAYER}{KUN}!\p
+< How's it going?\n
+< Are you filling your POKéDEX?\p
+< I heard a rumor that there are\n
+< super-ancient POKéMON out there.\l
+< And there are three of them!\p
+< I would love to see even one…
+> MAY: Oi, {PLAYER}{KUN}!\p
+> Como vão as coisas? Está\n
+> preenchendo a POKéDEX?\p
+> Ouvi um boato sobre uns POKéMON\n
+> ancestrais que existem por aí. E\l
+> são três!\p
+> Queria ver pelo menos um…
+
+@ MatchCall_Text_May14
+< MAY: {PLAYER}{KUN}!\n
+< I heard the rumors!\p
+< You beat the SOOTOPOLIS GYM\n
+< LEADER?\p
+< That means you don't have far\n
+< to go, do you?
+> MAY: {PLAYER}{KUN}! Fiquei sabendo!\p
+> Você venceu o LÍDER do GINÁSIO\n
+> SOOTOPOLIS?\p
+> Então não falta muito, né?
+
+@ MatchCall_Text_May15
+< MAY: There isn't a single TRAINER\n
+< left in HOENN who doesn't know who\l
+< you are, {PLAYER}{KUN}!\p
+< When I tell people that I'm friends\n
+< with you, {PLAYER}{KUN}, they're all\l
+< surprised!
+> MAY: Não tem um TREINADOR em HOENN\n
+> que não saiba quem é você,\l
+> {PLAYER}{KUN}!\p
+> Quando conto que sou sua amiga,\n
+> {PLAYER}{KUN}, todo mundo se espanta!
+
+@ MatchCall_Text_Brendan1
+< BRENDAN: Hey, {PLAYER}!\p
+< MR. BRINEY retired as a SAILOR,\n
+< but I still see him out on the sea\l
+< with his pet PEEKO sometimes.\p
+< I guess he must love\n
+< the sea still.
+> BRENDAN: Ei, {PLAYER}!\p
+> O SR. BRINEY se aposentou como\n
+> MARINHEIRO, mas às vezes ainda\l
+> vejo ele no mar com a PEEKO, sua\l
+> companheira.\p
+> Acho que ele ainda adora o mar.
+
+@ MatchCall_Text_Brendan2
+< BRENDAN: Hey, {PLAYER}!\p
+< I don't get how little towns like\n
+< PETALBURG and DEWFORD have GYMS.\p
+< I mean, not when the big port of\n
+< SLATEPORT doesn't have a GYM.\p
+< When they finally build a GYM there,\n
+< I should apply to be the LEADER.
+> BRENDAN: Ei, {PLAYER}!\p
+> Não entendo como lugares pequenos\n
+> como PETALBURG e DEWFORD têm\l
+> GINÁSIOS.\p
+> Quer dizer, se nem SLATEPORT, com\n
+> aquele porto enorme, tem GINÁSIO…\p
+> Quando construírem um lá, acho que\n
+> vou me candidatar a LÍDER.
+
+@ MatchCall_Text_Brendan3
+< BRENDAN: Yo, {PLAYER}!\p
+< Do you remember a guy named\n
+< the CUTTER in RUSTBORO?\l
+< He had a house there, right?\p
+< Well, it turns out his little\n
+< brother lives in MAUVILLE.\p
+< Can you guess his name?\p
+< … … … … … …\n
+< … … … … … …\p
+< The ROCK SMASH GUY!
+> BRENDAN: E aí, {PLAYER}!\p
+> Lembra de um cara chamado\n
+> CORTADOR em RUSTBORO? Ele tinha\l
+> uma casa lá, né?\p
+> Pois o irmão mais novo dele mora em\n
+> MAUVILLE.\p
+> Adivinha como ele se chama?\p
+> … … … … … … … … … … … …\p
+> O CARA DO ESMAGA-PEDRA!
+
+@ MatchCall_Text_Brendan4
+< BRENDAN: This voice… {PLAYER}?\p
+< They gave RUSTURF TUNNEL its name\n
+< because it joins RUSTBORO and\l
+< VERDANTURF.\p
+< Did you know that?
+> BRENDAN: Essa voz… {PLAYER}?\p
+> O TÚNEL RUSTURF tem esse nome\n
+> porque liga RUSTBORO a VERDANTURF.\p
+> Sabia disso?
+
+@ MatchCall_Text_Brendan5
+< BRENDAN: {PLAYER}, what's up?\p
+< Hey, I'm out on ROUTE 111 now.\p
+< I'm going to rest up at an old\n
+< lady's house north of the desert.\p
+< If you're in the area, you should\n
+< visit her, too.
+> BRENDAN: {PLAYER}, tudo bem?\p
+> Ei, tô na ROTA 111 agora.\p
+> Vou descansar na casa de uma\n
+> senhora ao norte do deserto.\p
+> Se passar por aqui, faça uma visita\n
+> também.
+
+@ MatchCall_Text_Brendan6
+< BRENDAN: Hey, {PLAYER}!\p
+< Did you know about the MIRAGE\n
+< TOWER in the desert?\p
+< They say, like a mirage, it can be\n
+< seen only sometimes.\p
+< I'd like to see that!
+> BRENDAN: Ei, {PLAYER}!\p
+> Já ouviu falar da TORRE MIRAGE no\n
+> deserto?\p
+> Dizem que, como uma miragem, só dá\n
+> pra ver de vez em quando.\p
+> Eu queria ver!
+
+@ MatchCall_Text_Brendan7
+< BRENDAN: Who's this? Oh, {PLAYER}?\n
+< Guess what? I'm on ROUTE 119 now.\p
+< There's a big river here, and\n
+< it rains all the time.\p
+< I got soaked to the bone!
+> BRENDAN: Quem fala? Ah, é você,\n
+> {PLAYER}? Adivinha! Tô na ROTA\l
+> 119.\p
+> Tem um rio enorme aqui e chove o\n
+> tempo todo.\p
+> Fiquei ensopado até os ossos!
+
+@ MatchCall_Text_Brendan8
+< BRENDAN: {PLAYER}!\p
+< MT. PYRE is a memorial to POKéMON\n
+< whose lives have ended.\p
+< That's probably why it's infested\n
+< with many GHOST-type POKéMON!
+> BRENDAN: {PLAYER}!\p
+> O MONTE PYRE é um memorial aos\n
+> POKéMON que já partiram.\p
+> Deve ser por isso que ele tá cheio\n
+> de POKéMON do tipo FANTASMA!
+
+@ MatchCall_Text_Brendan9
+< BRENDAN: Hey there, {PLAYER}.\p
+< I was on my way back to the hot\n
+< spring in LAVARIDGE.\p
+< But around JAGGED PASS, I ran into\n
+< some nasty-looking characters.\p
+< Those creeps…\n
+< I think they were TEAM MAGMA.
+> BRENDAN: E aí, {PLAYER}.\p
+> Eu tava voltando pras águas\n
+> termais de LAVARIDGE.\p
+> Mas perto da PASSAGEM ÍNGREME,\n
+> encontrei uns caras\l
+> mal-encarados.\p
+> Aqueles sujeitos… Acho que eram da\n
+> EQUIPE MAGMA.
+
+@ MatchCall_Text_Brendan10
+< BRENDAN: Hi, {PLAYER}!\n
+< Did you catch the news?\p
+< They say CAPT. STERN discovered\n
+< the SEAFLOOR CAVERN while on his\l
+< submarine expedition.
+> BRENDAN: Oi, {PLAYER}! Viu o\n
+> noticiário?\p
+> Dizem que o CAP. STERN descobriu a\n
+> CAVERNA SEAFLOOR numa expedição\l
+> de submarino.
+
+@ MatchCall_Text_Brendan11
+< BRENDAN: Hey there, {PLAYER}!\n
+< Don't you think it's awesome?\p
+< Even if you don't have a boat,\n
+< you can cross the sea using\l
+< a POKéMON's move.\p
+< And, there's a move that lets you\n
+< travel to the bottom of the sea.\p
+< Man, POKéMON can do anything!
+> BRENDAN: E aí, {PLAYER}! Não acha\n
+> demais?\p
+> Mesmo sem barco, dá pra atravessar\n
+> o mar usando um golpe de POKéMON.\p
+> E tem um golpe que leva você até o\n
+> fundo do mar.\p
+> Cara, os POKéMON fazem de tudo!
+
+@ MatchCall_Text_Brendan12
+< BRENDAN: Howdy, {PLAYER}!\n
+< How are you holding up?\p
+< Ever found your way to the other\n
+< side blocked while on the sea?\p
+< Try diving deep underwater and\n
+< following trenches at the bottom.\p
+< When you get to the other side,\n
+< come up to the surface. Simple!
+> BRENDAN: Opa, {PLAYER}! Tudo em\n
+> ordem?\p
+> Já aconteceu de estar no mar e\n
+> encontrar o caminho pro outro lado\l
+> bloqueado?\p
+> Tente mergulhar e seguir as valas\n
+> lá no fundo.\p
+> Quando chegar do outro lado, volte\n
+> à superfície. Simples!
+
+@ MatchCall_Text_Brendan13
+< BRENDAN: Hey there, {PLAYER}!\p
+< How's it going? Filling up your\n
+< POKéDEX successfully?\p
+< I heard a rumor that there are\n
+< super-ancient POKéMON out there.\l
+< And not just one--three!\p
+< I'd love to catch even one…
+> BRENDAN: E aí, {PLAYER}!\p
+> Como vão as coisas? Tá\n
+> conseguindo preencher a POKéDEX?\p
+> Ouvi um boato sobre uns POKéMON\n
+> ancestrais que existem por aí. E\l
+> não é só um, são três!\p
+> Queria pegar pelo menos um…
+
+@ MatchCall_Text_Brendan14
+< BRENDAN: {PLAYER}!\n
+< I heard the rumors!\p
+< You beat the SOOTOPOLIS GYM\n
+< LEADER? Awesome!\p
+< You're getting awful close now!
+> BRENDAN: {PLAYER}! Fiquei sabendo!\p
+> Você venceu o LÍDER do GINÁSIO\n
+> SOOTOPOLIS? Demais!\p
+> Agora falta muito pouco!
+
+@ MatchCall_Text_Brendan15
+< BRENDAN: There isn't a TRAINER in\n
+< all of HOENN who doesn't know who\l
+< you are, {PLAYER}!\p
+< When I tell people that I'm friends\n
+< with you, {PLAYER}, they get pretty\l
+< envious!
+> BRENDAN: Não tem um TREINADOR em\n
+> toda HOENN que não conheça você,\l
+> {PLAYER}!\p
+> Quando conto que sou seu amigo,\n
+> {PLAYER}, todo mundo fica\l
+> morrendo de inveja!
+
+@ MatchCall_Text_Wally1
+< WALLY: Oh, {PLAYER}!\p
+< I've been getting healthier and\n
+< more physically fit.\p
+< I hope I can become a TRAINER like\n
+< you soon, {PLAYER}!
+> WALLY: Ah, {PLAYER}!\p
+> Minha saúde melhorou e estou cada\n
+> vez mais em forma.\p
+> Espero ser logo um TREINADOR como\n
+> você, {PLAYER}!
+
+@ MatchCall_Text_Wally2
+< WALLY: {PLAYER}, hello!\p
+< After RUSTURF TUNNEL went\n
+< through, WANDA's been very happy!
+> WALLY: Oi, {PLAYER}!\p
+> Desde que abriram a passagem no\n
+> TÚNEL RUSTURF, a WANDA anda tão\l
+> feliz!
+
+@ MatchCall_Text_Wally3
+< WALLY: Oh, {PLAYER}!\p
+< I… I left my uncle's place in\n
+< VERDANTURF without telling anyone.\p
+< I wonder if he's furious with me…\p
+< {PLAYER}, you understand how\n
+< I feel, don't you?
+> WALLY: Ah, {PLAYER}!\p
+> Eu… Eu saí da casa do meu tio em\n
+> VERDANTURF sem contar pra\l
+> ninguém.\p
+> Será que ele está furioso comigo?\p
+> {PLAYER}, você entende como me\n
+> sinto, né?
+
+@ MatchCall_Text_Wally4
+< WALLY: {PLAYER}?\n
+< It's me, WALLY!\p
+< The world of TRAINERS is amazing!\p
+< When I have my POKéMON with me,\n
+< all sorts of people say hi!\p
+< It's as if everyone's getting\n
+< connected through POKéMON!
+> WALLY: {PLAYER}? Sou eu, WALLY!\p
+> O mundo dos TREINADORES é\n
+> incrível!\p
+> Quando estou com meus POKéMON,\n
+> todo tipo de gente vem me dar oi!\p
+> É como se os POKéMON unissem todo\n
+> mundo!
+
+@ MatchCall_Text_Wally5
+< WALLY: {PLAYER}? It's awesome!\n
+< That RALTS we caught together?\l
+< It evolved, {PLAYER}!\p
+< Maybe I'm talented…\p
+< Oh, but I shouldn't get a big head\n
+< like that!\p
+< After all, it's the POKéMON that\n
+< should be praised!
+> WALLY: {PLAYER}? É incrível!\n
+> Lembra daquele RALTS que pegamos\l
+> juntos? Ele evoluiu, {PLAYER}!\p
+> Será que eu tenho talento?\p
+> Ah, mas não posso deixar isso subir\n
+> à cabeça!\p
+> Afinal, quem merece os elogios é o\n
+> POKéMON!
+
+@ MatchCall_Text_Wally6
+< … … … … … …\n
+< … … … … … …\p
+< WALLY appears to be out of\n
+< the POKéNAV's service area…
+> … … … … … … … … … … … …\p
+> Parece que WALLY está fora da área\n
+> de cobertura do POKéNAV…
+
+@ MatchCall_Text_Wally7
+< WALLY: Oh, {PLAYER}!\p
+< Before I met you, I hardly ever\n
+< left my house…\p
+< But now, I'm on an adventure with\n
+< my very own POKéMON…\p
+< {PLAYER}…\n
+< Thank you…
+> WALLY: Ah, {PLAYER}!\p
+> Antes de te conhecer, eu quase\n
+> nunca saía de casa…\p
+> E agora estou vivendo uma\n
+> aventura com meus próprios\l
+> POKéMON…\p
+> {PLAYER}… Obrigado…
+
+@ MatchCall_Text_Scott1
+< SCOTT: Howdy, {PLAYER}{KUN}!\p
+< You know how POKéMON can be found\n
+< everywhere?\p
+< Like in the mountains, in the sea,\n
+< in tall grass anywhere?\p
+< Just like POKéMON, you can find\n
+< TRAINERS everywhere, too.\p
+< As a result, I have to hurry\n
+< everywhere, too. Busy, busy!
+> SCOTT: Opa, {PLAYER}{KUN}!\p
+> Já reparou que tem POKéMON em todo\n
+> lugar?\p
+> Nas montanhas, no mar, em qualquer\n
+> moita de grama alta?\p
+> Pois é, assim como os POKéMON, os\n
+> TREINADORES também estão por\l
+> toda parte.\p
+> Resultado, tenho que correr pra\n
+> todo lado. Que correria!
+
+@ MatchCall_Text_Scott2
+< SCOTT: I'm on ROUTE 119 right now.\n
+< It's teeming with TRAINERS!\p
+< It's also overgrown with tall grass\n
+< everywhere, it seems.\p
+< Walking around in shorts here\n
+< makes me all ticklish!
+> SCOTT: Estou na ROTA 119 agora.\n
+> Tem TREINADOR pra todo lado!\p
+> E parece que a grama alta tomou\n
+> conta de tudo.\p
+> Andar de bermuda aqui dá uma\n
+> coceguinha!
+
+@ MatchCall_Text_Scott3
+< SCOTT: Hi, hi, {PLAYER}{KUN}!\p
+< Have you had the chance to climb\n
+< MT. PYRE?\p
+< The place is a memorial to POKéMON\n
+< that have passed away.\p
+< It's somewhere every TRAINER\n
+< should climb to the top of once.
+> SCOTT: Oi, oi, {PLAYER}{KUN}!\p
+> Já teve a chance de subir o MONTE\n
+> PYRE?\p
+> É um memorial aos POKéMON que já\n
+> partiram.\p
+> Todo TREINADOR devia ir até o topo\n
+> pelo menos uma vez.
+
+@ MatchCall_Text_Scott4
+< SCOTT: Hi, {PLAYER}{KUN}!\p
+< I've been hearing about these odd\n
+< gangs being a nuisance.\p
+< TEAM MAGMA and TEAM AQUA,\n
+< I think they were.\p
+< I would think there'd be some\n
+< skilled TRAINERS among them.\p
+< …But if they're thugs…
+> SCOTT: Oi, {PLAYER}{KUN}!\p
+> Ouvi falar de umas gangues\n
+> esquisitas que andam dando\l
+> trabalho.\p
+> EQUIPE MAGMA e EQUIPE AQUA, se não\n
+> me engano.\p
+> Aposto que tem TREINADORES\n
+> talentosos entre eles.\p
+> …Mas, se forem bandidos…
+
+@ MatchCall_Text_Scott5
+< SCOTT: Oh, hi, {PLAYER}{KUN}.\p
+< Might there be tough TRAINERS\n
+< at the bottom of the sea?\p
+< I can't go check for myself.\n
+< I can't swim, for one.\l
+< And I don't raise POKéMON…
+> SCOTT: Ah, oi, {PLAYER}{KUN}.\p
+> Será que tem TREINADORES fortes\n
+> no fundo do mar?\p
+> Não tenho como conferir. Pra\n
+> começar, não sei nadar. E também\l
+> não crio POKéMON…
+
+@ MatchCall_Text_Scott6
+< SCOTT: Hi, hi, {PLAYER}{KUN}!\p
+< You know that you can challenge\n
+< the POKéMON LEAGUE when you've\l
+< collected all the GYM BADGES?\p
+< With your talent, becoming the\n
+< CHAMPION isn't a pipe dream.\p
+< But did you know?\n
+< There's somewhere even better.\p
+< But, that's all I'm willing to say\n
+< for the time being.\p
+< It's something you can look\n
+< forward to.\p
+< When you've won your way through\n
+< the POKéMON LEAGUE into the HALL\l
+< OF FAME!
+> SCOTT: Oi, oi, {PLAYER}{KUN}!\p
+> Sabia que, juntando todas as\n
+> INSÍGNIAS de GINÁSIO, você pode\l
+> desafiar a LIGA POKéMON?\p
+> Com seu talento, o título de\n
+> CAMPEÃO não é um sonho impossível.\p
+> Mas sabe de uma coisa? Tem um lugar\n
+> ainda melhor.\p
+> Por enquanto, só vou dizer isso.\p
+> Deixo essa surpresa pra depois…\p
+> Quando você vencer a LIGA POKéMON\n
+> e entrar no SALÃO DA FAMA!
+
+@ MatchCall_Text_Scott7
+< … … … … … …\n
+< … … … … … …\p
+< SCOTT appears to be out of\n
+< the POKéNAV's service area…
+> … … … … … … … … … … … …\p
+> Parece que SCOTT está fora da área\n
+> de cobertura do POKéNAV…
+
+@ MatchCall_Text_Norman1
+< DAD: In RUSTBORO, there's a man\n
+< that goes by the odd name of\l
+< the CUTTER.\p
+< If you're in the area, you should\n
+< pay him a visit.
+> PAI: Em RUSTBORO tem um homem com\n
+> um nome curioso, o CORTADOR.\p
+> Se estiver por lá, faça uma visita a\n
+> ele.
+
+@ MatchCall_Text_Norman2
+< DAD: Hm… Little by little, but also\n
+< very surely, you're getting\l
+< tougher, {PLAYER}.\p
+< The stronger you get, the farther\n
+< and higher you soar from Mother\l
+< and me…\p
+< This feeling is hard to explain.
+> PAI: Hum… Pouco a pouco, mas sem\n
+> parar, você está ficando mais\l
+> forte, {PLAYER}.\p
+> Quanto mais forte você fica, mais\n
+> alto e mais longe de mim e da sua\l
+> mãe você voa…\p
+> É difícil explicar o que estou\n
+> sentindo.
+
+@ MatchCall_Text_Norman3
+< DAD: I see…\n
+< You've collected four GYM BADGES…\p
+< There's no avoiding it now.\n
+< We will battle like I promised.\p
+< Come anytime.\n
+< We'll all be waiting for you!
+> PAI: Entendo… Você já tem quatro\n
+> INSÍGNIAS de GINÁSIO…\p
+> Agora não tem mais jeito. Vamos\n
+> batalhar, como prometi.\p
+> Venha quando quiser. Estaremos\n
+> todos esperando!
+
+@ MatchCall_Text_Norman4
+< DAD: {PLAYER}! You'd better go visit\n
+< Mother every so often.\p
+< I'm going to remain here and\n
+< redouble my training.\p
+< The way of battling is deep\n
+< and unforgiving!
+> PAI: {PLAYER}! Vá visitar sua mãe\n
+> de vez em quando.\p
+> Vou ficar aqui e treinar em dobro.\p
+> O caminho das batalhas é cheio de\n
+> lições e não perdoa erros!
+
+@ MatchCall_Text_Norman5
+< DAD: Oh, hi, {PLAYER}!\p
+< What's that? MAGMA EMBLEM?\n
+< I don't know what that's about.\p
+< But with a name like that, it may\n
+< be somehow linked to a volcano!
+> PAI: Ah, oi, {PLAYER}!\p
+> O que foi? BRASÃO MAGMA? Não faço\n
+> ideia do que seja.\p
+> Mas, com esse nome, deve ter alguma\n
+> coisa a ver com um vulcão!
+
+@ MatchCall_Text_Norman_Preparing
+< DAD: Hiyah! Haah! Dwah!\p
+< …Oh? {PLAYER}!\p
+< You caught me right in the middle\n
+< of a POKéMON training session!
+> PAI: Iá! Há! Duá!\p
+> …Hã? {PLAYER}!\p
+> Você me pegou bem no meio do treino\n
+> dos POKéMON!
+
+@ MatchCall_Text_Norman_PreparingPostGame
+< DAD: {PLAYER}!\p
+< Who would've thought you'd become\n
+< the POKéMON LEAGUE CHAMPION…\p
+< Okay!\n
+< I won't be left behind!
+> PAI: {PLAYER}!\p
+> Quem diria que você ia conquistar o\n
+> título de CAMPEÃO da LIGA\l
+> POKéMON…\p
+> Muito bem! Não vou ficar pra trás!
+
+@ MatchCall_Text_Norman_RematchReady
+< DAD: Hm? {PLAYER}?\n
+< What good timing!\p
+< This time, I'm going to challenge\n
+< you to battle.\p
+< I'm waiting in the PETALBURG GYM.\n
+< Accept my challenge anytime!
+> PAI: Hum? {PLAYER}? Ligou na hora\n
+> certa!\p
+> Dessa vez, eu é que vou desafiar\n
+> você pra uma batalha.\p
+> Estou esperando no GINÁSIO\n
+> PETALBURG. Aceite o desafio\l
+> quando quiser!
+
+@ MatchCall_Text_Norman_PostRematch
+< DAD: …You amaze me, {PLAYER}.\n
+< How much higher will you soar?
+> PAI: …Você me surpreende,\n
+> {PLAYER}. Até onde vão esses\l
+> voos?
+
+@ MatchCall_Text_Steven1
+< STEVEN: Hi, {PLAYER}{KUN}!\p
+< Have you been to MAUVILLE\n
+< already?\p
+< You should visit the BIKE SHOP\n
+< and get a MACH BIKE.\p
+< Then, try exploring the GRANITE\n
+< CAVE thoroughly.\p
+< You may make a new discovery\n
+< there.
+> STEVEN: Oi, {PLAYER}{KUN}!\p
+> Já passou por MAUVILLE?\p
+> Vá à LOJA DE BICICLETAS e pegue\n
+> uma BIKE MACH.\p
+> Depois explore bem a CAVERNA\n
+> GRANITE.\p
+> Talvez faça uma nova descoberta\n
+> por lá.
+
+@ MatchCall_Text_Steven2
+< STEVEN: Hi, {PLAYER}{KUN}!\p
+< I've met a lot of different\n
+< TRAINERS so far.\p
+< But you're one of a kind.\n
+< You're not like anyone else.
+> STEVEN: Oi, {PLAYER}{KUN}!\p
+> Já conheci muitos TREINADORES\n
+> diferentes.\p
+> Mas você é um caso à parte. Não há\n
+> ninguém como você.
+
+@ MatchCall_Text_Steven3
+< STEVEN: Hi, {PLAYER}{KUN}!\p
+< When you're on an adventure with\n
+< your POKéMON, what do you think?\p
+< Do you consider them to be strong\n
+< partners?\p
+< Do you think of them as fun\n
+< companions?\p
+< Depending on how you think, your\n
+< adventure's significance changes.
+> STEVEN: Oi, {PLAYER}{KUN}!\p
+> Quando vive uma aventura com seus\n
+> POKéMON, como você os vê?\p
+> Como parceiros fortes?\p
+> Como companheiros divertidos?\p
+> O significado da sua aventura muda\n
+> de acordo com a sua resposta.
+
+@ MatchCall_Text_Steven4
+< STEVEN: Hello?\n
+< {PLAYER}{KUN}?\p
+< I'm involved in a spot of trouble\n
+< at the SPACE CENTER.\p
+< I'm sorry, but I can't talk now.\n
+< Bye!
+> STEVEN: Alô? {PLAYER}{KUN}?\p
+> Estou no meio de uma confusão no\n
+> CENTRO ESPACIAL.\p
+> Desculpe, não posso falar agora.\n
+> Tchau!
+
+@ MatchCall_Text_Steven5
+< STEVEN: Oh!\n
+< {PLAYER}{KUN}!\p
+< There's no need to talk.\n
+< It's past time for talking.\p
+< You have to believe in yourself\n
+< and do what's right.
+> STEVEN: Ah! {PLAYER}{KUN}!\p
+> Não precisa dizer nada. A hora de\n
+> conversar já passou.\p
+> Você precisa confiar em si e fazer\n
+> o que é certo.
+
+@ MatchCall_Text_Steven6
+< … … … … … …\p
+< STEVEN appears not to be getting\n
+< the call…
+> … … … … … …\p
+> Parece que STEVEN não está\n
+> recebendo a ligação…
+
+@ MatchCall_Text_Steven7
+< STEVEN: {PLAYER}{KUN}… Congratulations\n
+< for entering the HALL OF FAME.\p
+< … … … … … …\n
+< … … … … … …\p
+< I hope we can meet again\n
+< somewhere!
+> STEVEN: {PLAYER}{KUN}… Parabéns por\n
+> entrar no SALÃO DA FAMA.\p
+> … … … … … … … … … … … …\p
+> Espero que a gente se encontre de\n
+> novo por aí!
+
+@ MatchCall_Text_BirchRegisterCall
+< PROF. BIRCH: Oh, {PLAYER}{KUN}!\n
+< I've already heard about you!\p
+< It seems your POKéNAV's been\n
+< upgraded with MATCH CALL.\p
+< Well, I should register, too!\p
+< That way, I'd be able to examine\n
+< your POKéDEX even while you're\l
+< out in the field.\p
+< … … … … … …
+> PROF. BIRCH: Ah, {PLAYER}{KUN}! Já\n
+> fiquei sabendo!\p
+> Parece que instalaram o MATCH CALL\n
+> no seu POKéNAV.\p
+> Bom, vou me registrar também!\p
+> Assim posso examinar sua POKéDEX\n
+> até quando você estiver em campo.\p
+> … … … … … …
+
+@ MatchCall_Text_RegisteredBirch
+< Registered PROF. BIRCH\n
+< in the POKéNAV.
+> PROF. BIRCH registrado no POKéNAV.
+
+@ MatchCall_Text_UnusedProfBirch
+< PROF. BIRCH: When one has both\n
+< the POKéDEX and POKéNAV, studying\l
+< POKéMON becomes more fun, eh?
+> PROF. BIRCH: Com a POKéDEX e o\n
+> POKéNAV, estudar POKéMON fica mais\l
+> divertido, hein?
+
+@ MatchCall_Text_MrStone1
+< MR. STONE: Oh? {PLAYER}{KUN}!\p
+< Since you called me, the POKéNAV\n
+< must be working properly!\p
+< Other people will be registered,\n
+< so try calling them up, too!\p
+< Good! Good!\n
+< You seem to be quite happy!\p
+< Hm…\n
+< How could I know that?\p
+< It's because I'm looking down at\n
+< you from my office window!\p
+< Wahahaha!\n
+< See you again!
+> SR. STONE: Ah? {PLAYER}{KUN}!\p
+> Se você conseguiu me ligar, o\n
+> POKéNAV deve estar funcionando\l
+> direitinho!\p
+> Outras pessoas vão se registrar.\n
+> Tente ligar pra elas também!\p
+> Muito bem, muito bem! Você parece\n
+> bem feliz!\p
+> Hum… Como é que eu sei disso?\p
+> É que estou vendo você daqui da\n
+> janela do meu escritório!\p
+> Uahahaha! Até a próxima!
+
+@ MatchCall_Text_MrStone2
+< MR. STONE: Oh? {PLAYER}{KUN}!\p
+< What's wrong? Have you forgotten\n
+< about that little errand of mine?\p
+< I need you to deliver my letter\n
+< to STEVEN in DEWFORD.\p
+< After that, deliver our parcel to\n
+< CAPT. STERN in SLATEPORT.\p
+< You remember, don't you?\p
+< Now, since I am a busy PRESIDENT,\n
+< I have to go! Bye-bye!
+> SR. STONE: Ah? {PLAYER}{KUN}!\p
+> O que foi? Esqueceu aquele favor\n
+> que pedi?\p
+> Preciso que entregue minha carta a\n
+> STEVEN, em DEWFORD.\p
+> Depois, leve nossa encomenda ao\n
+> CAP. STERN, em SLATEPORT.\p
+> Lembra, não é?\p
+> Bom, como sou um PRESIDENTE muito\n
+> ocupado, tenho que ir! Tchauzinho!
+
+@ MatchCall_Text_MrStone3
+< MR. STONE: Oh! {PLAYER}{KUN}!\p
+< Ah, so you've met STEVEN!\n
+< I'd better reward you, then!\p
+< When you visit RUSTBORO again,\n
+< come see me at my office.\p
+< I'll be waiting for you!
+> SR. STONE: Ah! {PLAYER}{KUN}!\p
+> Então você já conheceu STEVEN!\n
+> Devo lhe dar uma recompensa!\p
+> Quando voltar a RUSTBORO, passe no\n
+> meu escritório.\p
+> Vou estar à sua espera!
+
+@ MatchCall_Text_MrStone4
+< MR. STONE: Oh! {PLAYER}{KUN}!\p
+< Did you know that DEVON was\n
+< digging the RUSTURF TUNNEL?\p
+< But we shut down the operation to\n
+< protect the POKéMON in the area.\p
+< It's a no-brainer, really.\p
+< It's more important to let POKéMON\n
+< live in peace than worry about our\l
+< own convenience.
+> SR. STONE: Ah! {PLAYER}{KUN}!\p
+> Sabia que era a DEVON que estava\n
+> escavando o TÚNEL RUSTURF?\p
+> Mas suspendemos a obra pra\n
+> proteger os POKéMON da região.\p
+> Foi uma decisão bem fácil.\p
+> Deixar os POKéMON viverem em paz é\n
+> mais importante que a nossa\l
+> comodidade.
+
+@ MatchCall_Text_MrStone5
+< MR. STONE: Hello, hello, {PLAYER}{KUN}!\p
+< I heard from someone in PETALBURG\n
+< that you're NORMAN's child!\p
+< No wonder you're such a capable\n
+< being!
+> SR. STONE: Alô, alô, {PLAYER}{KUN}!\p
+> Alguém de PETALBURG me contou que\n
+> NORMAN é seu pai!\p
+> Agora entendo de onde vem tanto\n
+> talento!
+
+@ MatchCall_Text_MrStone6
+< MR. STONE: What's that?\p
+< You battled your own father and\n
+< defeated him?\p
+< That's astounding!\p
+< I had no idea that I befriended\n
+< someone so special! Wahaha!
+> SR. STONE: Como é?\p
+> Você batalhou com seu próprio pai e\n
+> venceu?\p
+> Que incrível!\p
+> Eu não fazia ideia de que tinha\n
+> feito amizade com alguém tão\l
+> especial! Uahaha!
+
+@ MatchCall_Text_MrStone7
+< Hello!\n
+< This is DEVON CORPORATI…\l
+< Oh, hello, {PLAYER}!\p
+< Our PRESIDENT was here a little\n
+< while ago, but he's gone out.\p
+< Our PRESIDENT is busy, but you\n
+< seem to be just as busy, {PLAYER}.
+> Alô! Aqui é da CORPORAÇÃO DEV… Ah,\n
+> olá, {PLAYER}!\p
+> Nosso PRESIDENTE estava aqui há\n
+> pouco, mas saiu.\p
+> Nosso PRESIDENTE vive ocupado,\n
+> mas parece que você tem tanto a\l
+> fazer quanto ele, {PLAYER}.
+
+@ MatchCall_Text_MrStone8
+< …Huh? …What's that?\p
+< GROU… Yes? …DON?\p
+< You're breaking up…\n
+< …can't hear…\p
+< BZZZZ…
+> …Hã? …Como?\p
+> GROU… Sim? …DON?\p
+> A ligação tá cortando… …não\n
+> consigo ouvir…\p
+> BZZZZ…
+
+@ MatchCall_Text_MrStone9
+< …Huh? …What's that?\p
+< Seaflo… Yes? …Caver…?\p
+< You're breaking up…\n
+< …can't hear…\p
+< BZZZZ…
+> …Hã? …Como?\p
+> Caver… Sim? …Seaflo…?\p
+> A ligação tá cortando… …não\n
+> consigo ouvir…\p
+> BZZZZ…
+
+@ MatchCall_Text_MrStone10
+< MR. STONE: {PLAYER}{KUN}! It's me!\p
+< You were apparently involved in all\n
+< sorts of things, but I, being busy,\l
+< haven't a clue exactly what!\p
+< However, I urge you to take\n
+< the road you believe in and walk it.\p
+< I'll always be in your corner!\n
+< Take care!
+> SR. STONE: {PLAYER}{KUN}! Sou eu!\p
+> Parece que você se envolveu em\n
+> todo tipo de coisa, mas ando tão\l
+> ocupado que não sei dizer\l
+> exatamente o quê!\p
+> Mesmo assim, quero que siga o\n
+> caminho em que acredita.\p
+> Estarei sempre torcendo por você!\n
+> Cuide-se!
+
+@ MatchCall_Text_MrStone11
+< MR. STONE: … … … … … …\n
+< Is this maybe {PLAYER}{KUN}?\p
+< Your voice is so full of confidence,\n
+< I didn't recognize you right off!\p
+< Hm! You must come visit us at DEVON\n
+< sometime!
+> SR. STONE: … … … … … …\n
+> Por acaso é {PLAYER}{KUN}?\p
+> Sua voz transmite tanta confiança\n
+> que nem reconheci de primeira!\p
+> Hum! Apareça na DEVON pra nos\n
+> visitar qualquer dia!
