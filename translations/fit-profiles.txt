@@ -831,6 +831,24 @@ use apprb_speechthanks key gText_ApprenticeWinSpeechThanks*
 profile apprentice font=normal width=208 lines=2 scroll=1 var:PLAYER=48 var:STR_VAR_1=60 var:STR_VAR_2=60
 use apprentice file data/text/apprentice.inc
 
+# --- Wave 4: decorations, the credits and the Exchange Service Corner ---
+# The decorations' names: the Secret Base PC's list (src/decoration.c: FONT_NARROW, item_X 8, the in-use ball at x=92)
+# and the department store's list (src/shop.c: FONT_NARROW from x=8, the price right-aligned in 120, at most 31 dots).
+# gDecorations[].name is u8[16]: 15 characters and the terminator. 80 dots keeps clear of the ball and the price.
+profile misc_decor_name font=narrow width=80 lines=1 maxchars=15
+# A decoration's description: the Secret Base PC's items window (13 tiles = 104 dots, one English line takes 105; 6 tiles high = 3 lines;
+# src/decoration.c WINDOW_DECORATION_CATEGORY_ITEMS) and the store's description window (14 tiles, text from x=3).
+profile misc_decor_desc font=normal width=105 lines=3
+# The Exchange Service Corner's prize description: FillFrontierExchangeCornerWindowAndItemIcon prints it in the
+# field message window 0 after clearing a 216 x 32 rectangle, so two lines of at most 208 dots (src/field_specials.c).
+profile misc_exch_desc font=normal width=208 lines=2
+# The credits: one line centred on the 240-dot screen with 1 dot of letter spacing (src/credits.c PrintCreditsText),
+# so a line of N letters takes its width + N. 200 dots leaves room for the spacing of the longest title (about 36 letters).
+profile misc_credit font=normal width=200 lines=1
+use misc_decor_name key gDecorations*.name
+use misc_decor_desc key DecorDesc_*
+use misc_credit key src/data/credits.h:sCreditsText_*
+
 # --- Wave 4: the Battle Frontier (Dome tourney cards, Frontier Brains) ---
 # BATTLE DOME tourney info card (src/battle_dome.c, sInfoCardWindowTemplates): the flavor-text window WIN_TRAINER_FLAVOR_TEXT is
 # 26 tiles wide; the potential (y=4), the battle style (y=20) and the stat emphasis (y=36) are each one line, printed from x=0.

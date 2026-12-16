@@ -1,0 +1,35 @@
+Subject: [PATCH] Include translated decorations and credits
+
+diff --git a/src/data/credits.h b/src/data/credits.h
+--- a/src/data/credits.h
++++ b/src/data/credits.h
+@@ -785,3 +785,7 @@
+     },
+ };
+ #undef _
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_credits_h.inc"
++#endif
+diff --git a/src/data/decoration/description.h b/src/data/decoration/description.h
+--- a/src/data/decoration/description.h
++++ b/src/data/decoration/description.h
+@@ -571,3 +571,7 @@
+     "A large doll.\n"
+         "Place it on a mat\n"
+         "or a desk.");
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_decoration_description_h.inc"
++#endif
+diff --git a/src/data/decoration/header.h b/src/data/decoration/header.h
+--- a/src/data/decoration/header.h
++++ b/src/data/decoration/header.h
+@@ -1452,3 +1452,7 @@
+         .tiles = DecorGfx_REGISTEEL_DOLL,
+     }
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_decoration_header_h.inc"
++#endif
