@@ -273,6 +273,10 @@ target_link_libraries(esmeralda PRIVATE ZLIB::ZLIB)
 if(SDL2_FOUND)
   target_link_libraries(esmeralda PRIVATE SDL2::SDL2)
 endif()
+if(NOT NINTENDO_SWITCH)
+  find_package(Threads REQUIRED)
+  target_link_libraries(esmeralda PRIVATE Threads::Threads) # companion_probe.c
+endif()
 set_target_properties(esmeralda PROPERTIES
   POSITION_INDEPENDENT_CODE ON
   RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")

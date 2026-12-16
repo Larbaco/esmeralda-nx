@@ -25,6 +25,7 @@
 #include <time.h>
 
 #include "bios.h"
+#include "companion_probe.h"
 #include "dma.h"
 #include "field_view_host.h"
 #include "flash.h"
@@ -108,6 +109,8 @@ static struct {
     int filter; /* --filter's PORT_FILTER_*, or -1 */
     bool wide_debug;
     bool wide_check;
+    uint32_t companion_probe_port; /* --companion-probe: PROBE, docs/COMPANION.md */
+    bool companion_probe;
     struct shot shots[MAX_SHOTS];
     unsigned shot_count;
     struct dump dumps[MAX_SHOTS];
@@ -161,7 +164,9 @@ static void usage(FILE *out)
                   "                      file's, sharp); this run only\n"
                   "  --wide-debug        undrawn cells of the field's wide margins show magenta\n"
                   "  --wide-check        the field redraws its whole wide view every frame (the\n"
-                  "                      reference for tools/check-margins.py)\n",
+                  "                      reference for tools/check-margins.py)\n"
+                  "  --companion-probe PORT\n"
+                  "                      PROBE (docs/COMPANION.md): a thread answers HTTP on PORT\n",
                   DEFAULT_HOLD);
 }
 
@@ -333,7 +338,10 @@ static int parse_options(int argc, char **argv)
             options.trace_path = value;
         else if (strcmp(arg, "--frames") == 0)
             ok = parse_u32(value, &options.frames);
-        else if (strcmp(arg, "--shot") == 0)
+        else if (strcmp(arg, "--companion-probe") == 0) {
+            ok = parse_u32(value, &options.companion_probe_port) && options.companion_probe_port < 65536u;
+            options.companion_probe = true;
+        } else if (strcmp(arg, "--shot") == 0)
             ok = parse_shot(value);
         else if (strcmp(arg, "--dump") == 0)
             ok = parse_dump(value);
@@ -587,6 +595,7 @@ static bool host_frame(uint32_t frame, const uint16_t *pixels, unsigned width)
 {
     uint16_t keys = scripted_keys(frame);
 
+    companion_probe_frame(frame);
     watchdog_kick();
     if (input_quit_requested())
         stop(0);
@@ -788,10 +797,13 @@ int main(int argc, char **argv)
     (void)signal(SIGALRM, watchdog_fired);
 #endif
     watchdog_kick();
+    if (options.companion_probe)
+        (void)companion_probe_start(options.companion_probe_port);
     if (setjmp(exit_target) != 0) {
         trace_close();
         (void)flash_flush();
         (void)settings_flush();
+        companion_probe_stop();
         if (options.replay_path != NULL) {
             report_replay_speed();
             replay_close();
