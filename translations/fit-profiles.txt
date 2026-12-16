@@ -803,3 +803,26 @@ var key GabbyAndTy_Text_QuoteFromLastInterview STR_VAR_1=80
 # Name Rater and the other shows of the earlier pass: no more specific rule above applies.
 use field file data/text/tv.inc
 
+# The apprentices: PrintApprenticeMessage prints in the field message box. The question and thanks
+# families come first, then the rest of apprentice.inc.
+profile apprb_mon font=normal width=208 lines=2 scroll=1 var:PLAYER=42 var:STR_VAR_1=60 var:STR_VAR_2=60
+profile apprb_move font=normal width=208 lines=2 scroll=1 var:PLAYER=42 var:STR_VAR_1=60 var:STR_VAR_2=72 var:STR_VAR_3=72
+profile apprb_movethanks font=normal width=208 lines=2 scroll=1 var:PLAYER=42 var:STR_VAR_1=72
+profile apprb_speech font=normal width=208 lines=2 scroll=1 var:PLAYER=42
+profile apprb_speechthanks font=normal width=208 lines=2 scroll=1 var:PLAYER=42 var:STR_VAR_1=204
+use apprb_mon key gText_ApprenticeWhichMon[0-9]*
+use apprb_mon key gText_ApprenticeMonThanks*
+use apprb_mon key gText_ApprenticeWhichMonFirst*
+use apprb_mon key gText_ApprenticeMonFirstThanks*
+use apprb_move key gText_ApprenticeWhichMove*
+use apprb_movethanks key gText_ApprenticeMoveThanks*
+use apprb_speech key gText_ApprenticePickWinSpeech*
+use apprb_speechthanks key gText_ApprenticeWinSpeechThanks*
+# The Apprentice's lines (data/text/apprentice.inc): the challenge cry is printed by the Battle Tower's
+# trainer-intro script and the questions by PrintApprenticeMessage (DrawDialogueFrame + AddTextPrinterForMessage),
+# both in the field message box (27 tiles = 208 dots, 2 lines, further lines scroll in with \l).
+# {PLAYER} is up to 7 letters (42 dots). STR_VAR_1 is the widest of: a player/apprentice name (7 letters), a species
+# (10 letters, 60), a level label (NÍVEL LIVRE, 63) or an item (13 letters, 75); records say which with `% var`.
+profile apprentice font=normal width=208 lines=2 scroll=1 var:PLAYER=48 var:STR_VAR_1=60 var:STR_VAR_2=60
+use apprentice file data/text/apprentice.inc
+

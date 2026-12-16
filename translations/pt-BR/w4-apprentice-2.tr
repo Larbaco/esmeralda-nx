@@ -1,0 +1,2243 @@
+@ gText_ApprenticeMonFirstThanks3
+< My {STR_VAR_1}?\n
+< Understood!\p
+< I can't believe that you would bother\n
+< to answer my questions so often!\p
+< I'm so grateful that you would even\n
+< speak with me… Thank you!
+> {STR_VAR_1}? Entendi!\n
+> Não acredito que você se dá ao trabalho\l
+> de responder tantas vezes às minhas\l
+> perguntas!\p
+> Sou tão grata por você até conversar\n
+> comigo… Obrigada!
+
+@ gText_ApprenticeWhichMonFirst4
+< Oh, {PLAYER}{KUN}! It's me!\n
+< I'm so glad to see you because I have\l
+< this little problem.\p
+< I can't decide how my POKéMON should\n
+< be lined up. Could you decide for me?\p
+< Oh, you don't need to decide the whole\n
+< party right now.\p
+< How about deciding just the first\n
+< POKéMON for me?
+> Ah, {PLAYER}{KUN}! Sou eu!\n
+> Que bom ver você, porque estou com um\l
+> probleminha.\p
+> Não consigo decidir em que ordem meus\n
+> POKéMON devem ficar. Você pode decidir\l
+> por mim?\p
+> Ah, não precisa decidir o time inteiro\n
+> agora.\p
+> Que tal decidir só o primeiro POKéMON\n
+> pra mim?
+
+@ gText_ApprenticeMonFirstThanks4
+< My {STR_VAR_1}? That's great!\p
+< Knowing that you made the decision,\n
+< {PLAYER}{KUN}, I won't be so upset if\l
+< I lose.\p
+< Okay, I'll look to you for advice again.\n
+< Bye!
+> {STR_VAR_1}? Que ótimo!\p
+> Sabendo que foi você quem decidiu,\n
+> {PLAYER}{KUN}, não vou ficar tão chateada se\l
+> eu perder.\p
+> Tá bom, vou pedir seus conselhos de\n
+> novo. Tchau!
+
+@ gText_ApprenticeWhichMonFirst5
+< Hi, my teacher {PLAYER}{KUN}!\n
+< I'm busy again today!\p
+< I have to do some cycling, shopping,\n
+< and humming.\p
+< I haven't even had the time to decide\n
+< how to line up my POKéMON team.\p
+< So, how about checking out my team?\n
+< Which one should go first?
+> Oi, meu sensei {PLAYER}{KUN}! Tô ocupado de\n
+> novo hoje!\p
+> Tenho que pedalar, fazer compras e\n
+> cantarolar.\p
+> Nem tive tempo de decidir a ordem do meu\n
+> time POKéMON.\p
+> Então, que tal dar uma olhada no meu\n
+> time? Qual deve ir primeiro?
+
+@ gText_ApprenticeMonFirstThanks5
+< Okay, gotcha.\n
+< I have enough time at least to put\l
+< my {STR_VAR_1} at the head of the line!\p
+< Whoops, my girlfriend's waiting!\n
+< Thanks! See you around!
+> Beleza, entendi.\n
+> Pelo menos tempo pra colocar\l
+> {STR_VAR_1} na frente da fila eu tenho!\p
+> Opa, minha namorada tá me esperando!\n
+> Valeu! Até mais!
+
+@ gText_ApprenticeWhichMonFirst6
+< Yoohoo! Hiya, {PLAYER}!\n
+< You always walk around looking tough!\p
+< Listen, I need something from you\n
+< again! It's the usual thing!\p
+< Drum roll, please!\n
+< The question I have is about my team.\p
+< Which POKéMON of mine should be first\n
+< to go out in a battle?
+> Uhuu! Oi, {PLAYER}!\n
+> Você sempre anda por aí com pinta de\l
+> quem manda bem!\p
+> Escuta, preciso de uma coisa sua de\n
+> novo! É a de sempre!\p
+> Rufem os tambores!\n
+> Minha pergunta é sobre o meu time.\p
+> Qual dos meus POKéMON deve ser o\n
+> primeiro a entrar numa batalha?
+
+@ gText_ApprenticeMonFirstThanks6
+< Hmhm!\n
+< My {STR_VAR_1}, you say!\l
+< Thanks for a most cool answer!\p
+< I guess that's about all I wanted\n
+< to ask you today.\p
+< Let's meet here again, okay?\n
+< Thanks!
+> Hum-hum!\n
+> {STR_VAR_1}, você disse!\l
+> Valeu pela resposta mais legal!\p
+> Acho que era só isso que eu queria\n
+> perguntar hoje.\p
+> Vamos nos encontrar aqui de novo, tá?\n
+> Valeu!
+
+@ gText_ApprenticeWhichMonFirst7
+< Thank you so much for stopping to\n
+< chat with me, {PLAYER}.\p
+< I know I'm taking advantage of your\n
+< kindness, but may I ask for advice?\p
+< I would like you to decide on the order\n
+< of my POKéMON team.\p
+< It would please me if you could decide\n
+< which POKéMON should come first.
+> Muito obrigada por parar para conversar\n
+> comigo, {PLAYER}.\p
+> Sei que estou abusando da sua bondade,\n
+> mas posso pedir um conselho?\p
+> Gostaria que você decidisse a ordem do\n
+> meu time de POKéMON.\p
+> Ficaria muito feliz se você decidisse\n
+> qual POKéMON deve ir primeiro.
+
+@ gText_ApprenticeMonFirstThanks7
+< My {STR_VAR_1} it is!\n
+< I will put it first right away!\p
+< Thank you, {PLAYER}.\n
+< I hope I can count on you again.\l
+< Please take care!
+> {STR_VAR_1}, então!\n
+> Vou colocar esse POKéMON na frente\l
+> agora mesmo!\p
+> Obrigada, {PLAYER}.\n
+> Espero poder contar com você de novo.\l
+> Cuide-se!
+
+@ gText_ApprenticeWhichMonFirst8
+< Eek! {PLAYER}!\n
+< I… I'm overjoyed to see you again!\p
+< My POKéMON have become much\n
+< stronger!\p
+< But I don't always win. It seems to\n
+< depend on which POKéMON goes first.\p
+< {PLAYER}, please, I need your help!\p
+< Please decide which of my POKéMON\n
+< should go out first!
+> Ai! {PLAYER}!\n
+> E-eu estou radiante de ver você de\l
+> novo!\p
+> Meus POKéMON ficaram muito mais\n
+> fortes!\p
+> Mas nem sempre eu venço. Parece que\n
+> depende de qual POKéMON vai primeiro.\p
+> {PLAYER}, por favor, preciso da sua\n
+> ajuda!\p
+> Decida qual dos meus POKéMON deve\n
+> entrar primeiro!
+
+@ gText_ApprenticeMonFirstThanks8
+< Sigh… I'm overwhelmed with happiness…\p
+< It's like a dream having you decide\n
+< for me, {PLAYER}.\p
+< But perfectly understood!\n
+< I will go with my {STR_VAR_1} first!\p
+< I hope you'll be willing to teach me\n
+< some more another time.
+> Ahh… Estou transbordando de\n
+> felicidade…\p
+> É como um sonho ter você decidindo por\n
+> mim, {PLAYER}.\p
+> Mas entendi perfeitamente!\n
+> Vou começar com {STR_VAR_1}!\p
+> Espero que você aceite me ensinar mais\n
+> coisas outro dia.
+
+@ gText_ApprenticeWhichMonFirst9
+< Hello, hello!\n
+< My mentor, {PLAYER}{KUN}!\l
+< Hit me with your sage advice today!\p
+< You see, I pulled together a team of\n
+< three POKéMON. So far so good.\p
+< But the team's battling order's not\n
+< settled yet.\p
+< This is where you come in, {PLAYER}{KUN}!\n
+< You decide which POKéMON leads off!\p
+< Don't be shy now.\n
+< Let's blurt it out!
+> Hola, hola!\n
+> Meu sensei, {PLAYER}{KUN}!\l
+> Manda ver nos seus sábios conselhos\l
+> hoje!\p
+> Olha só, montei um time de três POKéMON.\n
+> Até aqui, tudo bem.\p
+> Mas a ordem de batalha do time ainda\n
+> não está definida.\p
+> É aí que você entra, {PLAYER}{KUN}!\n
+> Você decide qual POKéMON abre a\l
+> batalha!\p
+> Sem timidez, hein!\n
+> Fala logo!
+
+@ gText_ApprenticeMonFirstThanks9
+< Uh-huh, my {STR_VAR_1} leads off!\n
+< OK, A-OK!\l
+< I'll reorder the lineup, like, wham!\p
+< All right, thanks, as always!\n
+< Adios!
+> Aham, {STR_VAR_1} abre a batalha!\n
+> Beleza, super beleza!\l
+> Vou reorganizar o time, tipo, bam!\p
+> Valeu, como sempre!\n
+> Adiós!
+
+@ gText_ApprenticeWhichMonFirst10
+< {PLAYER}{KUN}, listen!\n
+< It's a crisis!\p
+< My POKéMON, all three of them, go into\n
+< battle at once!\p
+< Of course that's impossible!\n
+< Wahahaha!\p
+< This is no lie, though.\n
+< I'm not very good at thinking about\l
+< how I should line up my POKéMON.\p
+< So, how about deciding for me which\n
+< POKéMON should go first, master?
+> {PLAYER}{KUN}, escuta!\n
+> É uma crise!\p
+> Meus POKéMON, todos os três, entram na\n
+> batalha ao mesmo tempo!\p
+> Claro que isso é impossível!\n
+> Uaa-ha-ha!\p
+> Mas isto não é mentira.\n
+> Sou péssimo em pensar na ordem dos\l
+> meus POKéMON.\p
+> Então, que tal decidir por mim qual\n
+> POKéMON vai primeiro, sensei?
+
+@ gText_ApprenticeMonFirstThanks10
+< Okay, so it's my {STR_VAR_1} you chose?\n
+< I'll let any but that one go first!\p
+< Just kidding!\n
+< I'll obey your teaching, master!\p
+< Thanks, master!\n
+< I hope you'll keep teaching me!
+> Certo, então você escolheu\n
+> {STR_VAR_1}?\l
+> Vou deixar qualquer um ir primeiro,\l
+> menos esse!\p
+> Brincadeira!\n
+> Vou seguir seus ensinamentos, sensei!\p
+> Valeu, sensei!\n
+> Espero que continue me ensinando!
+
+@ gText_ApprenticeWhichMonFirst11
+< A-H-O-Y!\n
+< And that spells ahoy!\p
+< The rappin' SAILOR am I!\n
+< I present to you a question\l
+< that's pretty fly!\p
+< It's a team lineup question\n
+< that begs your suggestion!\p
+< Out of this lot, which should go first\n
+< as the first on the spot?
+> Ó-D-E-B-O-R-D-O!\n
+> E isso soletra “ó de bordo”!\p
+> O MARINHEIRO rapper sou eu!\n
+> Trago uma dúvida que me ocorreu!\p
+> É pergunta de formação,\n
+> peço a sua sugestão!\p
+> Desse time, quem vai na frente,\n
+> quem entra primeiro, de repente?
+
+@ gText_ApprenticeMonFirstThanks11
+< Okay, I hear you, sure I do!\n
+< I'll switch them up, that I'll do!\p
+< If it's advice I ever need,\n
+< {PLAYER}, your word I'll always heed!
+> Tá certo, ouvi, ouvi bem!\n
+> Vou trocar a ordem, também!\p
+> Se um conselho eu precisar,\n
+> {PLAYER}, só você vou escutar!
+
+@ gText_ApprenticeWhichMonFirst12
+< Yahoo, {PLAYER}!\n
+< How do you do?\p
+< What should I do? Go ahead and ask?\n
+< Uh-huh, I have something to ask!\l
+< Are you receiving me?\l
+< You are receiving me!\p
+< You have to decide, which of my\n
+< POKéMON is the first to ride!\l
+< Into battle, I mean to say.
+> Iupi, {PLAYER}!\n
+> Como vai você?\p
+> O que eu faço? Pergunto logo?\n
+> Aham, tenho algo pra perguntar!\l
+> Está me ouvindo?\l
+> Está me ouvindo, sim!\p
+> Você tem que decidir qual dos meus\n
+> POKéMON vai primeiro a partir!\l
+> Pra batalha, quero dizer.
+
+@ gText_ApprenticeMonFirstThanks12
+< My {STR_VAR_1}? Yes!\n
+< That'll do, there's no distress!\p
+< Well, {PLAYER}, I have to roam free,\n
+< but don't you forget about me.\p
+< See you again, my smart friend!
+> {STR_VAR_1}? Sim!\n
+> Tá ótimo, sem preocupação!\p
+> Bom, {PLAYER}, tenho que partir,\n
+> mas não vá se esquecer de mim!\p
+> Até a próxima, cabeça brilhante!
+
+@ gText_ApprenticeWhichMonFirst13
+< …Oof…ooch… {PLAYER}{KUN}…\n
+< My stomach's hurting all of a sudden…\p
+< …It's getting better now…\p
+< I must've worried myself sick racking\n
+< my brains on how I should line up\l
+< my posse of POKéMON.\p
+< So, things being this way,\n
+< I need you to decide for me.\p
+< {PLAYER}{KUN}, which of my POKéMON should\n
+< go first? So I'd win, I mean.
+> …Ai…ui… {PLAYER}{KUN}…\n
+> Minha barriga tá doendo de repente…\p
+> …Já está melhorando…\p
+> Devo ter ficado doente de tanto me\n
+> preocupar, quebrando a cabeça pra\l
+> decidir a ordem da minha turma de\l
+> POKéMON.\p
+> Então, sendo assim, preciso que você\n
+> decida por mim.\p
+> {PLAYER}{KUN}, qual dos meus POKéMON deve ir\n
+> primeiro? Pra eu ganhar, quero dizer.
+
+@ gText_ApprenticeMonFirstThanks13
+< Hm, all right.\n
+< My {STR_VAR_1} goes first.\p
+< I'll fix the lineup like that after\n
+< I have my supper.\p
+< I hope I can keep hitting you up\n
+< for help like this.
+> Hum, certo.\n
+> {STR_VAR_1} vai primeiro.\p
+> Arrumo a ordem assim depois do jantar.\p
+> Espero poder continuar pedindo sua\n
+> ajuda assim.
+
+@ gText_ApprenticeWhichMonFirst14
+< Er… Um…\n
+< {PLAYER}{KUN}?\p
+< Please, don't look at me that way.\n
+< You're making me feel all flustered.\p
+< Um…\n
+< I really need your advice.\p
+< It makes me bashful to say this,\n
+< but I chose my 3-POKéMON team.\l
+< I can't decide on the order, though.\p
+< Which POKéMON should I send out first\n
+< so I at least look capable?
+> Ãh… Hã…\n
+> {PLAYER}{KUN}?\p
+> Por favor, não me olhe assim.\n
+> Você está me deixando todo\l
+> atrapalhado.\p
+> Hã…\n
+> Eu preciso mesmo do seu conselho.\p
+> Tenho vergonha de dizer,\n
+> mas escolhi meu time de 3 POKéMON.\l
+> Só que não consigo decidir a ordem.\p
+> Qual POKéMON devo mandar primeiro pra\n
+> pelo menos parecer competente?
+
+@ gText_ApprenticeMonFirstThanks14
+< Oh… Okay!\n
+< I'll lead with my {STR_VAR_1}.\p
+< I hope I can do my best without\n
+< getting all flustered.\p
+< Thank you, {PLAYER}{KUN}.\n
+< If we meet again, I hope you will be\l
+< as helpful.
+> Ah… Tá bem!\n
+> Vou começar com {STR_VAR_1}.\p
+> Espero dar o meu melhor sem ficar todo\n
+> atrapalhado.\p
+> Obrigado, {PLAYER}{KUN}.\n
+> Se nos encontrarmos outra vez, espero\l
+> poder contar com sua ajuda.
+
+@ gText_ApprenticeWhichMonFirst15
+< Hm? You appear to be {PLAYER}{KUN}…\n
+< But are you really?\l
+< Perhaps you're a clever look-alike?\p
+< Oh, no, no, no, don't worry!\n
+< If you really are {PLAYER}, please\l
+< forget about my rudeness.\p
+< What I would like is your fine advice.\p
+< I have here my POKéMON team.\n
+< I would like you to tell me which one\l
+< should go first in a battle.
+> Hm? Você parece ser {PLAYER}{KUN}…\n
+> Mas será que é mesmo?\l
+> Talvez seja um sósia muito esperto?\p
+> Ah, não, não, não, não se preocupe!\n
+> Se você é mesmo {PLAYER}, por favor,\l
+> esqueça a minha indelicadeza.\p
+> O que eu gostaria é do seu fino\n
+> conselho.\p
+> Aqui está o meu time POKéMON.\n
+> Gostaria que me dissesse qual deles\l
+> deve ir primeiro numa batalha.
+
+@ gText_ApprenticeMonFirstThanks15
+< My {STR_VAR_1}…\n
+< You aren't pulling my leg?\p
+< I see. If that's the case, that's fine.\n
+< I thank you for your time.\p
+< I am as you see, but I shall do\n
+< my best.\p
+< Let us meet again!
+> {STR_VAR_1}…\n
+> Não está de brincadeira comigo?\p
+> Entendo. Se é assim, tudo bem.\n
+> Agradeço pelo seu tempo.\p
+> Sou como você vê, mas farei o meu\n
+> melhor.\p
+> Que nos encontremos de novo!
+
+@ gText_ApprenticeWhichMon0
+< Snivel…\n
+< Oh, {PLAYER}!\p
+< What perfect timing!\n
+< There's something I just can't decide…\p
+< I can't decide which POKéMON I should\n
+< be using.\p
+< I can't decide between the POKéMON\n
+< {STR_VAR_1} and {STR_VAR_2}…\p
+< {PLAYER}, which do you think will give\n
+< even me a chance at winning?
+> Snif…\n
+> Ah, {PLAYER}!\p
+> Que hora perfeita!\n
+> Tem uma coisa que eu simplesmente não\l
+> consigo decidir…\p
+> Não consigo decidir qual POKéMON devo\n
+> usar.\p
+> Estou em dúvida entre os POKéMON\n
+> {STR_VAR_1} e {STR_VAR_2}…\p
+> {PLAYER}, qual deles você acha que me\n
+> daria até uma chance de vencer?
+
+@ gText_ApprenticeMonThanks0
+< Snivel… I… I understand!\n
+< Oh! I'm so sorry!\l
+< You've made me so happy, I'm crying…\p
+< I'll do my best to catch one\n
+< {STR_VAR_1}!\p
+< Thank you so much!
+> Snif… E-eu entendi!\n
+> Ah! Desculpa!\l
+> Você me deixou tão feliz que estou\l
+> chorando…\p
+> Vou me esforçar pra capturar\n
+> {STR_VAR_1}!\p
+> Muito, muito obrigado!
+
+@ gText_ApprenticeWhichMon1
+< Yay! It's {PLAYER}!\n
+< Yay, you came at the right time, too!\l
+< I need your advice again!\p
+< Um, I'm all mixed up--should I use\n
+< my {STR_VAR_1} or {STR_VAR_2}…\p
+< Which do you think I should raise,\n
+< {PLAYER}?
+> Eba! É {PLAYER}!\n
+> Eba, você chegou na hora certa de novo!\l
+> Preciso do seu conselho outra vez!\p
+> Hã, tô todo confuso… devo usar\n
+> {STR_VAR_1} ou {STR_VAR_2}?\p
+> Qual você acha que eu devo criar,\n
+> {PLAYER}?
+
+@ gText_ApprenticeMonThanks1
+< Oh, so my {STR_VAR_1} is better!\n
+< Okay, I'll do that!\p
+< Thanks for teaching me!
+> Ah, então {STR_VAR_1} é melhor!\n
+> Beleza, vou fazer isso!\p
+> Valeu por me ensinar!
+
+@ gText_ApprenticeWhichMon2
+< {PLAYER}, hello!\n
+< I have a question I wanted to ask.\p
+< I'm in a dilemma over whether I should\n
+< raise one {STR_VAR_1} or {STR_VAR_2}.\p
+< Which POKéMON do you think will\n
+< be stronger?
+> {PLAYER}, olá!\n
+> Tenho uma pergunta pra fazer.\p
+> Estou num dilema: devo criar {STR_VAR_1}\n
+> ou {STR_VAR_2}?\p
+> Qual POKéMON você acha que vai ser mais\n
+> forte?
+
+@ gText_ApprenticeMonThanks2
+< {STR_VAR_1} is your choice?\n
+< Okay, I got it!\p
+< I'll go catch a strong {STR_VAR_1}\n
+< right away!\p
+< See you again!
+> {STR_VAR_1} é a sua escolha?\n
+> Certo, entendi!\p
+> Vou atrás de {STR_VAR_1} agora mesmo!\n
+> Tem que ser dos fortes!\p
+> Até mais!
+
+@ gText_ApprenticeWhichMon3
+< Hello, {PLAYER}…\p
+< Um, you've probably already forgotten\n
+< about someone like me…\p
+< …But that doesn't matter if you\n
+< could give me advice…\p
+< I can't decide on the one kind of\n
+< POKéMON I should raise…\p
+< I've narrowed the field to the POKéMON\n
+< {STR_VAR_1} and {STR_VAR_2}, but that's\l
+< where I became stuck…\p
+< {PLAYER}, you probably don't want to\n
+< bother, but please decide for me.
+> Olá, {PLAYER}…\p
+> Hã, você provavelmente já se esqueceu\n
+> de alguém como eu…\p
+> …Mas isso não importa se você puder me\n
+> dar um conselho…\p
+> Não consigo decidir qual espécie de\n
+> POKéMON devo criar…\p
+> Reduzi as opções aos POKéMON\n
+> {STR_VAR_1} e {STR_VAR_2}, mas aí eu\l
+> travei…\p
+> {PLAYER}, você provavelmente não quer\n
+> se incomodar, mas por favor, decida por\l
+> mim.
+
+@ gText_ApprenticeMonThanks3
+< But will a wild {STR_VAR_1} even pay\n
+< attention to me?\p
+< I will try!\p
+< But will I even be able to catch one…\n
+< No! I'll do my best!\p
+< Thank you!
+> Mas será que {STR_VAR_1} selvagem\n
+> sequer vai me dar atenção?\p
+> Eu vou tentar!\p
+> Mas será que vou conseguir capturar…\n
+> Não! Vou me esforçar!\p
+> Obrigada!
+
+@ gText_ApprenticeWhichMon4
+< Oh, {PLAYER}{KUN}! I'm so glad to see you!\n
+< I was about to go looking for you!\p
+< Can you decide what kind of POKéMON\n
+< I should use?\p
+< For instance…\n
+< How about the POKéMON {STR_VAR_1}\l
+< and {STR_VAR_2}?\p
+< Which one do you think would be\n
+< better?
+> Ah, {PLAYER}{KUN}! Que bom ver você!\n
+> Eu ia justamente te procurar!\p
+> Você pode decidir que tipo de POKéMON\n
+> eu devo usar?\p
+> Por exemplo…\n
+> Que tal os POKéMON {STR_VAR_1} e\l
+> {STR_VAR_2}?\p
+> Qual você acha que seria melhor?
+
+@ gText_ApprenticeMonThanks4
+< {STR_VAR_1}? That's great!\p
+< Knowing that you made the decision,\n
+< {PLAYER}{KUN}, I won't be so upset if\l
+< I lose.\p
+< Okay, I'll look to you for advice again.\n
+< Bye!
+> {STR_VAR_1}? Que ótimo!\p
+> Sabendo que foi você quem decidiu,\n
+> {PLAYER}{KUN}, não vou ficar tão chateada se\l
+> eu perder.\p
+> Tá bom, vou pedir seus conselhos de\n
+> novo. Tchau!
+
+@ gText_ApprenticeWhichMon5
+< If it isn't {PLAYER}{KUN}! How's it going?\n
+< I'm busy again as always!\p
+< I want to do good with POKéMON, too,\n
+< but I haven't been able to decide\l
+< which POKéMON I should use.\p
+< You know how {STR_VAR_1} look strong?\n
+< But {STR_VAR_2} are tough to ignore.\p
+< {PLAYER}{KUN}, give me some of your good\n
+< advice! Which one'd be good for me?
+> Se não é {PLAYER}{KUN}! Como vai?\n
+> Tô ocupado de novo, como sempre!\p
+> Eu também quero mandar bem com\n
+> POKéMON, mas não consegui decidir qual\l
+> usar.\p
+> Sabe como {STR_VAR_1} parece forte?\n
+> Mas {STR_VAR_2} é difícil de ignorar.\p
+> {PLAYER}{KUN}, me dá um bom conselho! Qual\n
+> seria bom pra mim?
+
+@ gText_ApprenticeMonThanks5
+< Okay, gotcha.\n
+< I'll find time somehow and catch me\l
+< that {STR_VAR_1} you recommended.\p
+< I'm glad I met a good mentor in you.\n
+< Thanks! See you around!
+> Beleza, entendi.\n
+> Vou arranjar tempo de algum jeito e\l
+> capturar {STR_VAR_1}, como você\l
+> recomendou.\p
+> Que bom que encontrei um ótimo sensei\n
+> em você.\l
+> Valeu! Até mais!
+
+@ gText_ApprenticeWhichMon6
+< Oh!\n
+< Yay, it's {PLAYER}!\p
+< I didn't waste any time boasting to\n
+< my friends about meeting you!\p
+< I need to tap your mind again today.\n
+< It's an easy one for you!\p
+< Drum roll, please!\n
+< The question I have is…\p
+< If I were to raise a POKéMON,\n
+< and the choices were one {STR_VAR_1}\l
+< or {STR_VAR_2}, which should it be?
+> Ah!\n
+> Eba, é {PLAYER}!\p
+> Nem perdi tempo: saí me gabando pros\n
+> amigos por ter encontrado você!\p
+> Hoje preciso da sua sabedoria de novo.\n
+> Pra você é moleza!\p
+> Rufem os tambores!\n
+> Minha pergunta é…\p
+> Se eu fosse criar um POKéMON e as\n
+> opções fossem {STR_VAR_1} ou\l
+> {STR_VAR_2}, qual deveria ser?
+
+@ gText_ApprenticeMonThanks6
+< Ahhh!\n
+< {STR_VAR_1}, you say!\l
+< Thanks for a most cool answer!\p
+< I guess that's about all I wanted\n
+< to ask you today.\p
+< Let's meet here again, okay?\n
+< Thanks!
+> Ahhh!\n
+> {STR_VAR_1}, você disse!\l
+> Valeu pela resposta mais legal!\p
+> Acho que era só isso que eu queria\n
+> perguntar hoje.\p
+> Vamos nos encontrar aqui de novo, tá?\n
+> Valeu!
+
+@ gText_ApprenticeWhichMon7
+< Oh, is it you, {PLAYER}?\n
+< I'm delighted to see you again!\p
+< Ever since I became your apprentice,\n
+< my confidence has been blooming.\p
+< I think I'm ready to raise a POKéMON\n
+< of my own!\p
+< {PLAYER}, may I impose on you to choose\n
+< which POKéMON I should raise?\p
+< The choices are the POKéMON\n
+< {STR_VAR_1} or {STR_VAR_2}…\l
+< Which POKéMON is right for me?
+> Ah, é você, {PLAYER}?\n
+> Que alegria ver você de novo!\p
+> Desde que me tornei sua aprendiz, minha\n
+> confiança tem desabrochado.\p
+> Acho que já estou pronta pra criar um\n
+> POKéMON só meu!\p
+> {PLAYER}, posso lhe pedir que escolha\n
+> qual POKéMON devo criar?\p
+> As opções são os POKéMON {STR_VAR_1}\n
+> ou {STR_VAR_2}…\l
+> Qual POKéMON combina comigo?
+
+@ gText_ApprenticeMonThanks7
+< One {STR_VAR_1} it is!\n
+< I will find one right away!\p
+< Thank you, {PLAYER}.\n
+< I hope I can count on you again.\l
+< Please take care!
+> {STR_VAR_1}, então!\n
+> Vou procurar agora mesmo!\p
+> Obrigada, {PLAYER}.\n
+> Espero poder contar com você de novo.\l
+> Cuide-se!
+
+@ gText_ApprenticeWhichMon8
+< Eek! {PLAYER}! I met you again!\n
+< I… I'm overjoyed!\p
+< Oh-oh-oh, I know!\n
+< I shouldn't pass up this opportunity!\p
+< May I ask a huge favor, {PLAYER}?\n
+< Please choose a POKéMON for me!\p
+< Please decide which would be better,\n
+< {STR_VAR_1} or {STR_VAR_2}!
+> Ai! {PLAYER}! Encontrei você de novo!\n
+> E-eu estou radiante!\p
+> Ah-ah-ah, já sei!\n
+> Não posso perder essa oportunidade!\p
+> Posso pedir um enorme favor, {PLAYER}?\n
+> Escolha um POKéMON pra mim!\p
+> Decida qual seria melhor,\n
+> {STR_VAR_1} ou {STR_VAR_2}!
+
+@ gText_ApprenticeMonThanks8
+< Wow! You decided for me!\n
+< One {STR_VAR_1} is what I'll raise to\l
+< the best of my ability.\p
+< I hope you'll be willing to teach me\n
+< some more another time.
+> Uau! Você decidiu por mim!\n
+> Vou criar {STR_VAR_1} com todo o meu\l
+> empenho.\p
+> Espero que você aceite me ensinar mais\n
+> coisas outro dia.
+
+@ gText_ApprenticeWhichMon9
+< Hey, hey!\n
+< My mentor, {PLAYER}{KUN}!\p
+< Hello, I've been looking for you\n
+< for some more of your sage advice!\p
+< Which kind of POKéMON would be right\n
+< for me, one {STR_VAR_1} or {STR_VAR_2}?\p
+< Don't be shy now.\n
+< Let's blurt it out!
+> Ei, ei!\n
+> Meu sensei, {PLAYER}{KUN}!\p
+> Hola, andei procurando você pra receber\n
+> mais dos seus sábios conselhos!\p
+> Que tipo de POKéMON seria o certo pra\n
+> mim, {STR_VAR_1} ou {STR_VAR_2}?\p
+> Sem timidez, hein!\n
+> Fala logo!
+
+@ gText_ApprenticeMonThanks9
+< Uh-huh, one {STR_VAR_1} it is!\n
+< OK, A-OK!\l
+< I'll get one in a BALL, like, cram!\p
+< All right, thanks, as always!\n
+< Adios!
+> Aham, {STR_VAR_1}!\n
+> Beleza, super beleza!\l
+> Vou capturar numa BOLA, tipo, zás!\p
+> Valeu, como sempre!\n
+> Adiós!
+
+@ gText_ApprenticeWhichMon10
+< {PLAYER}{KUN}, listen! Big news!\n
+< I caught a mirage POKéMON!\p
+< Of course I'm lying!\n
+< Wahahaha!\p
+< This is no lie, though.\n
+< I'm not very good at catching\l
+< POKéMON.\p
+< So, how about deciding for me which\n
+< kind of POKéMON I should catch,\l
+< master?\p
+< Which would be better?\n
+< {STR_VAR_1} or {STR_VAR_2}?
+> {PLAYER}{KUN}, escuta! Grande novidade!\n
+> Capturei um POKéMON lendário!\p
+> Claro que é mentira!\n
+> Uaa-ha-ha!\p
+> Mas isto não é mentira.\n
+> Não sou muito bom em capturar POKéMON.\p
+> Então, que tal decidir por mim que tipo\n
+> de POKéMON devo capturar, sensei?\p
+> Qual seria melhor?\n
+> {STR_VAR_1} ou {STR_VAR_2}?
+
+@ gText_ApprenticeMonThanks10
+< Okay, so it's {STR_VAR_1} you chose?\n
+< I'll grab the other kind, then!\p
+< Just kidding!\n
+< I'll obey your teaching, master!\p
+< Thanks, master!\n
+< I hope you'll keep teaching me!
+> Certo, então você escolheu\n
+> {STR_VAR_1}?\l
+> Vou capturar o outro tipo, então!\p
+> Brincadeira!\n
+> Vou seguir seus ensinamentos, sensei!\p
+> Valeu, sensei!\n
+> Espero que continue me ensinando!
+
+@ gText_ApprenticeWhichMon11
+< A-H-O-Y!\n
+< And that spells ahoy!\p
+< The rappin' SAILOR am I!\n
+< Surely you remember who am I?\p
+< Today, I have a POKéMON question\n
+< that begs your suggestion!\p
+< I have the choice between this\n
+< {STR_VAR_1} and {STR_VAR_2}, you see.\l
+< Which is the one to catch for me?
+> Ó-D-E-B-O-R-D-O!\n
+> E isso soletra “ó de bordo”!\p
+> O MARINHEIRO rapper sou eu!\n
+> Lembra de mim, ou já esqueceu?\p
+> Hoje a dúvida é de POKéMON,\n
+> e peço a sua sugestão!\p
+> Entre {STR_VAR_1} e {STR_VAR_2}, enfim,\n
+> qual capturar? Fale pra mim!
+
+@ gText_ApprenticeMonThanks11
+< {STR_VAR_1}, you say, hey, hey!\n
+< I'll go get me one right away!\p
+< If it's advice I ever need,\n
+< {PLAYER}, your word I'll always heed!
+> {STR_VAR_1}, você disse, olha só!\n
+> Vou capturar já, sem dó!\p
+> Se um conselho eu precisar,\n
+> {PLAYER}, só você vou escutar!
+
+@ gText_ApprenticeWhichMon12
+< Oh, wow, if it isn't {PLAYER}!\p
+< What should I do? Get your advice?\n
+< Why not? I'm already talking to you!\p
+< It's been a long time. Let me break\n
+< the ice. I'm also looking for advice!\l
+< Are you receiving me?\l
+< You are receiving me!\p
+< My POKéMON--which should I use?\n
+< It's either {STR_VAR_1} or {STR_VAR_2}.\l
+< Which do you choose?
+> Nossa, se não é {PLAYER}!\p
+> O que eu faço? Peço seu conselho?\n
+> Por que não? Já estou falando com você!\p
+> Faz tempo. Deixa eu quebrar o gelo.\n
+> Também vim atrás de um conselho!\l
+> Está me ouvindo?\l
+> Está me ouvindo, sim!\p
+> Meu POKéMON… qual devo usar?\n
+> É {STR_VAR_1} ou {STR_VAR_2}.\l
+> Qual você escolhe?
+
+@ gText_ApprenticeMonThanks12
+< If that {STR_VAR_1} is the best,\n
+< I'll do as you suggest!\p
+< Well, {PLAYER}, I have to roam free,\n
+< but don't you forget about me.\p
+< See you again, my smart friend!
+> Se {STR_VAR_1} é a sua indicação,\n
+> eu sigo sem hesitação!\p
+> Bom, {PLAYER}, tenho que partir,\n
+> mas não vá se esquecer de mim!\p
+> Até a próxima, cabeça brilhante!
+
+@ gText_ApprenticeWhichMon13
+< Oh, hi, {PLAYER}{KUN}…\n
+< I have this horrible headache…\p
+< I must've worried too much about\n
+< the kind of POKéMON I should raise.\p
+< So, things being this way,\n
+< I need you to decide for me.\p
+< {PLAYER}{KUN}, if I had to choose between\n
+< the POKéMON {STR_VAR_1} and\l
+< {STR_VAR_2}, which should it be?
+> Ah, oi, {PLAYER}{KUN}…\n
+> Estou com uma dor de cabeça horrível…\p
+> Devo ter me preocupado demais com o\n
+> tipo de POKéMON que devo criar.\p
+> Então, sendo assim, preciso que você\n
+> decida por mim.\p
+> {PLAYER}{KUN}, se eu tivesse que escolher\n
+> entre os POKéMON {STR_VAR_1} e\l
+> {STR_VAR_2}, qual deveria ser?
+
+@ gText_ApprenticeMonThanks13
+< Hm, one {STR_VAR_1}, all right.\n
+< I'll go look for one when I get better.\p
+< I hope I can keep hitting you up\n
+< for help like this.
+> Hum, {STR_VAR_1}, certo.\n
+> Vou procurar quando eu melhorar.\p
+> Espero poder continuar pedindo sua\n
+> ajuda assim.
+
+@ gText_ApprenticeWhichMon14
+< Er… Um…\n
+< {PLAYER}{KUN}…?\p
+< Please, don't look at me that way.\n
+< I'm getting all flustered…\l
+< I… I need your advice.\p
+< I… I'm really embarrassed, but I can't\n
+< decide which POKéMON to use.\p
+< If the choices were {STR_VAR_1} or\n
+< {STR_VAR_2}, which would be better?
+> Ãh… Hã…\n
+> {PLAYER}{KUN}…?\p
+> Por favor, não me olhe assim.\n
+> Estou ficando todo atrapalhado…\l
+> E-eu preciso do seu conselho.\p
+> E-eu estou morrendo de vergonha, mas\n
+> não consigo decidir qual POKéMON usar.\p
+> Se as opções fossem {STR_VAR_1} ou\n
+> {STR_VAR_2}, qual seria melhor?
+
+@ gText_ApprenticeMonThanks14
+< Oh… Okay!\n
+< I'll do my best with one {STR_VAR_1}.\p
+< I hope I can do my best without\n
+< getting all flustered.\p
+< Thank you, {PLAYER}{KUN}.\n
+< If we meet again, I hope you will be\l
+< as helpful.
+> Ah… Tá bem!\n
+> Vou me esforçar com {STR_VAR_1}.\p
+> Espero dar o meu melhor sem ficar todo\n
+> atrapalhado.\p
+> Obrigado, {PLAYER}{KUN}.\n
+> Se nos encontrarmos outra vez, espero\l
+> poder contar com sua ajuda.
+
+@ gText_ApprenticeWhichMon15
+< Hm? You appear to be {PLAYER}{KUN}…\n
+< But are you really real?\p
+< No, no, if you are real, it's fine.\n
+< Incidentally, I would like to obtain\l
+< your advice.\p
+< It's about the POKéMON I am to use.\p
+< If the choices are the POKéMON\n
+< {STR_VAR_1} and {STR_VAR_2}, which is\l
+< more worthy of me?
+> Hm? Você parece ser {PLAYER}{KUN}…\n
+> Mas será que é de verdade?\p
+> Não, não, se é de verdade, tudo bem.\n
+> Aliás, gostaria de pedir o seu conselho.\p
+> É sobre o POKéMON que vou usar.\p
+> Se as opções são os POKéMON\n
+> {STR_VAR_1} e {STR_VAR_2}, qual é mais\l
+> digno de mim?
+
+@ gText_ApprenticeMonThanks15
+< {STR_VAR_1}?\n
+< Are you certain?\p
+< I see. If that's the case, that's fine.\n
+< I thank you for your time.\p
+< I do hope it is something even I can\n
+< handle with aplomb.\p
+< Let us meet again!
+> {STR_VAR_1}?\n
+> Tem certeza?\p
+> Entendo. Se é assim, tudo bem.\n
+> Agradeço pelo seu tempo.\p
+> Espero mesmo que seja algo que até eu\n
+> consiga manejar com desenvoltura.\p
+> Que nos encontremos de novo!
+
+@ gText_ApprenticeWhichMove0
+< Waaah! Oh, {PLAYER}!\n
+< Snivel… Hiccup…\p
+< I have a dilemma!\n
+< I can't decide on a move for\l
+< my {STR_VAR_1}…\p
+< Please, please, {PLAYER}.\n
+< Can you decide for me?\p
+< For my {STR_VAR_1}, which move would\n
+< be the better choice: {STR_VAR_2}\l
+< or {STR_VAR_3}?
+> Buááá! Ah, {PLAYER}!\n
+> Snif… Hic…\p
+> Tenho um dilema!\n
+> Não consigo decidir um golpe pra\l
+> {STR_VAR_1}…\p
+> Por favor, por favor, {PLAYER}.\n
+> Você pode decidir por mim?\p
+> Pra {STR_VAR_1}, qual golpe seria a\n
+> melhor escolha: {STR_VAR_2} ou\l
+> {STR_VAR_3}?
+
+@ gText_ApprenticeMoveThanks0
+< {STR_VAR_1}?\n
+< Waaaaah!\p
+< Oh! I'm so sorry, {PLAYER}!\n
+< You've made me so happy by deciding\l
+< the move, I'm crying…\p
+< Snivel…\n
+< Thank you so much!
+> {STR_VAR_1}?\n
+> Buááááá!\p
+> Ah! Desculpa, {PLAYER}!\n
+> Você me deixou tão feliz decidindo o\l
+> golpe que estou chorando…\p
+> Snif…\n
+> Muito, muito obrigado!
+
+@ gText_ApprenticeWhichMove1
+< Yay! Hi, {PLAYER}!\n
+< I need your advice again!\p
+< I want to teach my {STR_VAR_1}\n
+< a cool move.\p
+< I like either of the moves\n
+< {STR_VAR_2} or {STR_VAR_3}.\l
+< What's your recommendation?
+> Eba! Oi, {PLAYER}!\n
+> Preciso do seu conselho de novo!\p
+> Quero ensinar um golpe legal pra\n
+> {STR_VAR_1}.\p
+> Gosto dos golpes {STR_VAR_2} e\n
+> {STR_VAR_3}.\l
+> Qual você recomenda?
+
+@ gText_ApprenticeMoveThanks1
+< {STR_VAR_1} is better? I guess so!\n
+< Okay, I'll go with that!\p
+< If we meet here again, please teach\n
+< me something else, teacher!
+> {STR_VAR_1} é melhor? Acho que sim!\n
+> Beleza, vou com esse!\p
+> Se a gente se encontrar aqui de novo,\n
+> me ensine mais alguma coisa, sensei!
+
+@ gText_ApprenticeWhichMove2
+< {PLAYER}, hello!\n
+< It's about my {STR_VAR_1}, but I'm\l
+< worried about its moves.\p
+< You see, it's the moves {STR_VAR_2}\n
+< and {STR_VAR_3}.\p
+< Which is stronger and better for\n
+< my {STR_VAR_1}?
+> {PLAYER}, olá!\n
+> É sobre o meu POKéMON {STR_VAR_1}, mas\l
+> estou preocupado com os golpes dele.\p
+> Veja, são os golpes {STR_VAR_2} e\n
+> {STR_VAR_3}.\p
+> Qual é mais forte e melhor pra\n
+> {STR_VAR_1}?
+
+@ gText_ApprenticeMoveThanks2
+< {STR_VAR_1} is your choice?\n
+< Okay, I got it!\p
+< I'll go teach {STR_VAR_1} to\n
+< my POKéMON right away!\p
+< See you again!
+> {STR_VAR_1} é a sua escolha?\n
+> Certo, entendi!\p
+> Vou ensinar {STR_VAR_1} ao meu\n
+> POKéMON agora mesmo!\p
+> Até mais!
+
+@ gText_ApprenticeWhichMove3
+< Ohhh, {PLAYER}…\n
+< I'm hopeless, no, really!\p
+< I've decided to raise a POKéMON,\n
+< but now I can't even decide what\l
+< move I should let it learn…\p
+< I know that it doesn't mean anything\n
+< to you, {PLAYER}.\p
+< But it means a lot to me…\p
+< Please, {PLAYER}, could you choose\n
+< a move for my {STR_VAR_1}?\p
+< If you could even choose between\n
+< {STR_VAR_2} and {STR_VAR_3}…
+> Ahhh, {PLAYER}…\n
+> Sou um caso perdido, sério mesmo!\p
+> Decidi criar um POKéMON, mas agora nem\n
+> consigo decidir que golpe ele deve\l
+> aprender…\p
+> Sei que isso não significa nada pra\n
+> você, {PLAYER}.\p
+> Mas significa muito pra mim…\p
+> Por favor, {PLAYER}, você poderia\n
+> escolher um golpe pra {STR_VAR_1}?\p
+> Se pudesse ao menos escolher entre\n
+> {STR_VAR_2} e {STR_VAR_3}…
+
+@ gText_ApprenticeMoveThanks3
+< I understand!\p
+< But will it even be willing to learn\n
+< {STR_VAR_1} for me…\l
+< No! I'll do my best!\p
+< Thank you!
+> Entendi!\p
+> Mas será que ele vai querer aprender\n
+> {STR_VAR_1} comigo…?\l
+> Não! Vou me esforçar!\p
+> Obrigada!
+
+@ gText_ApprenticeWhichMove4
+< Oh, {PLAYER}{KUN}!\n
+< I was just hoping to see you, too!\p
+< I was wondering what move would\n
+< be suitable for my {STR_VAR_1}.\p
+< I can't decide, so can you decide\n
+< for me instead?\p
+< For instance… How about the moves\n
+< {STR_VAR_2} and {STR_VAR_3}?\l
+< Which one would be better?
+> Ah, {PLAYER}{KUN}!\n
+> Eu estava torcendo pra ver você\l
+> também!\p
+> Estava pensando em que golpe seria\n
+> adequado pra {STR_VAR_1}.\p
+> Não consigo decidir, então você pode\n
+> decidir por mim?\p
+> Por exemplo… Que tal os golpes\n
+> {STR_VAR_2} e {STR_VAR_3}?\l
+> Qual seria melhor?
+
+@ gText_ApprenticeMoveThanks4
+< {STR_VAR_1}? That's great!\p
+< Knowing that you made the decision,\n
+< {PLAYER}{KUN}, I won't be so upset if\l
+< I lose.\p
+< Okay, I'll look to you for advice again.\n
+< Bye!
+> {STR_VAR_1}? Que ótimo!\p
+> Sabendo que foi você quem decidiu,\n
+> {PLAYER}{KUN}, não vou ficar tão chateada se\l
+> eu perder.\p
+> Tá bom, vou pedir seus conselhos de\n
+> novo. Tchau!
+
+@ gText_ApprenticeWhichMove5
+< How could things be this busy?\n
+< Hey, if it isn't {PLAYER}{KUN}!\l
+< How's it going?\p
+< Since I got up this morning, I've done\n
+< my jogging, swimming, and cooking!\p
+< You wouldn't believe how busy I am!\p
+< I can't even decide what move\n
+< my {STR_VAR_1} should learn!\p
+< {STR_VAR_2} looks good, huh?\n
+< But {STR_VAR_3}'s also decent.\p
+< {PLAYER}{KUN}, give me some of your good\n
+< advice! Which move'd be good for me?
+> Como pode ser tão corrido assim?\n
+> Ei, se não é {PLAYER}{KUN}!\l
+> Como vai?\p
+> Desde que acordei de manhã, já corri,\n
+> nadei e cozinhei!\p
+> Você não imagina como estou ocupado!\p
+> Nem consigo decidir que golpe\n
+> {STR_VAR_1} deve aprender!\p
+> {STR_VAR_2} parece bom, né?\n
+> Mas {STR_VAR_3} também é decente.\p
+> {PLAYER}{KUN}, me dá um bom conselho! Qual\n
+> golpe seria bom pra mim?
+
+@ gText_ApprenticeMoveThanks5
+< Okay, gotcha.\n
+< I'll make room in my schedule and\l
+< teach that move.\p
+< I'm glad I met a good mentor in you.\n
+< Thanks! See you around!
+> Beleza, entendi.\n
+> Vou abrir um espaço na agenda e ensinar\l
+> esse golpe.\p
+> Que bom que encontrei um ótimo sensei\n
+> em você.\l
+> Valeu! Até mais!
+
+@ gText_ApprenticeWhichMove6
+< Oh! Lucky!\n
+< I met you again, {PLAYER}!\l
+< I need to tap your mind again today.\p
+< Drum roll, please!\n
+< The question I have is…\p
+< For my {STR_VAR_1}, which is the move\n
+< best suited, {STR_VAR_2} or\l
+< {STR_VAR_3}?
+> Ah! Que sorte!\n
+> Encontrei você de novo, {PLAYER}!\l
+> Hoje preciso da sua sabedoria de novo.\p
+> Rufem os tambores!\n
+> Minha pergunta é…\p
+> Pra {STR_VAR_1}, qual é o golpe mais\n
+> indicado, {STR_VAR_2} ou\l
+> {STR_VAR_3}?
+
+@ gText_ApprenticeMoveThanks6
+< Ahhh!\n
+< {STR_VAR_1}, you say!\l
+< Thanks for a most cool answer!\p
+< I guess that's about all I wanted\n
+< to ask you today.\p
+< Let's meet here again, okay?\n
+< Thanks!
+> Ahhh!\n
+> {STR_VAR_1}, você disse!\l
+> Valeu pela resposta mais legal!\p
+> Acho que era só isso que eu queria\n
+> perguntar hoje.\p
+> Vamos nos encontrar aqui de novo, tá?\n
+> Valeu!
+
+@ gText_ApprenticeWhichMove7
+< Oh, hello, {PLAYER}.\n
+< I trust you've been well?\p
+< I have to seek your advice again.\n
+< It's about my dearest {STR_VAR_1}.\p
+< What would be the ideal move for\n
+< my lovable {STR_VAR_1}?\l
+< {STR_VAR_2} or {STR_VAR_3}?
+> Ah, olá, {PLAYER}.\n
+> Espero que esteja bem.\p
+> Preciso pedir seu conselho de novo.\n
+> É sobre o meu POKéMON do coração,\l
+> {STR_VAR_1}.\p
+> Qual seria o golpe ideal pra {STR_VAR_1},\n
+> meu adorável POKéMON?\l
+> {STR_VAR_2} ou {STR_VAR_3}?
+
+@ gText_ApprenticeMoveThanks7
+< {STR_VAR_1} it is!\n
+< I will teach that right away!\p
+< Thank you, {PLAYER}.\n
+< I hope I can count on you again.\l
+< Please take care!
+> {STR_VAR_1}, então!\n
+> Vou ensinar agora mesmo!\p
+> Obrigada, {PLAYER}.\n
+> Espero poder contar com você de novo.\l
+> Cuide-se!
+
+@ gText_ApprenticeWhichMove8
+< Eek! {PLAYER}! I met you again!\n
+< I… I'm overjoyed!\p
+< Whenever I'm in need, you're always\n
+< there for me, {PLAYER}!\p
+< Today, I want you to recommend\n
+< a move for me!\p
+< Please choose a move for\n
+< my {STR_VAR_1}!\p
+< Which move would be better,\n
+< {STR_VAR_2} or {STR_VAR_3}?
+> Ai! {PLAYER}! Encontrei você de novo!\n
+> E-eu estou radiante!\p
+> Sempre que preciso, você está lá por\n
+> mim, {PLAYER}!\p
+> Hoje quero que você recomende um golpe\n
+> pra mim!\p
+> Escolha um golpe pra {STR_VAR_1}, por\n
+> favor!\p
+> Qual golpe seria melhor,\n
+> {STR_VAR_2} ou {STR_VAR_3}?
+
+@ gText_ApprenticeMoveThanks8
+< Oh-oh-oh! Thank you!\n
+< {STR_VAR_1} is it!\l
+< Perfectly understood!\p
+< I hope you'll be willing to teach me\n
+< some more another time.
+> Ah-ah-ah! Obrigada!\n
+> É {STR_VAR_1} mesmo!\l
+> Entendi perfeitamente!\p
+> Espero que você aceite me ensinar mais\n
+> coisas outro dia.
+
+@ gText_ApprenticeWhichMove9
+< Hola, {PLAYER}{KUN}, bueno!\n
+< I'm hoping for some more of\l
+< your sage advice today!\p
+< What would be the best move for\n
+< my {STR_VAR_1}?\p
+< It should be something that'll\n
+< let me win just like that!\p
+< Would it be {STR_VAR_2}?\n
+< Or {STR_VAR_3}?
+> Hola, {PLAYER}{KUN}, bueno!\n
+> Hoje quero mais dos seus sábios\l
+> conselhos!\p
+> Qual seria o melhor golpe pra\n
+> {STR_VAR_1}?\p
+> Tem que ser algo que me faça ganhar\n
+> assim, ó, na hora!\p
+> Seria {STR_VAR_2}?\n
+> Ou {STR_VAR_3}?
+
+@ gText_ApprenticeMoveThanks9
+< Uh-huh, {STR_VAR_1} it is!\n
+< Si, bueno!\l
+< I'll get it taught, like, ka-blam!\p
+< All right, thanks, as always!\n
+< Adios!
+> Aham, {STR_VAR_1}!\n
+> Sí, bueno!\l
+> Vou ensinar, tipo, ká-bum!\p
+> Valeu, como sempre!\n
+> Adiós!
+
+@ gText_ApprenticeWhichMove10
+< {PLAYER}{KUN}, it's completely wild!\p
+< My POKéMON!\n
+< It learned six moves!\p
+< Of course I'm lying!\n
+< Wahahaha!\p
+< This is no lie, though.\n
+< I'm not very good at choosing moves\l
+< for my POKéMON.\p
+< So, how about deciding for me which\n
+< kind of move I should teach?\p
+< {STR_VAR_2} or {STR_VAR_3}--which\n
+< would go with my {STR_VAR_1} best?
+> {PLAYER}{KUN}, é uma loucura total!\p
+> Meu POKéMON!\n
+> Aprendeu seis golpes!\p
+> Claro que é mentira!\n
+> Uaa-ha-ha!\p
+> Mas isto não é mentira.\n
+> Não sou muito bom em escolher golpes\l
+> pros meus POKéMON.\p
+> Então, que tal decidir por mim qual golpe\n
+> devo ensinar?\p
+> {STR_VAR_2} ou {STR_VAR_3}… qual\n
+> combina mais com {STR_VAR_1}?
+
+@ gText_ApprenticeMoveThanks10
+< Okay, so it's {STR_VAR_1} you chose?\n
+< I'll choose another move, then!\p
+< Just kidding!\n
+< I'll obey your teaching, master!\p
+< Thanks, master!\n
+< I hope you'll keep teaching me!
+> Certo, então você escolheu\n
+> {STR_VAR_1}?\l
+> Vou escolher outro golpe, então!\p
+> Brincadeira!\n
+> Vou seguir seus ensinamentos, sensei!\p
+> Valeu, sensei!\n
+> Espero que continue me ensinando!
+
+@ gText_ApprenticeWhichMove11
+< A-H-O-Y!\n
+< And that spells ahoy!\p
+< The rappin' SAILOR am I!\n
+< I'm always with it, don't ask me why.\p
+< Today, I have a move question\n
+< that begs your suggestion!\p
+< {STR_VAR_2} and {STR_VAR_3} are\n
+< the moves. What would be the best\l
+< for my {STR_VAR_1} so it grooves?
+> Ó-D-E-B-O-R-D-O!\n
+> E isso soletra “ó de bordo”!\p
+> O MARINHEIRO rapper sou eu!\n
+> Tô sempre no ritmo, e isso é só meu!\p
+> Hoje a dúvida é de golpe,\n
+> me dê uma sugestão!\p
+> {STR_VAR_2} ou {STR_VAR_3}?\n
+> Qual é o melhor pra {STR_VAR_1}\l
+> chegar arrasando no ritmo?
+
+@ gText_ApprenticeMoveThanks11
+< {STR_VAR_1}, you say, hey, hey!\n
+< I'll go teach that right away!\p
+< If it's advice I ever need,\n
+< {PLAYER}, your word I'll always heed!
+> {STR_VAR_1}, você disse, olha só!\n
+> Vou ensinar já, sem dó!\p
+> Se um conselho eu precisar,\n
+> {PLAYER}, só você vou escutar!
+
+@ gText_ApprenticeWhichMove12
+< Oh, yeahah, if it isn't {PLAYER}!\p
+< What should I do? Get your advice?\n
+< Why not? I'm already talking to you!\p
+< {PLAYER}, are you surprised by me?\n
+< I want your advice, can't you see?\p
+< Are you receiving me?\n
+< You are receiving me!\p
+< My {STR_VAR_1}--what should it use?\n
+< It's {STR_VAR_2} or {STR_VAR_3},\l
+< what do you choose?
+> Ô, iê-iê, se não é {PLAYER}!\p
+> O que eu faço? Peço seu conselho?\n
+> Por que não? Já estou falando com você!\p
+> {PLAYER}, te peguei de surpresa?\n
+> Quero seu conselho, é pura franqueza!\p
+> Está me ouvindo?\n
+> Está me ouvindo, sim!\p
+> {STR_VAR_1}… qual golpe deve usar?\n
+> É {STR_VAR_2} ou {STR_VAR_3},\l
+> qual você escolhe?
+
+@ gText_ApprenticeMoveThanks12
+< If that {STR_VAR_1} is the best,\n
+< I'll do as you suggest!\p
+< Well, {PLAYER}, I have to roam free,\n
+< but don't you forget about me.\p
+< See you again, my smart friend!
+> Se {STR_VAR_1} é a sua indicação,\n
+> eu sigo sem hesitação!\p
+> Bom, {PLAYER}, tenho que partir,\n
+> mas não vá se esquecer de mim!\p
+> Até a próxima, cabeça brilhante!
+
+@ gText_ApprenticeWhichMove13
+< Gahack! Gaah! Oh, {PLAYER}{KUN}…\n
+< I have this lousy cold, I do…\p
+< I want to pick a move for my POKéMON,\n
+< but I'm not up to it…\p
+< So, things being this way,\n
+< I need you to decide for me.\p
+< {PLAYER}{KUN}, if I had to choose between\n
+< {STR_VAR_2} and {STR_VAR_3} for\l
+< my {STR_VAR_1}, which would it be?
+> Arf! Cof! Ah, {PLAYER}{KUN}…\n
+> Estou com um resfriado horrível, estou…\p
+> Quero escolher um golpe pro meu\n
+> POKéMON, mas não tô com cabeça pra\l
+> isso…\p
+> Então, sendo assim, preciso que você\n
+> decida por mim.\p
+> {PLAYER}{KUN}, se eu tivesse que escolher\n
+> entre {STR_VAR_2} e {STR_VAR_3} pra\l
+> {STR_VAR_1}, qual seria?
+
+@ gText_ApprenticeMoveThanks13
+< Hm, {STR_VAR_1}, all right. Cough!\n
+< I'll go teach it when I get better.\p
+< I hope I can keep hitting you up\n
+< for help like this.
+> Hum, {STR_VAR_1}, certo. Cof!\n
+> Vou ensinar quando eu melhorar.\p
+> Espero poder continuar pedindo sua\n
+> ajuda assim.
+
+@ gText_ApprenticeWhichMove14
+< Er… Um…\n
+< {PLAYER}{KUN}…?\p
+< Please, don't look at me that way.\n
+< I'm getting all flustered…\l
+< I… I need your advice.\p
+< I… I'm really embarrassed, but I can't\n
+< decide what move I should teach\l
+< my POKéMON.\p
+< It's for my {STR_VAR_1}.\n
+< If the choices were {STR_VAR_2} or\l
+< {STR_VAR_3}, which would be better?
+> Ãh… Hã…\n
+> {PLAYER}{KUN}…?\p
+> Por favor, não me olhe assim.\n
+> Estou ficando todo atrapalhado…\l
+> E-eu preciso do seu conselho.\p
+> E-eu estou morrendo de vergonha, mas\n
+> não consigo decidir que golpe devo\l
+> ensinar ao meu POKéMON.\p
+> É pra {STR_VAR_1}.\n
+> Se as opções fossem {STR_VAR_2} ou\l
+> {STR_VAR_3}, qual seria melhor?
+
+@ gText_ApprenticeMoveThanks14
+< Oh… Okay!\n
+< I'll try that {STR_VAR_1}.\p
+< I hope I can teach that move…\n
+< This is so nerve-racking…\p
+< Thank you, {PLAYER}{KUN}.\n
+< If we meet again, I hope you will be\l
+< as helpful.
+> Ah… Tá bem!\n
+> Vou tentar {STR_VAR_1}.\p
+> Espero conseguir ensinar esse golpe…\n
+> Que nervoso…\p
+> Obrigado, {PLAYER}{KUN}.\n
+> Se nos encontrarmos outra vez, espero\l
+> poder contar com sua ajuda.
+
+@ gText_ApprenticeWhichMove15
+< Hm? You appear to be {PLAYER}{KUN}…\n
+< But are you really real?\p
+< Perhaps you're one of those popular\n
+< mimics?\p
+< No, no, if you are real, it's fine.\n
+< No need to be upset, I assure you!\p
+< Incidentally, I would like to obtain\n
+< your advice.\p
+< It's about my {STR_VAR_1}.\p
+< Which move would be better for it to\n
+< use, {STR_VAR_2} or {STR_VAR_3}?
+> Hm? Você parece ser {PLAYER}{KUN}…\n
+> Mas será que é de verdade?\p
+> Talvez seja um daqueles imitadores\n
+> famosos?\p
+> Não, não, se é de verdade, tudo bem.\n
+> Não precisa se aborrecer, garanto!\p
+> Aliás, gostaria de pedir o seu conselho.\p
+> É sobre {STR_VAR_1}, meu POKéMON.\p
+> Qual golpe seria melhor para ele usar,\n
+> {STR_VAR_2} ou {STR_VAR_3}?
+
+@ gText_ApprenticeMoveThanks15
+< {STR_VAR_1}?\n
+< There's no question about that?\p
+< I see. If that's the case, that's fine.\n
+< I thank you for your time.\p
+< I do hope it is something even\n
+< my POKéMON can learn.\p
+< Let us meet again!
+> {STR_VAR_1}?\n
+> Não há dúvida quanto a isso?\p
+> Entendo. Se é assim, tudo bem.\n
+> Agradeço pelo seu tempo.\p
+> Espero mesmo que seja algo que até o\n
+> meu POKéMON consiga aprender.\p
+> Que nos encontremos de novo!
+
+@ gText_ApprenticePickWinSpeech0
+< Oh… {PLAYER}?\n
+< It is {PLAYER}!\l
+< Oh! Sniff…sob… Please, listen!\p
+< I… When I battle, I get so nervous,\n
+< I can't help crying even if I win…\p
+< I wish I could say something cool\n
+< when I win…\p
+< Please, please, {PLAYER}!\n
+< Could you maybe teach me something\l
+< cool to say when I win so I don't cry?
+> Ah… {PLAYER}?\n
+> É {PLAYER} mesmo!\l
+> Ah! Snif… buá… Por favor, escute!\p
+> E-eu… Quando eu batalho, fico tão\n
+> nervoso que não consigo parar de\l
+> chorar, mesmo quando ganho…\p
+> Queria poder dizer algo legal quando eu\n
+> ganhar…\p
+> Por favor, por favor, {PLAYER}!\n
+> Será que você poderia me ensinar algo\l
+> legal pra dizer quando eu ganhar, pra eu\l
+> não chorar?
+
+@ gText_ApprenticeWinSpeechThanks0
+< {STR_VAR_1}\p
+< Awesome! Wicked! Awoooh!\n
+< It's really cool!\p
+< Oh… I'm sorry…\n
+< I'm so happy, I'm crying…\p
+< Snivel… {PLAYER}!\n
+< Thank you so much for everything!\p
+< I will battle the best I can for\n
+< your sake, {PLAYER}!\p
+< {PLAYER}…\n
+< Next time… We should battle!
+> {STR_VAR_1}\p
+> Demais! Irado! Uhuuu!\n
+> Que legal mesmo!\p
+> Ah… Desculpa…\n
+> Estou tão feliz que estou chorando…\p
+> Snif… {PLAYER}!\n
+> Muito obrigado por tudo!\p
+> Vou batalhar o melhor que eu puder por\n
+> você, {PLAYER}!\p
+> {PLAYER}…\n
+> Da próxima vez… A gente devia batalhar!
+
+@ gText_ApprenticePickWinSpeech1
+< Yay! It's {PLAYER}! Hello!\n
+< I wanted to ask you something!\p
+< I want to say something cool when\n
+< I win a match.\p
+< Do you have a cool saying that\n
+< you could recommend?
+> Eba! É {PLAYER}! Olá!\n
+> Queria perguntar uma coisa pra você!\p
+> Quero dizer algo legal quando eu vencer\n
+> uma batalha.\p
+> Você tem alguma frase legal pra\n
+> recomendar?
+
+@ gText_ApprenticeWinSpeechThanks1
+< {STR_VAR_1}\p
+< Oh, wow! That is so cool!\n
+< Okay, I'll say that!\p
+< Thanks for teaching me all this time!\n
+< I'm going to do the best I can\l
+< wherever I go from now on!\p
+< When we meet again, it'll be for\n
+< a battle!
+> {STR_VAR_1}\p
+> Nossa! Que legal!\n
+> Beleza, vou dizer isso!\p
+> Valeu por me ensinar todo esse tempo!\n
+> De agora em diante, vou dar o meu melhor\l
+> aonde eu for!\p
+> Quando a gente se encontrar de novo,\n
+> vai ser pra uma batalha!
+
+@ gText_ApprenticePickWinSpeech2
+< {PLAYER}, hello!\p
+< My POKéMON and I are ready for\n
+< anything, except for one thing.\p
+< I think it would be good if I had\n
+< something to shout when I win.\p
+< Could you think up something good\n
+< to say?
+> {PLAYER}, olá!\p
+> Meus POKéMON e eu estamos prontos pra\n
+> tudo, menos pra uma coisa.\p
+> Acho que seria bom ter algo pra gritar\n
+> quando eu ganhar.\p
+> Você poderia pensar em algo bom pra\n
+> dizer?
+
+@ gText_ApprenticeWinSpeechThanks2
+< {STR_VAR_1}\p
+< …Cool!\n
+< I will use that!\p
+< I'm going out to battle all over\n
+< the place.\p
+< Who knows, I may even get to battle\n
+< you one day, {PLAYER}.\p
+< Next time, let's meet at a place\n
+< of battle!
+> {STR_VAR_1}\p
+> …Legal!\n
+> Vou usar essa!\p
+> Vou sair batalhando por tudo quanto é\n
+> lugar.\p
+> Quem sabe um dia eu até batalhe com\n
+> você, {PLAYER}.\p
+> Da próxima vez, vamos nos encontrar num\n
+> lugar de batalha!
+
+@ gText_ApprenticePickWinSpeech3
+< Hello, {PLAYER}…\n
+< I'm sorry to bug you, but I'm hopeless…\p
+< Even when…\n
+< Even when I win, I don't have anything\l
+< special to say…\p
+< I know that it doesn't mean anything\n
+< to you, {PLAYER}.\p
+< But it means a lot to me…\p
+< Please, {PLAYER}, what should I say\n
+< if I win a battle?
+> Olá, {PLAYER}…\n
+> Desculpe incomodar, mas sou um caso\l
+> perdido…\p
+> Mesmo quando…\n
+> Mesmo quando eu ganho, não tenho nada\l
+> de especial pra dizer…\p
+> Sei que isso não significa nada pra\n
+> você, {PLAYER}.\p
+> Mas significa muito pra mim…\p
+> Por favor, {PLAYER}, o que devo dizer se\n
+> eu ganhar uma batalha?
+
+@ gText_ApprenticeWinSpeechThanks3
+< {STR_VAR_1}\p
+< That's inspired…\p
+< Uh… Is it okay for someone like me\n
+< to even say that?\p
+< No! I'll do my best!\p
+< {PLAYER}, thank you so much for\n
+< putting up with me for so long…\p
+< I promise to do my best from now on.\p
+< I'm sure you'll quickly forget about\n
+< someone like me, but let's meet\l
+< somewhere again!
+> {STR_VAR_1}\p
+> Que inspirador…\p
+> Hã… Será que alguém como eu pode mesmo\n
+> dizer isso?\p
+> Não! Vou me esforçar!\p
+> {PLAYER}, muito obrigada por me aturar\n
+> por tanto tempo…\p
+> Prometo dar o meu melhor de agora em\n
+> diante.\p
+> Tenho certeza de que você logo vai se\n
+> esquecer de alguém como eu, mas vamos\l
+> nos encontrar de novo em algum lugar!
+
+@ gText_ApprenticePickWinSpeech4
+< Oh, {PLAYER}{KUN}.\n
+< There's something I want you to hear.\p
+< I know that I don't always sound\n
+< nice or polite…\p
+< When I win a battle, I think I come\n
+< across as being arrogant.\p
+< I don't want people to dislike me,\n
+< so I want to say something nice to\l
+< someone I beat.\p
+< But I can't think of anything good!\n
+< Could you think something up for me?
+> Ah, {PLAYER}{KUN}.\n
+> Tem uma coisa que quero que você ouça.\p
+> Sei que nem sempre falo de um jeito\n
+> legal ou educado…\p
+> Quando ganho uma batalha, acho que\n
+> pareço arrogante.\p
+> Não quero que as pessoas desgostem de\n
+> mim, então quero dizer algo bacana a\l
+> quem eu derrotar.\p
+> Mas não consigo pensar em nada bom!\n
+> Você poderia bolar algo pra mim?
+
+@ gText_ApprenticeWinSpeechThanks4
+< {STR_VAR_1}\p
+< Not bad!\n
+< Yup, that's what I'll go with!\p
+< I'm going to hit the road and do what\n
+< I can with what you taught me in\l
+< my head and heart.\p
+< I'm sorry that I've been so pushy\n
+< with you!\p
+< Next time, we battle, okay?\n
+< See you!
+> {STR_VAR_1}\p
+> Nada mal!\n
+> É isso aí, vou com essa!\p
+> Vou cair na estrada e fazer o que puder\n
+> com o que você me ensinou, na cabeça e\l
+> no coração.\p
+> Desculpe por ter sido tão insistente\n
+> com você!\p
+> Da próxima vez, a gente batalha, tá?\n
+> Até mais!
+
+@ gText_ApprenticePickWinSpeech5
+< Oh, I can't get over how busy I am!\n
+< Oh, hey, I was looking for you, {PLAYER}{KUN}.\p
+< Are you well as usual?\n
+< Things haven't changed for me at all.\p
+< I've got running, fighting, and mapping\n
+< to do. Why am I so busy?\p
+< But even though I'm busy, it'd be rude\n
+< to just turn on my heels and walk away\l
+< from a win without saying a word.\p
+< So, what would be a cool saying to\n
+< underline my coolness when I'm done\l
+< and walking away? {PLAYER}{KUN}, help me!
+> Ai, não me conformo de estar tão\n
+> ocupado!\l
+> Ah, ei, eu estava te procurando,\l
+> {PLAYER}{KUN}.\p
+> Tudo bem, como sempre?\n
+> Comigo nada mudou.\p
+> Tenho que correr, lutar e mapear. Por\n
+> que estou tão ocupado?\p
+> Mas, mesmo ocupado, seria falta de\n
+> educação virar as costas e sair depois\l
+> de uma vitória sem dizer uma palavra.\p
+> Então, qual seria uma frase legal pra\n
+> destacar o meu estilo quando eu\l
+> terminar e for embora? {PLAYER}{KUN}, me\l
+> ajuda!
+
+@ gText_ApprenticeWinSpeechThanks5
+< {STR_VAR_1}\p
+< Okay, gotcha.\n
+< I can find time to say that!\p
+< Honestly, I'm glad I met a good mentor\n
+< like you.\p
+< I'm going to make time somehow so\n
+< I can get into battling.\p
+< Thanks for everything, {PLAYER}{KUN}!\n
+< We have to battle, you and me, one day!
+> {STR_VAR_1}\p
+> Beleza, entendi.\n
+> Tempo pra dizer isso eu arranjo!\p
+> Sinceramente, que bom que conheci um\n
+> ótimo sensei como você.\p
+> Vou arranjar tempo de algum jeito pra\n
+> me meter em batalhas.\p
+> Valeu por tudo, {PLAYER}{KUN}!\n
+> A gente tem que batalhar um dia, eu e\l
+> você!
+
+@ gText_ApprenticePickWinSpeech6
+< I lucked out again!\n
+< {PLAYER}! Am I glad to see you!\l
+< Like usual, I need your advice!\p
+< Drum roll, please!\n
+< The last question I have is…\p
+< If I win a battle and want to end\n
+< it with a cool flourish, what\l
+< should I say?
+> Que sorte a minha de novo!\n
+> {PLAYER}! Que bom ver você!\l
+> Como sempre, preciso do seu conselho!\p
+> Rufem os tambores!\n
+> A minha última pergunta é…\p
+> Se eu ganhar uma batalha e quiser\n
+> encerrar com um toque de classe, o que\l
+> devo dizer?
+
+@ gText_ApprenticeWinSpeechThanks6
+< {STR_VAR_1}\p
+< That… That's fabulous!\n
+< It's dignified and cool! I claim it!\p
+< …Listen, I think I'm getting decent\n
+< at this, huh?\p
+< So, I'm thinking of challenging other\n
+< TRAINERS from now on.\p
+< {PLAYER}, your advice really helped me.\p
+< Maybe one day, there'll be a time when\n
+< we battle!\p
+< Thank you for everything!
+> {STR_VAR_1}\p
+> Essa… Essa é fabulosa!\n
+> É digna e estilosa! Fico com ela!\p
+> …Escuta, acho que tô ficando boa nisso,\n
+> né?\p
+> Então estou pensando em desafiar\n
+> outros TREINADORES daqui pra frente.\p
+> {PLAYER}, seu conselho me ajudou muito.\p
+> Quem sabe um dia a gente se enfrente\n
+> numa batalha!\p
+> Obrigada por tudo!
+
+@ gText_ApprenticePickWinSpeech7
+< Oh, {PLAYER}.\n
+< I'm so glad I met you!\p
+< I no longer have any concerns with\n
+< regard to my POKéMON.\p
+< It's myself that worries me…\p
+< Do you know how a TRAINER says\n
+< a few things upon winning a battle?\p
+< Definitely, I wish I could do that,\n
+< too!\p
+< Please, what should I say when\n
+< I win a battle?
+> Ah, {PLAYER}.\n
+> Que bom encontrar você!\p
+> Já não tenho mais preocupações com\n
+> meus POKéMON.\p
+> Quem me preocupa sou eu mesma…\p
+> Sabe como um TREINADOR diz algumas\n
+> palavras ao vencer uma batalha?\p
+> Eu realmente queria fazer isso também!\p
+> Por favor, o que devo dizer quando eu\n
+> vencer uma batalha?
+
+@ gText_ApprenticeWinSpeechThanks7
+< {STR_VAR_1}\p
+< Ah! That saying! It refreshes me\n
+< and makes me feel reborn!\p
+< I must use that right away!\p
+< And now, I must take my leave,\n
+< {PLAYER}…\p
+< I will go out to battle many others,\n
+< but never will I forget your teachings.\p
+< Perhaps one day…\n
+< Farewell!
+> {STR_VAR_1}\p
+> Ah! Que frase! Ela me renova e me faz\n
+> sentir renascida!\p
+> Preciso usar isso agora mesmo!\p
+> E agora preciso me despedir, {PLAYER}…\p
+> Vou sair para batalhar com muitos\n
+> outros, mas jamais esquecerei seus\l
+> ensinamentos.\p
+> Quem sabe um dia…\n
+> Adeus!
+
+@ gText_ApprenticePickWinSpeech8
+< Eek! I spotted {PLAYER}!\n
+< I… I'm overjoyed to see you!\p
+< Oh-oh-oh! There's something I just\n
+< had to ask you!\p
+< A little while ago, I won a battle.\n
+< That part was giddying!\p
+< But it made me so overjoyed that\n
+< I choked up and couldn't say a thing!\p
+< So now, {PLAYER}, please, I want you to\n
+< think up an exit line for when I win!
+> Ai! Avistei {PLAYER}!\n
+> E-eu estou radiante de ver você!\p
+> Ah-ah-ah! Tem uma coisa que eu\n
+> precisava perguntar!\p
+> Faz pouco tempo, ganhei uma batalha.\n
+> Foi de tirar o fôlego!\p
+> Mas fiquei tão emocionada que me\n
+> engasguei e não consegui dizer nada!\p
+> Então agora, {PLAYER}, por favor, quero\n
+> que você pense numa frase de despedida\l
+> pra quando eu ganhar!
+
+@ gText_ApprenticeWinSpeechThanks8
+< {STR_VAR_1}\p
+< Waaaaah!\n
+< I'm going to say that?!\l
+< I… I'm delirious with joy!\p
+< Th-th-thank you!\n
+< I have nothing left to regret now!\p
+< I'm going to travel now and battle\n
+< all sorts of people.\p
+< Everything, I owe it to you, {PLAYER}.\n
+< Really, really, thank you!\p
+< I've got to go now, but let's meet\n
+< in battle one day!
+> {STR_VAR_1}\p
+> Uaaaau!\n
+> Eu vou dizer isso?!\l
+> E-eu estou delirando de alegria!\p
+> O-o-obrigada!\n
+> Agora não me resta nenhum\l
+> arrependimento!\p
+> Agora vou viajar e batalhar com todo\n
+> tipo de gente.\p
+> Devo tudo a você, {PLAYER}.\n
+> De verdade, muito, muito obrigada!\p
+> Preciso ir agora, mas vamos nos\n
+> encontrar numa batalha um dia!
+
+@ gText_ApprenticePickWinSpeech9
+< Hola, bueno!\n
+< {PLAYER}{KUN}!\p
+< You know, I'm getting the itch to roam\n
+< and battle where I may.\p
+< But before I do, I want your advice\n
+< once again, please!\p
+< If I were to win a battle, what would\n
+< be a good boast I could say to my\l
+< fallen TRAINER opponent?
+> Hola, bueno!\n
+> {PLAYER}{KUN}!\p
+> Sabe, tô com coceira nos pés pra sair\n
+> por aí batalhando onde der.\p
+> Mas antes, quero seu conselho mais uma\n
+> vez, por favor!\p
+> Se eu ganhasse uma batalha, qual seria\n
+> uma boa gabolice pra dizer ao TREINADOR\l
+> caído?
+
+@ gText_ApprenticeWinSpeechThanks9
+< {STR_VAR_1}\p
+< Uh-huh, that's sweet!\n
+< Si, bueno!\l
+< I'll try saying that, like, ham!\p
+< And now, it's time to say good-bye!\n
+< Thanks for all sorts of things!\p
+< Give me a battle one day, OK?\n
+< Adios!
+> {STR_VAR_1}\p
+> Aham, que bacana!\n
+> Sí, bueno!\l
+> Vou tentar dizer isso, tipo, ham!\p
+> E agora é hora de dizer adeus!\n
+> Valeu por tudo!\p
+> Um dia, me enfrente numa batalha, tá?\n
+> Adiós!
+
+@ gText_ApprenticePickWinSpeech10
+< {PLAYER}{KUN}, there's big trouble!\p
+< When I win a battle, I brag about it\n
+< for an hour at least!\p
+< Of course I'm lying!\n
+< Wahahaha!\p
+< This is no lie, though.\n
+< I'm not very good at chatting.\p
+< So, how about deciding for me what\n
+< I should say after winning a battle,\l
+< master?
+> {PLAYER}{KUN}, é um problemão!\p
+> Quando ganho uma batalha, me gabo\n
+> disso por uma hora, no mínimo!\p
+> Claro que é mentira!\n
+> Uaa-ha-ha!\p
+> Mas isto não é mentira.\n
+> Não sou muito bom de papo.\p
+> Então, que tal decidir por mim o que\n
+> devo dizer depois de ganhar uma\l
+> batalha, sensei?
+
+@ gText_ApprenticeWinSpeechThanks10
+< {STR_VAR_1}\p
+< That's what I should say, huh?\n
+< Then, I'll stay away from that!\p
+< Just kidding!\n
+< I'll obey your teaching, master!\p
+< Thanks for teaching me all this time,\n
+< master!\p
+< I'm finally understanding what being\n
+< a TRAINER is about.\p
+< I'm going to go out and win battles\n
+< against any TRAINER.\p
+< Maybe it'll be you one day, master!\p
+< That's all!\n
+< Farewell, my master!
+> {STR_VAR_1}\p
+> Então é isso que devo dizer, é?\n
+> Aí vou passar longe disso!\p
+> Brincadeira!\n
+> Vou seguir seus ensinamentos, sensei!\p
+> Valeu por me ensinar todo esse tempo,\n
+> sensei!\p
+> Finalmente estou entendendo o que é\n
+> ser TREINADOR.\p
+> Vou sair por aí ganhando batalhas\n
+> contra qualquer TREINADOR.\p
+> Quem sabe um dia seja você, sensei!\p
+> Era só isso!\n
+> Adeus, meu sensei!
+
+@ gText_ApprenticePickWinSpeech11
+< A-H-O-Y!\n
+< And that spells ahoy!\p
+< The rappin' SAILOR am I!\n
+< This will be my last question,\l
+< don't you cry!\p
+< It's a saying question\n
+< that begs your suggestion!\p
+< If I win a match, what can I say\n
+< in a real cool way?
+> Ó-D-E-B-O-R-D-O!\n
+> E isso soletra “ó de bordo”!\p
+> O MARINHEIRO rapper sou eu!\n
+> Esta é a pergunta final,\l
+> não vá chorar, afinal!\p
+> É pergunta de frase de efeito,\n
+> pede sua sugestão do seu jeito!\p
+> Se eu vencer, o que devo dizer\n
+> pra fazer a galera ferver?
+
+@ gText_ApprenticeWinSpeechThanks11
+< {STR_VAR_1}\p
+< Perfect! That's what I'll use.\n
+< I was right to make you choose!\p
+< And now, I think it'd be best,\n
+< if I were to fly the nest!\p
+< Thanks for all you taught me.\n
+< I'll be off on a battle spree!\p
+< B-O-N-V-O-Y-A-G-E!\n
+< And that spells bon voyage,\l
+< to you this is my homage!
+> {STR_VAR_1}\p
+> Perfeito! É essa que vou usar.\n
+> Fiz bem em deixar você escolher!\p
+> E agora, acho que é hora\n
+> de eu ir embora!\p
+> Valeu por tudo que aprendi.\n
+> Saio em disparada, daqui!\p
+> B-O-A-V-I-A-G-E-M!\n
+> E isso soletra boa viagem,\l
+> minha humilde homenagem!
+
+@ gText_ApprenticePickWinSpeech12
+< Oh, yeah, {PLAYER}!\n
+< I found you again today!\p
+< What should I do? Ask you again?\n
+< Why not? I'm already asking you!\p
+< Anyways, {PLAYER}…\n
+< Are you receiving me?\l
+< You are receiving me!\l
+< I need some more advice for me!\p
+< It's about what I should yell.\n
+< Something cool to holler when\l
+< a battle ends well.\p
+< Come on, I wanna hear you say it!
+> Ô, iê-iê, {PLAYER}!\n
+> Te achei de novo hoje!\p
+> O que eu faço? Pergunto de novo?\n
+> Por que não? Já estou perguntando!\p
+> Enfim, {PLAYER}…\n
+> Está me ouvindo?\l
+> Está me ouvindo, sim!\l
+> Preciso de mais conselho pra mim!\p
+> É sobre o que devo gritar.\n
+> Algo legal pra berrar\l
+> quando a batalha terminar bem.\p
+> Vamos, quero ouvir você dizer!
+
+@ gText_ApprenticeWinSpeechThanks12
+< {STR_VAR_1}\p
+< All right, all right!\n
+< I'll use that because it's so tight!\p
+< I'm out of things to ask you.\n
+< Waving bye is all that's left to do.\p
+< But maybe one day we'll meet, with one\n
+< destined to go down in defeat.\p
+< But, it really is time to say farewell.\p
+< Well, {PLAYER}, I have to roam free,\n
+< but don't you forget about me!\p
+< Take care, {PLAYER}!\n
+< Love ya!
+> {STR_VAR_1}\p
+> Beleza, beleza!\n
+> Vou usar essa, que é top demais!\p
+> Não tenho mais o que perguntar.\n
+> Só falta dar tchau e ir andar.\p
+> Mas talvez um dia a gente se veja,\n
+> e um de nós perca a peleja!\p
+> Mas agora é hora de dizer adeus.\p
+> Bom, {PLAYER}, tenho que partir,\n
+> mas não vá se esquecer de mim!\p
+> Se cuida, {PLAYER}!\n
+> Beijão!
+
+@ gText_ApprenticePickWinSpeech13
+< {PLAYER}{KUN}, I'm finished…\n
+< My nose won't stop dripping…\p
+< I was trying to think up something\n
+< cool to say when I win a battle.\p
+< It inspired me so much, it made me cry,\n
+< and now my nose won't stop running…\p
+< So, things being this way,\n
+< I need you to decide for me, {PLAYER}{KUN}.\p
+< When I win a battle,\n
+< what should I say?
+> {PLAYER}{KUN}, tô acabado…\n
+> Meu nariz não para de pingar…\p
+> Eu estava tentando bolar algo legal pra\n
+> dizer quando eu ganhar uma batalha.\p
+> Me inspirei tanto que chorei, e agora\n
+> meu nariz não para de escorrer…\p
+> Então, sendo assim, preciso que você\n
+> decida por mim, {PLAYER}{KUN}.\p
+> Quando eu ganhar uma batalha,\n
+> o que devo dizer?
+
+@ gText_ApprenticeWinSpeechThanks13
+< {STR_VAR_1}\p
+< … … …That's good.\n
+< No, it's awe inspiring!\l
+< It's bringing fresh tears to my eyes!\p
+< But in spite of my tears and runny\n
+< nose, I will use that saying!\p
+< I'm plumb out of things to ask you,\n
+< {PLAYER}{KUN}.\p
+< From now on, we're rivals!\n
+< Thanks for everything!
+> {STR_VAR_1}\p
+> … … …É boa.\n
+> Não, é de arrepiar!\l
+> Já estou com lágrimas nos olhos de\l
+> novo!\p
+> Mas, apesar das lágrimas e do nariz\n
+> escorrendo, vou usar essa frase!\p
+> Não tenho mais nada pra perguntar,\n
+> {PLAYER}{KUN}.\p
+> De agora em diante, somos rivais!\n
+> Valeu por tudo!
+
+@ gText_ApprenticePickWinSpeech14
+< Er… Um…\n
+< {PLAYER}{KUN}…\p
+< Please, don't look at me that way.\n
+< You're making me all nervous.\p
+< I… I need your advice again.\n
+< I'll make it my last, though…\p
+< It's really embarrassing to ask,\n
+< but what if I win a battle?\l
+< What should I say?
+> Ãh… Hã…\n
+> {PLAYER}{KUN}…\p
+> Por favor, não me olhe assim.\n
+> Você está me deixando todo nervoso.\p
+> E-eu preciso do seu conselho de novo.\n
+> Mas vai ser o último…\p
+> É muito constrangedor perguntar,\n
+> mas e se eu ganhar uma batalha?\l
+> O que devo dizer?
+
+@ gText_ApprenticeWinSpeechThanks14
+< {STR_VAR_1}\p
+< Oh… Okay!\n
+< I'll try to say that!\l
+< I might be too nervous to say it…\p
+< Thank you, {PLAYER}{KUN}.\n
+< I have to say good-bye now.\p
+< I'll obey all that you've taught me,\n
+< {PLAYER}{KUN}, and do the best I can.
+> {STR_VAR_1}\p
+> Ah… Tá bem!\n
+> Vou tentar dizer isso!\l
+> Talvez eu esteja nervoso demais pra\l
+> dizer…\p
+> Obrigado, {PLAYER}{KUN}.\n
+> Preciso me despedir agora.\p
+> Vou seguir tudo o que você me ensinou,\n
+> {PLAYER}{KUN}, e dar o meu melhor.
+
+@ gText_ApprenticePickWinSpeech15
+< Hm? You appear to be {PLAYER}{KUN}…\n
+< But are you really?\l
+< Perhaps a clever {PLAYER} DOLL?\p
+< Oh, no, no, no, don't worry!\n
+< If you really are real, please\l
+< forget about my rudeness.\p
+< No need to be so angry. All I wish for\n
+< is more of your fine advice.\p
+< It concerns a saying.\p
+< More precisely, what should I say\n
+< if I win a battle?
+> Hm? Você parece ser {PLAYER}{KUN}…\n
+> Mas será que é mesmo?\l
+> Talvez um BONECO de {PLAYER}, bem\l
+> esperto?\p
+> Ah, não, não, não, não se preocupe!\n
+> Se você é mesmo de verdade, por favor,\l
+> esqueça a minha indelicadeza.\p
+> Não precisa se zangar. Só desejo mais\n
+> do seu fino conselho.\p
+> Trata-se de uma frase.\p
+> Mais precisamente, o que devo dizer se\n
+> eu ganhar uma batalha?
+
+@ gText_ApprenticeWinSpeechThanks15
+< {STR_VAR_1}\p
+< … … … … … …\n
+< When I win a match…\p
+< {STR_VAR_1}\p
+< …Are you serious?\p
+< I see. If you are serious, that's fine.\n
+< I thank you for your time.\p
+< I do hope even I will be able to\n
+< put that saying to good use.\p
+< I seem to have run dry on what advice\n
+< I need.\p
+< I do believe it's high time I bid you\n
+< farewell and strike out on my own.\p
+< Thank you, my mentor!\n
+< I apologize for my skepticism!
+> {STR_VAR_1}\p
+> … … … … … …\n
+> Quando eu ganhar uma batalha…\p
+> {STR_VAR_1}\p
+> …Está falando sério?\p
+> Entendo. Se é sério, tudo bem.\n
+> Agradeço pelo seu tempo.\p
+> Espero mesmo que até eu consiga fazer\n
+> bom uso dessa frase.\p
+> Parece que já não tenho mais o que\n
+> pedir de conselho.\p
+> Acredito que já é hora de me despedir e\n
+> seguir meu caminho sozinho.\p
+> Obrigado, meu sensei!\n
+> Peço desculpas pelo meu ceticismo!

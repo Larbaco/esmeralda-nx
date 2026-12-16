@@ -1,0 +1,2357 @@
+@ gText_ApprenticeChallenge0
+% var STR_VAR_1=48
+% var STR_VAR_2=24
+< Um, I'm {STR_VAR_1}'s no. {STR_VAR_2} apprentice.\n
+< Snivel… This tension is getting to me…
+> Hã… Sou o aprendiz nº {STR_VAR_2} de {STR_VAR_1}.\n
+> Snif… Essa tensão me abala…
+
+@ gText_ApprenticeChallenge1
+% var STR_VAR_1=48
+% var STR_VAR_2=24
+< I'm {STR_VAR_1}'s no. {STR_VAR_2} apprentice!\n
+< Here we come!
+> Sou o aprendiz nº {STR_VAR_2} de {STR_VAR_1}!\n
+> Lá vamos nós!
+
+@ gText_ApprenticeChallenge2
+% var STR_VAR_1=48
+% var STR_VAR_2=24
+< I'm the no. {STR_VAR_2} apprentice of {STR_VAR_1}!\n
+< Accept my challenge!
+> Sou o aprendiz nº {STR_VAR_2} de {STR_VAR_1}!\n
+> Aceite meu desafio!
+
+@ gText_ApprenticeChallenge3
+% var STR_VAR_1=48
+% var STR_VAR_2=24
+< Um… I'm {STR_VAR_1}'s no. {STR_VAR_2} apprentice…\n
+< Do you think someone like me can win?
+> Sou a aprendiz nº {STR_VAR_2} de {STR_VAR_1}…\n
+> Hum… Acha que alguém como eu ganha?
+
+@ gText_ApprenticeChallenge4
+% var STR_VAR_1=48
+% var STR_VAR_2=24
+< I'm {STR_VAR_1}'s no. {STR_VAR_2} apprentice!\n
+< I'll let you challenge me!
+> Sou a aprendiz nº {STR_VAR_2} de {STR_VAR_1}!\n
+> Vou deixar você me desafiar!
+
+@ gText_ApprenticeChallenge5
+% var STR_VAR_1=48
+% var STR_VAR_2=24
+< I'm horribly busy, but I also happen\n
+< to be {STR_VAR_1}'s no. {STR_VAR_2} apprentice.
+> Estou ocupadíssimo, mas também\n
+> sou o aprendiz nº {STR_VAR_2} de {STR_VAR_1}.
+
+@ gText_ApprenticeChallenge6
+% var STR_VAR_1=48
+% var STR_VAR_2=24
+< I'm {STR_VAR_1}'s no. {STR_VAR_2} apprentice.\n
+< Glad to meet you!
+> Sou a aprendiz nº {STR_VAR_2} de {STR_VAR_1}.\n
+> Prazer em conhecer!
+
+@ gText_ApprenticeChallenge7
+% var STR_VAR_1=48
+% var STR_VAR_2=24
+< I serve as {STR_VAR_1}'s no. {STR_VAR_2} apprentice.\n
+< May I begin?
+> Tenho a honra de ser a aprendiz\n
+> nº {STR_VAR_2} de {STR_VAR_1}. Posso começar?
+
+@ gText_ApprenticeChallenge8
+% var STR_VAR_1=48
+% var STR_VAR_2=24
+< Eek! I'm {STR_VAR_1}'s no. {STR_VAR_2} apprentice!\n
+< I'll do my best!
+> Ai! Sou a aprendiz nº {STR_VAR_2} de {STR_VAR_1}!\n
+> Vou me esforçar!
+
+@ gText_ApprenticeChallenge9
+% var STR_VAR_1=48
+% var STR_VAR_2=24
+< Yeehaw! I'm {STR_VAR_1}'s no. {STR_VAR_2} apprentice!\n
+< Put 'em up!
+> Iíha! Sou o aprendiz nº {STR_VAR_2}\n
+> de {STR_VAR_1}! Prepare esses punhos!
+
+@ gText_ApprenticeChallenge10
+% var STR_VAR_1=48
+% var STR_VAR_2=24
+< I'm {STR_VAR_1}'s 1,000th apprentice!\n
+< Actually, I'm no. {STR_VAR_2}! Here goes!
+> Sou o milésimo aprendiz de {STR_VAR_1}!\n
+> Na verdade, sou o nº {STR_VAR_2}! Lá vou eu!
+
+@ gText_ApprenticeChallenge11
+% var STR_VAR_1=48
+% var STR_VAR_2=24
+< Yeah, I'm {STR_VAR_1}'s no. {STR_VAR_2} apprentice!\n
+< Let's get rockin' and a-rollin'!
+> Aê! Sou o aprendiz nº {STR_VAR_2} de {STR_VAR_1}!\n
+> Bora agitar e rolar com tudo!
+
+@ gText_ApprenticeChallenge12
+% var STR_VAR_1=48
+% var STR_VAR_2=24
+< Yippee-yahoo! I'm what you call\n
+< {STR_VAR_1}'s no. {STR_VAR_2} apprentice!
+> Iupii-iá! Sou o que chamam de\n
+> aprendiz nº {STR_VAR_2} de {STR_VAR_1}!
+
+@ gText_ApprenticeChallenge13
+% var STR_VAR_1=48
+% var STR_VAR_2=24
+< Cough! I'm {STR_VAR_1}'s no. {STR_VAR_2} apprentice.\n
+< Good to meet you! Cough!
+> Cof! Sou o aprendiz nº {STR_VAR_2}\n
+> de {STR_VAR_1}. Prazer em conhecer! Cof!
+
+@ gText_ApprenticeChallenge14
+% var STR_VAR_1=48
+% var STR_VAR_2=24
+< This is nerve-racking…\n
+< I'm the no. {STR_VAR_2} apprentice of {STR_VAR_1}.
+> Que nervoso…\n
+> Sou o aprendiz nº {STR_VAR_2} de {STR_VAR_1}.
+
+@ gText_ApprenticeChallenge15
+% var STR_VAR_1=48
+% var STR_VAR_2=24
+< I am {STR_VAR_1}'s no. {STR_VAR_2} apprentice,\n
+< and that's no lie.
+> Sou o aprendiz nº {STR_VAR_2} de {STR_VAR_1},\n
+> e não é mentira.
+
+@ gText_ApprenticePleaseTeach0
+% var STR_VAR_1=48
+< Are you… {PLAYER}?\n
+< Oh! Sniff…sob…\p
+< Oh! S-sorry…\n
+< I'm so nervous, I can't help crying…\p
+< I'm {STR_VAR_1}, and I really look up\n
+< to you, {PLAYER}.\p
+< I… I had this dream of one day meeting\n
+< you and asking you about POKéMON.\p
+< Please, please, {PLAYER}!\n
+< Please teach me about POKéMON!
+> Você é… {PLAYER}?\n
+> Ah! Snif… buá…\p
+> Ah! D-desculpe…\n
+> Estou tão nervoso que choro à toa…\p
+> Eu sou {STR_VAR_1} e admiro muito\n
+> você, {PLAYER}.\p
+> Eu… eu tinha um sonho: conhecer você\n
+> um dia e perguntar sobre POKéMON.\p
+> Por favor, por favor, {PLAYER}!\n
+> Me ensine sobre POKéMON!
+
+@ gText_ApprenticeRejectTeaching0
+< Oh… B-but…\n
+< Snivel… Waaaaaaah!\p
+< Please!\n
+< I'm begging you, please!
+> Ah… M-mas…\n
+> Snif… Buááááá!\p
+> Por favor!\n
+> Eu imploro, por favor!
+
+@ gText_ApprenticeWhichLevelMode0
+< Oh, really? You will?\n
+< Awesome! Wicked! Awoooh!\p
+< Oh… I'm sorry…\n
+< I'm so happy, I'm crying…\p
+< Um… Then please tell me!\n
+< It's about the BATTLE TOWER.\p
+< Which would be better for me: Level 50\n
+< or the Open Level?
+> Ah, é sério? Você vai?\n
+> Demais! Incrível! Uhuuul!\p
+> Ah… desculpe…\n
+> Estou tão feliz que estou chorando…\p
+> B-bom… então me diga!\n
+> É sobre a TORRE DE BATALHA.\p
+> O que é melhor para mim: Nível 50\n
+> ou Nível Livre?
+
+@ gText_ApprenticeLevelModeThanks0
+% var STR_VAR_1=63
+< {STR_VAR_1}?\n
+< Waaaaah!\p
+< Oh! I'm so sorry!\n
+< You've made me happy by choosing\l
+< the level for me, and it's made me cry…\p
+< Snivel…\n
+< Thank you so much!\l
+< Please talk with me again!
+> {STR_VAR_1}?\n
+> Buááááá!\p
+> Ah! Desculpe mesmo!\n
+> Você me deixou feliz ao escolher\l
+> o nível por mim, e eu chorei…\p
+> Snif…\n
+> Muito, muito obrigado!\l
+> Converse comigo de novo!
+
+@ gText_ApprenticePleaseTeach1
+% var STR_VAR_1=48
+< Wowee! You're {PLAYER}, aren't you?\n
+< You're awesomely strong, aren't you?\p
+< I'm {STR_VAR_1}!\n
+< I just became a TRAINER!\p
+< Please, {PLAYER}!\n
+< Can you be my teacher and tell me\l
+< lots about being a TRAINER?
+> Uau! Você é {PLAYER}, né?\n
+> Você é incrivelmente forte, né?\p
+> Eu sou {STR_VAR_1}!\n
+> Acabei de virar TREINADOR!\p
+> Por favor, {PLAYER}!\n
+> Me ensina um monte de coisas\l
+> sobre ser TREINADOR?
+
+@ gText_ApprenticeRejectTeaching1
+< Aww, why?\n
+< Oh, please? Pretty please?\l
+< Please be my teacher, please!
+> Ahhh, por quê?\n
+> Vai, por favor? Por favorzinho?\l
+> Me ensina, por favor!
+
+@ gText_ApprenticeWhichLevelMode1
+< Yay! Great!\p
+< The first thing I wanted to ask you is\n
+< about the BATTLE TOWER!\p
+< The Level 50 and Open Level Rooms…\n
+< Which would be perfect for me?
+> Oba! Legal!\p
+> A primeira coisa que quero perguntar\n
+> é sobre a TORRE DE BATALHA!\p
+> As salas de Nível 50 e Nível Livre…\n
+> Qual é a ideal para mim?
+
+@ gText_ApprenticeLevelModeThanks1
+% var STR_VAR_1=63
+< {STR_VAR_1}, huh? That's true!\n
+< I'll do my best there!\p
+< If we meet here again, please teach\n
+< me something else, teacher!
+> {STR_VAR_1}, é? Faz sentido!\n
+> Vou me esforçar lá!\p
+> Se a gente se encontrar aqui de novo,\n
+> me ensina outra coisa, tá?
+
+@ gText_ApprenticePleaseTeach2
+% var STR_VAR_1=48
+< Um… Are you {PLAYER}?\n
+< My name is {STR_VAR_1}.\p
+< I want to become a POKéMON TRAINER,\n
+< but I don't know what to do…\p
+< So I thought maybe I could ask you for\n
+< advice because you're so famous.\p
+< {PLAYER}, could you give me advice?
+> Hum… Você é {PLAYER}?\n
+> Meu nome é {STR_VAR_1}.\p
+> Quero ser TREINADOR POKéMON,\n
+> mas não sei o que fazer…\p
+> Então pensei em pedir conselhos a\n
+> você, que tem tanta fama.\p
+> {PLAYER}, pode me dar conselhos?
+
+@ gText_ApprenticeRejectTeaching2
+< Oh, but…\p
+< I sincerely want to become a POKéMON\n
+< TRAINER!\p
+< Please, can you answer my questions?
+> Ah, mas…\p
+> Eu quero muito ser TREINADOR\n
+> POKéMON!\p
+> Por favor, pode responder às\n
+> minhas perguntas?
+
+@ gText_ApprenticeWhichLevelMode2
+< Thank you!\n
+< Here's my first question right away!\p
+< The BATTLE TOWER has two levels,\n
+< Level 50 and Open Level, right?\p
+< Which level do you think is more\n
+< suitable for me?
+> Obrigado!\n
+> Aqui vai minha primeira pergunta!\p
+> A TORRE DE BATALHA tem dois níveis,\n
+> Nível 50 e Nível Livre, certo?\p
+> Qual nível você acha mais\n
+> adequado para mim?
+
+@ gText_ApprenticeLevelModeThanks2
+% var STR_VAR_1=63
+< Oh, the {STR_VAR_1} challenge?\n
+< Understood!\p
+< If I have another question, I'll come\n
+< back here for your advice!
+> Ah, o desafio {STR_VAR_1}?\n
+> Entendi!\p
+> Se tiver outra dúvida, volto aqui\n
+> para pedir seus conselhos!
+
+@ gText_ApprenticePleaseTeach3
+% var STR_VAR_1=48
+< Oh? Huh? You're…\n
+< No, that can't be true.\p
+< There isn't any way that someone\n
+< like me could meet {PLAYER}.\p
+< …You really are {PLAYER}?\n
+< I can't believe I'm talking to you!\p
+< When something this good happens,\n
+< only terrible things will happen to me\l
+< now, I just know it…\p
+< …I'm sorry…\n
+< I'm… {STR_VAR_1}…\p
+< There isn't anything special about\n
+< me that I can be proud of…\p
+< I shouldn't even say anything about\n
+< myself because you'll forget…\p
+< I had this dream that if I ever met\n
+< you, {PLAYER}, that maybe I could ask\l
+< you for advice as a TRAINER.\p
+< But I don't think you would agree\n
+< to that.\p
+< …Or will you be so kind as to give\n
+< me advice?
+> Ah? Hã? Você é…\n
+> Não, não pode ser.\p
+> Não tem como alguém como eu\n
+> encontrar {PLAYER}.\p
+> …Você é mesmo {PLAYER}?\n
+> Não acredito que falo com você!\p
+> Quando acontece algo tão bom, só pode\n
+> vir coisa terrível depois, eu sei…\p
+> …Desculpe…\n
+> Eu sou… {STR_VAR_1}…\p
+> Não tenho nada de especial\n
+> de que me orgulhar…\p
+> Nem devia falar de mim,\n
+> porque você vai esquecer…\p
+> Eu sonhava que, se um dia encontrasse\n
+> você, {PLAYER}, poderia pedir\l
+> conselhos de TREINADORA.\p
+> Mas acho que você não aceitaria.\p
+> …Ou você teria a bondade de me\n
+> dar conselhos?
+
+@ gText_ApprenticeRejectTeaching3
+< I knew it…\p
+< It had to happen because I'm such\n
+< a really boring nobody…\p
+< But I thought just maybe…\n
+< You won't reconsider, will you?\p
+< But I can't give up just like that.\n
+< I'll ask you while I'm still lucky!\p
+< Please, will you be so kind as to give\n
+< me advice?
+> Eu sabia…\p
+> Tinha que ser assim, sou uma\n
+> ninguém tão sem graça…\p
+> Mas pensei que talvez…\n
+> Você não vai mudar de ideia, vai?\p
+> Mas não posso desistir assim.\n
+> Vou pedir enquanto ainda tenho sorte!\p
+> Por favor, você teria a bondade de\n
+> me dar conselhos?
+
+@ gText_ApprenticeWhichLevelMode3
+< Really? I can't believe it!\n
+< I can't believe you'll advise me!\l
+< I… I'm so happy…\p
+< What I want to ask you is really\n
+< trivial, but I can't decide…\p
+< At the BATTLE TOWER, they let you\n
+< choose Level 50 or Open Level.\p
+< Which course do you think even I may\n
+< have a chance at?
+> Sério? Não acredito!\n
+> Não acredito que vai me aconselhar!\l
+> Eu… eu estou tão feliz…\p
+> O que quero perguntar é bobo,\n
+> mas não consigo decidir…\p
+> Na TORRE DE BATALHA dá para escolher\n
+> Nível 50 ou Nível Livre.\p
+> Qual curso você acha que até eu\n
+> teria chance?
+
+@ gText_ApprenticeLevelModeThanks3
+% var STR_VAR_1=63
+< {STR_VAR_1}? Okay!\n
+< But do you really think someone like\l
+< me would have a chance?\p
+< I'll do my best, even though I don't\n
+< think it will work.\p
+< Thank you very much for spending\n
+< time with someone like me.
+> {STR_VAR_1}? Certo!\n
+> Mas você acha mesmo que alguém\l
+> como eu teria chance?\p
+> Vou me esforçar, mesmo achando\n
+> que não vai dar certo.\p
+> Muito obrigada por gastar seu tempo\n
+> com alguém como eu.
+
+@ gText_ApprenticePleaseTeach4
+% var STR_VAR_1=48
+< Oh! You're {PLAYER}{KUN}, aren't you?\p
+< I've heard that you're tough at\n
+< POKéMON!\p
+< I'm {STR_VAR_1}!\n
+< I'll be your friend!\p
+< Did you know?\p
+< You can't win at the BATTLE FRONTIER\n
+< if all you know is what they teach at\l
+< the TRAINER'S SCHOOL.\p
+< I'm willing to listen to your advice.\n
+< You'll agree, of course?
+> Ah! Você é {PLAYER}{KUN}, não é?\p
+> Ouvi dizer que você é fera em\n
+> POKéMON!\p
+> Eu sou {STR_VAR_1}!\n
+> Vou ser sua amiga!\p
+> Sabia?\p
+> Não dá para vencer na FRONTEIRA DE\n
+> BATALHA só com o que ensinam na\l
+> ESCOLA DE TREINADORES.\p
+> Aceito ouvir seus conselhos.\n
+> Você aceita, claro?
+
+@ gText_ApprenticeRejectTeaching4
+< Huh? Why are you refusing me?\n
+< It's me who's asking you!\l
+< You have to reconsider!
+> Hã? Por que está me recusando?\n
+> Sou eu que estou pedindo!\l
+> Você tem que reconsiderar!
+
+@ gText_ApprenticeWhichLevelMode4
+< Okay, so there is this something.\n
+< I want you to decide it for me.\p
+< You know that the BATTLE TOWER has\n
+< Level 50 and Open Level Rooms?\p
+< Which do you think would be good\n
+< for me, {PLAYER}{KUN}?
+> Bom, tem uma coisa aí.\n
+> Quero que você decida por mim.\p
+> Sabe que a TORRE DE BATALHA tem\n
+> salas de Nível 50 e Nível Livre?\p
+> Qual você acha que serve\n
+> para mim, {PLAYER}{KUN}?
+
+@ gText_ApprenticeLevelModeThanks4
+% var STR_VAR_1=63
+< Okay, {STR_VAR_1} is suitable for me?\n
+< Thank you!\p
+< Knowing that you made the decision,\n
+< {PLAYER}{KUN}, I won't be so upset if\l
+< I lose.\p
+< Okay, I'll look to you for advice again.\n
+< Bye!
+> Certo, {STR_VAR_1} combina comigo?\n
+> Obrigada!\p
+> Se foi você que decidiu, {PLAYER}{KUN},\n
+> vou ficar menos chateada se perder.\p
+> Certo, vou pedir conselhos de novo.\n
+> Tchau!
+
+@ gText_ApprenticePleaseTeach5
+% var STR_VAR_1=48
+< Oh, hi, there! {PLAYER}{KUN}!\n
+< I know you because you're famous!\l
+< Call me {STR_VAR_1}! Glad to meet you!\p
+< I'm a TRIATHLETE, so I keep myself\n
+< fit even while I raise POKéMON.\p
+< I'm also involved with other things\n
+< like work, napping, ballroom dancing…\p
+< Being this busy, it's not so easy for\n
+< me to become a decent TRAINER.\p
+< So, I have a proposition!\p
+< There must be a reason why we met.\n
+< So, {PLAYER}{KUN}, how about sharing your\l
+< wisdom with me every so often?
+> Opa, olá! {PLAYER}{KUN}!\n
+> Conheço você, todo mundo conhece!\l
+> Me chame de {STR_VAR_1}! Prazer!\p
+> Sou TRIATLETA, então me mantenho em\n
+> forma mesmo criando POKéMON.\p
+> Também tenho outras coisas, como\n
+> trabalho, soneca, dança de salão…\p
+> Com tanta correria, não é fácil\n
+> virar um TREINADOR decente.\p
+> Então tenho uma proposta!\p
+> Deve haver um motivo para a gente\n
+> ter se encontrado. Então, {PLAYER}{KUN},\l
+> que tal dividir sua sabedoria comigo\l
+> de vez em quando?
+
+@ gText_ApprenticeRejectTeaching5
+< Oh, but, please?\n
+< A guy like me needs someone like\l
+< you, {PLAYER}{KUN}!\p
+< Honestly, I need your advice!
+> Ah, mas, por favor?\n
+> Um cara como eu precisa de alguém\l
+> como você, {PLAYER}{KUN}!\p
+> Sério, preciso dos seus conselhos!
+
+@ gText_ApprenticeWhichLevelMode5
+< Thank you! That's more like it!\n
+< So, let's start with an easy one!\p
+< You know about the BATTLE TOWER's\n
+< two courses, right?\l
+< You know, Level 50 and Open Level.\p
+< Me being a busy guy, which one should\n
+< I gear up for?
+> Valeu! Assim que se fala!\n
+> Então vamos começar com uma fácil!\p
+> Você conhece os dois percursos da\n
+> TORRE DE BATALHA, né?\l
+> Nível 50 e Nível Livre.\p
+> Como sou um cara ocupado, para qual\n
+> devo me preparar?
+
+@ gText_ApprenticeLevelModeThanks5
+% var STR_VAR_1=63
+< {STR_VAR_1}, huh? Okay, gotcha.\n
+< I'll find time somehow and give it a go!\p
+< …Whoops, I'd better go to work!\n
+< Thanks! See you around!
+> {STR_VAR_1}, é? Beleza, entendi.\n
+> Dou um jeito de arranjar tempo!\p
+> …Opa, tenho que ir trabalhar!\n
+> Valeu! A gente se vê!
+
+@ gText_ApprenticePleaseTeach6
+% var STR_VAR_1=48
+< No way! Uh-uh!\n
+< Are you maybe the real {PLAYER}?\p
+< A-hah! Awesome! I'm {STR_VAR_1},\n
+< so pleased to meet you!\p
+< {PLAYER}, you're very strong,\n
+< aren't you?\p
+< Everyone's talking about you!\p
+< Oh! I just had this great idea!\n
+< I'll get advice off you, {PLAYER}!\l
+< I'm sure it will make me tougher!\p
+< Isn't it a great idea?\n
+< Please, I want your advice!
+> Não acredito! Nada disso!\n
+> Será que você é {PLAYER} de verdade?\p
+> Ahá! Demais! Eu sou {STR_VAR_1},\n
+> muito prazer!\p
+> {PLAYER}, você é muito forte,\n
+> né?\p
+> Todo mundo fala de você!\p
+> Ah! Tive uma ideia ótima!\n
+> Vou pedir conselhos a você, {PLAYER}!\l
+> Com certeza vou ficar mais forte!\p
+> Não é uma ideia genial?\n
+> Por favor, quero seus conselhos!
+
+@ gText_ApprenticeRejectTeaching6
+< Ahahaha, you can pretend to be mean,\n
+< but you can't fool me!\l
+< You really mean okay, don't you?
+> Ahahaha, pode fazer cara feia,\n
+> mas não me engana!\l
+> No fundo você quer dizer sim, né?
+
+@ gText_ApprenticeWhichLevelMode6
+< Yay! I knew you'd have a big heart,\n
+< {PLAYER}!\p
+< What should I ask you first?\n
+< …Oh, I thought of something!\p
+< Drum roll, please!\n
+< The question I have is…\p
+< If I were to take a BATTLE TOWER\n
+< challenge, which way should I go?\p
+< Level 50 or Open Level?\n
+< Which suits me more?
+> Oba! Eu sabia que você tem um\n
+> coração enorme, {PLAYER}!\p
+> O que devo perguntar primeiro?\n
+> …Ah, já sei!\p
+> Rufem os tambores!\n
+> A pergunta que tenho é…\p
+> Se eu fosse encarar um desafio da\n
+> TORRE DE BATALHA, por qual ir?\p
+> Nível 50 ou Nível Livre?\n
+> Qual combina mais comigo?
+
+@ gText_ApprenticeLevelModeThanks6
+% var STR_VAR_1=63
+< Oh-oh-oh!\n
+< {STR_VAR_1}, you say!\l
+< Thank you for a totally cool reply!\p
+< I guess that's about all I wanted\n
+< to ask you today.\p
+< Let's meet here again, okay?\n
+< Thanks!
+> Ai-ai-ai!\n
+> {STR_VAR_1}, você disse!\l
+> Obrigada por uma resposta tão legal!\p
+> Acho que era só isso que eu queria\n
+> perguntar hoje.\p
+> A gente se encontra aqui de novo, tá?\n
+> Valeu!
+
+@ gText_ApprenticePleaseTeach7
+% var STR_VAR_1=48
+< I beg your pardon, but…\n
+< Are you {PLAYER}?\p
+< I'm {STR_VAR_1}, and I am delighted to\n
+< make your acquaintance.\p
+< I have long been an admirer\n
+< of yours…\p
+< … … … … … …\p
+< Um… I hope you don't find this\n
+< request too much of a burden, but…\p
+< May I become your apprentice,\n
+< {PLAYER}?
+> Perdão, mas…\n
+> Você é {PLAYER}?\p
+> Sou {STR_VAR_1} e tenho a honra de\n
+> conhecer você.\p
+> Admiro você há muito tempo…\p
+> … … … … … …\p
+> Hum… Espero que este pedido não\n
+> seja um fardo grande demais, mas…\p
+> Posso ser sua aprendiz,\n
+> {PLAYER}?
+
+@ gText_ApprenticeRejectTeaching7
+< Oh…!\p
+< … … … … … …\n
+< … … … … … …\p
+< …I must have fainted from shock.\n
+< I'm sorry, I must have misheard you.\p
+< Please! Please say that you will\n
+< accept me as your apprentice!
+> Ah…!\p
+> … … … … … …\n
+> … … … … … …\p
+> …Devo ter desmaiado de choque.\n
+> Desculpe, devo ter ouvido errado.\p
+> Por favor! Diga que vai me aceitar\n
+> como sua aprendiz!
+
+@ gText_ApprenticeWhichLevelMode7
+< Oh… I'm delighted!\p
+< I don't wish to waste your time,\n
+< so please advise me on this.\p
+< I plan to take a BATTLE TOWER\n
+< challenge soon.\p
+< However, there are two levels…\p
+< Which would be most suitable for me?\n
+< Level 50 or Open Level?
+> Ah… Estou encantada!\p
+> Não quero tomar seu tempo,\n
+> então me aconselhe sobre isto.\p
+> Pretendo enfrentar um desafio da\n
+> TORRE DE BATALHA em breve.\p
+> Porém, há dois níveis…\p
+> Qual seria o mais adequado para mim?\n
+> Nível 50 ou Nível Livre?
+
+@ gText_ApprenticeLevelModeThanks7
+% var STR_VAR_1=63
+< {STR_VAR_1} is your choice!\n
+< I see. I will do my best!\p
+< Thank you, {PLAYER}.\n
+< I hope I can count on you again.\l
+< Please take care!
+> {STR_VAR_1} é a sua escolha!\n
+> Entendo. Farei o meu melhor!\p
+> Obrigada, {PLAYER}.\n
+> Espero poder contar com você de novo.\l
+> Cuide-se!
+
+@ gText_ApprenticePleaseTeach8
+% var STR_VAR_1=48
+< Eek! Eek! {PLAYER}!\n
+< You spoke to me!\l
+< I… I'm overjoyed!\p
+< Me! My name is {STR_VAR_1}!\n
+< I just became a TRAINER!\p
+< I'm delighted I met you, {PLAYER},\n
+< the big name in POKéMON circles!\p
+< Oh-oh-oh, I know!\n
+< May I ask a huge favor, {PLAYER}?\p
+< Please take me in as your apprentice!\n
+< I want to learn from you!
+> Ai! Ai! {PLAYER}!\n
+> Você falou comigo!\l
+> Eu… eu estou radiante!\p
+> Eu! Meu nome é {STR_VAR_1}!\n
+> Acabei de virar TREINADORA!\p
+> Que alegria conhecer você, {PLAYER},\n
+> a grande estrela dos POKéMON!\p
+> Ai, já sei!\n
+> Posso pedir um grande favor, {PLAYER}?\p
+> Aceite-me como aprendiz!\n
+> Quero aprender com você!
+
+@ gText_ApprenticeRejectTeaching8
+< Waaaah!\n
+< {PLAYER} turned me down…\l
+< It… It's an invaluable experience!\p
+< {PLAYER}, please! I want to hear\n
+< an affirmative answer this time!\p
+< I beg you for your guidance!
+> Buááá!\n
+> {PLAYER} me disse não…\l
+> Mas… é uma experiência valiosa!\p
+> {PLAYER}, por favor! Desta vez quero\n
+> ouvir um sim!\p
+> Imploro por sua orientação!
+
+@ gText_ApprenticeWhichLevelMode8
+< Hieeeeh! {PLAYER} said yes!\n
+< {PLAYER} said yes!\p
+< I won't be able to sleep tonight…\n
+< Thank you ever so much!\p
+< Then, here's my question!\p
+< At the BATTLE TOWER, what is right\n
+< for me, Level 50 or Open Level?
+> Iiiiih! {PLAYER} disse sim!\n
+> {PLAYER} disse sim!\p
+> Hoje não vou conseguir dormir…\n
+> Muito, muito obrigada!\p
+> Então, aqui vai minha pergunta!\p
+> Na TORRE DE BATALHA, o que é certo\n
+> para mim, Nível 50 ou Nível Livre?
+
+@ gText_ApprenticeLevelModeThanks8
+% var STR_VAR_1=63
+< {STR_VAR_1}! Perfectly understood!\n
+< I understand perfectly!\l
+< I'm deliriously delighted!\p
+< I hope you'll be willing to teach me\n
+< some more another time.
+> {STR_VAR_1}! Entendi perfeitamente!\n
+> Entendi tudinho!\l
+> Estou delirando de alegria!\p
+> Espero que você me ensine mais\n
+> outra hora.
+
+@ gText_ApprenticePleaseTeach9
+% var STR_VAR_1=48
+< Whoa! Could you be…\n
+< Might you be… {PLAYER}{KUN}?!\l
+< That strong and famous TRAINER?\l
+< Well, hello, aren't I just the luckiest!\p
+< Hello, the name's {STR_VAR_1}!\p
+< I've been on the lookout for\n
+< a POKéMON teacher.\p
+< And with impeccably good timing,\n
+< along came you, {PLAYER}{KUN}!\p
+< So, there you have it, {PLAYER}{KUN}!\n
+< Let me apprentice under you!
+> Uau! Será que você é…\n
+> Seria você… {PLAYER}{KUN}?!\l
+> Aquela fera que todo mundo conhece?\l
+> Nossa, que sortudo eu sou!\p
+> Olá, meu nome é {STR_VAR_1}!\p
+> Eu procurava alguém para me\n
+> ensinar sobre POKéMON.\p
+> E, com um timing impecável,\n
+> apareceu você, {PLAYER}{KUN}!\p
+> Então é isso, {PLAYER}{KUN}!\n
+> Deixe-me ser seu aprendiz!
+
+@ gText_ApprenticeRejectTeaching9
+< Gwaaaah!\n
+< You're quite cool and tough…\p
+< Don't be that way, please.\n
+< I'm asking you!
+> Gwaaaah!\n
+> Nossa, que frieza, que dureza…\p
+> Não seja assim, por favor.\n
+> Estou pedindo!
+
+@ gText_ApprenticeWhichLevelMode9
+< Oh, yeah! That's a solid reply!\n
+< Excellent, I might add!\p
+< So how about a first piece of advice\n
+< on the BATTLE TOWER?\p
+< If I were to go, what would be better?\n
+< Level 50 or Open Level?
+> Ah, sim! Que resposta sólida!\n
+> Excelente, devo dizer!\p
+> Que tal um primeiro conselho\n
+> sobre a TORRE DE BATALHA?\p
+> Se eu fosse, o que seria melhor?\n
+> Nível 50 ou Nível Livre?
+
+@ gText_ApprenticeLevelModeThanks9
+% var STR_VAR_1=63
+< Uh-huh, {STR_VAR_1} it is!\n
+< OK, A-OK!\l
+< I'll go show my mettle, like, jam!\p
+< All right, I'll look to you as my mentor!\n
+< Adios!
+> Aham, {STR_VAR_1} então!\n
+> OK, A-OK!\l
+> Vou mostrar minha garra, tipo, pam!\p
+> Certo, vou seguir seus conselhos!\n
+> Adiós!
+
+@ gText_ApprenticePleaseTeach10
+% var STR_VAR_1=48
+< Oh, hey, {PLAYER}{KUN}, right?\n
+< The police were looking for you!\p
+< … … …\n
+< Of course I'm lying!\p
+< Me, I'm {STR_VAR_1}. Despite the way\n
+< I look, I'm the POKéMON CHAMPION!\l
+< …That's a lie, too!\p
+< This is no lie, though.\n
+< I'm not very good at battling.\p
+< So, how about you becoming my master\n
+< about all things POKéMON?
+> Ô, e aí, {PLAYER}{KUN}, certo?\n
+> A polícia estava atrás de você!\p
+> … … …\n
+> Claro que é mentira!\p
+> Eu sou {STR_VAR_1}. Apesar da minha\n
+> cara, sou o CAMPEÃO POKéMON!\l
+> …Isso também é mentira!\p
+> Mas isto não é mentira.\n
+> Não sou bom de batalha.\p
+> Então, que tal me guiar em tudo\n
+> sobre POKéMON?
+
+@ gText_ApprenticeRejectTeaching10
+< If you're going to act cold like that,\n
+< I'll show you what I'll do!\p
+< Waaah! Waaah! Waaah!\n
+< Hiccup!\p
+< Hahaha, that was my FAKE TEARS!\p
+< Come on, will you please be\n
+< my POKéMON master?
+> Se vai fazer essa cara fria,\n
+> vou mostrar o que eu faço!\p
+> Buááá! Buááá! Buááá!\n
+> Soluço!\p
+> Hahaha, era meu CHORO FALSO!\p
+> Vamos lá, por favor, quer me\n
+> guiar em tudo sobre POKéMON?
+
+@ gText_ApprenticeWhichLevelMode10
+< Yippee!\n
+< I'll buy you a boat for that!\p
+< Of course I'm lying again!\n
+< But… Thank you, master!\p
+< You know how there's Level 50 and\n
+< Open Level at the BATTLE TOWER?\p
+< I'm having trouble deciding which\n
+< level I should challenge…\p
+< Can you decide for me, master?
+> Eba!\n
+> Vou te dar um barco por isso!\p
+> É mentira de novo, claro!\n
+> Mas… obrigado, sensei!\p
+> Sabe que existe Nível 50 e\n
+> Nível Livre na TORRE DE BATALHA?\p
+> Estou em dúvida sobre qual\n
+> nível desafiar…\p
+> Pode decidir por mim, sensei?
+
+@ gText_ApprenticeLevelModeThanks10
+% var STR_VAR_1=63
+< Okay, so {STR_VAR_1} is better!\n
+< I'll go to the other level, then!\p
+< Just kidding!\n
+< I'll obey your teaching, master!\p
+< Thanks, master!\n
+< I hope you'll keep teaching me!
+> Certo, então {STR_VAR_1} é melhor!\n
+> Vou para o outro nível, então!\p
+> Brincadeira!\n
+> Vou obedecer aos seus ensinamentos!\p
+> Valeu, sensei!\n
+> Espero que continue me ensinando!
+
+@ gText_ApprenticePleaseTeach11
+% var STR_VAR_1=48
+< A-H-O-Y!\n
+< And that spells ahoy, and it means hi!\p
+< I'm {STR_VAR_1}, the rappin' SAILOR\n
+< am I!\p
+< Your turn now, tell me a little about\n
+< yourself, give it a try!\p
+< Uh-huh, uh-huh!\n
+< {PLAYER}{KUN}'s your name,\l
+< and POKéMON's your game!\p
+< And you're at a delicate age\n
+< when all the world's your stage!\p
+< Anyway, I just want to say,\n
+< that you're the tenth TRAINER\l
+< I've spoken to today.\p
+< Let's make that a celebration!\n
+< Become my mentor for commemoration!
+> Ó-D-E-B-O-R-D-O!\n
+> E isso soletra “ó de bordo”!\p
+> Sou {STR_VAR_1}, e o MARINHEIRO\n
+> rapper sou eu!\p
+> Sua vez, fale um pouco de você,\n
+> tente aí, que eu quero ver!\p
+> Aham, aham!\n
+> {PLAYER}{KUN} é seu nome,\l
+> e POKéMON é sua fome!\p
+> E nessa idade de crescer,\n
+> o mundo é palco pra você!\p
+> Seja como for, vim dizer\n
+> que você é a décima pessoa\l
+> com quem falei hoje, sem esquecer.\p
+> Vamos fazer uma festança!\n
+> Me ensine tudo, sem tardança!
+
+@ gText_ApprenticeRejectTeaching11
+< But!\n
+< You have to work with me!\p
+< Don't be such a tease!\n
+< Become my mentor, please!
+> Mas!\n
+> Você tem que me ajudar!\p
+> Não vá me deixar esperar!\n
+> Me ensine, por favor, sem demorar!
+
+@ gText_ApprenticeWhichLevelMode11
+< That's it!\n
+< {PLAYER}, you've got the spirit!\p
+< So here's my first question\n
+< that begs your suggestion!\p
+< It's about the BATTLE TOWER,\n
+< and it hinges on my power!\p
+< Level 50 and Open Level there be,\n
+< which is the one that's good for me?
+> É isso aí!\n
+> {PLAYER}, você tem espírito!\p
+> Então vai a primeira pergunta,\n
+> que pede sua sugestão!\p
+> É sobre a TORRE DE BATALHA,\n
+> e depende da minha força, então…\p
+> Nível 50 e Nível Livre, qual será?\n
+> Qual é o bom pra mim, diga lá!
+
+@ gText_ApprenticeLevelModeThanks11
+% var STR_VAR_1=63
+< Okay, {STR_VAR_1} it is, you say!\n
+< I'll go and take it on my way!\p
+< If it's advice I ever need,\n
+< {PLAYER}, your word I'll always heed!
+> Certo, {STR_VAR_1}, você diz!\n
+> Vou nessa, de pés felizes!\p
+> Se um conselho eu precisar,\n
+> {PLAYER}, só você vou escutar!
+
+@ gText_ApprenticePleaseTeach12
+% var STR_VAR_1=48
+< Say, hey, aren't you {PLAYER}?\n
+< What should I do? Talk to you?\l
+< Why not? I'm already talking to you!\p
+< {PLAYER}, are you surprised at me?\n
+< I'd better tell you who I happen to be!\p
+< {STR_VAR_1} is what you can call me.\n
+< The brightest star in guitardom,\l
+< that's me!\p
+< Are you receiving me?\n
+< You are receiving me!\p
+< My luck's at its best,\n
+< I'll hit you with a request!\p
+< {PLAYER}, let me be your underling!\n
+< I want you to teach me everything!
+> Ei, ei, você não é {PLAYER}?\n
+> O que eu faço? Falo com você?\l
+> Por que não? Já estou falando!\p
+> {PLAYER}, te surpreendi?\n
+> É melhor eu dizer quem sou!\p
+> {STR_VAR_1} é como pode me chamar.\n
+> A maior estrela do mundo da\l
+> guitarra sou eu!\p
+> Está me ouvindo?\n
+> Está me ouvindo!\p
+> Minha sorte está no auge,\n
+> vou te fazer um pedido!\p
+> {PLAYER}, deixe eu ser seu escudeiro!\n
+> Quero que você me ensine tudo!
+
+@ gText_ApprenticeRejectTeaching12
+< You're turning me down, then?\n
+< I'll just have to ask you again!\p
+< {PLAYER}, I beg to be your underling!\n
+< I need you to teach me everything!
+> Está me recusando, então?\n
+> Vou ter que pedir de novo!\p
+> {PLAYER}, peço para ser seu escudeiro!\n
+> Preciso que você me ensine tudo!
+
+@ gText_ApprenticeWhichLevelMode12
+< Lucky, yeah, woohoo!\n
+< Should I pop a question to you?\p
+< Since we're near the BATTLE TOWER,\n
+< how about a question about its power?\p
+< Of the choices you see,\n
+< which is the right one for me?
+> Que sorte, uhuu!\n
+> Posso fazer uma pergunta a você?\p
+> Já que a TORRE DE BATALHA está aqui,\n
+> uma pergunta eu faço a ti!\p
+> Das opções que aí estão,\n
+> qual é a certa, qual é, então?
+
+@ gText_ApprenticeLevelModeThanks12
+% var STR_VAR_1=63
+< If {STR_VAR_1} is what you suggest,\n
+< it must be the very best!\p
+< Well, {PLAYER}, I have to roam free,\n
+< but don't you forget about me.\p
+< See you again, my smart friend!
+> Se {STR_VAR_1} é o que você diz,\n
+> é o melhor, e eu fico feliz!\p
+> Bem, {PLAYER}, tenho que rodar por aí,\n
+> mas não se esqueça de mim.\p
+> Até a próxima, mente brilhante!
+
+@ gText_ApprenticePleaseTeach13
+% var STR_VAR_1=48
+< Oh, hi! You there!\n
+< Can I get you to massage my shoulder?\p
+< …Yes, there! That's it!\n
+< Ouch, ouch! Oooh, that feels great!\p
+< My name's {STR_VAR_1}.\n
+< I take karate training, but my body's\l
+< not built to take the abuse…\p
+< I decided I'll battle POKéMON and\n
+< toughen myself up.\p
+< You're {PLAYER}{KUN}, aren't you?\n
+< The POKéMON LEAGUE CHAMP?\p
+< Listen, can I get you to give me\n
+< advice?
+> Ah, oi! Você aí!\n
+> Pode massagear meu ombro?\p
+> …Sim, aí! Isso mesmo!\n
+> Ai, ai! Ahh, que bom!\p
+> Meu nome é {STR_VAR_1}.\n
+> Faço treino de caratê, mas meu corpo\l
+> não aguenta o tranco…\p
+> Resolvi batalhar com POKéMON para\n
+> me fortalecer.\p
+> Você é {PLAYER}{KUN}, não é?\n
+> O CAMPEÃO da LIGA POKéMON?\p
+> Escuta, será que você pode me\n
+> dar conselhos?
+
+@ gText_ApprenticeRejectTeaching13
+< Oh, why?\p
+< I won't be a big bother, I promise!\n
+< Please?
+> Ah, por quê?\p
+> Não vou dar muito trabalho, prometo!\n
+> Por favor?
+
+@ gText_ApprenticeWhichLevelMode13
+< Thank you. Mighty good of you!\n
+< …Cough! Cough!\p
+< Oogh, I have to toughen up quick…\p
+< I'll be heading off to the BATTLE TOWER\n
+< right away, but what would be better\l
+< for me? Level 50 or Open Level?
+> Obrigado. Muita gentileza!\n
+> …Cof! Cof!\p
+> Ugh, preciso me fortalecer rápido…\p
+> Vou direto para a TORRE DE BATALHA,\n
+> mas o que seria melhor para mim?\l
+> Nível 50 ou Nível Livre?
+
+@ gText_ApprenticeLevelModeThanks13
+% var STR_VAR_1=63
+< Hm, all right. That's {STR_VAR_1}.\n
+< I'll go there right away.\p
+< I hope I can keep hitting you up for\n
+< help--after all, you're my mentor!
+> Hum, certo. Então é {STR_VAR_1}.\n
+> Vou para lá agora mesmo.\p
+> Espero poder continuar pedindo ajuda…\n
+> afinal, é você quem me guia!
+
+@ gText_ApprenticePleaseTeach14
+% var STR_VAR_1=48
+< Er… Um…\n
+< {PLAYER}{KUN}…?\p
+< Please, don't look at me that way.\n
+< You're making me all self-conscious.\p
+< I… I'm {STR_VAR_1}.\p
+< I'm really embarrassed to say this,\n
+< but I explore ancient ruins and such.\p
+< I'm even more embarrassed to admit\n
+< I'm interested in the BATTLE FRONTIER.\p
+< {PLAYER}{KUN}, you have a reputation as\n
+< a tough TRAINER…\p
+< It's hard for me to say this,\n
+< but I want to ask something.\p
+< Could you become my teacher and\n
+< give me advice?
+> Er… Hum…\n
+> {PLAYER}{KUN}…?\p
+> Por favor, não me olhe assim.\n
+> Estou ficando todo sem jeito.\p
+> E-eu sou {STR_VAR_1}.\p
+> Tenho vergonha de dizer isto,\n
+> mas exploro ruínas antigas e coisas\l
+> assim.\p
+> Tenho mais vergonha ainda de admitir\n
+> que me interesso pela FRONTEIRA DE\l
+> BATALHA.\p
+> {PLAYER}{KUN}, dizem que você é fera\n
+> nas batalhas…\p
+> É difícil dizer isto,\n
+> mas quero pedir uma coisa.\p
+> Você poderia me ensinar\n
+> e me dar conselhos?
+
+@ gText_ApprenticeRejectTeaching14
+< Please don't brush me off like this!\n
+< I can't live with the humiliation.\p
+< Please become my teacher!\n
+< I need your advice!
+> Por favor, não me dispense assim!\n
+> Não suporto a humilhação.\p
+> Por favor, me ensine!\n
+> Preciso dos seus conselhos!
+
+@ gText_ApprenticeWhichLevelMode14
+< Th-thank you…\p
+< But please don't look at me like that.\n
+< It makes me all flustered.\p
+< Please, answer me without looking\n
+< at my eyes.\p
+< At the BATTLE TOWER…\n
+< Which level should I attempt?
+> O-obrigado…\p
+> Mas, por favor, não me olhe assim.\n
+> Me deixa todo atrapalhado.\p
+> Por favor, responda sem olhar\n
+> nos meus olhos.\p
+> Na TORRE DE BATALHA…\n
+> Qual nível devo tentar?
+
+@ gText_ApprenticeLevelModeThanks14
+% var STR_VAR_1=63
+< Oh… Okay!\n
+< I'll try my hand at that.\p
+< I hope I can make a valiant challenge\n
+< without getting all flustered…\p
+< Thank you, {PLAYER}{KUN}.\n
+< If we meet again, I hope you will be\l
+< as helpful.
+> Ah… Certo!\n
+> Vou tentar esse.\p
+> Espero fazer um desafio digno\n
+> sem ficar todo atrapalhado…\p
+> Obrigado, {PLAYER}{KUN}.\n
+> Se nos encontrarmos de novo, espero\l
+> que você me ajude assim.
+
+@ gText_ApprenticePleaseTeach15
+% var STR_VAR_1=48
+< Hm? You appear to be {PLAYER}{KUN}…\n
+< But are you really real?\p
+< You may call me {STR_VAR_1}.\p
+< I have been toying with the idea of\n
+< apprenticing under a strong TRAINER.\p
+< So, I must say I'm lucky you came along!\n
+< …You really are {PLAYER}{KUN}, yes?\p
+< No, no, if you are real, it's fine.\n
+< I merely want you to recognize me\l
+< as your apprentice.
+> Hum? Você parece ser {PLAYER}{KUN}…\n
+> Mas será que é real mesmo?\p
+> Pode me chamar de {STR_VAR_1}.\p
+> Andei cogitando ser aprendiz de\n
+> um TREINADOR forte.\p
+> Então devo dizer que tenho sorte de\n
+> você ter aparecido!\l
+> …Você é mesmo {PLAYER}{KUN}, certo?\p
+> Não, não, se for real, está tudo bem.\n
+> Só quero que me reconheça\l
+> como seu aprendiz.
+
+@ gText_ApprenticeRejectTeaching15
+< Oh?\n
+< But what would compel you to refuse?\p
+< I apologize for being skeptical about\n
+< your identity.\p
+< Please accept my apology and\n
+< accept me as your apprentice.
+> Ora?\n
+> Mas o que faria você recusar?\p
+> Peço desculpas por duvidar da sua\n
+> identidade.\p
+> Aceite meu pedido de desculpas e\n
+> aceite-me como seu aprendiz.
+
+@ gText_ApprenticeWhichLevelMode15
+< You really are accepting me?\n
+< I don't wish to celebrate prematurely.\p
+< If it is true, I apologize.\n
+< But now, I need your advice.\p
+< If I were to enter the BATTLE TOWER,\n
+< what would be worthy of me?\l
+< Level 50 or Open Level?
+> Você está mesmo me aceitando?\n
+> Não quero comemorar antes da hora.\p
+> Se for verdade, peço desculpas.\n
+> Mas agora preciso do seu conselho.\p
+> Se eu fosse entrar na TORRE DE BATALHA,\n
+> o que seria digno de mim?\l
+> Nível 50 ou Nível Livre?
+
+@ gText_ApprenticeLevelModeThanks15
+% var STR_VAR_1=63
+< {STR_VAR_1}?\n
+< Are you certain?\p
+< I see. If that's the case, that's fine.\n
+< I thank you for your time.\p
+< I realize I can annoy, but it delights\n
+< me that you have accepted me.\p
+< Let us meet again!
+> {STR_VAR_1}?\n
+> Tem certeza?\p
+> Entendo. Se é assim, tudo bem.\n
+> Agradeço seu tempo.\p
+> Sei que posso ser incômodo, mas me\n
+> alegra que tenha me aceitado.\p
+> Vamos nos encontrar de novo!
+
+@ gText_ApprenticeWhatHeldItem0
+< Sigh… Sob…\n
+< Oh, {PLAYER}!\p
+< I'm all tangled up in a dilemma\n
+< that I can't decide.\p
+< I can't decide what I should make\n
+< my {STR_VAR_1} hold.\p
+< Please tell me, {PLAYER}.\n
+< What item should I make it hold?
+> Suspiro… Snif…\n
+> Ah, {PLAYER}!\p
+> Estou num dilema e não consigo\n
+> decidir nada.\p
+> Não sei o que {STR_VAR_1} deve\n
+> segurar.\p
+> Me diga, {PLAYER}.\n
+> Que item ele deve segurar?
+
+@ gText_ApprenticeHoldNothing0
+< Oh, really? I shouldn't make\n
+< my {STR_VAR_1} hold anything?
+> Ah, é? {STR_VAR_1} não deve\n
+> segurar nada?
+
+@ gText_ApprenticeThanksNoHeldItem0
+< Oh, okay! I'm delighted it's settled!\n
+< Awesome! Wicked! Awoooh!\p
+< Thank you so much!
+> Ah, certo! Que alívio, está resolvido!\n
+> Demais! Incrível! Uhuuul!\p
+> Muito obrigado!
+
+@ gText_ApprenticeThanksHeldItem0
+% var STR_VAR_1=75
+< Oh, I'm so glad…\n
+< I think I have that {STR_VAR_1}, too.\p
+< I'm delighted it's settled!\n
+< Awesome! Wicked! Awoooh!\p
+< Thank you so much!
+> Ah, que bom…\n
+> Acho que tenho o item\l
+> {STR_VAR_1} também.\p
+> Que alívio, está resolvido!\n
+> Demais! Incrível! Uhuuul!\p
+> Muito obrigado!
+
+@ gText_ApprenticeItemAlreadyRecommended0
+% var STR_VAR_1=75
+< Waaaah! Please don't be mean!\p
+< That item {STR_VAR_1} was already\n
+< recommended to me before, sob…\p
+< Or do you mean I shouldn't make\n
+< my {STR_VAR_2} hold anything?
+> Buááá! Não seja mau!\p
+> O item {STR_VAR_1} você já\n
+> me recomendou antes, snif…\p
+> Ou quer dizer que {STR_VAR_2}\n
+> não deve segurar nada?
+
+@ gText_ApprenticeWhatHeldItem1
+< Yay! It's {PLAYER}!\n
+< Great! I wanted to ask you something!\p
+< Do you make your POKéMON hold items?\n
+< I want to make mine hold items, but…\p
+< What item would be good for\n
+< {STR_VAR_1} to hold?\p
+< What do you think?
+> Oba! É {PLAYER}!\n
+> Legal! Queria te perguntar uma coisa!\p
+> Seus POKéMON seguram itens?\n
+> Quero que os meus segurem, mas…\p
+> Que item seria bom para\n
+> {STR_VAR_1} segurar?\p
+> O que você acha?
+
+@ gText_ApprenticeHoldNothing1
+< Huh? You mean my {STR_VAR_1} doesn't\n
+< have to hold anything?
+> Hã? Quer dizer que {STR_VAR_1} não\n
+> precisa segurar nada?
+
+@ gText_ApprenticeThanksNoHeldItem1
+< Oh, I get it! I'll do that!\n
+< Thanks for teaching me!
+> Ah, entendi! Vou fazer isso!\n
+> Valeu por me ensinar!
+
+@ gText_ApprenticeThanksHeldItem1
+% var STR_VAR_1=75
+< Oh, wow! One {STR_VAR_1}, huh?\n
+< Okay, I'll do that!\p
+< Thanks for teaching me!
+> Uau! O item {STR_VAR_1}, é?\n
+> Beleza, vou fazer isso!\p
+> Valeu por me ensinar!
+
+@ gText_ApprenticeItemAlreadyRecommended1
+% var STR_VAR_1=75
+< Oh, uh, no, that's not what I meant.\n
+< I want to know about a different item\l
+< than the ones I already know.\p
+< Or do you mean that my POKéMON doesn't\n
+< have to hold anything this time?
+> Ah, é… não foi isso que eu quis dizer.\n
+> Quero saber de um item diferente\l
+> dos que eu já conheço.\p
+> Ou você quer dizer que meu POKéMON\n
+> não precisa segurar nada desta vez?
+
+@ gText_ApprenticeWhatHeldItem2
+< {PLAYER}, hello!\n
+< It's about my {STR_VAR_1}…\p
+< I want to make it hold a good item.\n
+< What would be good for it?
+> {PLAYER}, olá!\n
+> É sobre {STR_VAR_1}…\p
+> Quero que ele segure um bom item.\n
+> O que seria bom para ele?
+
+@ gText_ApprenticeHoldNothing2
+< Oh, then my {STR_VAR_1} doesn't have\n
+< to hold anything?
+> Ah, então {STR_VAR_1} não precisa\n
+> segurar nada?
+
+@ gText_ApprenticeThanksNoHeldItem2
+< Okay, I got it!\n
+< See you again!
+> Certo, entendi!\n
+> Até mais!
+
+@ gText_ApprenticeThanksHeldItem2
+% var STR_VAR_1=75
+< Oh, the item {STR_VAR_1}?\n
+< Understood!\p
+< I'll do my best to find one!\n
+< See you again!
+> Ah, o item {STR_VAR_1}?\n
+> Entendi!\p
+> Vou me esforçar para achar um!\n
+> Até mais!
+
+@ gText_ApprenticeItemAlreadyRecommended2
+% var STR_VAR_1=75
+< Somebody taught me about\n
+< the {STR_VAR_1} already.\p
+< I want my POKéMON to hold a different\n
+< kind of item.\p
+< Or do you think {STR_VAR_2} doesn't\n
+< have to hold anything?
+> Alguém já me falou do\n
+> item {STR_VAR_1}.\p
+> Quero que meu POKéMON segure um tipo\n
+> de item diferente.\p
+> Ou acha que {STR_VAR_2} não precisa\n
+> segurar nada?
+
+@ gText_ApprenticeWhatHeldItem3
+< Hello, {PLAYER}…\n
+< I'm sorry to disturb you, but I have\l
+< something else I wanted to ask you.\p
+< I don't think I'm good enough to win\n
+< matches on my own, so I'm thinking of\l
+< making my {STR_VAR_1} hold an item.\p
+< But I don't know what would be good.\p
+< {PLAYER}, please, could you decide\n
+< for me?
+> Olá, {PLAYER}…\n
+> Desculpe incomodar, mas queria\l
+> perguntar mais uma coisa.\p
+> Acho que não sou boa o bastante para\n
+> ganhar sozinha, então penso em\l
+> fazer {STR_VAR_1} segurar um item.\p
+> Mas não sei o que seria bom.\p
+> {PLAYER}, por favor, você poderia\n
+> decidir por mim?
+
+@ gText_ApprenticeHoldNothing3
+< A POKéMON belonging to someone like me\n
+< would be better off without an item?
+> Um POKéMON de alguém como eu\n
+> ficaria melhor sem item?
+
+@ gText_ApprenticeThanksNoHeldItem3
+< I understand…\n
+< You're saying I shouldn't rely on items.\l
+< I'll do my best not to!\p
+< Thank you very much!
+> Entendi…\n
+> Você quer dizer que não devo depender\l
+> de itens. Vou me esforçar para isso!\p
+> Muito obrigada!
+
+@ gText_ApprenticeThanksHeldItem3
+% var STR_VAR_1=75
+< The item {STR_VAR_1}, okay.\n
+< I'm not sure if I can get one…\l
+< No! I'll do my best to get it.\p
+< Thank you very much!
+> O item {STR_VAR_1}, certo.\n
+> Não sei se consigo um…\l
+> Não! Vou me esforçar para conseguir.\p
+> Muito obrigada!
+
+@ gText_ApprenticeItemAlreadyRecommended3
+% var STR_VAR_1=75
+< Oh, but…\n
+< I think I've heard about that before…\p
+< Is it maybe because I haven't handled\n
+< the item {STR_VAR_1} very well?\p
+< Or do you mean I shouldn't make\n
+< my {STR_VAR_2} hold anything?
+> Ah, mas…\n
+> Acho que já ouvi isso antes…\p
+> Será que não usei direito\n
+> o item {STR_VAR_1}?\p
+> Ou você quer dizer que {STR_VAR_2}\n
+> não deve segurar nada?
+
+@ gText_ApprenticeWhatHeldItem4
+< Oh, {PLAYER}{KUN}.\n
+< There's something I wanted to ask you.\p
+< You know how you decided which\n
+< POKéMON I should have for me?\p
+< But I never asked you what item\n
+< it should be holding.\p
+< Since you already gave me advice,\n
+< how about seeing this to the end?\p
+< What would be good? I want to make\n
+< my {STR_VAR_1} hold something.
+> Ah, {PLAYER}{KUN}.\n
+> Queria te perguntar uma coisa.\p
+> Lembra que você decidiu quais\n
+> POKéMON eu deveria ter?\p
+> Mas não perguntei que item\n
+> ele deveria segurar.\p
+> Já que você me aconselhou,\n
+> que tal ir até o fim?\p
+> O que seria bom? Quero que meu\n
+> {STR_VAR_1} segure alguma coisa.
+
+@ gText_ApprenticeHoldNothing4
+< Oh! So my {STR_VAR_1} should do\n
+< the best it can empty-handed?
+> Ah! Então {STR_VAR_1} deve\n
+> se virar de mãos vazias?
+
+@ gText_ApprenticeThanksNoHeldItem4
+< If you think that's best, I'll do that.\p
+< Knowing that you made the decision,\n
+< {PLAYER}{KUN}, I won't be so upset if\l
+< I lose.\p
+< Okay, I'll look to you for advice again.\n
+< Bye!
+> Se você acha melhor, farei isso.\p
+> Se foi você que decidiu, {PLAYER}{KUN},\n
+> vou ficar menos chateada se perder.\p
+> Certo, vou pedir conselhos de novo.\n
+> Tchau!
+
+@ gText_ApprenticeThanksHeldItem4
+% var STR_VAR_1=75
+< The item {STR_VAR_1}, huh?\n
+< Not bad. I'll use it!\p
+< Knowing that you made the decision,\n
+< {PLAYER}{KUN}, I won't be so upset if\l
+< I lose.\p
+< Okay, I'll look to you for advice again.\n
+< Bye!
+> O item {STR_VAR_1}, é?\n
+> Nada mal. Vou usar!\p
+> Se foi você que decidiu, {PLAYER}{KUN},\n
+> vou ficar menos chateada se perder.\p
+> Certo, vou pedir conselhos de novo.\n
+> Tchau!
+
+@ gText_ApprenticeItemAlreadyRecommended4
+% var STR_VAR_1=75
+< Huh? What are you saying?\n
+< You told me about the {STR_VAR_1}\l
+< already before.\p
+< Or do you mean my {STR_VAR_2} should\n
+< do the best it can empty-handed?
+> Hã? O que está dizendo?\n
+> Você já me falou do item\l
+> {STR_VAR_1} antes.\p
+> Ou quer dizer que {STR_VAR_2} deve\n
+> se virar de mãos vazias?
+
+@ gText_ApprenticeWhatHeldItem5
+< Yo, {PLAYER}{KUN}!\p
+< We're both busy, but we seem to run\n
+< into each other often anyway!\p
+< Today I have to do some walking,\n
+< cleaning, and brushing.\p
+< I haven't even had the time to buy\n
+< my precious {STR_VAR_1} anything.\p
+< I don't have any time, so how about\n
+< giving me advice on what I should make\l
+< my {STR_VAR_1} hold?
+> Fala, {PLAYER}{KUN}!\p
+> Nós dois somos ocupados, mas vivemos\n
+> nos esbarrando mesmo assim!\p
+> Hoje tenho que caminhar, limpar\n
+> e escovar.\p
+> Nem tive tempo de comprar algo para\n
+> {STR_VAR_1}, meu amiguinho.\p
+> Sem tempo, que tal me dizer o que\n
+> {STR_VAR_1} deve segurar?
+
+@ gText_ApprenticeHoldNothing5
+< Oh, so me being a busy guy, you say\n
+< my {STR_VAR_1} doesn't need anything?
+> Ah, então, como sou um cara ocupado,\n
+> {STR_VAR_1} não precisa de nada?
+
+@ gText_ApprenticeThanksNoHeldItem5
+< Okay, gotcha.\n
+< I won't need any time for that.\p
+< Thanks today!\n
+< See you around!
+> Beleza, entendi.\n
+> Não vou precisar de tempo para isso.\p
+> Valeu por hoje!\n
+> A gente se vê!
+
+@ gText_ApprenticeThanksHeldItem5
+% var STR_VAR_1=75
+< Okay, gotcha.\n
+< I'll find time somehow and find\l
+< that {STR_VAR_1} you recommended.\p
+< I'm glad I met a good mentor in you.\n
+< Thanks! See you around!
+> Beleza, entendi.\n
+> Dou um jeito de arranjar tempo e\l
+> achar o item {STR_VAR_1} que indicou.\p
+> Que sorte ter encontrado alguém tão\n
+> bom para me guiar.\l
+> Valeu! A gente se vê!
+
+@ gText_ApprenticeItemAlreadyRecommended5
+% var STR_VAR_1=75
+< Huh? I already know about\n
+< that {STR_VAR_1}.\p
+< Oh, right, I get it.\n
+< So me being a busy guy, you say\l
+< my {STR_VAR_2} doesn't need anything?
+> Hã? Esse item {STR_VAR_1}\n
+> eu já conheço.\p
+> Ah, certo, entendi.\n
+> Como sou um cara ocupado, você diz\l
+> que {STR_VAR_2} não precisa de nada?
+
+@ gText_ApprenticeWhatHeldItem6
+< Hiya, {PLAYER}! It's me!\n
+< I need to tap your mind again today.\l
+< Please, I need your advice!\p
+< Drum roll, please!\n
+< The question I have is…\p
+< If I want to make my {STR_VAR_1} hold\n
+< an item, what should it be?
+> Oi, {PLAYER}! Sou eu!\n
+> Preciso da sua cabeça de novo hoje.\l
+> Por favor, preciso dos seus conselhos!\p
+> Rufem os tambores!\n
+> A pergunta que tenho é…\p
+> Se eu quiser que {STR_VAR_1} segure\n
+> um item, qual deve ser?
+
+@ gText_ApprenticeHoldNothing6
+< Is that right? My {STR_VAR_1} doesn't\n
+< need to hold an item, you're saying.
+> É mesmo? Você diz que {STR_VAR_1}\n
+> não precisa segurar item.
+
+@ gText_ApprenticeThanksNoHeldItem6
+< Okay, that's what I'll do!\p
+< I guess that's about all I wanted\n
+< to ask you today.\p
+< Let's meet here again, okay?\n
+< Thanks!
+> Certo, é isso que vou fazer!\p
+> Acho que era só isso que eu queria\n
+> perguntar hoje.\p
+> A gente se encontra aqui de novo, tá?\n
+> Valeu!
+
+@ gText_ApprenticeThanksHeldItem6
+% var STR_VAR_1=75
+< Uh-huh! One {STR_VAR_1}.\n
+< What a cool choice!\l
+< I'll definitely try that!\p
+< I guess that's about all I wanted\n
+< to ask you today.\p
+< Let's meet here again, okay?\n
+< Thanks!
+> Aham! O item {STR_VAR_1}.\n
+> Que escolha legal!\l
+> Com certeza vou tentar!\p
+> Acho que era só isso que eu queria\n
+> perguntar hoje.\p
+> A gente se encontra aqui de novo, tá?\n
+> Valeu!
+
+@ gText_ApprenticeItemAlreadyRecommended6
+% var STR_VAR_1=75
+< Ahahah! That's silly!\n
+< You already told me about that\l
+< {STR_VAR_1} before!\p
+< Are you feeling okay, {PLAYER}?\p
+< Oh, wait! My {STR_VAR_2} doesn't\n
+< need to hold an item, you're saying.
+> Ahahah! Que bobagem!\n
+> Você já me falou do item\l
+> {STR_VAR_1} antes!\p
+> Você está bem, {PLAYER}?\p
+> Ah, espera! Você diz que {STR_VAR_2}\n
+> não precisa segurar item.
+
+@ gText_ApprenticeWhatHeldItem7
+< Hello, {PLAYER}. I hope you've been\n
+< keeping well.\p
+< May I approach you for advice?\p
+< In a recent battle, my opponent\n
+< seemed to have given his POKéMON\l
+< an item to hold.\p
+< As a result, I was defeated…\p
+< I don't wish to be left behind.\n
+< I would like to make my {STR_VAR_1}\l
+< hold an item, too.\p
+< It would please me if you could decide\n
+< what would be right for my POKéMON…
+> Olá, {PLAYER}. Espero que esteja\n
+> bem.\p
+> Posso lhe pedir conselhos?\p
+> Numa batalha recente, meu oponente\n
+> parecia ter dado um item para seu\l
+> POKéMON segurar.\p
+> Por isso, fui derrotada…\p
+> Não quero ficar para trás.\n
+> Também gostaria que {STR_VAR_1}\l
+> segurasse um item.\p
+> Ficaria grata se você decidisse\n
+> o que é certo para meu POKéMON…
+
+@ gText_ApprenticeHoldNothing7
+< In other words… My POKéMON has\n
+< no need to hold an item?
+> Em outras palavras… Meu POKéMON\n
+> não precisa segurar item?
+
+@ gText_ApprenticeThanksNoHeldItem7
+< I understand clearly now!\n
+< I will keep trying like this.\p
+< Thank you, {PLAYER}.\n
+< I hope I can count on you again.\l
+< Please take care!
+> Agora entendi bem!\n
+> Vou continuar assim.\p
+> Obrigada, {PLAYER}.\n
+> Espero poder contar com você de novo.\l
+> Cuide-se!
+
+@ gText_ApprenticeThanksHeldItem7
+% var STR_VAR_1=75
+< One {STR_VAR_1} it is!\n
+< I will order it right away.\p
+< Thank you, {PLAYER}.\n
+< I hope I can count on you again.\l
+< Please take care!
+> O item {STR_VAR_1}, então!\n
+> Vou encomendá-lo agora mesmo.\p
+> Obrigada, {PLAYER}.\n
+> Espero poder contar com você de novo.\l
+> Cuide-se!
+
+@ gText_ApprenticeItemAlreadyRecommended7
+% var STR_VAR_1=75
+< You've already told me about that,\n
+< and I already have it.\p
+< Or are you saying… My POKéMON has\n
+< no need to hold an item?
+> Você já me falou disso,\n
+> e eu já tenho.\p
+> Ou está dizendo que… Meu POKéMON\n
+> não precisa segurar item?
+
+@ gText_ApprenticeWhatHeldItem8
+< Eek! {PLAYER}!\n
+< I… I'm overjoyed to see you again!\p
+< Oh-oh-oh! There's something I just\n
+< had to ask you, {PLAYER}!\p
+< Please decide what my {STR_VAR_1}\n
+< should be holding!
+> Ai! {PLAYER}!\n
+> Eu… que alegria ver você de novo!\p
+> Ai-ai-ai! Tinha uma coisa que eu\n
+> precisava perguntar, {PLAYER}!\p
+> Por favor, decida o que {STR_VAR_1}\n
+> deve segurar!
+
+@ gText_ApprenticeHoldNothing8
+< Oh, wow! I didn't expect that answer!\n
+< So, a hold item isn't necessary?
+> Nossa! Não esperava essa resposta!\n
+> Então não precisa de item?
+
+@ gText_ApprenticeThanksNoHeldItem8
+< Perfectly understood!\n
+< I'll keep at this without an item!\p
+< I hope you'll be willing to teach me\n
+< some more another time.
+> Entendi perfeitamente!\n
+> Vou continuar assim, sem item!\p
+> Espero que você me ensine mais\n
+> outra hora.
+
+@ gText_ApprenticeThanksHeldItem8
+% var STR_VAR_1=75
+< {STR_VAR_1}! I'll use that!\p
+< Um… Could it be, {PLAYER}, you also\n
+< make your POKéMON hold that item?\p
+< I'll be sure to get it!\n
+< I hope you'll be willing to teach me\l
+< some more another time.
+> {STR_VAR_1}! Vou usar!\p
+> Hum… Será, {PLAYER}, que você também\n
+> faz seus POKéMON segurarem esse item?\p
+> Vou conseguir com certeza!\n
+> Espero que você me ensine mais\l
+> outra hora.
+
+@ gText_ApprenticeItemAlreadyRecommended8
+% var STR_VAR_1=75
+< Oh? You recommended that\n
+< {STR_VAR_1} before, too.\p
+< Or is it the best thing to hold?\n
+< Or do you mean that my {STR_VAR_2}\l
+< doesn't need anything to hold?
+> Ué? Você já recomendou o item\n
+> {STR_VAR_1} antes também.\p
+> Ou será que é o melhor para segurar?\n
+> Ou você quer dizer que {STR_VAR_2}\l
+> não precisa segurar nada?
+
+@ gText_ApprenticeWhatHeldItem9
+< Hola!\n
+< My maestro, {PLAYER}{KUN}!\p
+< I want to hit you up for advice on\n
+< POKéMON tools.\p
+< What do you think would be good for\n
+< my {STR_VAR_1} to hold?\p
+< Don't be shy now.\n
+< Let's blurt it out!
+> Hola!\n
+> Meu sensei, {PLAYER}{KUN}!\p
+> Quero pedir conselhos sobre\n
+> ferramentas POKéMON.\p
+> O que seria bom para\n
+> {STR_VAR_1} segurar?\p
+> Sem timidez agora.\n
+> Vamos soltar o verbo!
+
+@ gText_ApprenticeHoldNothing9
+< Oh? So, you're saying my {STR_VAR_1}\n
+< can win without holding any item?
+> Ué? Está dizendo que {STR_VAR_1}\n
+> pode vencer sem segurar item nenhum?
+
+@ gText_ApprenticeThanksNoHeldItem9
+< Si, bueno!\n
+< I'll give it my best shot, like, slam!\p
+< All right, thanks, as always!\n
+< Adios!
+> Sí, bueno!\n
+> Vou dar o meu melhor, tipo, pá!\p
+> Certo, valeu, como sempre!\n
+> Adiós!
+
+@ gText_ApprenticeThanksHeldItem9
+% var STR_VAR_1=75
+< Uh-huh, that's one {STR_VAR_1}?\n
+< Si, bueno!\l
+< I'll go find me one, like, bam!\p
+< All right, thanks, as always!\n
+< Adios!
+> Aham, então é o item {STR_VAR_1}?\n
+> Sí, bueno!\l
+> Vou atrás de um, tipo, bam!\p
+> Certo, valeu, como sempre!\n
+> Adiós!
+
+@ gText_ApprenticeItemAlreadyRecommended9
+% var STR_VAR_1=75
+< No, no! You already told me about\n
+< that {STR_VAR_1} thing before.\p
+< Oh, now wait just one minute here…\n
+< So, you're saying my {STR_VAR_2}\l
+< can win without holding any item?
+> Não, não! Você já me falou desse\n
+> {STR_VAR_1} antes.\p
+> Espera aí um minutinho…\n
+> Então você diz que {STR_VAR_2}\l
+> pode vencer sem segurar item nenhum?
+
+@ gText_ApprenticeWhatHeldItem10
+< {PLAYER}{KUN}, something unbelievable\n
+< has happened!\p
+< I woke up this morning, and my POKéMON\n
+< had 10 NUGGETS!\p
+< Of course I'm lying!\n
+< Wahahaha!\p
+< This is no lie, though.\n
+< I'm not very good at thinking about\l
+< what items POKéMON should hold.\p
+< So, how about deciding for me what\n
+< my {STR_VAR_1} should hold, master?
+> {PLAYER}{KUN}, aconteceu uma coisa\n
+> inacreditável!\p
+> Acordei hoje e meu POKéMON\n
+> tinha 10 PEPITAS!\p
+> Claro que é mentira!\n
+> Uahahaha!\p
+> Mas isto não é mentira.\n
+> Não sou bom em pensar em que itens\l
+> os POKéMON devem segurar.\p
+> Então, que tal decidir por mim o que\n
+> {STR_VAR_1} deve segurar, sensei?
+
+@ gText_ApprenticeHoldNothing10
+< What's that mean?\n
+< Don't make it hold anything?
+> Que história é essa?\n
+> Não é para segurar nada?
+
+@ gText_ApprenticeThanksNoHeldItem10
+< Okay, so it shouldn't hold anything.\n
+< Then, I'd better get something for it!\p
+< Just kidding!\n
+< I'll obey your teaching, master!\p
+< Thanks, master!\n
+< I hope you'll keep teaching me!
+> Beleza, então não deve segurar nada.\n
+> Então é melhor eu arranjar algo!\p
+> Brincadeira!\n
+> Vou obedecer aos seus ensinamentos!\p
+> Valeu, sensei!\n
+> Espero que continue me ensinando!
+
+@ gText_ApprenticeThanksHeldItem10
+% var STR_VAR_1=75
+< Okay, so it's one {STR_VAR_1}!\n
+< I'll make it hold anything but that!\p
+< Just kidding!\n
+< I'll obey your teaching, master!\p
+< Thanks, master!\n
+< I hope you'll keep teaching me!
+> Beleza, então é o item {STR_VAR_1}!\n
+> Vou fazê-lo segurar tudo, menos isso!\p
+> Brincadeira!\n
+> Vou obedecer aos seus ensinamentos!\p
+> Valeu, sensei!\n
+> Espero que continue me ensinando!
+
+@ gText_ApprenticeItemAlreadyRecommended10
+< Um, you told me about that before,\n
+< didn't you?\p
+< Isn't there something else?\p
+< Or do you mean, don't make\n
+< my {STR_VAR_2} hold anything?
+> Hum, você já me falou disso antes,\n
+> não foi?\p
+> Não tem outra coisa?\p
+> Ou quer dizer para não fazer\n
+> {STR_VAR_2} segurar nada?
+
+@ gText_ApprenticeWhatHeldItem11
+< A-H-O-Y!\n
+< And that spells ahoy!\p
+< The rappin' SAILOR am I!\n
+< I present to you a question\l
+< that's pretty fly!\p
+< It's an item question\n
+< that begs your suggestion!\p
+< My {STR_VAR_1} needs an item to hold,\n
+< What should it be, if I may be bold?
+> Ó-D-E-B-O-R-D-O!\n
+> E isso soletra “ó de bordo”!\p
+> O MARINHEIRO rapper sou eu!\n
+> Trago uma pergunta, olha o que me\l
+> ocorreu!\p
+> É pergunta de item,\n
+> peço sua sugestão, vem!\p
+> Pra {STR_VAR_1} um item segurar,\n
+> qual deve ser? Posso perguntar?
+
+@ gText_ApprenticeHoldNothing11
+< Is that right?\n
+< My {STR_VAR_1} doesn't need to be\l
+< holding anything tight?
+> É isso mesmo?\n
+> {STR_VAR_1} não vai precisar\l
+> de item pra segurar?
+
+@ gText_ApprenticeThanksNoHeldItem11
+< Okay, I hear you, sure I do!\n
+< My POKéMON will go empty-handed, too!\p
+< If it's advice I ever need,\n
+< {PLAYER}, your word I'll always heed!
+> Certo, ouvi, ouvi bem!\n
+> Meu POKéMON vai sem nada também!\p
+> Se um conselho eu precisar,\n
+> {PLAYER}, só você vou escutar!
+
+@ gText_ApprenticeThanksHeldItem11
+% var STR_VAR_1=75
+< Okay, one {STR_VAR_1},\n
+< that's what I'll use.\l
+< I was right to make you choose!\p
+< If it's advice I ever need,\n
+< {PLAYER}, your word I'll always heed!
+> Certo, o item {STR_VAR_1}\n
+> é o que vou usar.\l
+> Fiz bem em te perguntar!\p
+> Se um conselho eu precisar,\n
+> {PLAYER}, só você vou escutar!
+
+@ gText_ApprenticeItemAlreadyRecommended11
+% var STR_VAR_1=75
+< Okay, one {STR_VAR_1}, you say?\n
+< You told me that the other day.\l
+< I need a new idea, a brand new way.\p
+< Or, what, is that right?\n
+< My POKéMON doesn't need to hold\l
+< anything tight?
+> Certo, o item {STR_VAR_1}, você diz?\n
+> Você já falou isso outro dia.\l
+> Preciso de ideia nova, outra via.\p
+> Ou, o quê, é isso mesmo?\n
+> Meu POKéMON não precisa segurar\l
+> nada, de jeito nenhum?
+
+@ gText_ApprenticeWhatHeldItem12
+< Say, hey, {PLAYER}!\n
+< I found you again today!\p
+< What should I do? Get your advice?\n
+< Why not? I'm already talking to you!\p
+< {PLAYER}, are you getting sick of me?\n
+< Nah, no way, that can't be.\p
+< Will you hear me out?\n
+< I'm looking for advice--that's what\l
+< I'm talking about.\p
+< It's about a hold item for\n
+< my {STR_VAR_1} that'd be good.\l
+< My indecision is making me brood.
+> Ei, ei, {PLAYER}!\n
+> Te achei de novo hoje!\p
+> O que eu faço? Peço seu conselho?\n
+> Por que não? Já estou falando!\p
+> {PLAYER}, já cansou de mim?\n
+> Não, nada disso, não pode ser.\p
+> Vai me ouvir?\n
+> Procuro um conselho, é isso que\l
+> quero dizer.\p
+> É sobre um item pra segurar,\n
+> que fique bom em {STR_VAR_1}.\l
+> Minha indecisão me faz matutar.
+
+@ gText_ApprenticeHoldNothing12
+< My {STR_VAR_1} needs nothing?\n
+< Doesn't need to hold anything?
+> {STR_VAR_1} não precisa de nada?\n
+> Não precisa segurar nada?
+
+@ gText_ApprenticeThanksNoHeldItem12
+< If holding nothing is the best,\n
+< I'll do as you suggest!\p
+< Well, {PLAYER}, I have to roam free,\n
+< but don't you forget about me.\p
+< See you again, my smart friend!
+> Se não segurar nada é o melhor,\n
+> faço como sugeriu, sem pavor!\p
+> Bem, {PLAYER}, tenho que rodar por aí,\n
+> mas não se esqueça de mim.\p
+> Até a próxima, mente brilhante!
+
+@ gText_ApprenticeThanksHeldItem12
+% var STR_VAR_1=75
+< If holding that {STR_VAR_1} is\n
+< the best, I'll do as you suggest!\p
+< Well, {PLAYER}, I have to roam free,\n
+< but don't you forget about me.\p
+< See you again, my smart friend!
+> Se segurar o item {STR_VAR_1} é\n
+> o melhor, faço como sugeriu!\p
+> Bem, {PLAYER}, tenho que rodar por aí,\n
+> mas não se esqueça de mim.\p
+> Até a próxima, mente brilhante!
+
+@ gText_ApprenticeItemAlreadyRecommended12
+% var STR_VAR_1=75
+< Haven't I heard about that\n
+< {STR_VAR_1} before?\l
+< I'm certain I have, that's for sure!\p
+< I need a new something!\n
+< Or, my {STR_VAR_2} needs nothing?\l
+< Doesn't need to hold anything?
+> Será que já ouvi falar do item\n
+> {STR_VAR_1} antes?\l
+> Tenho certeza que sim, pode crer!\p
+> Preciso de algo novo!\n
+> Ou {STR_VAR_2} não precisa de nada?\l
+> Não precisa segurar nada?
+
+@ gText_ApprenticeWhatHeldItem13
+< Gwah! Ouch! {PLAYER}{KUN}, my arm's broken!\n
+< Don't touch it, please!\p
+< I must've broken it while I was trying\n
+< out different hold items with my posse\l
+< of POKéMON.\p
+< So, things being this way,\n
+< I need you to decide for me.\p
+< {PLAYER}{KUN}, what do you think would be\n
+< good for my {STR_VAR_1} to hold?
+> Ai! Ui! {PLAYER}{KUN}, quebrei o braço!\n
+> Não encoste, por favor!\p
+> Deve ter quebrado quando eu testava\n
+> itens diferentes com minha turma\l
+> de POKéMON.\p
+> Então, do jeito que as coisas estão,\n
+> preciso que você decida por mim.\p
+> {PLAYER}{KUN}, o que seria bom para\n
+> {STR_VAR_1} segurar?
+
+@ gText_ApprenticeHoldNothing13
+< Ouch…\p
+< So your suggestion is my {STR_VAR_1}\n
+< doesn't have to hold anything?
+> Ai…\p
+> Então sua sugestão é que\n
+> {STR_VAR_1} não precisa segurar nada?
+
+@ gText_ApprenticeThanksNoHeldItem13
+< Hm, all right. That would be easier\n
+< for me, the way things are now.\p
+< I hope I can keep hitting you up\n
+< for help like this.
+> Hum, certo. Seria mais fácil para\n
+> mim, do jeito que as coisas estão.\p
+> Espero poder continuar pedindo\n
+> ajuda assim.
+
+@ gText_ApprenticeThanksHeldItem13
+% var STR_VAR_1=75
+< Hm, all right. That's one {STR_VAR_1}.\n
+< My POKéMON's arm is fine, so I'll make\l
+< it hold that item right away.\p
+< I hope I can keep hitting you up\n
+< for help like this.
+> Hum, certo. É o item {STR_VAR_1}.\n
+> O braço do meu POKéMON está bem,\l
+> então vou fazê-lo segurar isso já.\p
+> Espero poder continuar pedindo\n
+> ajuda assim.
+
+@ gText_ApprenticeItemAlreadyRecommended13
+% var STR_VAR_1=75
+< No, no, you told me about that\n
+< {STR_VAR_1} before, remember?\p
+< How about telling me something\n
+< even better?\p
+< Oh, wait a second.\n
+< So your suggestion is my {STR_VAR_2}\l
+< doesn't have to hold anything?
+> Não, não, você já me falou desse\n
+> {STR_VAR_1}, lembra?\p
+> Que tal me dizer algo\n
+> ainda melhor?\p
+> Ah, espera um segundo.\n
+> Então sua sugestão é que {STR_VAR_2}\l
+> não precisa segurar nada?
+
+@ gText_ApprenticeWhatHeldItem14
+< Er… Um…\n
+< {PLAYER}{KUN}…\p
+< Please, don't look at me that way.\n
+< My POKéMON don't have anything.\p
+< I… I'm really embarrassed about this,\n
+< but I really need your advice.\p
+< I can't decide what hold item would\n
+< make my {STR_VAR_1} strong.\p
+< {PLAYER}{KUN}, what do you think would\n
+< be good?
+> Er… Hum…\n
+> {PLAYER}{KUN}…\p
+> Por favor, não me olhe assim.\n
+> Meus POKéMON não têm nada.\p
+> E-eu tenho muita vergonha, mas\n
+> preciso mesmo dos seus conselhos.\p
+> Não consigo decidir que item\n
+> deixaria {STR_VAR_1} forte.\p
+> {PLAYER}{KUN}, o que seria bom?
+
+@ gText_ApprenticeHoldNothing14
+< Oh… Then, you think it would be better\n
+< if my {STR_VAR_1} didn't have an item?
+> Ah… Então você acha melhor que\n
+> {STR_VAR_1} fique sem item?
+
+@ gText_ApprenticeThanksNoHeldItem14
+< Oh… Okay!\n
+< I'll go without an item.\p
+< This is nerve-racking, though.\n
+< Wouldn't it be too cool?\p
+< Thank you, {PLAYER}{KUN}.\n
+< If we meet again, I hope you will be\l
+< as helpful.
+> Ah… Certo!\n
+> Vou ficar sem item.\p
+> Estou nervoso, mas…\n
+> Não seria legal demais?\p
+> Obrigado, {PLAYER}{KUN}.\n
+> Se nos encontrarmos de novo, espero\l
+> que você me ajude assim.
+
+@ gText_ApprenticeThanksHeldItem14
+% var STR_VAR_1=75
+< Oh… Okay!\n
+< I'll go with that {STR_VAR_1}.\p
+< This is nerve-racking, though.\n
+< Wouldn't it be too cool?\p
+< Thank you, {PLAYER}{KUN}.\n
+< If we meet again, I hope you will be\l
+< as helpful.
+> Ah… Certo!\n
+> Vou com o item {STR_VAR_1}.\p
+> Estou nervoso, mas…\n
+> Não seria legal demais?\p
+> Obrigado, {PLAYER}{KUN}.\n
+> Se nos encontrarmos de novo, espero\l
+> que você me ajude assim.
+
+@ gText_ApprenticeItemAlreadyRecommended14
+% var STR_VAR_1=75
+< B-but I already heard about that.\p
+< Please don't brush me off like this!\n
+< I can't live with the humiliation.\p
+< Oh… Am I jumping to conclusions?\n
+< Do you think it would be better if\l
+< my {STR_VAR_2} didn't have an item?
+> M-mas isso eu já ouvi.\p
+> Por favor, não me dispense assim!\n
+> Não suporto a humilhação.\p
+> Ah… Estou tirando conclusões\n
+> apressadas? Você acha melhor que\l
+> {STR_VAR_2} fique sem item?
+
+@ gText_ApprenticeWhatHeldItem15
+< Hm? You appear to be {PLAYER}{KUN}…\n
+< But are you really?\l
+< Perhaps you're a twin?\p
+< Oh, no, no, no, don't worry!\n
+< If you really are {PLAYER}, please\l
+< forget about my rudeness.\p
+< What I would like is some more of\n
+< your fine advice.\p
+< I have here my {STR_VAR_1} that I wish\n
+< to make hold a convenient item.\p
+< What would be worthy of it?
+> Hum? Você parece ser {PLAYER}{KUN}…\n
+> Mas será que é mesmo?\l
+> Será que você tem um sósia?\p
+> Ah, não, não, não, sem problema!\n
+> Se você é mesmo {PLAYER}, por favor,\l
+> esqueça minha indelicadeza.\p
+> O que eu gostaria é de mais um pouco\n
+> dos seus excelentes conselhos.\p
+> Aqui está {STR_VAR_1}, que quero\n
+> fazer segurar um item conveniente.\p
+> O que seria digno dele?
+
+@ gText_ApprenticeHoldNothing15
+< It's better if it held nothing?\n
+< Are you certain?
+> Seria melhor se não segurasse nada?\n
+> Tem certeza?
+
+@ gText_ApprenticeThanksNoHeldItem15
+< I see. If that's the case, that's fine.\n
+< I thank you for your time.\p
+< Let us meet again!
+> Entendo. Se é assim, tudo bem.\n
+> Agradeço seu tempo.\p
+> Vamos nos encontrar de novo!
+
+@ gText_ApprenticeThanksHeldItem15
+% var STR_VAR_1=75
+< One {STR_VAR_1}?\n
+< Are you certain?\p
+< I see. If that's the case, that's fine.\n
+< I thank you for your time.\p
+< I do hope my POKéMON will be able to\n
+< put it to good use.\p
+< Let us meet again!
+> O item {STR_VAR_1}?\n
+> Tem certeza?\p
+> Entendo. Se é assim, tudo bem.\n
+> Agradeço seu tempo.\p
+> Espero que meu POKéMON saiba\n
+> dar bom uso a ele.\p
+> Vamos nos encontrar de novo!
+
+@ gText_ApprenticeItemAlreadyRecommended15
+% var STR_VAR_1=75
+< No, no, wait a minute.\n
+< I believe you taught me that before.\p
+< I would like you to recommend\n
+< something different this time.\p
+< Perhaps you're suggesting that\n
+< my {STR_VAR_2} should hold nothing?\l
+< Are you certain?
+> Não, não, espere um momento.\n
+> Creio que você me ensinou isso antes.\p
+> Gostaria que recomendasse\n
+> algo diferente desta vez.\p
+> Talvez esteja sugerindo que\n
+> {STR_VAR_2} não deve segurar nada?\l
+> Tem certeza?
+
+@ gText_ApprenticeWhichMonFirst0
+< Waah, {PLAYER}!\n
+< I have a dilemma, sob…\p
+< I want to begin battling other people,\n
+< but I don't know what to do.\p
+< How should I line up my POKéMON\n
+< so they'll be at their strongest?\p
+< Please tell me, {PLAYER}.\n
+< If you were me, which of these POKéMON\l
+< would you send out first?
+> Buá, {PLAYER}!\n
+> Tenho um dilema, snif…\p
+> Quero começar a batalhar com outras\n
+> pessoas, mas não sei o que fazer.\p
+> Como devo organizar meus POKéMON\n
+> para ficarem mais fortes?\p
+> Me diga, {PLAYER}. Se fosse você,\n
+> qual destes POKéMON mandaria\l
+> primeiro?
+
+@ gText_ApprenticeMonFirstThanks0
+< My {STR_VAR_1} should go first?\n
+< Waaaaah!\p
+< Oh! I'm so sorry!\n
+< You've made me happy by choosing\l
+< my first POKéMON, and it's made me cry…\p
+< Thank you so much!
+> {STR_VAR_1} deve ir primeiro?\n
+> Buááááá!\p
+> Ah! Desculpe mesmo!\n
+> Você me deixou feliz ao escolher\l
+> meu primeiro POKéMON, e eu chorei…\p
+> Muito obrigado!
+
+@ gText_ApprenticeWhichMonFirst1
+< Yay! It's {PLAYER}!\n
+< Great! I wanted to ask you something!\p
+< Um, of my POKéMON, which do you\n
+< think should go out first?
+> Oba! É {PLAYER}!\n
+> Legal! Queria te perguntar uma coisa!\p
+> Hum, entre os meus POKéMON, qual você\n
+> acha que deve entrar primeiro?
+
+@ gText_ApprenticeMonFirstThanks1
+< My {STR_VAR_1}? That's true.\n
+< Okay, I'll do that!\p
+< Thanks for teaching me!
+> {STR_VAR_1}? Faz sentido.\n
+> Beleza, vou fazer isso!\p
+> Valeu por me ensinar!
+
+@ gText_ApprenticeWhichMonFirst2
+< {PLAYER}, hello!\p
+< I think, in a battle, it's very important\n
+< which POKéMON comes out first.\p
+< Out of the POKéMON that I have,\n
+< which would be good to send out first?
+> {PLAYER}, olá!\p
+> Acho que, numa batalha, é muito\n
+> importante qual POKéMON entra primeiro.\p
+> Dos POKéMON que tenho, qual seria\n
+> bom mandar primeiro?
+
+@ gText_ApprenticeMonFirstThanks2
+< My {STR_VAR_1} goes first?\n
+< Okay, I got it!\p
+< See you again!
+> {STR_VAR_1} vai primeiro?\n
+> Certo, entendi!\p
+> Até mais!
+
+@ gText_ApprenticeWhichMonFirst3
+< Hello, {PLAYER}…\n
+< I'm sorry to disturb you again with\l
+< another question.\p
+< I have so little confidence, I don't\n
+< know what I'd do without you, {PLAYER}.\p
+< It may be a waste of time for me to\n
+< even worry about it, but I just can't\l
+< decide something…\p
+< Which of my POKéMON should I send\n
+< out first in a battle?
+> Olá, {PLAYER}…\n
+> Desculpe incomodar de novo com\l
+> mais uma pergunta.\p
+> Tenho tão pouca confiança que não sei\n
+> o que faria sem você, {PLAYER}.\p
+> Talvez seja perda de tempo me\n
+> preocupar, mas não consigo decidir\l
+> uma coisa…\p
+> Qual dos meus POKéMON devo mandar\n
+> primeiro numa batalha?
