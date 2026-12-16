@@ -18,7 +18,7 @@ used by one agent at a time.
 |---|---|
 | **A. Distribution** (critical path) | D0+D1 (binary assets) and D2 (530 songs) were completed on 2026-12-14. D3 (English text and Latin fonts) was completed on 2026-12-15. It removed 1,013,189 ROM-matching bytes, including all 824,417 bytes of text, and the NRO lost 856,064 bytes. D4 (data tables) was completed on 2026-12-15 under the owner's option C, hybrid: the 112,992 bytes the NRO still held equal to the ROM now load from it (4,067 ranges, 171,145 bytes), and the decompiled structs with native pointers stay code. 192 bytes remain, all budgeted GCC literal pools and newlib's month table (`docs/DISTRIBUTION.md`, D4). D5 was completed on 2026-12-15: the history was audited and rewritten (the Gmail address, the Switch user ID, the LAN address and the machine paths are gone; SHAs from before then map through `docs/evidence/d5/commit-map.txt`), the old Actions runs and artifacts were deleted, the repository is public, and `v0.1.0-preview.1` is released: https://github.com/Larbaco/esmeralda-nx/releases/tag/v0.1.0-preview.1 (`docs/DISTRIBUTION.md`, D5). **Next:** releases from `main` as features land (`docs/RELEASES.md`); keep the leak check at 0 unbudgeted bytes at each pret bump. |
 | **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15; double, Safari, Battle Frontier, partner multi battles, contests and every move background tested and fixed on 2026-12-15, "Wide battles 2" below; untested: link battles, which need a link). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (done 2026-12-15, "Music at every speed" below). 5. QoL W2 (done 2026-12-15, below): reusable TMs, trade evolutions without trading, forget HMs. 6. QoL W3 (items 1 to 16 done 2026-12-15, below); INSTANT TEXT no longer waits for fanfares (fixed 2026-12-15, "INSTANT TEXT and the fanfares" below). 7. The map zoom-out. 8. A web companion app on the LAN, in the style of the 3DS's second screen (owner, 2026-12-15): v1 built 2026-12-16 ("The companion app" below); the OLED test is the owner's. |
-| **C. Translation** | Waves 1 to 3 of `docs/TRANSLATION.md` are done (2026-12-14, branch `w11-ptbr-waves`): 43,300 words, 25% of the text, and patches 0111 to 0118 for natural Portuguese behind `PortLanguageIsPtBr()`. Patches 0150–0153 add the runtime LANGUAGE setting and the catalog overlay. Wave 4 started on 2026-12-15 and covers the story from Dewford to the Hall of Fame, plus contests, Secret Bases, the S.S. Tidal and Trainer Hill (67,312 more words, 64.9% total coverage). Native-speaker review and artwork with English words remain open. D3 verified all 5,750 catalog pairs against both host builds. |
+| **C. Translation** | Waves 1 to 3 of `docs/TRANSLATION.md` are done (2026-12-14, branch `w11-ptbr-waves`): 43,300 words, 25% of the text, and patches 0111 to 0118 for natural Portuguese behind `PortLanguageIsPtBr()`. Patches 0150–0153 add the runtime LANGUAGE setting and the catalog overlay. Wave 4 started on 2026-12-15 and was completed on 2026-12-16: the story from Dewford to the Hall of Fame, contests, Secret Bases, the S.S. Tidal, Trainer Hill, Match Call, the Union Room, the TV shows, the apprentices, every Battle Frontier facility, decorations, the credits and the Easy Chat words (170,504 of 170,504 source words, 100% coverage; 14,709 catalog records, 2,362 strings kept on purpose; patches 0164 and 0165; see "PT-BR wave 4 complete" below). Native-speaker review and artwork with English words remain open. D3 verified all 5,750 catalog pairs against both host builds. |
 | **Owner** | Test on the OLED: profiles, the forwarder, and the `boot.log` `profile:` lines read over FTP. D4 decided 2026-12-15 (option C). D5 keeps the box-art icon. Left from D5: turn on "Keep my email address private" and "Block command line pushes that expose my email" (GitHub → Settings → Emails; the `gh` token lacks the `user` scope), and optionally ask GitHub Support to purge the pre-rewrite commits, which GitHub still serves by SHA. |
 
 Why this order:
@@ -1020,6 +1020,44 @@ pret code runs off the game thread.
   `companion:` line in `boot.log`). Then, the owner's call: v1.1 (a QR code of
   the address, front sprites, the foe's type chart), v2 (the Hoenn map, the
   Pokedex, input from the phone, which would need a token).
+
+## PT-BR wave 4 complete (2026-12-16)
+
+The last 45,410 source words (3,681 strings) are translated or kept on
+purpose, so the catalog covers 170,504 of 170,504 words (100%).
+
+| Area | Strings | Words |
+|---|---:|---:|
+| TV shows, interviews, Secret Base Secrets, Gabby and Ty | 382 | 9,064 |
+| Battle Tower apprentices | 288 | 9,371 |
+| Battle Tower lobby, battle rooms, partner candidates | 456 | 5,718 |
+| Battle Pyramid and Battle Pike | 305 | 4,559 |
+| Battle Palace, Arena, Dome, Factory and the Frontier Brains | 483 | 6,640 |
+| Battle Frontier lounges, gates, outside areas, move tutors | 300 | 6,496 |
+| Decorations, Exchange Service Corner, credits | 355 | 2,168 |
+| Easy Chat words | 999 | 1,154 |
+
+Kept in English: 113 credits lines (240 words), the people's and
+organizations' names. The three Union Room dot animations stay as pret wrote
+them. Patches 0164 (decorations and credits) and 0165 (Easy Chat) give those
+headers their overlay tables; everything else is in asm labels.
+The previous agent's note that the extractor "returned zero pending records
+with the apprentice, TV and Frontier selectors" had one cause: the selectors
+are `file=GLOB` on the path under pret (`file=data/text/tv.inc`) or
+`keys=@FILE`, and a `key=` glob does not match a path.
+
+Known limits: the Easy Chat picker still lists words and the by-letter
+groups in the English order its tables compile in; a Portuguese word sits
+under its English initial. Native-speaker review is open.
+
+Gates (branch `ptbr-wave4-int`, NRO 348cef58e69e): `tools/perf-gates.sh`
+passed all thirteen groups on both host builds (compiled in and from the ROM);
+`tests/translation/run.sh` passed on both; `tests/dist/` catalog (14,709
+rows), songs (530), tables (4,067 ranges, from-ROM and NRO builds) and fonts
+(5) passed; `tools/dist/leak-check.py` found 0 bytes with all five
+`--fail-on` flags and `--elf`; `tests/route/run-nx.sh` matched all 390 log
+lines and 12 screenshots in Ryujinx; `tools/check-saves.sh --nro`, 0 failed;
+`tools/evidence/g7.sh` passed every check, its evidence unchanged.
 
 ## Still open
 

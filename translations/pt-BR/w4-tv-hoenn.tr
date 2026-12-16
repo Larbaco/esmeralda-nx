@@ -1,0 +1,758 @@
+@ SmartShopper_Text_Intro
+< Hello!\p
+< It's time for TODAY'S SMART SHOPPER.\p
+< INTERVIEWER: How are you, viewers?\p
+< Today we're visiting a shop\n
+< in {STR_VAR_2}.\p
+< Let's check on what the hot sellers\n
+< have been recently.
+> Olá!\p
+> Começa agora COMPRA ESPERTA!\p
+> REPÓRTER: Tudo bem, pessoal de casa?\p
+> Hoje estamos numa loja em\n
+> {STR_VAR_2}.\p
+> Vamos descobrir quais são os campeões\n
+> de vendas do momento.
+
+@ SmartShopper_Text_ClerkNormal
+< Let's interview the clerk to get the\n
+< lowdown.\p
+< Hi, how's your business?\p
+< CLERK: Oh, we're doing excellent.\p
+< Recently, {STR_VAR_2} has been\n
+< selling especially strongly.\p
+< Why, just the other day a TRAINER\n
+< named {STR_VAR_1} bought {STR_VAR_3}.
+> Vamos perguntar a quem trabalha aqui.\p
+> Oi! Como vão os negócios?\p
+> ATENDENTE: Ah, vão muito bem!\p
+> Um item que anda vendendo bastante é\n
+> {STR_VAR_2}.\p
+> Outro dia mesmo, {STR_VAR_1} levou\n
+> {STR_VAR_3} unidades.
+
+@ SmartShopper_Text_RandomComment1
+< INTERVIEWER: The TRAINER bought\n
+< {STR_VAR_3} {STR_VAR_2}S? That's a haul!\p
+< If I may say so, {STR_VAR_1} must have\n
+< been stocking up for a long journey\l
+< to far-off places.\p
+< For traveling, {STR_VAR_2}S are so\n
+< important!
+> REPÓRTER: {STR_VAR_3} unidades de\n
+> {STR_VAR_2}? Que compra!\p
+> Aposto que {STR_VAR_1} estava\n
+> fazendo estoque pra uma longa viagem a\l
+> terras distantes.\p
+> E tem coisa mais importante numa viagem\n
+> do que ter {STR_VAR_2} à mão?
+
+@ SmartShopper_Text_RandomComment2
+< INTERVIEWER: Speaking of the item\n
+< {STR_VAR_2}, I just bought {STR_VAR_3} of\l
+< them recently.\p
+< After all, {STR_VAR_2}'s a great item!
+> REPÓRTER: Por falar em {STR_VAR_2},\n
+> outro dia comprei {STR_VAR_3}\l
+> unidades.\p
+> Afinal, {STR_VAR_2} é um ótimo item!
+
+@ SmartShopper_Text_RandomComment3
+< INTERVIEWER: {STR_VAR_2}?!\n
+< But {STR_VAR_3} of them?!\p
+< I didn't think there would be anyone\n
+< buying that many.\p
+< My goodness, I can only afford one or\n
+< two at a time…
+> REPÓRTER: {STR_VAR_2}?! Mas logo\n
+> {STR_VAR_3} de uma vez?!\p
+> Nunca pensei que alguém comprasse\n
+> tanto assim.\p
+> Nossa, meu dinheiro só dá pra uma ou\n
+> duas unidades de cada vez…
+
+@ SmartShopper_Text_RandomComment4
+< INTERVIEWER: One time, I bought\n
+< a whole lot of the item {STR_VAR_2}.\p
+< But it turned out to be too many.\n
+< I ended up regretting it…\p
+< Since then, I only buy strictly what\n
+< I absolutely need…\p
+< Oops!\p
+< There's no point talking about me!
+> REPÓRTER: Uma vez eu fiz um estoque de\n
+> um item, {STR_VAR_2}.\p
+> Mas exagerei na dose e acabei me\n
+> arrependendo…\p
+> Desde então, só compro o estritamente\n
+> necessário…\p
+> Opa!\p
+> Mas quem quer saber de mim?
+
+@ SmartShopper_Text_SecondItem
+< CLERK: {STR_VAR_1} also bought the item\n
+< {STR_VAR_2} in bulk, taking {STR_VAR_3}.\p
+< INTERVIEWER: Oh, that's smart.\n
+< {STR_VAR_2}'s a very good item, too.
+> ATENDENTE: {STR_VAR_1} também fez\n
+> estoque de {STR_VAR_2}. Levou\l
+> {STR_VAR_3} unidades.\p
+> REPÓRTER: Ah, que esperteza!\n
+> {STR_VAR_2} também é um ótimo item.
+
+@ SmartShopper_Text_ThirdItem
+< CLERK: And, the TRAINER also bought\n
+< {STR_VAR_3} of the item {STR_VAR_2}.
+> ATENDENTE: Ah, e ainda levou\n
+> {STR_VAR_3} unidades de\l
+> {STR_VAR_2}.
+
+@ SmartShopper_Text_DuringSale
+< CLERK: Plus, it was during a big sale.\n
+< That's smart shopping.
+> ATENDENTE: E tudo isso em plena\n
+> liquidação. Que compra esperta!
+
+@ SmartShopper_Text_OutroNormal
+< INTERVIEWER: Hmm… {STR_VAR_1} sounds like\n
+< quite the shrewd bargain hunter!\p
+< In total, {STR_VAR_1}'s purchases came to…\p
+< ¥{STR_VAR_2}?!\n
+< What an amazing sum!\p
+< Oops! We're out of time!\n
+< See you on our next broadcast!
+> REPÓRTER: Hum… Parece que\n
+> {STR_VAR_1} sabe mesmo aproveitar\l
+> uma pechincha!\p
+> Somando tudo, as compras de\n
+> {STR_VAR_1} saíram por…\p
+> ¥{STR_VAR_2}?! Que fortuna!\p
+> Opa! Acabou nosso tempo! Até o próximo\n
+> programa!
+
+@ SmartShopper_Text_IsVIP
+< CLERK: {STR_VAR_1} is a VIP customer,\n
+< no doubt about it.
+> ATENDENTE: {STR_VAR_1} faz parte\n
+> da nossa clientela VIP, sem dúvida.
+
+@ SmartShopper_Text_ClerkMax
+< Let's interview the clerk to get the\n
+< lowdown.\p
+< Hi, how's your business?\p
+< CLERK: Oh, we're doing unbelievable\n
+< business. It's almost overwhelming.\p
+< Recently, a TRAINER named {STR_VAR_1}\n
+< bought the item {STR_VAR_2} in bulk.\p
+< The TRAINER almost cleared out our\n
+< entire stock of {STR_VAR_2}S.\p
+< I never dreamt that any customer\n
+< would ever need so many {STR_VAR_2}S.\l
+< It's just unheard of!\p
+< INTERVIEWER: So that would be like 100\n
+< or 200 sold?\p
+< CLERK: Oh, no, much more than that!\p
+< INTERVIEWER: Oh, my goodness!\n
+< {STR_VAR_1} must be a special shopper!\p
+< CLERK: {STR_VAR_1} is a VIP customer,\n
+< no doubt about it.
+> Vamos perguntar a quem trabalha aqui.\p
+> Oi! Como vão os negócios?\p
+> ATENDENTE: Ah, as vendas estão\n
+> incríveis! A gente mal dá conta.\p
+> Outro dia, {STR_VAR_1} fez uma\n
+> compra enorme de um item,\l
+> {STR_VAR_2}.\p
+> Quase acabou com todo o nosso estoque\n
+> de {STR_VAR_2}.\p
+> Nunca imaginei que alguém fosse\n
+> precisar de tanta coisa assim! Nunca vi\l
+> vender tanto {STR_VAR_2}!\p
+> REPÓRTER: Então foram umas 100 ou 200\n
+> unidades?\p
+> ATENDENTE: Que nada! Muito mais!\p
+> REPÓRTER: Minha nossa! {STR_VAR_1}\n
+> deve ter um lugar especial na loja!\p
+> ATENDENTE: {STR_VAR_1} faz parte\n
+> da nossa clientela VIP, sem dúvida.
+
+@ SmartShopper_Text_OutroMax
+< INTERVIEWER: Hmm…\n
+< That is amazing.\p
+< But why would the TRAINER need to buy\n
+< so many?\p
+< … …\p
+< The mystery deepens, but this is all\n
+< the time we have today.\l
+< See you on our next broadcast!\p
+< Still, {STR_VAR_1} is certainly an enigma…
+> REPÓRTER: Hum… Impressionante.\p
+> Mas pra que esse TREINADOR precisaria\n
+> comprar tanto?\p
+> … …\p
+> O mistério só aumenta, mas nosso tempo\n
+> acabou. Até o próximo programa!\p
+> Ah, {STR_VAR_1} é mesmo um enigma…
+
+@ gTVWorldOfMastersText00
+< THE WORLD OF MASTERS\p
+< Hello, viewers.\p
+< Perhaps you are aware of a TRAINER\n
+< named {STR_VAR_1}.\p
+< {STR_VAR_1} is famous as a master at\n
+< catching POKéMON.\p
+< {STR_VAR_1}'s quest for POKéMON depends\n
+< entirely on a careful search on foot.\p
+< On one memorable day, the TRAINER\n
+< walked some {STR_VAR_2} steps.\p
+< The total number of POKéMON caught\n
+< that day reached an impressive {STR_VAR_3}!
+> O MUNDO DOS MESTRES\p
+> Olá a todos.\p
+> Talvez vocês já tenham ouvido falar de\n
+> um TREINADOR chamado {STR_VAR_1}.\p
+> A fama de {STR_VAR_1} vem da\n
+> maestria em capturar POKéMON.\p
+> A técnica de {STR_VAR_1} consiste\n
+> em procurar POKéMON a pé, sem deixar um\l
+> canto de fora.\p
+> Num dia memorável, esse TREINADOR deu\n
+> cerca de {STR_VAR_2} passos.\p
+> E o total de POKéMON capturados\n
+> naquele dia chegou à incrível marca de\l
+> {STR_VAR_3}!
+
+@ gTVWorldOfMastersText01
+< That remarkable feat must have been\n
+< possible because of the trust between\l
+< the TRAINER and {STR_VAR_1}.
+> Essa façanha só deve ter sido possível\n
+> graças à confiança entre o TREINADOR e\l
+> {STR_VAR_1}.
+
+@ gTVWorldOfMastersText02
+< The master caught the day's last\n
+< {STR_VAR_3} near {STR_VAR_2}.\p
+< That POKéMON apparently enjoys\n
+< a special status as a record holder.\p
+< Skilled TRAINERS should be encouraged\n
+< to challenge this fine record.\p
+< That's all for today.\n
+< Please tune in next time.
+> A última captura do dia foi um\n
+> {STR_VAR_3} perto de\l
+> {STR_VAR_2}.\p
+> Parece que esse POKéMON ocupa um lugar\n
+> especial por ter marcado o recorde.\p
+> Fica o desafio para os TREINADORES\n
+> mais habilidosos: quem vai bater essa\l
+> marca?\p
+> Por hoje é só. Até a próxima!
+
+@ gTVTodaysRivalTrainerText00
+< TODAY'S RIVAL TRAINER!\p
+< Hello, fellow POKéMON TRAINERS!\n
+< How are we all doing today?\p
+< Today, like every other day,\n
+< we'll examine one of our rivals!
+> O RIVAL DO DIA!\p
+> Olá, colegas TREINADORES de POKéMON!\n
+> Tudo bem por aí?\p
+> Hoje, como sempre, vamos ficar de olho\n
+> em um de nossos rivais!
+
+@ gTVTodaysRivalTrainerText07
+< Today's rival TRAINER is {STR_VAR_1},\n
+< who's around {STR_VAR_3} now.\p
+< {STR_VAR_1} has so far registered\n
+< {STR_VAR_2} POKéMON in the POKéDEX.
+> O rival de hoje é {STR_VAR_1}, que\n
+> agora está nas imediações de\l
+> {STR_VAR_3}.\p
+> Até agora, {STR_VAR_1} já registrou\n
+> {STR_VAR_2} POKéMON na POKéDEX.
+
+@ gTVTodaysRivalTrainerText08
+< Today's rival TRAINER is {STR_VAR_1},\n
+< who's in a SECRET BASE now.\p
+< {STR_VAR_1} has so far registered\n
+< {STR_VAR_2} POKéMON in the POKéDEX.
+> O rival de hoje é {STR_VAR_1}, que\n
+> agora está numa BASE SECRETA.\p
+> Até agora, {STR_VAR_1} já registrou\n
+> {STR_VAR_2} POKéMON na POKéDEX.
+
+@ gTVTodaysRivalTrainerText09
+< Today's rival TRAINER is {STR_VAR_1}.\p
+< So far, {STR_VAR_1} has registered\n
+< {STR_VAR_2} POKéMON in the POKéDEX.
+> O rival de hoje é {STR_VAR_1}.\p
+> Até agora, {STR_VAR_1} já registrou\n
+> {STR_VAR_2} POKéMON na POKéDEX.
+
+@ gTVTodaysRivalTrainerText10
+< Today's rival TRAINER is {STR_VAR_1},\n
+< who's on a ferry now.\p
+< {STR_VAR_1} has so far registered\n
+< {STR_VAR_2} POKéMON in the POKéDEX.
+> O rival de hoje é {STR_VAR_1}, que\n
+> agora está numa balsa.\p
+> Até agora, {STR_VAR_1} já registrou\n
+> {STR_VAR_2} POKéMON na POKéDEX.
+
+@ gTVTodaysRivalTrainerText01
+< And how many BADGES does our rival\n
+< have? The number is {STR_VAR_1}!
+> E quantas INSÍGNIAS nosso rival tem? A\n
+> resposta é {STR_VAR_1}!
+
+@ gTVTodaysRivalTrainerText02
+< But our rival hasn't obtained\n
+< a single BADGE yet!
+> Mas nosso rival ainda não conseguiu\n
+> nenhuma INSÍGNIA!
+
+@ gTVTodaysRivalTrainerText03
+< Our rival hasn't obtained a single\n
+< BATTLE FRONTIER Symbol yet.
+> Nosso rival ainda não ganhou nenhum\n
+> Símbolo da FRONTEIRA DE BATALHA.
+
+@ gTVTodaysRivalTrainerText04
+< Let's see how many BATTLE FRONTIER\n
+< Symbols our rival has.\p
+< Gold Symbols: {STR_VAR_1}!\n
+< Silver Symbols: {STR_VAR_2}!
+> Vamos ver quantos Símbolos da\n
+> FRONTEIRA DE BATALHA nosso rival tem.\p
+> Símbolos de Ouro: {STR_VAR_1}!\n
+> Símbolos de Prata: {STR_VAR_2}!
+
+@ gTVTodaysRivalTrainerText05
+< Our rival has collected {STR_VAR_1} Battle\n
+< Point(s) at the BATTLE FRONTIER.
+> Nosso rival já acumulou {STR_VAR_1}\n
+> PB na FRONTEIRA DE BATALHA.
+
+@ gTVTodaysRivalTrainerText06
+< So, how did you measure up in\n
+< comparison to {STR_VAR_1}?\p
+< The adventure rolls on!\p
+< Fellow TRAINERS!\p
+< Let's all keep moving forward\n
+< and ahead of our rivals!
+> E aí, como você se saiu em comparação\n
+> com {STR_VAR_1}?\p
+> A aventura continua!\p
+> Colegas TREINADORES!\p
+> Vamos seguir em frente, sempre um passo\n
+> à frente dos nossos rivais!
+
+@ TrendWatcher_Text_Intro
+< DEWFORD TREND-WATCHER NETWORK!\p
+< MC: Wassup?\n
+< We'll keep it real with the latest on\l
+< what's hip and happening in DEWFORD.\p
+< Our guest today is this old cat whose\n
+< claim to fame is being the authority\l
+< on all things in DEWFORD.\p
+< Old man: Glad to be here.\p
+< MC: Let's cut to the chase, right on.\p
+< What's your word on what's groovin'\n
+< the good folks of DEWFORD?\p
+< Old man: {STR_VAR_1} {STR_VAR_2}.\p
+< MC: {STR_VAR_1} {STR_VAR_2},\n
+< you say?\p
+< Old man: No.\p
+< {STR_VAR_1} {STR_VAR_2} never\n
+< did get popular at all.\p
+< Would you like to hear about it?\p
+< MC: Uh, no. What we want to know is\n
+< what's the in thing of the moment…
+> DE OLHO NA MODA DE DEWFORD!\p
+> APRESENTADOR: E aí, beleza? Vamos\n
+> mandar a real sobre o que tá bombando\l
+> em DEWFORD.\p
+> O convidado de hoje é este senhor que\n
+> tem fama de saber de tudo em DEWFORD.\p
+> Velhinho: É um prazer estar aqui.\p
+> APRESENTADOR: Então vamos direto ao\n
+> assunto.\p
+> O que anda fazendo a cabeça da galera\n
+> de DEWFORD?\p
+> Velhinho: {STR_VAR_1}\n
+> {STR_VAR_2}.\p
+> APRESENTADOR: {STR_VAR_1}\n
+> {STR_VAR_2}, é isso?\p
+> Velhinho: Não.\p
+> {STR_VAR_1} {STR_VAR_2} nunca\n
+> fez sucesso por aqui.\p
+> Quer saber como foi?\p
+> APRESENTADOR: É… Não. A gente quer\n
+> saber o que tá na moda agora…
+
+@ TrendWatcher_Text_MaleTaughtMePhrase
+< Old man: {STR_VAR_1} {STR_VAR_2}\n
+< was what {STR_VAR_3} from LITTLEROOT\l
+< taught me as being trendy…
+> Velhinho: Foi {STR_VAR_3}, da VILA\n
+> DE LITTLEROOT, que me disse que\l
+> {STR_VAR_1} {STR_VAR_2}\l
+> estava na moda…
+
+@ TrendWatcher_Text_FemaleTaughtMePhrase
+< Old man: {STR_VAR_1} {STR_VAR_2}\n
+< was what {STR_VAR_3} from LITTLEROOT\l
+< taught me as being trendy…
+> Velhinho: Foi {STR_VAR_3}, da VILA\n
+> DE LITTLEROOT, que me disse que\l
+> {STR_VAR_1} {STR_VAR_2}\l
+> estava na moda…
+
+@ TrendWatcher_Text_PhraseWasHopeless
+< But it was utterly hopeless.\p
+< {STR_VAR_1} {STR_VAR_2} festival!\p
+< {STR_VAR_1} {STR_VAR_2} contest!\p
+< I tried teaching everyone the best\n
+< I could, but…\p
+< Perhaps the {STR_VAR_1} part just\n
+< wasn't right…\p
+< MC: Uh, excuse me, compadre, I need\n
+< to hear about what's in now…
+> Mas não teve jeito.\p
+> Festival de {STR_VAR_1}\n
+> {STR_VAR_2}!\p
+> Concurso de {STR_VAR_1}\n
+> {STR_VAR_2}!\p
+> Fiz de tudo pra ensinar o pessoal, mas…\p
+> Quem sabe o problema era a parte do\n
+> “{STR_VAR_1}”…\p
+> APRESENTADOR: Ô, meu chapa, desculpe\n
+> interromper, mas e a moda de agora?
+
+@ TrendWatcher_Text_MaleTellMeBigger
+< Old man: {STR_VAR_3}!\n
+< Please, tell me something bigger than\l
+< that {STR_VAR_1} {STR_VAR_2}!
+> Velhinho: {STR_VAR_3}! Por favor, me\n
+> ensine algo que faça mais sucesso que\l
+> {STR_VAR_1} {STR_VAR_2}!
+
+@ TrendWatcher_Text_FemaleTellMeBigger
+< Old man: {STR_VAR_3}!\n
+< Please, tell me something bigger than\l
+< that {STR_VAR_1} {STR_VAR_2}!
+> Velhinho: {STR_VAR_3}! Por favor, me\n
+> ensine algo que faça mais sucesso que\l
+> {STR_VAR_1} {STR_VAR_2}!
+
+@ TrendWatcher_Text_Outro
+< MC: …Uh… So, there you have it,\n
+< all you trendy, hep cats out there!\p
+< {STR_VAR_1} {STR_VAR_2}…uh…\n
+< Didn't get hip or happening in DEWFORD!\p
+< My time is up. Catch you on the fly!\p
+< Old man: {STR_VAR_1} {STR_VAR_2}!
+> APRESENTADOR: …Bom… É isso aí, galera\n
+> antenada de casa!\p
+> {STR_VAR_1} {STR_VAR_2}… É…\n
+> Não pegou em DEWFORD!\p
+> Meu tempo acabou. Falou, fui!\p
+> Velhinho: {STR_VAR_1}\n
+> {STR_VAR_2}!
+
+@ gTVHoennTreasureInvestigatorsText00
+< HOENN TREASURE INVESTIGATORS!\p
+< Hi, gang!\n
+< Score any secret items lately?\p
+< As always, we'll examine eyewitness\n
+< reports of secrets from all over!\p
+< Let's start with a letter.\n
+< It says, “{STR_VAR_1} discovered!”
+> CAÇADORES DE TESOUROS DE HOENN!\p
+> Oi, turma! Acharam algum item escondido\n
+> por aí?\p
+> Como sempre, vamos investigar relatos\n
+> de quem viu segredos por toda parte!\p
+> Vamos começar com uma carta. O título é\n
+> “Descoberta: {STR_VAR_1}!”
+
+@ gTVHoennTreasureInvestigatorsText01
+< Wow, we'd better check this letter\n
+< out! Let me read it to you.\p
+< …Dear INVESTIGATORS,\n
+< I hope you are well.\p
+< I recently saw {STR_VAR_2} somewhere\n
+< around {STR_VAR_3}.\p
+< The TRAINER found the item\n
+< {STR_VAR_1}. It made me envious.\p
+< …Well, good going, {STR_VAR_2}!\p
+< Viewers, let that motivate you to\n
+< fire up your ITEMFINDERS and search!\p
+< I'll be waiting for exciting news\n
+< from all of you!
+> Opa, essa carta promete! Vou ler pra\n
+> vocês.\p
+> …Caros CAÇADORES, espero que estejam\n
+> bem.\p
+> Outro dia vi {STR_VAR_2} nos\n
+> arredores de {STR_VAR_3}.\p
+> Esse TREINADOR achou o item\n
+> {STR_VAR_1}. Fiquei com inveja.\p
+> …Mandou bem, {STR_VAR_2}!\p
+> E você aí de casa, aproveite o embalo,\n
+> ligue seu DETECTOR e vá procurar\l
+> também!\p
+> Fico à espera das suas grandes\n
+> descobertas!
+
+@ gTVHoennTreasureInvestigatorsText02
+< Wow, we'd better check this letter\n
+< out! Let me read it to you.\p
+< …Dear INVESTIGATORS,\n
+< I hope you are well.\p
+< I recently saw {STR_VAR_2} on a ferry.\p
+< The TRAINER found the item\n
+< {STR_VAR_1}. It made me envious.\p
+< …Well, good going, {STR_VAR_2}!\p
+< Viewers, let that motivate you to\n
+< fire up your ITEMFINDERS and search!\p
+< I'll be waiting for exciting news\n
+< from all of you!
+> Opa, essa carta promete! Vou ler pra\n
+> vocês.\p
+> …Caros CAÇADORES, espero que estejam\n
+> bem.\p
+> Outro dia vi {STR_VAR_2} numa\n
+> balsa.\p
+> Esse TREINADOR achou o item\n
+> {STR_VAR_1}. Fiquei com inveja.\p
+> …Mandou bem, {STR_VAR_2}!\p
+> E você aí de casa, aproveite o embalo,\n
+> ligue seu DETECTOR e vá procurar\l
+> também!\p
+> Fico à espera das suas grandes\n
+> descobertas!
+
+@ gTVFindThatGamerText00
+< FIND THAT GAMER!\p
+< Hey, all you gamers!\n
+< How's your {STR_VAR_2} spinning?\p
+< Like always, we'll cast our spotlight\n
+< on a rare TRAINER who's visited the\l
+< GAME CORNER!\p
+< Today, our no. 1 gamer is…\n
+< {STR_VAR_1}!
+> DE OLHO NA JOGADA!\p
+> Alô, turma do jogo! Como anda a sorte no\n
+> jogo de {STR_VAR_2}?\p
+> Como sempre, o destaque é um TREINADOR\n
+> fora de série que passou pelo SALÃO DE\l
+> JOGOS!\p
+> E o grande nome de hoje é…\n
+> {STR_VAR_1}!
+
+@ gTVFindThatGamerText01
+< {STR_VAR_1} played the {STR_VAR_2} game\n
+< and won a rare {STR_VAR_3} COINS.\p
+< “When {STR_VAR_1} comes, we need to\n
+< make sure we have enough COINS.”\p
+< That's what the GAME CORNER clerks\n
+< mutter when our gamer is in play!\p
+< Viewers, it's best to watch your COINS\n
+< like {STR_VAR_1} if you visit the GAME\l
+< CORNER and play the {STR_VAR_2} game.\p
+< This is live from the GAME CORNER--\n
+< where you can feel the excitement!\p
+< That's all for today!
+> {STR_VAR_1} jogou {STR_VAR_2}\n
+> e ganhou a incrível quantia de\l
+> {STR_VAR_3} MOEDAS.\p
+> “Quando {STR_VAR_1} vem aqui, é bom\n
+> conferir se temos MOEDAS suficientes.”\p
+> É o que os atendentes do SALÃO DE\n
+> JOGOS cochicham quando a partida\l
+> começa!\p
+> Se for ao SALÃO DE JOGOS jogar\n
+> {STR_VAR_2}, fique de olho nas suas\l
+> MOEDAS, como faz {STR_VAR_1}.\p
+> Falamos ao vivo do SALÃO DE JOGOS, onde\n
+> a emoção está no ar!\p
+> Por hoje é só!
+
+@ gTVFindThatGamerText02
+< {STR_VAR_1} played the {STR_VAR_2} game\n
+< and lost {STR_VAR_3} COINS.\p
+< “When {STR_VAR_1} comes, our COIN\n
+< sales seem to increase.”\p
+< That's what the GAME CORNER clerks\n
+< say when our gamer is in play!
+> {STR_VAR_1} jogou {STR_VAR_2}\n
+> e perdeu {STR_VAR_3} MOEDAS.\p
+> “Quando {STR_VAR_1} vem aqui,\n
+> parece que a venda de MOEDAS aumenta.”\p
+> É o que os atendentes do SALÃO DE\n
+> JOGOS dizem quando a partida começa!
+
+@ gTVFindThatGamerText03
+< Viewers, it's best to watch your COINS\n
+< like {STR_VAR_1} if you visit the GAME\l
+< CORNER and play the {STR_VAR_2} game.\p
+< This is live from the GAME CORNER--\n
+< where you can feel the excitement!\p
+< That's all for today!
+> Se for ao SALÃO DE JOGOS jogar\n
+> {STR_VAR_2}, fique de olho nas suas\l
+> MOEDAS, como faz {STR_VAR_1}.\p
+> Falamos ao vivo do SALÃO DE JOGOS, onde\n
+> a emoção está no ar!\p
+> Por hoje é só!
+
+@ gTVBreakingNewsText00
+< BREAKING NEWS TV!
+> PLANTÃO DA TV!
+
+@ gTVBreakingNewsText01
+< Rare {STR_VAR_2} caught by\n
+< {STR_VAR_1}!\p
+< We're live from the vicinity of\n
+< {STR_VAR_3}!\p
+< {STR_VAR_1} successfully captured\n
+< a rare {STR_VAR_2} earlier here!
+> {STR_VAR_1} captura um raro\n
+> {STR_VAR_2}!\p
+> Estamos ao vivo nos arredores de\n
+> {STR_VAR_3}!\p
+> Foi aqui que {STR_VAR_1} capturou\n
+> um raro {STR_VAR_2} há pouco!
+
+@ gTVBreakingNewsText02
+< When {STR_VAR_1} encountered the rare\n
+< {STR_VAR_2}, the TRAINER sent out\l
+< the POKéMON {STR_VAR_3}.
+> Ao encontrar o raro {STR_VAR_2},\n
+> {STR_VAR_1} mandou\l
+> {STR_VAR_3} para a batalha.
+
+@ gTVBreakingNewsText03
+< In the battle, the number of POKé\n
+< BALLS thrown by the TRAINER was {STR_VAR_1}.\p
+< Ultimately, the rare POKéMON was\n
+< caught by the {STR_VAR_2} used last.
+> Total de POKé BOLAS lançadas na\n
+> batalha: {STR_VAR_1}.\p
+> No fim, o raro POKéMON foi pego com a\n
+> última bola, uma {STR_VAR_2}.
+
+@ gTVBreakingNewsText04
+< In that instant, {STR_VAR_2}\n
+< echoed with {STR_VAR_1}'s roars of\l
+< triumphant joy.\p
+< I must say I'm a little envious of\n
+< {STR_VAR_1}. I'd love to roar, too.\p
+< …That ends the live feed from\n
+< the happy scene!
+> Naquele instante, os gritos de alegria\n
+> de {STR_VAR_1} ecoaram por toda a\l
+> região de {STR_VAR_2}.\p
+> Confesso que sinto um pouco de inveja\n
+> de {STR_VAR_1}. Também queria\l
+> gritar assim.\p
+> …Encerramos aqui a transmissão ao vivo\n
+> do local de tanta alegria!
+
+@ gTVBreakingNewsText05
+< {STR_VAR_1} fails to capture a rare\n
+< {STR_VAR_2}!\p
+< We're live from the vicinity of\n
+< {STR_VAR_3}!\p
+< It was here that {STR_VAR_1} failed\n
+< to capture a rare {STR_VAR_2}!
+> {STR_VAR_1} deixa escapar um raro\n
+> {STR_VAR_2}!\p
+> Estamos ao vivo nos arredores de\n
+> {STR_VAR_3}!\p
+> Foi aqui que {STR_VAR_1} perdeu a\n
+> chance de capturar um raro\l
+> {STR_VAR_2}!
+
+@ gTVBreakingNewsText06
+< When {STR_VAR_1} encountered the rare\n
+< {STR_VAR_2}, the TRAINER sent out\l
+< the POKéMON {STR_VAR_3}.
+> Ao encontrar o raro {STR_VAR_2},\n
+> {STR_VAR_1} mandou\l
+> {STR_VAR_3} para a batalha.
+
+@ gTVBreakingNewsText07
+< The TRAINER made the {STR_VAR_2}\n
+< use the move {STR_VAR_1}.\p
+< Without meaning to, the TRAINER\n
+< made the rare POKéMON faint…
+> O TREINADOR mandou {STR_VAR_2}\n
+> usar o golpe {STR_VAR_1}.\p
+> Sem querer, acabou fazendo o raro\n
+> POKéMON desmaiar…
+
+@ gTVBreakingNewsText12
+< However, {STR_VAR_1} panicked at\n
+< the sight of the rare {STR_VAR_2}.\p
+< In confusion, the TRAINER ordered\n
+< {STR_VAR_3} to attack.\p
+< Without meaning to, the TRAINER\n
+< made the rare POKéMON faint.
+> Mas {STR_VAR_1} entrou em pânico\n
+> ao ver o raro {STR_VAR_2}.\p
+> Na confusão, o TREINADOR mandou\n
+> {STR_VAR_3} atacar.\p
+> Sem querer, acabou fazendo o raro\n
+> POKéMON desmaiar.
+
+@ gTVBreakingNewsText08
+< In that instant, {STR_VAR_2}\n
+< echoed with {STR_VAR_1}'s shrieks of\l
+< frustration…
+> Naquele instante, os gritos de\n
+> frustração de {STR_VAR_1} ecoaram\l
+> por toda a região de\l
+> {STR_VAR_2}…
+
+@ gTVBreakingNewsText09
+< However, {STR_VAR_1} seemed to run\n
+< out of POKé BALLS.\p
+< The TRAINER had to break off\n
+< the battle with the rare {STR_VAR_2}.\p
+< In that instant, {STR_VAR_3}\n
+< echoed with {STR_VAR_1}'s shrieks of\l
+< frustration…
+> Mas parece que as POKé BOLAS de\n
+> {STR_VAR_1} acabaram.\p
+> O TREINADOR teve que abandonar a\n
+> batalha contra o raro {STR_VAR_2}.\p
+> Naquele instante, os gritos de\n
+> frustração de {STR_VAR_1} ecoaram\l
+> por toda a região de\l
+> {STR_VAR_3}…
+
+@ gTVBreakingNewsText10
+< However, the {STR_VAR_2} fled without\n
+< warning.\p
+< In that instant, {STR_VAR_3}\n
+< echoed with {STR_VAR_1}'s shrieks of\l
+< frustration…
+> Mas o {STR_VAR_2} fugiu sem aviso.\p
+> Naquele instante, os gritos de\n
+> frustração de {STR_VAR_1} ecoaram\l
+> por toda a região de\l
+> {STR_VAR_3}…
+
+@ gTVBreakingNewsText11
+< I must say I feel for {STR_VAR_1}.\n
+< Why, it makes me want to shriek, too.\p
+< …That ends the live feed from\n
+< the melancholy scene!
+> Confesso que sinto muito por\n
+> {STR_VAR_1}. Dá até vontade de\l
+> gritar também.\p
+> …Encerramos aqui a transmissão ao vivo\n
+> dessa cena tão triste!

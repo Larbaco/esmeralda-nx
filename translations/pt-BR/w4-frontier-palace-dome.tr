@@ -1,0 +1,3691 @@
+@ BattleFrontier_BattleArenaBattleRoom_Text_PlayerStepForward
+< REFEREE: TRAINER {PLAYER}!\n
+< Step forward, please!
+> JUIZ: {PLAYER}!\n
+> Avance, por favor!
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_OpponentStepForward
+< REFEREE: TRAINER {STR_VAR_1}!\n
+< Step forward, please!
+> JUIZ: {STR_VAR_1}!\n
+> Avance, por favor!
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_SetKOTourneyBegin
+< REFEREE: Set KO Tourney!\n
+< Begin!
+> JUIZ: Torneio de Nocaute em\n
+> Ordem Fixa! Comecem!
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_WinnerIsPlayer
+< REFEREE: The winner is {PLAYER}!
+> JUIZ: {PLAYER} venceu!
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_WinnerIsOpponent
+< REFEREE: The winner is {STR_VAR_1}!
+> JUIZ: {STR_VAR_1} venceu!
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_MonsWillBeRestored
+< Your POKéMON will be restored to\n
+< full health.
+> Seus POKéMON terão a saúde\n
+> totalmente restaurada.
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor2ndOpponent
+< Next up, your second opponent!\n
+< Are you ready to move on?
+> Agora, o segundo adversário!\n
+> Podemos seguir em frente?
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor3rdOpponent
+< Next up, your third opponent!\n
+< Are you ready to move on?
+> Agora, o terceiro adversário!\n
+> Podemos seguir em frente?
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor4thOpponent
+< Next up, your fourth opponent!\n
+< Are you ready to move on?
+> Agora, o quarto adversário!\n
+> Podemos seguir em frente?
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor5thOpponent
+< Next up, your fifth opponent!\n
+< Are you ready to move on?
+> Agora, o quinto adversário!\n
+> Podemos seguir em frente?
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor6thOpponent
+< Next up, your sixth opponent!\n
+< Are you ready to move on?
+> Agora, o sexto adversário!\n
+> Podemos seguir em frente?
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_ReadyFor7thOpponent
+< Next up, your seventh opponent!\n
+< Are you ready to move on?
+> Agora, o sétimo adversário!\n
+> Podemos seguir em frente?
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_SaveAndShutDown
+< Would you like to save the game and\n
+< shut down now?
+> Quer salvar o jogo e encerrar\n
+> por agora?
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_RetireFromChallenge
+< Would you like to retire from your\n
+< Set KO Tourney challenge?
+> Quer desistir do desafio do Torneio\n
+> de Nocaute em Ordem Fixa?
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_SavingPleaseWait
+< I am saving your game data.\n
+< Please wait.
+> Estou salvando seus dados.\n
+> Aguarde.
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_RecordLastBattle
+< Would you like to record your last\n
+< battle on your FRONTIER PASS?
+> Quer registrar sua última batalha\n
+> no seu PASSE DA FRONTEIRA?
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_NowFaceTycoon
+< My dear challenger!\p
+< Your skill level is truly astounding!\p
+< We now would like you to face our\n
+< leader, the ARENA TYCOON!
+> Ilustre desafiante!\p
+> Seu nível de habilidade é\n
+> simplesmente espantoso!\p
+> Agora queremos que enfrente a nossa\n
+> líder, a MAGNATA DA ARENA!
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_PreparedForTycoon
+< A battle with the ARENA TYCOON!\n
+< Are you prepared?
+> Uma batalha contra a MAGNATA DA\n
+> ARENA! Podemos começar?
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_MakeWayForGreta
+< REFEREE: The ARENA TYCOON!\n
+< Make way for GRETA!
+> JUIZ: A MAGNATA DA ARENA!\n
+> Abram caminho para GRETA!
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_GretaYoureChallenger
+< GRETA: Hey!\n
+< Howdy!\p
+< …Wait, are you the challenger?
+> GRETA: Ei!\n
+> E aí!\p
+> …Peraí, foi você que veio me\n
+> desafiar?
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_IsThatRight
+< Is that right? Hmm…\n
+< Hmhm…
+> É isso mesmo? Hmm…\n
+> Hmhm…
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_YouLookWeakTakeThingsEasy
+< I don't know how to say it, but…\n
+< To put it bluntly, you look pretty weak.\l
+< Are you sure you're up for me?\p
+< Hmm…\p
+< Well, all right!\n
+< We'll take things easy to start with!
+> Não sei bem como dizer, mas…\n
+> Pra falar sem rodeios, você não\l
+> parece lá muito forte. Tem certeza de\l
+> que topa me enfrentar?\p
+> Hmm…\p
+> Bem, tudo bem!\n
+> Vamos começar com calma!
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_IgniteMyPassionForBattle
+< Okay! Let's see you ignite my passion\n
+< for battle!
+> Certo! Mostre que consegue acender\n
+> minha paixão pela batalha!
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_GretaYoureToughAfterAll
+< GRETA: Ow, wait a second!\n
+< You are tough after all!\p
+< I like you!\n
+< Let's see your FRONTIER PASS.
+> GRETA: Ai, peraí!\n
+> Você é forte mesmo!\p
+> Gostei de você!\n
+> Vamos ver seu PASSE DA FRONTEIRA.
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_ReceivedGutsSymbol
+< The Guts Symbol was embossed on\n
+< the FRONTIER PASS!
+> O Símbolo de Garra foi gravado no\n
+> PASSE DA FRONTEIRA!
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_GoingToBeFunNextTime
+< Hmm…\p
+< It's going to be fun the next time!\n
+< I'm looking forward to it!
+> Hmm…\p
+> Da próxima vez vai ser divertido!\n
+> Já estou ansiosa!
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_GretaLookingForwardToSeeingAgain
+< GRETA: Hey! Howdy!\n
+< You finally won your way up to me!\p
+< I was getting worried waiting for you!\n
+< I was really looking forward to seeing\l
+< you again!
+> GRETA: Ei! E aí!\n
+> Você finalmente chegou até mim!\p
+> Eu já estava ficando preocupada!\n
+> Queria muito ver você de novo!
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_SoAreYouReady
+< … … …\n
+< So, are you ready?
+> … … …\n
+> Então, vamos começar?
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_WontAllowHalfheartedEffort
+< I won't allow a halfhearted effort!\n
+< Be ready for a thrashing!
+> Não vou aceitar moleza!\n
+> Prepare-se para apanhar!
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_LetsGetThisStarted
+< Come on, REFEREE!\n
+< Let's get this started!
+> Vamos, JUIZ!\n
+> Vamos começar logo isso!
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_GretaBlownAway
+< GRETA: Gaaah! Blown away!\n
+< Let's see your FRONTIER PASS!
+> GRETA: Aaah! Fui varrida!\n
+> Mostre seu PASSE DA FRONTEIRA!
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_GutsSymbolTookGoldenShine
+< The Guts Symbol took on\n
+< a golden shine!
+> O Símbolo de Garra ganhou\n
+> um brilho dourado!
+
+@ BattleFrontier_BattleArenaBattleRoom_Text_IfWeBattleAgainWontLose
+< Arrrgh!\n
+< This is so infuriating!\p
+< If we ever battle again, I won't lose!\n
+< Don't you forget it! Bye-bye!
+> Arrrgh!\n
+> Que raiva!\p
+> Se a gente batalhar de novo, eu não\n
+> perco! Não esqueça! Tchau, tchau!
+
+@ BattleFrontier_BattleArenaCorridor_Text_PleaseStepIn
+< Your battles shall be waged in\n
+< the next room. Please step in!
+> Suas batalhas serão travadas na\n
+> próxima sala. Pode entrar!
+
+@ BattleFrontier_BattleArenaLobby_Text_WelcomeToBattleArena
+< Where the battling spirit of TRAINERS\n
+< is put to the test!\p
+< I welcome you to the BATTLE ARENA!\p
+< I am your guide to the Set KO Tourney!
+> Onde o espírito de luta dos\n
+> TREINADORES é posto à prova!\p
+> Boas-vindas à ARENA DE BATALHA!\p
+> Sou seu guia no Torneio de Nocaute\n
+> em Ordem Fixa!
+
+@ BattleFrontier_BattleArenaLobby_Text_WishToTakeChallenge
+< Now, do you wish to take\n
+< the BATTLE ARENA challenge?
+> Deseja encarar o desafio da\n
+> ARENA DE BATALHA?
+
+@ BattleFrontier_BattleArenaLobby_Text_AwaitAnotherChallenge
+< We await your challenge on\n
+< another occasion!
+> Esperamos seu desafio em outra\n
+> ocasião!
+
+@ BattleFrontier_BattleArenaLobby_Text_ExplainChallenge
+< In the BATTLE ARENA, we undertake\n
+< the Set KO Tourney.\p
+< All participants enter with a team of\n
+< three POKéMON.\p
+< The three POKéMON must be lined up in\n
+< the order in which they are to appear.\p
+< During battle, the POKéMON will appear\n
+< one at a time in the preset order.\p
+< Once a POKéMON enters battle, it must\n
+< remain out until the match is decided.\p
+< If a match remains undecided in\n
+< three turns, it goes to judging.\p
+< If you wish to interrupt your challenge,\n
+< please save the game.\p
+< If you don't save, you will not be able\n
+< to continue with your challenge.\p
+< If you pull off the feat of beating\n
+< seven TRAINERS in succession,\l
+< we will present you with Battle Points.
+> Na ARENA DE BATALHA, realizamos o\n
+> Torneio de Nocaute em Ordem Fixa.\p
+> Cada participante entra com uma equipe\n
+> de três POKéMON.\p
+> Organize os três POKéMON na ordem em\n
+> que devem entrar em campo.\p
+> Durante a batalha, os POKéMON entram\n
+> um de cada vez, na ordem definida.\p
+> Quando um POKéMON entra em campo, fica\n
+> até o fim do confronto.\p
+> Se não houver vencedor após três\n
+> turnos, os juízes decidem.\p
+> Se precisar interromper o desafio,\n
+> salve o jogo.\p
+> Se sair sem salvar, você perde o direito\n
+> de continuar o desafio.\p
+> Se vencer sete TREINADORES seguidos,\n
+> receberá Pontos de Batalha.
+
+@ BattleFrontier_BattleArenaLobby_Text_OkayToSave
+< Before showing you to the BATTLE\n
+< ARENA, you must save. Is that okay?
+> Antes de levar você à ARENA DE\n
+> BATALHA, preciso salvar. Tudo bem?
+
+@ BattleFrontier_BattleArenaLobby_Text_WhichLevelMode
+< The BATTLE ARENA offers two levels\n
+< of challenge, Level 50 and Open Level.\l
+< Which is your choice?
+> A ARENA DE BATALHA oferece dois\n
+> níveis de desafio: Nível 50 e Nível\l
+> Livre. Qual prefere?
+
+@ BattleFrontier_BattleArenaLobby_Text_SelectThreeMons
+< Very well, now select your\n
+< three POKéMON, please.
+> Muito bem. Agora escolha seus três\n
+> POKéMON, por favor.
+
+@ BattleFrontier_BattleArenaLobby_Text_NotEnoughValidMonsLvOpen
+< My dear challenger!\p
+< You do not have the three POKéMON\n
+< required for entry.\p
+< To qualify, you must bring three\n
+< different kinds of POKéMON.\p
+< They also must not hold the same\n
+< kinds of items.\p
+< EGGS{STR_VAR_1} ineligible.\p
+< When you have made your preparations,\n
+< please do return.
+> Ilustre desafiante!\p
+> Você não tem os três POKéMON\n
+> necessários para participar.\p
+> Para participar, escolha três POKéMON\n
+> de espécies diferentes.\p
+> Eles também não podem segurar itens\n
+> iguais.\p
+> OVOS{STR_VAR_1} proibidos.\p
+> Volte quando terminar os preparativos.
+
+@ BattleFrontier_BattleArenaLobby_Text_NotEnoughValidMonsLv50
+< My dear challenger!\p
+< You do not have the three POKéMON\n
+< required for entry.\p
+< To qualify, you must bring three\n
+< different kinds of POKéMON.\p
+< The three different POKéMON\n
+< must all be Level 50 or lower.\p
+< They also must not hold the same\n
+< kinds of items.\p
+< EGGS{STR_VAR_1} ineligible.\p
+< When you have made your preparations,\n
+< please do return.
+> Ilustre desafiante!\p
+> Você não tem os três POKéMON\n
+> necessários para participar.\p
+> Para participar, escolha três POKéMON\n
+> de espécies diferentes.\p
+> Os três POKéMON devem ser de Nível 50\n
+> ou menos.\p
+> Eles também não podem segurar itens\n
+> iguais.\p
+> OVOS{STR_VAR_1} proibidos.\p
+> Volte quando terminar os preparativos.
+
+@ BattleFrontier_BattleArenaLobby_Text_GuideYouToArena
+< I shall now guide you to\n
+< the BATTLE ARENA.
+> Agora vou levar você à ARENA DE\n
+> BATALHA.
+
+@ BattleFrontier_BattleArenaLobby_Text_DidntSaveBeforeShuttingDown
+< My dear challenger!\p
+< You did not save the game before\n
+< shutting down, did you?\p
+< It is unfortunate, but that has\n
+< resulted in your disqualification\l
+< from your challenge.\p
+< You may, of course, start with a fresh\n
+< challenge.
+> Ilustre desafiante!\p
+> Você desligou o jogo sem salvar, não\n
+> foi?\p
+> Infelizmente, isso resultou na sua\n
+> desclassificação do desafio.\p
+> É claro que você pode começar um novo\n
+> desafio.
+
+@ BattleFrontier_BattleArenaLobby_Text_CongratsOnSevenWins
+< We congratulate you for your splendid\n
+< string of wins over seven TRAINERS!
+> Parabéns pela esplêndida sequência\n
+> de vitórias sobre sete TREINADORES!
+
+@ BattleFrontier_BattleArenaLobby_Text_RecordAchievement
+< Your achievement will be recorded.\n
+< Please wait while I save the game.
+> Sua conquista será registrada.\n
+> Aguarde enquanto salvo o jogo.
+
+@ BattleFrontier_BattleArenaLobby_Text_PresentYouWithPrize
+< In commemoration of your 7-win streak,\n
+< we present you with this prize.
+> Para celebrar suas 7 vitórias seguidas,\n
+> oferecemos este prêmio.
+
+@ BattleFrontier_BattleArenaLobby_Text_ReceivedPrize
+% var STR_VAR_1=80
+< {PLAYER} received the prize\n
+< {STR_VAR_1}.
+> {PLAYER} recebeu o prêmio:\n
+> {STR_VAR_1}.
+
+@ BattleFrontier_BattleArenaLobby_Text_BagFullReturnForPrize
+< Oh?\n
+< Your BAG seems to be full.\p
+< I urge you to clear space and\n
+< return for your prize.
+> Oh! Parece que sua MOCHILA está cheia.\p
+> Abra espaço e volte para buscar seu\n
+> prêmio.
+
+@ BattleFrontier_BattleArenaLobby_Text_ThankYouWaitWhileSave
+< Thank you so much for participating!\p
+< Please wait while I save the game.
+> Agradecemos muito sua participação!\p
+> Aguarde enquanto salvo o jogo.
+
+@ BattleFrontier_BattleArenaLobby_Text_AwaitAnotherChallenge2
+< We await your challenge on\n
+< another occasion!
+> Esperamos seu desafio em outra\n
+> ocasião!
+
+@ BattleFrontier_BattleArenaLobby_Text_LookingForwardToArrivalSaveGame
+< We have been looking forward to\n
+< your arrival.\p
+< Before I show you to the BATTLE\n
+< ARENA, I must save the game.\l
+< Please wait.
+> Aguardávamos sua chegada.\p
+> Antes de levar você à ARENA DE\n
+> BATALHA, preciso salvar o jogo.\l
+> Aguarde, por favor.
+
+@ BattleFrontier_BattleArenaLobby_Text_RecordLastMatch
+< Shall I record your last BATTLE ARENA\n
+< match on your FRONTIER PASS?
+> Quer registrar seu último confronto\n
+> da ARENA DE BATALHA no seu PASSE DA\l
+> FRONTEIRA?
+
+@ BattleFrontier_BattleArenaLobby_Text_BadIdeaToNotAttack
+< I lost on the REFEREE's decision…\p
+< I don't think it was a good idea to only\n
+< use defensive moves and not attack…
+> Perdi na decisão do JUIZ…\p
+> Acho que não foi boa ideia usar só\n
+> golpes defensivos sem atacar…
+
+@ BattleFrontier_BattleArenaLobby_Text_LandingHitsWorked
+< I won in judging!\p
+< Landing hits consistently on\n
+< the opponent's POKéMON worked!
+> Venci no julgamento!\p
+> Acertar golpes sem parar nos POKéMON\n
+> do adversário funcionou!
+
+@ BattleFrontier_BattleArenaLobby_Text_MatchWasDeclaredDraw
+< Our match was declared a draw.\p
+< When we ran out of time, both my\n
+< POKéMON and the opponent's had about\l
+< the same amount of HP left.
+> Nosso confronto foi declarado empate.\p
+> Quando o tempo acabou, meu POKéMON e\n
+> o do adversário tinham mais ou menos\l
+> a mesma quantidade de PS.
+
+@ BattleFrontier_BattleArenaLobby_Text_OrderOfMonsImportant
+< In the BATTLE ARENA, the order of\n
+< POKéMON is totally important.\p
+< For example, if your first POKéMON\n
+< has certain type disadvantages,\l
+< try making your second POKéMON one\l
+< with moves that are super effective\l
+< against the first one.\p
+< I think that will be a good way of\n
+< making an effective team.
+> Na ARENA DE BATALHA, a ordem dos\n
+> POKéMON é totalmente importante.\p
+> Por exemplo, se o seu primeiro POKéMON\n
+> tem certas desvantagens de tipo,\l
+> tente escolher como segundo um\l
+> POKéMON com golpes super eficazes\l
+> contra os tipos que ameaçam o primeiro.\p
+> Acho que é um bom jeito de montar\n
+> uma equipe eficaz.
+
+@ BattleFrontier_BattleArenaLobby_Text_RulesAreListed
+< The Set KO Tourney's rules are listed.
+> As regras do Torneio de Nocaute em\n
+> Ordem Fixa estão listadas.
+
+@ BattleFrontier_BattleArenaLobby_Text_ReadWhichHeading
+< Which heading do you want to read?
+> Qual tópico deseja ler?
+
+@ BattleFrontier_BattleArenaLobby_Text_ExplainBattleRules
+< The Set KO Tourney has special rules,\n
+< unlike standard battles.\p
+< First, one battle lasts only\n
+< three turns.\p
+< If the outcome is not decided after\n
+< three turns, it goes to judging.\p
+< The REFEREE will choose the winner\n
+< based on how the POKéMON battled.\p
+< Also, a POKéMON cannot be switched out\n
+< until its battle's outcome is decided.
+> O Torneio de Nocaute em Ordem Fixa\n
+> tem regras especiais, diferentes das\l
+> batalhas comuns.\p
+> Primeiro, cada batalha dura apenas\n
+> três turnos.\p
+> Se não houver vencedor após três\n
+> turnos, os juízes decidem.\p
+> O JUIZ escolhe o vencedor com base no\n
+> desempenho dos POKéMON.\p
+> Além disso, um POKéMON não pode ser\n
+> trocado até o fim do confronto.
+
+@ BattleFrontier_BattleArenaLobby_Text_ExplainMindRules
+< The first judging factor is “Mind.”\n
+< This factor evaluates how aggressive\l
+< the battlers were.\p
+< The judging is based on how often\n
+< the TRAINERS ordered the use of\l
+< offensive moves.
+> O primeiro critério de julgamento é\n
+> a “Mente”. Ele avalia o quanto os\l
+> lutadores foram agressivos.\p
+> A avaliação depende de quantas vezes\n
+> os TREINADORES mandaram usar golpes\l
+> ofensivos.
+
+@ BattleFrontier_BattleArenaLobby_Text_ExplainSkillRules
+< The second judging factor is “Skill.”\n
+< This factor evaluates how effectively\l
+< POKéMON moves were used.\p
+< If a move worked successfully,\n
+< the Skill rating goes up.\p
+< If a move failed, the Skill rating\n
+< is lowered.\p
+< If it was an offensive move, the Skill\n
+< rating goes up if the move was “super\l
+< effective” and goes down if it was\l
+< “not very effective.”\p
+< The Skill rating will not go up for\n
+< moves such as PROTECT and DETECT.\p
+< If the opponent used PROTECT or\n
+< DETECT, and your POKéMON failed to\l
+< hit with a move, its Skill rating will not\l
+< go down.
+> O segundo critério de julgamento é a\n
+> “Técnica”. Ele avalia a eficácia dos\l
+> golpes dos POKéMON.\p
+> Se um golpe der certo, a nota de\n
+> Técnica sobe.\p
+> Se um golpe falhar, a nota de Técnica\n
+> diminui.\p
+> Num golpe ofensivo, a nota sobe se o\n
+> golpe for “super eficaz” e cai se\l
+> “não for muito eficaz”.\p
+> A nota de Técnica não sobe com golpes\n
+> como PROTEÇÃO e DETECTAR.\p
+> Se o adversário usar PROTEÇÃO ou\n
+> DETECTAR e seu POKéMON não acertar o\l
+> golpe, a nota de Técnica não cai.
+
+@ BattleFrontier_BattleArenaLobby_Text_ExplainBodyRules
+< The third judging factor is “Body.”\n
+< This factor is based on how much HP\l
+< remained at the end of a battle.\p
+< The rating takes into account how much\n
+< HP a POKéMON had at the start of\l
+< battle, and what remained at the end.
+> O terceiro critério de julgamento é o\n
+> “Corpo”. Ele se baseia em quanto PS\l
+> restou no fim da batalha.\p
+> A nota considera quanto PS o POKéMON\n
+> tinha no início da batalha e quanto\l
+> restou no final.
+
+@ BattleFrontier_BattleArenaLobby_Text_CongratsOnDefeatingTycoon
+< A victory snatched from the ARENA\n
+< TYCOON, and a seven-TRAINER sweep!\p
+< We congratulate you on your most\n
+< splendid challenge!
+> Uma vitória arrancada da MAGNATA DA\n
+> ARENA e um massacre de sete\l
+> TREINADORES!\p
+> Parabéns por este desafio tão\n
+> esplêndido!
+
+@ BattleFrontier_BattleArenaLobby_Text_PleaseAcceptBattlePoints
+< My dear challenger, in recognition of\n
+< your indefatigable spirit, please\l
+< accept these Battle Point(s).
+> Ilustre desafiante, em reconhecimento\n
+> ao seu espírito incansável, aceite\l
+> estes Pontos de Batalha.
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_PlayerHasEnteredDome
+< {PLAYER} has entered the BATTLE DOME!
+> {PLAYER} entrou na CÚPULA DE BATALHA!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_PlayerVersusTrainer
+< {STR_VAR_1}\n
+< match!\p
+< {PLAYER} versus {STR_VAR_2}!\p
+< Let the battle begin!
+> {STR_VAR_1}:\n
+> vamos lá!\p
+> {PLAYER} contra {STR_VAR_2}!\p
+> Que comece a batalha!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_PlayerIsWinner
+< {PLAYER} is the winner!\n
+< Congratulations!
+> {PLAYER} venceu!\n
+> Parabéns!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_TrainerIsWinner
+< {STR_VAR_2} is the winner!\n
+< Congratulations!
+> {STR_VAR_2} venceu!\n
+> Parabéns!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_PlayerIsLv50Champ
+< {PLAYER} is the Level 50\n
+< Battle Tournament Champion!\p
+< Congratulations!
+> {PLAYER} conquistou o título do\n
+> Torneio de Batalha de Nível 50!\p
+> Parabéns!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_PlayerIsLvOpenChamp
+< {PLAYER} is the Open Level\n
+< Battle Tournament Champion!\p
+< Congratulations!
+> {PLAYER} conquistou o título do\n
+> Torneio de Batalha de Nível Livre!\p
+> Parabéns!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_RefereeDecisionPleaseWait
+< What an unbelievable finish!\n
+< We have a double knockout!\p
+< In this event, the Battle Tournament\n
+< rules call for a REFEREE'S decision.\p
+< Please wait while the judging\n
+< is under way.
+> Que final inacreditável!\n
+> Tivemos um nocaute duplo!\p
+> Nesse caso, as regras do Torneio de\n
+> Batalha pedem a decisão dos JUÍZES.\p
+> Aguarde enquanto o julgamento\n
+> está em andamento.
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_RefereesDecidedWinnerTrainer
+< The REFEREES have reached\n
+< a decision!\p
+< The winner is…\n
+< Oh, my goodness!\l
+< The winner is {STR_VAR_1}!\l
+< Congratulations!
+> Os JUÍZES chegaram a uma\n
+> decisão!\p
+> A decisão é…\n
+> Minha nossa!\l
+> A vitória é de {STR_VAR_1}!\l
+> Parabéns!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_RefereesDecidedWinnerPlayer
+< The REFEREES have reached\n
+< a decision!\p
+< The winner is…\n
+< Oh, my goodness!\l
+< The winner is {PLAYER}!\l
+< Congratulations!
+> Os JUÍZES chegaram a uma\n
+> decisão!\p
+> A decisão é…\n
+> Minha nossa!\l
+> A vitória é de {PLAYER}!\l
+> Parabéns!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_BrightNewHope
+< The bright new hope!\p
+> A nova e brilhante esperança!\p
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_RisingStar
+< The rising star!\p
+> A estrela em ascensão!\p
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_WillTheyRaceToChampionship
+< Will this TRAINER race to\n
+< the championship?\p
+> Será que esta jornada vai disparar\n
+> rumo ao campeonato?\p
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_CanAchieveChampionFirstTry
+< Can the feat of a championship\n
+< on the first try be achieved?\p
+> Será possível conquistar o título\n
+> logo na primeira tentativa?\p
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_CanLossBeAvenged
+< Can the loss of the last match\n
+< be avenged?\p
+> Será que a derrota do último\n
+> confronto será vingada?\p
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_OnFireForChampionship
+< The TRAINER is on fire for\n
+< the first championship try!\p
+> Está em chamas rumo ao\n
+> primeiro título!\p
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_WinHereAdvancesToFinal
+< A win here means this TRAINER\n
+< advances to the final!\p
+> Vencer aqui garante a vaga\n
+> na final!\p
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_WillLongHeldDreamComeTrue
+< Will the long-held dream of\n
+< a championship finally come true?\p
+> Será que o antigo sonho do título\n
+> finalmente vai se realizar?\p
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_TheInvincibleChampion
+< The invincible champion!\p
+> Uma lenda invencível!\p
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_CanAnyoneHopeToBeatTrainer
+< Can anyone hope to beat this\n
+< TRAINER?\p
+> Será que alguém tem chance de\n
+> vencer esta lenda?\p
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_DoBattlesExistSolelyForTrainer
+< Do battles exist solely for\n
+< this TRAINER?\p
+> Será que as batalhas existem só\n
+> para esta lenda?\p
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_CurrentChampAimingToRetainTitle
+< The current champion aiming to\n
+< retain the title!\p
+> Quem detém o título quer\n
+> mantê-lo!\p
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_FormerChampHasReturned
+< The former champion has returned!\p
+> Quem já levou o título voltou!\p
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_FormerToughnessReturned
+< The former toughness has returned!\p
+> A antiga força voltou!\p
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_WillDoExpectedAdvanceToFinals
+< Will this TRAINER do as expected\n
+< and advance to the finals?\p
+> Será que vai fazer o esperado e\n
+> avançar às finais?\p
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_WillFormerChampRegainGlory
+< Will the former champ regain\n
+< lost glory?\p
+> Quem já levou o título vai recuperar\n
+> a glória perdida?\p
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_FeelGlowOfTrueMaster
+< Feel the glow of a true master!
+> Sinta o brilho da verdadeira mestria!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_MakeWayForDomeAceTucker
+< And now… The TRAINER standing in\n
+< {PLAYER}'s record-setting path…\p
+< Yes! The one and only!\n
+< The BATTLE DOME COMMISSIONER!\l
+< Our very own DOME ACE!\l
+< Make way for TUCKER!
+> E agora… Quem se ergue no caminho\n
+> recordista de {PLAYER}…\p
+> Sim! Ele mesmo!\n
+> O COMISSÁRIO DA CÚPULA DE BATALHA!\l
+> Nosso próprio ÁS DO DOMO!\l
+> Abram caminho para TUCKER!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_SpectatorTuckerChant
+< Spectators: TUCKER! TUCKER!\n
+< TUCKER! TUCKER! TUCKER!
+> Plateia: TUCKER! TUCKER!\n
+> TUCKER! TUCKER! TUCKER!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_TuckerSilverIntro
+< TUCKER: Ahahah!\p
+< Do you hear it? This crowd!\n
+< They're all itching to see our match!\p
+< Ahahah!\p
+< I bet you're twitching all over from\n
+< the tension of getting to battle me!\p
+< But don't you worry about a thing!\p
+< I'm the no. 1 star of the BATTLE DOME!\n
+< I, TUCKER the DOME ACE, will bathe you\l
+< in my brilliant glow!
+> TUCKER: Ahahah!\p
+> Está ouvindo? Essa plateia!\n
+> Todo mundo louco para ver nossa luta!\p
+> Ahahah!\p
+> Aposto que você está tremendo de\n
+> tensão por lutar contra mim!\p
+> Mas não se preocupe com nada!\p
+> Sou a estrela nº 1 da CÚPULA DE\n
+> BATALHA! Eu, TUCKER, o ÁS DO DOMO,\l
+> vou banhar você com meu brilho!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_LetsSeeYourStrategy
+< Your strategy!\n
+< Let's see it!
+> Sua estratégia!\n
+> Vamos vê-la!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_IncredibleVictorIsPlayer
+< Unbelievable! It's incredible!\n
+< The victor is {PLAYER}!
+> Inacreditável! Que feito incrível!\n
+> Quem venceu foi {PLAYER}!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_WinnerIsTucker
+< The winner is TUCKER!\n
+< The DOME ACE has prevailed!\p
+< Congratulations, TUCKER!
+> O vencedor é TUCKER!\n
+> O ÁS DO DOMO prevaleceu!\p
+> Parabéns, TUCKER!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_SeeYourFrontierPass
+< TUCKER: Rules are rules!\n
+< Let me see your FRONTIER PASS.
+> TUCKER: Regras são regras!\n
+> Mostre seu PASSE DA FRONTEIRA.
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_ReceivedTacticsSymbol
+< The Tactics Symbol was embossed on\n
+< the FRONTIER PASS!
+> O Símbolo de Tática foi gravado no\n
+> PASSE DA FRONTEIRA!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_WontUnderestimateYouNextTime
+< … … … … … …\p
+< I sorely underestimated you. I won't\n
+< make the same mistake next time…
+> … … … … … …\p
+> Eu subestimei muito você. Não vou\n
+> cometer o mesmo erro da próxima vez…
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_CanWinStreakBeStretched
+< Can the win streak be stretched?\n
+< The confidence is there!
+> Dá para esticar a sequência de\n
+> vitórias? A confiança não falta!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_LegendHasReturnedDomeAceTucker
+< Ladies and gentlemen!\n
+< Boys, girls, and POKéMON!\p
+< Finally!\n
+< Finally, the legend has returned!\p
+< Yes, the name of that legend!\n
+< Our very own DOME ACE!\l
+< It's none other than TUCKER!
+> Senhoras e senhores!\n
+> Meninos, meninas e POKéMON!\p
+> Finalmente!\n
+> Finalmente, a lenda voltou!\p
+> Sim, o nome dessa lenda!\n
+> Nosso próprio ÁS DO DOMO!\l
+> Ninguém menos que TUCKER!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_TuckerGoldIntro
+< TUCKER: Ah…\n
+< The pummeling roar of the crowd…\l
+< Their furnace-like heat of excitement…\l
+< This is a wonderful place…\p
+< To the crowd, I am the DOME ACE…\n
+< I represent their hopes and dreams…\l
+< I must never fade from their sight…\p
+< I must burn!\n
+< Brighter and more brilliant!\l
+< I must light all that gather here!
+> TUCKER: Ah…\n
+> O rugido estrondoso da plateia…\l
+> O calor de fornalha da empolgação…\l
+> Este lugar é maravilhoso…\p
+> Para a plateia, eu sou o ÁS DO DOMO…\n
+> Represento suas esperanças e sonhos…\l
+> Nunca devo sumir de suas vistas…\p
+> Devo arder!\n
+> Mais forte e mais brilhante!\l
+> Devo iluminar todos que se reúnem aqui!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_UnleashAllPowerIPossess
+< I will unleash all the power that\n
+< I possess! Right here and now!
+> Vou liberar todo o poder que eu\n
+> possuo! Aqui e agora!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_NeverLostWhenPowerUnleashed
+< TUCKER: You're genuinely fantastic!\p
+< Never before! I haven't ever lost in the\n
+< times I've had to unleash my power.\p
+< Yes, quite fantastic!\n
+< Your FRONTIER PASS, please?
+> TUCKER: Você é genuinamente\n
+> fantástico!\p
+> Nunca antes! Jamais perdi quando\n
+> precisei liberar o meu poder.\p
+> Sim, simplesmente fantástico!\n
+> Seu PASSE DA FRONTEIRA, por favor?
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_TacticsSymbolTookGoldenShine
+< The Tactics Symbol took on\n
+< a golden shine!
+> O Símbolo de Tática ganhou\n
+> um brilho dourado!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_LookForwardToNextEncounter
+< You're strong, but above all,\n
+< you have a unique charm!\p
+< In you, I see a definite potential for\n
+< a superstar like me.\p
+< I will very much look forward to\n
+< our next encounter!
+> Você é forte, mas, acima de tudo,\n
+> tem um charme único!\p
+> Em você, vejo um potencial real para\n
+> uma superestrela como eu.\p
+> Estou ansioso pelo nosso próximo\n
+> encontro!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_PlayerIsLv50Champ2
+< {PLAYER} is the Level 50\n
+< Battle Tournament Champion!\p
+< Congratulations!
+> {PLAYER} conquistou o título do\n
+> Torneio de Batalha de Nível 50!\p
+> Parabéns!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_PlayerIsLvOpenChamp2
+< {PLAYER} is the Open Level\n
+< Battle Tournament Champion!\p
+< Congratulations!
+> {PLAYER} conquistou o título do\n
+> Torneio de Batalha de Nível Livre!\p
+> Parabéns!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_PlayerVersusTucker
+< The final match!\p
+< {PLAYER} versus the DOME ACE, TUCKER!\p
+< Let the battle begin!
+> A grande final!\p
+> {PLAYER} contra o ÁS DO DOMO, TUCKER!\p
+> Que comece a batalha!
+
+@ BattleFrontier_BattleDomeBattleRoom_Text_RefereesDecidedWinnerTucker
+< The REFEREES have reached\n
+< a decision!\p
+< The winner is…\n
+< Oh, my goodness!\l
+< The winner is our very own DOME ACE!\l
+< It's TUCKER!\p
+< Congratulations! And thank you!\n
+< Let's hear it for the DOME ACE, TUCKER!
+> Os JUÍZES chegaram a uma\n
+> decisão!\p
+> A decisão é…\n
+> Minha nossa!\l
+> A vitória é do nosso ÁS DO DOMO!\l
+> É TUCKER!\p
+> Parabéns! E obrigado!\n
+> Um aplauso para o ÁS DO DOMO, TUCKER!
+
+@ BattleFrontier_BattleDomeLobby_Text_WelcomeSingleBattle
+< Where the strategies of TRAINERS\n
+< are put to the test!\p
+< Welcome to the BATTLE DOME!\p
+< I am your guide to the SINGLE BATTLE\n
+< Tournament.
+> Onde as estratégias dos TREINADORES\n
+> são postas à prova!\p
+> Boas-vindas à CÚPULA DE BATALHA!\p
+> Sou seu guia no Torneio de BATALHA\n
+> SIMPLES.
+
+@ BattleFrontier_BattleDomeLobby_Text_TakeSinglesChallenge
+< Would you like to challenge\n
+< the SINGLE BATTLE Tournament?
+> Deseja encarar o Torneio de\n
+> BATALHA SIMPLES?
+
+@ BattleFrontier_BattleDomeLobby_Text_HopeToSeeYouAgain
+< We hope to see you again.
+> Esperamos ver você de novo.
+
+@ BattleFrontier_BattleDomeLobby_Text_ExplainSinglesChallenge
+< The SINGLE BATTLE Tournament\n
+< is exactly as the name suggests--\l
+< a tournament of SINGLE BATTLES.\p
+< All participating TRAINERS must\n
+< enter three POKéMON each.\p
+< In each battle, one of the three\n
+< POKéMON must be held in reserve.\p
+< The other two POKéMON can battle\n
+< one at a time.\p
+< Choose the two battling POKéMON after\n
+< examining the opponent's trio.\p
+< You win the tournament by defeating\n
+< four TRAINERS.\p
+< Battle Points are awarded to\n
+< the tournament winner.\p
+< If you want to interrupt your\n
+< tournament, please save the game.\p
+< If you don't save before interrupting,\n
+< you will be disqualified.
+> O Torneio de BATALHA SIMPLES é\n
+> exatamente o que o nome diz: um\l
+> torneio de BATALHAS SIMPLES.\p
+> Cada TREINADOR participante deve\n
+> inscrever três POKéMON.\p
+> Em cada batalha, um dos três POKéMON\n
+> deve ficar de reserva.\p
+> Os outros dois podem batalhar\n
+> um de cada vez.\p
+> Escolha os dois POKéMON da batalha\n
+> depois de examinar o trio do adversário.\p
+> Você vence o torneio derrotando\n
+> quatro TREINADORES.\p
+> O vencedor do torneio recebe\n
+> Pontos de Batalha.\p
+> Se quiser interromper o torneio,\n
+> salve o jogo.\p
+> Se interromper sem salvar,\n
+> haverá desclassificação.
+
+@ BattleFrontier_BattleDomeLobby_Text_OkayToSaveBeforeChallenge
+< Before I show you to the BATTLE DOME,\n
+< I must save the data. Is that okay?
+> Antes de levar você à CÚPULA DE\n
+> BATALHA, preciso salvar. Tudo bem?
+
+@ BattleFrontier_BattleDomeLobby_Text_WhichLevelMode
+< The tournament offers two levels\n
+< of challenge, Level 50 and Open Level.\l
+< Which is your choice?
+> O torneio oferece dois níveis de\n
+> desafio: Nível 50 e Nível Livre.\l
+> Qual prefere?
+
+@ BattleFrontier_BattleDomeLobby_Text_SelectThreeMons
+< Now select the three POKéMON that\n
+< you wish to enter, please.
+> Agora escolha os três POKéMON que\n
+> deseja inscrever, por favor.
+
+@ BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsLvOpen
+< Excuse me!\p
+< You don't have three eligible POKéMON.\p
+< Also, the POKéMON must be holding\n
+< different kinds of items.\p
+< EGGS{STR_VAR_1} ineligible.\p
+< Please come see me when you are ready.
+> Com licença!\p
+> Você não tem três POKéMON aptos.\p
+> Eles também devem segurar itens\n
+> diferentes.\p
+> OVOS{STR_VAR_1} proibidos.\p
+> Volte a falar comigo quando tudo\n
+> estiver preparado.
+
+@ BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsLv50
+< Excuse me!\p
+< You don't have three eligible POKéMON.\p
+< You must have three different POKéMON\n
+< of Level 50 or less to enter.\p
+< They also must be holding different\n
+< kinds of items.\p
+< EGGS{STR_VAR_1} ineligible.\p
+< Please come see me when you are ready.
+> Com licença!\p
+> Você não tem três POKéMON aptos.\p
+> Para participar, são necessários três\n
+> POKéMON diferentes, de Nível 50 ou\l
+> menos.\p
+> Eles também devem segurar itens\n
+> diferentes.\p
+> OVOS{STR_VAR_1} proibidos.\p
+> Volte a falar comigo quando tudo\n
+> estiver preparado.
+
+@ BattleFrontier_BattleDomeLobby_Text_ShowYouToBattleDome
+< I will now show you to\n
+< the BATTLE DOME.
+> Agora vou levar você à\n
+> CÚPULA DE BATALHA.
+
+@ BattleFrontier_BattleDomeLobby_Text_DidntSaveBeforeQuitting
+< Excuse me!\p
+< You didn't save before you quit your\n
+< challenge last time.\p
+< Because of that, your challenge so far\n
+< has been disqualified. Sorry!
+> Com licença!\p
+> Você não salvou antes de sair do\n
+> desafio da última vez.\p
+> Por isso, seu desafio até agora foi\n
+> desclassificado. Sinto muito!
+
+@ BattleFrontier_BattleDomeLobby_Text_CongratsForWinningTourney
+< Congratulations for winning\n
+< your Battle Tournament!
+> Parabéns por vencer o seu\n
+> Torneio de Batalha!
+
+@ BattleFrontier_BattleDomeLobby_Text_HereIsYourPrize
+< Here is your prize for your Battle\n
+< Tournament victory.
+> Aqui está o prêmio pela sua vitória\n
+> no Torneio de Batalha.
+
+@ BattleFrontier_BattleDomeLobby_Text_ReceivedPrize
+% var STR_VAR_1=80
+< {PLAYER} received the prize\n
+< {STR_VAR_1}.
+> {PLAYER} recebeu o prêmio:\n
+> {STR_VAR_1}.
+
+@ BattleFrontier_BattleDomeLobby_Text_BagFullMakeRoom
+< Oh, your BAG appears to be full.\p
+< Please make room in your BAG, then come\n
+< see me.
+> Oh, sua MOCHILA parece estar cheia.\p
+> Abra espaço na MOCHILA e depois\n
+> fale comigo.
+
+@ BattleFrontier_BattleDomeLobby_Text_ThankYouForPlaying
+< Thank you for playing!
+> Agradecemos por participar!
+
+@ BattleFrontier_BattleDomeLobby_Text_RecordWillBeSaved
+< Your record will be saved.\n
+< Please wait.
+> Seu recorde será salvo.\n
+> Aguarde.
+
+@ BattleFrontier_BattleDomeLobby_Text_WeveBeenWaitingForYou
+< We've been waiting for you!
+> Estávamos esperando por você!
+
+@ BattleFrontier_BattleDomeLobby_Text_OkayToSaveBeforeChallenge2
+< Before I show you to the BATTLE DOME,\n
+< I must save the data. Is that okay?
+> Antes de levar você à CÚPULA DE\n
+> BATALHA, preciso salvar. Tudo bem?
+
+@ BattleFrontier_BattleDomeLobby_Text_WelcomeDoubleBattle
+< Where the strategies of TRAINERS\n
+< are put to the test!\p
+< Welcome to the BATTLE DOME!\p
+< I am your guide to the DOUBLE BATTLE\n
+< Tournament.
+> Onde as estratégias dos TREINADORES\n
+> são postas à prova!\p
+> Boas-vindas à CÚPULA DE BATALHA!\p
+> Sou seu guia no Torneio de BATALHA\n
+> DUPLA.
+
+@ BattleFrontier_BattleDomeLobby_Text_TakeDoublesChallenge
+< Would you like to challenge\n
+< the DOUBLE BATTLE Tournament?
+> Deseja encarar o Torneio de\n
+> BATALHA DUPLA?
+
+@ BattleFrontier_BattleDomeLobby_Text_ExplainDoublesChallenge
+< The DOUBLE BATTLE Tournament\n
+< is exactly as the name suggests--\l
+< a tournament of DOUBLE BATTLES.\p
+< All participating TRAINERS must\n
+< enter three POKéMON each.\p
+< In each battle, one of the three\n
+< POKéMON must be held in reserve.\p
+< The remaining two POKéMON must take\n
+< part in a DOUBLE BATTLE.\p
+< Choose the two battling POKéMON after\n
+< examining the opponent's trio.\p
+< You win the tournament by defeating\n
+< four TRAINERS.\p
+< Battle Points are awarded to\n
+< the tournament winner.\p
+< If you want to interrupt your\n
+< tournament, please save the game.\p
+< If you don't save before interrupting,\n
+< you will be disqualified.
+> O Torneio de BATALHA DUPLA é\n
+> exatamente o que o nome diz: um\l
+> torneio de BATALHAS DUPLAS.\p
+> Cada TREINADOR participante deve\n
+> inscrever três POKéMON.\p
+> Em cada batalha, um dos três POKéMON\n
+> deve ficar de reserva.\p
+> Os outros dois devem participar de\n
+> uma BATALHA DUPLA.\p
+> Escolha os dois POKéMON da batalha\n
+> depois de examinar o trio do adversário.\p
+> Você vence o torneio derrotando\n
+> quatro TREINADORES.\p
+> O vencedor do torneio recebe\n
+> Pontos de Batalha.\p
+> Se quiser interromper o torneio,\n
+> salve o jogo.\p
+> Se interromper sem salvar,\n
+> haverá desclassificação.
+
+@ BattleFrontier_BattleDomeLobby_Text_PrevTourneyResultsSinglesLv50
+< They're the results of the last\n
+< Level 50 SINGLE BATTLE Tournament.
+> São os resultados do último Torneio de\n
+> BATALHA SIMPLES de Nível 50.
+
+@ BattleFrontier_BattleDomeLobby_Text_PrevTourneyResultsDoublesLv50
+< They're the results of the last\n
+< Level 50 DOUBLE BATTLE Tournament.
+> São os resultados do último Torneio de\n
+> BATALHA DUPLA de Nível 50.
+
+@ BattleFrontier_BattleDomeLobby_Text_PrevTourneyResultsSinglesLvOpen
+< They're the results of the last\n
+< Open Level SINGLE BATTLE Tournament.
+> São os resultados do último Torneio de\n
+> BATALHA SIMPLES de Nível Livre.
+
+@ BattleFrontier_BattleDomeLobby_Text_PrevTourneyResultsDoublesLvOpen
+< They're the results of the last\n
+< Open Level DOUBLE BATTLE Tournament.
+> São os resultados do último Torneio de\n
+> BATALHA DUPLA de Nível Livre.
+
+@ BattleFrontier_BattleDomeLobby_Text_LastWinnerWasTough
+< Did you see it?\n
+< The last Battle Tournament?\p
+< The winner, {STR_VAR_1}, was seriously\n
+< tough.\p
+< You should check out the results\n
+< on the monitor beside the PC.
+> Você viu? O último Torneio de\n
+> Batalha?\p
+> O vencedor, {STR_VAR_1}, era muito\n
+> forte.\p
+> Vale ver os resultados no monitor\n
+> ao lado do PC.
+
+@ BattleFrontier_OutsideWest_Text_LongDreamedAboutBattleFrontier
+< The BATTLE FRONTIER…\n
+< I've long dreamed about a place like it.
+> A FRONTEIRA DE BATALHA…\n
+> Sempre sonhei com um lugar assim.
+
+@ BattleFrontier_OutsideWest_Text_BattleDomeSign2
+< The BATTLE DOME\n
+< Become the Unbeatable Superstar!
+> A CÚPULA DE BATALHA\n
+> Seja a Superestrela Invicta!
+
+@ BattleFrontier_OutsideWest_Text_QuestionMarkUnderConstruction
+< The ??????\n
+< Under Construction!
+> A ??????\n
+> Em construção!
+
+@ BattleFrontier_BattleDomeLobby_Text_WinnersGainReputation
+< When a TRAINER chains tournament\n
+< wins at the BATTLE DOME, he or she\l
+< gains a reputation as a star.\p
+< Tough TRAINERS are drawn by that\n
+< reputation to the BATTLE DOME.\p
+< A true superstar is a TRAINER who\n
+< can keep winning tournaments.
+> Quando alguém encadeia vitórias em\n
+> torneios na CÚPULA DE BATALHA, ganha\l
+> fama de estrela.\p
+> Os TREINADORES fortes são atraídos\n
+> pela CÚPULA DE BATALHA por essa fama.\p
+> Uma verdadeira superestrela é quem\n
+> consegue seguir vencendo torneios.
+
+@ BattleFrontier_BattleDomeLobby_Text_TrashedInFirstRound
+< I ran into one of the tournament\n
+< favorites in the very first round.\p
+< Of course I got trashed…
+> Enfrentei um dos favoritos do torneio\n
+> logo na primeira rodada.\p
+> Claro que levei uma surra…
+
+@ BattleFrontier_BattleDomeLobby_Text_NeedToCheckOpponentCarefully
+< I would've won if I'd kept this POKéMON\n
+< held in reserve.\p
+< You need to check your opponent's\n
+< POKéMON carefully before choosing\l
+< your battling POKéMON.
+> Eu teria vencido se tivesse deixado\n
+> este POKéMON de reserva.\p
+> É preciso examinar bem os POKéMON do\n
+> adversário antes de escolher quem\l
+> vai batalhar.
+
+@ BattleFrontier_BattleDomeLobby_Text_CongratsDefeatedTucker
+< Congratulations!\p
+< You defeated the DOME ACE and won\n
+< the Battle Tournament!
+> Parabéns!\p
+> Você derrotou o ÁS DO DOMO e venceu\n
+> o Torneio de Batalha!
+
+@ BattleFrontier_BattleDomeLobby_Text_AwardTheseBattlePoints
+< In recognition of your strategy--\n
+< a thing of beauty it was, too--\l
+< we award you these Battle Point(s)!
+> Em reconhecimento à sua estratégia,\n
+> uma verdadeira obra de arte,\l
+> concedemos a você estes Pontos de\l
+> Batalha!
+
+@ BattleFrontier_BattleDomeLobby_Text_RecordLastMatch
+< Would you like to record your\n
+< last BATTLE DOME match on your\l
+< FRONTIER PASS?
+> Quer registrar seu último confronto\n
+> da CÚPULA DE BATALHA no seu PASSE DA\l
+> FRONTEIRA?
+
+@ BattleFrontier_BattleDomeLobby_Text_RulesAreListed
+< The Battle Tournament rules\n
+< are listed.
+> As regras do Torneio de Batalha\n
+> estão listadas.
+
+@ BattleFrontier_BattleDomeLobby_Text_ReadWhichHeading
+< Which heading do you want to read?
+> Qual tópico deseja ler?
+
+@ BattleFrontier_BattleDomeLobby_Text_ExplainMatchupRules
+< The tournament matchups are drawn up\n
+< based on the toughness of POKéMON\l
+< held by TRAINERS.\p
+< The matchups avoid having tough\n
+< TRAINERS face each other right away.
+> Os confrontos do torneio são definidos\n
+> pela força dos POKéMON dos\l
+> TREINADORES.\p
+> O sorteio evita que TREINADORES fortes\n
+> se enfrentem logo de cara.
+
+@ BattleFrontier_BattleDomeLobby_Text_ExplainTourneyTree
+< The tournament chart, or as we call it,\n
+< the “Tree,” is available for viewing\l
+< in the Waiting Room from any guide.\p
+< The Tournament Tree will provide\n
+< several kinds of data.\p
+< The data on view includes the previous\n
+< tournament's results, the POKéMON held\l
+< by TRAINERS, and the battle styles of\l
+< TRAINERS.
+> O quadro do torneio, ou “Chaveamento”,\n
+> pode ser consultado na Sala de Espera,\l
+> com qualquer guia.\p
+> O Chaveamento oferece vários tipos\n
+> de dados.\p
+> Entre eles estão os resultados do\n
+> torneio anterior, os POKéMON dos\l
+> TREINADORES e seus estilos de batalha.
+
+@ BattleFrontier_BattleDomeLobby_Text_ExplainDoubleKORules
+< If battling POKéMON faint at the same\n
+< time--a double KO--in a tournament\l
+< match, the REFEREES will review\l
+< the match and declare the winner.
+> Se os POKéMON em batalha desmaiarem\n
+> ao mesmo tempo (um nocaute duplo)\l
+> numa partida do torneio, os JUÍZES\l
+> revisam o confronto e declaram o\l
+> vencedor.
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForRound1
+< Your 1st-round match is next.\n
+< Are you ready?
+> Seu confronto da 1ª rodada é o próximo.\n
+> Podemos começar?
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForRound2
+< Your 2nd-round match is next.\n
+< Are you ready?
+> Seu confronto da 2ª rodada é o próximo.\n
+> Podemos começar?
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForSemifinals
+< Your semifinal match is next.\n
+< Are you ready?
+> Seu confronto da semifinal é o próximo.\n
+> Podemos começar?
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForFinals
+< Your final match is next.\n
+< Are you ready?
+> Seu confronto final é o próximo.\n
+> Podemos começar?
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_ChooseTwoMons
+< Please choose the two POKéMON\n
+< that are to appear in battle.
+> Escolha os dois POKéMON que vão\n
+> entrar em batalha.
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_RightThisWay
+< Right this way, please.
+> Por aqui, por favor.
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_RestoreMonsToFullHealth
+< Thank you for competing!\p
+< I'll restore your POKéMON to\n
+< full health.
+> Agradecemos por competir!\p
+> Vou restaurar toda a saúde dos seus\n
+> POKéMON.
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_Round1Complete
+< All 1st-round matches have been\n
+< completed.\p
+< These are the teams that advanced!
+> Todos os confrontos da 1ª rodada\n
+> foram concluídos.\p
+> Estas são as equipes que avançaram!
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_Round2Complete
+< All 2nd-round matches have been\n
+< completed.\p
+< These are the teams that advanced!
+> Todos os confrontos da 2ª rodada\n
+> foram concluídos.\p
+> Estas são as equipes que avançaram!
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_SemifinalsComplete
+< All semifinal matches have been\n
+< completed.\p
+< These are the teams that advanced!
+> Todos os confrontos da semifinal\n
+> foram concluídos.\p
+> Estas são as equipes que avançaram!
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_CongratsReadyForRound2
+< Congratulations for getting through\n
+< the 1st round.\p
+< The 2nd round is next.\n
+< Are you ready?
+> Parabéns por passar da 1ª rodada.\p
+> A 2ª rodada é a próxima.\n
+> Podemos começar?
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_CongratsReadyForSemifinals
+< Congratulations for advancing\n
+< to the semifinals.\p
+< The best four teams meet in this round.\n
+< Are you ready?
+> Parabéns por avançar à semifinal.\p
+> As quatro melhores equipes se\n
+> enfrentam agora. Podemos começar?
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_CongratsReadyForFinals
+< Congratulations for advancing\n
+< to the final match.\p
+< You're one win from the championship.\n
+< Are you ready?
+> Parabéns por chegar ao confronto final.\p
+> Você está a uma vitória do título.\n
+> Podemos começar?
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_PlayersNextOpponentIsTrainer
+< {PLAYER}'s next opponent\n
+< is this TRAINER.
+> O próximo adversário de {PLAYER}\n
+> é este TREINADOR.
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_TourneyInRound1
+< The tournament is in the 1st round.
+> O torneio está na 1ª rodada.
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_TourneyInRound2
+< The tournament is in the 2nd round.
+> O torneio está na 2ª rodada.
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_TourneyInSemifinals
+< The tournament is in the semifinals.
+> O torneio está na semifinal.
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_TourneyInFinals
+< The tournament is up to the final.
+> O torneio chegou à final.
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_SaveAndQuitGame
+< Would you like to save and\n
+< quit the game?
+> Quer salvar e sair do jogo?
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_RetireYourChallenge
+< Would you like to retire from your\n
+< Battle Tournament challenge?
+> Quer desistir do seu desafio do\n
+> Torneio de Batalha?
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_SavingDataPleaseWait
+< I am saving your data.\n
+< Please wait.
+> Estou salvando seus dados.\n
+> Aguarde.
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_RecordLastMatch
+< Should I record your last match\n
+< on your FRONTIER PASS?
+> Quer registrar seu último confronto\n
+> no seu PASSE DA FRONTEIRA?
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilver
+< Congratulations for advancing\n
+< to the final match.\p
+< For the final match, you will challenge\n
+< the DOME ACE TUCKER.\p
+< Are you ready?
+> Parabéns por chegar ao confronto final.\p
+> Na final, você enfrentará o ÁS DO DOMO\n
+> TUCKER.\p
+> Podemos começar?
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerGold
+< Congratulations for advancing\n
+< to the final match.\p
+< For the final match, you will challenge\n
+< the DOME ACE TUCKER.\p
+< Are you ready?
+> Parabéns por chegar ao confronto final.\p
+> Na final, você enfrentará o ÁS DO DOMO\n
+> TUCKER.\p
+> Podemos começar?
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerSilverShort
+< Your final battle against TUCKER is\n
+< next. Are you ready?
+> Sua batalha final contra TUCKER é a\n
+> próxima. Podemos começar?
+
+@ BattleFrontier_BattleDomePreBattleRoom_Text_ReadyForTuckerGoldShort
+< Your final battle against TUCKER is\n
+< next. Are you ready?
+> Sua batalha final contra TUCKER é a\n
+> próxima. Podemos começar?
+
+@ BattleFrontier_BattleFactoryBattleRoom_Text_GetAMoveOn
+< Hey, hey!\n
+< Get a move on!
+> Ei, ei!\n
+> Anda logo!
+
+@ BattleFrontier_BattleFactoryBattleRoom_Text_NolandImFactoryHead
+< Hey, my name's NOLAND!\n
+< I'm basically in charge of this place,\l
+< which is why I'm the FACTORY HEAD!\p
+< I had a look at your Battle Swap data.\p
+< You seem to have the right idea,\n
+< but you're still square in your head!\p
+< Listen up, okay? Knowledge isn't only\n
+< about reading books or doing desk work.\p
+< Just doing that sort of thing…\n
+< It may as well be useless!\p
+< You have to experience things with\n
+< your heart and your body, understand?\p
+< I'll take you on under the same\n
+< conditions as you.\p
+< I'll be using rental POKéMON, too!
+> Ei, meu nome é NOLAND!\n
+> Basicamente, sou o responsável por\l
+> aqui, por isso sou o CHEFE DA FÁBRICA!\p
+> Dei uma olhada nos seus dados de\n
+> Troca de Batalha.\p
+> Você parece ter a ideia certa, mas\n
+> ainda tem a cabeça quadrada!\p
+> Escute bem, tá? Conhecimento não é só\n
+> ler livros ou fazer trabalho de mesa.\p
+> Fazer só esse tipo de coisa…\n
+> É a mesma coisa que não fazer nada!\p
+> Você tem que viver as coisas com o\n
+> coração e com o corpo, entendeu?\p
+> Vou enfrentar você nas mesmas\n
+> condições que as suas.\p
+> Eu também vou usar POKéMON de aluguel!
+
+@ BattleFrontier_BattleFactoryBattleRoom_Text_ShakeOutKnowledgeBringItOn
+< Shake out every last bit of your\n
+< knowledge and bring it on!
+> Tire da cartola tudo o que sabe e\n
+> venha pra cima!
+
+@ BattleFrontier_BattleFactoryBattleRoom_Text_NolandLetsSeeFrontierPass
+< NOLAND: Smart going!\n
+< Let's see your FRONTIER PASS.
+> NOLAND: Mandou bem!\n
+> Vamos ver seu PASSE DA FRONTEIRA.
+
+@ BattleFrontier_BattleFactoryBattleRoom_Text_ReceivedKnowledgeSymbol
+< The Knowledge Symbol was embossed\n
+< on the FRONTIER PASS!
+> O Símbolo de Conhecimento foi gravado\n
+> no PASSE DA FRONTEIRA!
+
+@ BattleFrontier_BattleFactoryBattleRoom_Text_NextTimeNoHoldsBarred
+< Heh…\n
+< You're a pretty bright spark…\p
+< Next time, I'll come after you hard.\n
+< No holds barred, understand?\p
+< You keep up your studies!
+> Heh…\n
+> Você tem uma cabeça afiada…\p
+> Da próxima vez, vou com tudo pra cima\n
+> de você. Sem dó, entendeu?\p
+> Continue estudando!
+
+@ BattleFrontier_BattleFactoryBattleRoom_Text_HarderLookThanLastTime
+< NOLAND: Hey, hey! How's it going?\n
+< You keeping up with your studies?\p
+< …Oh?\p
+< You've taken on a harder look than\n
+< the last time I saw you.\p
+< Now, this should be fun!\n
+< I'm getting excited, hey!
+> NOLAND: Ei, ei! Como vão as coisas?\n
+> Continua com os estudos?\p
+> …Oh?\p
+> Você está com um olhar mais duro do\n
+> que da última vez que vi você.\p
+> Agora, isso vai ser divertido!\n
+> Estou ficando empolgado, hein!
+
+@ BattleFrontier_BattleFactoryBattleRoom_Text_AllRightBringItOn
+< All right!\n
+< Bring it on!
+> Beleza!\n
+> Venha pra cima!
+
+@ BattleFrontier_BattleFactoryBattleRoom_Text_OutOfMyLeagueLetsSeePass
+< NOLAND: What the…\n
+< You're getting out of my league!\p
+< Sheesh!\n
+< Let's see that FRONTIER PASS!
+> NOLAND: Mas o quê…\n
+> Você está saindo da minha liga!\p
+> Caramba!\n
+> Vamos ver esse PASSE DA FRONTEIRA!
+
+@ BattleFrontier_BattleFactoryBattleRoom_Text_KnowledgeSymbolTookGoldenShine
+< The Knowledge Symbol took on\n
+< a golden shine!
+> O Símbolo de Conhecimento ganhou\n
+> um brilho dourado!
+
+@ BattleFrontier_BattleFactoryBattleRoom_Text_LastTimeILoseToYou
+< Pfft, man!\p
+< That's absolutely the last time\n
+< I lose to you!\p
+< We have to do this again, hey?
+> Pfft, cara!\p
+> Essa é a última vez que perco\n
+> pra você, pode acreditar!\p
+> A gente tem que repetir isso, hein?
+
+@ BattleFrontier_BattleFactoryLobby_Text_WelcomeForSingleBattle
+< Where the intelligence of TRAINERS\n
+< is put to the test!\p
+< Welcome to the BATTLE FACTORY!\p
+< I am your guide to the Battle Swap\n
+< Single Tournament.
+> Onde a inteligência dos TREINADORES\n
+> é posta à prova!\p
+> Boas-vindas à FÁBRICA DE BATALHA!\p
+> Sou seu guia no Torneio de Troca de\n
+> Batalha Simples.
+
+@ BattleFrontier_BattleFactoryLobby_Text_TakeSinglesChallenge
+< Would you like to take the Battle\n
+< Swap Single challenge?
+> Deseja encarar o desafio de Troca\n
+> de Batalha Simples?
+
+@ BattleFrontier_BattleFactoryLobby_Text_ExplainSinglesChallenge
+< The Battle Swap Single Tournament\n
+< is a SINGLE BATTLE competition using\l
+< only rental POKéMON.\p
+< First, you will be loaned three\n
+< POKéMON specifically for this event.\p
+< Using the supplied rental POKéMON,\n
+< you must conduct a SINGLE BATTLE.\p
+< If you win, you are permitted to trade\n
+< one of your rental POKéMON.\p
+< Repeat this cycle of battling and\n
+< trading--if you win seven times in\l
+< a row, you will earn Battle Points.\p
+< If you want to interrupt your\n
+< challenge, please save the game.\p
+< If you don't save, you will be\n
+< disqualified from your challenge.
+> O Torneio de Troca de Batalha Simples\n
+> é uma disputa de BATALHA SIMPLES\l
+> usando apenas POKéMON de aluguel.\p
+> Primeiro, você recebe três POKéMON\n
+> emprestados só para este evento.\p
+> Com os POKéMON alugados, você disputa\n
+> uma BATALHA SIMPLES.\p
+> Se vencer, pode trocar um de seus\n
+> POKéMON alugados.\p
+> Continue batalhando e fazendo trocas.\n
+> Se vencer sete vezes seguidas, ganhará\l
+> Pontos de Batalha.\p
+> Se precisar interromper o desafio,\n
+> salve o jogo.\p
+> Se sair sem salvar, você perde o direito\n
+> de continuar o desafio.
+
+@ BattleFrontier_BattleFactoryLobby_Text_LookForwardToNextVisit
+< We look forward to your next visit.
+> Esperamos sua próxima visita.
+
+@ BattleFrontier_BattleFactoryLobby_Text_WhichLevelMode
+< Which level do you wish to challenge?\n
+< Level 50 or Open Level?
+> Qual desafio deseja encarar? Nível 50\n
+> ou Nível Livre?
+
+@ BattleFrontier_BattleFactoryLobby_Text_OkayToSaveBeforeChallenge
+< Before you begin your challenge,\n
+< I need to save the game. Is that okay?
+> Antes de começar o desafio, preciso\n
+> salvar o jogo. Tudo bem?
+
+@ BattleFrontier_BattleFactoryLobby_Text_WillHoldMonsForSafekeeping
+< Okay, I will hold your POKéMON for\n
+< safekeeping while you compete.
+> Muito bem. Vou cuidar dos seus POKéMON\n
+> enquanto você compete.
+
+@ BattleFrontier_BattleFactoryLobby_Text_StepThisWay
+< Please step this way.
+> Por aqui, por favor.
+
+@ BattleFrontier_BattleFactoryLobby_Text_ReturnMonsSaveResults
+< Thank you for participating!\p
+< I will return your POKéMON in exchange\n
+< for our rental POKéMON.\p
+< I must also save the event results.\n
+< Please wait.
+> Agradecemos sua participação!\p
+> Vou devolver seus POKéMON e recolher\n
+> os POKéMON alugados.\p
+> Também preciso salvar os resultados do\n
+> evento. Aguarde um momento.
+
+@ BattleFrontier_BattleFactoryLobby_Text_ReturnMons
+< I will return your POKéMON in exchange\n
+< for our rental POKéMON.
+> Vou devolver seus POKéMON e recolher\n
+> os POKéMON alugados.
+
+@ BattleFrontier_BattleFactoryLobby_Text_CongratsSevenWins
+< Congratulations! You've won seven\n
+< straight Battle Swap matches!
+> Parabéns! Você venceu sete confrontos\n
+> seguidos de Troca de Batalha!
+
+@ BattleFrontier_BattleFactoryLobby_Text_AwardBattlePointsForStreak
+< In recognition of your 7-win streak,\n
+< we award you these Battle Point(s).
+> Por sua sequência de 7 vitórias, você\n
+> recebe estes Pontos de Batalha.
+
+@ BattleFrontier_BattleFactoryLobby_Text_MaxBattlePoints
+< Oh, oh, oh!\p
+< Your Battle Points are maxed.\p
+< Please come back after using\n
+< some Battle Points.
+> Oh, oh, oh!\p
+> Seus Pontos de Batalha estão no limite.\p
+> Volte depois de gastar alguns Pontos\n
+> de Batalha.
+
+@ BattleFrontier_BattleFactoryLobby_Text_WaitingForYouToResume
+< We've been waiting for you!\p
+< Before we resume your challenge,\n
+< I must save the game.
+> Estávamos esperando por você!\p
+> Antes de retomar o desafio,\n
+> preciso salvar o jogo.
+
+@ BattleFrontier_BattleFactoryLobby_Text_DidntSaveBeforeQuitting
+< I'm sorry to say this, but you didn't\n
+< save before you quit playing last time.\p
+< As a result, you have been disqualified\n
+< from your challenge.
+> Sinto muito, mas da última vez você saiu\n
+> sem salvar o jogo.\p
+> Por isso, perdeu o direito de continuar\n
+> o desafio.
+
+@ BattleFrontier_BattleFactoryLobby_Text_WellReturnMons
+< We'll return your personal POKéMON.
+> Vamos devolver seus POKéMON.
+
+@ BattleFrontier_BattleFactoryLobby_Text_ReceivedPrizeItem
+% var STR_VAR_1=80
+< {PLAYER} received the prize\n
+< {STR_VAR_1}.
+> {PLAYER} recebeu o prêmio:\n
+> {STR_VAR_1}.
+
+@ BattleFrontier_BattleFactoryLobby_Text_WelcomeForDoubleBattle
+< Where the intelligence of TRAINERS\n
+< is put to the test!\p
+< Welcome to the BATTLE FACTORY!\p
+< I am your guide to the Battle Swap\n
+< Double Tournament.
+> Onde a inteligência dos TREINADORES\n
+> é posta à prova!\p
+> Boas-vindas à FÁBRICA DE BATALHA!\p
+> Sou seu guia no Torneio de Troca de\n
+> Batalha Dupla.
+
+@ BattleFrontier_BattleFactoryLobby_Text_TakeDoublesChallenge
+< Would you like to take the Battle\n
+< Swap Double challenge?
+> Deseja encarar o desafio de Troca\n
+> de Batalha Dupla?
+
+@ BattleFrontier_BattleFactoryLobby_Text_ExplainDoublesChallenge
+< The Battle Swap Double Tournament\n
+< is a DOUBLE BATTLE competition using\l
+< only rental POKéMON.\p
+< First, you will be loaned three\n
+< POKéMON specifically for this event.\p
+< Using the supplied rental POKéMON,\n
+< you must conduct a DOUBLE BATTLE.\p
+< If you win, you are permitted to trade\n
+< one of your rental POKéMON.\p
+< Repeat this cycle of battling and\n
+< trading--if you win seven times in\l
+< a row, you will earn Battle Points.\p
+< If you want to interrupt your\n
+< challenge, please save the game.\p
+< If you don't save before interrupting,\n
+< you will be disqualified.
+> O Torneio de Troca de Batalha Dupla\n
+> é uma disputa de BATALHA DUPLA\l
+> usando apenas POKéMON de aluguel.\p
+> Primeiro, você recebe três POKéMON\n
+> emprestados só para este evento.\p
+> Com os POKéMON alugados, você disputa\n
+> uma BATALHA DUPLA.\p
+> Se vencer, pode trocar um de seus\n
+> POKéMON alugados.\p
+> Continue batalhando e fazendo trocas.\n
+> Se vencer sete vezes seguidas, ganhará\l
+> Pontos de Batalha.\p
+> Se precisar interromper o desafio,\n
+> salve o jogo.\p
+> Se interromper sem salvar,\n
+> haverá desclassificação.
+
+@ BattleFrontier_BattleFactoryLobby_Text_CongratsForDefeatingHead
+< Congratulations for defeating\n
+< the FACTORY HEAD and winning\l
+< seven matches in a row!
+> Parabéns por derrotar o CHEFE DA\n
+> FÁBRICA e vencer sete confrontos\l
+> seguidos!
+
+@ BattleFrontier_BattleFactoryLobby_Text_AwardBattlePoints
+< In recognition of your wealth of\n
+< knowledge and keen intelligence,\l
+< we award you these Battle Point(s).
+> Em reconhecimento ao seu vasto\n
+> conhecimento e inteligência aguçada,\l
+> concedemos a você estes Pontos de\l
+> Batalha.
+
+@ BattleFrontier_BattleFactoryLobby_Text_ExchangeMonsAndSave
+< Let me exchange your POKéMON\n
+< for our rental POKéMON.\p
+< I need to save the battle data,\n
+< so please wait.
+> Vou devolver seus POKéMON e recolher\n
+> os POKéMON alugados.\p
+> Preciso salvar os dados da batalha.\n
+> Aguarde, por favor.
+
+@ BattleFrontier_BattleFactoryLobby_Text_RecordLastMatch
+< Would you like to record your last\n
+< BATTLE FACTORY match on your\l
+< FRONTIER PASS?
+> Quer registrar seu último confronto\n
+> da FÁBRICA DE BATALHA no seu PASSE DA\l
+> FRONTEIRA?
+
+@ BattleFrontier_BattleFactoryLobby_Text_NeedKnowledgeOfMonsMoves
+< Hi!\n
+< You, there!\p
+< Are you thinking that the events here\n
+< are easy since you don't need to have\l
+< a raised team of POKéMON?\p
+< I wouldn't be too sure about winning\n
+< that easily.\p
+< If you don't have thorough knowledge\n
+< about POKéMON and their moves,\l
+< it will be tough to keep winning.
+> Oi!\n
+> Você aí!\p
+> Pensa que os eventos daqui são fáceis\n
+> porque não precisa de uma equipe de\l
+> POKéMON treinados?\p
+> Eu não teria tanta certeza de vencer\n
+> assim, na moleza.\p
+> Sem conhecimento profundo sobre os\n
+> POKéMON e seus golpes, vai ser difícil\l
+> continuar vencendo.
+
+@ BattleFrontier_BattleFactoryLobby_Text_SwappedForWeakMon
+< I swapped for a weak POKéMON…\n
+< I thought it was a good kind to have…\p
+< They wiped the floor with us…
+> Troquei por um POKéMON fraco…\n
+> Achei que era um bom tipo de ter…\p
+> Fomos esmagados…
+
+@ BattleFrontier_BattleFactoryLobby_Text_NeedToCheckOpponentsMons
+< Things haven't been going my way\n
+< at all.\p
+< You need to check your opponent's\n
+< POKéMON during battle to see if\l
+< they're any good.
+> As coisas não estão saindo como eu\n
+> queria.\p
+> É preciso olhar os POKéMON do\n
+> adversário durante a batalha para ver\l
+> se eles são bons.
+
+@ BattleFrontier_BattleFactoryLobby_Text_CantFigureOutStaffHints
+< You know how the staff here give you\n
+< a few hints about your next opponent?\p
+< Well, I'm a full-grown man, but I have\n
+< trouble figuring out their hints.
+> Sabe como o pessoal daqui dá umas\n
+> dicas sobre o próximo adversário?\p
+> Pois é, sou um homem feito, mas tenho\n
+> dificuldade de entender as dicas.
+
+@ BattleFrontier_BattleFactoryLobby_Text_RentalMonsAreVaried
+< Like, I'm really tough, but I get bored\n
+< really easily, so I just kept swapping\l
+< and battling over and over.\p
+< So anyway, when I kept entering\n
+< Battle Swap events, I noticed they\l
+< varied the rental POKéMON.
+> Tipo, eu sou muito forte, mas me\n
+> entedio fácil, então ficava trocando\l
+> e batalhando sem parar.\p
+> Enfim, de tanto participar de eventos\n
+> de Troca de Batalha, percebi que eles\l
+> variam os POKéMON de aluguel.
+
+@ BattleFrontier_BattleFactoryLobby_Text_RulesAreListed
+< The Battle Swap rules are listed.
+> As regras da Troca de Batalha estão\n
+> listadas.
+
+@ BattleFrontier_BattleFactoryLobby_Text_ReadWhichHeading
+< Which heading do you want to read?
+> Qual tópico deseja ler?
+
+@ BattleFrontier_BattleFactoryLobby_Text_ExplainBasicRules
+< In a Battle Swap event, you may use\n
+< only three POKéMON.\p
+< Whether you are renting or swapping,\n
+< your team may not have two or more\l
+< of the same POKéMON.
+> Nas Batalhas com Troca, você só pode\n
+> usar três POKéMON.\p
+> Tanto no aluguel quanto nas trocas, a\n
+> equipe deve ter apenas um POKéMON de\l
+> cada espécie.
+
+@ BattleFrontier_BattleFactoryLobby_Text_ExplainSwapPartnerRules
+< You may swap POKéMON only with\n
+< the TRAINER you have just defeated.\p
+< You may swap for only those POKéMON\n
+< used by the beaten TRAINER.
+> Você só pode trocar POKéMON com o\n
+> TREINADOR que acabou de derrotar.\p
+> Só é possível escolher entre os\n
+> POKéMON que ele usou na batalha.
+
+@ BattleFrontier_BattleFactoryLobby_Text_ExplainSwapNumberRules
+< After every battle you win, you may\n
+< swap for one of your defeated\l
+< opponent's POKéMON.\p
+< You will not be able to swap POKéMON\n
+< with the seventh TRAINER in the event.
+> Após cada vitória, você pode fazer uma\n
+> troca por um dos POKéMON do adversário\l
+> que derrotou.\p
+> Não é possível trocar POKéMON com o\n
+> sétimo TREINADOR do evento.
+
+@ BattleFrontier_BattleFactoryLobby_Text_ExplainSwapNotesRules
+< There are two key points to be aware\n
+< of when swapping POKéMON.\p
+< First, when swapping, you can't check\n
+< the stats of the POKéMON you are\l
+< about to receive.\p
+< Second, the POKéMON on your team\n
+< are lined up in sequence, depending on\l
+< the order in which you rented them.\p
+< This sequence remains unchanged\n
+< even when swaps are made.
+> Há dois detalhes importantes sobre a\n
+> troca de POKéMON.\p
+> Primeiro, na hora da troca, você não\n
+> pode consultar os atributos do POKéMON\l
+> que vai receber.\p
+> Segundo, os POKéMON da sua equipe\n
+> ficam alinhados na ordem em que você os\l
+> alugou.\p
+> Essa ordem não muda mesmo após as\n
+> trocas.
+
+@ BattleFrontier_BattleFactoryLobby_Text_ExplainOpenLvRules
+< In the Open Level, the rental POKéMON\n
+< and the opposing TRAINERS' POKéMON\l
+< are all Level 100.
+> No Nível Livre, os POKéMON de aluguel\n
+> e os dos TREINADORES adversários\l
+> são todos de Nível 100.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_HoldMonsChooseFromSelection
+< First, we will hold your POKéMON for\n
+< safekeeping.\p
+< You may then choose from our\n
+< selection of POKéMON.
+> Primeiro, vamos cuidar dos seus\n
+> POKéMON.\p
+> Depois, você poderá escolher entre os\n
+> POKéMON que temos à disposição.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_LetUsRestoreMons
+< Thank you for competing!\n
+< Let us restore your POKéMON!
+> Agradecemos por competir!\n
+> Vamos restaurar seus POKéMON!
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_ReadyFor2ndOpponent
+< The 2nd match is next!\n
+< Are you ready?
+> O 2º confronto é o próximo!\n
+> Podemos começar?
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_ReadyFor3rdOpponent
+< The 3rd match is next!\n
+< Are you ready?
+> O 3º confronto é o próximo!\n
+> Podemos começar?
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_ReadyFor4thOpponent
+< The 4th match is next!\n
+< Are you ready?
+> O 4º confronto é o próximo!\n
+> Podemos começar?
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_ReadyFor5thOpponent
+< The 5th match is next!\n
+< Are you ready?
+> O 5º confronto é o próximo!\n
+> Podemos começar?
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_ReadyFor6thOpponent
+< The 6th match is next!\n
+< Are you ready?
+> O 6º confronto é o próximo!\n
+> Podemos começar?
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_ReadyFor7thOpponent
+< Finally, the 7th match is next!\n
+< Are you ready?
+> Por fim, o 7º confronto é o próximo!\n
+> Podemos começar?
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_SaveAndQuitGame
+< Would you like to save and quit\n
+< the game?
+> Quer salvar e sair do jogo?
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_RetireFromChallenge
+< Would you like to retire from your\n
+< Battle Swap challenge?
+> Quer desistir do seu desafio de\n
+> Troca de Batalha?
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_InvestigatedUpcomingOpponent
+< I've conducted a little investigation\n
+< about your upcoming opponent.
+> Fiz uma pequena investigação sobre\n
+> seu próximo adversário.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_TrainerSkilledInNormalType
+< The TRAINER is apparently skilled\n
+< in the handling of the NORMAL type.
+> O TREINADOR parece dominar\n
+> o tipo NORMAL.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_TrainerSkilledInFireType
+< The TRAINER is apparently skilled\n
+< in the handling of the FIRE type.
+> O TREINADOR parece dominar\n
+> o tipo FOGO.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_TrainerSkilledInWaterType
+< The TRAINER is apparently skilled\n
+< in the handling of the WATER type.
+> O TREINADOR parece dominar\n
+> o tipo ÁGUA.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_TrainerSkilledInElectricType
+< The TRAINER is apparently skilled\n
+< in the handling of the ELECTRIC type.
+> O TREINADOR parece dominar\n
+> o tipo ELÉTRICO.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_TrainerSkilledInGrassType
+< The TRAINER is apparently skilled\n
+< in the handling of the GRASS type.
+> O TREINADOR parece dominar\n
+> o tipo PLANTA.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_TrainerSkilledInIceType
+< The TRAINER is apparently skilled\n
+< in the handling of the ICE type.
+> O TREINADOR parece dominar\n
+> o tipo GELO.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_TrainerSkilledInFightingType
+< The TRAINER is apparently skilled\n
+< in the handling of the FIGHTING type.
+> O TREINADOR parece dominar\n
+> o tipo LUTA.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_TrainerSkilledInPoisonType
+< The TRAINER is apparently skilled\n
+< in the handling of the POISON type.
+> O TREINADOR parece dominar\n
+> o tipo VENENO.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_TrainerSkilledInGroundType
+< The TRAINER is apparently skilled\n
+< in the handling of the GROUND type.
+> O TREINADOR parece dominar\n
+> o tipo TERRA.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_TrainerSkilledInFlyingType
+< The TRAINER is apparently skilled\n
+< in the handling of the FLYING type.
+> O TREINADOR parece dominar\n
+> o tipo VOADOR.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_TrainerSkilledInPsychicType
+< The TRAINER is apparently skilled\n
+< in the handling of the PSYCHIC type.
+> O TREINADOR parece dominar\n
+> o tipo PSÍQUICO.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_TrainerSkilledInBugType
+< The TRAINER is apparently skilled\n
+< in the handling of the BUG type.
+> O TREINADOR parece dominar\n
+> o tipo INSETO.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_TrainerSkilledInRockType
+< The TRAINER is apparently skilled\n
+< in the handling of the ROCK type.
+> O TREINADOR parece dominar\n
+> o tipo PEDRA.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_TrainerSkilledInGhostType
+< The TRAINER is apparently skilled\n
+< in the handling of the GHOST type.
+> O TREINADOR parece dominar\n
+> o tipo FANTASMA.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_TrainerSkilledInDragonType
+< The TRAINER is apparently skilled\n
+< in the handling of the DRAGON type.
+> O TREINADOR parece dominar\n
+> o tipo DRAGÃO.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_TrainerSkilledInDarkType
+< The TRAINER is apparently skilled\n
+< in the handling of the DARK type.
+> O TREINADOR parece dominar\n
+> o tipo TREVAS.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_TrainerSkilledInSteelType
+< The TRAINER is apparently skilled\n
+< in the handling of the STEEL type.
+> O TREINADOR parece dominar\n
+> o tipo AÇO.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_TrainerHasNoClearFavorite
+< The TRAINER appears to have no clear\n
+< favorites when it comes to type.
+> O TREINADOR parece não ter um tipo\n
+> favorito claro.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_StyleSlowAndSteady
+< The favorite battle style appears to\n
+< be slow and steady.
+> O estilo de batalha favorito parece\n
+> ser lento e constante.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_StyleEndurance
+< The favorite battle style appears to\n
+< be one of endurance.
+> O estilo de batalha favorito parece\n
+> ser o da resistência.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_StyleHighRisk
+< The favorite battle style appears to\n
+< be high risk, high return.
+> O estilo de batalha favorito parece\n
+> ser alto risco, alto retorno.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_StyleDependsOnFlow
+< The favorite battle style appears to\n
+< depend on the battle's flow.
+> O estilo de batalha favorito parece\n
+> depender do rumo da batalha.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_StyleTotalPreparation
+< The favorite battle style appears to\n
+< be one based on total preparation.
+> O estilo de batalha favorito parece\n
+> se basear em preparação total.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_StyleWeakenFoe
+< The favorite battle style appears\n
+< to be weakening the foe to start.
+> O estilo de batalha favorito parece\n
+> ser enfraquecer o inimigo primeiro.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_StyleFlexible
+< The favorite battle style appears to\n
+< be flexibly adaptable to the situation.
+> O estilo de batalha favorito parece\n
+> ser flexível e adaptável à situação.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_StyleImpossibleToPredict
+< The favorite battle style appears to\n
+< be impossible to predict.
+> O estilo de batalha favorito parece\n
+> ser impossível de prever.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_StyleUnrestrained
+< The favorite battle style appears to\n
+< be free-spirited and unrestrained.
+> O estilo de batalha favorito parece\n
+> ser livre e sem amarras.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_LikeToSwapMon
+< Before starting the battle, would you\n
+< like to swap a POKéMON?
+> Antes de começar a batalha, quer\n
+> trocar um POKéMON?
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_YourSwapIsComplete
+< Thank you!\n
+< Your POKéMON swap is complete.
+> Agradecemos!\n
+> Sua troca de POKéMON foi concluída.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_RightThisWay
+< Right this way, please!
+> Por aqui, por favor!
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_SavingDataPleaseWait
+< I am saving your data.\n
+< Please wait.
+> Estou salvando seus dados.\n
+> Aguarde.
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_RecordLatestBattle
+< Would you like to record your latest\n
+< battle on your FRONTIER PASS?
+> Quer registrar sua última batalha\n
+> no seu PASSE DA FRONTEIRA?
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_WaitFewMoments
+< Excuse me! Excuse me, please!\n
+< May I get you to wait a few moments?
+> Com licença! Com licença, por favor!\n
+> Pode esperar alguns instantes?
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_UnderstoodSirWillDo
+< …Uh-huh? What?! …Whoa!\n
+< Understood, sir! Will do!
+> …Hã? O quê?! …Uau!\n
+> Entendido, senhor! Pode deixar!
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_MessageFromHeadComeRightNow
+< Oh, my…\n
+< Sorry to keep you waiting!\p
+< I have a message from this facility's\n
+< boss, the FACTORY HEAD.\p
+< He says, “We're going to do it!\n
+< Come here right now!”
+> Ai, meu…\n
+> Desculpe a demora!\p
+> Tenho um recado do chefe desta\n
+> instalação, o CHEFE DA FÁBRICA.\p
+> Ele disse: “Vamos nessa!\n
+> Venha aqui agora mesmo!”
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_PreparedToFaceHead
+< The FACTORY HEAD is demanding you.\n
+< Are you prepared to face him?
+> O CHEFE DA FÁBRICA quer ver você.\n
+> Você aceita enfrentá-lo?
+
+@ BattleFrontier_BattleFactoryPreBattleRoom_Text_CantTellAnythingAboutHead
+< I'm terribly sorry, but I can't tell you\n
+< anything about the FACTORY HEAD.
+> Sinto muito, mas não posso contar\n
+> nada sobre o CHEFE DA FÁBRICA.
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_LetMeRestoreYourMons
+< Excellent…\n
+< Let me restore your POKéMON.
+> Excelente…\n
+> Deixe-me restaurar seus POKéMON.
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_PreparedFor2ndOpponent
+< The 2nd opponent is next.\n
+< Are you prepared?
+> O 2º adversário é o próximo.\n
+> Podemos continuar?
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_PreparedFor3rdOpponent
+< The 3rd opponent is next.\n
+< Are you prepared?
+> O 3º adversário é o próximo.\n
+> Podemos continuar?
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_PreparedFor4thOpponent
+< The 4th opponent is next.\n
+< Are you prepared?
+> O 4º adversário é o próximo.\n
+> Podemos continuar?
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_PreparedFor5thOpponent
+< The 5th opponent is next.\n
+< Are you prepared?
+> O 5º adversário é o próximo.\n
+> Podemos continuar?
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_PreparedFor6thOpponent
+< The 6th opponent is next.\n
+< Are you prepared?
+> O 6º adversário é o próximo.\n
+> Podemos continuar?
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_PreparedFor7thOpponent
+< The 7th opponent is next.\n
+< Are you prepared?
+> O 7º adversário é o próximo.\n
+> Podemos continuar?
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_SaveAndQuitGame
+< Would you like to save and quit\n
+< the game?
+> Quer salvar e sair do jogo?
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_WishToQuitChallenge
+< Do you wish to quit your challenge?
+> Deseja desistir do seu desafio?
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_SavingData
+< Saving the data.\n
+< Have patience…
+> Salvando os dados.\n
+> Tenha paciência…
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_RecordLastMatch
+< Do you wish to record your latest\n
+< match on your FRONTIER PASS?
+> Deseja registrar seu último confronto\n
+> no PASSE DA FRONTEIRA?
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_ChallengingPalaceMaven
+< And now…\p
+< By winning consistently, you have\n
+< earned the privilege of challenging\l
+< our master, the PALACE MAVEN…
+> E agora…\p
+> De tanto vencer, você ganhou o\n
+> privilégio de desafiar nosso mestre,\l
+> o SÁBIO DO PALÁCIO…
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_ReadyForPalaceMaven
+< I shall send for the PALACE MAVEN.\n
+< Are you ready?
+> Vou chamar o SÁBIO DO PALÁCIO.\n
+> Podemos continuar?
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_AnnounceArrivalOfSpenser
+< Let great fanfare announce the arrival\n
+< of the PALACE MAVEN, SPENSER!
+> Que uma grande fanfarra anuncie a\n
+> chegada do SÁBIO DO PALÁCIO, SPENSER!
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_SpenserFirstIntro
+< SPENSER: My physical being is with\n
+< POKéMON always!\p
+< My heart beats as one with\n
+< POKéMON always!\p
+< Young one of a TRAINER!\n
+< Do you believe in your POKéMON?\p
+< Can you believe them through\n
+< and through?\p
+< If your bonds of trust are frail,\n
+< you will never beat my brethren!
+> SPENSER: Meu corpo está sempre com\n
+> os POKéMON!\p
+> Meu coração bate em uníssono com\n
+> os POKéMON, sempre!\p
+> Jovem alma de TREINADOR!\n
+> Você acredita em seus POKéMON?\p
+> Consegue confiar neles de ponta\n
+> a ponta?\p
+> Se seus laços de confiança forem\n
+> frágeis, jamais vencerá meus irmãos!
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_ProveYourBondWithMons
+< The bond you share with your POKéMON!\n
+< Prove it to me here!
+> O laço que você tem com seus POKéMON!\n
+> Prove-o aqui!
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_SpenserPostSilverBattle
+< SPENSER: Gwahahah!\p
+< Hah, you never fell for my bluster!\n
+< Sorry for trying that stunt!\p
+< Here!\n
+< Bring me the thing!
+> SPENSER: Gwahahah!\p
+> Hah, você não caiu na minha\n
+> bazófia! Desculpe pela encenação!\p
+> Aqui!\n
+> Traga-me aquilo!
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_LetsSeeFrontierPass
+< My, my, if only you could maintain that\n
+< facade of distinguished authority…\p
+< Here!\n
+< Let's see your FRONTIER PASS!
+> Ora, ora, se ao menos o senhor\n
+> mantivesse essa fachada de autoridade\l
+> distinta…\p
+> Aqui!\n
+> Vamos ver seu PASSE DA FRONTEIRA!
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_ReceivedSpiritsSymbol
+< The Spirits Symbol was embossed on\n
+< the FRONTIER PASS!
+> O Símbolo de Espírito foi gravado no\n
+> PASSE DA FRONTEIRA!
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_SpenserAwaitNextTime
+< SPENSER: Your POKéMON's eyes are \n
+< truly clear and unclouded.\p
+< I will eagerly await the next\n
+< opportunity to see you.
+> SPENSER: Os olhos dos seus POKéMON\n
+> são verdadeiramente claros e límpidos.\p
+> Aguardarei com ansiedade a próxima\n
+> oportunidade de ver vocês.
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_SpenserThisTimeWontHoldBack
+< SPENSER: Gwahahah!\n
+< You've battled your way up again?\p
+< You must have developed a truly\n
+< formidable bond with your POKéMON.\p
+< So be it!\p
+< This time, I won't bluster or hold back.\n
+< This time, there's no fooling around.\p
+< Ready now?\n
+< Prepare to lose!
+> SPENSER: Gwahahah!\n
+> Você abriu caminho até aqui de novo?\p
+> Deve ter forjado um laço realmente\n
+> formidável com seus POKéMON.\p
+> Pois seja!\p
+> Desta vez, sem bazófia e sem me conter.\n
+> Desta vez, não há brincadeira.\p
+> Já podemos começar?\n
+> Prepare-se para perder!
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_Kaaah
+< … … …Kaaah!
+> … … …Kaaah!
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_SpenserYourTeamIsAdmirable
+< SPENSER: Well, that was some display!\n
+< Even fully unleashed, my brethren\l
+< could not overpower you.\p
+< Your team spirit is truly admirable!\p
+< Here!\n
+< Bring me that thing, will you?
+> SPENSER: Bem, que demonstração!\n
+> Mesmo totalmente liberados, meus\l
+> irmãos não conseguiram dominar vocês.\p
+> O espírito de equipe de vocês é\n
+> verdadeiramente admirável!\p
+> Aqui!\n
+> Traga-me aquilo, está bem?
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_HurryWithFrontierPass
+< My, my, if only you could maintain\n
+< a certain level of decorum…\p
+< Gaaah, here!\n
+< Hurry with that FRONTIER PASS, you!
+> Ora, ora, se ao menos o senhor\n
+> mantivesse um certo nível de decoro…\p
+> Aaargh, tome!\n
+> Mostre logo esse PASSE DA FRONTEIRA!
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_SpiritsSymbolTookGoldenShine
+< The Spirits Symbol took on\n
+< a golden shine!
+> O Símbolo de Espírito ganhou\n
+> um brilho dourado!
+
+@ BattleFrontier_BattlePalaceBattleRoom_Text_SpenserComeSeeMeAgain
+< SPENSER: Gwahahah!\p
+< Come see me time and again!\n
+< My brethren and I will be waiting!
+> SPENSER: Gwahahah!\p
+> Venha me ver sempre!\n
+> Meus irmãos e eu estaremos esperando!
+
+@ BattleFrontier_BattlePalaceCorridor_Text_PeopleAndMonAreSame
+< People and POKéMON, they are but\n
+< the same…\p
+< Their individual nature makes them\n
+< good at certain things, and not good\l
+< at others.
+> As pessoas e os POKéMON são iguais…\p
+> Sua natureza individual os torna bons\n
+> em certas coisas e ruins em outras.
+
+@ BattleFrontier_BattlePalaceCorridor_Text_LetMonDoWhatItLikes
+< Rather than trying to make a POKéMON\n
+< do what it dislikes, try to let it do\l
+< what it likes and is good at doing.\p
+< Put yourself in the POKéMON's position\n
+< and consider what moves it would like.
+> Em vez de tentar fazer um POKéMON\n
+> fazer o que não gosta, deixe que faça\l
+> o que gosta e sabe fazer bem.\p
+> Coloque-se no lugar do POKéMON e\n
+> pense em quais golpes ele gostaria.
+
+@ BattleFrontier_BattlePalaceCorridor_Text_MonDifferentWhenCornered
+< A POKéMON's nature is a remarkable\n
+< thing…\p
+< Some POKéMON behave in a completely\n
+< different way when they are cornered.
+> A natureza de um POKéMON é algo\n
+> notável…\p
+> Alguns POKéMON agem de um jeito\n
+> bem diferente quando encurralados.
+
+@ BattleFrontier_BattlePalaceCorridor_Text_BeginningToUnderstandNature
+< Are you beginning to understand how\n
+< a POKéMON's nature makes it behave?
+> Você já começa a entender como a\n
+> natureza de um POKéMON molda seu\l
+> comportamento?
+
+@ BattleFrontier_BattlePalaceCorridor_Text_HeartfeltBondBetweenYouAndMons
+< Ah… I see a strong, heartfelt bond\n
+< between you and your POKéMON…
+> Ah… Vejo um laço forte e sincero\n
+> entre você e seus POKéMON…
+
+@ BattleFrontier_BattlePalaceLobby_Text_WelcomeForSingleBattle
+< Where the hearts of TRAINERS\n
+< are put to the test.\p
+< I welcome you to the BATTLE PALACE.\p
+< I accept challenges to the SINGLE\n
+< BATTLE HALLS.
+> Onde o coração dos TREINADORES\n
+> é posto à prova.\p
+> Dou boas-vindas ao PALÁCIO DE BATALHA.\p
+> Aceito desafios nos SALÕES DE\n
+> BATALHA SIMPLES.
+
+@ BattleFrontier_BattlePalaceLobby_Text_TakeSingleBattleChallenge
+< Do you wish to take\n
+< the SINGLE BATTLE HALL challenge?
+> Deseja encarar o desafio do SALÃO\n
+> DE BATALHA SIMPLES?
+
+@ BattleFrontier_BattlePalaceLobby_Text_ExplainSingleBattleChallenge
+< In the BATTLE PALACE, there are\n
+< several auditoriums for SINGLE BATTLES\l
+< that are named SINGLE BATTLE HALLS.\p
+< The SINGLE BATTLES are conducted in\n
+< the usual way, except with one crucial\l
+< rule that must be obeyed.\p
+< TRAINERS are permitted only to switch\n
+< their POKéMON in and out.\p
+< TRAINERS are otherwise forbidden to\n
+< command their POKéMON.\p
+< The POKéMON are to behave according\n
+< to their nature and battle on their own.\p
+< You must put your trust in your\n
+< POKéMON and watch over them.\p
+< If you achieve the honor of beating\n
+< seven TRAINERS in succession,\l
+< we will present you with Battle Points.\p
+< If you want to interrupt your\n
+< challenge, you must save the game.\p
+< If you don't save before interrupting,\n
+< you will be disqualified.
+> No PALÁCIO DE BATALHA, há vários\n
+> auditórios para BATALHAS SIMPLES,\l
+> chamados SALÕES DE BATALHA SIMPLES.\p
+> As BATALHAS SIMPLES seguem o formato\n
+> usual, mas com uma regra fundamental\l
+> que deve ser obedecida.\p
+> A única ação permitida ao TREINADOR é\n
+> trocar o POKéMON que está em campo.\p
+> Fora isso, é proibido dar ordens aos\n
+> POKéMON.\p
+> Os POKéMON agem de acordo com sua\n
+> natureza e batalham por conta própria.\p
+> Confie em seus POKéMON e acompanhe a\n
+> batalha.\p
+> Quem tiver a honra de vencer sete\n
+> TREINADORES seguidos receberá\l
+> Pontos de Batalha.\p
+> Se precisar interromper o desafio,\n
+> salve o jogo.\p
+> Se interromper sem salvar,\n
+> haverá desclassificação.
+
+@ BattleFrontier_BattlePalaceLobby_Text_ReturnWhenFortified
+< When you have fortified your heart\n
+< and POKéMON, you must return.
+> Volte quando tiver fortalecido seu\n
+> coração e seus POKéMON.
+
+@ BattleFrontier_BattlePalaceLobby_Text_WhichChallenge
+< There are two BATTLE HALLS,\n
+< Level 50 and Open Level.\l
+< Which is your choice of a challenge?
+> Há dois SALÕES DE BATALHA: Nível 50 e\n
+> Nível Livre. Qual desafio deseja\l
+> encarar?
+
+@ BattleFrontier_BattlePalaceLobby_Text_NotEnoughValidMonsLv50
+< Sigh…\p
+< You do not have the three POKéMON\n
+< required for the challenge.\p
+< To enter, you must provide three\n
+< different kinds of POKéMON.\p
+< These POKéMON must all be of\n
+< Level 50 or lower.\p
+< They also must not be holding\n
+< the same kinds of items.\p
+< EGGS{STR_VAR_1} ineligible.\p
+< Come back when you have made\n
+< your preparations.
+> Ai, ai…\p
+> Você não tem os três POKéMON\n
+> necessários para este desafio.\p
+> Para participar, escolha três POKéMON\n
+> de espécies diferentes.\p
+> Eles devem ser todos de Nível 50\n
+> ou menos.\p
+> Eles também não podem segurar itens\n
+> iguais.\p
+> OVOS{STR_VAR_1} proibidos.\p
+> Volte quando terminar os preparativos.
+
+@ BattleFrontier_BattlePalaceLobby_Text_NotEnoughValidMonsLvOpen
+< Sigh…\p
+< You do not have the three POKéMON\n
+< required for the challenge.\p
+< To enter, you must provide three\n
+< different kinds of POKéMON.\p
+< They also must not be holding\n
+< the same kinds of items.\p
+< EGGS{STR_VAR_1} ineligible.\p
+< Come back when you have made\n
+< your preparations.
+> Ai, ai…\p
+> Você não tem os três POKéMON\n
+> necessários para este desafio.\p
+> Para participar, escolha três POKéMON\n
+> de espécies diferentes.\p
+> Eles também não podem segurar itens\n
+> iguais.\p
+> OVOS{STR_VAR_1} proibidos.\p
+> Volte quando terminar os preparativos.
+
+@ BattleFrontier_BattlePalaceLobby_Text_NowSelectThreeMons
+< Good. Now, you must select your\n
+< three POKéMON.
+> Muito bem. Agora escolha seus três\n
+> POKéMON.
+
+@ BattleFrontier_BattlePalaceLobby_Text_MustSaveBeforeChallenge2
+< I must save before I show you to\n
+< the BATTLE HALL. Is that okay?
+> Preciso salvar o jogo antes de levar\n
+> você ao SALÃO DE BATALHA. Tudo bem?
+
+@ BattleFrontier_BattlePalaceLobby_Text_FollowMe
+< Good.\n
+< Now, follow me.
+> Muito bem. Agora me acompanhe.
+
+@ BattleFrontier_BattlePalaceLobby_Text_ResultsWillBeRecorded
+< I feel privileged for having seen\n
+< your POKéMON's exploits.\p
+< The results will be recorded.\n
+< I must ask you to briefly wait.
+> Foi uma honra assistir às façanhas dos\n
+> seus POKéMON.\p
+> Vou registrar os resultados. Aguarde um\n
+> momento, por favor.
+
+@ BattleFrontier_BattlePalaceLobby_Text_FirmTrueBondsFor7WinStreak
+< To achieve a 7-win streak…\p
+< The bonds that bind your heart with\n
+< your POKéMON seem firm and true.
+> Sete vitórias seguidas…\p
+> Os laços que unem seu coração aos seus\n
+> POKéMON parecem fortes e verdadeiros.
+
+@ BattleFrontier_BattlePalaceLobby_Text_FeatWillBeRecorded
+< Your feat will be recorded.\n
+< I must ask you to briefly wait.
+> Vou registrar sua façanha. Aguarde um\n
+> momento, por favor.
+
+@ BattleFrontier_BattlePalaceLobby_Text_BattlePointsFor7WinStreak
+< For the feat of your 7-win streak,\n
+< we present you with Battle Point(s).
+> Pela façanha das sete vitórias\n
+> seguidas, entregamos a você estes\l
+> Pontos de Batalha.
+
+@ BattleFrontier_BattlePalaceLobby_Text_NoSpaceForPrize
+< You seem to have no space for\n
+< our prize.\p
+< You should return when you have\n
+< organized your BAG.
+> Parece que não há espaço para o nosso\n
+> prêmio.\p
+> Volte depois de organizar sua MOCHILA.
+
+@ BattleFrontier_BattlePalaceLobby_Text_WeHaveBeenWaiting
+< We have been waiting for you…
+> Estávamos esperando por você…
+
+@ BattleFrontier_BattlePalaceLobby_Text_MustSaveBeforeChallenge
+< I must save before I show you to\n
+< the BATTLE HALL. Is that okay?
+> Preciso salvar o jogo antes de levar\n
+> você ao SALÃO DE BATALHA. Tudo bem?
+
+@ BattleFrontier_BattlePalaceLobby_Text_FailedToSaveBeforeEndingChallenge
+< Sigh…\p
+< You failed to save before you ended\n
+< your challenge the last time.\p
+< As a result, your challenge has been\n
+< disqualified. It is most unfortunate.
+> Ai, ai…\p
+> Da última vez, você encerrou o desafio\n
+> sem salvar.\p
+> Por isso, seu desafio foi\n
+> desclassificado. Que pena.
+
+@ BattleFrontier_BattlePalaceLobby_Text_ReceivedPrize
+% var STR_VAR_1=80
+< {PLAYER} received the prize\n
+< {STR_VAR_1}.
+> {PLAYER} recebeu o prêmio:\n
+> {STR_VAR_1}.
+
+@ BattleFrontier_BattlePalaceLobby_Text_LadyCanTellWhatMonsThink
+< For a hardy fellow like me,\n
+< hardy POKéMON are the best.\p
+< Offense is the best defense!\n
+< A relentless attack is the ultimate!\p
+< But that's not what I wanted to chat\n
+< about.\p
+< Every so often a really cute lady\n
+< swings by here.\p
+< She says that she can tell what\n
+< POKéMON are thinking.\p
+< I don't know about that part,\n
+< but she is really cute.\p
+< Huh?\n
+< Why are you looking at me like that?
+> Para um sujeito durão como eu,\n
+> POKéMON durões são os melhores.\p
+> Ataque é a melhor defesa!\n
+> Um ataque implacável é o supremo!\p
+> Mas não era disso que eu queria\n
+> falar.\p
+> De vez em quando passa por aqui uma\n
+> moça muito fofa.\p
+> Ela diz que consegue saber o que os\n
+> POKéMON estão pensando.\p
+> Não sei se isso é verdade,\n
+> mas ela é muito fofa.\p
+> Hã?\n
+> Por que está me olhando assim?
+
+@ BattleFrontier_BattlePalaceLobby_Text_NatureAndMovesKeyHere
+< Hmm…\p
+< It appears that the nature of POKéMON\n
+< and the moves that they have been\l
+< taught are the keys to battle here.\p
+< To be more precise, it's how well\n
+< the moves match the nature of\l
+< the POKéMON.\p
+< If your POKéMON is in trouble and\n
+< unable to live up to its potential,\l
+< you may need to examine how well\l
+< its moves match its nature.
+> Hmm…\p
+> Parece que a natureza dos POKéMON e os\n
+> golpes que aprenderam são a chave da\l
+> batalha aqui.\p
+> Para ser mais preciso, o que importa é\n
+> o quanto os golpes combinam com a\l
+> natureza do POKéMON.\p
+> Se seu POKéMON está em apuros e não\n
+> consegue mostrar seu potencial, talvez\l
+> seja preciso avaliar o quanto seus\l
+> golpes combinam com sua natureza.
+
+@ BattleFrontier_BattlePalaceLobby_Text_MonDocileButTransforms
+< My POKéMON is usually very docile.\p
+< But when it's in a BATTLE HALL,\n
+< it sometimes seems to become\l
+< transformed into something wicked!\p
+< It becomes totally intimidating.\n
+< It's shocking, even.
+> Meu POKéMON costuma ser muito dócil.\p
+> Mas, num SALÃO DE BATALHA, às vezes\n
+> parece se transformar em algo\l
+> malévolo!\p
+> Fica totalmente intimidante.\n
+> Chega a ser chocante.
+
+@ BattleFrontier_BattlePalaceLobby_Text_WhatNatureFavorsChippingAway
+< I wonder what sort of nature a POKéMON\n
+< would have if it favored enfeebling its\l
+< opponents and chipping away slowly.\p
+< I'd be surprised if it was a LAX nature.\p
+< But, nah, that can't be right.
+> Fico me perguntando que natureza teria\n
+> um POKéMON que preferisse enfraquecer\l
+> os adversários, desgastando-os aos\l
+> poucos.\p
+> Eu ficaria surpreso se fosse uma\n
+> natureza RELAPSA.\p
+> Mas, não, isso não pode estar certo.
+
+@ BattleFrontier_BattlePalaceLobby_Text_WelcomeForDoubleBattle
+< Where the hearts of TRAINERS\n
+< are put to the test.\p
+< I welcome you to the BATTLE PALACE.\p
+< I accept challenges to the DOUBLE\n
+< BATTLE HALLS.
+> Onde o coração dos TREINADORES\n
+> é posto à prova.\p
+> Dou boas-vindas ao PALÁCIO DE BATALHA.\p
+> Aceito desafios nos SALÕES DE\n
+> BATALHA DUPLA.
+
+@ BattleFrontier_BattlePalaceLobby_Text_TakeDoubleBattleChallenge
+< Do you wish to take\n
+< the DOUBLE BATTLE HALL challenge?
+> Deseja encarar o desafio do SALÃO\n
+> DE BATALHA DUPLA?
+
+@ BattleFrontier_BattlePalaceLobby_Text_ExplainDoubleBattleChallenge
+< In the BATTLE PALACE, there are\n
+< several auditoriums for DOUBLE BATTLES\l
+< that are named DOUBLE BATTLE HALLS.\p
+< The DOUBLE BATTLES are conducted in\n
+< the usual way, except with one crucial\l
+< rule that must be obeyed.\p
+< TRAINERS are permitted only to switch\n
+< their POKéMON in and out.\p
+< TRAINERS are otherwise forbidden to\n
+< command their POKéMON.\p
+< The POKéMON are to behave according\n
+< to their nature and battle on their own.\p
+< You must put your trust in your\n
+< POKéMON and watch over them.\p
+< If you achieve the honor of beating\n
+< seven TRAINERS in succession,\l
+< we will present you with Battle Points.\p
+< If you want to interrupt your\n
+< challenge, please save the game.\p
+< If you don't save before interrupting,\n
+< you will be disqualified.
+> No PALÁCIO DE BATALHA, há vários\n
+> auditórios para BATALHAS DUPLAS,\l
+> chamados SALÕES DE BATALHA DUPLA.\p
+> As BATALHAS DUPLAS seguem o formato\n
+> usual, mas com uma regra fundamental\l
+> que deve ser obedecida.\p
+> A única ação permitida ao TREINADOR é\n
+> trocar os POKéMON que estão em campo.\p
+> Fora isso, é proibido dar ordens aos\n
+> POKéMON.\p
+> Os POKéMON agem de acordo com sua\n
+> natureza e batalham por conta própria.\p
+> Confie em seus POKéMON e acompanhe a\n
+> batalha.\p
+> Quem tiver a honra de vencer sete\n
+> TREINADORES seguidos receberá\l
+> Pontos de Batalha.\p
+> Se precisar interromper o desafio,\n
+> salve o jogo.\p
+> Se interromper sem salvar,\n
+> haverá desclassificação.
+
+@ BattleFrontier_BattlePalaceLobby_Text_ToDefeatMavenAnd7Trainers
+< To defeat the PALACE MAVEN\n
+< and seven TRAINERS in a row…
+> Derrotar o SÁBIO DO PALÁCIO e\n
+> sete TREINADORES seguidos…
+
+@ BattleFrontier_BattlePalaceLobby_Text_PresentYouWithBattlePoints
+< In honor of the bond you share with\n
+< your POKéMON, we present you with\l
+< these Battle Point(s).
+> Em honra ao laço que você tem com\n
+> seus POKéMON, entregamos a você\l
+> estes Pontos de Batalha.
+
+@ BattleFrontier_BattlePalaceLobby_Text_LikeToRecordMatch
+< Would you like to record your latest\n
+< BATTLE PALACE match on your\l
+< FRONTIER PASS?
+> Quer registrar seu último confronto do\n
+> PALÁCIO DE BATALHA no seu PASSE DA\l
+> FRONTEIRA?
+
+@ BattleFrontier_BattlePalaceLobby_Text_RulesAreListed
+< The BATTLE HALL rules are listed.
+> As regras do SALÃO DE BATALHA estão\n
+> listadas.
+
+@ BattleFrontier_BattlePalaceLobby_Text_ReadWhichHeading
+< Which heading do you want to read?
+> Qual tópico deseja ler?
+
+@ BattleFrontier_BattlePalaceLobby_Text_ExplainRulesBasics
+< Here, POKéMON are required to think\n
+< and battle by themselves.\p
+< Unlike in the wild, POKéMON that live\n
+< with people behave differently\l
+< depending on their nature.
+> Aqui, os POKéMON precisam pensar e\n
+> batalhar por conta própria.\p
+> Ao contrário dos selvagens, os POKéMON\n
+> que vivem com pessoas agem de formas\l
+> diferentes conforme sua natureza.
+
+@ BattleFrontier_BattlePalaceLobby_Text_ExplainRulesNature
+< Depending on its nature, a POKéMON\n
+< may prefer to attack no matter what.\p
+< Another POKéMON may prefer to protect\n
+< itself from any harm.\p
+< Yet another may enjoy vexing or\n
+< confounding its foes.\p
+< Due to its nature, a POKéMON\n
+< will have favorite moves that it is good\l
+< at using.\p
+< It may also dislike certain moves that\n
+< it has trouble using.
+> Dependendo da natureza, um POKéMON\n
+> pode preferir atacar a qualquer custo.\p
+> Outro pode preferir se proteger de todo\n
+> perigo.\p
+> Um terceiro pode gostar de provocar ou\n
+> confundir os adversários.\p
+> Conforme sua natureza, cada POKéMON\n
+> terá golpes favoritos que sabe usar\l
+> bem.\p
+> Também pode não gostar de certos\n
+> golpes que tem dificuldade de usar.
+
+@ BattleFrontier_BattlePalaceLobby_Text_ExplainRulesMoves
+< There are offensive moves that inflict\n
+< direct damage on the foe.\p
+< There are defensive moves that are\n
+< used to prepare for enemy attacks or\l
+< used to heal HP and so on.\p
+< There are also other somewhat-odd\n
+< moves that may enfeeble the foes with\l
+< stat problems including poison and \l
+< paralysis.\p
+< POKéMON will consider using moves in\n
+< these three categories.
+> Há golpes ofensivos que causam dano\n
+> direto ao adversário.\p
+> Já os golpes defensivos servem para se\n
+> preparar para ataques, recuperar PS e\l
+> muito mais.\p
+> Há também golpes curiosos que podem\n
+> enfraquecer o inimigo com problemas de\l
+> estado, como veneno e paralisia.\p
+> Os POKéMON vão considerar golpes\n
+> dessas três categorias.
+
+@ BattleFrontier_BattlePalaceLobby_Text_ExplainRulesUnderpowered
+< When not under command by its TRAINER,\n
+< a POKéMON may be unable to effectively\l
+< use certain moves.\p
+< A POKéMON is not good at using any\n
+< move that it dislikes.\p
+< If a POKéMON only knows moves that\n
+< do not match its nature, it will often\l
+< be unable to live up to its potential.
+> Sem ordens do TREINADOR, o POKéMON\n
+> pode não conseguir usar bem certos\l
+> golpes.\p
+> Um POKéMON tem dificuldade de usar\n
+> golpes de que não gosta.\p
+> Se só conhecer golpes que não combinam\n
+> com sua natureza, dificilmente mostrará\l
+> todo o seu potencial.
+
+@ BattleFrontier_BattlePalaceLobby_Text_ExplainRulesWhenInDanger
+< Depending on its nature, a POKéMON may\n
+< start using moves that don't match its\l
+< nature when it is in trouble.\p
+< If a POKéMON begins behaving oddly\n
+< in a pinch, watch it carefully.
+> Dependendo da natureza, um POKéMON em\n
+> apuros pode começar a usar golpes que\l
+> não combinam com ela.\p
+> Se ele agir de um jeito estranho num\n
+> momento difícil, observe com atenção.
+
+@ BattleDome_Text_Potential1
+< The best candidate to be a champ!
+> A melhor aposta ao título!
+
+@ BattleDome_Text_Potential2
+< A sure-finalist team.
+> Uma equipe finalista garantida.
+
+@ BattleDome_Text_Potential3
+< A likely top-three finisher.
+> Provável equipe do top 3.
+
+@ BattleDome_Text_Potential4
+< A candidate to finish first.
+> Candidata ao primeiro lugar.
+
+@ BattleDome_Text_Potential5
+< A team with top-class potential.
+> Equipe com potencial de elite.
+
+@ BattleDome_Text_Potential6
+< The dark horse team this tournament.
+> A zebra deste torneio.
+
+@ BattleDome_Text_Potential7
+< A better-than-average team.
+> Uma equipe acima da média.
+
+@ BattleDome_Text_Potential8
+< This tournament's average team.
+> A equipe mediana deste torneio.
+
+@ BattleDome_Text_Potential9
+< A team with average potential.
+> Equipe com potencial médio.
+
+@ BattleDome_Text_Potential10
+< A weaker-than-average team.
+> Uma equipe abaixo da média.
+
+@ BattleDome_Text_Potential11
+< A team looking for its first win.
+> Equipe à procura da primeira vitória.
+
+@ BattleDome_Text_Potential12
+< One win will make this team proud.
+> Uma vitória deixaria a equipe feliz.
+
+@ BattleDome_Text_Potential13
+< Overall, a weak team.
+> No geral, uma equipe fraca.
+
+@ BattleDome_Text_Potential14
+< A team with very low potential.
+> Equipe com potencial muito baixo.
+
+@ BattleDome_Text_Potential15
+< A team unlikely to win the tournament.
+> Equipe com poucas chances no torneio.
+
+@ BattleDome_Text_Potential16
+< The team most unlikely to win.
+> A equipe com menos chance de vencer.
+
+@ BattleDome_Text_PotentialDomeAceTucker
+< The perfect, invincible superstar!
+> A superestrela perfeita e invencível!
+
+@ BattleDome_Text_StyleRiskDisaster
+< Willing to risk total disaster at times.
+> Às vezes arrisca o desastre total.
+
+@ BattleDome_Text_StyleEndureLongBattles
+< Skilled at enduring long battles.
+> Tem fôlego para batalhas longas.
+
+@ BattleDome_Text_StyleVariesTactics
+< Varies tactics to suit the opponent.
+> Muda de tática conforme o adversário.
+
+@ BattleDome_Text_StyleToughWinningPattern
+< Has a tough winning pattern.
+> Tem um padrão de vitória sólido.
+
+@ BattleDome_Text_StyleUsesVeryRareMove
+< Occasionally uses a very rare move.
+> Às vezes usa um golpe raríssimo.
+
+@ BattleDome_Text_StyleUsesStartlingMoves
+< Uses startling and disruptive moves.
+> Usa golpes surpreendentes e incômodos.
+
+@ BattleDome_Text_StyleConstantlyWatchesHP
+< Constantly watches HP in battle.
+> Vigia o PS o tempo todo na batalha.
+
+@ BattleDome_Text_StyleStoresAndLoosesPower
+< Good at storing then loosing power.
+> Sabe acumular e liberar poder.
+
+@ BattleDome_Text_StyleEnfeeblesFoes
+< Skilled at enfeebling foes.
+> Tem talento para enfraquecer inimigos.
+
+@ BattleDome_Text_StylePrefersLuckTactics
+< Prefers tactics that rely on luck.
+> Prefere táticas que dependem de sorte.
+
+@ BattleDome_Text_StyleRegalAtmosphere
+< Attacks with a regal atmosphere.
+> Ataca com um ar majestoso.
+
+@ BattleDome_Text_StylePowerfulLowPPMoves
+< Attacks with powerful, low-PP moves.
+> Ataca com golpes fortes e de pouco PP.
+
+@ BattleDome_Text_StyleEnfeebleThenAttack
+< Skilled at enfeebling, then attacking.
+> Enfraquece primeiro e depois ataca.
+
+@ BattleDome_Text_StyleBattlesWhileEnduring
+< Battles while enduring all attacks.
+> Batalha aguentando todos os ataques.
+
+@ BattleDome_Text_StyleUpsetsFoesEmotionally
+< Skilled at upsetting foes emotionally.
+> Sabe abalar o inimigo emocionalmente.
+
+@ BattleDome_Text_StyleStrongAndStraightforward
+< Uses strong and straightforward moves.
+> Usa golpes fortes e diretos.
+
+@ BattleDome_Text_StyleAggressivelyStrongMoves
+< Aggressively uses strong moves.
+> Usa golpes fortes com agressividade.
+
+@ BattleDome_Text_StyleCleverlyDodgesAttacks
+< Battles while cleverly dodging attacks.
+> Batalha esquivando-se com astúcia.
+
+@ BattleDome_Text_StyleUsesUpsettingMoves
+< Skilled at using upsetting attacks.
+> Sabe usar ataques perturbadores.
+
+@ BattleDome_Text_StyleUsesPopularMoves
+< Uses many popular moves.
+> Usa muitos golpes populares.
+
+@ BattleDome_Text_StyleHasPowerfulComboMoves
+< Has moves for powerful combinations.
+> Tem golpes para combos poderosos.
+
+@ BattleDome_Text_StyleUsesHighProbabilityMoves
+< Uses high-probability attacks.
+> Usa ataques de alta probabilidade.
+
+@ BattleDome_Text_StyleAggressivelySpectacularMoves
+< Aggressively uses spectacular moves.
+> Usa golpes espetaculares na raça.
+
+@ BattleDome_Text_StyleEmphasizesOffenseOverDefense
+< Emphasizes offense over defense.
+> Valoriza o ataque mais que a defesa.
+
+@ BattleDome_Text_StyleEmphasizesDefenseOverOffense
+< Emphasizes defense over offense.
+> Valoriza a defesa mais que o ataque.
+
+@ BattleDome_Text_StyleAttacksQuicklyStrongMoves
+< Attacks quickly with strong moves.
+> Ataca rápido com golpes fortes.
+
+@ BattleDome_Text_StyleUsesAddedEffectMoves
+< Often uses moves with added effects.
+> Costuma usar golpes com efeito extra.
+
+@ BattleDome_Text_StyleUsesBalancedMixOfMoves
+< Uses a well-balanced mix of moves.
+> Usa uma mistura equilibrada de golpes.
+
+@ BattleDome_Text_StyleSampleMessage1
+< This is sample message 1.
+> Esta é a mensagem de exemplo 1.
+
+@ BattleDome_Text_StyleSampleMessage2
+< This is sample message 2.
+> Esta é a mensagem de exemplo 2.
+
+@ BattleDome_Text_StyleSampleMessage3
+< This is sample message 3.
+> Esta é a mensagem de exemplo 3.
+
+@ BattleDome_Text_StyleSampleMessage4
+< This is sample message 4.
+> Esta é a mensagem de exemplo 4.
+
+@ BattleDome_Text_EmphasizesHPAndAtk
+< Emphasizes HP and ATTACK.
+> Dá ênfase a PS e ATAQUE.
+
+@ BattleDome_Text_EmphasizesHPAndDef
+< Emphasizes HP and DEFENSE.
+> Dá ênfase a PS e DEFESA.
+
+@ BattleDome_Text_EmphasizesHPAndSpeed
+< Emphasizes HP and SPEED.
+> Dá ênfase a PS e VELOCIDADE.
+
+@ BattleDome_Text_EmphasizesHPAndSpAtk
+< Emphasizes HP and SP. ATTACK.
+> Dá ênfase a PS e AT. ESP.
+
+@ BattleDome_Text_EmphasizesHPAndSpDef
+< Emphasizes HP and SP. DEFENSE.
+> Dá ênfase a PS e DEF. ESP.
+
+@ BattleDome_Text_EmphasizesAtkAndDef
+< Emphasizes ATTACK and DEFENSE.
+> Dá ênfase a ATAQUE e DEFESA.
+
+@ BattleDome_Text_EmphasizesAtkAndSpeed
+< Emphasizes ATTACK and SPEED.
+> Dá ênfase a ATAQUE e VELOCIDADE.
+
+@ BattleDome_Text_EmphasizesAtkAndSpAtk
+< Emphasizes ATTACK and SP. ATTACK.
+> Dá ênfase a ATAQUE e AT. ESP.
+
+@ BattleDome_Text_EmphasizesAtkAndSpDef
+< Emphasizes ATTACK and SP. DEFENSE.
+> Dá ênfase a ATAQUE e DEF. ESP.
+
+@ BattleDome_Text_EmphasizesDefAndSpeed
+< Emphasizes DEFENSE and SPEED.
+> Dá ênfase a DEFESA e VELOCIDADE.
+
+@ BattleDome_Text_EmphasizesDefAndSpAtk
+< Emphasizes DEFENSE and SP. ATTACK.
+> Dá ênfase a DEFESA e AT. ESP.
+
+@ BattleDome_Text_EmphasizesDefAndSpDef
+< Emphasizes DEFENSE and SP. DEFENSE.
+> Dá ênfase a DEFESA e DEF. ESP.
+
+@ BattleDome_Text_EmphasizesSpeedAndSpAtk
+< Emphasizes SPEED and SP. ATTACK.
+> Dá ênfase a VELOCIDADE e AT. ESP.
+
+@ BattleDome_Text_EmphasizesSpeedAndSpDef
+< Emphasizes SPEED and SP. DEFENSE.
+> Dá ênfase a VELOCIDADE e DEF. ESP.
+
+@ BattleDome_Text_EmphasizesSpAtkAndSpDef
+< Emphasizes SP. ATTACK and SP. DEFENSE.
+> Dá ênfase a AT. ESP. e DEF. ESP.
+
+@ BattleDome_Text_EmphasizesHP
+< Emphasizes HP.
+> Dá ênfase ao PS.
+
+@ BattleDome_Text_EmphasizesAtk
+< Emphasizes ATTACK.
+> Dá ênfase ao ATAQUE.
+
+@ BattleDome_Text_EmphasizesDef
+< Emphasizes DEFENSE.
+> Dá ênfase à DEFESA.
+
+@ BattleDome_Text_EmphasizesSpeed
+< Emphasizes SPEED.
+> Dá ênfase à VELOCIDADE.
+
+@ BattleDome_Text_EmphasizesSpAtk
+< Emphasizes SP. ATTACK.
+> Dá ênfase ao AT. ESP.
+
+@ BattleDome_Text_EmphasizesSpDef
+< Emphasizes SP. DEFENSE.
+> Dá ênfase à DEF. ESP.
+
+@ BattleDome_Text_NeglectsHPAndAtk
+< Neglects HP and ATTACK.
+> Negligencia PS e ATAQUE.
+
+@ BattleDome_Text_NeglectsHPAndDef
+< Neglects HP and DEFENSE.
+> Negligencia PS e DEFESA.
+
+@ BattleDome_Text_NeglectsHPAndSpeed
+< Neglects HP and SPEED.
+> Negligencia PS e VELOCIDADE.
+
+@ BattleDome_Text_NeglectsHPAndSpAtk
+< Neglects HP and SP. ATTACK.
+> Negligencia PS e AT. ESP.
+
+@ BattleDome_Text_NeglectsHPAndSpDef
+< Neglects HP and SP. DEFENSE.
+> Negligencia PS e DEF. ESP.
+
+@ BattleDome_Text_NeglectsAtkAndDef
+< Neglects ATTACK and DEFENSE.
+> Negligencia ATAQUE e DEFESA.
+
+@ BattleDome_Text_NeglectsAtkAndSpeed
+< Neglects ATTACK and SPEED.
+> Negligencia ATAQUE e VELOCIDADE.
+
+@ BattleDome_Text_NeglectsAtkAndSpAtk
+< Neglects ATTACK and SP. ATTACK.
+> Negligencia ATAQUE e AT. ESP.
+
+@ BattleDome_Text_NeglectsAtkAndSpDef
+< Neglects ATTACK and SP. DEFENSE.
+> Negligencia ATAQUE e DEF. ESP.
+
+@ BattleDome_Text_NeglectsDefAndSpeed
+< Neglects DEFENSE and SPEED.
+> Negligencia DEFESA e VELOCIDADE.
+
+@ BattleDome_Text_NeglectsDefAndSpAtk
+< Neglects DEFENSE and SP. ATTACK.
+> Negligencia DEFESA e AT. ESP.
+
+@ BattleDome_Text_NeglectsDefAndSpDef
+< Neglects DEFENSE and SP. DEFENSE.
+> Negligencia DEFESA e DEF. ESP.
+
+@ BattleDome_Text_NeglectsSpeedAndSpAtk
+< Neglects SPEED and SP. ATTACK.
+> Negligencia VELOCIDADE e AT. ESP.
+
+@ BattleDome_Text_NeglectsSpeedAndSpDef
+< Neglects SPEED and SP. DEFENSE.
+> Negligencia VELOCIDADE e DEF. ESP.
+
+@ BattleDome_Text_NeglectsSpAtkAndSpDef
+< Neglects SP. ATTACK and SP. DEFENSE.
+> Negligencia AT. ESP. e DEF. ESP.
+
+@ BattleDome_Text_NeglectsHP
+< Neglects HP.
+> Negligencia o PS.
+
+@ BattleDome_Text_NeglectsAtk
+< Neglects ATTACK.
+> Negligencia o ATAQUE.
+
+@ BattleDome_Text_NeglectsDef
+< Neglects DEFENSE.
+> Negligencia a DEFESA.
+
+@ BattleDome_Text_NeglectsSpeed
+< Neglects SPEED.
+> Negligencia a VELOCIDADE.
+
+@ BattleDome_Text_NeglectsSpAtk
+< Neglects SP. ATTACK.
+> Negligencia o AT. ESP.
+
+@ BattleDome_Text_NeglectsSpDef
+< Neglects SP. DEFENSE.
+> Negligencia a DEF. ESP.
+
+@ BattleDome_Text_RaisesMonsWellBalanced
+< Raises POKéMON in a well-balanced way.
+> Treina os POKéMON de forma equilibrada.
+
+@ BattleDome_Text_LetTheBattleBegin
+< Let the battle begin!
+> Que comece a batalha!
+
+@ BattleDome_Text_TrainerWonUsingMove
+< {STR_VAR_1} won using {STR_VAR_2}!
+> {STR_VAR_1} venceu com {STR_VAR_2}!
+
+@ BattleDome_Text_TrainerBecameChamp
+< {STR_VAR_1} became the champ!
+> {STR_VAR_1} conquistou o título!
+
+@ BattleDome_Text_TrainerWonByDefault
+< {STR_VAR_1} won by default!
+> {STR_VAR_1} venceu por W.O.!
+
+@ BattleDome_Text_TrainerWonOutrightByDefault
+< {STR_VAR_1} won outright by default!
+> {STR_VAR_1} levou o título por W.O.!
+
+@ BattleDome_Text_TrainerWonNoMoves
+< {STR_VAR_1} won without using a move!
+> {STR_VAR_1} venceu sem usar golpes!
+
+@ BattleDome_Text_TrainerWonOutrightNoMoves
+< {STR_VAR_1} won outright with no moves!
+> {STR_VAR_1} levou o título sem golpes!
+
+@ BattleDome_Text_Round1Match1
+< Round 1, Match 1
+> Rodada 1, Confronto 1
+
+@ BattleDome_Text_Round1Match2
+< Round 1, Match 2
+> Rodada 1, Confronto 2
+
+@ BattleDome_Text_Round1Match3
+< Round 1, Match 3
+> Rodada 1, Confronto 3
+
+@ BattleDome_Text_Round1Match4
+< Round 1, Match 4
+> Rodada 1, Confronto 4
+
+@ BattleDome_Text_Round1Match5
+< Round 1, Match 5
+> Rodada 1, Confronto 5
+
+@ BattleDome_Text_Round1Match6
+< Round 1, Match 6
+> Rodada 1, Confronto 6
+
+@ BattleDome_Text_Round1Match7
+< Round 1, Match 7
+> Rodada 1, Confronto 7
+
+@ BattleDome_Text_Round1Match8
+< Round 1, Match 8
+> Rodada 1, Confronto 8
+
+@ BattleDome_Text_Round2Match1
+< Round 2, Match 1
+> Rodada 2, Confronto 1
+
+@ BattleDome_Text_Round2Match2
+< Round 2, Match 2
+> Rodada 2, Confronto 2
+
+@ BattleDome_Text_Round2Match3
+< Round 2, Match 3
+> Rodada 2, Confronto 3
+
+@ BattleDome_Text_Round2Match4
+< Round 2, Match 4
+> Rodada 2, Confronto 4
+
+@ BattleDome_Text_SemifinalMatch1
+< Semifinal Match 1
+> Semifinal, Confronto 1
+
+@ BattleDome_Text_SemifinalMatch2
+< Semifinal Match 2
+> Semifinal, Confronto 2
+
+@ BattleDome_Text_FinalMatch
+< Final Match
+> Confronto Final
+
+@ gText_AnabelWonSilver
+< It's very disappointing…
+> É muito decepcionante…
+
+@ gText_AnabelDefeatSilver
+< Okay, I understand…
+> Certo, eu entendo…
+
+@ gText_AnabelWonGold
+< I'm terribly sorry…
+> Sinto muitíssimo…
+
+@ gText_AnabelDefeatGold
+< Thank you…
+> Obrigada…
+
+@ gText_TuckerWonSilver
+< Ahahaha! Aren't you embarrassed?\n
+< Everyone's watching!
+> Ahahaha! Não está com vergonha?\n
+> Todo mundo está olhando!
+
+@ gText_TuckerDefeatSilver
+< Grr…\n
+< What the…
+> Grr…\n
+> Mas o quê…
+
+@ gText_TuckerWonGold
+< My DOME ACE title isn't just for show!
+> Meu título de ÁS DO DOMO não é só\n
+> fachada!
+
+@ gText_TuckerDefeatGold
+< Ahahaha!\n
+< You're inspiring!
+> Ahahaha!\n
+> Você me inspira!
+
+@ gText_NolandWonSilver
+< Way to work!\n
+< That was a good lesson, eh?
+> Mandei bem!\n
+> Foi uma boa lição, hein?
+
+@ gText_NolandDefeatSilver
+< Good job!\n
+< You know what you're doing!
+> Bom trabalho!\n
+> Você sabe o que está fazendo!
+
+@ gText_NolandWonGold
+< Hey, hey, hey!\n
+< You're finished already?
+> Ei, ei, ei!\n
+> Já acabou?
+
+@ gText_NolandDefeatGold
+< What happened here?
+> O que foi que aconteceu aqui?
+
+@ gText_LucyWonSilver
+< Humph…
+> Humpf…
+
+@ gText_LucyDefeatSilver
+< Urk…
+> Urgh…
+
+@ gText_LucyWonGold
+< Hah!
+> Hah!
+
+@ gText_LucyDefeatGold
+< Darn!
+> Droga!
+
+@ gText_GretaWonSilver
+< Oh, come on!\n
+< You have to try harder than that!
+> Ah, qual é!\n
+> Tem que se esforçar mais que isso!
+
+@ gText_GretaDefeatSilver
+< No way!\n
+< Good job!
+> Não acredito!\n
+> Bom trabalho!
+
+@ gText_GretaWonGold
+< Heheh!\n
+< What did you expect?
+> Hehe!\n
+> O que esperava?
+
+@ gText_GretaDefeatGold
+< Huh?\n
+< Are you serious?!
+> Hã?\n
+> Tá falando sério?!
+
+@ gText_SpenserWonSilver
+< Your POKéMON are wimpy because\n
+< you're wimpy as a TRAINER!
+> Seus POKéMON são fracotes porque\n
+> sua forma de treinar é fraca!
+
+@ gText_SpenserDefeatSilver
+< Ah…\n
+< Now this is something else…
+> Ah…\n
+> Isto, sim, é algo diferente…
+
+@ gText_SpenserWonGold
+< Gwahahaha!\n
+< My brethren, we have nothing to fear!
+> Gwahahaha!\n
+> Meus irmãos, não temos nada a temer!
+
+@ gText_SpenserDefeatGold
+< Gwah!\n
+< Hahahaha!
+> Gwah!\n
+> Hahahaha!
+
+@ gText_BrandonWonSilver
+< Hey! What's wrong with you!\n
+< Let's see some effort! Get up!
+> Ei! O que há com você!\n
+> Quero ver esforço! Levante-se!
+
+@ gText_BrandonDefeatSilver
+< That's it! You've done great!\n
+< You've worked hard for this!
+> É isso! Mandou muito bem!\n
+> Você se esforçou por isso!
+
+@ gText_BrandonWonGold
+< Hey! Don't you give up now!\n
+< Get up! Don't lose faith in yourself!
+> Ei! Não desista agora!\n
+> Levante-se! Não perca a fé em você!
+
+@ gText_BrandonDefeatGold
+< That's it! You've done it!\n
+< You kept working for this!
+> É isso! Você conseguiu!\n
+> Você não parou de lutar por isso!

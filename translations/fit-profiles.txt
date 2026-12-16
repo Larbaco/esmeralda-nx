@@ -36,6 +36,11 @@ profile yesno2 font=normal width=40 lines=2
 # A YES/NO menu entry.
 profile yesno font=normal width=40 lines=1
 
+# The Battle Frontier move tutors' description window (src/field_specials.c, ShowBattleFrontierTutorWindow): 12 x 6 tiles,
+# printed at x=0 in the normal font, three lines. Before the global map rule below, so pret's English passes it too.
+profile tutor_desc font=normal width=96 lines=3
+use tutor_desc key BattleFrontier_Lounge7_Text_*Desc
+
 use field file data/maps/*
 use field file data/text/birch_speech.inc
 use field file data/text/pkmn_center_nurse.inc
@@ -736,3 +741,143 @@ use blend_result key src/berry_blender.c:sText_Ranking
 use blend_tail key src/berry_blender.c:sText_HasNoBerriesToPut
 use blend_tail key src/berry_blender.c:sText_ApostropheSPokeblockCaseIsFull
 use field file src/berry_blender.c
+
+# --- Wave 4: TV shows and interviews (data/text/tv.inc), the apprentices (data/text/apprentice.inc) ---
+# src/tv.c prints every show with ShowFieldMessage and the interviews are field messages: the field box.
+# The TV shows of data/text/tv.inc (tvA) and the Contest Lady's show: every text is printed by
+# src/tv.c with ShowFieldMessage, the field message box (208 dots, two lines, \l scrolls).
+use field key gTVSecretBaseVisitText*
+use field key gTVPokemonLotteryWinnerFlashReportText*
+use field key gTVThePokemonBattleSeminarText*
+use field key gTVTrainerFanClubText*
+use field key TVSpotTheCuties_Text_*
+use field key gTVPokemonNewsBattleFrontierText*
+use field key gTVWhatsNo1InHoennTodayText*
+use field key gTVSafariFanClubText*
+use field key gTVPokemonBattleUpdateText*
+use field key gTVInSearchOfTrainersText*
+use field key ContestLadyShow_Text_*
+
+# Widths of what the code puts in the STR_VARs (player names, nicknames and species 60 dots by default).
+# Secret base visit: STR_VAR_2 and 3 are decoration names (16 letters, the widest English one is 87 dots).
+var key gTVSecretBaseVisitText0[1-7] STR_VAR_2=96 STR_VAR_3=96
+# ... and for the visitor's mon: species in 2, a move name (12 letters, 72 dots) in 3.
+var key gTVSecretBaseVisitText09 STR_VAR_3=72
+var key gTVSecretBaseVisitText1[0-2] STR_VAR_3=72
+# Lottery: 2 is gText_Jackpot/First/Second/Third (the catalog's "de terceiro lugar" is 89 dots), 3 an item name (75).
+var key gTVPokemonLotteryWinnerFlashReportText00 STR_VAR_2=90 STR_VAR_3=78
+# Battle seminar: species and move names; the lists of moves put three in 1, 2 and 3.
+var key gTVThePokemonBattleSeminarText0[1-6] STR_VAR_1=72 STR_VAR_2=72 STR_VAR_3=72
+# Fan club slogan: two Easy Chat words, 12 letters each.
+var key gTVTrainerFanClubText11 STR_VAR_2=80 STR_VAR_3=80
+# Spot the cuties: STR_VAR_3 is a ribbon count of two digits.
+var key TVSpotTheCuties_Text_Ribbons* STR_VAR_3=24
+# Battle Frontier news: STR_VAR_2 a streak or room count, species names in 1, 2 and 3 of the last texts.
+var key gTVPokemonNewsBattleFrontierText0[1-9] STR_VAR_2=48
+var key gTVPokemonNewsBattleFrontierText1[0-3] STR_VAR_2=48
+# What's no. 1: STR_VAR_2 is a count (up to five digits).
+var key gTVWhatsNo1InHoennTodayText0[1-7] STR_VAR_2=48
+# Safari fan club: STR_VAR_2 is a count of two or three digits.
+var key gTVSafariFanClubText0* STR_VAR_2=30
+# Battle update: STR_VAR_3 is SINGLE or DOUBLE (catalog: SIMPLES, DUPLA), a species or a move.
+var key gTVPokemonBattleUpdateText01 STR_VAR_3=48
+var key gTVPokemonBattleUpdateText02 STR_VAR_3=72
+var key gTVPokemonBattleUpdateText06 STR_VAR_3=72
+# In search of trainers: 1 is a map name (the widest is 99 dots), then species, a move, an Easy Chat word.
+var key gTVInSearchOfTrainersText00 STR_VAR_1=100
+var key gTVInSearchOfTrainersText03 STR_VAR_1=60 STR_VAR_2=72 STR_VAR_3=60
+var key gTVInSearchOfTrainersText08 STR_VAR_1=80
+var key ContestLadyShow_Text_Intro STR_VAR_1=120
+# Secret Base Secrets, Contest Live Updates (tv.inc) and Gabby and Ty's lines: src/tv.c prints the
+# shows with ShowFieldMessage and data/scripts/gabby_and_ty.inc uses msgbox/trainerbattle, all in the
+# field message box (208 dots, two lines, \l scrolls).
+use field key TVSecretBaseSecrets_Text_*
+use field key ContestLiveUpdates_Text_*
+use field key GabbyAndTy_Text_*
+
+# Secret Base Secrets: STR_VAR_3 of TookXSteps is the step counter (a u16, five digits at most);
+# STR_VAR_2 of UsedBag is an item name (14 letters, 96 dots as tvA sizes it).
+var key TVSecretBaseSecrets_Text_TookXStepsBeforeLeaving STR_VAR_3=40
+var key TVSecretBaseSecrets_Text_UsedBag STR_VAR_2=96
+# Contest Live Updates: STR_VAR_1 of the intro is a contest name (the catalog's longest, CONCURSO DE ESPERTEZA, ~130 dots).
+var key ContestLiveUpdates_Text_Intro STR_VAR_1=134
+# ... STR_VAR_3 of MoveWonderful is a move name (12 letters, 72 dots as tvA sizes it).
+var key ContestLiveUpdates_Text_MoveWonderful STR_VAR_3=72
+# Gabby and Ty: STR_VAR_1 is one Easy Chat word (12 letters at most).
+var key GabbyAndTy_Text_QuoteFromLastInterview STR_VAR_1=80
+# Name Rater and the other shows of the earlier pass: no more specific rule above applies.
+use field file data/text/tv.inc
+
+# The apprentices: PrintApprenticeMessage prints in the field message box. The question and thanks
+# families come first, then the rest of apprentice.inc.
+profile apprb_mon font=normal width=208 lines=2 scroll=1 var:PLAYER=42 var:STR_VAR_1=60 var:STR_VAR_2=60
+profile apprb_move font=normal width=208 lines=2 scroll=1 var:PLAYER=42 var:STR_VAR_1=60 var:STR_VAR_2=72 var:STR_VAR_3=72
+profile apprb_movethanks font=normal width=208 lines=2 scroll=1 var:PLAYER=42 var:STR_VAR_1=72
+profile apprb_speech font=normal width=208 lines=2 scroll=1 var:PLAYER=42
+profile apprb_speechthanks font=normal width=208 lines=2 scroll=1 var:PLAYER=42 var:STR_VAR_1=204
+use apprb_mon key gText_ApprenticeWhichMon[0-9]*
+use apprb_mon key gText_ApprenticeMonThanks*
+use apprb_mon key gText_ApprenticeWhichMonFirst*
+use apprb_mon key gText_ApprenticeMonFirstThanks*
+use apprb_move key gText_ApprenticeWhichMove*
+use apprb_movethanks key gText_ApprenticeMoveThanks*
+use apprb_speech key gText_ApprenticePickWinSpeech*
+use apprb_speechthanks key gText_ApprenticeWinSpeechThanks*
+# The Apprentice's lines (data/text/apprentice.inc): the challenge cry is printed by the Battle Tower's
+# trainer-intro script and the questions by PrintApprenticeMessage (DrawDialogueFrame + AddTextPrinterForMessage),
+# both in the field message box (27 tiles = 208 dots, 2 lines, further lines scroll in with \l).
+# {PLAYER} is up to 7 letters (42 dots). STR_VAR_1 is the widest of: a player/apprentice name (7 letters), a species
+# (10 letters, 60), a level label (NÍVEL LIVRE, 63) or an item (13 letters, 75); records say which with `% var`.
+profile apprentice font=normal width=208 lines=2 scroll=1 var:PLAYER=48 var:STR_VAR_1=60 var:STR_VAR_2=60
+use apprentice file data/text/apprentice.inc
+
+# --- Wave 4: decorations, the credits and the Exchange Service Corner ---
+# The decorations' names: the Secret Base PC's list (src/decoration.c: FONT_NARROW, item_X 8, the in-use ball at x=92)
+# and the department store's list (src/shop.c: FONT_NARROW from x=8, the price right-aligned in 120, at most 31 dots).
+# gDecorations[].name is u8[16]: 15 characters and the terminator. 80 dots keeps clear of the ball and the price.
+profile misc_decor_name font=narrow width=80 lines=1 maxchars=15
+# A decoration's description: the Secret Base PC's items window (13 tiles = 104 dots, one English line takes 105; 6 tiles high = 3 lines;
+# src/decoration.c WINDOW_DECORATION_CATEGORY_ITEMS) and the store's description window (14 tiles, text from x=3).
+profile misc_decor_desc font=normal width=105 lines=3
+# The Exchange Service Corner's prize description: FillFrontierExchangeCornerWindowAndItemIcon prints it in the
+# field message window 0 after clearing a 216 x 32 rectangle, so two lines of at most 208 dots (src/field_specials.c).
+profile misc_exch_desc font=normal width=208 lines=2
+# The credits: one line centred on the 240-dot screen with 1 dot of letter spacing (src/credits.c PrintCreditsText),
+# so a line of N letters takes its width + N. 200 dots leaves room for the spacing of the longest title (about 36 letters).
+profile misc_credit font=normal width=200 lines=1
+use misc_decor_name key gDecorations*.name
+use misc_decor_desc key DecorDesc_*
+use misc_credit key src/data/credits.h:sCreditsText_*
+
+# --- Wave 4: Easy Chat words ---
+# Easy Chat word (all gEasyChatWord_*): printed in the word picker at x=24 / x=128 (13-tile
+# columns, so at most ~100 dots) and in the phrase windows (24 tiles = 192 dots; two words share a
+# row with 17 dots between them; a single-word 12-tile window leaves 96-17 dots). pret's longest
+# word is 72 dots (UNBELIEVABLE, 12 letters); the cell for a Portuguese word is 76.
+profile ec_word font=normal width=76 lines=1
+# The keyboard's first row ("A B C D E F others") is printed at x=10 in the 28-tile window
+# and the rectangle cursor sits on "others" at x=158: the English row is 158 dots wide.
+profile ec_keyboard font=normal width=158 lines=1
+use ec_word key gEasyChatWord_*
+use ec_keyboard key gText_EasyChatKeyboard_ABCDEFothers
+
+# --- Wave 4: the Battle Frontier (Dome tourney cards, Frontier Brains) ---
+# BATTLE DOME tourney info card (src/battle_dome.c, sInfoCardWindowTemplates): the flavor-text window WIN_TRAINER_FLAVOR_TEXT is
+# 26 tiles wide; the potential (y=4), the battle style (y=20) and the stat emphasis (y=36) are each one line, printed from x=0.
+profile dome_flavor font=normal width=208 lines=1
+use dome_flavor key BattleDome_Text_Potential*
+use dome_flavor key BattleDome_Text_Style*
+use dome_flavor key BattleDome_Text_Emphasizes*
+use dome_flavor key BattleDome_Text_Neglects*
+use dome_flavor key BattleDome_Text_RaisesMonsWellBalanced
+# The match card's title (WIN_MATCH_NUMBER, 23 tiles) is printed in the short font and centered on a 160 dot span (0xA0).
+profile dome_match font=short width=160 lines=1
+use dome_match key BattleDome_Text_Round*
+use dome_match key BattleDome_Text_SemifinalMatch*
+use dome_match key BattleDome_Text_FinalMatch
+# The match card's result line (WIN_MATCH_WIN_TEXT, 26 tiles, one line); {STR_VAR_1} is a trainer name, {STR_VAR_2} a move name (72 dots).
+profile dome_win font=normal width=208 lines=1 var:STR_VAR_1=60 var:STR_VAR_2=72
+use dome_win key BattleDome_Text_LetTheBattleBegin
+use dome_win key BattleDome_Text_Trainer*
+# The Frontier Brains' win and defeat speeches (src/frontier_util.c CopyFrontierBrainText) are shown as the trainer's battle text: 26 tiles, two lines.
+use field file data/text/frontier_brain.inc

@@ -1,0 +1,15 @@
+Subject: [PATCH] Include translated Union Room messages
+
+diff --git a/src/data/union_room.h b/src/data/union_room.h
+--- a/src/data/union_room.h
++++ b/src/data/union_room.h
+@@ -1110,5 +1110,9 @@
+     [LINK_GROUP_SMART_CONTEST]     = ACTIVITY_CONTEST_SMART,
+     [LINK_GROUP_TOUGH_CONTEST]     = ACTIVITY_CONTEST_TOUGH,
+     [LINK_GROUP_BATTLE_TOWER]      = ACTIVITY_BATTLE_TOWER,
+     [LINK_GROUP_BATTLE_TOWER_OPEN] = ACTIVITY_BATTLE_TOWER_OPEN
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_union_room_h.inc"
++#endif
