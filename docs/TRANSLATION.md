@@ -5,10 +5,9 @@ L or R, then select LANGUAGE and press LEFT or RIGHT. The page redraws
 immediately. In Portuguese the row is IDIOMA. Both choices always read
 ENGLISH and PORTUGUÊS. The default is English.
 
-Waves 1–3 and the first part of wave 4 cover 125,094 of 170,504 source
-words (73.4%). Of 13,389 covered strings, 11,141 have a catalog entry.
-The other 2,246 intentionally keep their original text. Coverage includes
-kept names and labels. The catalog also contains a separator between
+All four waves cover 170,504 of 170,504 source words (100%). Of 17,070
+covered strings, 14,708 have a catalog entry. The other 2,362 intentionally
+keep their original text. Coverage includes kept names and labels. The catalog also contains a separator between
 two placeholders (`gText_Var1DotVar2`) outside the word inventory.
 
 ```bash
@@ -81,7 +80,7 @@ patch workspace CMake generates the same ignored includes on configure.
 Patches 0150–0153 leave pret's English strings and fixed-size arrays intact.
 The existing 0110 fonts work for either selection.
 
-- **C** — 5,093 records. Each defining source or header includes a generated
+- **C** — 6,585 records. Each defining source or header includes a generated
   table at the end, where even file-local symbols are visible. The compiler
   resolves expressions such as `gMoveNames[MOVE_TACKLE]`,
   `gItems[ITEM_POTION].name`, ability and type names, trainer classes,
@@ -95,7 +94,7 @@ The existing 0110 fonts work for either selection.
   as in 0153. Patches 0157–0159 and 0163 extend this to the PokéNav, trade,
   gifts, Berry Blender, Berry Program and Union Room. The generator diagnoses
   a missing include.
-- **Scripts** — 5,617 records. Generated `.global` declarations expose the labels
+- **Scripts** — 7,912 records. Generated `.global` declarations expose the labels
   to the table in `strings.c`. Patch 0156 gives `mystery_gift.s` its own
   list for the 20 labels defined outside `event_scripts.s`. No script operand changes.
   `message` and `ShowFieldMessage` already feed the resolved pointer to
@@ -223,7 +222,7 @@ foreign POKéMON's name is the widest prefix plus ten letters.
 **The profiles are checked against pret.** `fit.py --english --slice` runs the
 English text of the slice through the same profiles: 394 of 394 pass. A
 profile that failed pret's own text would be wrong. The translation passes the
-same profiles (10,922 catalog records, 0 reported problems, including the unprofiled records described below).
+same profiles (14,709 catalog records, 0 reported problems, including the unprofiled records described below).
 
 ## 6. Waves
 
@@ -236,7 +235,7 @@ catalog has (a string kept as pret has it, like a species name, counts as done i
 | 1. Intro, menus, battle UI (`strings.c`, `battle_message.c`, the intro, save, nurse, mart, PC, SURF) | 2,246 | 7,391 | 303 str, 1,081 words (15%) / **100%** | 2,184 / 7,285 |
 | 2. Littleroot to Rustboro scripts, common scripts, place names, trainers of Routes 102-104 and 116, the PROFILE MAN | 984 | 14,979 | 241 str, 3,234 words (22%) / **100%** | 984 / 14,979 |
 | 3. Items, moves, abilities, natures, Pokédex, trainer classes, berries, ribbons | 3,821 | 20,962 | 1,253 str, 1,307 words (6%) / **100%** | 2,581 / 19,672 |
-| 4. Everything else: later maps, trainer speech, TV, Match Call, apprentices, contests, Frontier, Easy Chat, credits | 10,019 | 127,172 | 0 / **64.3%** | 5,391 / 80,793 |
+| 4. Everything else: later maps, trainer speech, TV, Match Call, apprentices, contests, Frontier, Easy Chat, credits | 10,019 | 127,172 | 0 / **100%** | 8,959 / 125,963 |
 
 The 12 strings of the PROFILE MAN moved from wave 4 to wave 2 (`waves.txt`): `tests/route/menus.replay`
 prints them, so a first-hour player reads them. The record of how wave 3 was written: moves, abilities and
@@ -249,7 +248,7 @@ a `>` text, fits, and `trace-report.py` finds none of its strings untranslated i
 that reaches them: `tests/translation/run.sh` runs that on `first-gym.replay` and `menus.replay` (0 strings
 untranslated in the 233 and 320 they print).
 
-**Windows.** 1,306 of the 10,922 catalog strings have no fit profile: the labels and messages of screens that
+**Windows.** 1,525 of the 14,709 catalog strings have no fit profile: the labels and messages of screens that
 size themselves (menus, the Battle Frontier, Pokénav, Wonder Cards, the union room), which `fit.py --lint-width`
 checks only against the English width. Each has to be sized from pret's window templates, with the
 checker's `--english` run as proof the profile is the game's (`translations/fit-profiles.txt`
@@ -305,7 +304,7 @@ Choices that cost something and are worth a look:
 | the rival's parents | `gText_Son` is `nosso filho`, `gText_Daughter` `nossa filha`: the possessive is in the noun |
 | the player's gender | nothing that addresses the player takes a gendered ending |
 
-## 9. Wave 4 progress (2026-12-15)
+## 9. Wave 4 (2026-12-15 to 2026-12-16)
 
 | Catalog area | Strings | Source words |
 |---|---:|---:|
@@ -366,7 +365,15 @@ Choices that cost something and are worth a look:
 | Berry Blender and Berry Program | 39 | 207 |
 | Dynamic Pokémon News bulletins | 12 | 674 |
 | Union Room dialogue, trade board and activity labels (three animated dot messages retained) | 210 | 1,443 |
-| **Wave 4 so far** | **5,391** | **80,793** |
+| TV shows, interviews, Secret Base Secrets and Gabby and Ty | 382 | 9,064 |
+| Battle Tower apprentices | 288 | 9,371 |
+| Battle Tower lobby, battle rooms and partner candidates | 456 | 5,718 |
+| Battle Pyramid and Battle Pike | 305 | 4,559 |
+| Battle Palace, Arena, Dome and Factory, and the Frontier Brains | 483 | 6,640 |
+| Battle Frontier lounges, gates, outside areas and move tutors | 300 | 6,496 |
+| Decorations, Exchange Service Corner and credits (113 names retained) | 355 | 2,168 |
+| Easy Chat words | 999 | 1,154 |
+| **Wave 4** | **8,959** | **125,963** |
 
 These counts include rematches and the trainers in `data/text/trainers.inc`.
 Dewford's expressions use two Easy Chat words. The field profiles reserve
@@ -383,21 +390,31 @@ The visiting trainer password stays in the language of the Easy Chat menu.
 The Match Call text area has 184 dots per line after reserving the portrait
 and prompt. Birch's ratings fit that area as well as the field message box.
 Each of the 78 contact profiles has four lines of 126 dots in the narrow font.
-The wave also keeps 944 strings (962 words) as written, outside the translated
+The wave also keeps 1,057 strings (1,202 words) as written, outside the translated
 totals above. These are opponent and trade names, species in Mechadoll
-answers and keyboard letters.
+answers, keyboard letters and the 113 credits lines that are people's or
+organizations' names (240 words).
 
-Wave 4 has 45,410 words in 3,681 strings left. The dynamic Pokémon News
-bulletins and the Union Room are translated. The three Union Room messages
-that animate repeated dots remain as pret wrote them; remaining television
-shows are next. Other open areas include apprentices, the Frontier, Easy
-Chat, decorations and credits.
-Native-speaker review is still pending.
+Wave 4 is complete: every string of the inventory is translated or kept on
+purpose (170,504 of 170,504 source words). The three Union Room messages
+that animate repeated dots remain as pret wrote them.
+
+The last part (2026-12-16) covers the TV shows (the drafts of the first TV
+pass plus the rest of `data/text/tv.inc`), the apprentices, every Battle
+Frontier facility, decorations, the credits and the Easy Chat words. Frontier,
+TV and apprentice text is in `data/maps/*` and `data/text/*.inc`, so it needs
+no patch. Patches 0164 and 0165 give the decoration, credits and Easy Chat
+headers their overlay tables. Decoration names are 15 characters at most in
+the narrow font (`BON. CYNDAQUIL` and five more doll names abbreviate
+BONECO); the apprentices' `sensei` is epicene on purpose. The Easy Chat
+picker lists words in the English order its pret tables compile in (`alphabeticalOrder`
+and `gEasyChatWordsByLetter_*`): the by-letter lists are filed by English
+initial. Native-speaker review is still pending.
 
 Work that is not text:
 - the art with English words (section 10): type chips, `Lv`/`HP`/`EXP`, the summary's pane headers, the
   trainer card, the Pokédex's tabs, the title screen. They need localized graphics;
-- fit profiles for the 1,306 strings that have none;
+- fit profiles for the 1,525 strings that have none;
 - the berries' bare names (`CHERI`) stay as listed in the glossary.
 - the naming screen has no `ã`/`õ` keys by the owner's decision, so a nickname cannot spell them.
 
