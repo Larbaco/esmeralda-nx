@@ -244,9 +244,14 @@ if doc1 is not None:
     st, hd, body = request(port, "/api/icon/412")
     check("1 an icon is octet-stream and no-store", hd.get("content-type") == "application/octet-stream" and hd.get("cache-control") == "no-store")
     # the bundle
-    for url, name in (("/", "index.html"), ("/app.js", "app.js"), ("/app.css", "app.css")):
+    files = sorted(p for p in WEB.rglob("*") if p.is_file() and not any(part.startswith(".") for part in p.relative_to(WEB).parts))
+    check("1 the bundle has the page, its fonts and the licenses", {"index.html", "app.js", "app.css", "licenses.txt"} <= {p.name for p in files}
+          and any(p.suffix == ".woff2" for p in files))
+    for f in files:
+        rel = f.relative_to(WEB).as_posix()
+        url = "/" if rel == "index.html" else "/" + rel
         st, hd, body = request(port, url)
-        check(f"1 {url} is web/companion/{name}'s bytes", st == 200 and body == (WEB / name).read_bytes(), str(st))
+        check(f"1 {url} is web/companion/{rel}'s bytes", st == 200 and body == f.read_bytes(), str(st))
     st, hd, body = request(port, "/?tab=battle&theme=dark")
     check("1 a query string on / is ignored", st == 200 and body == (WEB / "index.html").read_bytes())
     st, hd, body = request(port, "/")

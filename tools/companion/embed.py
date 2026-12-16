@@ -3,12 +3,14 @@
 
 usage: tools/companion/embed.py WEB_DIR OUT.c
 
-Every file of WEB_DIR becomes an entry of companion_assets (platform/
-companion_net.h): index.html is served at "/", the others at "/NAME". The
-bundle is the port's own code (HTML, CSS, JS): it holds no game art and no
-game text, so the NRO's leak check (tools/dist/leak-check.py) has nothing to
-find in it. Output is deterministic, entries sorted by name. The bundle must
-stay under BUNDLE_MAX bytes (it lives in the NRO and in RAM).
+Every file of WEB_DIR, subfolders included, becomes an entry of
+companion_assets (platform/companion_net.h): index.html is served at "/", the
+others at "/PATH" (fonts/x.woff2 at /fonts/x.woff2). The bundle is the port's
+own code (HTML, CSS, JS), the page's OFL fonts with their licences, and a tiny
+keep-awake video: it holds no game art and no game text, so the NRO's leak
+check (tools/dist/leak-check.py) has nothing to find in it. Output is
+deterministic, entries sorted by path. The bundle must stay under BUNDLE_MAX
+bytes (it lives in the NRO and in RAM).
 """
 import pathlib
 import sys
@@ -20,10 +22,16 @@ TYPES = {
     ".svg": "image/svg+xml",
     ".json": "application/json",
     ".webmanifest": "application/manifest+json",
+    ".woff2": "font/woff2",
+    ".txt": "text/plain; charset=utf-8",
+    ".mp4": "video/mp4",
+    ".webm": "video/webm",
+    ".png": "image/png",
+    ".ico": "image/x-icon",
 }
 
 
-BUNDLE_MAX = 60 * 1024
+BUNDLE_MAX = 200 * 1024
 
 
 def main() -> int:
@@ -31,8 +39,9 @@ def main() -> int:
         print(__doc__, file=sys.stderr)
         return 2
     web, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
-    files = sorted(p for p in web.iterdir() if p.is_file() and not p.name.startswith("."))
-    if not any(p.name == "index.html" for p in files):
+    files = sorted((p for p in web.rglob("*") if p.is_file() and not any(part.startswith(".") for part in p.relative_to(web).parts)),
+                   key=lambda p: p.relative_to(web).as_posix())
+    if not any(p.relative_to(web).as_posix() == "index.html" for p in files):
         print(f"embed.py: {web}/index.html is missing", file=sys.stderr)
         return 1
     total = sum(p.stat().st_size for p in files)
@@ -47,13 +56,14 @@ def main() -> int:
     entries = []
     for i, path in enumerate(files):
         data = path.read_bytes()
+        rel = path.relative_to(web).as_posix()
         kind = TYPES.get(path.suffix)
         if kind is None:
-            print(f"embed.py: no content type for {path.name}", file=sys.stderr)
+            print(f"embed.py: no content type for {rel}", file=sys.stderr)
             return 1
         body = ",".join(str(b) for b in data) or "0"
         lines.append(f"static const uint8_t asset_{i}[] = {{{body}}};")
-        url = "/" if path.name == "index.html" else "/" + path.name
+        url = "/" if rel == "index.html" else "/" + rel
         entries.append(f'    {{"{url}", "{kind}", asset_{i}, {len(data)}}},')
     lines += ["", "const struct companion_asset companion_assets[] = {", *entries, "};",
               f"const unsigned companion_asset_count = {len(entries)};", ""]

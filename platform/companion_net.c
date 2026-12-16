@@ -40,11 +40,11 @@
 #define MSG_NOSIGNAL 0
 #endif
 
-#define POLL_IDLE_MS 100u   /* the longest sleep: companion_net_request_stop is noticed within it */
-#define POLL_STREAM_MS 50u  /* an event stream is open: the latency a new snapshot waits for the loop */
+#define POLL_IDLE_MS 250u   /* the longest sleep: companion_net_request_stop is noticed within it */
+#define POLL_STREAM_MS 100u /* an event stream is open: the latency a new snapshot waits for the loop */
 #define POLL_HOLD_MS 10u    /* a request waits for the game's next sample */
-#define IDLE_SLEEP_MS 50u   /* no listener: nothing to poll */
-#define ADDRESS_MS 250u     /* the console's address and the applet are looked at this often */
+#define IDLE_SLEEP_MS 250u  /* no listener: nothing to poll */
+#define ADDRESS_MS 1000u    /* the console's address and the applet are looked at this often */
 #define REBUILD_MS 250u     /* after an error, the new listener waits this long */
 #define BIND_RETRY_MS 1000u /* every port busy: try again */
 #define HEADER_MS 2000u     /* a client must finish its headers within this of connecting */
@@ -798,7 +798,9 @@ static void stream_pump(struct client *c, uint64_t now)
             c->served++;
             BUMP(events);
         } else if (now >= c->ping_ms) {
-            static const char ping[] = ": ping\n\n";
+            /* A comment line (the test client and dead-peer detection see a ping) in the same block as a named
+             * event, so the page sees a heartbeat too: EventSource ignores comments, not "hb". */
+            static const char ping[] = ": ping\nevent: hb\ndata: 1\n\n";
 
             queue_reset(c);
             memcpy(c->out, ping, sizeof ping - 1);

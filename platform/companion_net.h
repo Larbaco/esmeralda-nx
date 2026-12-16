@@ -11,7 +11,7 @@
  *   GET /api/state               the latest snapshot, application/json
  *   GET /api/events              SSE: the snapshot on connect, then one
  *                                "id: SEQ\ndata: JSON\n\n" per new seq,
- *                                ": ping" every 15 s, "retry: 2000" first
+ *                                ": ping" + "event: hb" every 15 s, "retry: 2000" first
  *   GET /api/icon/<n>            companion_net_cfg.icon bytes, octet-stream
  *   GET /api/health              {"v":1,"up":SECONDS}
  * Every API answer is Cache-Control: no-store. No CORS header is ever sent.
@@ -76,11 +76,11 @@ void companion_net_status(struct companion_net_status *out);
 /* The server thread's body: brings the network up (companion_os_net_up),
  * listens, serves until companion_net_request_stop(), then closes every
  * socket and brings the network down. Any socket error, a poll error on the
- * listener or a change of the console's address (polled every 250 ms, logged
+ * listener or a change of the console's address (polled every second, logged
  * as "address ...") closes every client and rebuilds the listener (logged as
  * "error op=... errno=N; listener rebuilt (n=K)" or "address changed; listener
  * rebuilt"). While there is no address the state is NO_NETWORK and nothing
- * listens. Every loop wakes within 100 ms, so a stop request is quick. Logs:
+ * listens. Every loop wakes within 250 ms (100 ms with a stream open), so a stop request is quick. Logs:
  *   net up (socket init ok, nifm ok) | address A.B.C.D/N | address none
  *   listening 0.0.0.0:PORT | client A.B.C.D connect path=P clients=N/4
  *   client closed reason=eof|error|ping|stalled|server served=N bytes=B

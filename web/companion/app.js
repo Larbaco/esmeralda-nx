@@ -12,88 +12,100 @@
   const POCKETS = ['items', 'balls', 'tms', 'berries', 'key'];
   const STAT_KEYS = ['atk', 'def', 'spa', 'spd', 'spe'];
   const IVEV_KEYS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
-  const EFF_SYMBOL = { 0: '=', 1: '▲', 2: '▼', 3: '✕', 4: '◆' };
+  const THEMES = ['auto', 'day', 'night', 'sun'];
+  const EFF_ICON = { 0: 'i-eq', 1: 'i-up', 2: 'i-down', 3: 'i-no', 4: 'i-dia' };
+  // The game sends an event at least every 15 s while a stream is open (a snapshot about every second while it
+  // plays): two heartbeats and some slack without one means the stream is dead.
+  const DEAD_MS = 35000, STALE_MS = 20000;
+  const FONTS = [['Pixelify Sans', 'pixelify', '500 700'], ['Nunito', 'nunito', '600 900'], ['Silkscreen', 'silkscreen', '400']];
 
   /* ---- every word of the page's own, English and Brazilian Portuguese ---- */
   const STR = {
     en: {
       title: 'Companion',
       tabs: { party: 'Party', battle: 'Battle', where: 'Where', trainer: 'Trainer', bag: 'Bag' },
-      net: {
-        connecting: 'Connecting to the game…',
-        retry: 'Connection lost. Reconnecting…',
-        down: 'Game not reachable. Check that it is running and that this device is on the same Wi-Fi.',
-        ok: 'Connected'
+      link: {
+        connecting: 'Connecting…', live: 'Live', retry: 'Reconnecting…', none: 'No game running', down: 'Game not reachable',
+        ago: 'last update {n} s ago'
       },
+      down: 'Game not reachable. Check that it is running and that this device is on the same Wi-Fi.',
       waiting: 'Waiting for the game…',
       noGame: 'No game running',
       noGameHint: 'Start or continue a game and it will show up here.',
       update: 'Update the page',
       updateHint: 'The game sends a newer data format than this page understands. Reload the page to get the new one.',
-      lv: 'Lv.', hp: 'HP', egg: 'Egg', fainted: 'Fainted', male: 'Male', female: 'Female',
+      lv: 'Lv.', hp: 'HP', low: 'LOW', egg: 'Egg', fainted: 'Fainted', fntShort: 'FNT', male: 'Male', female: 'Female',
       status: { SLP: 'Asleep', PSN: 'Poisoned', PAR: 'Paralyzed', BRN: 'Burned', FRZ: 'Frozen' },
-      item: 'Item', ability: 'Ability', nature: 'Nature', moves: 'Moves', pp: 'PP',
-      stats: 'Stats', ivs: 'IVs', evs: 'EVs',
+      stShort: { SLP: 'SLP', PSN: 'PSN', PAR: 'PAR', BRN: 'BRN', FRZ: 'FRZ' },
+      ability: 'Ability', nature: 'Nature', moves: 'Moves', pp: 'PP', stats: 'Stats', ivs: 'IVs', evs: 'EVs',
       stat: { atk: 'Attack', def: 'Defense', spa: 'Sp. Atk', spd: 'Sp. Def', spe: 'Speed' },
       statShort: { hp: 'HP', atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' },
-      party: { empty: 'No Pokémon in the party yet.', none: 'No party data yet.' },
+      party: { empty: 'No Pokémon in the party yet.', none: 'No party data yet.', pick: 'Pick a Pokémon' },
       battle: {
-        wild: 'Wild battle', trainer: 'Trainer battle', safari: 'Safari Zone', other: 'Battle',
-        double: 'Double battle', foe: 'Foe', you: 'Your Pokémon',
-        foeWait: 'Waiting for the foe to appear…', none: 'Not in a battle.'
+        wild: 'Wild', trainer: 'Trainer', safari: 'Safari', other: 'Battle', double: 'Double', vs: 'vs',
+        foeWait: 'Waiting for the foe to appear…', none: 'Not in a battle.', strip: 'Party', stripOf: '{a} able, {f} fainted'
       },
       eff: { 0: 'Neutral', 1: 'Super effective', 2: 'Not very effective', 3: 'No effect', 4: 'Status move' },
       where: { here: 'You are in', unknown: 'Unknown place' },
       trainer: {
-        none: 'No trainer data yet.', id: 'ID', money: 'Money', badges: 'Badges', play: 'Play time',
-        dex: 'Pokédex', seen: 'Seen', owned: 'Owned', badge: 'Badge', earned: 'earned', notEarned: 'not earned'
+        none: 'No trainer data yet.', id: 'ID', money: 'Money', play: 'Play time', dex: 'Pokédex', seen: 'Seen', owned: 'Owned',
+        badges: 'Badges', badge: 'Badge', earned: 'earned', notEarned: 'not earned'
       },
       bag: {
         pockets: { items: 'Items', balls: 'Poké Balls', tms: 'TMs & HMs', berries: 'Berries', key: 'Key Items' },
         empty: 'Nothing here.', none: 'No bag data yet.',
         truncated: 'The bag is too big to send live, so it is left out.'
       },
-      theme: { label: 'Theme', auto: 'Auto', light: 'Light', dark: 'Dark' }
+      theme: { label: 'Theme', auto: 'Auto', day: 'Day', night: 'Night', sun: 'Sun' },
+      awake: {
+        on: 'Keep screen on', off: 'Screen kept on',
+        note: 'Not guaranteed. Also set Auto-Lock to Never (iPhone) or Stay awake (Android).',
+        fail: 'This browser did not allow it. Set Auto-Lock to Never instead.'
+      },
+      lic: 'Font licenses'
     },
     'pt-BR': {
       title: 'Segunda tela',
       tabs: { party: 'Equipe', battle: 'Batalha', where: 'Local', trainer: 'Treinador', bag: 'Mochila' },
-      net: {
-        connecting: 'Conectando ao jogo…',
-        retry: 'Conexão perdida. Reconectando…',
-        down: 'Jogo inacessível. Confira se ele está aberto e se este aparelho está na mesma rede Wi-Fi.',
-        ok: 'Conectado'
+      link: {
+        connecting: 'Conectando…', live: 'Ao vivo', retry: 'Reconectando…', none: 'Nenhum jogo em andamento', down: 'Jogo inacessível',
+        ago: 'última atualização há {n} s'
       },
+      down: 'Jogo inacessível. Confira se ele está aberto e se este aparelho está na mesma rede Wi-Fi.',
       waiting: 'Aguardando o jogo…',
       noGame: 'Nenhum jogo em andamento',
       noGameHint: 'Inicie ou continue um jogo e ele aparece aqui.',
       update: 'Atualize a página',
       updateHint: 'O jogo envia um formato de dados mais novo do que esta página entende. Recarregue a página para obter a nova.',
-      lv: 'Nv.', hp: 'HP', egg: 'Ovo', fainted: 'Desmaiado', male: 'Macho', female: 'Fêmea',
+      lv: 'Nv.', hp: 'HP', low: 'BAIXO', egg: 'Ovo', fainted: 'Desmaiado', fntShort: 'DES', male: 'Macho', female: 'Fêmea',
       status: { SLP: 'Dormindo', PSN: 'Envenenado', PAR: 'Paralisado', BRN: 'Queimado', FRZ: 'Congelado' },
-      item: 'Item', ability: 'Habilidade', nature: 'Natureza', moves: 'Golpes', pp: 'PP',
-      stats: 'Atributos', ivs: 'IVs', evs: 'EVs',
+      stShort: { SLP: 'DRM', PSN: 'ENV', PAR: 'PAR', BRN: 'QMD', FRZ: 'CGL' },
+      ability: 'Habilidade', nature: 'Natureza', moves: 'Golpes', pp: 'PP', stats: 'Atributos', ivs: 'IVs', evs: 'EVs',
       stat: { atk: 'Ataque', def: 'Defesa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocid.' },
       statShort: { hp: 'HP', atk: 'Atq', def: 'Def', spa: 'AtE', spd: 'DfE', spe: 'Vel' },
-      party: { empty: 'Nenhum Pokémon na equipe ainda.', none: 'Sem dados da equipe ainda.' },
+      party: { empty: 'Nenhum Pokémon na equipe ainda.', none: 'Sem dados da equipe ainda.', pick: 'Escolha um Pokémon' },
       battle: {
-        wild: 'Batalha selvagem', trainer: 'Batalha contra treinador', safari: 'Zona Safari', other: 'Batalha',
-        double: 'Batalha dupla', foe: 'Oponente', you: 'Seus Pokémon',
-        foeWait: 'Aguardando o oponente aparecer…', none: 'Fora de batalha.'
+        wild: 'Selvagem', trainer: 'Treinador', safari: 'Safari', other: 'Batalha', double: 'Dupla', vs: 'vs',
+        foeWait: 'Aguardando o oponente aparecer…', none: 'Fora de batalha.', strip: 'Equipe', stripOf: '{a} em pé, {f} desmaiados'
       },
       eff: { 0: 'Neutro', 1: 'Super eficaz', 2: 'Pouco eficaz', 3: 'Sem efeito', 4: 'Golpe de status' },
       where: { here: 'Você está em', unknown: 'Local desconhecido' },
       trainer: {
-        none: 'Sem dados do treinador ainda.', id: 'ID', money: 'Dinheiro', badges: 'Insígnias',
-        play: 'Tempo de jogo', dex: 'Pokédex', seen: 'Vistos', owned: 'Capturados', badge: 'Insígnia',
-        earned: 'conquistada', notEarned: 'não conquistada'
+        none: 'Sem dados do treinador ainda.', id: 'ID', money: 'Dinheiro', play: 'Tempo de jogo', dex: 'Pokédex', seen: 'Vistos',
+        owned: 'Capturados', badges: 'Insígnias', badge: 'Insígnia', earned: 'conquistada', notEarned: 'não conquistada'
       },
       bag: {
         pockets: { items: 'Itens', balls: 'Poké Bolas', tms: 'MTs e MOs', berries: 'Frutas', key: 'Itens-chave' },
         empty: 'Nada aqui.', none: 'Sem dados da mochila ainda.',
         truncated: 'A mochila é grande demais para ser enviada ao vivo, então ficou de fora.'
       },
-      theme: { label: 'Tema', auto: 'Auto', light: 'Claro', dark: 'Escuro' }
+      theme: { label: 'Tema', auto: 'Auto', day: 'Dia', night: 'Noite', sun: 'Sol' },
+      awake: {
+        on: 'Manter a tela ligada', off: 'Tela mantida ligada',
+        note: 'Sem garantia. Ajuste também o Bloqueio Automático para Nunca (iPhone) ou Manter ativo (Android).',
+        fail: 'Este navegador não permitiu. Ajuste o Bloqueio Automático para Nunca.'
+      },
+      lic: 'Licenças das fontes'
     }
   };
 
@@ -103,8 +115,9 @@
   const list = (x) => (Array.isArray(x) ? x : []);
   const int = (x, d) => (typeof x === 'number' && isFinite(x) ? Math.trunc(x) : d);
   const text = (x) => (typeof x === 'string' ? x : typeof x === 'number' ? String(x) : '');
-  const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
   const safe = (fn) => { try { fn(); } catch (e) { if (window.console) console.error(e); } };
+  const root = document.documentElement;
+  const SVG_NS = 'http://www.w3.org/2000/svg';
 
   function put(el, kids) {
     if (kids == null || kids === false) return;
@@ -118,19 +131,37 @@
     return el;
   }
   function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+  // an icon of the sprite in index.html
+  function sv(id, cls) {
+    const s = document.createElementNS(SVG_NS, 'svg'), u = document.createElementNS(SVG_NS, 'use');
+    if (cls) s.setAttribute('class', cls);
+    u.setAttribute('href', '#' + id);
+    s.setAttribute('aria-hidden', 'true');
+    s.appendChild(u);
+    return s;
+  }
+  // a duration from the stylesheet's tokens in ms; 0 when reduced motion is on
+  function tok(name) {
+    const v = parseFloat(getComputedStyle(root).getPropertyValue(name));
+    return isFinite(v) ? v : 0;
+  }
+  function slide(el, dx, ms) {
+    if (!el || !el.animate || ms <= 0) return;
+    el.animate([{ opacity: 0, transform: 'translateX(' + dx + 'px)' }, { opacity: 1, transform: 'none' }], { duration: ms, easing: 'linear' });
+  }
 
   /* ---- state ---- */
   const params = new URLSearchParams(location.search);
   const ui = {
     snap: null, lang: /^pt/i.test(navigator.language || '') ? 'pt-BR' : 'en',
-    tab: 'party', prevTab: 'party', auto: false, explicitTab: false,
-    pocket: 'items', theme: 'auto', frame: 0,
-    open: new Set(), sigs: {}, stores: { party: new Map(), foe: new Map(), you: new Map() },
-    versionBad: false
+    tab: 'party', prevTab: 'party', auto: false, explicitTab: false, touchedAt: 0,
+    pocket: 'items', theme: 'auto', sel: -1, versionBad: false, shellLang: '',
+    open: new Set(), sigs: {}, stores: { party: new Map(), foe: new Map(), you: new Map() }
   };
-  const net = { fails: 0, live: false, es: null, timer: null, gen: 0, hiddenAt: 0 };
+  const net = { es: null, gen: 0, fails: 0, live: false, timer: null, lastEventAt: 0, lastResume: 0 };
   const panels = {};
   const lang = () => STR[ui.lang];
+  const wide = () => !!window.matchMedia && matchMedia('(min-width: 768px)').matches;
 
   // A GET that gives up after 4 s (a game that hangs must not stall the page) and is never cached.
   function fetchBody(url, kind) {
@@ -141,7 +172,22 @@
       .then((v) => { clearTimeout(timer); return v; }, (e) => { clearTimeout(timer); throw e; });
   }
 
-  /* ---- icons: 32 B palette + two 4bpp 32x32 frames, drawn on a canvas, kept in memory only ---- */
+  /* ---- the game serves four clients and the event stream is one of them: the page's other requests go one at a time ---- */
+  function loadFonts() {
+    if (!window.FontFace || !document.fonts) return;
+    let i = 0, tries = 0;
+    const next = () => {
+      if (i >= FONTS.length) return;
+      const f = new FontFace(FONTS[i][0], 'url(/fonts/' + FONTS[i][1] + '.woff2) format("woff2")', { weight: FONTS[i][2], display: 'swap' });
+      f.load().then(() => { document.fonts.add(f); i++; tries = 0; next(); }, () => {
+        if (++tries >= 6) { i++; tries = 0; }
+        setTimeout(next, 1000); // a 503 from a full game: try again; the system font shows meanwhile
+      });
+    };
+    next();
+  }
+
+  /* ---- icons: 32 B palette + two 4bpp 32x32 frames, drawn side by side on one canvas, kept in memory only ---- */
   const iconData = new Map(); // id -> [ImageData, ImageData]
   const iconLoading = new Map(); // id -> Promise
   const iconFailed = new Map(); // id -> time of the last failure
@@ -184,7 +230,6 @@
     if (iconData.has(id)) return Promise.resolve(iconData.get(id));
     if (iconLoading.has(id)) return iconLoading.get(id);
     if (Date.now() - (iconFailed.get(id) || 0) < 15000) return Promise.resolve(null);
-    // one at a time: the game serves four clients at once and the event stream is one of them
     const p = iconChain
       .then(() => fetchBody('/api/icon/' + id, 'arrayBuffer'))
       .then((buf) => { const fr = decodeIcon(buf); iconData.set(id, fr); iconLoading.delete(id); return fr; })
@@ -196,7 +241,11 @@
 
   function drawIcon(canvas) {
     const fr = iconData.get(+canvas.dataset.icon);
-    if (fr) { canvas.classList.remove('broken'); canvas.getContext('2d').putImageData(fr[ui.frame], 0, 0); }
+    if (!fr) return;
+    const cx = canvas.getContext('2d');
+    canvas.classList.remove('broken');
+    cx.putImageData(fr[0], 0, 0);
+    cx.putImageData(fr[1], 32, 0);
   }
   function fillIcon(canvas) {
     const id = +canvas.dataset.icon;
@@ -205,23 +254,69 @@
   }
   function icon(id) {
     const c = document.createElement('canvas');
-    c.width = 32; c.height = 32; c.className = 'icon';
+    c.width = 64; c.height = 32; c.className = 'icon';
     c.setAttribute('aria-hidden', 'true');
     c.dataset.icon = int(id, -1);
     if (iconData.has(+c.dataset.icon)) drawIcon(c); else fillIcon(c);
-    return h('div', 'ico', c);
+    return h('div', 'ico', h('div', 'win', c));
   }
+  setInterval(() => { document.querySelectorAll('canvas.broken').forEach(fillIcon); }, 8000);
 
-  let ticks = 0;
-  setInterval(() => {
-    if (document.hidden) return;
-    ticks++;
-    const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!still) ui.frame ^= 1;
-    document.querySelectorAll('.panel:not([hidden]) canvas.icon').forEach((c) => {
-      if (c.classList.contains('broken')) { if (ticks % 10 === 0) fillIcon(c); } else if (!still) drawIcon(c);
-    });
-  }, 500);
+  /* ---- the HP bar: the game's 48 steps, drawn in whole steps and tweened linearly ---- */
+  const drawn = new Map(); // bar key -> steps on screen now
+  const tweens = new Map(); // bar key -> animation frame id
+
+  function barClass(n) { return n > 24 ? 'g' : n > 9 ? 'y' : n > 0 ? 'r' : 'e'; }
+  function drawBar(fill, n) {
+    fill.style.setProperty('--n', n);
+    fill.className = 'fill ' + barClass(n);
+  }
+  function tween(key, fill, from, to) {
+    cancelAnimationFrame(tweens.get(key));
+    const ms = Math.min(tok('--t-hp'), Math.abs(to - from) * 12.5); // the game drains about 80 steps a second
+    if (ms <= 0 || document.hidden) { drawBar(fill, to); drawn.set(key, to); return; }
+    const t0 = performance.now();
+    const frame = (now) => {
+      const k = Math.min(1, (now - t0) / ms), n = Math.round(from + (to - from) * k);
+      if (n !== drawn.get(key)) { drawBar(fill, n); drawn.set(key, n); }
+      if (k < 1) tweens.set(key, requestAnimationFrame(frame));
+    };
+    tweens.set(key, requestAnimationFrame(frame));
+  }
+  // A card that is rebuilt starts its bar where the old one was and runs to the new value: never ahead of the data.
+  function hpBar(key, steps, big, label) {
+    const fill = h('i', 'fill');
+    const bar = h('span', 'bar' + (big ? ' big' : ''), fill);
+    const from = drawn.has(key) ? drawn.get(key) : steps;
+    drawBar(fill, from);
+    drawn.set(key, from);
+    if (from !== steps) tween(key, fill, from, steps);
+    bar.setAttribute('role', 'img');
+    bar.setAttribute('aria-label', label);
+    return bar;
+  }
+  function scaled(hp, max) { return hp <= 0 || max <= 0 ? 0 : Math.max(1, Math.floor(hp * 48 / max)); }
+  // HP, the bar, and the exact numbers when the game shows them. Red bars say LOW in words too.
+  function hpRow(L, key, steps, numbers, big) {
+    const red = steps > 0 && steps <= 9;
+    return h('div', 'hp', [
+      red ? h('span', 'lowtag', L.low) : h('span', 'lab', L.hp),
+      hpBar(key, steps, big, L.hp + (numbers ? ' ' + numbers : '')),
+      numbers ? h('span', 'num', numbers) : null
+    ]);
+  }
+  const hpText = (m) => (typeof m.hp === 'number' && typeof m.max === 'number' ? int(m.hp, 0) + '/' + int(m.max, 0) : null);
+
+  // a new status or level makes the card flash once (the old value is kept per card)
+  const seenMon = new Map();
+  function forget(re) {
+    [drawn, seenMon].forEach((m) => m.forEach((v, k) => { if (re.test(k)) m.delete(k); }));
+  }
+  function changed(key, sig) {
+    const was = seenMon.get(key);
+    seenMon.set(key, sig);
+    return was !== undefined && was !== sig;
+  }
 
   /* ---- pieces ---- */
   function typeChip(id, types) {
@@ -230,68 +325,69 @@
   }
   function statusChip(code, L) {
     const c = text(code);
-    if (!c) return null;
-    return h('span', 'chip st st-' + c.replace(/[^A-Z]/g, ''), L.status[c] || c);
+    if (!L.status[c]) return null;
+    const el = h('span', 'chip st-' + c, L.stShort[c]);
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', L.status[c]);
+    return el;
   }
-  function faintChip(L) { return h('span', 'chip st st-fnt', L.fainted); }
+  function faintChip(L) {
+    const el = h('span', 'chip st-FNT', L.fntShort);
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', L.fainted);
+    return el;
+  }
   function genderEl(g, L) {
     if (g !== 'M' && g !== 'F') return null;
-    const el = h('span', 'gen ' + (g === 'M' ? 'gen-m' : 'gen-f'), g === 'M' ? '♂' : '♀');
+    const el = sv(g === 'M' ? 'i-male' : 'i-female', 'gen ' + (g === 'M' ? 'gen-m' : 'gen-f'));
+    el.removeAttribute('aria-hidden');
     el.setAttribute('role', 'img');
     el.setAttribute('aria-label', g === 'M' ? L.male : L.female);
     return el;
   }
-  // The game's own bar: HP scaled to 48 steps (never 0 while alive); green above 24, yellow above 9.
-  function barColor(steps) { return steps > 24 ? 'g' : steps > 9 ? 'y' : 'r'; }
-  function hpLine(L, steps, numbers) {
-    const fill = h('i', 'fill ' + barColor(steps));
-    fill.style.width = clamp(steps, 0, 48) / 48 * 100 + '%';
-    const track = h('span', 'track', fill);
-    track.setAttribute('role', 'img');
-    track.setAttribute('aria-label', L.hp);
-    return h('div', 'hp', [h('span', 'lab', L.hp), track, numbers ? h('span', 'num', numbers) : null]);
-  }
-  const hpText = (m) => (typeof m.hp === 'number' && typeof m.max === 'number' ? int(m.hp, 0) + '/' + int(m.max, 0) : null);
-  function scaled(hp, max) { return hp <= 0 || max <= 0 ? 0 : Math.max(1, Math.floor(hp * 48 / max)); }
 
   function effMarks(eff, foes, L) {
     if (!Array.isArray(eff)) return null;
     const codes = eff.map((raw) => int(raw, -1));
-    const known = codes.filter((c) => c in EFF_SYMBOL);
+    const known = codes.filter((c) => c in EFF_ICON);
     if (!known.length) return null;
     const same = known.every((c) => c === known[0]);
     const wrap = h('div', 'effs');
     (same ? [known[0]] : codes).forEach((c, i) => {
-      if (!(c in EFF_SYMBOL)) return;
-      const sym = h('span', '', EFF_SYMBOL[c]);
-      sym.setAttribute('aria-hidden', 'true');
+      if (!(c in EFF_ICON)) return;
       // different answers for two foes: name the foe; the same answer is said once
       const who = !same && foes.length > 1 && foes[i] ? h('small', '', '· ' + text(foes[i].name)) : null;
-      wrap.appendChild(h('span', 'eff eff-' + c, [sym, L.eff[c], who]));
+      wrap.appendChild(h('span', 'eff eff-' + c, [sv(EFF_ICON[c]), h('span', '', L.eff[c]), who]));
     });
     return wrap;
   }
 
-  function moveRow(m, types, L, foes) {
+  function ppEl(m, L) {
     const pp = int(m.pp, -1), max = int(m.max, -1);
+    if (pp < 0) return null;
     const cls = pp === 0 ? ' zero' : pp > 0 && max > 0 && pp * 4 <= max ? ' low' : '';
-    const li = h('li', 'move', [
-      typeChip(m.t, types), h('span', 'mname', text(m.n)),
-      pp < 0 ? null : h('span', 'pp' + cls, L.pp + ' ' + pp + (max > 0 ? '/' + max : ''))
+    return h('span', 'pp' + cls, L.pp + ' ' + pp + (max > 0 ? '/' + max : ''));
+  }
+  // a move in a list (party detail)
+  function moveRow(m, types, L) {
+    return h('li', 'move', [typeChip(m.t, types), h('span', 'mname', text(m.n)), ppEl(m, L)]);
+  }
+  // a move as the battle shows it: a tile with the type's colour on its edge
+  function moveTile(m, types, L, foes) {
+    const i = int(m.t, 9);
+    const li = h('li', 'tile t' + (i >= 0 && i <= 17 ? i : 9), [
+      h('div', 'top1', [typeChip(m.t, types), ppEl(m, L)]), h('span', 'mname', text(m.n))
     ]);
     const effs = effMarks(m.eff, foes, L);
     if (effs) li.appendChild(effs);
     return li;
   }
 
-  function nameLines(m, L, withChevron) {
+  function nameLines(m, L) {
     const name = text(m.name), nick = text(m.nick) || name;
     return [
-      h('div', 'l1', [
-        h('span', 'nick', nick), genderEl(m.gender, L), typeof m.lv === 'number' ? h('span', 'lv', L.lv + ' ' + int(m.lv, 0)) : null,
-        withChevron ? h('span', 'chev', '▾') : null
-      ]),
-      name && name !== nick ? h('div', 'l2', name) : null
+      h('div', 'l1', [h('span', 'nick', nick), genderEl(m.gender, L), typeof m.lv === 'number' ? h('span', 'lv', L.lv + ' ' + int(m.lv, 0)) : null]),
+      name && name !== nick ? h('div', 'sp', name) : null
     ];
   }
 
@@ -300,37 +396,45 @@
     const rows = [['ivs', L.ivs], ['evs', L.evs]].filter((r) => isObj(m[r[0]]));
     if (!rows.length) return null;
     const head = h('tr', '', [h('th', '', '')].concat(IVEV_KEYS.map((k) => h('th', '', L.statShort[k]))));
-    const body = rows.map((r) => h('tr', '', [h('td', '', r[1])].concat(
-      IVEV_KEYS.map((k) => h('td', '', int(m[r[0]][k], '–'))))));
+    const body = rows.map((r) => h('tr', '', [h('td', '', r[1])].concat(IVEV_KEYS.map((k) => h('td', '', int(m[r[0]][k], '–'))))));
     return h('table', 'ive', [h('thead', '', head), h('tbody', '', body)]);
   }
 
-  function partyCard(m, types, L) {
-    const key = 'p' + int(m.slot, 0);
+  // nature, ability, stats, moves, and IVs and EVs when the snapshot has them: in the card, or in the right pane
+  function detailBody(m, types, L) {
+    const stats = isObj(m.stats) ? h('div', '', [h('h4', '', L.stats), h('div', 'stats', STAT_KEYS.map((k) => {
+      const d = h('div', '', [h('b', '', L.statShort[k]), h('span', '', String(int(m.stats[k], '–')))]);
+      d.title = L.stat[k];
+      return d;
+    }))]) : null;
+    const moves = list(m.moves).length ? h('div', '', [h('h4', '', L.moves), h('ul', 'moves', list(m.moves).map((mv) => moveRow(mv, types, L)))]) : null;
+    const facts = h('dl', 'facts', [
+      h('dt', '', L.ability), h('dd', '', text(m.ability) || '–'), h('dt', '', L.nature), h('dd', '', text(m.nature) || '–')
+    ]);
+    return [facts, stats, moves, ivEvTable(m, L)];
+  }
+
+  function chipRow(m, types, L, down) {
+    const item = text(m.item);
+    return h('div', 'chips', [
+      down ? faintChip(L) : statusChip(m.status, L), list(m.types).map((t) => typeChip(t, types)), item ? h('span', 'chip item', item) : null
+    ]);
+  }
+
+  function partyCard(m, types, L, key) {
+    const slot = int(m.slot, 0);
     if (m.egg === true) {
-      return h('div', 'card egg', h('div', 'sum', [icon(m.icon), h('div', 'main', h('div', 'l1', h('span', 'nick', L.egg)))]));
+      const egg = h('div', 'card mon egg', h('div', 'sum', [icon(m.icon), h('div', 'main', h('div', 'l1', h('span', 'nick', L.egg)))]));
+      egg.dataset.slot = slot;
+      return egg;
     }
     const hp = int(m.hp, 0), max = int(m.max, 0), down = max > 0 && hp <= 0;
-    const item = text(m.item);
+    const flash = changed(key, text(m.status) + '|' + int(m.lv, 0));
     const sum = h('summary', '', h('div', 'sum', [icon(m.icon), h('div', 'main', [
-      nameLines(m, L, true),
-      hpLine(L, scaled(hp, max), hpText(m)),
-      h('div', 'chips row', [
-        down ? faintChip(L) : statusChip(m.status, L),
-        list(m.types).map((t) => typeChip(t, types)),
-        item ? h('span', 'chip item', L.item + ': ' + item) : null
-      ])
-    ])]));
-    const stats = isObj(m.stats) ? h('div', null, [h('h4', '', L.stats), h('div', 'stats',
-      STAT_KEYS.map((k) => h('div', '', [h('b', '', L.stat[k]), h('span', '', int(m.stats[k], '–'))])))]) : null;
-    const moves = list(m.moves).length ? h('div', null, [h('h4', '', L.moves),
-      h('ul', 'moves', list(m.moves).map((mv) => moveRow(mv, types, L, [])))]) : null;
-    const facts = h('dl', 'facts', [
-      h('dt', '', L.ability), h('dd', '', text(m.ability) || '–'),
-      h('dt', '', L.nature), h('dd', '', text(m.nature) || '–')
-    ]);
-    const ive = ivEvTable(m, L);
-    const det = h('details', 'card mon' + (down ? ' fainted' : ''), [sum, h('div', 'detail', [facts, stats, moves, ive])]);
+      nameLines(m, L), hpRow(L, key, scaled(hp, max), hpText(m), false), chipRow(m, types, L, down)
+    ]), sv('i-more', 'more')]));
+    const det = h('details', 'card mon' + (down ? ' fainted' : '') + (flash ? ' flash' : ''), [sum, h('div', 'detail', detailBody(m, types, L))]);
+    det.dataset.slot = slot;
     det.open = ui.open.has(key);
     det.addEventListener('toggle', () => { if (det.open) ui.open.add(key); else ui.open.delete(key); });
     return det;
@@ -358,37 +462,58 @@
     const p = panels.party;
     const party = Array.isArray(s.party) ? s.party : null;
     const types = list(s.types), tsig = ui.lang + JSON.stringify(types);
-    reconcile(p.grid, ui.stores.party, list(party).filter(isObj).map((m) => ({
-      key: 'p' + int(m.slot, 0), sig: tsig + JSON.stringify(m), build: () => partyCard(m, types, L)
-    })));
+    const mons = list(party).filter(isObj);
+    reconcile(p.grid, ui.stores.party, mons.map((m) => {
+      const key = 'p' + int(m.slot, 0);
+      return { key, sig: tsig + JSON.stringify(m), build: () => partyCard(m, types, L, key) };
+    }));
     p.note.textContent = party === null ? L.party.none : party.length ? '' : L.party.empty;
     p.note.hidden = !p.note.textContent;
+    // the pane at the right shows one Pokémon: the one picked, else the first that is not an egg
+    const real = mons.filter((m) => m.egg !== true);
+    if (!real.some((m) => int(m.slot, 0) === ui.sel)) ui.sel = real.length ? int(real[0].slot, 0) : -1;
+    Array.prototype.forEach.call(p.grid.children, (el) => el.classList.toggle('sel', +el.dataset.slot === ui.sel));
+    const mon = real.filter((m) => int(m.slot, 0) === ui.sel)[0];
+    sync('detail', [mon, types], (d) => {
+      if (!mon) { d.appendChild(h('p', 'empty', L.party.pick)); return; }
+      const down = int(mon.max, 0) > 0 && int(mon.hp, 0) <= 0;
+      d.appendChild(h('div', 'frame plate' + (down ? ' fainted' : ''), [
+        h('div', 'row', [icon(mon.icon), h('div', 'main', [nameLines(mon, L), chipRow(mon, types, L, down)])]),
+        h('div', 'detail', detailBody(mon, types, L))
+      ]));
+    });
   }
 
   /* ---- battle ---- */
-  function youCard(b, types, foes, L) {
+  function youPlate(b, types, foes, L, key) {
     const hp = int(b.hp, 0), max = int(b.max, 0), down = max > 0 && hp <= 0;
-    return h('div', 'card btl' + (down ? ' fainted' : ''), [
-      icon(b.icon),
-      h('div', 'main', [
-        nameLines(b, L, false), hpLine(L, scaled(hp, max), hpText(b)),
-        h('div', 'chips row', down ? faintChip(L) : statusChip(b.status, L))
-      ]),
-      h('ul', 'moves', list(b.moves).map((m) => moveRow(m, types, L, foes)))
+    const flash = changed(key, text(b.status) + '|' + int(b.lv, 0));
+    return h('div', 'frame plate' + (down ? ' fainted' : '') + (flash ? ' flash' : ''), [
+      h('div', 'row', [icon(b.icon), h('div', 'main', [nameLines(b, L), h('div', 'chips', down ? faintChip(L) : statusChip(b.status, L))])]),
+      hpRow(L, key, scaled(hp, max), hpText(b), true),
+      h('ul', 'tiles', list(b.moves).map((m) => moveTile(m, types, L, foes)))
     ]);
   }
-  function foeCard(f, types, L) {
-    const bar = clamp(int(f.bar, 0), 0, 48);
-    return h('div', 'card btl' + (bar === 0 ? ' fainted' : ''), [
-      icon(f.icon),
-      h('div', 'main', [
-        nameLines(f, L, false), hpLine(L, bar, null),
-        h('div', 'chips row', [
-          bar === 0 ? faintChip(L) : statusChip(f.status, L),
-          list(f.types).map((t) => typeChip(t, types))
-        ])
-      ])
+  function foePlate(f, types, L, key) {
+    const bar = Math.max(0, Math.min(48, int(f.bar, 0)));
+    const flash = changed(key, text(f.status) + '|' + int(f.lv, 0));
+    return h('div', 'frame plate' + (bar === 0 ? ' fainted' : '') + (flash ? ' flash' : ''), [
+      h('div', 'row', [icon(f.icon), h('div', 'main', [
+        nameLines(f, L), h('div', 'chips', [bar === 0 ? faintChip(L) : statusChip(f.status, L), list(f.types).map((t) => typeChip(t, types))])
+      ])]),
+      hpRow(L, key, bar, null, true)
     ]);
+  }
+  // o o o x . . : able, fainted and empty places of the party (eggs do not fight)
+  function partyStrip(party, L) {
+    const mons = list(party).filter((m) => isObj(m) && m.egg !== true);
+    const down = mons.filter((m) => int(m.hp, 0) <= 0).length;
+    const dots = [];
+    for (let i = 0; i < 6; i++) dots.push(h('i', i >= mons.length ? 'dot e' : int(mons[i].hp, 0) > 0 ? 'dot' : 'dot x'));
+    const el = h('div', 'strip', [L.battle.strip, h('div', 'dots', dots)]);
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', L.battle.strip + ': ' + L.battle.stripOf.replace('{a}', mons.length - down).replace('{f}', down));
+    return el;
   }
 
   function paintBattle(s, L) {
@@ -396,23 +521,24 @@
     p.none.textContent = L.battle.none;
     p.none.hidden = !!b;
     p.body.hidden = !b;
-    if (!b) return;
+    if (!b) { forget(/^[fy]/); return; } // the next battle's bars start where its Pokémon are, not where the last one's ended
     const types = list(s.types), tsig = ui.lang + JSON.stringify(types);
     const foes = list(b.foe).filter(isObj), you = list(b.you).filter(isObj);
     clear(p.kinds);
     p.kinds.appendChild(h('span', 'chip kind', L.battle[b.kind] ? L.battle[b.kind] : L.battle.other));
     if (b.double === true) p.kinds.appendChild(h('span', 'chip kind', L.battle.double));
-    p.foeHead.textContent = L.battle.foe;
-    p.youHead.textContent = L.battle.you;
     reconcile(p.foes, ui.stores.foe, foes.map((f, i) => ({
-      key: 'f' + i, sig: tsig + JSON.stringify(f), build: () => foeCard(f, types, L)
+      key: 'f' + i, sig: tsig + JSON.stringify(f), build: () => foePlate(f, types, L, 'f' + i + ':' + int(f.icon, 0) + ':' + int(f.lv, 0))
     })));
     p.wait.textContent = L.battle.foeWait;
     p.wait.hidden = foes.length > 0;
+    p.vs.textContent = L.battle.vs;
+    p.vs.hidden = !you.length;
     const foeNames = JSON.stringify(foes.map((f) => f.name));
     reconcile(p.you, ui.stores.you, you.map((m, i) => ({
-      key: 'y' + i, sig: tsig + foeNames + JSON.stringify(m), build: () => youCard(m, types, foes, L)
+      key: 'y' + i, sig: tsig + foeNames + JSON.stringify(m), build: () => youPlate(m, types, foes, L, 'y' + i + ':' + int(m.slot, 0))
     })));
+    sync('strip', s.party, (el) => el.appendChild(partyStrip(s.party, L)));
   }
 
   /* ---- where, trainer, bag: small, rebuilt when their data changes ---- */
@@ -420,8 +546,9 @@
     const sig = ui.lang + JSON.stringify(key);
     if (ui.sigs[name] === sig) return;
     ui.sigs[name] = sig;
-    clear(panels[name]);
-    build(panels[name]);
+    const el = panels[name];
+    clear(el);
+    build(el);
   }
   const pad2 = (n) => (n < 10 ? '0' : '') + n;
   function num(n) {
@@ -430,8 +557,7 @@
 
   function paintWhere(s, L) {
     const map = isObj(s.where) ? text(s.where.map) : '';
-    sync('where', map, (p) => p.appendChild(h('div', 'card where', [
-      h('div', 'lab', L.where.here), h('div', 'map', map || L.where.unknown)])));
+    sync('where', map, (p) => p.appendChild(h('div', 'frame where', [h('div', 'lab', L.where.here), h('div', 'map', map || L.where.unknown)])));
   }
 
   function paintTrainer(s, L) {
@@ -442,29 +568,27 @@
       while (badges.length < 8) badges.push(0);
       const earned = badges.filter((b) => b).length;
       const play = list(t.play);
-      const cards = [h('div', 'card', [
-        h('div', 'who', [h('span', 'name', text(t.name)), genderEl(t.gender, L),
-          h('span', 'tid', L.trainer.id + ' ' + String(int(t.id, 0)).padStart(5, '0'))]),
+      const dex = isObj(t.dex) ? t.dex : null;
+      const seen = dex ? int(dex.seen, 0) : 0, owned = dex ? int(dex.owned, 0) : 0;
+      const fill = h('i');
+      fill.style.width = (seen > 0 ? Math.min(100, owned * 100 / seen) : 0) + '%';
+      p.appendChild(h('div', 'stack', h('div', 'frame tcard', [
+        h('div', 'who', [h('span', 'name', text(t.name)), genderEl(t.gender, L), h('span', 'tid', L.trainer.id + ' ' + String(int(t.id, 0)).padStart(5, '0'))]),
         h('div', 'kv', [
           h('div', '', [h('div', 'k', L.trainer.money), h('div', 'v', num(int(t.money, 0)))]),
           play.length === 3 ? h('div', '', [h('div', 'k', L.trainer.play),
             h('div', 'v', int(play[0], 0) + ':' + pad2(int(play[1], 0)) + ':' + pad2(int(play[2], 0)))]) : null
-        ])
-      ]), h('div', 'card', [
-        h('div', 'k', L.trainer.badges + ' ' + earned + '/8'),
+        ]),
+        dex ? h('div', 'dex', [h('div', 'k', L.trainer.dex), h('div', 'dexbar', fill),
+          h('div', 'dexn', [h('span', '', L.trainer.seen + ' ' + seen), h('span', '', L.trainer.owned + ' ' + owned)])]) : null,
         h('div', 'badges', badges.map((on, i) => {
-          const el = h('span', 'badge' + (on ? ' on' : ''), String(i + 1));
+          const el = h('span', 'bdg' + (on ? ' on' : ''));
           el.setAttribute('role', 'img');
           el.setAttribute('aria-label', L.trainer.badge + ' ' + (i + 1) + ': ' + (on ? L.trainer.earned : L.trainer.notEarned));
           return el;
-        }))
-      ])];
-      if (isObj(t.dex)) {
-        cards.push(h('div', 'card', [h('div', 'k', L.trainer.dex), h('div', 'kv', [
-          h('div', '', [h('div', 'sub', L.trainer.seen), h('div', 'v', int(t.dex.seen, 0))]),
-          h('div', '', [h('div', 'sub', L.trainer.owned), h('div', 'v', int(t.dex.owned, 0))])])]));
-      }
-      p.appendChild(h('div', 'tc', cards));
+        })),
+        h('span', 'vh', L.trainer.badges + ' ' + earned + '/8')
+      ])));
     });
   }
 
@@ -489,7 +613,7 @@
       tabs.setAttribute('role', 'tablist');
       const rows = list(bag[ui.pocket]).filter(isObj);
       wrap.appendChild(tabs);
-      wrap.appendChild(rows.length ? h('ul', 'items', rows.map((r) => h('li', '', [
+      wrap.appendChild(rows.length ? h('ul', 'frame items', rows.map((r) => h('li', '', [
         h('span', 'iname', [text(r.n), r.mv ? h('span', 'mv', text(r.mv)) : null]),
         r.q == null ? null : h('span', 'iq', '×' + int(r.q, 0))
       ]))) : h('p', 'empty', L.bag.empty));
@@ -497,30 +621,50 @@
     });
   }
 
-  /* ---- shell: labels, tabs, messages ---- */
-  function paintTab(name) {
-    const s = ui.snap, L = lang();
-    if (!s) return;
-    if (name === 'party') paintParty(s, L);
-    else if (name === 'battle') paintBattle(s, L);
-    else if (name === 'where') paintWhere(s, L);
-    else if (name === 'trainer') paintTrainer(s, L);
-    else if (name === 'bag') paintBag(s, L);
+  /* ---- the link: one state, and the gem that shows it ---- */
+  function linkState() {
+    if (net.fails >= 3) return 'down';
+    if (!net.live) return ui.snap ? 'retry' : 'connecting';
+    if (Date.now() - net.lastEventAt > STALE_MS) return 'retry';
+    return ui.snap && ui.snap.scene === 'title' ? 'none' : 'live';
+  }
+  const GEM = { live: 'live', none: 'none', down: 'none', retry: 'wait', connecting: 'wait' };
+
+  function paintNet() {
+    const L = lang(), state = linkState();
+    const ago = Math.max(0, Math.round((Date.now() - net.lastEventAt) / 1000));
+    let line = L.link[state];
+    if ((state === 'retry' || state === 'down') && net.lastEventAt && ago >= 2) line += ' · ' + L.link.ago.replace('{n}', ago);
+    $('link').textContent = line;
+    const gem = $('gem');
+    gem.dataset.state = GEM[state];
+    gem.setAttribute('aria-label', L.link[state]);
+    const banner = $('banner');
+    banner.hidden = state !== 'down';
+    banner.textContent = state === 'down' ? L.down : '';
+    document.body.classList.toggle('stale', state === 'down');
   }
 
+  /* ---- shell: labels, tabs, messages ---- */
   function paintShell() {
     const L = lang(), s = ui.snap;
-    document.documentElement.lang = ui.lang;
-    document.title = L.title;
-    $('title').textContent = L.title;
-    TABS.forEach((t) => {
-      const b = $('t-' + t);
-      b.textContent = L.tabs[t];
-      b.setAttribute('aria-selected', String(t === ui.tab));
-      $('p-' + t).hidden = t !== ui.tab;
-    });
-    $('t-battle').classList.toggle('live', !!s && s.scene === 'battle');
-    $('theme').textContent = L.theme.label + ': ' + L.theme[ui.theme];
+    if (ui.shellLang !== ui.lang) {
+      ui.shellLang = ui.lang;
+      root.lang = ui.lang;
+      document.title = L.title;
+      TABS.forEach((t) => { $('t-' + t).lastChild.textContent = L.tabs[t]; });
+      $('lic').textContent = L.lic;
+      $('awake-note').textContent = L.awake.note;
+    }
+    document.body.dataset.tab = ui.tab;
+    TABS.forEach((t) => $('t-' + t).setAttribute('aria-selected', String(t === ui.tab)));
+    $('t-battle').classList.toggle('live', !!s && s.scene === 'battle' && ui.tab !== 'battle');
+    $('theme').textContent = L.theme[ui.theme];
+    $('theme').setAttribute('aria-label', L.theme.label + ': ' + L.theme[ui.theme]);
+    $('awake').textContent = awake.on ? L.awake.off : L.awake.on;
+    $('awake').setAttribute('aria-pressed', String(awake.on));
+    if (awake.failed) $('awake-note').textContent = L.awake.fail; else $('awake-note').textContent = L.awake.note;
+    $('place').textContent = s && isObj(s.where) && text(s.where.map) ? text(s.where.map) : L.title;
     let title = '', hint = '', showData = false;
     if (ui.versionBad) { title = L.update; hint = L.updateHint; }
     else if (!s) title = L.waiting;
@@ -530,51 +674,50 @@
     $('msg-hint').textContent = hint;
     $('msg').hidden = showData;
     document.body.classList.toggle('nodata', !showData);
-    TABS.forEach((t) => { if (!showData) $('p-' + t).hidden = true; });
-  }
-
-  function paintNet() {
-    const L = lang();
-    const state = net.fails >= 3 ? 'down' : net.live ? 'live' : ui.snap ? 'retry' : 'connecting';
-    const kinds = { connecting: 'info', retry: 'warn', down: 'err' };
-    const banner = $('banner');
-    banner.hidden = state === 'live';
-    banner.className = 'banner ' + (kinds[state] || '');
-    banner.textContent = state === 'live' ? '' : L.net[state];
-    const dot = $('dot');
-    dot.className = 'dot ' + (state === 'live' ? 'live' : state === 'down' ? 'down' : state === 'retry' ? 'retry' : 'idle');
-    dot.setAttribute('aria-label', state === 'live' ? L.net.ok : L.net[state]);
-    dot.title = dot.getAttribute('aria-label');
-    document.body.classList.toggle('stale', state === 'down');
+    const gender = s && isObj(s.trainer) ? s.trainer.gender : '';
+    root.dataset.gender = gender === 'F' ? 'F' : 'M';
   }
 
   function paintAll() {
     safe(paintShell);
-    if (ui.snap && !ui.versionBad) safe(() => paintTab(ui.tab));
+    if (ui.snap && !ui.versionBad) {
+      const s = ui.snap, L = lang();
+      [paintParty, paintBattle, paintWhere, paintTrainer, paintBag].forEach((fn) => safe(() => fn(s, L)));
+    }
     safe(paintNet);
   }
 
   function showTab(name, byUser) {
     if (TABS.indexOf(name) < 0) return;
+    const was = ui.tab;
     if (byUser && name !== ui.tab) ui.auto = false;
     ui.tab = name;
     paintAll();
     if (byUser) window.scrollTo(0, 0);
+    if (name !== was) {
+      const el = $('p-' + (wide() && name === 'party' ? 'detail' : name));
+      slide(el, TABS.indexOf(name) > TABS.indexOf(was) ? 24 : -24, tok('--t-page'));
+    }
   }
 
-  // The Battle tab opens when a battle starts and the page goes back when it ends,
-  // unless the user picked a tab in between.
+  // The Battle tab opens when a battle starts and the page goes back when it ends, unless the user picked a tab in
+  // between or touched the page in the last 3 s.
   function autoTab(was, now) {
     if (now === 'battle' && was !== 'battle') {
-      if (ui.tab !== 'battle' && !(was === null && ui.explicitTab)) {
+      const busy = Date.now() - ui.touchedAt < 3000 && was !== null;
+      if (ui.tab !== 'battle' && !busy && !(was === null && ui.explicitTab)) {
         ui.prevTab = ui.tab; ui.tab = 'battle'; ui.auto = true;
+        return true;
       }
     } else if (was === 'battle' && now !== 'battle') {
       if (ui.auto && ui.tab === 'battle') ui.tab = ui.prevTab;
       ui.auto = false;
     }
+    return false;
   }
 
+  // what the idle dim watches: everything but the play time and the counter
+  let lastSig = '';
   function apply(s) {
     if (!isObj(s)) return;
     if (Math.floor(Number(s.v)) !== SUPPORTED_V) { ui.versionBad = true; paintAll(); return; }
@@ -582,12 +725,17 @@
     const was = ui.snap ? ui.snap.scene : null;
     ui.snap = s; // a seq that went backwards is a restarted game: it is painted like any other
     ui.lang = s.lang === 'pt-BR' ? 'pt-BR' : 'en';
-    autoTab(was, s.scene);
+    const sig = JSON.stringify([s.scene, s.where, s.party, s.battle, s.bag, isObj(s.trainer) ? [s.trainer.name, s.trainer.money, s.trainer.badges, s.trainer.dex] : 0]);
+    if (sig !== lastSig) { lastSig = sig; bump(); }
+    const opened = autoTab(was, s.scene);
     paintAll();
+    if (opened) slide($('p-battle'), 0, tok('--t-fade'));
   }
 
   /* ---- connection: first paint from /api/state, then SSE; polling when SSE keeps failing ---- */
   const getState = () => fetchBody('/api/state', 'json');
+
+  function heard() { net.lastEventAt = Date.now(); net.fails = 0; net.live = true; }
 
   function stop() {
     net.gen++;
@@ -598,14 +746,16 @@
   function poll() {
     stop();
     const gen = net.gen;
+    let failed = false;
     const tick = () => {
       getState().then((s) => {
         if (gen !== net.gen) return;
-        net.fails = 0; net.live = true;
+        heard();
         safe(() => apply(s));
+        if (failed) connect(); // the game was gone and is back: the stream is worth another try
       }, () => {
         if (gen !== net.gen) return;
-        net.fails++; net.live = false;
+        failed = true; net.fails++; net.live = false;
         paintNet();
       }).then(() => { if (gen === net.gen) net.timer = setTimeout(tick, 1000); });
     };
@@ -615,14 +765,15 @@
   function openStream() {
     const es = new EventSource('/api/events');
     net.es = es;
-    es.onopen = () => { if (es !== net.es) return; net.fails = 0; net.live = true; paintNet(); };
+    es.onopen = () => { if (es !== net.es) return; heard(); paintNet(); };
     es.onmessage = (e) => {
       if (es !== net.es) return;
-      net.fails = 0; net.live = true;
+      heard();
       let s = null;
       try { s = JSON.parse(e.data); } catch (err) { return; }
       safe(() => apply(s));
     };
+    es.addEventListener('hb', () => { if (es === net.es) { heard(); paintNet(); } });
     es.onerror = () => {
       if (es !== net.es) return;
       net.fails++; net.live = false;
@@ -638,26 +789,89 @@
 
   function connect() {
     stop();
-    net.fails = 0; net.live = false;
+    net.fails = 0; net.live = false; net.lastEventAt = net.lastResume = Date.now();
     paintNet();
     if (!window.EventSource) { poll(); return; }
     openStream();
     const gen = net.gen;
-    getState().then((s) => { if (gen === net.gen && !ui.snap) { net.live = true; apply(s); } }, () => {});
+    getState().then((s) => { if (gen === net.gen && !ui.snap) { heard(); apply(s); } }, () => {});
   }
 
-  /* ---- theme ---- */
-  function setTheme(mode) {
+  // a phone that slept, a tab that came back, a network that returned: rebuild the stream unless it is plainly healthy
+  function resume() {
+    const now = Date.now();
+    if (now - net.lastResume < 2000) return;
+    if (net.es && net.es.readyState === 1 && net.live && now - net.lastEventAt < 3000) return;
+    connect();
+  }
+
+  /* ---- theme: Auto follows the system, never forces dark ---- */
+  const dark = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  const keep = {
+    get() { try { return localStorage.getItem('companion-theme'); } catch (e) { try { return sessionStorage.getItem('companion-theme'); } catch (e2) { return null; } } },
+    set(v) { try { localStorage.setItem('companion-theme', v); } catch (e) { try { sessionStorage.setItem('companion-theme', v); } catch (e2) { /* private mode: memory only */ } } }
+  };
+  function applyTheme() {
+    const scheme = ui.theme === 'auto' ? (dark && dark.matches ? 'night' : 'day') : ui.theme;
+    root.dataset.scheme = scheme;
+    root.dataset.theme = ui.theme;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim());
+  }
+  function setTheme(mode, save) {
     ui.theme = mode;
-    if (mode === 'auto') document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', mode);
-    try { sessionStorage.setItem('companion-theme', mode); } catch (e) { /* private mode: no memory, fine */ }
+    if (save) keep.set(mode);
+    applyTheme();
     paintShell();
+  }
+  const themeName = (x) => (x === 'light' ? 'day' : x === 'dark' ? 'night' : THEMES.indexOf(x) >= 0 ? x : null);
+
+  /* ---- keep the screen on: Wake Lock where the page may use it, else a tiny muted looping video (NoSleep style) ---- */
+  const awake = { on: false, lock: null, video: null, failed: false };
+  function playVideo() {
+    if (!awake.video) {
+      const v = document.createElement('video');
+      v.muted = true; v.loop = true; v.playsInline = true;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+      v.className = 'keepawake';
+      [['mp4', 'video/mp4'], ['webm', 'video/webm']].forEach((t) => {
+        const src = document.createElement('source');
+        src.src = '/keepawake.' + t[0]; src.type = t[1];
+        v.appendChild(src);
+      });
+      document.body.appendChild(v);
+      awake.video = v;
+    }
+    return awake.video.play();
+  }
+  function toggleAwake() {
+    if (awake.on) {
+      awake.on = false;
+      if (awake.lock) { awake.lock.release().catch(() => {}); awake.lock = null; }
+      if (awake.video) awake.video.pause();
+      paintShell();
+      return;
+    }
+    awake.failed = false;
+    const viaVideo = () => Promise.resolve().then(playVideo).then(() => { awake.on = true; }, () => { awake.failed = true; });
+    const first = navigator.wakeLock && window.isSecureContext
+      ? navigator.wakeLock.request('screen').then((l) => { awake.lock = l; awake.on = true; l.addEventListener('release', () => { if (awake.lock === l) awake.lock = null; }); }, viaVideo)
+      : viaVideo();
+    first.then(paintShell);
+  }
+
+  /* ---- after 60 s with nothing new the chrome dims a little (long sessions on an OLED) ---- */
+  let lastChange = Date.now();
+  function bump() {
+    lastChange = Date.now();
+    document.body.classList.remove('dim');
   }
 
   /* ---- start ---- */
   function init() {
     TABS.forEach((t) => { panels[t] = $('p-' + t); });
+    panels.detail = $('p-detail');
+    panels.strip = h('div');
     panels.party.grid = h('div', 'grid');
     panels.party.note = h('p', 'empty');
     panels.party.appendChild(panels.party.grid);
@@ -665,14 +879,14 @@
     const b = panels.battle;
     b.none = h('p', 'empty');
     b.kinds = h('div', 'kinds');
-    b.foeHead = h('h3', 'sec'); b.youHead = h('h3', 'sec');
     b.foes = h('div', 'stack'); b.you = h('div', 'stack');
     b.wait = h('p', 'pending');
-    b.body = h('div', null, [b.kinds, h('div', 'cols', [h('div', null, [b.foeHead, b.foes, b.wait]), h('div', null, [b.youHead, b.you])])]);
+    b.vs = h('div', 'vs');
+    b.body = h('div', null, [b.kinds, b.foes, b.wait, b.vs, b.you, panels.strip]);
     b.appendChild(b.none);
     b.appendChild(b.body);
 
-    $('tabs').addEventListener('click', (e) => {
+    $('rail').addEventListener('click', (e) => {
       const t = e.target.closest ? e.target.closest('.tab') : null;
       if (t) showTab(t.dataset.tab, true);
     });
@@ -680,27 +894,46 @@
       const t = e.target.closest ? e.target.closest('.pk') : null;
       if (t) { ui.pocket = t.dataset.pocket; paintAll(); }
     });
-    $('theme').addEventListener('click', () => {
-      const order = ['auto', 'light', 'dark'];
-      setTheme(order[(order.indexOf(ui.theme) + 1) % order.length]);
+    // two panes: a tap on a card picks the Pokémon the right pane shows, and the card does not open
+    panels.party.addEventListener('click', (e) => {
+      const card = e.target.closest ? e.target.closest('.mon') : null;
+      if (!card || !wide()) return;
+      e.preventDefault();
+      if (!card.classList.contains('egg')) { ui.sel = +card.dataset.slot; paintAll(); }
     });
+    $('theme').addEventListener('click', () => setTheme(THEMES[(THEMES.indexOf(ui.theme) + 1) % THEMES.length], true));
+    $('awake').addEventListener('click', toggleAwake);
+    ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach((ev) => addEventListener(ev, () => { ui.touchedAt = Date.now(); bump(); }, { passive: true }));
+    addEventListener('scroll', () => { ui.touchedAt = Date.now(); }, { passive: true });
+    if (dark && dark.addEventListener) dark.addEventListener('change', () => { if (ui.theme === 'auto') applyTheme(); });
+
     // free the game's one of four client slots at once, and rebuild after the browser's back/forward cache
-    window.addEventListener('pagehide', stop);
-    window.addEventListener('pageshow', (e) => { if (e.persisted) connect(); });
+    addEventListener('pagehide', stop);
+    addEventListener('pageshow', resume);
+    addEventListener('focus', resume);
+    addEventListener('online', resume);
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) { net.hiddenAt = Date.now(); return; }
-      if (net.hiddenAt && Date.now() - net.hiddenAt > 5000) connect(); // a sleeping phone loses its stream
+      document.body.classList.toggle('bg', document.hidden);
+      if (document.hidden) return;
+      resume();
+      if (awake.on && awake.lock === null && navigator.wakeLock && window.isSecureContext) {
+        navigator.wakeLock.request('screen').then((l) => { awake.lock = l; }, () => {});
+      }
     });
+    setInterval(() => {
+      if (document.hidden) return;
+      if (net.lastEventAt && Date.now() - net.lastEventAt > DEAD_MS) connect(); // not even a heartbeat
+      paintNet();
+      if (Date.now() - lastChange > 60000) document.body.classList.add('dim');
+    }, 1000);
 
     const want = params.get('tab');
     if (TABS.indexOf(want) >= 0) { ui.tab = want; ui.prevTab = want; ui.explicitTab = true; }
-    let theme = params.get('theme');
-    if (theme !== 'light' && theme !== 'dark') {
-      try { theme = sessionStorage.getItem('companion-theme'); } catch (e) { theme = null; }
-    }
-    if (theme === 'light' || theme === 'dark') setTheme(theme);
+    ui.theme = themeName(params.get('theme')) || themeName(keep.get()) || 'auto';
+    applyTheme();
     paintAll();
     connect();
+    loadFonts();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

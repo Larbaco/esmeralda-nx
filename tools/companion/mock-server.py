@@ -4,14 +4,19 @@
 usage: tools/companion/mock-server.py [--port N] [--bind ADDR]
            [--fixture NAME_OR_PATH] [--interval SECONDS]
            [--no-sse] [--sse-drop SECONDS] [--max-sse N]
+           [--ping SECONDS] [--mute-first SECONDS]
 
 Serves web/companion/ and the game's API (docs/COMPANION.md section 4.3) on
 http://127.0.0.1:8765/ :
 
-  GET /, /app.js, /app.css   the page, with the game's Content-Security-Policy
+  GET /, /app.js, ...        every file of web/companion/ (fonts/x.woff2,
+                             licenses.txt, keepawake.mp4 too), with the
+                             game's Content-Security-Policy
   GET /api/state             the current snapshot, no-store
   GET /api/events            SSE: "retry: 2000", the snapshot, then one
-                             "id: SEQ\\ndata: JSON\\n\\n" per change, ": ping" every 15 s
+                             "id: SEQ\\ndata: JSON\\n\\n" per change, and every 15 s
+                             of silence ": ping\\nevent: hb\\ndata: 1\\n\\n" (a comment
+                             plus a named event the page can see)
   GET /api/icon/N            1056 bytes (16 BGR555 colours, two 32x32 4bpp
                              frames of 4x4 tiles) of a MADE-UP picture
   GET /api/health            {"v":1,"up":SECONDS}
@@ -25,8 +30,12 @@ inside the fixtures folder), so a screenshot is deterministic.
 --no-sse answers /api/events with 503 (the page must fall back to polling).
 --sse-drop S closes every event stream after S seconds (the page must
 reconnect). --max-sse N answers a client over the limit with 503 (the game
-allows 4). Python standard library only; no path ever reaches the file system
-except the bundle's own files.
+allows 4). --max-clients N answers a request that arrives while N are in
+flight (event streams count) with 503, as the game does (default 4). --ping S
+sets the heartbeat period (default 15). --mute-first S makes the first event
+stream go silent after S seconds, connection open (the page's watchdog must
+notice and rebuild it). Python standard library only; no path ever reaches
+the file system except the bundle's own files.
 """
 import argparse
 import colorsys
@@ -49,9 +58,16 @@ TYPES = {  # as tools/companion/embed.py
     ".svg": "image/svg+xml",
     ".json": "application/json",
     ".webmanifest": "application/manifest+json",
+    ".woff2": "font/woff2",
+    ".txt": "text/plain; charset=utf-8",
+    ".mp4": "video/mp4",
+    ".webm": "video/webm",
+    ".png": "image/png",
+    ".ico": "image/x-icon",
 }
 JSON_MAX = 8192  # the game's limit on one snapshot (section 4.1)
 PING_SECONDS = 15
+HEARTBEAT = b": ping\nevent: hb\ndata: 1\n\n"  # what the game sends, platform/companion_net.c
 
 
 # ---------------------------------------------------------------- snapshots
@@ -225,6 +241,21 @@ class Handler(BaseHTTPRequestHandler):
         self.close_connection = True
 
     def do_GET(self):
+        # the game serves four clients at once, whatever they ask for; the fifth gets 503
+        cfg = self.server.cfg
+        with cfg.lock:
+            full = bool(cfg.max_clients) and cfg.clients >= cfg.max_clients
+            if not full:
+                cfg.clients += 1
+        if full:
+            return self.reply(503, b"too many clients\n")
+        try:
+            self.route()
+        finally:
+            with cfg.lock:
+                cfg.clients -= 1
+
+    def route(self):
         path = self.path.split("?", 1)[0]
         cfg = self.server.cfg
         if path == "/api/state":
@@ -242,8 +273,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(404, b"not found\n")
             return self.reply(200, make_icon(int(n)), "application/octet-stream",
                               [("Cache-Control", "no-store")])
-        web = cfg.web / ("index.html" if path == "/" else path[1:])
-        if path != "/index.html" and "/" not in path[1:] and web.is_file() and not web.name.startswith("."):
+        rel = "index.html" if path == "/" else path[1:]
+        web = (cfg.web / rel).resolve()
+        inside = web.is_relative_to(cfg.web.resolve()) and not any(part.startswith(".") for part in pathlib.PurePosixPath(rel).parts)
+        if path != "/index.html" and inside and web.is_file():
             ctype = TYPES.get(web.suffix, "application/octet-stream")
             return self.reply(200, web.read_bytes(), ctype,
                               [("Content-Security-Policy", CSP), ("Cache-Control", "no-cache")])
@@ -273,6 +306,8 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 busy = False
                 cfg.streams += 1
+                cfg.opened += 1
+                first = cfg.opened == 1
         if busy:
             return self.reply(503, b"too many clients\n")
         try:
@@ -284,20 +319,25 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(b"retry: 2000\n\n")
             self.wfile.flush()
             started = time.monotonic()
-            next_ping = started + PING_SECONDS
+            next_ping = started + cfg.ping
             seen = -1
+            mute = bool(cfg.mute_first) and first
             while True:
                 (name, seq, data), version = cfg.hub.wait(seen, 0.25)
                 now = time.monotonic()
+                if mute and now - started >= cfg.mute_first:
+                    if self.client_gone():
+                        return
+                    continue  # silent: no snapshot, no heartbeat, the socket stays open
                 if version != seen:
                     seen = version
                     self.wfile.write(b"id: %d\ndata: " % seq + data + b"\n\n")
                     self.wfile.flush()
-                    next_ping = now + PING_SECONDS
+                    next_ping = now + cfg.ping
                 elif now >= next_ping:
-                    self.wfile.write(b": ping\n\n")
+                    self.wfile.write(HEARTBEAT)
                     self.wfile.flush()
-                    next_ping = now + PING_SECONDS
+                    next_ping = now + cfg.ping
                 if cfg.sse_drop and now - started >= cfg.sse_drop:
                     return
                 if self.client_gone():
@@ -326,12 +366,15 @@ def main():
     ap.add_argument("--no-sse", action="store_true", help="answer /api/events with 503")
     ap.add_argument("--sse-drop", type=float, default=0, help="close each event stream after this many seconds")
     ap.add_argument("--max-sse", type=int, default=4, help="event streams allowed at once (default 4)")
+    ap.add_argument("--max-clients", type=int, default=4, help="requests in flight at once, event streams included (default 4, the game's; 0 = no limit)")
+    ap.add_argument("--ping", type=float, default=PING_SECONDS, help="heartbeat period in seconds (default 15)")
+    ap.add_argument("--mute-first", type=float, default=0, help="the first event stream goes silent after this many seconds")
     a = ap.parse_args()
 
     hub = Hub(load_docs(a.fixtures, a.fixture), a.interval, rotate=not a.fixture)
     srv = Server((a.bind, a.port), Handler)
-    srv.cfg = argparse.Namespace(hub=hub, web=a.web, no_sse=a.no_sse, sse_drop=a.sse_drop,
-                                 max_sse=a.max_sse, streams=0, lock=threading.Lock())
+    srv.cfg = argparse.Namespace(hub=hub, web=a.web, no_sse=a.no_sse, sse_drop=a.sse_drop, max_sse=a.max_sse,
+                                 streams=0, clients=0, opened=0, max_clients=a.max_clients, lock=threading.Lock(), ping=a.ping, mute_first=a.mute_first)
     threading.Thread(target=hub.run, daemon=True).start()
     host, port = srv.server_address[:2]
     log(f"listening on http://{host}:{port}/ with {len(hub.docs)} snapshot(s)"

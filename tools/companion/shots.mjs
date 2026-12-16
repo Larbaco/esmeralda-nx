@@ -4,9 +4,15 @@
 // tools/evidence/companion.sh.
 //
 //   node tools/companion/shots.mjs PORT OUT_DIR PREFIX JOB...
-//   JOB = SIZE:TAB[:THEME]    SIZE phone (390x844) or tablet (820x1180); TAB party, battle,
-//                             where, trainer or bag; THEME light (default) or dark
-//   writes OUT_DIR/SIZE-PREFIX-TAB[-dark].png, the viewport as the phone shows it, 2x.
+//   JOB = SIZE:TAB[:THEME[:SYSTEM[:MOTION]]]
+//         SIZE    phone (390x844), tablet (820x1180) or land (844x390, a phone on its side)
+//         TAB     party, battle, where, trainer or bag
+//         THEME   day, night, sun or auto (the page's own switch; light and dark mean day and night);
+//                 none given: no ?theme= in the URL, the page's Auto
+//         SYSTEM  light (default) or dark: what the browser reports as prefers-color-scheme (it decides Auto)
+//         MOTION  reduce: prefers-reduced-motion
+//   writes OUT_DIR/SIZE-PREFIX-TAB[-THEME][-dark][-reduce].png (-dark only when SYSTEM is dark and the
+//   theme is auto), the viewport as the phone shows it, 2x.
 import { spawn } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -14,10 +20,10 @@ import { join } from 'node:path';
 
 const [, , portArg, out, prefix, ...jobs] = process.argv;
 if (!portArg || !out || !prefix || jobs.length === 0) {
-  console.error('usage: shots.mjs PORT OUT_DIR PREFIX SIZE:TAB[:THEME]...');
+  console.error('usage: shots.mjs PORT OUT_DIR PREFIX SIZE:TAB[:THEME[:SYSTEM[:MOTION]]]...');
   process.exit(2);
 }
-const SIZES = { phone: { w: 390, h: 844 }, tablet: { w: 820, h: 1180 } };
+const SIZES = { phone: { w: 390, h: 844 }, tablet: { w: 820, h: 1180 }, land: { w: 844, h: 390 } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 mkdirSync(out, { recursive: true });
 
@@ -56,14 +62,20 @@ const send = (method, params = {}) => new Promise((res, rej) => { const id = ++n
 for (const d of ['Page', 'Runtime', 'Log']) await send(`${d}.enable`);
 
 for (const job of jobs) {
-  const [size, tab, theme = 'light'] = job.split(':');
+  const [size, tab, theme = '', system = 'light', motion = ''] = job.split(':');
   const { w, h } = SIZES[size];
-  await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 2, mobile: size === 'phone' });
-  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }] });
-  await send('Page.navigate', { url: `http://127.0.0.1:${portArg}/?tab=${tab}&theme=${theme}` });
+  await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 2, mobile: size !== 'tablet' });
+  await send('Emulation.setEmulatedMedia', { features: [
+    { name: 'prefers-color-scheme', value: system },
+    { name: 'prefers-reduced-motion', value: motion === 'reduce' ? 'reduce' : 'no-preference' }] });
+  await send('Page.navigate', { url: `http://127.0.0.1:${portArg}/?tab=${tab}${theme ? `&theme=${theme}` : ''}` });
   await sleep(3000); // first paint, the icons, the stream's first event (a paused game holds /api/state up to 400 ms)
+  // a page that is wider than the screen is a bug the picture can hide (a phone zooms out or scrolls sideways)
+  const wide = await send('Runtime.evaluate', { expression: 'document.documentElement.scrollWidth - innerWidth', returnByValue: true });
+  if (wide.result.value > 0) problems.push(`${job}: ${wide.result.value} px wider than the screen`);
   const r = await send('Page.captureScreenshot', { format: 'png' });
-  writeFileSync(join(out, `${size}-${prefix}-${tab}${theme === 'dark' ? '-dark' : ''}.png`), Buffer.from(r.data, 'base64'));
+  const tag = (theme ? `-${theme}` : '') + (system === 'dark' && (!theme || theme === 'auto') ? '-dark' : '') + (motion === 'reduce' ? '-reduce' : '');
+  writeFileSync(join(out, `${size}-${prefix}-${tab}${tag}.png`), Buffer.from(r.data, 'base64'));
 }
 if (problems.length) { console.error('console problems:\n' + problems.join('\n')); process.exitCode = 1; }
 ws.close();

@@ -245,7 +245,7 @@ list(APPEND PLATFORM_SOURCES "${REPLAY_NAMES}")
 
 # The companion app's web bundle (web/companion/*, the port's own HTML, CSS and
 # JS), embedded as C arrays so the page and the API always match the NRO.
-file(GLOB COMPANION_WEB_FILES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/web/companion/*")
+file(GLOB_RECURSE COMPANION_WEB_FILES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/web/companion/*")
 set(COMPANION_WEB "${CMAKE_BINARY_DIR}/companion_web.c")
 add_custom_command(OUTPUT "${COMPANION_WEB}"
   COMMAND python3 -I "${CMAKE_SOURCE_DIR}/tools/companion/embed.py" "${CMAKE_SOURCE_DIR}/web/companion" "${COMPANION_WEB}"
