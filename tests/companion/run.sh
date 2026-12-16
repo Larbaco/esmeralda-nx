@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# The companion app (docs/COMPANION.md), a group of tools/perf-gates.sh:
+#   net     tests/companion/net.sh: the server thread alone, against a fake game
+#           thread (routes, refusals, freshness, event streams, slow and silent
+#           clients, address changes and rebuilds, fuzzing, ASan and UBSan)
+#   state   tests/companion/state.sh: the snapshot builder on the host build,
+#           replays with --companion-log, schema and rules, the hidden-information
+#           and read-only checks, the icons
+#   e2e     tests/companion/e2e.py: the real server and the real snapshots over
+#           sockets while the game plays tests/companion/hold.replay: /api/state
+#           against the logged snapshot, the event stream, the bundle, refusals,
+#           silent clients, the server OFF (no socket, no thread, the same
+#           pictures, run log and trace), the setting starting it at boot
+#   page    the page's own fixtures (tests/companion/fixtures) pass the schema
+# usage: tests/companion/run.sh [BUILD_DIR] [OUT_DIR]   (needs ESMERALDA_ROM)
+set -uo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+BUILD="$(realpath "${1:-$ROOT/build/dev}")"
+OUT="$(realpath -m "${2:-$ROOT/build/companion}")"
+HERE="$ROOT/tests/companion"
+rm -rf "$OUT"
+mkdir -p "$OUT"
+failed=0
+
+# net and state are independent: run them side by side.
+"$HERE/net.sh" "$OUT/net" > "$OUT/net.log" 2>&1 &
+net_pid=$!
+"$HERE/state.sh" "$BUILD" "$OUT/state" > "$OUT/state.log" 2>&1
+state_status=$?
+wait "$net_pid"
+net_status=$?
+for g in net state; do
+  st=${g}_status
+  cat "$OUT/$g.log"
+  if [[ ${!st} -ne 0 ]]; then echo "FAIL $g (exit ${!st})"; failed=1; else echo "PASS $g"; fi
+done
+
+if [[ -f "$OUT/state/field.sav" ]]; then
+  python3 -I "$HERE/e2e.py" "$BUILD" "$OUT/state/field.sav" "$OUT/e2e" || failed=1
+else
+  echo "FAIL e2e: state.sh did not leave the fixture save"
+  failed=1
+fi
+
+# The page's fixtures: English and Portuguese, with the QoL gates their names say.
+for f in "$HERE"/fixtures/*.json; do
+  name="$(basename "$f")"
+  lang=en; [[ $name == *-ptbr.json ]] && lang=pt-BR
+  extra=()
+  [[ $name == *-ivs-* ]] && extra+=(--ivs on)
+  [[ $name == *double-trainer* ]] && extra+=(--effect on)
+  if python3 -I "$ROOT/tools/companion/check-schema.py" --lang "$lang" "${extra[@]}" "$f" > "$OUT/page-$name.out" 2>&1; then
+    echo "PASS page: $name passes the schema"
+  else
+    echo "FAIL page: $name"; cat "$OUT/page-$name.out"; failed=1
+  fi
+done
+exit $failed

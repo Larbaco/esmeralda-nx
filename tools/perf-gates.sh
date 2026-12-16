@@ -29,6 +29,9 @@
 #   qol-fanfare
 #           tests/qol-fanfare/run.sh: INSTANT TEXT and the fanfare waits,
 #           off and on, at 1x and 8x
+#   companion
+#           tests/companion/run.sh: the LAN companion app (the server alone, the
+#           snapshot builder, both together over sockets, the server OFF)
 # usage: tools/perf-gates.sh [BUILD_DIR]     (needs ESMERALDA_ROM)
 # Each gate's output is in $WORK/<gate>.log.
 set -uo pipefail
@@ -79,10 +82,11 @@ qol-w3b() { "$ROOT/tests/qol-w3b/run.sh" "$BUILD" "$WORK/qol-w3b"; }
 qol-w2() { "$ROOT/tests/qol-w2/run.sh" "$BUILD" "$WORK/qol-w2"; }
 qol-w3a() { "$ROOT/tests/qol-w3a/run.sh" "$BUILD" "$WORK/qol-w3a"; }
 qol-fanfare() { "$ROOT/tests/qol-fanfare/run.sh" "$BUILD" "$WORK/qol-fanfare"; }
+companion() { "$ROOT/tests/companion/run.sh" "$BUILD" "$WORK/companion"; }
 
 wide-battles2() { "$ROOT/tests/wide-battles2/run.sh" "$BUILD" "$WORK/wide-battles2"; }
 
-gates=(ppu menus check-route check-menus saves settings qol-ui qol qol-w2 qol-w3b qol-w3a wide-battles2 qol-fanfare)
+gates=(ppu menus check-route check-menus saves settings qol-ui qol qol-w2 qol-w3b qol-w3a wide-battles2 qol-fanfare companion)
 for gate in "${gates[@]}"; do
   ( $gate > "$WORK/$gate.log" 2>&1; echo $? > "$WORK/$gate.status" ) &
 done

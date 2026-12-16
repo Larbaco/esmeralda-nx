@@ -39,6 +39,9 @@
  *   label NAME / goto NAME [if COND]
  *   call NAME / return          run from label NAME until a return
  *   log TEXT                    a line in the run log
+ *   pause-ms N                  sleep N wall-clock milliseconds (at most 60000) and go on, no
+ *                               frame passes: for a client outside the game to see a state
+ *                               (tests/companion); the only command that reads the host's clock
  *
  * Each waiting command takes "max N" at the end: fail if it takes more than
  * N frames (defaults in replay.c).

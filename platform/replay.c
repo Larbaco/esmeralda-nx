@@ -14,6 +14,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <time.h>
+#include <unistd.h>
 
 #include "input.h"
 #include "png.h"
@@ -61,6 +63,7 @@ enum verb {
     V_CALL,
     V_RETURN,
     V_LOG,
+    V_PAUSE,
 };
 
 enum op { OP_NONZERO, OP_ZERO, OP_EQ, OP_NE, OP_LT, OP_LE, OP_GT, OP_GE };
@@ -318,6 +321,7 @@ static int parse_line(const char *path, unsigned line_number, char *line, struct
         {"call", V_CALL, 0},
         {"return", V_RETURN, 0},
         {"log", V_LOG, 0},
+        {"pause-ms", V_PAUSE, 0},
     };
     char *tokens[MAX_TOKENS], *save = NULL, cond_text[TEXT_SIZE];
     int count = 0, until;
@@ -366,6 +370,10 @@ static int parse_line(const char *path, unsigned line_number, char *line, struct
     case V_WAIT:
         if (count != 2 || !parse_long(tokens[1], &c->n) || c->n < 0 || c->has_cond)
             return parse_error(path, line_number, "usage: wait N");
+        return 0;
+    case V_PAUSE:
+        if (count != 2 || !parse_long(tokens[1], &c->n) || c->n < 0 || c->n > 60000 || c->has_cond)
+            return parse_error(path, line_number, "usage: pause-ms N (at most 60000)");
         return 0;
     case V_PRESS:
     case V_HOLD:
@@ -710,6 +718,17 @@ static enum outcome run(const struct command *c, uint32_t frame, const uint16_t 
         if (r.call_depth == 0)
             return fail(s, "return without a call");
         return DONE;
+    case V_PAUSE: {
+        /* The one command that reads the host's clock: it lets a thread or a
+         * client outside the game (the companion app's tests) see a state. */
+        struct timespec ts = {c->n / 1000, (long)(c->n % 1000) * 1000000L};
+
+#if !defined(__SWITCH__)
+        (void)alarm(0); /* the frame watchdog: the next frame's hook sets it again */
+#endif
+        (void)nanosleep(&ts, NULL);
+        return DONE;
+    }
     case V_LABEL:
     case V_GOTO:
     case V_LOG:

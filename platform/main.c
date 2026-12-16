@@ -809,6 +809,9 @@ int main(int argc, char **argv)
         trace_close();
         (void)flash_flush();
         (void)settings_flush();
+#if !defined(__SWITCH__)
+        (void)alarm(0); /* the hold is a wait, not a hang */
+#endif
         companion_hold();
         companion_shutdown();
         if (options.replay_path != NULL) {

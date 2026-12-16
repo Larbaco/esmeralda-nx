@@ -1,0 +1,33 @@
+# The companion app, end to end (tests/companion/e2e.py): the game plays from a
+# fixture save (tests/companion/state.sh builds it) with the server on and a
+# client outside the game watches. Each "pause-ms" holds the game in a state
+# for that client (platform/replay.h): the field, a new map, a wild battle.
+# The screenshots are what the run with the server OFF must repeat.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+wait 60
+screenshot hold1
+log HOLD 1 field
+pause-ms 4000
+walk-to 29 17
+hold RIGHT until map=MAP_ROUTE102 & field max 600
+wait 60
+screenshot hold2
+log HOLD 2 route 102
+pause-ms 4000
+label find
+hold RIGHT until in_battle | x>=8 max 300
+goto found if in_battle
+hold LEFT until in_battle | x<=1 max 300
+goto find if !in_battle
+label found
+auto until choosing max 3000
+wait 60
+screenshot hold3
+log HOLD 3 battle
+pause-ms 4000
+battle-auto
+wait 90
+log HOLD END
