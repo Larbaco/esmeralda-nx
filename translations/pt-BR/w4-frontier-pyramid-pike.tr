@@ -1,0 +1,2516 @@
+@ BattleFrontier_BattlePikeCorridor_Text_YourChallengeHasBegun
+< Your Battle Choice challenge\n
+< has now begun…
+> Seu desafio da Escolha de Batalha\n
+> acaba de começar…
+
+@ BattleFrontier_BattlePikeLobby_Text_WelcomeToBattlePike
+< Where the luck of TRAINERS\n
+< is put to the test…\p
+< Welcome to the BATTLE PIKE…\p
+< I am your guide to the BATTLE PIKE…
+> Onde a sorte dos TREINADORES\n
+> é posta à prova…\p
+> Boas-vindas ao PIQUE DE BATALHA…\p
+> Sou o guia do PIQUE DE BATALHA…
+
+@ BattleFrontier_BattlePikeLobby_Text_TakeChallenge
+< Would you like to take the Battle\n
+< Choice challenge?
+> Quer encarar o desafio da Escolha\n
+> de Batalha?
+
+@ BattleFrontier_BattlePikeLobby_Text_ExplainBattlePike
+< Here we conduct an event we call\n
+< the Battle Choice.\p
+< The Battle Choice rules are very\n
+< simple…\p
+< Choose one of three paths and make\n
+< your way to the goal room at the end\l
+< of the BATTLE PIKE. It's that simple.\p
+< However, what happens on the chosen\n
+< path depends entirely on the luck\l
+< of the challenger…\p
+< If you reach the goal, you will be\n
+< rewarded with Battle Points.\p
+< If you want to interrupt your\n
+< challenge, please have a word with\l
+< our staff in the big rooms on the way.\p
+< If you don't save before interrupting,\n
+< you will be disqualified.
+> Aqui realizamos um evento chamado\n
+> Escolha de Batalha.\p
+> As regras da Escolha de Batalha são\n
+> bem simples…\p
+> Escolha um entre três caminhos e siga\n
+> até a sala final do PIQUE DE BATALHA.\l
+> É simples assim.\p
+> Porém, o que acontece no caminho\n
+> escolhido depende inteiramente da\l
+> sorte de quem desafia…\p
+> Se chegar ao final, você ganhará\n
+> Pontos de Batalha.\p
+> Se quiser interromper o desafio, fale\n
+> com nossa equipe nas salas grandes\l
+> do caminho.\p
+> Se não salvar antes de interromper,\n
+> seu desafio será desclassificado.
+
+@ BattleFrontier_BattlePikeLobby_Text_LookForwardToSeeingYou
+< We look forward to seeing you\n
+< on another occasion…
+> Aguardamos sua volta em outra\n
+> ocasião…
+
+@ BattleFrontier_BattlePikeLobby_Text_WhichChallengeMode
+< You have the choice of two courses,\n
+< Level 50 and Open Level.\l
+< Which will you challenge?
+> Há dois percursos: Nível 50 e\n
+> Nível Livre.\l
+> Qual deles vai desafiar?
+
+@ BattleFrontier_BattlePikeLobby_Text_NotEnoughValidMonsLv50
+< I beg your pardon, but…\p
+< You do not have three eligible\n
+< POKéMON for the Battle Choice event.\p
+< You must have three different POKéMON\n
+< of Level 50 or less to enter.\p
+< They also must be holding different\n
+< kinds of items.\p
+< EGGS{STR_VAR_1} ineligible.\p
+< Please come see me when\n
+< you are ready…
+> Perdão, mas…\p
+> Você não tem três POKéMON elegíveis\n
+> para a Escolha de Batalha.\p
+> Para participar, leve três POKéMON\n
+> diferentes de Nível 50 ou menos.\p
+> Eles também devem segurar itens\n
+> de tipos diferentes.\p
+> OVOS{STR_VAR_1} proibidos.\p
+> Venha falar comigo quando tudo\n
+> estiver pronto…
+
+@ BattleFrontier_BattlePikeLobby_Text_NotEnoughValidMonsLvOpen
+< I beg your pardon, but…\p
+< You do not have three eligible\n
+< POKéMON for the Battle Choice event.\p
+< You must have three different\n
+< POKéMON to enter.\p
+< They also must be holding different\n
+< kinds of items.\p
+< EGGS{STR_VAR_1} ineligible.\p
+< Please come see me when\n
+< you are ready…
+> Perdão, mas…\p
+> Você não tem três POKéMON elegíveis\n
+> para a Escolha de Batalha.\p
+> Para participar, é preciso levar três\n
+> POKéMON diferentes.\p
+> Eles também devem segurar itens\n
+> de tipos diferentes.\p
+> OVOS{STR_VAR_1} proibidos.\p
+> Venha falar comigo quando tudo\n
+> estiver pronto…
+
+@ BattleFrontier_BattlePikeLobby_Text_PleaseChooseThreeMons
+< Please choose the three POKéMON\n
+< you wish to enter in the challenge…
+> Escolha os três POKéMON que deseja\n
+> inscrever no desafio…
+
+@ BattleFrontier_BattlePikeLobby_Text_SaveBeforeChallenge
+< Before starting your Battle Choice\n
+< challenge, I must save the game.\l
+< Is that acceptable?
+> Antes de começar a Escolha de Batalha,\n
+> preciso salvar o jogo.\l
+> Tudo bem?
+
+@ BattleFrontier_BattlePikeLobby_Text_StepThisWay
+< Please step this way…
+> Siga por aqui, por favor…
+
+@ BattleFrontier_BattlePikeLobby_Text_ChallengeEndedRecordResults
+< Your challenge has ended…\p
+< I shall record your results.\n
+< Please wait…
+> Seu desafio terminou…\p
+> Vou registrar seus resultados.\n
+> Aguarde, por favor…
+
+@ BattleFrontier_BattlePikeLobby_Text_PossessLuckInAbundance
+< You have completed the challenge…\p
+< I must say… You seem to possess luck\n
+< in abundance…
+> Você completou o desafio…\p
+> Devo dizer… Você parece ter sorte\n
+> de sobra…
+
+@ BattleFrontier_BattlePikeLobby_Text_ShallRecordResults
+< I shall record your results.\n
+< Please wait…
+> Vou registrar seus resultados.\n
+> Aguarde, por favor…
+
+@ BattleFrontier_BattlePikeLobby_Text_AwardYouTheseBattlePoints2
+< To commemorate your completion of\n
+< the Battle Choice challenge, we award\l
+< you these Battle Point(s)…
+> Em comemoração à conclusão da\n
+> Escolha de Batalha, concedemos a você\l
+> estes Pontos de Batalha…
+
+@ BattleFrontier_BattlePikeLobby_Text_ReachedBattlePointLimit
+< You appear to have reached the limit\n
+< for Battle Points…\p
+< Please exchange some Battle Points\n
+< for prizes, then return…
+> Parece que você atingiu o limite\n
+> de Pontos de Batalha…\p
+> Troque alguns Pontos de Batalha\n
+> por prêmios e volte depois…
+
+@ BattleFrontier_BattlePikeLobby_Text_FailedToSaveBeforeQuitting
+< I beg your pardon, but…\p
+< You failed to save before you quit\n
+< your challenge the last time.\p
+< Because of that, your challenge so far\n
+< has been disqualified. I am sorry…
+> Perdão, mas…\p
+> Você não salvou o jogo ao abandonar\n
+> o desafio da última vez.\p
+> Por isso, seu desafio até aqui foi\n
+> desclassificado. Sinto muito…
+
+@ BattleFrontier_BattlePikeLobby_Text_SnatchedVictoryFromQueen
+< Congratulations…\p
+< You have snatched victory from the\n
+< PIKE QUEEN and cleared the event…
+> Parabéns…\p
+> Você arrancou a vitória da RAINHA\n
+> DO PIQUE e completou o evento…
+
+@ BattleFrontier_BattlePikeLobby_Text_AwardYouTheseBattlePoints
+< In recognition of your amazing luck,\n
+< we award you these Battle Point(s)…
+> Em reconhecimento à sua sorte\n
+> incrível, concedemos a você estes\l
+> Pontos de Batalha…
+
+@ BattleFrontier_BattlePikeLobby_Text_OneRoomAwayFromGoal
+< Arrgh! I blew my chance!\n
+< I was one room away from the goal!\p
+< In this place, you'd better watch out\n
+< for poison, freezing, and so on.
+> Argh! Perdi a chance!\n
+> Eu estava a uma sala do final!\p
+> Aqui, é bom ter cuidado com veneno,\n
+> congelamento e coisas assim.
+
+@ BattleFrontier_BattlePikeLobby_Text_NeverHadToBattleTrainer
+< I've completed the challenge 10 times\n
+< now, but I've never had to battle\l
+< a TRAINER once.
+> Já completei o desafio 10 vezes,\n
+> mas nunca precisei enfrentar um\l
+> TREINADOR sequer.
+
+@ BattleFrontier_BattlePikeLobby_Text_ThinkAbilitiesUsefulHere
+< Listen! Listen!\p
+< Don't you think that the special\n
+< abilities of POKéMON will be useful\l
+< here?
+> Escute! Escute!\p
+> Você não acha que as habilidades\n
+> especiais dos POKéMON vão ser úteis\l
+> aqui?
+
+@ BattleFrontier_BattlePikeLobby_Text_TrainersWhicheverPathIChoose
+< What is this weird place?\n
+< I can't figure it out at all!\p
+< I've taken the challenge a bunch\n
+< of times, but all I ever do is run into\l
+< TRAINERS whichever path I choose.
+> Que lugar esquisito é este?\n
+> Não entendo nada!\p
+> Já fiz o desafio um monte de vezes,\n
+> mas só encontro TREINADORES, não\l
+> importa o caminho que eu escolha.
+
+@ BattleFrontier_BattlePikeLobby_Text_RulesAreListed
+< The Battle Choice's rules are listed.
+> Aqui estão as regras da Escolha\n
+> de Batalha.
+
+@ BattleFrontier_BattlePikeLobby_Text_ReadWhichHeading
+< Which heading do you want to read?
+> Qual tópico deseja ler?
+
+@ BattleFrontier_BattlePikeLobby_Text_ExplainPokenavBagRules
+< The BAG and POKéNAV may not be used\n
+< during a Battle Choice challenge.
+> A MOCHILA e o POKéNAV não podem ser\n
+> usados durante a Escolha de Batalha.
+
+@ BattleFrontier_BattlePikeLobby_Text_ExplainHeldItemRules
+< During a Battle Choice challenge,\n
+< any BERRY or HERB held by POKéMON\l
+< will be effective only once.
+> Na Escolha de Batalha, qualquer FRUTA\n
+> ou ERVA segurada pelos POKéMON só\l
+> fará efeito uma vez.
+
+@ BattleFrontier_BattlePikeLobby_Text_ExplainMonOrderRules
+< During a Battle Choice challenge,\n
+< the sequence of POKéMON cannot be\l
+< changed.\p
+< The sequence must be set before\n
+< starting your challenge.
+> Na Escolha de Batalha, a ordem dos\n
+> POKéMON não pode ser alterada.\p
+> Ela deve ser definida antes de\n
+> iniciar o desafio.
+
+@ BattleFrontier_BattlePikeRoomFinal_Text_CongratsThisWayPlease
+< Congratulations…\n
+< Now, this way, please…
+> Parabéns…\n
+> Agora, por aqui, por favor…
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_WillRestoreToFullHealth
+< Welcome…\n
+< You must be commended for your luck…\p
+< Your POKéMON shall be restored\n
+< to full health…
+> Boas-vindas…\n
+> Sua sorte merece elogios…\p
+> Seus POKéMON serão totalmente\n
+> restaurados…
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge
+< I urge you to enjoy the rest of your\n
+< Battle Choice challenge…
+> Aproveite bastante o restante da\n
+> Escolha de Batalha…
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_WillRestoreOneMon
+< Ah, you're a lucky one.\n
+< I'm in somewhat-good spirits now.\p
+< I will restore one of your POKéMON\n
+< to full health.
+> Ah, você é uma pessoa de sorte.\n
+> Estou de bom humor, mais ou menos.\p
+> Vou restaurar totalmente a saúde de\n
+> um dos seus POKéMON.
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_BestOfLuckFarewell
+< The best of luck to you.\n
+< Farewell.
+> Boa sorte.\n
+> Até a vista.
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_CareForBattleWillRestoreMons
+< Excuse me…\p
+< Would you care for a battle?\n
+< I'll restore your POKéMON if you win.
+> Com licença…\p
+> Quer batalhar comigo?\n
+> Se vencer, restauro seus POKéMON.
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_NowShallWe
+< Very well…\n
+< Now, shall we?
+> Muito bem…\n
+> Vamos começar?
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_HowUnsportingOfYou
+< I see…\n
+< How unsporting of you…
+> Entendo…\n
+> Que falta de espírito esportivo…
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_WillRestoreMonsAsPromised
+< Magnificent…\p
+< As promised, I shall restore your\n
+< POKéMON to full health.
+> Magnífico…\p
+> Como prometido, vou restaurar\n
+> totalmente seus POKéMON.
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_BestOfLuckFarewell2
+< The best of luck to you.\n
+< Farewell.
+> Boa sorte.\n
+> Até a vista.
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_WatchOut
+< Oh, my!\p
+< Watch out!
+> Ai, ai!\p
+> Cuidado!
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_KirliaStop
+< Now, now!\n
+< KIRLIA, stop that!
+> Calma, calma!\n
+> KIRLIA, pare com isso!
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_DusclopsStop
+< Now, now!\n
+< DUSCLOPS, stop that!
+> Calma, calma!\n
+> DUSCLOPS, pare com isso!
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_KirliaUsedToxic
+< KIRLIA used TOXIC!
+> KIRLIA usou TÓXICO!
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_KirliaUsedHypnosis
+< KIRLIA used HYPNOSIS!
+> KIRLIA usou HIPNOSE!
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_KirliaUsedThunderWave
+< KIRLIA used THUNDER WAVE!
+> KIRLIA usou ONDA TROVÃO!
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_KirliaUsedWillOWisp
+< KIRLIA used WILL-O-WISP!
+> KIRLIA usou FOGO FÁTUO!
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_DusclopsUsedWillOWisp
+< DUSCLOPS used WILL-O-WISP!
+> DUSCLOPS usou FOGO FÁTUO!
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_DusclopsUsedIceBeam
+< DUSCLOPS used ICE BEAM!
+> DUSCLOPS usou RAIO DE GELO!
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_ThatsEnough
+< Look here!\n
+< That's quite enough!
+> Escute aqui!\n
+> Isso já é demais!
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_ApologizeForKirlia
+< I must apologize to you…\p
+< My KIRLIA has a TIMID nature…
+> Peço desculpas a você…\p
+> Meu KIRLIA tem natureza TÍMIDA…
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_ApologizeForDusclops
+< I must apologize to you…\p
+< My DUSCLOPS has a TIMID nature…
+> Peço desculpas a você…\p
+> Meu DUSCLOPS tem natureza TÍMIDA…
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_AttacksWhenStartled
+< It attacks without warning if it is\n
+< startled by another person…\p
+< Are you and your POKéMON all right?
+> Ele ataca sem avisar se outra pessoa\n
+> o assusta…\p
+> Você e seus POKéMON estão bem?
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_ApologizeHopeMonsAreFine
+< I do apologize for what happened…\n
+< I do hope your POKéMON are fine.
+> Peço desculpas pelo ocorrido…\n
+> Espero que seus POKéMON estejam bem.
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_BattleSomewhatToughTrainer
+< Welcome…\p
+< Here, we will have you battle\n
+< a somewhat-tough TRAINER…
+> Boas-vindas…\p
+> Aqui, você vai enfrentar um\n
+> TREINADOR razoavelmente forte…
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_RestoreToFullHealth
+< How wonderful…\p
+< To honor your victory, your POKéMON\n
+< shall be restored to full health…
+> Que maravilha…\p
+> Para honrar sua vitória, seus POKéMON\n
+> serão totalmente restaurados…
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge2
+< I urge you to enjoy the rest of your\n
+< Battle Choice challenge…
+> Aproveite bastante o restante da\n
+> Escolha de Batalha…
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_ImThePikeQueen
+< I am LUCY…\n
+< I am the law here…\l
+< For I am the PIKE QUEEN…\p
+< You already know it, but to advance,\n
+< you must defeat me…\p
+< …I'm not one for idle chatter.\n
+< Hurry. Come on…
+> Sou LUCY…\n
+> Aqui, a lei sou eu…\l
+> Pois sou a RAINHA DO PIQUE…\p
+> Você já sabe, mas, para avançar,\n
+> precisa me derrotar…\p
+> …Não sou de conversa fiada.\n
+> Depressa. Vamos…
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_HopeYouDidntUseUpLuck
+< Your luck…\n
+< I hope you didn't use it all up here…
+> Sua sorte…\n
+> Espero que não a tenha gastado aqui…
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_LucyShowMeFrontierPass
+< LUCY: … … … … … …\n
+< Show me your FRONTIER PASS…
+> LUCY: … … … … … …\n
+> Mostre seu PASSE DA FRONTEIRA…
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_ReceivedLuckSymbol
+< The Luck Symbol was embossed on\n
+< the FRONTIER PASS!
+> O Símbolo de Sorte foi gravado\n
+> no PASSE DA FRONTEIRA!
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_AllThereIsDisappear
+< …That's all there is…\n
+< Disappear already…
+> …É só isso…\n
+> Suma daqui de uma vez…
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_LucyYouAgain
+< LUCY: …You again…\p
+< … … … … … …\p
+< …I've trampled flowers and braved\n
+< storms to get to where I am…\p
+< I don't feel any compulsion to keep\n
+< losing to the same opponent…\p
+< … … … … … …\n
+< Fine… I'll do it…
+> LUCY: …Você de novo…\p
+> … … … … … …\p
+> …Pisei em flores e enfrentei\n
+> tempestades para chegar aonde estou…\p
+> Não sinto a menor vontade de continuar\n
+> perdendo para o mesmo adversário…\p
+> … … … … … …\n
+> Tudo bem… Vou lutar…
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_NowComeOn
+< Now!\n
+< Come on!
+> Agora!\n
+> Venha!
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_LucyFrontierPass
+< LUCY: … … … … … …\p
+< …FRONTIER PASS…
+> LUCY: … … … … … …\p
+> …PASSE DA FRONTEIRA…
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_LuckSymbolTookGoldenShine
+< The Luck Symbol took on\n
+< a golden shine!
+> O Símbolo de Sorte ganhou\n
+> um brilho dourado!
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_IWontForget
+< …You, I won't forget…\n
+< …Ever…
+> …Você, eu não vou esquecer…\n
+> …Jamais…
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_ChoseRoomNoHeal
+< I welcome you…\p
+< Giggle…\n
+< You seem to be bereft of luck…\p
+< If only you hadn't chosen this room,\n
+< your POKéMON could have been healed…
+> Boas-vindas…\p
+> Hihi…\n
+> Parece que lhe falta sorte…\p
+> Se não tivesse escolhido esta sala,\n
+> seus POKéMON poderiam ser curados…
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_ChoseRoomHealOne
+< I welcome you…\p
+< Since you have chosen this room, I will\n
+< restore one POKéMON to full health…
+> Boas-vindas…\p
+> Como você escolheu esta sala,\n
+> vou restaurar um POKéMON…
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_ChoseRoomHealTwo
+< I welcome you…\p
+< Since you have chosen this room, I will\n
+< restore two POKéMON to full health…
+> Boas-vindas…\p
+> Como você escolheu esta sala,\n
+> vou restaurar dois POKéMON…
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_WillRestoreAllMons
+< I welcome you…\p
+< Giggle…\n
+< You should thank your lucky stars…\p
+< Since you have chosen this room,\n
+< all your POKéMON will be restored…
+> Boas-vindas…\p
+> Hihi…\n
+> Agradeça à sua boa estrela…\p
+> Como você escolheu esta sala,\n
+> todos os POKéMON serão restaurados…
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_ShallFetchOurMaster
+< I shall go fetch our master…
+> Vou chamar nossa mestra…
+
+@ BattleFrontier_BattlePikeRoomNormal_Text_WillRestoreTwoMons
+< Ah, you're a lucky one!\n
+< I'm in good spirits now.\p
+< I will restore two of your POKéMON\n
+< to full health!
+> Ah, você é uma pessoa de sorte!\n
+> Estou de ótimo humor agora.\p
+> Vou restaurar totalmente a saúde de\n
+> dois dos seus POKéMON!
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom1
+< You are currently in\n
+< the 1st room…
+> Neste momento, você\n
+> está na 1ª sala…
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom3
+< You are currently in\n
+< the 3rd room…
+> Neste momento, você\n
+> está na 3ª sala…
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom5
+< You are currently in\n
+< the 5th room…
+> Neste momento, você\n
+> está na 5ª sala…
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom7
+< You are currently in\n
+< the 7th room…
+> Neste momento, você\n
+> está na 7ª sala…
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom9
+< You are currently in\n
+< the 9th room…
+> Neste momento, você\n
+> está na 9ª sala…
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom11
+< You are currently in\n
+< the 11th room…
+> Neste momento, você\n
+> está na 11ª sala…
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom13
+< You are currently in\n
+< the 13th room…
+> Neste momento, você\n
+> está na 13ª sala…
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_ContinueWithChallenge
+< Will you continue with\n
+< your challenge?
+> Deseja continuar\n
+> com o seu desafio?
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_SaveChallengeAndQuit
+< Would you like to save your challenge\n
+< and quit the game for now?
+> Quer salvar seu desafio e sair\n
+> do jogo por enquanto?
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_RetireFromChallenge
+< Do you wish to retire from your\n
+< Battle Choice challenge?
+> Deseja desistir do seu desafio da\n
+> Escolha de Batalha?
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_AwaitingReturnSaveBeforeResume
+< We've been awaiting your return…\p
+< Before resuming your Battle Choice\n
+< challenge, let me save the game…
+> Estávamos esperando sua volta…\p
+> Antes de retomar a Escolha de\n
+> Batalha, vou salvar o jogo…
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_PleaseEnjoyChallenge
+< Please do enjoy your Battle Choice\n
+< challenge…
+> Aproveite a Escolha de Batalha…
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_SavingYourData
+< I am saving your data…\n
+< A little time, please…
+> Estou salvando seus dados…\n
+> Um momento, por favor…
+
+@ BattleFrontier_BattlePike_Text_PathBlockedNoTurningBack
+< The path is blocked!\n
+< And there is no turning back…
+> O caminho está bloqueado!\n
+> E não há como voltar…
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_FindingItDifficultToChoose
+< I beg your pardon, but…\p
+< Are you perhaps finding it difficult\n
+< to choose your path?
+> Perdão, mas…\p
+> Será que está com dificuldade\n
+> para escolher seu caminho?
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_ApologizeForImpertinence
+< I see…\n
+< I apologize for my impertinence…
+> Entendo…\n
+> Peço desculpas pela intromissão…
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_SomethingAboutRightPath
+< Ah, let me see… There is something\n
+< about the path on the right…
+> Ah, deixe-me ver… Há algo no\n
+> caminho da direita…
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_SomethingAboutCenterPath
+< Ah, let me see… There is something\n
+< about the path in the center…
+> Ah, deixe-me ver… Há algo no\n
+> caminho do centro…
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_SomethingAboutLeftPath
+< Ah, let me see… There is something\n
+< about the path on the left…
+> Ah, deixe-me ver… Há algo no\n
+> caminho da esquerda…
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_AromaOfPokemon
+< It seems to have the distinct aroma\n
+< of POKéMON wafting around it…
+> Parece haver um inconfundível aroma\n
+> de POKéMON pairando por ali…
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_PresenceOfPeople
+< Is it… A TRAINER?\n
+< I sense the presence of people…
+> É… um TREINADOR?\n
+> Sinto a presença de pessoas…
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_HeardWhispering
+< I seem to have heard something…\n
+< It may have been whispering…
+> Acho que ouvi alguma coisa…\n
+> Talvez fossem sussurros…
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_WaveOfNostaliga
+< For some odd reason, I felt a wave\n
+< of nostalgia coming from it…
+> Por algum motivo estranho, senti uma\n
+> onda de nostalgia vinda dali…
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_TerrifyingEvent
+< I am sorry to say…\p
+< A terrifying event, yes, a horrible one,\n
+< is about to befall you…\p
+< I urge you to pay the utmost care\n
+< and prepare for the worst…
+> Sinto dizer…\p
+> Um evento terrível, sim, horrendo,\n
+> está prestes a se abater sobre você…\p
+> Peço que tenha o máximo cuidado\n
+> e se prepare para o pior…
+
+@ BattleFrontier_BattlePikeThreePathRoom_Text_DreadfulPresence
+< From every path I sense a dreadful\n
+< presence…
+> De todos os caminhos, sinto uma\n
+> presença sinistra…
+
+@ BattleFacility_TrainerBattle_PlaceholderText
+< This is a sample message.
+> Esta é uma mensagem de exemplo.
+
+@ BattlePyramid_Text_ExitHintUp1
+< This floor's exit is in\n
+< that direction: {UP_ARROW}
+> A saída deste andar fica na\n
+> direção: {UP_ARROW}
+
+@ BattlePyramid_Text_ExitHintLeft1
+< This floor's exit is in\n
+< that direction: {LEFT_ARROW}
+> A saída deste andar fica na\n
+> direção: {LEFT_ARROW}
+
+@ BattlePyramid_Text_ExitHintRight1
+< This floor's exit is in\n
+< that direction: {RIGHT_ARROW}
+> A saída deste andar fica na\n
+> direção: {RIGHT_ARROW}
+
+@ BattlePyramid_Text_ExitHintDown1
+< This floor's exit is in\n
+< that direction: {DOWN_ARROW}
+> A saída deste andar fica na\n
+> direção: {DOWN_ARROW}
+
+@ BattlePyramid_Text_ExitHintUp2
+< The exit on this floor is in\n
+< the {UP_ARROW} direction.
+> A saída deste andar está na\n
+> direção {UP_ARROW}.
+
+@ BattlePyramid_Text_ExitHintLeft2
+< The exit on this floor is in\n
+< the {LEFT_ARROW} direction.
+> A saída deste andar está na\n
+> direção {LEFT_ARROW}.
+
+@ BattlePyramid_Text_ExitHintRight2
+< The exit on this floor is in\n
+< the {RIGHT_ARROW} direction.
+> A saída deste andar está na\n
+> direção {RIGHT_ARROW}.
+
+@ BattlePyramid_Text_ExitHintDown2
+< The exit on this floor is in\n
+< the {DOWN_ARROW} direction.
+> A saída deste andar está na\n
+> direção {DOWN_ARROW}.
+
+@ BattlePyramid_Text_ExitHintUp3
+< The exit is over\n
+< that {UP_ARROW} way.
+> A saída fica por\n
+> aquele lado {UP_ARROW}.
+
+@ BattlePyramid_Text_ExitHintLeft3
+< The exit is over\n
+< that {LEFT_ARROW} way.
+> A saída fica por\n
+> aquele lado {LEFT_ARROW}.
+
+@ BattlePyramid_Text_ExitHintRight3
+< The exit is over\n
+< that {RIGHT_ARROW} way.
+> A saída fica por\n
+> aquele lado {RIGHT_ARROW}.
+
+@ BattlePyramid_Text_ExitHintDown3
+< The exit is over\n
+< that {DOWN_ARROW} way.
+> A saída fica por\n
+> aquele lado {DOWN_ARROW}.
+
+@ BattlePyramid_Text_ExitHintUp4
+< On this floor, the exit is somewhere\n
+< in the {UP_ARROW} direction.
+> Neste andar, a saída fica em algum\n
+> lugar na direção {UP_ARROW}.
+
+@ BattlePyramid_Text_ExitHintLeft4
+< On this floor, the exit is somewhere\n
+< in the {LEFT_ARROW} direction.
+> Neste andar, a saída fica em algum\n
+> lugar na direção {LEFT_ARROW}.
+
+@ BattlePyramid_Text_ExitHintRight4
+< On this floor, the exit is somewhere\n
+< in the {RIGHT_ARROW} direction.
+> Neste andar, a saída fica em algum\n
+> lugar na direção {RIGHT_ARROW}.
+
+@ BattlePyramid_Text_ExitHintDown4
+< On this floor, the exit is somewhere\n
+< in the {DOWN_ARROW} direction.
+> Neste andar, a saída fica em algum\n
+> lugar na direção {DOWN_ARROW}.
+
+@ BattlePyramid_Text_ExitHintUp5
+< The exit?\n
+< It's that {UP_ARROW} way.
+> A saída?\n
+> É por ali, {UP_ARROW}.
+
+@ BattlePyramid_Text_ExitHintLeft5
+< The exit?\n
+< It's that {LEFT_ARROW} way.
+> A saída?\n
+> É por ali, {LEFT_ARROW}.
+
+@ BattlePyramid_Text_ExitHintRight5
+< The exit?\n
+< It's that {RIGHT_ARROW} way.
+> A saída?\n
+> É por ali, {RIGHT_ARROW}.
+
+@ BattlePyramid_Text_ExitHintDown5
+< The exit?\n
+< It's that {DOWN_ARROW} way.
+> A saída?\n
+> É por ali, {DOWN_ARROW}.
+
+@ BattlePyramid_Text_ExitHintUp6
+< The exit happens to be in\n
+< the {UP_ARROW} direction.
+> Por acaso, a saída fica na\n
+> direção {UP_ARROW}.
+
+@ BattlePyramid_Text_ExitHintLeft6
+< The exit happens to be in\n
+< the {LEFT_ARROW} direction.
+> Por acaso, a saída fica na\n
+> direção {LEFT_ARROW}.
+
+@ BattlePyramid_Text_ExitHintRight6
+< The exit happens to be in\n
+< the {RIGHT_ARROW} direction.
+> Por acaso, a saída fica na\n
+> direção {RIGHT_ARROW}.
+
+@ BattlePyramid_Text_ExitHintDown6
+< The exit happens to be in\n
+< the {DOWN_ARROW} direction.
+> Por acaso, a saída fica na\n
+> direção {DOWN_ARROW}.
+
+@ BattlePyramid_Text_EightItemsRemaining1
+< Are you looking for items?\p
+< There are eight items left to\n
+< be found.
+> Procurando itens?\p
+> Faltam oito itens para\n
+> serem encontrados.
+
+@ BattlePyramid_Text_SevenItemsRemaining1
+< Are you looking for items?\p
+< There are seven items left to\n
+< be found.
+> Procurando itens?\p
+> Faltam sete itens para\n
+> serem encontrados.
+
+@ BattlePyramid_Text_SixItemsRemaining1
+< Are you looking for items?\p
+< There are six items left to\n
+< be found.
+> Procurando itens?\p
+> Faltam seis itens para\n
+> serem encontrados.
+
+@ BattlePyramid_Text_FiveItemsRemaining1
+< Are you looking for items?\p
+< There are five items left to\n
+< be found.
+> Procurando itens?\p
+> Faltam cinco itens para\n
+> serem encontrados.
+
+@ BattlePyramid_Text_FourItemsRemaining1
+< Are you looking for items?\p
+< There are four items left to\n
+< be found.
+> Procurando itens?\p
+> Faltam quatro itens para\n
+> serem encontrados.
+
+@ BattlePyramid_Text_ThreeItemsRemaining1
+< Are you looking for items?\p
+< There are three items left to\n
+< be found.
+> Procurando itens?\p
+> Faltam três itens para\n
+> serem encontrados.
+
+@ BattlePyramid_Text_TwoItemsRemaining1
+< Are you looking for items?\p
+< There are two items left to\n
+< be found.
+> Procurando itens?\p
+> Faltam dois itens para\n
+> serem encontrados.
+
+@ BattlePyramid_Text_OneItemRemaining1
+< Are you looking for items?\p
+< There is one item left to\n
+< be found.
+> Procurando itens?\p
+> Falta um item para\n
+> ser encontrado.
+
+@ BattlePyramid_Text_ZeroItemsRemaining1
+< Are you looking for items?\p
+< There isn't anything left to\n
+< be found!
+> Procurando itens?\p
+> Não resta nada para\n
+> ser encontrado!
+
+@ BattlePyramid_Text_EightItemsRemaining2
+< Because you won, I'll tell you\n
+< a little secret!\p
+< There are eight items\n
+< lying around here.
+> Como você venceu, vou contar\n
+> um segredinho!\p
+> Há oito itens espalhados\n
+> por aqui.
+
+@ BattlePyramid_Text_SevenItemsRemaining2
+< Because you won, I'll tell you\n
+< a little secret!\p
+< There are seven items left\n
+< lying around here.
+> Como você venceu, vou contar\n
+> um segredinho!\p
+> Ainda há sete itens espalhados\n
+> por aqui.
+
+@ BattlePyramid_Text_SixItemsRemaining2
+< Because you won, I'll tell you\n
+< a little secret!\p
+< There are six items left\n
+< lying around here.
+> Como você venceu, vou contar\n
+> um segredinho!\p
+> Ainda há seis itens espalhados\n
+> por aqui.
+
+@ BattlePyramid_Text_FiveItemsRemaining2
+< Because you won, I'll tell you\n
+< a little secret!\p
+< There are five items left\n
+< lying around here.
+> Como você venceu, vou contar\n
+> um segredinho!\p
+> Ainda há cinco itens espalhados\n
+> por aqui.
+
+@ BattlePyramid_Text_FourItemsRemaining2
+< Because you won, I'll tell you\n
+< a little secret!\p
+< There are four items left\n
+< lying around here.
+> Como você venceu, vou contar\n
+> um segredinho!\p
+> Ainda há quatro itens espalhados\n
+> por aqui.
+
+@ BattlePyramid_Text_ThreeItemsRemaining2
+< Because you won, I'll tell you\n
+< a little secret!\p
+< There are three items left\n
+< lying around here.
+> Como você venceu, vou contar\n
+> um segredinho!\p
+> Ainda há três itens espalhados\n
+> por aqui.
+
+@ BattlePyramid_Text_TwoItemsRemaining2
+< Because you won, I'll tell you\n
+< a little secret!\p
+< There are two items left\n
+< lying around here.
+> Como você venceu, vou contar\n
+> um segredinho!\p
+> Ainda há dois itens espalhados\n
+> por aqui.
+
+@ BattlePyramid_Text_OneItemRemaining2
+< Because you won, I'll tell you\n
+< a little secret!\p
+< There is just one item\n
+< lying around here.
+> Como você venceu, vou contar\n
+> um segredinho!\p
+> Há só um item espalhado\n
+> por aqui.
+
+@ BattlePyramid_Text_ZeroItemsRemaining2
+< Because you won, I'll tell you\n
+< a little secret!\p
+< There isn't anything left\n
+< lying around here.
+> Como você venceu, vou contar\n
+> um segredinho!\p
+> Não há mais nada espalhado\n
+> por aqui.
+
+@ BattlePyramid_Text_EightItemsRemaining3
+< How's your stock of items holding up?\p
+< I reckon there are eight items left\n
+< waiting to be found on this floor.
+> Como está seu estoque de itens?\p
+> Acho que restam oito itens\n
+> esperando para serem achados\l
+> neste andar.
+
+@ BattlePyramid_Text_SevenItemsRemaining3
+< How's your stock of items holding up?\p
+< I reckon there are seven items left\n
+< waiting to be found on this floor.
+> Como está seu estoque de itens?\p
+> Acho que restam sete itens\n
+> esperando para serem achados\l
+> neste andar.
+
+@ BattlePyramid_Text_SixItemsRemaining3
+< How's your stock of items holding up?\p
+< I reckon there are six items left\n
+< waiting to be found on this floor.
+> Como está seu estoque de itens?\p
+> Acho que restam seis itens\n
+> esperando para serem achados\l
+> neste andar.
+
+@ BattlePyramid_Text_FiveItemsRemaining3
+< How's your stock of items holding up?\p
+< I reckon there are five items left\n
+< waiting to be found on this floor.
+> Como está seu estoque de itens?\p
+> Acho que restam cinco itens\n
+> esperando para serem achados\l
+> neste andar.
+
+@ BattlePyramid_Text_FourItemsRemaining3
+< How's your stock of items holding up?\p
+< I reckon there are four items left\n
+< waiting to be found on this floor.
+> Como está seu estoque de itens?\p
+> Acho que restam quatro itens\n
+> esperando para serem achados\l
+> neste andar.
+
+@ BattlePyramid_Text_ThreeItemsRemaining3
+< How's your stock of items holding up?\p
+< I reckon there are three items left\n
+< waiting to be found on this floor.
+> Como está seu estoque de itens?\p
+> Acho que restam três itens\n
+> esperando para serem achados\l
+> neste andar.
+
+@ BattlePyramid_Text_TwoItemsRemaining3
+< How's your stock of items holding up?\p
+< I reckon there are two items left\n
+< waiting to be found on this floor.
+> Como está seu estoque de itens?\p
+> Acho que restam dois itens\n
+> esperando para serem achados\l
+> neste andar.
+
+@ BattlePyramid_Text_OneItemRemaining3
+< How's your stock of items holding up?\p
+< I reckon there's but one item left\n
+< waiting to be found on this floor.
+> Como está seu estoque de itens?\p
+> Acho que resta só um item\n
+> esperando para ser achado\l
+> neste andar.
+
+@ BattlePyramid_Text_ZeroItemsRemaining3
+< How's your stock of items holding up?\p
+< I reckon there are no more items\n
+< waiting to be found on this floor.\l
+< You take care now!
+> Como está seu estoque de itens?\p
+> Acho que não resta mais nenhum\n
+> item para achar neste andar.\l
+> Cuide-se!
+
+@ BattlePyramid_Text_EightItemsRemaining4
+< You're strong, so you've earned\n
+< a hint!\p
+< There appear to be eight more\n
+< items on the ground.
+> Você é forte, então merece\n
+> uma dica!\p
+> Parece que há mais oito\n
+> itens no chão.
+
+@ BattlePyramid_Text_SevenItemsRemaining4
+< You're strong, so you've earned\n
+< a hint!\p
+< There appear to be seven more\n
+< items on the ground.
+> Você é forte, então merece\n
+> uma dica!\p
+> Parece que há mais sete\n
+> itens no chão.
+
+@ BattlePyramid_Text_SixItemsRemaining4
+< You're strong, so you've earned\n
+< a hint!\p
+< There appear to be six more\n
+< items on the ground.
+> Você é forte, então merece\n
+> uma dica!\p
+> Parece que há mais seis\n
+> itens no chão.
+
+@ BattlePyramid_Text_FiveItemsRemaining4
+< You're strong, so you've earned\n
+< a hint!\p
+< There appear to be five more\n
+< items on the ground.
+> Você é forte, então merece\n
+> uma dica!\p
+> Parece que há mais cinco\n
+> itens no chão.
+
+@ BattlePyramid_Text_FourItemsRemaining4
+< You're strong, so you've earned\n
+< a hint!\p
+< There appear to be four more\n
+< items on the ground.
+> Você é forte, então merece\n
+> uma dica!\p
+> Parece que há mais quatro\n
+> itens no chão.
+
+@ BattlePyramid_Text_ThreeItemsRemaining4
+< You're strong, so you've earned\n
+< a hint!\p
+< There appear to be three more\n
+< items on the ground.
+> Você é forte, então merece\n
+> uma dica!\p
+> Parece que há mais três\n
+> itens no chão.
+
+@ BattlePyramid_Text_TwoItemsRemaining4
+< You're strong, so you've earned\n
+< a hint!\p
+< There appear to be two more\n
+< items on the ground.
+> Você é forte, então merece\n
+> uma dica!\p
+> Parece que há mais dois\n
+> itens no chão.
+
+@ BattlePyramid_Text_OneItemRemaining4
+< You're strong, so you've earned\n
+< a hint!\p
+< There appears to be only one more\n
+< item on the ground.
+> Você é forte, então merece\n
+> uma dica!\p
+> Parece que há só mais um\n
+> item no chão.
+
+@ BattlePyramid_Text_ZeroItemsRemaining4
+< You're strong, so you've earned\n
+< a hint!\p
+< There appear to be no more\n
+< items on the ground.
+> Você é forte, então merece\n
+> uma dica!\p
+> Parece que não há mais\n
+> itens no chão.
+
+@ BattlePyramid_Text_EightItemsRemaining5
+< On this floor of the PYRAMID,\n
+< I hear there are eight items…
+> Neste andar da PIRÂMIDE,\n
+> ouvi dizer que há oito itens…
+
+@ BattlePyramid_Text_SevenItemsRemaining5
+< On this floor of the PYRAMID,\n
+< I hear there are seven items…
+> Neste andar da PIRÂMIDE,\n
+> ouvi dizer que há sete itens…
+
+@ BattlePyramid_Text_SixItemsRemaining5
+< On this floor of the PYRAMID,\n
+< I hear there are six items…
+> Neste andar da PIRÂMIDE,\n
+> ouvi dizer que há seis itens…
+
+@ BattlePyramid_Text_FiveItemsRemaining5
+< On this floor of the PYRAMID,\n
+< I hear there are five items…
+> Neste andar da PIRÂMIDE,\n
+> ouvi dizer que há cinco itens…
+
+@ BattlePyramid_Text_FourItemsRemaining5
+< On this floor of the PYRAMID,\n
+< I hear there are four items…
+> Neste andar da PIRÂMIDE,\n
+> ouvi dizer que há quatro itens…
+
+@ BattlePyramid_Text_ThreeItemsRemaining5
+< On this floor of the PYRAMID,\n
+< I hear there are three items…
+> Neste andar da PIRÂMIDE,\n
+> ouvi dizer que há três itens…
+
+@ BattlePyramid_Text_TwoItemsRemaining5
+< On this floor of the PYRAMID,\n
+< I hear there are two items…
+> Neste andar da PIRÂMIDE,\n
+> ouvi dizer que há dois itens…
+
+@ BattlePyramid_Text_OneItemRemaining5
+< On this floor of the PYRAMID,\n
+< I hear there is one item…
+> Neste andar da PIRÂMIDE,\n
+> ouvi dizer que há um item…
+
+@ BattlePyramid_Text_ZeroItemsRemaining5
+< On this floor of the PYRAMID,\n
+< I hear there are no items…
+> Neste andar da PIRÂMIDE,\n
+> ouvi dizer que não há itens…
+
+@ BattlePyramid_Text_EightItemsRemaining6
+< Have you collected any items?\p
+< I believe there are eight more\n
+< items on this floor.
+> Você já coletou algum item?\p
+> Acho que há mais oito\n
+> itens neste andar.
+
+@ BattlePyramid_Text_SevenItemsRemaining6
+< Have you collected any items?\p
+< I believe there are seven more\n
+< items on this floor.
+> Você já coletou algum item?\p
+> Acho que há mais sete\n
+> itens neste andar.
+
+@ BattlePyramid_Text_SixItemsRemaining6
+< Have you collected any items?\p
+< I believe there are six more\n
+< items on this floor.
+> Você já coletou algum item?\p
+> Acho que há mais seis\n
+> itens neste andar.
+
+@ BattlePyramid_Text_FiveItemsRemaining6
+< Have you collected any items?\p
+< I believe there are five more\n
+< items on this floor.
+> Você já coletou algum item?\p
+> Acho que há mais cinco\n
+> itens neste andar.
+
+@ BattlePyramid_Text_FourItemsRemaining6
+< Have you collected any items?\p
+< I believe there are four more\n
+< items on this floor.
+> Você já coletou algum item?\p
+> Acho que há mais quatro\n
+> itens neste andar.
+
+@ BattlePyramid_Text_ThreeItemsRemaining6
+< Have you collected any items?\p
+< I believe there are three more\n
+< items on this floor.
+> Você já coletou algum item?\p
+> Acho que há mais três\n
+> itens neste andar.
+
+@ BattlePyramid_Text_TwoItemsRemaining6
+< Have you collected any items?\p
+< I believe there are two more\n
+< items on this floor.
+> Você já coletou algum item?\p
+> Acho que há mais dois\n
+> itens neste andar.
+
+@ BattlePyramid_Text_OneItemRemaining6
+< Have you collected any items?\p
+< I believe there is one more\n
+< item on this floor.
+> Você já coletou algum item?\p
+> Acho que há mais um\n
+> item neste andar.
+
+@ BattlePyramid_Text_ZeroItemsRemaining6
+< Have you collected any items?\p
+< I believe there are no more\n
+< items on this floor.
+> Você já coletou algum item?\p
+> Acho que não há mais\n
+> itens neste andar.
+
+@ BattlePyramid_Text_SevenTrainersRemaining1
+< You were really awesome!\p
+< But there are still seven tough\n
+< TRAINERS other than me!
+> Você foi incrível!\p
+> Mas ainda há sete TREINADORES\n
+> fortes além de mim!
+
+@ BattlePyramid_Text_SixTrainersRemaining1
+< You were really awesome!\p
+< But there are still six tough\n
+< TRAINERS other than me!
+> Você foi incrível!\p
+> Mas ainda há seis TREINADORES\n
+> fortes além de mim!
+
+@ BattlePyramid_Text_FiveTrainersRemaining1
+< You were really awesome!\p
+< But there are still five tough\n
+< TRAINERS other than me!
+> Você foi incrível!\p
+> Mas ainda há cinco TREINADORES\n
+> fortes além de mim!
+
+@ BattlePyramid_Text_FourTrainersRemaining1
+< You were really awesome!\p
+< But there are still four tough\n
+< TRAINERS other than me!
+> Você foi incrível!\p
+> Mas ainda há quatro TREINADORES\n
+> fortes além de mim!
+
+@ BattlePyramid_Text_ThreeTrainersRemaining1
+< You were really awesome!\p
+< But there are still three tough\n
+< TRAINERS other than me!
+> Você foi incrível!\p
+> Mas ainda há três TREINADORES\n
+> fortes além de mim!
+
+@ BattlePyramid_Text_TwoTrainersRemaining1
+< You were really awesome!\p
+< But there are still two tough\n
+< TRAINERS other than me!
+> Você foi incrível!\p
+> Mas ainda há dois TREINADORES\n
+> fortes além de mim!
+
+@ BattlePyramid_Text_OneTrainersRemaining1
+< You were really awesome!\p
+< But there's still one tough\n
+< TRAINER other than me!
+> Você foi incrível!\p
+> Mas ainda há um TREINADOR\n
+> forte além de mim!
+
+@ BattlePyramid_Text_ZeroTrainersRemaining1
+< You were really awesome!\p
+< There's no one left that\n
+< can beat you!
+> Você foi incrível!\p
+> Não sobrou ninguém capaz\n
+> de derrotar você!
+
+@ BattlePyramid_Text_SevenTrainersRemaining2
+< This is so upsetting!\p
+< But there are seven TRAINERS left!\n
+< Someone will humble you!
+> Que frustração!\p
+> Mas restam sete TREINADORES!\n
+> Alguém vai pôr você no seu lugar!
+
+@ BattlePyramid_Text_SixTrainersRemaining2
+< This is so upsetting!\p
+< But there are six TRAINERS left!\n
+< Someone will humble you!
+> Que frustração!\p
+> Mas restam seis TREINADORES!\n
+> Alguém vai pôr você no seu lugar!
+
+@ BattlePyramid_Text_FiveTrainersRemaining2
+< This is so upsetting!\p
+< But there are five TRAINERS left!\n
+< Someone will humble you!
+> Que frustração!\p
+> Mas restam cinco TREINADORES!\n
+> Alguém vai pôr você no seu lugar!
+
+@ BattlePyramid_Text_FourTrainersRemaining2
+< This is so upsetting!\p
+< But there are four TRAINERS left!\n
+< Someone will humble you!
+> Que frustração!\p
+> Mas restam quatro TREINADORES!\n
+> Alguém vai pôr você no seu lugar!
+
+@ BattlePyramid_Text_ThreeTrainersRemaining2
+< This is so upsetting!\p
+< But there are three TRAINERS left!\n
+< Someone will humble you!
+> Que frustração!\p
+> Mas restam três TREINADORES!\n
+> Alguém vai pôr você no seu lugar!
+
+@ BattlePyramid_Text_TwoTrainersRemaining2
+< This is so upsetting!\p
+< But there are two TRAINERS left!\n
+< Someone will humble you!
+> Que frustração!\p
+> Mas restam dois TREINADORES!\n
+> Alguém vai pôr você no seu lugar!
+
+@ BattlePyramid_Text_OneTrainersRemaining2
+< This is so upsetting!\p
+< But there's one TRAINER left!\n
+< I'm sure you will be humbled!
+> Que frustração!\p
+> Mas resta um TREINADOR!\n
+> Com certeza você vai se dar mal!
+
+@ BattlePyramid_Text_ZeroTrainersRemaining2
+< This is so upsetting!\p
+< But there are no more TRAINERS\n
+< who can engage you!
+> Que frustração!\p
+> Mas não há mais TREINADORES\n
+> que possam enfrentar você!
+
+@ BattlePyramid_Text_SevenTrainersRemaining3
+< That's pretty impressive!\p
+< But there are seven more TRAINERS\n
+< on this floor. Can you beat them all?
+> Que impressionante!\p
+> Mas há mais sete TREINADORES\n
+> neste andar. Vai derrotar todos?
+
+@ BattlePyramid_Text_SixTrainersRemaining3
+< That's pretty impressive!\p
+< But there are six more TRAINERS\n
+< on this floor. Can you beat them all?
+> Que impressionante!\p
+> Mas há mais seis TREINADORES\n
+> neste andar. Vai derrotar todos?
+
+@ BattlePyramid_Text_FiveTrainersRemaining3
+< That's pretty impressive!\p
+< But there are five more TRAINERS\n
+< on this floor. Can you beat them all?
+> Que impressionante!\p
+> Mas há mais cinco TREINADORES\n
+> neste andar. Vai derrotar todos?
+
+@ BattlePyramid_Text_FourTrainersRemaining3
+< That's pretty impressive!\p
+< But there are four more TRAINERS\n
+< on this floor. Can you beat them all?
+> Que impressionante!\p
+> Mas há mais quatro TREINADORES\n
+> neste andar. Vai derrotar todos?
+
+@ BattlePyramid_Text_ThreeTrainersRemaining3
+< That's pretty impressive!\p
+< But there are three more TRAINERS\n
+< on this floor. Can you beat them all?
+> Que impressionante!\p
+> Mas há mais três TREINADORES\n
+> neste andar. Vai derrotar todos?
+
+@ BattlePyramid_Text_TwoTrainersRemaining3
+< That's pretty impressive!\p
+< But there are two more TRAINERS\n
+< on this floor. Can you beat them both?
+> Que impressionante!\p
+> Mas há mais dois TREINADORES\n
+> neste andar. Vai derrotar os dois?
+
+@ BattlePyramid_Text_OneTrainersRemaining3
+< That's pretty impressive!\p
+< But there's still one more TRAINER\n
+< on this floor. Can you prevail?
+> Que impressionante!\p
+> Mas ainda há mais um TREINADOR\n
+> neste andar. Vai vencer?
+
+@ BattlePyramid_Text_ZeroTrainersRemaining3
+< That's pretty impressive!\p
+< You've gone through all the TRAINERS\n
+< on this floor.
+> Que impressionante!\p
+> Você passou por todos os TREINADORES\n
+> deste andar.
+
+@ BattlePyramid_Text_SevenTrainersRemaining4
+< Maybe you could sweep through\n
+< the seven TRAINERS left on this floor.
+> Talvez você consiga varrer os\n
+> sete TREINADORES que restam aqui.
+
+@ BattlePyramid_Text_SixTrainersRemaining4
+< Maybe you could sweep through\n
+< the six TRAINERS left on this floor.
+> Talvez você consiga varrer os\n
+> seis TREINADORES que restam aqui.
+
+@ BattlePyramid_Text_FiveTrainersRemaining4
+< Maybe you could sweep through\n
+< the five TRAINERS left on this floor.
+> Talvez você consiga varrer os\n
+> cinco TREINADORES que restam aqui.
+
+@ BattlePyramid_Text_FourTrainersRemaining4
+< Maybe you could sweep through\n
+< the four TRAINERS left on this floor.
+> Talvez você consiga varrer os\n
+> quatro TREINADORES que restam aqui.
+
+@ BattlePyramid_Text_ThreeTrainersRemaining4
+< Maybe you could sweep through\n
+< the three TRAINERS left on this floor.
+> Talvez você consiga varrer os\n
+> três TREINADORES que restam aqui.
+
+@ BattlePyramid_Text_TwoTrainersRemaining4
+< Maybe you could sweep through\n
+< the two TRAINERS left on this floor.
+> Talvez você consiga varrer os\n
+> dois TREINADORES que restam aqui.
+
+@ BattlePyramid_Text_OneTrainersRemaining4
+< Maybe you could complete your sweep\n
+< with the one TRAINER left on this floor.
+> Talvez você complete a varredura\n
+> com o último TREINADOR deste andar.
+
+@ BattlePyramid_Text_ZeroTrainersRemaining4
+< There isn't a single person left who\n
+< can defeat you now…
+> Não sobrou ninguém que possa\n
+> derrotar você agora…
+
+@ BattlePyramid_Text_SevenTrainersRemaining5
+< You may have what it takes to beat\n
+< the seven expert TRAINERS who remain.
+> Você pode ter o que é preciso para\n
+> vencer os sete TREINADORES\l
+> experientes que restam.
+
+@ BattlePyramid_Text_SixTrainersRemaining5
+< You may have what it takes to beat\n
+< the six expert TRAINERS who remain.
+> Você pode ter o que é preciso para\n
+> vencer os seis TREINADORES\l
+> experientes que restam.
+
+@ BattlePyramid_Text_FiveTrainersRemaining5
+< You may have what it takes to beat\n
+< the five expert TRAINERS who remain.
+> Você pode ter o que é preciso para\n
+> vencer os cinco TREINADORES\l
+> experientes que restam.
+
+@ BattlePyramid_Text_FourTrainersRemaining5
+< You may have what it takes to beat\n
+< the four expert TRAINERS who remain.
+> Você pode ter o que é preciso para\n
+> vencer os quatro TREINADORES\l
+> experientes que restam.
+
+@ BattlePyramid_Text_ThreeTrainersRemaining5
+< You may have what it takes to beat\n
+< the three expert TRAINERS who remain.
+> Você pode ter o que é preciso para\n
+> vencer os três TREINADORES\l
+> experientes que restam.
+
+@ BattlePyramid_Text_TwoTrainersRemaining5
+< You may have what it takes to beat\n
+< the two expert TRAINERS who remain.
+> Você pode ter o que é preciso para\n
+> vencer os dois TREINADORES\l
+> experientes que restam.
+
+@ BattlePyramid_Text_OneTrainersRemaining5
+< You may have what it takes to beat\n
+< the one expert TRAINER who remains.
+> Você pode ter o que é preciso para\n
+> vencer o TREINADOR experiente\l
+> que resta.
+
+@ BattlePyramid_Text_ZeroTrainersRemaining5
+< Your skills are beyond reproach.\p
+< There are no more TRAINERS here\n
+< who have any chance of beating you.
+> Sua habilidade é irrepreensível.\p
+> Não há mais TREINADORES aqui\n
+> com chance de vencer você.
+
+@ BattlePyramid_Text_SevenTrainersRemaining6
+< Can you keep winning against\n
+< the seven remaining TRAINERS?
+> Você consegue seguir vencendo os\n
+> sete TREINADORES restantes?
+
+@ BattlePyramid_Text_SixTrainersRemaining6
+< Can you keep winning against\n
+< the six remaining TRAINERS?
+> Você consegue seguir vencendo os\n
+> seis TREINADORES restantes?
+
+@ BattlePyramid_Text_FiveTrainersRemaining6
+< Can you keep winning against\n
+< the five remaining TRAINERS?
+> Você consegue seguir vencendo os\n
+> cinco TREINADORES restantes?
+
+@ BattlePyramid_Text_FourTrainersRemaining6
+< Can you keep winning against\n
+< the four remaining TRAINERS?
+> Você consegue seguir vencendo os\n
+> quatro TREINADORES restantes?
+
+@ BattlePyramid_Text_ThreeTrainersRemaining6
+< Can you keep winning against\n
+< the three remaining TRAINERS?
+> Você consegue seguir vencendo os\n
+> três TREINADORES restantes?
+
+@ BattlePyramid_Text_TwoTrainersRemaining6
+< Can you keep winning against\n
+< the two remaining TRAINERS?
+> Você consegue seguir vencendo os\n
+> dois TREINADORES restantes?
+
+@ BattlePyramid_Text_OneTrainersRemaining6
+< Can you keep winning against\n
+< the last remaining TRAINER?
+> Será que você segue vencendo\n
+> contra o último TREINADOR restante?
+
+@ BattlePyramid_Text_ZeroTrainersRemaining6
+< There aren't any TRAINERS left that\n
+< can take you on now…
+> Não resta nenhum TREINADOR que\n
+> possa enfrentar você agora…
+
+
+@ gText_BattlePyramidConfirmRest
+< Your BATTLE PYRAMID quest will be\n
+< saved so that you may quit for now.\l
+< Is that okay?
+> Sua missão na PIRÂMIDE DE BATALHA será\n
+> salva para que você possa sair por ora.\l
+> Tudo bem?
+
+@ gText_BattlePyramidConfirmRetire
+< Are you sure you want to quit your\n
+< PYRAMID quest?
+> Tem certeza de que quer abandonar\n
+> sua missão na PIRÂMIDE?
+
+@ BattleFrontier_BattlePyramidLobby_Text_WelcomeToBattlePyramid
+< Where the courage of TRAINERS\n
+< is put to the test!\p
+< Welcome to the BATTLE PYRAMID!\p
+< I am your guide to\n
+< the Battle Quest.
+> Onde a coragem dos TREINADORES\n
+> é posta à prova!\p
+> Boas-vindas à PIRÂMIDE DE BATALHA!\p
+> Sou o guia da Missão de Batalha.
+
+@ BattleFrontier_BattlePyramidLobby_Text_EmbarkOnChallenge
+< Have you the courage to embark on\n
+< the Battle Quest challenge?
+> Você tem coragem para encarar o\n
+> desafio da Missão de Batalha?
+
+@ BattleFrontier_BattlePyramidLobby_Text_AwaitFutureChallenge
+< We await your challenge in the future!
+> Aguardamos seu desafio no futuro!
+
+@ BattleFrontier_BattlePyramidLobby_Text_ExplainBattlePyramid
+< The Battle Quest is a battling\n
+< event in which you must explore\l
+< the PYRAMID and try to reach the top.\p
+< In the PYRAMID are seven floors of\n
+< mazes, all of them filled with not only\l
+< skilled TRAINERS but also wild POKéMON.\p
+< You must enter with three POKéMON,\n
+< none of them holding an item.\p
+< On your ascent, you will be provided\n
+< with a BATTLE BAG for items.\p
+< If you fail in your challenge, any item\n
+< placed in the BATTLE BAG disappears.\p
+< If you want to interrupt your\n
+< challenge, you must select “REST”\l
+< and save the game.\p
+< If you don't save before interrupting,\n
+< you will be disqualified.
+> A Missão de Batalha é um evento em\n
+> que você deve explorar a PIRÂMIDE e\l
+> tentar chegar ao topo.\p
+> A PIRÂMIDE tem sete andares de\n
+> labirintos, repletos de TREINADORES\l
+> habilidosos e de POKéMON selvagens.\p
+> Você deve entrar com três POKéMON,\n
+> nenhum deles segurando item.\p
+> Na subida, você receberá uma MOCHILA\n
+> DE BATALHA para guardar itens.\p
+> Se falhar no desafio, qualquer item\n
+> colocado na MOCHILA DE BATALHA some.\p
+> Se quiser interromper o desafio,\n
+> escolha “REPOUSO” e salve o jogo.\p
+> Se não salvar antes de interromper,\n
+> seu desafio será desclassificado.
+
+@ BattleFrontier_BattlePyramidLobby_Text_WhichLevelMode
+< The PYRAMID offers two courses,\n
+< Level 50 and Open Level.\l
+< Which will you enter?
+> A PIRÂMIDE tem dois percursos: Nível 50\n
+> e Nível Livre.\l
+> Qual você vai encarar?
+
+@ BattleFrontier_BattlePyramidLobby_Text_SelectThreeMons
+< Very good. Now, please select the three\n
+< POKéMON you wish to accompany you.
+> Muito bem. Agora escolha os três\n
+> POKéMON que vão acompanhar você.
+
+@ BattleFrontier_BattlePyramidLobby_Text_NotEnoughValidMonsLvOpen
+< A slight problem, adventurer!\p
+< You seem to not have the three\n
+< POKéMON qualified for the challenge.\p
+< Please also remember to take all\n
+< items from your POKéMON.\p
+< EGGS{STR_VAR_1} ineligible.\p
+< When you are ready, please have\n
+< a word with me.
+> Temos um pequeno problema!\p
+> Parece que você não tem os três\n
+> POKéMON qualificados para o desafio.\p
+> Lembre-se também de tirar todos\n
+> os itens dos seus POKéMON.\p
+> OVOS{STR_VAR_1} proibidos.\p
+> Quando tudo estiver pronto, fale\n
+> comigo.
+
+@ BattleFrontier_BattlePyramidLobby_Text_NotEnoughValidMonsLv50
+< A slight problem, adventurer!\p
+< You seem to not have the three\n
+< POKéMON qualified for the challenge.\p
+< The three POKéMON must be different\n
+< and each no higher than Level 50.\p
+< Please also remember to take all\n
+< items from your POKéMON.\p
+< EGGS{STR_VAR_1} ineligible.\p
+< When you are ready, please have\n
+< a word with me.
+> Temos um pequeno problema!\p
+> Parece que você não tem os três\n
+> POKéMON qualificados para o desafio.\p
+> Os três POKéMON devem ser diferentes\n
+> e de Nível 50 ou menos.\p
+> Lembre-se também de tirar todos\n
+> os itens dos seus POKéMON.\p
+> OVOS{STR_VAR_1} proibidos.\p
+> Quando tudo estiver pronto, fale\n
+> comigo.
+
+@ BattleFrontier_BattlePyramidLobby_Text_OkayToSaveBeforeChallenge
+< Before you enter the BATTLE PYRAMID,\n
+< the game must be saved. Is that okay?
+> Antes de entrar na PIRÂMIDE DE\n
+> BATALHA, o jogo precisa ser salvo.\l
+> Tudo bem?
+
+@ BattleFrontier_BattlePyramidLobby_Text_ShowYouIntoPyramid
+< Very good. I will now show you into\n
+< the BATTLE PYRAMID.
+> Muito bem. Vou levar você agora\n
+> à PIRÂMIDE DE BATALHA.
+
+@ BattleFrontier_BattlePyramidLobby_Text_WeWillHoldBagForSafekeeping
+< We will hold your BAG for safekeeping,\n
+< {PLAYER}, while you are exploring.
+> Vamos guardar sua MOCHILA em\n
+> segurança, {PLAYER}, enquanto explora.
+
+@ BattleFrontier_BattlePyramidLobby_Text_PleaseTakePreviousBattleBag
+< In exchange, please take this BATTLE\n
+< BAG, the one you used previously.
+> Em troca, pegue esta MOCHILA DE\n
+> BATALHA, a mesma que usou antes.
+
+@ BattleFrontier_BattlePyramidLobby_Text_PleaseTakeThisBattleBag
+< In exchange, please take this\n
+< BATTLE BAG.
+> Em troca, pegue esta\n
+> MOCHILA DE BATALHA.
+
+@ BattleFrontier_BattlePyramidLobby_Text_ExchangedBagForBattleBag
+< {PLAYER} exchanged the BAG for\n
+< the BATTLE BAG.
+> {PLAYER} trocou a MOCHILA pela\n
+> MOCHILA DE BATALHA.
+
+@ BattleFrontier_BattlePyramidLobby_Text_StepOnFloorPanel
+< When you step on this floor panel,\n
+< you will be transported to a higher\l
+< floor in the PYRAMID.\p
+< I hope for your sake that your\n
+< quest goes safely!
+> Ao pisar neste painel do chão, você\n
+> vai subir para um andar mais alto\l
+> da PIRÂMIDE.\p
+> Torço para que sua missão corra\n
+> em segurança!
+
+@ BattleFrontier_BattlePyramidLobby_Text_DidntSaveBeforeQuittingTakeBag
+< A major problem, explorer!\p
+< You did not save before ending\n
+< your challenge the last time.\p
+< Consequently, your challenge has\n
+< been disqualified, I'm sorry to say.\p
+< Here is the BAG we've been holding\n
+< for you.\p
+< {PLAYER} got the BAG back.
+> Temos um grande problema!\p
+> Você não salvou o jogo ao encerrar\n
+> o desafio da última vez.\p
+> Por isso, seu desafio foi\n
+> desclassificado, sinto dizer.\p
+> Aqui está a MOCHILA que guardamos\n
+> para você.\p
+> {PLAYER} recuperou a MOCHILA.
+
+@ BattleFrontier_BattlePyramidLobby_Text_YouveConqueredPyramid
+< Excellent to see you back!\p
+< You've conquered the PYRAMID!\n
+< How splendid!
+> Que bom ver você de volta!\p
+> Você conquistou a PIRÂMIDE!\n
+> Que esplêndido!
+
+@ BattleFrontier_BattlePyramidLobby_Text_MonHoldingItemCannotTake
+< Ah, a slight problem.\p
+< At least one POKéMON is holding\n
+< an item.\p
+< I'm sorry to say, items obtained in\n
+< the PYRAMID cannot be taken away.
+> Ah, um pequeno problema.\p
+> Pelo menos um POKéMON está segurando\n
+> um item.\p
+> Sinto dizer, mas os itens obtidos na\n
+> PIRÂMIDE não podem ser levados embora.
+
+@ BattleFrontier_BattlePyramidLobby_Text_HeldItemsMovedToBag
+< All items held by your POKéMON will be\n
+< moved to your BATTLE BAG, {PLAYER}.
+> Todos os itens segurados pelos seus\n
+> POKéMON vão para a MOCHILA DE\l
+> BATALHA, {PLAYER}.
+
+@ BattleFrontier_BattlePyramidLobby_Text_BagCannotHoldPickItemsToKeep
+< The BATTLE BAG cannot hold all your\n
+< items, I'm sorry to say.\p
+< Please pick the items you'll keep in the\n
+< BATTLE BAG, and with your POKéMON.
+> A MOCHILA DE BATALHA não comporta\n
+> todos os seus itens, sinto muito.\p
+> Escolha os itens que vão ficar na\n
+> MOCHILA DE BATALHA e com seus POKéMON.
+
+@ BattleFrontier_BattlePyramidLobby_Text_LeastOneMonHoldingItem
+< At least one POKéMON is still\n
+< holding an item.
+> Pelo menos um POKéMON ainda está\n
+> segurando um item.
+
+@ BattleFrontier_BattlePyramidLobby_Text_PickItemsToKeep
+< Please pick the items you'll keep in the\n
+< BATTLE BAG, and with your POKéMON.
+> Escolha os itens que vão ficar na\n
+> MOCHILA DE BATALHA e com seus POKéMON.
+
+@ BattleFrontier_BattlePyramidLobby_Text_ReturnedEverythingMonsHeld
+< {PLAYER} returned everything that\n
+< the POKéMON held.
+> {PLAYER} devolveu tudo o que\n
+> os POKéMON seguravam.
+
+@ BattleFrontier_BattlePyramidLobby_Text_UsedBattleBagWillBeKept
+< The BATTLE BAG you used will be kept\n
+< in readiness for your next challenge.\p
+< {PLAYER} turned the BATTLE BAG over\n
+< for the BAG's return.
+> A MOCHILA DE BATALHA que você usou\n
+> ficará guardada para o próximo desafio.\p
+> {PLAYER} entregou a MOCHILA DE BATALHA\n
+> para receber a MOCHILA de volta.
+
+@ BattleFrontier_BattlePyramidLobby_Text_RecordResultsWait
+< I must record your results.\n
+< Please wait.
+> Preciso registrar seus resultados.\n
+> Aguarde.
+
+@ BattleFrontier_BattlePyramidLobby_Text_ForConqueringPyramidTakeThis
+< As a memento for conquering\n
+< the BATTLE PYRAMID, please take this.
+> Como lembrança por conquistar a\n
+> PIRÂMIDE DE BATALHA, aceite isto.
+
+@ BattleFrontier_BattlePyramidLobby_Text_ReceivedPrizeItem
+< {PLAYER} received the prize\n
+< {STR_VAR_1}.
+> {PLAYER} recebeu o prêmio\n
+> {STR_VAR_1}.
+
+@ BattleFrontier_BattlePyramidLobby_Text_BagIsFull
+< …Ah…\n
+< Your BAG appears to be filled.\p
+< Please return after you've organized\n
+< your BAG's contents.
+> …Ah…\n
+> Sua MOCHILA parece estar cheia.\p
+> Volte depois de organizar o conteúdo\n
+> da sua MOCHILA.
+
+@ BattleFrontier_BattlePyramidLobby_Text_DisappointingHereIsBag
+< How disappointing for you…\p
+< Here is the BAG we've been holding\n
+< for you.\p
+< {PLAYER} got the BAG back.
+> Que decepção para você…\p
+> Aqui está a MOCHILA que guardamos\n
+> para você.\p
+> {PLAYER} recuperou a MOCHILA.
+
+@ BattleFrontier_BattlePyramidLobby_Text_LookForwardToNextChallenge
+< We look forward to your\n
+< next challenge!
+> Aguardamos seu\n
+> próximo desafio!
+
+@ BattleFrontier_BattlePyramidLobby_Text_HereIsPrize
+< We have been looking forward to\n
+< your arrival!\p
+< Here is your prize for conquering\n
+< the PYRAMID.
+> Estávamos ansiosos pela sua chegada!\p
+> Aqui está seu prêmio por conquistar\n
+> a PIRÂMIDE.
+
+@ BattleFrontier_BattlePyramidLobby_Text_TellYouWhatMisfortunesAwait
+< Welcome…\p
+< I shall be pleased to tell you what\n
+< misfortunes await in the PYRAMID…
+> Boas-vindas…\p
+> Terei o prazer de contar quais\n
+> infortúnios aguardam na PIRÂMIDE…
+
+@ BattleFrontier_BattlePyramidLobby_Text_Aah
+< … … … … … …\n
+< … … … … … …\p
+< … … … … … …\n
+< Aah!
+> … … … … … …\n
+> … … … … … …\p
+> … … … … … …\n
+> Aah!
+
+@ BattleFrontier_BattlePyramidLobby_Text_HintParalysis
+< I see a shower of sparks…\p
+< …And in it, I see your POKéMON\n
+< struggling with paralysis…
+> Vejo uma chuva de faíscas…\p
+> …E, nela, vejo seus POKéMON\n
+> lutando contra a paralisia…
+
+@ BattleFrontier_BattlePyramidLobby_Text_HintPoison
+< I see poison…\p
+< …And, I see your POKéMON suffering\n
+< from the effects of poison…
+> Vejo veneno…\p
+> …E vejo seus POKéMON sofrendo\n
+> com os efeitos do veneno…
+
+@ BattleFrontier_BattlePyramidLobby_Text_HintBurn
+< I see bright red flames…\p
+< …And, I see your POKéMON suffering\n
+< from burns…
+> Vejo chamas vermelhas e vivas…\p
+> …E vejo seus POKéMON sofrendo\n
+> com queimaduras…
+
+@ BattleFrontier_BattlePyramidLobby_Text_HintPPWaste
+< I sense the tremendous pressure of\n
+< unrequited anger…\p
+< It is a curse…\p
+< …And, I see your POKéMON drained of\n
+< Power Points and having no recourse\l
+< but to use STRUGGLE…
+> Sinto a pressão tremenda de uma\n
+> raiva não correspondida…\p
+> É uma maldição…\p
+> …E vejo seus POKéMON sem PP e sem\n
+> outra saída além de usar\l
+> INSISTÊNCIA…
+
+@ BattleFrontier_BattlePyramidLobby_Text_HintLevitate
+< I see POKéMON loftily airborne…\p
+< …And, I see your POKéMON frustrated\n
+< by powerless GROUND-type moves…
+> Vejo POKéMON pairando nas alturas…\p
+> …E vejo seus POKéMON frustrados\n
+> com golpes do tipo TERRA sem efeito…
+
+@ BattleFrontier_BattlePyramidLobby_Text_HintTrapAbility
+< I sense terrific energy rising from\n
+< the ground below…\p
+< …And, I see your POKéMON unable to\n
+< escape the power's clutches…
+> Sinto uma energia terrível subindo\n
+> do solo abaixo…\p
+> …E vejo seus POKéMON incapazes de\n
+> escapar das garras desse poder…
+
+@ BattleFrontier_BattlePyramidLobby_Text_HintIce
+< I see ICE-type POKéMON…\p
+< …And, I see your POKéMON fighting\n
+< the freezing effects of ice…
+> Vejo POKéMON do tipo GELO…\p
+> …E vejo seus POKéMON lutando\n
+> contra os efeitos do congelamento…
+
+@ BattleFrontier_BattlePyramidLobby_Text_HintExplosion
+< I see a flurry of moves that imperil\n
+< the user…\p
+< …And, I see your POKéMON falling\n
+< to them…
+> Vejo uma enxurrada de golpes que\n
+> põem em risco quem os usa…\p
+> …E vejo seus POKéMON caindo\n
+> por causa deles…
+
+@ BattleFrontier_BattlePyramidLobby_Text_HintPsychic
+< I see PSYCHIC-type POKéMON…\p
+< …And, I see your POKéMON in torment\n
+< from PSYCHIC moves…
+> Vejo POKéMON do tipo PSÍQUICO…\p
+> …E vejo seus POKéMON em tormento\n
+> com golpes PSÍQUICOS…
+
+@ BattleFrontier_BattlePyramidLobby_Text_HintRock
+< I see ROCK-type POKéMON…\p
+< …And, I see your POKéMON suffering\n
+< from ROCK moves…
+> Vejo POKéMON do tipo PEDRA…\p
+> …E vejo seus POKéMON sofrendo\n
+> com golpes de PEDRA…
+
+@ BattleFrontier_BattlePyramidLobby_Text_HintFighting
+< I see FIGHTING-type POKéMON…\p
+< …And, I see your POKéMON pummeled\n
+< by FIGHTING moves…
+> Vejo POKéMON do tipo LUTA…\p
+> …E vejo seus POKéMON espancados\n
+> por golpes de LUTA…
+
+@ BattleFrontier_BattlePyramidLobby_Text_HintWeather
+< RAIN DANCE… SUNNY DAY…\n
+< SANDSTORM… HAIL…\p
+< I see POKéMON that become stronger\n
+< with the weather…\p
+< …And, I see your POKéMON confounded\n
+< by different types of moves…
+> DANÇA CHUVA… DIA DE SOL…\n
+> TEMPESTADE… GRANIZO…\p
+> Vejo POKéMON que ficam mais fortes\n
+> com o clima…\p
+> …E vejo seus POKéMON confusos\n
+> com golpes de tipos variados…
+
+@ BattleFrontier_BattlePyramidLobby_Text_HintBug
+< I see BUG-type POKéMON…\p
+< …And, I see your POKéMON suffering\n
+< from different kinds of attacks…
+> Vejo POKéMON do tipo INSETO…\p
+> …E vejo seus POKéMON sofrendo\n
+> com diferentes tipos de ataques…
+
+@ BattleFrontier_BattlePyramidLobby_Text_HintDark
+< I see DARK-type POKéMON…\p
+< …And, I see your POKéMON suffering\n
+< from DARK-type moves…
+> Vejo POKéMON do tipo TREVAS…\p
+> …E vejo seus POKéMON sofrendo\n
+> com golpes de TREVAS…
+
+@ BattleFrontier_BattlePyramidLobby_Text_HintWater
+< I see WATER-type POKéMON…\p
+< …And, I see your POKéMON suffering\n
+< from WATER-type moves…
+> Vejo POKéMON do tipo ÁGUA…\p
+> …E vejo seus POKéMON sofrendo\n
+> com golpes de ÁGUA…
+
+@ BattleFrontier_BattlePyramidLobby_Text_HintGhost
+< I see GHOST-type POKéMON…\p
+< …And, I see your POKéMON suffering\n
+< from GHOST-type moves…
+> Vejo POKéMON do tipo FANTASMA…\p
+> …E vejo seus POKéMON sofrendo\n
+> com golpes FANTASMA…
+
+@ BattleFrontier_BattlePyramidLobby_Text_HintSteel
+< I see STEEL-type POKéMON…\p
+< …And, I see your POKéMON suffering\n
+< from enormously powerful moves…
+> Vejo POKéMON do tipo AÇO…\p
+> …E vejo seus POKéMON sofrendo\n
+> com golpes imensamente poderosos…
+
+@ BattleFrontier_BattlePyramidLobby_Text_HintFlyingDragon
+< I see flying POKéMON…\p
+< …And, I see your POKéMON suffering\n
+< from enormously powerful moves…
+> Vejo POKéMON voadores…\p
+> …E vejo seus POKéMON sofrendo\n
+> com golpes imensamente poderosos…
+
+@ BattleFrontier_BattlePyramidLobby_Text_HintStoneEvolve
+< I see those that have evolved from\n
+< the power of stones…\p
+< I also sense fire, water,\n
+< and electricity…\p
+< …And, I see your POKéMON suffering\n
+< from those three powers…
+> Vejo aqueles que evoluíram com o\n
+> poder das pedras…\p
+> Também sinto fogo, água\n
+> e eletricidade…\p
+> …E vejo seus POKéMON sofrendo\n
+> com esses três poderes…
+
+@ BattleFrontier_BattlePyramidLobby_Text_HintNormal
+< I see NORMAL-type POKéMON…\p
+< …And, I see your POKéMON suffering\n
+< from enormously powerful moves…
+> Vejo POKéMON do tipo NORMAL…\p
+> …E vejo seus POKéMON sofrendo\n
+> com golpes imensamente poderosos…
+
+@ BattleFrontier_BattlePyramidLobby_Text_BelieveMyFortunesOrNot
+< Whether you believe my fortunes\n
+< or not, the choice is yours…\p
+< The future can be changed anytime…\n
+< I wish you safe passage…
+> Acredite ou não nas minhas previsões,\n
+> a escolha é sua…\p
+> O futuro pode mudar a qualquer hora…\n
+> Desejo uma boa jornada…
+
+@ BattleFrontier_BattlePyramidLobby_Text_TrainersNoticeRunning
+< Did you know?\p
+< If you run fast, TRAINERS may notice\n
+< and come after you for a battle.\p
+< So, if you want to avoid TRAINERS,\n
+< don't catch their eyes, but sneak\l
+< cautiously and quietly past them.
+> Sabia?\p
+> Se você correr rápido, os TREINADORES\n
+> podem notar e vir desafiar você.\p
+> Por isso, se quer evitar TREINADORES,\n
+> não chame a atenção. Passe por eles\l
+> com cautela e em silêncio.
+
+@ BattleFrontier_BattlePyramidLobby_Text_LostLotOfItems
+< Awaaaaaaarrrrgh!\p
+< I had a whole lot of items, but I lost\n
+< them all when I lost!\p
+< Awaaaaaaarrrrgh!
+> Buááááááááá!\p
+> Eu tinha um monte de itens, mas perdi\n
+> tudo quando perdi a batalha!\p
+> Buááááááááá!
+
+@ BattleFrontier_BattlePyramidLobby_Text_YouveDefeatedPyramidKing
+< Welcome back!\n
+< You've done the unthinkable!\p
+< You've defeated the PYRAMID KING\n
+< and conquered the BATTLE PYRAMID!
+> Que bom ver você de volta!\n
+> Você fez o impensável!\p
+> Você derrotou o REI DA PIRÂMIDE\n
+> e conquistou a PIRÂMIDE DE BATALHA!
+
+@ BattleFrontier_BattlePyramidLobby_Text_GiveYouTheseBattlePoints
+< Young explorer!\n
+< In commendation of your courage,\l
+< we give you these Battle Point(s)!
+> Que aventura incrível!\n
+> Em reconhecimento à sua coragem,\l
+> damos a você estes Pontos de Batalha!
+
+@ BattleFrontier_BattlePyramidLobby_Text_RulesAreListed
+< The Battle Quest rules are listed.
+> Aqui estão as regras da Missão\n
+> de Batalha.
+
+@ BattleFrontier_BattlePyramidLobby_Text_ReadWhichHeading
+< Which heading do you want to read?
+> Qual tópico deseja ler?
+
+@ BattleFrontier_BattlePyramidLobby_Text_ExplainMonRules
+< When the PYRAMID is conquered,\n
+< the wild POKéMON that appear in it\l
+< are replaced by different kinds.\p
+< Explore, observe, and learn what kinds\n
+< of wild POKéMON you may encounter.
+> Quando a PIRÂMIDE é conquistada,\n
+> os POKéMON selvagens que aparecem\l
+> nela são trocados por outros.\p
+> Explore, observe e descubra que tipos\n
+> de POKéMON selvagens podem surgir.
+
+@ BattleFrontier_BattlePyramidLobby_Text_ExplainTrainerRules
+< TRAINERS are lying in wait for you\n
+< inside the PYRAMID.\p
+< On each floor, there are up to\n
+< eight TRAINERS.\p
+< When you defeat a TRAINER, you will\n
+< get a helpful hint for your adventure.
+> Há TREINADORES à sua espera dentro\n
+> da PIRÂMIDE.\p
+> Em cada andar, há até\n
+> oito TREINADORES.\p
+> Ao derrotar um TREINADOR, você\n
+> recebe uma dica útil para a aventura.
+
+@ BattleFrontier_BattlePyramidLobby_Text_ExplainMazeRules
+< The mazes in the PYRAMID rearrange\n
+< themselves every time you enter it.\p
+< The mazes are poorly lit.\n
+< You must advance with caution.\p
+< The light grows brighter whenever you\n
+< defeat a wild POKéMON or a TRAINER.
+> Os labirintos da PIRÂMIDE se refazem\n
+> toda vez que você entra nela.\p
+> Os labirintos são mal iluminados.\n
+> É preciso avançar com cautela.\p
+> A luz fica mais forte sempre que você\n
+> derrota um POKéMON selvagem ou um\l
+> TREINADOR.
+
+@ BattleFrontier_BattlePyramidLobby_Text_ExplainBagRules
+< The BATTLE BAG serves as your BAG\n
+< while in the PYRAMID.\p
+< There are two separate BATTLE BAGS--\n
+< one each for the Level 50 and\l
+< Open Level adventures.\p
+< They each can hold up to 99 pieces\n
+< of ten kinds of items.\p
+< The contents of the BATTLE BAG are\n
+< lost if you fail in your quest.
+> A MOCHILA DE BATALHA serve como\n
+> sua MOCHILA na PIRÂMIDE.\p
+> Há duas MOCHILAS DE BATALHA\n
+> separadas, uma para o Nível 50 e\l
+> outra para a aventura de Nível Livre.\p
+> Cada uma comporta até 99 unidades\n
+> de dez tipos de itens.\p
+> O conteúdo da MOCHILA DE BATALHA\n
+> é perdido se você falhar na missão.
+
+@ BattleFrontier_BattlePyramidTop_Text_ReachedSummitUpYouGo
+< It is a delight to see you here!\n
+< You have reached the summit of\l
+< the BATTLE PYRAMID!\p
+< Above here is the PYRAMID's\n
+< lookout point.\p
+< It is a place open only to those\n
+< who have conquered the PYRAMID.\p
+< Now, please!\n
+< Up you go!
+> Que alegria ver você aqui!\n
+> Você chegou ao topo da\l
+> PIRÂMIDE DE BATALHA!\p
+> Acima daqui fica o mirante\n
+> da PIRÂMIDE.\p
+> É um lugar aberto só a quem\n
+> conquistou a PIRÂMIDE.\p
+> Agora, por favor!\n
+> Pode subir!
+
+@ BattleFrontier_BattlePyramidTop_Text_PlayerConqueredPyramid
+< The PYRAMID's new conqueror!\n
+< Let the name {PLAYER} be known!
+> O novo conquistador da PIRÂMIDE!\n
+> Que o nome {PLAYER} seja conhecido!
+
+@ BattleFrontier_BattlePyramidTop_Text_ChiefBeatYouHere
+< It is a delight to see you here!\p
+< Unfortunately, you were second by\n
+< a mere fraction of time!\p
+< Our chief has already conquered\n
+< the PYRAMID ahead of you.\p
+< However, my young explorer…\n
+< You are a TRAINER!\p
+< Assert your power and take the glory\n
+< of the pinnacle from our chief!\p
+< Now, please! When you are ready,\n
+< take one more step of courage!
+> Que alegria ver você aqui!\p
+> Infelizmente, você ficou em segundo\n
+> por uma fração de tempo!\p
+> Nosso chefe já conquistou a PIRÂMIDE\n
+> antes de você.\p
+> Contudo… Você é um TREINADOR!\p
+> Mostre seu poder e tome do nosso chefe\n
+> a glória do pináculo!\p
+> Agora, por favor! Quando for a hora,\n
+> dê mais um passo de coragem!
+
+@ BattleFrontier_BattlePyramidTop_Text_ExplorationsAreGrandestAdventure
+< Young adventurer…\p
+< Wouldn't you agree that explorations\n
+< are the grandest of adventures?\p
+< Your own wits!\p
+< Your own strength!\p
+< Your own POKéMON!\p
+< And, above all, only your own courage\n
+< to lead you through unknown worlds…
+> Diga-me…\p
+> Não concorda que explorar é a maior\n
+> de todas as aventuras?\p
+> Seu próprio juízo!\p
+> Sua própria força!\p
+> Seus próprios POKéMON!\p
+> E, acima de tudo, só a sua coragem\n
+> para guiar você por mundos\l
+> desconhecidos…
+
+@ BattleFrontier_BattlePyramidTop_Text_ImPyramidKingBrandon
+< Aah, yes, indeed this life is grand!\n
+< Grand, it is! Eh?\p
+< I'm BRANDON!\p
+< I'm the PYRAMID KING, which means\n
+< I'm in charge here.\p
+< Most people call me the chief!\p
+< You coming here means you have\n
+< that much confidence in yourself,\l
+< am I right?\p
+< Hahahah!\n
+< This should be exciting!
+> Ah, sim, esta vida é mesmo grandiosa!\n
+> Grandiosa, é! Hein?\p
+> Sou BRANDON!\p
+> Sou o REI DA PIRÂMIDE, o que quer\n
+> dizer que eu mando aqui!\p
+> A maioria me chama de chefe!\p
+> Você ter vindo até aqui mostra que\n
+> confia muito em si mesmo,\l
+> estou certo?\p
+> Hahahah!\n
+> Isto vai ser emocionante!
+
+@ BattleFrontier_BattlePyramidTop_Text_BringCourageToOurBattle
+< Now, then!\n
+< Bring your courage to our battle!
+> Pois bem!\n
+> Traga sua coragem para a batalha!
+
+@ BattleFrontier_BattlePyramidTop_Text_BrandonFrontierPassPlease
+< BRANDON: Hahahah! Grand it was!\n
+< Grand, yes, indeed!\p
+< Well done! You've earned recognition!\n
+< Your FRONTIER PASS, please!
+> BRANDON: Hahahah! Foi grandioso!\n
+> Grandioso, sim, senhor!\p
+> Muito bem! Você merece reconhecimento!\n
+> Seu PASSE DA FRONTEIRA, por favor!
+
+@ BattleFrontier_BattlePyramidTop_Text_ReceivedBraveSymbol
+< The Brave Symbol was embossed on\n
+< the FRONTIER PASS!
+> O Símbolo de Bravura foi gravado\n
+> no PASSE DA FRONTEIRA!
+
+@ BattleFrontier_BattlePyramidTop_Text_LookForwardToNextMeeting
+< Young explorer!\n
+< I look forward to our next meeting!
+> Mal posso esperar pelo\n
+> nosso próximo encontro!
+
+@ BattleFrontier_BattlePyramidTop_Text_BrandonYouveReturned
+< BRANDON: …You've finally returned,\n
+< young explorer…\p
+< Your love of adventure seems to come\n
+< deep from within your heart…\p
+< Yes… You are exactly as I was in\n
+< my own youth…\p
+< … … …Ah…\p
+< The passionate!\p
+< The dangerous!\p
+< The desperate!\p
+< Those days of death-defying,\n
+< life-affirming adventures are back…
+> BRANDON: …Você finalmente voltou…\p
+> Seu amor pela aventura parece vir\n
+> do fundo do coração…\p
+> Sim… Você é exatamente como eu era\n
+> na minha juventude…\p
+> … … …Ah…\p
+> O fervor!\p
+> O perigo!\p
+> O desespero!\p
+> Aqueles dias de aventuras que desafiam\n
+> a morte e afirmam a vida estão de volta…
+
+@ BattleFrontier_BattlePyramidTop_Text_MyCourageIsOffMeter
+< Now, then!\p
+< I sense my own courage is off\n
+< the meter!
+> Pois bem!\p
+> Sinto que minha coragem está\n
+> fora da escala!
+
+@ BattleFrontier_BattlePyramidTop_Text_EverythingYouHave
+< Everything you have!\n
+< I'm braced for it all!
+> Com tudo o que você tem!\n
+> Estou preparado para tudo!
+
+@ BattleFrontier_BattlePyramidTop_Text_BrandonRemarkableHaveThis
+< BRANDON: Hahahah!\n
+< Remarkable!\l
+< Yes, it's grand, indeed!\p
+< Young explorer!\p
+< You've bested me through and through!\n
+< Here! I want you to have this!
+> BRANDON: Hahahah!\n
+> Notável!\l
+> Sim, é grandioso mesmo!\p
+> Você me superou por completo!\n
+> Tome! Quero que fique com isto!
+
+@ BattleFrontier_BattlePyramidTop_Text_BraveSymbolTookGoldenShine
+< The Brave Symbol took on\n
+< a golden shine!
+> O Símbolo de Bravura ganhou\n
+> um brilho dourado!
+
+@ BattleFrontier_BattlePyramidTop_Text_FarewellForNow
+< Ah, yes! It just goes to show that\n
+< I have much to learn still!\p
+< May our paths cross again!\n
+< Farewell for now, young explorer!
+> Ah, sim! Isso mostra que ainda tenho\n
+> muito a aprender!\p
+> Que nossos caminhos se cruzem de novo!\n
+> Até logo, por enquanto!
+
+@ BattleFrontier_BattlePyramidTop_Text_StepForwardWhenReady
+< Now, when you are ready, take courage\n
+< and step forward.
+> Agora, quando for a hora, tenha\n
+> coragem e dê um passo à frente.
