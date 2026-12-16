@@ -748,7 +748,7 @@ def sc_skip(ctx):
     r.check("... every event whole", whole(slow.events()) and whole(fast.events()))
     r.check("it was not sent every version: far fewer events than were published",
             got < published / 4, f"slow got {got} of {published} published")
-    r.check("the reader that kept up ran on regardless", len(fast.events()) > 40 and not fast.closed, len(fast.events()))
+    r.check("the reader that kept up ran on regardless (a stream is served every 100 ms: about 30 in 3 s)", len(fast.events()) > 20 and not fast.closed, len(fast.events()))
     srv.cmd("pause")
     time.sleep(0.6)
     final = srv.status()["seq"]

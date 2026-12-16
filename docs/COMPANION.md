@@ -241,7 +241,9 @@ may be. The snapshot must tolerate a stale or NULL field and never act on it.
   pret `_()` literals. Web text lives in `platform/` or `web/` and is never
   seen by `romtext`, `romassets` or `pretcc`.
 - `tools/dist/history-scan.py` flags `*.bin`, `*.rtc`, `.lz`, `.4bpp` and path
-  components `graphics/` or `sound/`: name web files `*.html/js/css`.
+  components `graphics/` or `sound/`: name web files `*.html/js/css`. The
+  bundle's only third-party files are three OFL web fonts (5.9) with their
+  licenses; no game font, art or text list is in it.
 - Release: the zip holds exactly `README.txt` and `esmeraldanx.nro`
   (`tools/dist/release.py:143-153`). **Embed the bundle in the NRO** (a
   generated C file, like `replay_names.c`, `CMakeLists.txt:231-242`) instead of
@@ -606,8 +608,9 @@ and one language, the one the game shows, is the point of a second screen.
 Pick SSE with `/api/state` as the page's first paint and fallback (the page
 polls every second if `EventSource` is missing or fails three times). The
 server sends the latest snapshot on connect, then one `data:` event per new
-`seq` (coalescing: a slow client skips versions, never queues them), plus a
-`: ping` comment every 15 s so dead peers show as write errors. At most 4
+`seq` (coalescing: a slow client skips versions, never queues them), plus every
+15 s a block with a `: ping` comment (so dead peers show as write errors) and a
+named `hb` event (the page sees a heartbeat; `EventSource` ignores comments). At most 4
 clients; the fifth gets `503`. No dynamic allocation after start: 4 x 8 KiB
 send buffers and one 2 KiB request buffer per connection in the header phase.
 
@@ -615,7 +618,7 @@ HTTP surface, a fixed table (no path ever reaches a file system):
 
 | Route | Answer |
 |---|---|
-| `GET /`, `/app.js`, `/app.css` | embedded bundle, `Content-Security-Policy: default-src 'self'` |
+| `GET /`, `/app.js`, `/app.css`, `/fonts/*.woff2`, `/licenses.txt`, `/keepawake.*` | embedded bundle (every file of `web/companion/`), `Content-Security-Policy: default-src 'self'` |
 | `GET /api/state` | latest JSON, `Cache-Control: no-store` |
 | `GET /api/events` | SSE |
 | `GET /api/icon/<species>` | 1056 bytes: 32 B palette + 1024 B tiles, from RAM, `no-store` |
@@ -639,13 +642,9 @@ holds it for 500 ms).
 | **Trainer** | name, ID, money, badges, play time, Pokedex seen and owned | the trainer card |
 | **Bag** | pockets with item name and count (TMs with their move) | the bag screen |
 
-Later (not v1): front sprites (LZ77 straight from RAM, decoded in JS; v1.1),
-the effectiveness chart for the foe (v1.1, same gate as the QoL icon), a QR
-code of the address drawn by the host overlay (v1.1), the full Pokedex (seen
-species only), the Hoenn map with the player's dot (decode `gRegionMap` tiles
-in JS; v2), walkthrough hints (`docs/walkthrough`), Match Call, and **input
-from the phone** (virtual buttons through an authenticated `POST` into a ring
-that `input.c` reads at the frame boundary; v2, needs the token of 5.6).
+Later (not v1): the roadmap in section 8. **Input from the phone** would be
+virtual buttons through an authenticated `POST` into a ring that `input.c`
+reads at the frame boundary (v2, needs the token of 5.6).
 
 ### 5.2 Never reveal what the game does not show
 
@@ -767,6 +766,59 @@ cannot be mistyped) maps one byte to one UTF-8 sequence; the converter stops at
 nickname (JPN/ENG wrapper, `pokemon.c:3772`) into `?`. It is game-thread only
 code with no globals, so the unit test runs on the host over every name table.
 
+### 5.9 Visual direction ("3DS shell, Gen 3 soul")
+
+Decided by the owner from a research note (the 3DS games' bottom screens and
+Emerald's own look; the note and its raw notes are not in the repo). The page
+takes the structure of the 3DS lower screen and the content skin of Emerald,
+drawn with original CSS and SVG only:
+
+- Shell: a gem status light (live, reconnecting, no game) with the place name
+  and "last update Ns ago" when the link is not live; a bottom rail of five
+  round color-coded tabs (Party, Battle, Where, Trainer, Bag) with one accent
+  each (the Bag's follows the trainer's gender); big rounded panels and capsule
+  chips.
+- Content: slate-teal beveled panel frames, a pixel face (Pixelify Sans, and
+  Silkscreen for chip labels) for names and numbers, Nunito for text; HP bars
+  of 48 hard steps with the game's thresholds (green above 24, yellow 10-24,
+  red 1-9 with stripes and a LOW label, so color is never the only cue), type
+  and status chips with their words, a red bobbing "more" arrow, olive-to-mint
+  stripes behind the party, amber fainted cards.
+- Themes from one block of CSS tokens each: Auto (follows the system, never
+  forces dark), Day, Night, Sun (maximum contrast for glare); `?theme=auto|day|
+  night|sun`; `prefers-contrast: more`, `forced-colors` and
+  `prefers-reduced-motion` are honored. The worst text pair is 5.02:1 in Day,
+  6.67:1 in Night and 6.18:1 in Sun (`tools/companion/contrast.py`).
+- Phone first (390 px), two panes from 768 px (party left, detail, battle or
+  trainer and place right), a side rail on a short landscape phone.
+- Plain HTTP on a LAN is not a secure context: Screen Wake Lock is unavailable
+  there, so Keep screen on is a best-effort button (a muted looping video as
+  NoSleep.js does, `keepawake.mp4/webm`, made by `tools/companion/keepawake.sh`),
+  labeled "not guaranteed"; iOS wants HTTP Range for video, which the server
+  does not do, so it may not work there (UNVERIFIED on a phone). No service
+  worker, no install prompt.
+- Resume: one `EventSource`; a gap of over 35 s without a snapshot or `hb`
+  while the page is visible, or a return from hidden, `pageshow`, `focus` or
+  `online`, closes it, opens a new one and asks `/api/state`; three failures fall
+  back to polling every second.
+- Fonts: self-hosted woff2, SIL OFL 1.1, subset to Latin with the Portuguese
+  accents (`tools/companion/fonts.py`, pinned to a google/fonts commit and
+  checked by sha256), their license texts in `web/companion/licenses/` and
+  `/licenses.txt`. Never a font extracted from a game. The bundle is about 146
+  KB (fonts 48 KB, page 78 KB, licenses 18 KB, the two keep-awake clips 2 KB).
+
+Sources the direction cites (links only): Nintendo's manuals for Pokemon X,
+Omega Ruby and Alpha Sapphire and the X/Y quick guide on csassets.nintendo.com
+and assets.nintendo.eu; Serebii's pages on the PSS, Amie, Super Training,
+DexNav, AreaNav, PokeNav Plus, the Rotom Dex and Refresh; Bulbapedia's pages
+on the Rotom Dex, the PSS, Pokemon-Amie, the PokeNav and the party; reviews
+from Engadget, Nintendo Everything, Nintendo World Report, TechCrunch and the
+Escapist; eev.ee's X/Y UI notes; pret/pokeemerald's `text_window.h`,
+`option_menu.c`, `menu.c`, `text.c`, `battle_interface.c`, `party_menu.h`,
+`list_menu.c` and `graphics/`; MDN (Screen Wake Lock, Secure Contexts, CSS
+media features), web.dev's install criteria, WebKit's Safari 26 notes, the SSE
+spec, WCAG 1.4.3 and 2.5.8, the OFL FAQ and github.com/google/fonts.
+
 ## 6. Tests and evidence
 
 `tools/perf-gates.sh` has a `companion` group: `tests/companion/run.sh [BUILD]
@@ -841,17 +893,33 @@ theme; `server-*.log` (the game's `companion:` lines, addresses redacted);
   (psm) every minute so one 30-minute handheld test, toggle OFF against ON with
   a phone connected, measures it.
 
-## 8. Phases
+## 8. Phases and roadmap
 
 Done 2026-12-16, each step ending in its check: the setting and the OPTION rows
 (`settings` gate), the state builder and its schema (`state`), the battle panel
 and the hidden-information tests (`state`), the bundle, icons, SSE and the
-polling fallback (`net`, `e2e`, `page`), the NRO under Ryujinx (`run-nx.sh`) and
-the frame cost (section 7). Left: the owner's OLED test (section 9). Later:
-v1.1 the QR code of the address (drawn by our own code into the host overlay
-that draws the speed digits), front sprites, the effectiveness chart for the
-foe; v2 the Hoenn map with the player's dot, the Pokedex, input from the phone
-(a token becomes mandatory, 5.6).
+polling fallback (`net`, `e2e`, `page`), the visual pass (5.9), the NRO under
+Ryujinx (`run-nx.sh`) and the frame cost (section 7). Left: the owner's OLED
+test (section 9).
+
+Roadmap, in the order the research note gave (none of it is built):
+
+- **v1.1:** the game's front sprites, 24 px item icons and the trainer picture
+  from RAM at runtime (same `no-store` pattern as the party icons); the game's
+  window frame skin as a runtime-built image (needs `img-src 'self' blob:`);
+  the stat hexagon with IVs and EVs (gated by `qol_summary_ivs`) and the contest
+  condition hexagon; an Area strip under Where (this map's species, seen and
+  caught); a client-side trail of recent places; a QR code of the address drawn
+  by the host overlay that draws the speed digits, with the theme in its URL;
+  stat stages once the snapshot carries them; the trainer card's tier color.
+- **v2:** the Hoenn map with the player's dot (the region map tiles decoded in
+  JS); a Pokedex browser (seen species) and the Match Call and rematch list;
+  input from the phone, which is the owner's decision (a tap-to-act battle menu
+  or a virtual pad: a token becomes mandatory, 5.6, and it conflicts with "the
+  gates stay the original" unless token-gated).
+- **Not planned:** Amie/Refresh petting and friendship meters (hidden by the
+  game), chatter in the style of the Rotom Dex, Roto Loto, Poke Finder, the PSS
+  and the GTS.
 
 ## 9. OLED test script for the owner (read-only for the SD)
 
