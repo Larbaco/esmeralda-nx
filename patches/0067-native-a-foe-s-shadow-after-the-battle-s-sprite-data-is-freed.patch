@@ -1,0 +1,39 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 15:44:08 -0300
+Subject: [PATCH] native: a foe's shadow after the battle's sprite data is
+ freed
+
+Running from a wild Pokemon with a shadow (one that floats, such as
+WINGULL) crashed the port: the battle's end frees gBattleSpritesDataPtr
+while the screen fades out (FreeResetData_ReturnToOvOrDoEvolutions),
+and the sprites still animate in BattleMainCB2 until it ends, so
+SpriteCB_EnemyShadow read through NULL (the GBA reads its BIOS there). A
+fainted foe's shadow had turned invisible before, which is why the
+routes never hit it. The shadow now stays as it was for those frames;
+the screen is fading to black. Found by tests/wide-battles2.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/battle_gfx_sfx_util.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/src/battle_gfx_sfx_util.c b/src/battle_gfx_sfx_util.c
+index ab1b29e28..dfaf7b44e 100644
+--- a/src/battle_gfx_sfx_util.c
++++ b/src/battle_gfx_sfx_util.c
+@@ -1218,6 +1218,14 @@ void SpriteCB_EnemyShadow(struct Sprite *shadowSprite)
+         shadowSprite->callback = SpriteCB_SetInvisible;
+         return;
+     }
++#ifdef PLATFORM_NATIVE
++    // The battle's end frees gBattleSpritesDataPtr while the screen fades out
++    // and the sprites still animate (FreeResetData_ReturnToOvOrDoEvolutions);
++    // a foe still standing (the player ran) keeps its shadow, and the GBA
++    // reads its BIOS through NULL here. The shadow stays as it was.
++    if (gBattleSpritesDataPtr == NULL)
++        return;
++#endif
+     if (gAnimScriptActive || battlerSprite->invisible)
+         invisible = TRUE;
+     else if (gBattleSpritesDataPtr->battlerData[battler].transformSpecies != SPECIES_NONE

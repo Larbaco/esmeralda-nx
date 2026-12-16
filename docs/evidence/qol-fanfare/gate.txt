@@ -1,0 +1,38 @@
+PASS berry 1x off: passes (the fanfare waited out)
+PASS berry 1x off: no qol line
+PASS berry 1x on: passes (answered during the fanfare, the music back after it)
+PASS berry 1x on: MUS_OBTAIN_BERRY logged
+PASS berry 8x off: passes (the fanfare waited out)
+PASS berry 8x off: no qol line
+PASS berry 8x on: passes (answered during the fanfare, the music back after it)
+PASS berry 8x on: MUS_OBTAIN_BERRY logged
+PASS item 1x off: passes (the fanfare waited out)
+PASS item 1x off: no qol line
+PASS item 1x on: passes (answered during the fanfare, the music back after it)
+PASS item 1x on: MUS_OBTAIN_ITEM logged
+PASS item 8x off: passes (the fanfare waited out)
+PASS item 8x off: no qol line
+PASS item 8x on: passes (answered during the fanfare, the music back after it)
+PASS item 8x on: MUS_OBTAIN_ITEM logged
+PASS candy 1x off: passes (the fanfare waited out)
+PASS candy 1x off: no qol line
+PASS candy 1x on: passes (answered during the fanfare, the music back after it)
+PASS candy 1x on: MUS_LEVEL_UP logged
+PASS candy 8x off: passes (the fanfare waited out)
+PASS candy 8x off: no qol line
+PASS candy 8x on: passes (answered during the fanfare, the music back after it)
+PASS candy 8x on: MUS_LEVEL_UP logged
+PASS berry on: both trees' fanfares logged
+PASS berry on: free 30 frames after the message at most
+PASS berry off: free after the fanfare (120 frames)
+PASS item on: free 30 frames after the message at most
+PASS item off: free after the fanfare (160 frames)
+PASS item: A shows "put away" only with the toggle
+PASS candy on: the stats 30 frames after the level at most
+PASS candy off: the stats after the fanfare (80 frames)
+PASS route on: first-gym.replay passes with INSTANT TEXT, the music playing at the end
+PASS route on: MUS_LEVEL_UP logged
+PASS route on: MUS_OBTAIN_ITEM logged
+PASS route on: MUS_OBTAIN_TMHM logged
+PASS route on: MUS_OBTAIN_BADGE logged
+== qol-fanfare: all passed

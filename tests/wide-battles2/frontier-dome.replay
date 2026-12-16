@@ -1,0 +1,111 @@
+# Battle Frontier, Battle Dome (tests/wide-battles2/case-frontier.sh): from a
+# fixture in the Dome's lobby, the single battle tournament at Lv. 50 with
+# three strong Pokemon (the fixture's stats are a test's knob). In the
+# pre-battle room, before the first round: the opponent's info card, the
+# tourney tree, then READY TO START, the two Pokemon that fight (of three),
+# the match in the dome and the tree after it (the round won).
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+# The singles attendant stands one tile up.
+face UP
+call challenge
+call pick3
+# "Okay to save before entering?": yes; then the game's own save prompt.
+press A until task:Task_HandleYesNoInput max 900
+wait 20
+press A
+wait 20
+press A until map=MAP_BATTLE_FRONTIER_BATTLE_DOME_PRE_BATTLE_ROOM max 4000
+log frontier: dome: pre-battle room
+press A until task:script_menu.c:Task_HandleMultichoiceInput max 2000
+wait 30
+screenshot menu
+# OPPONENT: the text, then the info card (a screen of the tourney tree's code).
+press A
+wait 150
+screenshot opponent-text
+press RIGHT
+wait 60
+press B
+wait 150
+screenshot opponent-card
+press B until task:script_menu.c:Task_HandleMultichoiceInput max 600
+wait 30
+# TOURNEY TREE: the text, then the tree.
+press DOWN
+press A
+wait 200
+screenshot tree-text
+press B
+wait 120
+screenshot tree-first-round
+press B until task:script_menu.c:Task_HandleMultichoiceInput max 600
+wait 30
+# READY TO START: the two Pokemon of the three.
+press DOWN 2
+press A
+wait 100
+press A
+wait 200
+press A until cb2=CB2_UpdatePartyMenu max 900
+wait 60
+press A
+wait 30
+press A
+wait 30
+press DOWN
+press A
+wait 30
+press A
+wait 30
+press A
+wait 100
+press A until in_battle max 4000
+log frontier: dome: battle 1
+auto until !in_battle max 30000
+log frontier: dome: battle 1 over
+wait 200
+screenshot after-battle
+press A until cb2=CB2_TourneyTree max 3000
+wait 100
+screenshot tree-after
+goto end
+
+# The attendant's menu (CHALLENGE), then the level mode (LV. 50).
+label challenge
+press A until task:script_menu.c:Task_HandleMultichoiceInput max 900
+wait 20
+press A
+wait 10
+wait-until !task:script_menu.c:Task_HandleMultichoiceInput max 100
+press A until task:script_menu.c:Task_HandleMultichoiceInput max 900
+wait 20
+press A
+wait 10
+return
+
+# The party menu: the first three Pokemon, ENTER each, then CONFIRM.
+label pick3
+press A until cb2=CB2_UpdatePartyMenu max 900
+wait 60
+press A
+wait 30
+press A
+wait 30
+press DOWN
+press A
+wait 30
+press A
+wait 30
+press DOWN
+press A
+wait 30
+press A
+wait 30
+press A
+wait 60
+return
+
+label end

@@ -1,0 +1,44 @@
+# INSTANT TEXT and the level-up fanfare of a RARE CANDY (tests/qol-fanfare/run.sh),
+# from a fixture of the menus replay's save with one RARE CANDY: on Wurmple
+# (level 3, slot 1). The party menu plays MUS_LEVEL_UP without the fanfare
+# task and counts it in its own wait (WaitFanfare) before the stats window
+# takes A. With the toggle A opens the stats while the fanfare plays, and the
+# map music resumes after it once the bag is back; without it A waits for the
+# fanfare.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+expect bag:ITEM_RARE_CANDY=1 & species:1=SPECIES_WURMPLE & level:1=3 & !bgm_paused
+press START until task:Task_ShowStartMenu max 300
+press UP until u8:start_menu.c:sStartMenuCursorPos=0 max 300
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=2 max 300
+press A until cb2=CB2_BagMenuRun max 600
+wait 30
+wait-until !fade max 600
+press A
+wait 20
+press A until cb2=CB2_UpdatePartyMenu & !fade max 600
+wait 30
+press RIGHT
+wait 10
+press A
+wait-until level:1=4 & u16:sound.c:sFanfareCounter>0 max 120
+log grew
+press A until task:party_menu.c:Task_DisplayLevelUpStatsPg2 max 3000
+log stats
+wait 4
+screenshot stats
+goto on if setting:PORT_SETTING_QOL_INSTANT_TEXT=PORT_QOL_ON
+expect u16:sound.c:sFanfareCounter=0 & !bgm_paused
+goto back
+label on
+expect u16:sound.c:sFanfareCounter>0 & bgm_paused & se2_playing
+label back
+press A until cb2=CB2_BagMenuRun & !fade max 1200
+expect bag:ITEM_RARE_CANDY=0
+wait-until !bgm_paused max 3000
+log music back
+wait 2
+expect u16:sound.c:sFanfareCounter=0
+wait-until !se2_playing max 600

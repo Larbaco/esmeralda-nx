@@ -55,7 +55,7 @@
  * take one: map=MAP_ROUTE101, flag:FLAG_BADGE01_GET, level:0>=12,
  * cb2=CB2_Overworld, task:Task_HandleYesNoInput. VALUE is a number, a pret
  * constant (MAP_*, FLAG_*, VAR_*, SPECIES_*, MOVE_*, ITEM_*, B_OUTCOME_*,
- * PORT_*), a direction, or for cb2 a function name.
+ * MUS_*, PORT_*), a direction, or for cb2 a function name.
  *
  * The run log (OUT/run.log and stdout) has a line for each finished command,
  * each map change, each battle and each failure, with the frame number. Two

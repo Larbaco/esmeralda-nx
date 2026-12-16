@@ -1,0 +1,106 @@
+# Move animations with their own background (tests/wide-battles2/run.sh):
+# from a fixture whose lead knows the moves, with tiny attack stats and a
+# huge HP and speed, a wild battle in Route 104's grass against a MARILL or a
+# WURMPLE, which no move tested leaves unaffected (the lead runs from the
+# others: ghost moves do not affect a Normal type, ground moves a Flying one,
+# psychic moves a Dark one). The lead uses its moves in turn, slots 0 to 3, each
+# again until its animation plays (a miss shows none); then it runs away
+# (faster, it always escapes). A move that ends the battle (a one-hit KO)
+# ends the run there. The battle's log (scene: battle: move background ...)
+# gives the frames to check; each animation is shot 30 and 60 frames after
+# it starts.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+label find
+hold DOWN until in_battle | y>=11 max 300
+goto found if in_battle
+hold UP until in_battle | y<=6 max 300
+goto find if !in_battle
+label found
+press B until choosing max 3000
+goto use if foe_species=SPECIES_MARILL | foe_species=SPECIES_WURMPLE
+call run
+goto find
+
+label use
+log slot 0
+call fight
+call anim
+goto use if choosing
+wait 26
+screenshot s0-30
+wait 30
+screenshot s0-60
+call next
+label s1
+log slot 1
+call fight
+press RIGHT
+call anim
+goto s1 if choosing
+wait 26
+screenshot s1-30
+wait 30
+screenshot s1-60
+call next
+label s2
+log slot 2
+call fight
+press DOWN
+call anim
+goto s2 if choosing
+wait 26
+screenshot s2-30
+wait 30
+screenshot s2-60
+call next
+label s3
+log slot 3
+call fight
+press RIGHT
+press DOWN
+call anim
+goto s3 if choosing
+wait 26
+screenshot s3-30
+wait 30
+screenshot s3-60
+call next
+call run
+label over
+wait-until field max 3000
+goto end
+
+# FIGHT, then the move menu's first slot.
+label fight
+press LEFT
+press UP
+press A
+wait 6
+press LEFT
+press UP
+return
+# A on the move, then the lead's move animation, or the action menu again
+# (a miss), or the battle's end.
+label anim
+press A
+wait 4
+wait-until u8:gAnimScriptActive & u8:gBattleAnimAttacker=0 | choosing | !in_battle max 3000
+goto over if !in_battle
+return
+# The next turn's action menu, or the battle's end.
+label next
+press B until choosing | !in_battle max 6000
+goto over if !in_battle
+return
+# RUN from the action menu, back on the field.
+label run
+press RIGHT
+press DOWN
+press A
+press B until !in_battle max 3000
+wait-until field max 3000
+return
+label end

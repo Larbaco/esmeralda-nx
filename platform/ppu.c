@@ -102,6 +102,7 @@ static struct {
     enum ppu_margin margin[PPU_BG_COUNT];
     uint16_t map_bgcnt[PPU_BG_COUNT];   /* a wide-mapped BG's BGxCNT & BGCNT_MAP_BITS when shown */
     uint16_t hofs_bias[PPU_BG_COUNT][2];
+    uint16_t wrap[PPU_BG_COUNT];
     /* Two sets: line 0 latches set `shown_set` into the frame's view, and
      * ppu_wide_show writes the other one, so a draw of the latched set can
      * run while the game shows the next maps. */
@@ -453,6 +454,7 @@ static struct ppu_view frame_view(const struct ppu_regs *regs)
     view.count = PPU_VIEW_WIDTH;
     view.obj_x_first_negative = PPU_OBJ_X_FIRST_NEGATIVE_WIDE;
     memcpy(view.wide_hofs_bias, ppu.hofs_bias, sizeof view.wide_hofs_bias);
+    memcpy(view.wide_wrap, ppu.wrap, sizeof view.wide_wrap);
     view.wide_debug = ppu.debug;
     ppu.latched_set = ppu.shown_set;
     return view;
@@ -566,6 +568,7 @@ void ppu_wide_show(const struct ppu_wide_view *view)
         ppu.map_bgcnt[bg] = bgcnt & BGCNT_MAP_BITS;
     }
     memcpy(ppu.hofs_bias, view->hofs_bias, sizeof ppu.hofs_bias);
+    memcpy(ppu.wrap, view->wrap, sizeof ppu.wrap);
     ppu.until_vblank = view->until_vblank;
     ppu.shown_set = set;
     ppu.shown = true;

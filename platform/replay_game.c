@@ -21,6 +21,7 @@
 #include "fieldmap.h"
 #include "item.h"
 #include "item_menu.h"
+#include "m4a.h"
 #include "main.h"
 #include "metatile_behavior.h"
 #include "overworld.h"
@@ -287,6 +288,28 @@ static long fact_u8(long address)
     return *(const u8 *)(uintptr_t)address;
 }
 
+static long fact_u16(long address)
+{
+    return *(const u16 *)(uintptr_t)address;
+}
+
+static bool player_plays(const struct MusicPlayerInfo *player)
+{
+    return (player->status & MUSICPLAYER_STATUS_TRACK) && !(player->status & MUSICPLAYER_STATUS_PAUSE);
+}
+
+static long fact_bgm_paused(long arg)
+{
+    (void)arg;
+    return (gMPlayInfo_BGM.status & MUSICPLAYER_STATUS_PAUSE) != 0;
+}
+
+static long fact_se2_playing(long arg)
+{
+    (void)arg;
+    return player_plays(&gMPlayInfo_SE2);
+}
+
 static long fact_fn(long address)
 {
     return (long)(uintptr_t)*(void (*const *)(void))(uintptr_t)address;
@@ -347,6 +370,11 @@ const struct rg_fact rg_facts[] = {
     {"task", RG_CODE, RG_NUMBER, "task:FUNCTION, 1 while a task runs it", fact_task},
     {"u8", RG_CODE, RG_NUMBER, "u8:VARIABLE, a byte variable of the game by symbol (file.c:name if static)",
      fact_u8},
+    {"u16", RG_CODE, RG_NUMBER, "u16:VARIABLE, a 16-bit variable of the game by symbol (file.c:name if static)",
+     fact_u16},
+    {"bgm_paused", RG_NONE, RG_NUMBER, "1 while the BGM player is paused, as for a fanfare", fact_bgm_paused},
+    {"se2_playing", RG_NONE, RG_NUMBER, "1 while the SE2 player, the fanfares' (and some sound effects'), plays",
+     fact_se2_playing},
     {"fn", RG_CODE, RG_CODE, "fn:VARIABLE, a function pointer variable, compared with a function name", fact_fn},
     {"fade", RG_NONE, RG_NUMBER, "1 while a palette fade runs", fact_fade},
     {"foe_species", RG_NONE, RG_NUMBER, "the opposing Pokemon in a battle", fact_foe_species},

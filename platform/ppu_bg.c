@@ -366,6 +366,33 @@ static bool margin_run(const struct text_layout *bg_layout, const struct ppu_vie
         return wide_run(bg_layout, view, view->wide_map[bg], mx, my, count, out);
     case PPU_MARGIN_OWN_MAP:
         return text_run(bg_layout, mx, my, count, out);
+    case PPU_MARGIN_OWN_WRAP: {
+        /* The first block only: x within [0, wrap), tile by tile (wrap is
+         * whole tiles, so a run never crosses it). */
+        struct text_layout block = *bg_layout;
+        block.width_mask = SCREEN_BLOCK_DOTS - 1u;
+        const int32_t wrap = view->wide_wrap[bg];
+        int32_t wx = ppu_floor_mod(x + (int32_t)hofs + (int32_t)view->wide_hofs_bias[bg][x >= 0], wrap);
+        bool any = false;
+        while (count > 0) {
+            const uint32_t n = count < PPU_TILE_SIZE - (uint32_t)wx % PPU_TILE_SIZE
+                                   ? count : PPU_TILE_SIZE - (uint32_t)wx % PPU_TILE_SIZE;
+            any |= text_run(&block, (uint32_t)wx, my, n, out);
+            out += n;
+            count -= n;
+            wx = (wx + (int32_t)n) % wrap;
+        }
+        return any;
+    }
+    case PPU_MARGIN_OWN_MIRROR: {
+        bool any = false;
+        for (uint32_t i = 0; i < count; i++) {
+            const int32_t sx = x + (int32_t)i;
+            const int32_t mirrored = sx < 0 ? -1 - sx : 2 * PPU_SCREEN_WIDTH - 1 - sx;
+            any |= text_run(bg_layout, (uint32_t)(mirrored + (int32_t)hofs), my, 1, out + i);
+        }
+        return any;
+    }
     case PPU_MARGIN_NONE:
         break;
     }

@@ -1,0 +1,71 @@
+# The Contest Painting screen (tests/wide-battles2/run.sh, case-contest.sh):
+# Lilycove's contest lobby, the Hall of Fame's six paintings on the north
+# wall, each looked at from the tile below it (facing it, A) and left with A.
+# A painting is a contest screen that is not played: the GBA's 240 columns
+# between black bars, a picture in a frame and a caption. The paintings are
+# the game's defaults.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+expect map=MAP_LILYCOVE_CITY_CONTEST_LOBBY
+
+# painting 1
+walk-to 3 2
+face UP
+press A
+wait-until cb2=CB2_ContestPainting max 600
+wait 200
+screenshot painting1
+press A
+wait-until cb2=CB2_Overworld & field max 600
+
+# painting 2
+walk-to 5 2
+face UP
+press A
+wait-until cb2=CB2_ContestPainting max 600
+wait 200
+screenshot painting2
+press A
+wait-until cb2=CB2_Overworld & field max 600
+
+# painting 3
+walk-to 7 2
+face UP
+press A
+wait-until cb2=CB2_ContestPainting max 600
+wait 200
+screenshot painting3
+press A
+wait-until cb2=CB2_Overworld & field max 600
+
+# painting 4
+walk-to 23 2
+face UP
+press A
+wait-until cb2=CB2_ContestPainting max 600
+wait 200
+screenshot painting4
+press A
+wait-until cb2=CB2_Overworld & field max 600
+
+# painting 5
+walk-to 25 2
+face UP
+press A
+wait-until cb2=CB2_ContestPainting max 600
+wait 200
+screenshot painting5
+press A
+wait-until cb2=CB2_Overworld & field max 600
+
+# painting 6
+walk-to 27 2
+face UP
+press A
+wait-until cb2=CB2_ContestPainting max 600
+wait 200
+screenshot painting6
+press A
+wait-until cb2=CB2_Overworld & field max 600

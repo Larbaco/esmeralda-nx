@@ -1,0 +1,71 @@
+# Battle Frontier, Battle Tower (tests/wide-battles2/case-frontier.sh): from a
+# fixture in the Tower's lobby, a single battle challenge at Lv. 50 with three
+# strong Pokemon (the fixture's stats are a test's knob), the first of the
+# seven battles in the Battle Room, and the attendant's menu before the
+# second one ("Are you ready?": the text box in the room).
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+# The singles attendant stands one tile up.
+face UP
+call challenge
+call pick3
+# "Okay to save before entering?": yes; then the game's own save prompt.
+press A until task:Task_HandleYesNoInput max 900
+wait 20
+press A
+wait 20
+press A until map=MAP_BATTLE_FRONTIER_BATTLE_TOWER_BATTLE_ROOM max 3000
+log frontier: tower: in the battle room
+wait 100
+screenshot room
+# The first opponent walks in and speaks; then the battle.
+press A until in_battle max 3000
+log frontier: tower: battle 1
+auto until !in_battle max 12000
+log frontier: tower: battle 1 over
+wait 120
+screenshot after-battle
+# The attendant asks whether to go on.
+press A until task:script_menu.c:Task_HandleMultichoiceInput max 3000
+wait 30
+screenshot next-opponent
+goto end
+
+# The attendant's menu (CHALLENGE), then the level mode (LV. 50).
+label challenge
+press A until task:script_menu.c:Task_HandleMultichoiceInput max 900
+wait 20
+press A
+wait 10
+wait-until !task:script_menu.c:Task_HandleMultichoiceInput max 100
+press A until task:script_menu.c:Task_HandleMultichoiceInput max 900
+wait 20
+press A
+wait 10
+return
+
+# The party menu: the first three Pokemon, ENTER each, then CONFIRM.
+label pick3
+press A until cb2=CB2_UpdatePartyMenu max 900
+wait 60
+press A
+wait 30
+press A
+wait 30
+press DOWN
+press A
+wait 30
+press A
+wait 30
+press DOWN
+press A
+wait 30
+press A
+wait 30
+press A
+wait 60
+return
+
+label end
