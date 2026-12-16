@@ -1,0 +1,13 @@
+# PROBE: the leak check on the NRO that carries the probe (build/nx-game, all five --fail-on flags and --elf)
+# python3 -I tools/dist/leak-check.py build/nx-game/esmeraldanx.nro --pret build/nx-game/pret --elf build/nx-game/cmake/esmeralda.elf --fail-on-incbin --fail-on-songs --fail-on-text --fail-on-fonts --fail-on-tables
+build/nx-game/esmeraldanx.nro: bytes equal to pret's asset files (13859 files, runs of 64+ bytes)
+  total                                 0 bytes (0.0% of 19496991)
+  of them INCBIN'd files                0 bytes
+  text: 17561 empty ROM destinations verified
+  text                                  0 bytes
+  fonts: 10 empty ROM destinations verified
+  fonts                                 0 bytes
+  tables: 4067 empty ROM destinations verified
+  data tables                           0 bytes
+  m4a sequences                         0 bytes
+exit status: 0

@@ -1007,3 +1007,10 @@ regenerated `docs/evidence/wide-battles2/` byte for byte after the merge.
     sockets and nifm; read-only or with input.
   - **Next step:** a design plan by Codex Astra, which the owner keeps for
     investigation and planning.
+  - **Phase 1 done (2026-12-16, branch `companion`):** `docs/COMPANION.md`
+    traces what the feature touches, measured a listening socket in the host
+    build and in the NRO under Ryujinx (the guest's socket is reachable from
+    Linux), designs two shapes and recommends one (the game thread builds a
+    versioned JSON snapshot, a separate thread only moves bytes over SSE). The
+    probe is `platform/companion_probe.c`; nothing else is built. HOME, sleep
+    and Wi-Fi loss are untested on the console (`docs/COMPANION.md` section 9).

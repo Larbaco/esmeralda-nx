@@ -1,0 +1,9 @@
+port taken at start: ERROR TimeoutError
+listener bound 0.7 s after the port was freed: ok frame=63167
+request while a silent client is connected: 'ok frame=73420' in 501 ms
+binary garbage: server said b'HTTP/1.1 200 OK\r\nContent-Type:'; next request: 'ok frame=84061'
+half a request line: server said b'HTTP/1.1 200 OK\r\nContent-Type:'; next request: 'ok frame=94550'
+after a reset connection: ok frame=94556
+200 simultaneous clients: 200 answered in 0.06 s
+request while /events streams: 'ok frame=137050' after 1701 ms
+log: companion: bind/listen on port 36961 failed: errno 98 (Address already in use) | companion: bind/listen on port 36961 failed: errno 98 (Address already in use) | companion: bind/listen on port 36961 failed: errno 98 (Address already in use) | companion: listening on 0.0.0.0:36961 | companion: client 127.0.0.1: "GET / HTTP/1.1" (request 1) | companion: client 127.0.0.1: "GET / HTTP/1.1" (request 2) | companion: client 127.0.0.1: "GET / HTTP/1.1" (request 3)

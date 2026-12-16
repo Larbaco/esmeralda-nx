@@ -1,0 +1,26 @@
+$ curl -i http://127.0.0.1:38485/
+HTTP/1.1 200 OK
+Content-Type: text/plain
+Content-Length: 15
+Cache-Control: no-store
+Connection: close
+
+ok frame=29523
+
+$ curl -s http://127.0.0.1:38485/x/y   (any path answers: the probe does not route)
+ok frame=29621
+$ curl -sN --max-time 4 http://127.0.0.1:38485/events | head -8
+retry: 2000
+
+id: 0
+data: {"frame":29730}
+
+id: 1
+data: {"frame":33840}
+
+
+# the game ran on meanwhile; the run ends at 400000 frames:
+companion: listening on 0.0.0.0:38485
+companion: client 127.0.0.1: "GET / HTTP/1.1" (request 1)
+companion: client 127.0.0.1: "GET /x/y HTTP/1.1" (request 2)
+companion: beat: 3 served, 0 errors, 1 rebuilds, frame 206832
