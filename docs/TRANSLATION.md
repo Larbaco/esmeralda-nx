@@ -407,9 +407,10 @@ no patch. Patches 0164 and 0165 give the decoration, credits and Easy Chat
 headers their overlay tables. Decoration names are 15 characters at most in
 the narrow font (`BON. CYNDAQUIL` and five more doll names abbreviate
 BONECO); the apprentices' `sensei` is epicene on purpose. The Easy Chat
-picker lists words in the English order its pret tables compile in (`alphabeticalOrder`
-and `gEasyChatWordsByLetter_*`): the by-letter lists are filed by English
-initial. Native-speaker review is still pending.
+picker lists words in the English order its pret tables compile in
+(`alphabeticalOrder` and `gEasyChatWordsByLetter_*`) with the catalog alone;
+patch 0262 orders them by the Portuguese text (section 10, "The Easy Chat
+picker's order"). Native-speaker review is still pending.
 
 Work that is not text:
 - the art with English words (section 10): type chips, `Lv`/`HP`/`EXP`, the summary's pane headers, the
@@ -435,6 +436,7 @@ Patch 0151 puts every language-specific branch in 0112–0118 behind
 | 0118 | `Apelido de WURMPLE?` | the nickname screen prints the species before the title |
 | 0155 | The Sootopolis size records show `50,0 cm` for a default LOTAD or SEEDOT | `FormatMonSizeRecord` converts to inches in English. The saved hash and size comparisons are independent of language. |
 | 0159 | The Berry Blender shows `FRUTA CHERI` | The results screen appends the English suffix to an international name received over the link. The packet and save layouts stay the same. |
+| 0262 | The Easy Chat picker lists words, by letter and by group, in the order of their Portuguese text | pret files each word under its English initial in compiled tables; see below |
 
 `tests/dist/catalog.py` initializes both records in memory and checks their
 linked game readers in each build, switching languages without reinitializing
@@ -453,6 +455,52 @@ headers (`PROFILE`, `ABILITY`, `TRAINER MEMO`, `ITEM`, `RIBBON`, `STATS`, `EXP.`
 `MOVES`, `DESCRIPTION`), the bag's `MONEY` label, the trainer card, the
 Pokédex's `SEEN`/`OWN`/`AREA`/`CRY`/`SIZE`, the title screen. They are art:
 a later task draws them, as patch 0110 drew the glyphs.
+
+### The Easy Chat picker's order
+
+pret builds the picker's alphabetical mode from `gEasyChatWordsByLetterPointers`
+(`src/data/easy_chat/easy_chat_words_by_letter.h`): 27 lists (Others, A to Z) of
+word IDs, filed by the English initial and sorted by the English text. The keys
+on the keyboard are those 27 lists. In group mode each group lists its words in
+the order of the `alphabeticalOrder` field of its table, the English order, and
+the Pokémon and move groups in the order of their value lists. The catalog
+translates the words' text but not these tables, so in Portuguese a word sat
+under its English initial and a group was out of order.
+
+Patch 0262 fixes that at run time, when the picker opens (`SetUnlockedWordsByAlphabet`
+and `SetSelectedWordGroup` in `src/easy_chat.c`, native build only):
+
+- In English nothing runs: the picker lists pret's tables, as before.
+- In Portuguese the alphabetical lists the English tables build (unlocked
+  words, a species' two entries merged into one, as pret does) are sorted again by
+  the text `PortText()` gives each word, then each word goes under its own
+  initial. A stable merge sort compares the texts character by character after
+  folding: case is ignored, every accented vowel sorts as its base letter (`À Á Â Ã`
+  as A, `É Ê` as E, `Í` as I, `Ó Ô Õ` as O, `Ú` as U), `Ç` as C, `Ñ` as N,
+  `{PK}` and `{POKEBLOCK}` as P;
+  a space sorts before other punctuation, and that before digits and letters, so
+  `A ELA` comes before `ABAIXO` as `A LITTLE` does before `ABOUT`; a shorter text
+  comes before its extensions; equal texts keep the English order. A text that does not
+  start with a letter (`…`, `!`, `?`, `- - -`) goes under Others.
+- In group mode the words of every group but the two Pokémon groups are sorted the
+  same way after pret builds the list. The Pokémon groups keep pret's order because
+  species names are not translated. The moves are translated, so the moves'
+  groups follow the Portuguese names.
+- Words are stored as IDs (`group << 9 | index`), and only the order the picker
+  lists changes: the save, a phrase already written and the other language's
+  picker are the same. Nothing is kept in a table: switching LANGUAGE needs no
+  rebuild, the lists are made from the overlay each time the picker opens
+  (1,708 words at most, two 8 KB sort buffers).
+
+With every group unlocked, 953 of the 1,708 words sit under another letter in
+Portuguese. The longest list is C with 156 words (270 fit). `tools/translation/easychat_order.py`
+reads pret's tables and the catalog and orders them with Python's Unicode rules,
+so it checks the folding table in C independently; `tests/easychat-sort/run.sh`
+compares its lists with the IDs the game writes when `ESMERALDA_EASYCHAT_DUMP` is
+set (every letter and every group), in both languages and with no settings file, and
+checks that a word chosen in the picker is saved with the same ID under both orders.
+`tools/evidence/easychat-sort.sh` regenerates `docs/evidence/easychat-sort/` (the
+picker in both languages, the order's letter counts and the lists).
 
 ## 11. The routes in Portuguese
 
