@@ -860,17 +860,18 @@ Bugs found and their causes:
 
 Left: link battles, which need a link cable or a wireless adapter.
 
-Gates (branch `wide-battles2`, NRO a700f5d7): `tools/perf-gates.sh` passed
-all nine groups on both host builds (compiled in and from the ROM; menus 65
-screenshots equal, saves 32 passed and 0 failed, settings 62, qol-ui 41,
-qol 63, wide-battles2 84 checks over 39,526 frames);
-`tests/translation/run.sh` passed on both; `tests/dist/` catalog (5,750
+Gates (branch `wide-battles2` merged with QoL W2, W3a, W3b and PT-BR wave 4,
+NRO 45dbeef5): `tools/perf-gates.sh` passed all twelve groups on both host
+builds (compiled in and from the ROM; menus 65 screenshots equal, saves 32
+passed and 0 failed, wide-battles2 84 checks over 39,526 frames);
+`tests/translation/run.sh` passed on both; `tests/dist/` catalog (10,185
 rows), songs (530), tables (4,067 ranges, from-ROM and NRO builds) and fonts
 (5) passed; `tools/dist/leak-check.py` found 0 bytes with all five
 `--fail-on` flags and `--elf`; `tests/route/run-nx.sh` matched all 390 log
 lines and 12 screenshots in Ryujinx; `tools/check-saves.sh --nro`, 23
 passed, 0 failed; `tools/evidence/g7.sh` passed every check (menus 21,021
-frames, first-gym 21,664), its evidence unchanged.
+frames, first-gym 21,664), its evidence unchanged; the evidence script
+regenerated `docs/evidence/wide-battles2/` byte for byte after the merge.
 
 ## Still open
 
