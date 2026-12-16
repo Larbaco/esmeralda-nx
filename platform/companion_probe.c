@@ -255,6 +255,22 @@ static void handle(int client, const struct sockaddr_in *peer)
         if (strstr(request, "\r\n\r\n") != NULL)
             break;
     }
+    if (strncmp(request, "GET /events", 11) == 0) {
+        /* SSE check: ten events 200 ms apart on this one thread (a second of
+         * everyone else's waiting: the real server is non-blocking). */
+        static const char head[] = "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nCache-Control: no-store\r\n"
+                                   "Connection: close\r\n\r\nretry: 2000\n\n";
+        send(client, head, sizeof head - 1, MSG_NOSIGNAL);
+        for (int i = 0; i < 10 && !atomic_load(&probe.quit); i++) {
+            n = snprintf(reply, sizeof reply, "id: %d\ndata: {\"frame\":%u}\n\n", i, atomic_load(&probe.frame));
+            if (send(client, reply, (size_t)n, MSG_NOSIGNAL) != n)
+                break;
+            sleep_ms(200);
+        }
+        atomic_fetch_add(&probe.served, 1);
+        close(client);
+        return;
+    }
     body_size = snprintf(body, sizeof body, "ok frame=%u\n", atomic_load(&probe.frame));
     n = snprintf(reply, sizeof reply,
                  "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: %d\r\n"
