@@ -1,0 +1,25 @@
+# The Easy Chat picker opened from the profile man in the Petalburg Pokemon
+# Center (tests/easychat-sort/run.sh), from a fixture of the menus replay's
+# save with every group unlocked. The game's dump of each list (with
+# ESMERALDA_EASYCHAT_DUMP) is what run.sh compares to the catalog's order.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field & !fade max 600
+expect map=MAP_PETALBURG_CITY_POKEMON_CENTER_1F
+walk-to 11 3
+face UP
+press A until task:script_menu.c:Task_HandleMultichoiceInput max 900
+press A until cb2=CB2_EasyChatScreen max 600
+wait 30
+wait-until !fade max 600
+expect cb2=CB2_EasyChatScreen
+log easy chat open
+# B and YES: quit without editing.
+press B
+wait 30
+press UP
+press A until cb2=CB2_Overworld max 600
+press A until field max 1200
+expect cb2=CB2_Overworld
+log easy chat closed
