@@ -1,0 +1,106 @@
+# Battle Frontier, Battle Factory (tests/wide-battles2/case-frontier.sh): from
+# a fixture in the Factory's lobby, a single battle challenge at Lv. 50: the
+# rental screen (a Summary page, three rentals, "Are these three POKeMON
+# OK?"), the first battle with the rented team, then the swap screen
+# ("Before starting the battle, would you like to swap a POKeMON?"): it picks
+# one of the team and one of the opponent's, accepts, and walks to the next
+# battle room.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+# The singles attendant stands one tile up.
+face UP
+press A until task:script_menu.c:Task_HandleMultichoiceInput max 900
+wait 20
+press A
+wait 10
+wait-until !task:script_menu.c:Task_HandleMultichoiceInput max 100
+press A until task:script_menu.c:Task_HandleMultichoiceInput max 900
+wait 20
+screenshot level-mode
+press A
+wait 10
+# "Okay to save before entering?": yes; then the game's own save prompt.
+press A until task:Task_HandleYesNoInput max 900
+wait 20
+press A
+wait 20
+press A until map=MAP_BATTLE_FRONTIER_BATTLE_FACTORY_PRE_BATTLE_ROOM max 3000
+log frontier: factory: pre-battle room
+press A until cb2=CB2_SelectScreen max 3000
+wait 100
+screenshot rental
+# A opens the menu (SUMMARY, RENT, OTHERS); SUMMARY and back.
+press A
+wait 30
+press A
+wait 100
+screenshot rental-summary
+press B
+wait 100
+# RENT (down one), then the next slot, three times.
+press DOWN
+wait 10
+press A
+wait 60
+screenshot rental-second
+press RIGHT
+wait 20
+press A
+wait 30
+press DOWN
+wait 10
+press A
+wait 60
+press RIGHT
+wait 20
+press A
+wait 30
+press DOWN
+wait 10
+press A
+wait 100
+screenshot rental-confirm
+press A
+wait 20
+press A until in_battle max 4000
+log frontier: factory: battle 1
+auto until !in_battle max 20000
+log frontier: factory: battle 1 over
+wait 60
+screenshot after-battle
+press A until task:script_menu.c:Task_HandleMultichoiceInput max 3000
+wait 30
+press A
+wait 20
+press A until task:Task_HandleYesNoInput max 3000
+wait 30
+screenshot swap-question
+press A
+wait 200
+screenshot swap-screen
+# A on one of the team opens its menu: SUMMARY, SWAP, RECHOOSE.
+press A
+wait 30
+press DOWN
+wait 10
+press A
+wait 100
+press DOWN
+wait 10
+press A
+wait 200
+screenshot swap-opponent-mons
+# The first of the opponent's: "Accept this POKeMON?", YES.
+press A
+wait 40
+press A
+wait 100
+screenshot swap-accept
+press A
+wait 100
+log frontier: factory: swapped
+press A until map=MAP_BATTLE_FRONTIER_BATTLE_FACTORY_BATTLE_ROOM max 3000
+wait 100
+screenshot next-room

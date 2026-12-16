@@ -370,7 +370,7 @@ const struct rg_fact rg_facts[] = {
     {"task", RG_CODE, RG_NUMBER, "task:FUNCTION, 1 while a task runs it", fact_task},
     {"u8", RG_CODE, RG_NUMBER, "u8:VARIABLE, a byte variable of the game by symbol (file.c:name if static)",
      fact_u8},
-    {"u16", RG_CODE, RG_NUMBER, "u16:VARIABLE, a halfword variable of the game by symbol (file.c:name if static)",
+    {"u16", RG_CODE, RG_NUMBER, "u16:VARIABLE, a 16-bit variable of the game by symbol (file.c:name if static)",
      fact_u16},
     {"bgm_paused", RG_NONE, RG_NUMBER, "1 while the BGM player is paused, as for a fanfare", fact_bgm_paused},
     {"se2_playing", RG_NONE, RG_NUMBER, "1 while the SE2 player, the fanfares' (and some sound effects'), plays",

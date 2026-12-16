@@ -1,0 +1,52 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 16:26:07 -0300
+Subject: [PATCH] native: a screen that resets the BGs ends the field's wide
+ view
+
+The field shows its wide view (patch 0020) until its teardown hides it.
+Some screens are entered from the field without that teardown: a
+contest's results, a contest painting, the Battle Factory's rental and
+swap screens, the Battle Dome's tourney tree. While one of their BGs had
+the field's screen base and size, the PPU went on drawing margins: the
+screen was wide, and its sprites (the results' confetti and sliding
+boxes, the swap screen's tab) showed in the side bars, or its BGs
+scrolled into them. ResetBgsAndClearDma3BusyFlags, where every screen
+sets up its BGs, now ends the field's wide view; the field draws it
+again when it is set up. Found by tests/wide-battles2.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/bg.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/src/bg.c b/src/bg.c
+index 2c82a425e..016b70fc0 100644
+--- a/src/bg.c
++++ b/src/bg.c
+@@ -3,6 +3,9 @@
+ #include "bg.h"
+ #include "dma3.h"
+ #include "gpu_regs.h"
++#ifdef PLATFORM_NATIVE
++#include "field_camera.h"
++#endif
+ 
+ #define DISPCNT_ALL_BG_AND_MODE_BITS    (DISPCNT_BG_ALL_ON | 0x7)
+ 
+@@ -299,6 +302,15 @@ int BgTileAllocOp(int bg, int offset, int count, int mode)
+ void ResetBgsAndClearDma3BusyFlags(u32 leftoverFireRedLeafGreenVariable)
+ {
+     int i;
++#ifdef PLATFORM_NATIVE
++    // A screen setting up its own BGs: the field's wide view (patch 0020)
++    // ends with the field's, even when the screen was entered without the
++    // field's teardown (a contest's results, a contest painting, the Battle
++    // Factory's rental and swap screens). Otherwise a BG of the new screen
++    // with the field's screen base and size drew margins, and the screen's
++    // sprites showed in them.
++    HideFieldWideView();
++#endif
+     ResetBgs();
+ 
+     for (i = 0; i < NUM_BACKGROUNDS; i++)

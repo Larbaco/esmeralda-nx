@@ -169,6 +169,7 @@ struct ppu_view {
     uint8_t margin[PPU_BG_COUNT];        /* enum ppu_margin: what a text BG draws in the margins */
     const uint16_t *wide_map[PPU_BG_COUNT]; /* a PPU_MARGIN_WIDE_MAP BG's wide map */
     uint16_t wide_hofs_bias[PPU_BG_COUNT][2]; /* each BG's: the left margin's, the right margin's */
+    uint16_t wide_wrap[PPU_BG_COUNT];    /* a PPU_MARGIN_OWN_WRAP BG's period in dots */
     bool wide_debug;                     /* undrawn wide cells are PPU_WIDE_DEBUG_COLOUR */
     /* The VRAM and palette RAM drawn from: the live memory, or a frame's
      * copy (ppu_draw_begin). The readers below take them as arguments, so a

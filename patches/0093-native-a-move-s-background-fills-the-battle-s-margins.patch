@@ -1,0 +1,122 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 15:48:46 -0300
+Subject: [PATCH] native: a move's background fills the battle's margins
+
+A move's background (LoadMoveBg: PSYCHIC, NIGHT SHADE, THUNDER...) is
+loaded into BG3's map at its first screen block, where the environment's
+was. BG3's map is 512 dots across: the second block keeps the
+environment's right half, drawn with the move's tiles and palette. Read on
+past the screen's edges, as patch 0090 has BG1-BG3 do, the left margin
+showed that block as garbage (dark stripes under PSYCHIC), and the right
+margin the move's columns 30-31 and then the garbage. Each load now tells
+the platform (PlatformBattleViewMoveBg), which extends the move's own
+picture into BG3's margins until DrawMainBattleBackground draws the
+battle's again: on as a 256-dot BG shows it when the block repeats
+(THUNDER, NIGHT SHADE: how the GBA shows them when an animation scrolls
+them), the pattern of the 30 columns the GBA shows when only those repeat
+(PSYCHIC's columns 30-31 hold something else), else the screen mirrored at
+its edges (CRUNCH's vignette, HYPER FANG's rays). FISSURE's 64 x 32 map
+fills both blocks and reads its own. Each load logs
+`scene: battle: move background N, BG3 margins ...`. Nothing changes with
+--narrow.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ include/battle_bg.h            |  1 +
+ include/platform/battle_view.h |  8 ++++++++
+ src/battle_anim.c              |  6 ++++++
+ src/battle_bg.c                | 20 ++++++++++++++++++++
+ 4 files changed, 35 insertions(+)
+
+diff --git a/include/battle_bg.h b/include/battle_bg.h
+index c52590b22..7c203f116 100644
+--- a/include/battle_bg.h
++++ b/include/battle_bg.h
+@@ -11,6 +11,7 @@ void DrawBattleEntryBackground(void);
+ bool8 LoadChosenBattleElement(u8 caseId);
+ #ifdef PLATFORM_NATIVE
+ void ShowBattleWideView(void);
++void BattleViewMoveBgLoaded(u16 bgId, const u32 *tilemap);
+ #endif
+ 
+ #endif // GUARD_BATTLE_BG_H
+diff --git a/include/platform/battle_view.h b/include/platform/battle_view.h
+index 75a3af0a3..8058dc0fc 100644
+--- a/include/platform/battle_view.h
++++ b/include/platform/battle_view.h
+@@ -26,4 +26,12 @@ int PlatformBattleViewMargin(void);
+ // nothing in the margins instead.
+ void PlatformBattleViewShow(const unsigned short *bg0, const unsigned short bias[4][2], unsigned no_margins);
+ 
++// A move's background id, just loaded into BG3's map (map: its first screen
++// block, columns x rows entries, 32 or 64 across), or -1 and NULL when the
++// battle's own is drawn again. Until then BG3's margins extend the move's
++// picture: on as a 256-dot BG would show it when it repeats every 32
++// columns or fewer, repeating the pattern of the 30 columns the GBA shows
++// when only those repeat, else the screen mirrored at its edges.
++void PlatformBattleViewMoveBg(int id, const unsigned short *map, unsigned columns, unsigned rows);
++
+ #endif // GUARD_PLATFORM_BATTLE_VIEW_H
+diff --git a/src/battle_anim.c b/src/battle_anim.c
+index b325c985a..d13a71208 100644
+--- a/src/battle_anim.c
++++ b/src/battle_anim.c
+@@ -1,6 +1,9 @@
+ #include "global.h"
+ #include "battle.h"
+ #include "battle_anim.h"
++#ifdef PLATFORM_NATIVE
++#include "battle_bg.h"
++#endif
+ #include "battle_controllers.h"
+ #include "battle_interface.h"
+ #include "bg.h"
+@@ -1211,6 +1214,9 @@ static void LoadMoveBg(u16 bgId)
+         LZDecompressVram(gBattleAnimBackgroundTable[bgId].tilemap, (void *)BG_SCREEN_ADDR(26));
+         LZDecompressVram(gBattleAnimBackgroundTable[bgId].image, (void *)BG_CHAR_ADDR(2));
+         LoadCompressedPalette(gBattleAnimBackgroundTable[bgId].palette, BG_PLTT_ID(2), PLTT_SIZE_4BPP);
++#ifdef PLATFORM_NATIVE
++        BattleViewMoveBgLoaded(bgId, gBattleAnimBackgroundTable[bgId].tilemap);
++#endif
+     }
+ }
+ 
+diff --git a/src/battle_bg.c b/src/battle_bg.c
+index 85b54c027..73e4d11a8 100644
+--- a/src/battle_bg.c
++++ b/src/battle_bg.c
+@@ -810,6 +810,23 @@ static bool32 LevelUpBoxShown(void)
+     return shown;
+ }
+ 
++// A move's background (LoadMoveBg: PSYCHIC, NIGHT SHADE, THUNDER...) goes
++// into BG3's map at its first screen block, where the environment's was:
++// 32 x 32 tiles, or 32 x 20, or FISSURE's 64 x 32 across both blocks. BG3's
++// map is 512 dots across, so read on past the screen's edges, as BG3 is
++// above, the margins showed the second block, the environment's right half,
++// drawn with the move's tiles and palette (garbage), and the right margin
++// first the move's columns 30-31. The platform extends the move's own
++// picture into the margins instead, until DrawMainBattleBackground draws
++// the battle's again. The LZ77 header gives the map's size.
++void BattleViewMoveBgLoaded(u16 bgId, const u32 *tilemap)
++{
++    u32 bytes = tilemap[0] >> 8;
++    u32 columns = bytes > 32 * 32 * 2 ? 64 : 32;
++
++    PlatformBattleViewMoveBg(bgId, (const u16 *)BG_SCREEN_ADDR(26), columns, bytes / 2 / columns);
++}
++
+ // From VBlankCB_Battle: the next frame is wide while BG0 is set up as the
+ // battle's and holds the text box (not, for one, under the caught Pokemon's
+ // Pokedex page, which keeps the battle's V-Blank handler and has no BG0;
+@@ -891,6 +908,9 @@ void LoadBattleMenuWindowGfx(void)
+ 
+ void DrawMainBattleBackground(void)
+ {
++#ifdef PLATFORM_NATIVE
++    PlatformBattleViewMoveBg(-1, NULL, 0, 0);
++#endif
+     if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_RECORDED_LINK))
+     {
+         LZDecompressVram(gBattleEnvironmentTiles_Building, (void *)(BG_CHAR_ADDR(2)));

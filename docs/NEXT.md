@@ -17,7 +17,7 @@ used by one agent at a time.
 | Track | Order |
 |---|---|
 | **A. Distribution** (critical path) | D0+D1 (binary assets) and D2 (530 songs) were completed on 2026-12-14. D3 (English text and Latin fonts) was completed on 2026-12-15. It removed 1,013,189 ROM-matching bytes, including all 824,417 bytes of text, and the NRO lost 856,064 bytes. D4 (data tables) was completed on 2026-12-15 under the owner's option C, hybrid: the 112,992 bytes the NRO still held equal to the ROM now load from it (4,067 ranges, 171,145 bytes), and the decompiled structs with native pointers stay code. 192 bytes remain, all budgeted GCC literal pools and newlib's month table (`docs/DISTRIBUTION.md`, D4). D5 was completed on 2026-12-15: the history was audited and rewritten (the Gmail address, the Switch user ID, the LAN address and the machine paths are gone; SHAs from before then map through `docs/evidence/d5/commit-map.txt`), the old Actions runs and artifacts were deleted, the repository is public, and `v0.1.0-preview.1` is released: https://github.com/Larbaco/esmeralda-nx/releases/tag/v0.1.0-preview.1 (`docs/DISTRIBUTION.md`, D5). **Next:** releases from `main` as features land (`docs/RELEASES.md`); keep the leak check at 0 unbudgeted bytes at each pret bump. |
-| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15, below; still untested: double, Frontier and Safari battles, move animations with their own background). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (done 2026-12-15, "Music at every speed" below). 5. QoL W2 (done 2026-12-15, below): reusable TMs, trade evolutions without trading, forget HMs. 6. QoL W3 (items 1 to 16 done 2026-12-15, below); INSTANT TEXT no longer waits for fanfares (fixed 2026-12-15, "INSTANT TEXT and the fanfares" below). 7. The map zoom-out. 8. A web companion app on the LAN, in the style of the 3DS's second screen (owner, 2026-12-15): after everything above, planning first ("Later" below). |
+| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15; double, Safari, Battle Frontier, partner multi battles, contests and every move background tested and fixed on 2026-12-15, "Wide battles 2" below; untested: link battles, which need a link). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (done 2026-12-15, "Music at every speed" below). 5. QoL W2 (done 2026-12-15, below): reusable TMs, trade evolutions without trading, forget HMs. 6. QoL W3 (items 1 to 16 done 2026-12-15, below); INSTANT TEXT no longer waits for fanfares (fixed 2026-12-15, "INSTANT TEXT and the fanfares" below). 7. The map zoom-out. 8. A web companion app on the LAN, in the style of the 3DS's second screen (owner, 2026-12-15): after everything above, planning first ("Later" below). |
 | **C. Translation** | Waves 1 to 3 of `docs/TRANSLATION.md` are done (2026-12-14, branch `w11-ptbr-waves`): 43,300 words, 25% of the text, and patches 0111 to 0118 for natural Portuguese behind `PortLanguageIsPtBr()`. Patches 0150–0153 add the runtime LANGUAGE setting and the catalog overlay. Wave 4 started on 2026-12-15 and covers the story from Dewford to the Hall of Fame, plus contests, Secret Bases, the S.S. Tidal and Trainer Hill (67,312 more words, 64.9% total coverage). Native-speaker review and artwork with English words remain open. D3 verified all 5,750 catalog pairs against both host builds. |
 | **Owner** | Test on the OLED: profiles, the forwarder, and the `boot.log` `profile:` lines read over FTP. D4 decided 2026-12-15 (option C). D5 keeps the box-art icon. Left from D5: turn on "Keep my email address private" and "Block command line pushes that expose my email" (GitHub → Settings → Emails; the `gh` token lacks the `user` scope), and optionally ask GitHub Support to purge the pre-rewrite commits, which GitHub still serves by SHA. |
 
@@ -308,9 +308,8 @@ faults, fixed on branch `wide-fixes`. Evidence and checks:
 
 Widescreen battle cases now tested: the level-up box (both replays, 5 and 13
 boxes; menus replay frames 24437-24440 checked), the level-up banner (forced
-on in gdb), the move-learn and nickname YES/NO boxes (BG0, no wrap). Still
-untested: double, link, Frontier and Safari battles, and move animations
-with their own background beyond the route's.
+on in gdb), the move-learn and nickname YES/NO boxes (BG0, no wrap). The
+rest were tested on 2026-12-15 ("Wide battles 2", below).
 
 Gates (NRO rev a2df6bd965): `tools/perf-gates.sh` passed all six groups on
 both host builds (compiled in and from the ROM); `tests/translation/run.sh`
@@ -348,9 +347,8 @@ colors 7-10 of the move windows' palette, black and unused there.
 - **Doubles:** the icons measure against the battler A would aim at (the
   foe on the left, the right one when the left has fainted); while
   choosing a target they follow the highlighted battler, and B brings them
-  back. No double battle is reachable from the route or the menus replay
-  before the first gym, and no fixture save is shipped, so this path is
-  untested at runtime.
+  back. Tested on 2026-12-15 from a generated fixture
+  (`tests/wide-battles2/case-double.sh`, "Wide battles 2").
 - **boot.log:** each icon logs `qol: effectiveness move=WATER_GUN vs
   types=ROCK,GROUND -> super at frame N`, each L/R turn `qol: bag pocket R
   from pocket 0 at frame N`, and each toggle `scene: qol_move_effectiveness=on`.
@@ -922,6 +920,68 @@ HMs on) and `evo.replay` (NO-TRADE EVOS on) to the host's run logs (60 and
 37 lines), pictures and `qol:` lines (`docs/evidence/qol-w2/nx-boot-qol.txt`).
 The W2 rows sit after W1's and before W3's rows 9-16 and EVENT TICKETS, so
 each wave's page replay keeps its path.
+
+## Wide battles 2 (2026-12-15)
+
+The widescreen battle cases the routes never reach, each played from a test
+fixture: `tools/save-fixture.py` edits the menus replay's save (built Pokemon
+from pret's tables, a continue warp, flags, items, money), at test time;
+no save is committed. `tests/wide-battles2/run.sh` (the `wide-battles2`
+group of `tools/perf-gates.sh`) plays each case's replay three times
+(trace, wide with `--wide-debug`, `--narrow`) and checks the battle frames
+with `tools/check-battle-margins.py` (center 240 = `--narrow`, pillarbox,
+wide, undrawn, border, switch); non-battle screens get a black-bars check.
+Evidence, wide beside GBA: `docs/evidence/wide-battles2/`
+(`tools/evidence/wide-battles2.sh`, `checks.txt` has every number).
+
+| Case | Status | Where |
+|---|---|---|
+| Move animations with their own background | tested, fixed (patch 0093) | `case-anim.sh`: every background a battle loads (PSYCHIC, NIGHT SHADE, THUNDER, SKY ATTACK, GUILLOTINE, FISSURE...), SURF's wave, HYPER BEAM (fixed, patch 0068) |
+| Double battle, the effectiveness icon on the target | tested, works | `case-double.sh`: the icons follow the target cursor (foe, partner, other foe, back) |
+| Level-up banner past column 240, in a real battle | tested, works | `case-levelup.sh`: an EXP. SHARE holder never sent in; the banner slides in through the right margin |
+| Safari Zone battle | tested, works | `case-safari.sh`: entrance, grass, Safari menu, GO NEAR, BALL, RUN |
+| Battle Frontier | tested; Arena and Factory fixed (0094, 0095) | `case-frontier.sh`: Tower, Factory (rental, swap), Pike (four rooms, a double), Arena (judging), Palace, Pyramid (floor, bag), Dome (card, tree) |
+| Link-style UI | partner multi battle tested, works; link battles not reachable offline | `case-multi.sh`: Steven at the Space Center, the multi party screens |
+| Contests | tested, fixed (0069, 0095) | `case-contest.sh`: Lilycove, five rounds, results, ribbon, back to the lobby; the lobby's paintings |
+
+Bugs found and their causes:
+- **Move backgrounds (0093).** `LoadMoveBg` replaces the environment in
+  BG3's first screen block; read on past the screen, the margins showed the
+  second block drawn with the move's tiles (garbage beside PSYCHIC,
+  GUILLOTINE, HYPER FANG). The platform now extends the move's picture:
+  wrapping at 256 dots when the block repeats, repeating the shown columns'
+  pattern when only those repeat (PSYCHIC), else mirroring the screen's
+  edges. New PPU margin kinds `PPU_MARGIN_OWN_WRAP` and
+  `PPU_MARGIN_OWN_MIRROR`. boot.log: `scene: battle: move background N,
+  BG3 margins ...` (N is pret's `BG_*`).
+- **Crashes**, each a read the GBA makes through NULL into its BIOS:
+  a double battle as the session's first cry (0066, the same file as
+  QoL W3a's), running from a Pokemon with a shadow such as WINGULL (0067),
+  HYPER BEAM's eighth orb animation, read from the next table in the ROM
+  (0068), leaving a contest's results (0069).
+- **Battle Arena (0094).** The referee box, drawn over the message box and
+  erased back, left the GBA's border beside the moved one; BG2 shares BG1's
+  buffer there and its second block showed the Arena's windows in the right
+  margin.
+- **Screens still wide (0095).** Screens entered from the field without its
+  teardown (contest results and paintings, the Factory's rental and swap
+  screens) kept the field's wide view: their sprites showed in the bars.
+  Resetting the BGs now ends it.
+
+Left: link battles, which need a link cable or a wireless adapter.
+
+Gates (branch `wide-battles2` merged with QoL W2, W3a, W3b and PT-BR wave 4,
+NRO 45dbeef5): `tools/perf-gates.sh` passed all twelve groups on both host
+builds (compiled in and from the ROM; menus 65 screenshots equal, saves 32
+passed and 0 failed, wide-battles2 84 checks over 39,526 frames);
+`tests/translation/run.sh` passed on both; `tests/dist/` catalog (10,185
+rows), songs (530), tables (4,067 ranges, from-ROM and NRO builds) and fonts
+(5) passed; `tools/dist/leak-check.py` found 0 bytes with all five
+`--fail-on` flags and `--elf`; `tests/route/run-nx.sh` matched all 390 log
+lines and 12 screenshots in Ryujinx; `tools/check-saves.sh --nro`, 23
+passed, 0 failed; `tools/evidence/g7.sh` passed every check (menus 21,021
+frames, first-gym 21,664), its evidence unchanged; the evidence script
+regenerated `docs/evidence/wide-battles2/` byte for byte after the merge.
 
 ## Still open
 

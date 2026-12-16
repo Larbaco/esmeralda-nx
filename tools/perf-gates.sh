@@ -22,6 +22,10 @@
 #           without trading, forget HMs), each off and on
 #   qol-w3b tests/qol-w3b/run.sh: QoL W3 items 9-16, each off and on
 #   qol-w3a tests/qol-w3a/run.sh: QoL W3 items 1 to 8, each off and on
+#   wide-battles2
+#           tests/wide-battles2/run.sh: the widescreen battle cases the routes
+#           never reach (move backgrounds, doubles, the level-up banner,
+#           Safari, Battle Frontier, contests), from test fixtures
 #   qol-fanfare
 #           tests/qol-fanfare/run.sh: INSTANT TEXT and the fanfare waits,
 #           off and on, at 1x and 8x
@@ -76,7 +80,9 @@ qol-w2() { "$ROOT/tests/qol-w2/run.sh" "$BUILD" "$WORK/qol-w2"; }
 qol-w3a() { "$ROOT/tests/qol-w3a/run.sh" "$BUILD" "$WORK/qol-w3a"; }
 qol-fanfare() { "$ROOT/tests/qol-fanfare/run.sh" "$BUILD" "$WORK/qol-fanfare"; }
 
-gates=(ppu menus check-route check-menus saves settings qol-ui qol qol-w2 qol-w3b qol-w3a qol-fanfare)
+wide-battles2() { "$ROOT/tests/wide-battles2/run.sh" "$BUILD" "$WORK/wide-battles2"; }
+
+gates=(ppu menus check-route check-menus saves settings qol-ui qol qol-w2 qol-w3b qol-w3a wide-battles2 qol-fanfare)
 for gate in "${gates[@]}"; do
   ( $gate > "$WORK/$gate.log" 2>&1; echo $? > "$WORK/$gate.status" ) &
 done

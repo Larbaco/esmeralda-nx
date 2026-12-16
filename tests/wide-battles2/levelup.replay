@@ -1,0 +1,30 @@
+# The level-up banner in a real battle (tests/wide-battles2/case-levelup.sh):
+# the fixture's lead COMBUSKEN and TORCHIC, which holds an EXP. SHARE and is
+# never sent in, are each 1 EXP short of their next level. COMBUSKEN beats a
+# wild Pokemon in Route 104's grass: its level-up box shows, then TORCHIC's
+# banner (BG2, scrolled from x 416 to 512 of its 512-dot map) slides in over
+# the text box with its level-up box.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+expect level:1=10
+label find
+hold DOWN until in_battle | y>=11 max 300
+goto found if in_battle
+hold UP until in_battle | y<=6 max 300
+goto find if !in_battle
+label found
+auto until u16:gBattle_BG2_X>=416 | !in_battle max 6000
+expect in_battle
+screenshot banner-in
+wait 4
+screenshot banner-sliding
+wait-until u16:gBattle_BG2_X=512 max 120
+wait 2
+screenshot banner-out
+wait 60
+screenshot banner-box
+auto until !in_battle max 6000
+wait-until field max 3000
+expect level:1=11

@@ -1,0 +1,55 @@
+# A double battle (tests/wide-battles2/case-double.sh): the fixture puts
+# COMBUSKEN and MARSHTOMP on Route 104's bridge beside the twins GINA & MIA
+# (SEEDOT and LOTAD), with EFFECTIVENESS ON. The player walks into their
+# sight. COMBUSKEN's move menu measures against the foe A would aim at (the
+# left one, SEEDOT); while choosing EMBER's target the icons follow the
+# cursor (RIGHT: the partner MARSHTOMP, RIGHT again: LOTAD) and B brings
+# them back; EMBER goes to LOTAD. MARSHTOMP's menu measures against SEEDOT.
+# Then the automatic player wins.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+walk-to 26 16
+hold RIGHT until !field max 120
+press B until choosing max 3000
+expect species:0=SPECIES_COMBUSKEN
+wait 20
+screenshot action
+press A
+wait 20
+log COMBUSKEN's moves against SEEDOT
+screenshot moves-seedot
+press A
+wait 20
+screenshot target-seedot
+press RIGHT
+wait 20
+log the target cursor on MARSHTOMP
+screenshot target-marshtomp
+press RIGHT
+wait 20
+log the target cursor on LOTAD
+screenshot target-lotad
+press B
+wait 20
+log back to the move menu
+screenshot moves-back
+press A
+wait 20
+press RIGHT
+press RIGHT
+wait 4
+press A
+log EMBER at LOTAD
+wait 4
+wait 56
+wait 20
+press A
+wait 20
+log MARSHTOMP's moves against SEEDOT
+screenshot moves-marshtomp
+press B
+wait 10
+battle-auto
+expect outcome=B_OUTCOME_WON
