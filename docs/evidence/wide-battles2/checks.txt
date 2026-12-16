@@ -1,0 +1,245 @@
+base: tests/route/menus.replay
+PASS anim-A: anim.replay (    9094  PASS)
+4229 frames, 3946 in a battle, 3784 of them with the text box
+center     4229/4229 pass
+pillarbox  21/21 pass
+wide       3784/3784 pass
+undrawn    4208/4208 pass
+border     3784/3784 pass
+switch     13/13 pass
+PASS anim-A: margins (4229 frames)
+PASS anim-B: anim.replay (    7759  PASS)
+3565 frames, 3282 in a battle, 3120 of them with the text box
+center     3565/3565 pass
+pillarbox  21/21 pass
+wide       3120/3120 pass
+undrawn    3544/3544 pass
+border     3120/3120 pass
+switch     13/13 pass
+PASS anim-B: margins (3565 frames)
+PASS anim-C: anim.replay (    6856  PASS)
+3116 frames, 2833 in a battle, 2671 of them with the text box
+center     3116/3116 pass
+pillarbox  21/21 pass
+wide       2671/2671 pass
+undrawn    3095/3095 pass
+border     2671/2671 pass
+switch     13/13 pass
+PASS anim-C: margins (3116 frames)
+PASS anim-D: anim.replay (    7273  PASS)
+3322 frames, 3039 in a battle, 2877 of them with the text box
+center     3322/3322 pass
+pillarbox  21/21 pass
+wide       2877/2877 pass
+undrawn    3301/3301 pass
+border     2877/2877 pass
+switch     13/13 pass
+PASS anim-D: margins (3322 frames)
+PASS anim-E: anim.replay (    6375  PASS)
+2870 frames, 2587 in a battle, 2425 of them with the text box
+center     2870/2870 pass
+pillarbox  21/21 pass
+wide       2425/2425 pass
+undrawn    2849/2849 pass
+border     2425/2425 pass
+switch     13/13 pass
+PASS anim-E: margins (2870 frames)
+PASS anim-F: anim.replay (    3683  PASS)
+1603 frames, 1320 in a battle, 1158 of them with the text box
+center     1603/1603 pass
+pillarbox  21/21 pass
+wide       1158/1158 pass
+undrawn    1582/1582 pass
+border     1158/1158 pass
+switch     13/13 pass
+PASS anim-F: margins (1603 frames)
+PASS anim-G: anim.replay (    3767  PASS)
+1645 frames, 1362 in a battle, 1200 of them with the text box
+center     1645/1645 pass
+pillarbox  21/21 pass
+wide       1200/1200 pass
+undrawn    1624/1624 pass
+border     1200/1200 pass
+switch     13/13 pass
+PASS anim-G: margins (1645 frames)
+PASS anim-A: move background 2 logged
+PASS anim-A: move background 3 logged
+PASS anim-A: move background 11 logged
+PASS anim-A: PSYCHIC repeats its 30 columns' pattern
+PASS anim-D: HYPER FANG's rays mirrored
+PASS anim-G: FISSURE reads its 512-dot map
+PASS contest: contest.replay (   34026  PASS)
+143 frames, 0 in a battle, 0 of them with the text box
+center     143/143 pass
+pillarbox  104/104 pass
+wide       0/0 pass
+undrawn    39/39 pass
+border     0/0 pass
+switch     11/11 pass
+PASS contest: margins (143 frames)
+4104 frames, 0 in a battle, 0 of them with the text box
+center     4104/4104 pass
+pillarbox  3413/3413 pass
+wide       0/0 pass
+undrawn    691/691 pass
+border     0/0 pass
+switch     8/8 pass
+PASS contest screens: margins (4104 frames from the hall)
+bars       3399/3399 pass
+PASS contest screens: black bars in every frame of the contest's own screens
+PASS contest: the five rounds of appeals ran
+PASS contest: the results screen's winner banner
+PASS contest: left the results screen, back in the lobby
+PASS contest-painting: contest-painting.replay (    2720  PASS)
+409 frames, 0 in a battle, 0 of them with the text box
+center     409/409 pass
+pillarbox  303/303 pass
+wide       0/0 pass
+undrawn    106/106 pass
+border     0/0 pass
+switch     13/13 pass
+PASS contest-painting: margins (419 frames)
+746 frames, 0 in a battle, 0 of them with the text box
+center     746/746 pass
+pillarbox  445/445 pass
+wide       0/0 pass
+undrawn    301/301 pass
+border     0/0 pass
+switch     13/13 pass
+PASS contest-painting screens: margins (746 frames from the start)
+bars       366/366 pass
+PASS contest painting: black bars in every frame of the painting screens
+PASS double: double.replay (    3305  PASS)
+1413 frames, 1314 in a battle, 1253 of them with the text box
+center     1413/1413 pass
+pillarbox  9/9 pass
+wide       1253/1253 pass
+undrawn    1404/1404 pass
+border     1253/1253 pass
+switch     5/5 pass
+PASS double: margins (1413 frames)
+PASS double: a double battle
+missing in order: []
+PASS double: the icons follow the target cursor
+PASS double: the icon changes with the target (pixels)
+PASS frontier-tower: frontier-tower.replay (    8110  PASS)
+859 frames, 772 in a battle, 749 of them with the text box
+center     859/859 pass
+pillarbox  21/21 pass
+wide       749/749 pass
+undrawn    838/838 pass
+border     749/749 pass
+switch     13/13 pass
+PASS frontier-tower: margins (859 frames)
+PASS frontier-tower: the challenge ends in a battle won
+PASS frontier-factory: frontier-factory.replay (   17553  PASS)
+1683 frames, 1477 in a battle, 1459 of them with the text box
+center     1683/1683 pass
+pillarbox  133/133 pass
+wide       1459/1459 pass
+undrawn    1550/1550 pass
+border     1459/1459 pass
+switch     17/17 pass
+PASS frontier-factory: margins (1683 frames)
+PASS frontier-factory: the challenge ends in a battle won
+113 frames of other screens, margins not black in 0
+PASS frontier-factory: the other screens' margins are black
+PASS frontier-pike: frontier-pike.replay (   18999  PASS)
+1594 frames, 1352 in a battle, 1276 of them with the text box
+center     1594/1594 pass
+pillarbox  53/53 pass
+wide       1276/1276 pass
+undrawn    1541/1541 pass
+border     1276/1276 pass
+switch     39/39 pass
+PASS frontier-pike: margins (1594 frames)
+PASS frontier-pike: the challenge ends in a battle won
+PASS frontier-arena: frontier-arena.replay (   16072  PASS)
+1634 frames, 1563 in a battle, 1151 of them with the text box
+center     1634/1634 pass
+pillarbox  19/19 pass
+wide       1151/1151 pass
+undrawn    1615/1615 pass
+border     1151/1151 pass
+switch     11/11 pass
+PASS frontier-arena: margins (1634 frames)
+PASS frontier-arena: the challenge ends in a battle won
+PASS frontier-palace: frontier-palace.replay (    7930  PASS)
+894 frames, 816 in a battle, 793 of them with the text box
+center     894/894 pass
+pillarbox  19/19 pass
+wide       793/793 pass
+undrawn    875/875 pass
+border     793/793 pass
+switch     11/11 pass
+PASS frontier-palace: margins (894 frames)
+PASS frontier-palace: the challenge ends in a battle won
+PASS frontier-pyramid: frontier-pyramid.replay (    5939  PASS)
+403 frames, 261 in a battle, 238 of them with the text box
+center     403/403 pass
+pillarbox  83/83 pass
+wide       238/238 pass
+undrawn    320/320 pass
+border     238/238 pass
+switch     11/11 pass
+PASS frontier-pyramid: margins (403 frames)
+PASS frontier-pyramid: the challenge ends in a battle won
+67 frames of other screens, margins not black in 0
+PASS frontier-pyramid: the other screens' margins are black
+PASS frontier-dome: frontier-dome.replay (    9664  PASS)
+619 frames, 441 in a battle, 422 of them with the text box
+center     619/619 pass
+pillarbox  88/88 pass
+wide       422/422 pass
+undrawn    531/531 pass
+border     422/422 pass
+switch     22/22 pass
+PASS frontier-dome: margins (621 frames)
+PASS frontier-dome: the challenge ends in a battle won
+62 frames of other screens, margins not black in 0
+PASS frontier-dome: the other screens' margins are black
+PASS frontier-tower: the first battle, then the attendant's menu
+PASS frontier-factory: CB2_SelectScreen ran
+PASS frontier-factory: CB2_InitSwapScreen ran
+PASS frontier-factory: Swap_CB2 ran
+PASS frontier-factory: CB2_InitSummaryScreen ran
+PASS frontier-factory: the swap went through
+PASS frontier-pike: four rooms
+PASS frontier-pike: wild Pokemon room battles
+PASS frontier-pike: a trainer's battle
+PASS frontier-pyramid: the Pyramid's bag screen ran
+PASS frontier-pyramid: a wild battle on the floor
+PASS frontier-dome: the tourney tree ran
+PASS frontier-dome: the match
+PASS levelup: levelup.replay (    1803  PASS)
+1446 frames, 1269 in a battle, 1099 of them with the text box
+center     1446/1446 pass
+pillarbox  9/9 pass
+wide       1099/1099 pass
+undrawn    1437/1437 pass
+border     1099/1099 pass
+switch     5/5 pass
+PASS levelup: margins (1446 frames)
+PASS levelup: the level-up box logged (BG1 margins empty)
+PASS levelup: the banner enters through the right margin
+PASS multi: multi.replay (   15321  PASS)
+2378 frames, 2176 in a battle, 2104 of them with the text box
+center     2378/2378 pass
+pillarbox  154/154 pass
+wide       2104/2104 pass
+undrawn    2224/2224 pass
+border     2104/2104 pass
+switch     11/11 pass
+PASS multi: margins (2378 frames)
+PASS multi: the lead fainted and the party screen sent the next one out
+PASS multi: the battle was won
+PASS safari: safari.replay (    4073  PASS)
+839 frames, 731 in a battle, 677 of them with the text box
+center     839/839 pass
+pillarbox  11/11 pass
+wide       677/677 pass
+undrawn    828/828 pass
+border     677/677 pass
+switch     7/7 pass
+PASS safari: margins (839 frames)
+PASS safari: the battle ran its course

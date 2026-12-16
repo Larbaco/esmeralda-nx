@@ -196,12 +196,16 @@ Ryujinx, equal to the host's byte for byte).
 
 | Check | Pass when | menus | first gym |
 |---|---|---|---|
-| center | the center 240 columns equal `--narrow` (in a battle, outside the box's outer columns) | 21028/21028 | 21665/21665 |
-| pillarbox | a narrow frame's bars are black | 618/618 | 524/524 |
+| center | the center 240 columns equal `--narrow` (in a battle, outside the box's outer columns) | 21021/21021 | 21664/21664 |
+| pillarbox | a narrow frame's bars are black | 615/615 | 524/524 |
 | wide | a battle frame showing the text box is wide | 17201/17201 | 17764/17764 |
-| undrawn | no magenta (an undrawn wide map cell) in a wide frame's margins | 20410/20410 | 21141/21141 |
+| undrawn | no magenta (an undrawn wide map cell) in a wide frame's margins | 20406/20406 | 21140/21140 |
 | border | the box's outermost tiles are the GBA's, whole at the frame's edges, and not also at the GBA's edges | 17201/17201 | 17764/17764 |
-| switch | at each width change, one side is black or the wide side's margins are | 181/181 | 299/299 |
+| switch | at each width change, one side is black or the wide side's margins are | 179/179 | 299/299 |
+
+Since patch 0095 (2026-12-15) the field's view ends when a battle resets its
+BGs, a frame earlier, on a black frame: a few fewer frames and width
+changes are counted than before (menus 21028 frames, 181 changes).
 
 The checks found one fault on the way: widening the text box as it was
 loaded also widened the evolution scene's box, which stays narrow, so the

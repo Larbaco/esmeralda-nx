@@ -38,10 +38,10 @@ grep -h '^scene: battle: move background' "$WORK"/run/anim-*/trace.err | sed 's/
   > "$OUT/scenes.txt"
 
 # Before patch 0093: the same animations' screenshots from BEFORE_BUILD (the
-# leads whose runs it survives: A, C, D, F; B and E crash before patches
+# leads whose runs it survives: A, C, D; B, E, F and G crash before patches
 # 0067-0068), beside the build's, wide frames only.
 if [[ -n "$BEFORE" ]]; then
-  for c in A C D F; do
+  for c in A C D; do
     dir="$WORK/before-$c"
     mkdir -p "$dir"
     "$BEFORE/esmeralda" --headless --save "$WORK/run/anim-$c.sav" --replay "$ROOT/tests/wide-battles2/anim.replay" \
