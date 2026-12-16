@@ -1,0 +1,30 @@
+# COMPANION turned on and off on the port page, with a server and a network
+# (COMPANION_FAKE_ADDR_FILE): the ADDRESS row is blank while OFF, fills in on
+# its own once the server listens, and goes blank again. The port the server
+# takes depends on the host, so the pictures are compared with each other.
+# Run: tests/settings/run.sh
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press DOWN
+press A until task:option_menu.c:Task_OptionMenuProcessInput max 600
+wait-until !fade max 600
+wait 10
+press R
+press DOWN 5
+wait 4
+screenshot off
+press RIGHT
+expect setting:PORT_SETTING_COMPANION=PORT_QOL_ON
+pause-ms 300
+wait 20
+screenshot on
+press LEFT
+expect setting:PORT_SETTING_COMPANION=PORT_QOL_OFF
+wait 4
+screenshot off-again
+press RIGHT
+expect setting:PORT_SETTING_COMPANION=PORT_QOL_ON
+pause-ms 300
+wait 20
+screenshot on-again
+press B until task:main_menu.c:Task_HandleMainMenuInput & !fade max 600

@@ -20,3 +20,11 @@ settings: sdmc:/switch/esmeralda-nx/settings.txt: screen=gba filter=nearest
 [     9.950] video: output 1280x720, scale 4.500, filter nearest
 The --shot PNG was 240 x 160. nx-restart-screen.png: Ryujinx's F8 at 1280x720, the 240 x 160 frame at 4.5x with nearest scaling.
 check-saves --nro on this NRO, same root, with that settings.txt (screen=gba) still on the SD: 23 passed, 0 failed (its runs are --headless, which keep the defaults).
+
+Host pictures of the port page after patch 0271 (the COMPANION and ADDRESS rows), 2026-12-16, Linux, headless, SCREEN = WIDE (284 wide). tests/settings/run.sh compares each run's screenshot with its file here, pixel for pixel; a change on purpose is copied over from the run's output folder as an 8-bit palette PNG:
+    host-port-top.png, host-port-top-pt.png                       the page as it opens, scroll 0, cursor on SCREEN (FILTER is faded; the cursor skips it on this host)
+    host-port-companion-off.png, host-port-companion-off-pt.png   the cursor on COMPANION, OFF: the header warns, the list is at scroll 1 and shows the blank ADDRESS row under it
+    host-port-bottom.png, host-port-bottom-pt.png                 the cursor on CANCEL, scroll 2 (the ADDRESS row, faded, is skipped)
+    host-port-address.png, host-port-address-pt.png               COMPANION ON with a server: the address 192.0.2.7:18765 (COMPANION_FAKE_ADDR_FILE = "192.0.2.7/24", --companion-port 18765), drawn with no key pressed
+    host-port-no-network.png, host-port-no-network-pt.png         the same with COMPANION_FAKE_ADDR_FILE = "none": NO NETWORK, SEM REDE
+host-option-port-changed.png (above) is the first page's picture, three rows, and stays as it was.

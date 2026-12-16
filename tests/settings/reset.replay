@@ -6,7 +6,8 @@ press START until task:main_menu.c:Task_HandleMainMenuInput max 600
 press DOWN
 press A until task:option_menu.c:Task_OptionMenuProcessInput max 600
 press R
-press UP 2
+# UP: CANCEL, COMPANION (the ADDRESS row is skipped), RESET BUTTONS.
+press UP 3
 press A
 wait 5
 expect setting:PORT_SETTING_SPEED_STEP=2

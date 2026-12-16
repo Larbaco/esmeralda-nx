@@ -1,0 +1,15 @@
+# A restart with companion=on in settings.txt: COMPANION is ON on the port
+# page, and the game's boot started the server (the log says via=boot).
+# Run: tests/settings/run.sh
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press DOWN
+press A until task:option_menu.c:Task_OptionMenuProcessInput max 600
+wait-until !fade max 600
+wait 10
+press R
+expect setting:PORT_SETTING_COMPANION=PORT_QOL_ON
+press DOWN 5
+press LEFT
+expect setting:PORT_SETTING_COMPANION=PORT_QOL_OFF
+press B until task:main_menu.c:Task_HandleMainMenuInput & !fade max 600

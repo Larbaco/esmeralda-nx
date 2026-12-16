@@ -1,0 +1,26 @@
+# The ADDRESS row with a server: COMPANION ON from settings.txt, the cursor on
+# COMPANION so the row shows, and the address drawn with no key pressed, then
+# the Portuguese labels. The run has --companion-port, so the port in the
+# picture is the same on every host, and COMPANION_FAKE_ADDR_FILE gives the
+# network. Run: tests/settings/run.sh
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press DOWN
+press A until task:option_menu.c:Task_OptionMenuProcessInput max 600
+wait-until !fade max 600
+wait 10
+press R
+press DOWN 5
+expect setting:PORT_SETTING_COMPANION=PORT_QOL_ON
+# The server thread settles in its own time; the page polls every 15 frames.
+pause-ms 300
+wait 20
+screenshot address
+# LANGUAGE is four rows up (RESET, REMAP, SPEED STEP, LANGUAGE).
+press UP 4
+press RIGHT
+expect setting:PORT_SETTING_LANGUAGE=PORT_LANGUAGE_PT_BR
+press DOWN 4
+wait 20
+screenshot address-pt
+press B until task:main_menu.c:Task_HandleMainMenuInput & !fade max 600
