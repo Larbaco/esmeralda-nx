@@ -1,0 +1,8 @@
+scenario: frames from the message to the player's next step (off on), and to the music back (on)
+berry 1x: picked to free 228 16, to the music 181
+item 1x: found to free 166 12, to the music 158
+candy 1x: level to stats 81 1, to the music 79
+berry 8x: picked to free 1044 16, to the music 1013
+item 8x: found to free 1280 12, to the music 1271
+candy 8x: level to stats 635 1, to the music 634
+route: first-gym.replay with INSTANT TEXT on, 128574 frames

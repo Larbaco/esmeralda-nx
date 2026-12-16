@@ -657,6 +657,32 @@ fix at their first `expect` after the message. New replay facts:
 `bgm_paused`, `se2_playing`, `u16:VARIABLE`, and `MUS_*` names. Evidence:
 `docs/evidence/qol-fanfare/` (`tools/evidence/qol-fanfare.sh`).
 
+Frames from the message to the player's next step, off and on: the berry
+tree 228 and 16, the item ball 166 and 12, the RARE CANDY's stats 81 and 1;
+at 8x 1044 and 16, 1280 and 12, 635 and 1. The music came back 181, 158 and
+79 frames after the message (1013, 1271 and 634 at 8x), when the fanfare
+ended (`frames.txt`). With the toggle on, `first-gym.replay` takes 127,974
+frames instead of 191,029. At 8x it reached Petalburg Woods and the
+fanfares' waits passed (a warp out of Birch's lab waited for the
+background fanfare, 1,228 frames), then the party fainted on Route 104 at
+5 HP, a route the RNG of the shorter run changed; the 8x scenarios above
+pass.
+
+Gates (branch `fix-instant-text-wait`, NRO rev 9e5338efb4, 2026-12-15):
+`tools/perf-gates.sh` passed all twelve groups on both host builds
+(compiled in and from the ROM; menus 65 screenshots equal, saves 32 passed
+and 0 failed, settings 62, qol-ui 41, qol 63, qol-w2 32, qol-w3b 81,
+qol-w3a 159, qol-fanfare 37 checks, both `ESMERALDA_PPU_CHECK` runs 0
+frames); `tests/translation/run.sh` passed on both; `tests/dist/` catalog
+(10,185 rows), fonts (5), songs (530) and tables (4,067 ranges,
+`build/dev-rom` and the NRO's build) passed; `tools/dist/leak-check.py`
+found 0 bytes with all five `--fail-on` flags and `--elf`;
+`tests/route/run-nx.sh` matched all 390 log lines and 12 screenshots in
+Ryujinx; `tools/check-saves.sh --nro`, 23 passed and 0 failed;
+`tools/evidence/g7.sh` passed every check, its evidence unchanged. Under
+Ryujinx the NRO played the three scenarios with the toggle on to the
+host's run logs and `qol:` lines (`docs/evidence/qol-fanfare/nx-boot-qol.txt`).
+
 ## Music at every speed (B4, 2026-12-15)
 
 The music, the cries and the sound effects keep the GBA's tempo and pitch
