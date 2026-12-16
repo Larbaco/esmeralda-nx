@@ -5,10 +5,11 @@ L or R, then select LANGUAGE and press LEFT or RIGHT. The page redraws
 immediately. In Portuguese the row is IDIOMA. Both choices always read
 ENGLISH and PORTUGUÊS. The default is English.
 
-Waves 1–3 and the first part of wave 4 cover 110,644 of 170,504 source
-words (64.9%). Of 11,486 covered strings, 10,185 have a catalog entry.
-The other 1,301 intentionally keep their original text. Coverage includes
-kept names and labels, unlike the inventory of translatable text below.
+Waves 1–3 and the first part of wave 4 cover 122,977 of 170,504 source
+words (72.1%). Of 13,167 covered strings, 10,921 have a catalog entry.
+The other 2,246 intentionally keep their original text. Coverage includes
+kept names and labels. The catalog also contains a separator between
+two placeholders (`gText_Var1DotVar2`) outside the word inventory.
 
 ```bash
 cmake -S . -B build/dev -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -46,29 +47,30 @@ Replays otherwise start with the defaults.
 counted without escapes (`\n \p`) and `{CODES}`. 17,484 strings are in the
 tree (7,954 `.string` blocks, 9,317 `_("...")`, 213 region map names). Not
 counted: 414 that are not text (76 Japanese-only, the rest digits, dashes,
-bare codes such as `{PLAYER}`) and 1,299 that stay as pret has them (species,
+bare codes such as `{PLAYER}`) and 2,246 that stay as pret has them (species,
 trainer and default names, the keyboard's letters).
 
-| Source kind | strings | words |
-|---|---:|---:|
-| Map scripts (data/maps/*/scripts.inc) | 4,357 | 77,753 |
-| Common scripts (data/scripts, data/event_scripts.s) | 535 | 6,994 |
-| Trainer and NPC speech (data/text/trainers.inc, match_call.inc, apprentice.inc) | 1,746 | 31,612 |
-| Other data/text/*.inc (intro, TV, contest, tent, berries...) | 1,292 | 19,735 |
-| UI strings (src/strings.c) | 1,593 | 4,876 |
-| Battle messages (src/battle_message.c, battle_main.c) | 533 | 1,828 |
-| Item names and descriptions | 618 | 3,236 |
-| Move names and descriptions | 708 | 3,596 |
-| Ability, nature and ribbon text | 245 | 603 |
-| Pokédex entries and categories | 774 | 10,752 |
-| Trainer names and classes (names kept; classes translate) | 968 | 1,002 |
-| Easy Chat words | 998 | 1,147 |
-| Match Call, union room, trade, credits, decorations | 944 | 4,517 |
-| Place names (region_map_sections.json) | 212 | 426 |
-| Hard-coded strings in other src/*.c and src/data/* | 248 | 1,034 |
-| **Total** | **15,771** | **169,111** |
+| Source kind | strings | words | kept as is (strings/words) |
+|---|---:|---:|---:|
+| Map scripts (data/maps/*/scripts.inc) | 4,357 | 77,753 |  |
+| Common scripts (data/scripts, data/event_scripts.s) | 535 | 6,994 |  |
+| Trainer and NPC speech (data/text/trainers.inc, match_call.inc, apprentice.inc) | 1,746 | 31,612 |  |
+| Other data/text/*.inc (intro, TV, contest, tent, berries...) | 1,274 | 19,717 | 18 / 18 |
+| UI strings (src/strings.c) | 1,593 | 4,876 | 51 / 51 |
+| Battle messages (src/battle_message.c, battle_main.c) | 531 | 1,826 | 2 / 2 |
+| Item names and descriptions | 618 | 3,236 |  |
+| Move names and descriptions | 708 | 3,596 |  |
+| Ability, nature and ribbon text | 245 | 603 |  |
+| Pokedex entries and categories | 774 | 10,752 |  |
+| Species names | 0 | 0 | 386 / 387 |
+| Trainer names and classes | 66 | 99 | 1,756 / 1,806 |
+| Easy Chat words | 998 | 1,147 |  |
+| Match Call, union room, trade, credits, decorations | 936 | 4,509 | 8 / 8 |
+| Place names (region_map_sections.json) | 212 | 426 |  |
+| Hard-coded strings in other src/*.c and src/data/* | 231 | 1,000 | 25 / 86 |
+| **Total to translate** | 14,824 | 168,146 | 2,246 / 2,358 |
 
-For scale, 169,000 words is a long novel's length. 46% of it is in the maps'
+For scale, 168,000 words is a long novel's length. 46% of it is in the maps'
 scripts, 19% more is trainer, Match Call and apprentice speech.
 
 ## 2. Runtime overlay
@@ -79,7 +81,7 @@ patch workspace CMake generates the same ignored includes on configure.
 Patches 0150–0153 leave pret's English strings and fixed-size arrays intact.
 The existing 0110 fonts work for either selection.
 
-- **C** — 4,673 records. Each defining source or header includes a generated
+- **C** — 5,093 records. Each defining source or header includes a generated
   table at the end, where even file-local symbols are visible. The compiler
   resolves expressions such as `gMoveNames[MOVE_TACKLE]`,
   `gItems[ITEM_POTION].name`, ability and type names, trainer classes,
@@ -90,8 +92,9 @@ The existing 0110 fonts work for either selection.
   the phrase, exclamation mark and terminator 32 bytes. Testing all 18
   types took at most 20 bytes in Portuguese and 18 in English. Each
   `BattleMsgData` packet stays 64 bytes. A new source file needs a matching include
-  as in 0153. The generator diagnoses a missing include.
-- **Scripts** — 5,300 records. Generated `.global` declarations expose the labels
+  as in 0153. Patches 0157–0159 extend this to the PokéNav, trade, gifts,
+  Berry Blender and Berry Program. The generator diagnoses a missing include.
+- **Scripts** — 5,617 records. Generated `.global` declarations expose the labels
   to the table in `strings.c`. Patch 0156 gives `mystery_gift.s` its own
   list for the 20 labels defined outside `event_scripts.s`. No script operand changes.
   `message` and `ShowFieldMessage` already feed the resolved pointer to
@@ -219,7 +222,7 @@ foreign POKéMON's name is the widest prefix plus ten letters.
 **The profiles are checked against pret.** `fit.py --english --slice` runs the
 English text of the slice through the same profiles: 394 of 394 pass. A
 profile that failed pret's own text would be wrong. The translation passes the
-same profiles (10,185 catalog records, 0 reported problems, including the unprofiled records described below).
+same profiles (10,922 catalog records, 0 reported problems, including the unprofiled records described below).
 
 ## 6. Waves
 
@@ -232,7 +235,7 @@ catalog has (a string kept as pret has it, like a species name, counts as done i
 | 1. Intro, menus, battle UI (`strings.c`, `battle_message.c`, the intro, save, nurse, mart, PC, SURF) | 2,246 | 7,391 | 303 str, 1,081 words (15%) / **100%** | 2,184 / 7,285 |
 | 2. Littleroot to Rustboro scripts, common scripts, place names, trainers of Routes 102-104 and 116, the PROFILE MAN | 984 | 14,979 | 241 str, 3,234 words (22%) / **100%** | 984 / 14,979 |
 | 3. Items, moves, abilities, natures, Pokédex, trainer classes, berries, ribbons | 3,821 | 20,962 | 1,253 str, 1,307 words (6%) / **100%** | 2,581 / 19,672 |
-| 4. Everything else: later maps, trainer speech, TV, Match Call, apprentices, contests, Frontier, Easy Chat, credits | 10,019 | 127,172 | 0 / **52.9%** | 4,435 / 67,312 |
+| 4. Everything else: later maps, trainer speech, TV, Match Call, apprentices, contests, Frontier, Easy Chat, credits | 10,019 | 127,172 | 0 / **62.6%** | 5,172 / 78,683 |
 
 The 12 strings of the PROFILE MAN moved from wave 4 to wave 2 (`waves.txt`): `tests/route/menus.replay`
 prints them, so a first-hour player reads them. The record of how wave 3 was written: moves, abilities and
@@ -245,7 +248,7 @@ a `>` text, fits, and `trace-report.py` finds none of its strings untranslated i
 that reaches them: `tests/translation/run.sh` runs that on `first-gym.replay` and `menus.replay` (0 strings
 untranslated in the 233 and 320 they print).
 
-**Windows.** 1,306 of the 10,185 catalog strings have no fit profile: the labels and messages of screens that
+**Windows.** 1,306 of the 10,922 catalog strings have no fit profile: the labels and messages of screens that
 size themselves (menus, the Battle Frontier, Pokénav, Wonder Cards, the union room), which `fit.py --lint-width`
 checks only against the English width. Each has to be sized from pret's window templates, with the
 checker's `--english` run as proof the profile is the game's (`translations/fit-profiles.txt`
@@ -352,7 +355,15 @@ Choices that cost something and are worth a look:
 | Mystery Gift, event tickets and islands | 47 | 1,033 |
 | S.S. Tidal | 48 | 660 |
 | Trainer Hill | 27 | 538 |
-| **Wave 4 so far** | **4,435** | **67,312** |
+| Match Call encounters and rematch requests | 71 | 1,908 |
+| Personal calls from trainers | 64 | 2,854 |
+| Frontier records by phone | 70 | 1,727 |
+| Family, rivals, leaders, Elite Four and other special calls | 112 | 3,164 |
+| Match Call profiles | 312 | 1,292 |
+| PokéNav landmarks | 42 | 91 |
+| Trade menu, Mystery Event and gift messages | 27 | 128 |
+| Berry Blender and Berry Program | 39 | 207 |
+| **Wave 4 so far** | **5,172** | **78,683** |
 
 These counts include rematches and the trainers in `data/text/trainers.inc`.
 Dewford's expressions use two Easy Chat words. The field profiles reserve
@@ -366,9 +377,16 @@ time in the Move Relearner’s narrow font, all 25 category and rank captions
 in the Contest Hall and 21 combinations of crowd reactions and their subjects.
 The visiting trainer password stays in the language of the Easy Chat menu.
 
-Wave 4 has 59,860 words in 5,584 strings left. Next up are
-Match Call and TV. Other open areas include
-apprentices, the Frontier, Easy Chat, decorations, link menus and credits.
+The Match Call text area has 184 dots per line after reserving the portrait
+and prompt. Birch's ratings fit that area as well as the field message box.
+Each of the 78 contact profiles has four lines of 126 dots in the narrow font.
+The wave also keeps 944 strings (962 words) as written, outside the translated
+totals above. These are opponent and trade names, species in Mechadoll
+answers and keyboard letters.
+
+Wave 4 has 47,527 words in 3,903 strings left. Next up are
+TV and the Union Room. Other open areas include
+apprentices, the Frontier, Easy Chat, decorations and credits.
 Native-speaker review is still pending.
 
 Work that is not text:
@@ -394,10 +412,12 @@ Patch 0151 puts every language-specific branch in 0112–0118 behind
 | 0117 | a berry's size in `cm` | the tag screen converts to inches |
 | 0118 | `Apelido de WURMPLE?` | the nickname screen prints the species before the title |
 | 0155 | The Sootopolis size records show `50,0 cm` for a default LOTAD or SEEDOT | `FormatMonSizeRecord` converts to inches in English. The saved hash and size comparisons are independent of language. |
+| 0159 | The Berry Blender shows `FRUTA CHERI` | The results screen appends the English suffix to an international name received over the link. The packet and save layouts stay the same. |
 
 `tests/dist/catalog.py` initializes both records in memory and checks their
 linked game readers in each build, switching languages without reinitializing
-the records (`19.6` → `50,0` → `19.6`).
+the records (`19.6` → `50,0` → `19.6`). It also checks the results formatter through
+`CHERI BERRY` → `FRUTA CHERI` → `CHERI BERRY`.
 
 What the catalog solved alone: `MOCHILA` in the battle menu is 2 dots too wide
 for its column, so it is printed in the narrow font

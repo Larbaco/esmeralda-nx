@@ -84,6 +84,9 @@ gym.
 | 0154 move display buffer | The fallback move phrase plus punctuation and EOS can exceed the original 16 bytes. The display buffer has 32 bytes while the packet fields retain their original lengths. |
 | 0155 metric size records | Format LOTAD and SEEDOT records in centimeters with a decimal comma in PT-BR. Neither the size comparison nor the saved hash changes. |
 | 0156 gift catalog labels | Export the text labels of the Mystery Gift scripts from their own assembler unit for runtime lookup. |
+| 0157 PokéNav catalog | Make the Match Call profiles and landmarks available to the bilingual overlay. |
+| 0158 trade and event catalog | Include the trade prompts and Mystery Event and Mystery Gift messages in their defining units. |
+| 0159 Berry Blender and Berry Program | Include both catalogs and print the berry name after FRUTA in the Portuguese results. Only the transmitted name goes through international conversion. |
 | 0160 controls | Extend the platform API with the speed step, button bindings, field shortcuts, event logging and a clean quit request. |
 | 0161 OPTION controls | L/R arrow in the header, SPEED STEP, the two-button swap screen and RESET BUTTONS, in both languages. |
 | 0162 field shortcuts and quit | Let the field handle X/Y under the START movement rules. START lists QUIT GAME last, so the original entries keep their indices, in one 10-tile window from the first frame (logged as `scene: start menu: N entries, 10 tiles wide`), and the quit prompt starts on NO. |
