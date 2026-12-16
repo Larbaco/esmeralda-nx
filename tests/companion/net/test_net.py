@@ -598,7 +598,7 @@ def sc_full(ctx):
         r.check("a silent client is told 408 about 2 s after connecting and closed", ok, f"{got.status} {time.monotonic() - t0:.2f}s")
         s.close()
     r.check("then a request is served", fetch(port, "/api/health").status == 200)
-    r.check("the log says reason=timeout", srv.find(r"reject 127\.0\.0\.1 reason=timeout") != [])
+    r.check("the log says reason=timeout", srv.wait_log(r"reject 127\.0\.0\.1 reason=timeout", 3) is not None)
 
     streams = [Sse(port) for _ in range(4)]
     for s in streams:
@@ -649,7 +649,7 @@ def sc_timeout(ctx):
             break
     r.check("trickling bytes does not extend the deadline", time.monotonic() - t0 < 3.5, f"{time.monotonic() - t0:.2f}s")
     s.close()
-    r.check("the log says reason=timeout or bad-request", srv.find(r"reject 127\.0\.0\.1 reason=(timeout|bad-request)") != [])
+    r.check("the log says reason=timeout or bad-request", srv.wait_log(r"reject 127\.0\.0\.1 reason=(timeout|bad-request)", 3) is not None)
     finish(r, srv)
     return r.rows
 

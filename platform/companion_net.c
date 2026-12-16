@@ -64,7 +64,7 @@
 #define OUT_CAP (COMPANION_JSON_MAX + 768u)
 #define LINGER_SLOTS 16u
 #define ACCEPT_BURST 32u
-#define LISTEN_BACKLOG 5 /* the loop empties the queue every 50 to 100 ms */
+#define LISTEN_BACKLOG 8 /* a page opens three or four connections at once; the loop empties the queue each pass */
 #define NONE_SEQ UINT32_MAX /* a stream that has sent nothing */
 
 _Static_assert(HEAD_MAX + 16 + 32 + COMPANION_JSON_MAX + 2 <= OUT_CAP, "a stream's first write must fit");
