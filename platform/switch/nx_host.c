@@ -95,6 +95,7 @@ static uint64_t s_first_boundary_ns;
 static uint64_t s_last_draw_ns;
 static uint64_t s_resyncs;
 static uint64_t s_stage_ns[NX_HOST_STAGES];
+static uint64_t s_companion_ns;
 
 static uint64_t now_ns(void) {
     return armTicksToNs(armGetSystemTick());
@@ -562,6 +563,7 @@ static void present(int buffer, const uint16_t *gba555, int w, int h) {
         }
         p = put_ms(p, (int64_t)render_ns);
         p = put_ms(p, (int64_t)shown_ns);
+        p = put_ms(p, (int64_t)s_companion_ns);
         p[-1] = '\n';
         n = (int)(p - row);
     }
@@ -570,6 +572,10 @@ static void present(int buffer, const uint16_t *gba555, int w, int h) {
     s_boundary_ns = boundary;
     s_frame++;
     pump();
+}
+
+void nx_host_set_companion_ns(uint64_t ns) {
+    s_companion_ns = ns;
 }
 
 void nx_host_set_stages(const uint64_t ns[NX_HOST_STAGES]) {
@@ -649,7 +655,7 @@ bool nx_host_init(const char *app_name) {
     {
         static const char header[] =
             "frame,dt_ms,work_ms,ff,ff_mult,drawn,draw_ms,audio_queued,underruns,audio_dropped,audio_played,keys,"
-            "late_ms,game_ms,lines_ms,ppu_ms,vblank_ms,m4a_ms,mix_ms,workers_ms,render_ms,shown_ms\n";
+            "late_ms,game_ms,lines_ms,ppu_ms,vblank_ms,m4a_ms,mix_ms,workers_ms,render_ms,shown_ms,companion_ms\n";
         nx_log_write(NX_LOG_FRAMES, header, sizeof(header) - 1);
     }
     s_boundary_ns = s_first_boundary_ns = now_ns();

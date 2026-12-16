@@ -17,7 +17,7 @@ used by one agent at a time.
 | Track | Order |
 |---|---|
 | **A. Distribution** (critical path) | D0+D1 (binary assets) and D2 (530 songs) were completed on 2026-12-14. D3 (English text and Latin fonts) was completed on 2026-12-15. It removed 1,013,189 ROM-matching bytes, including all 824,417 bytes of text, and the NRO lost 856,064 bytes. D4 (data tables) was completed on 2026-12-15 under the owner's option C, hybrid: the 112,992 bytes the NRO still held equal to the ROM now load from it (4,067 ranges, 171,145 bytes), and the decompiled structs with native pointers stay code. 192 bytes remain, all budgeted GCC literal pools and newlib's month table (`docs/DISTRIBUTION.md`, D4). D5 was completed on 2026-12-15: the history was audited and rewritten (the Gmail address, the Switch user ID, the LAN address and the machine paths are gone; SHAs from before then map through `docs/evidence/d5/commit-map.txt`), the old Actions runs and artifacts were deleted, the repository is public, and `v0.1.0-preview.1` is released: https://github.com/Larbaco/esmeralda-nx/releases/tag/v0.1.0-preview.1 (`docs/DISTRIBUTION.md`, D5). **Next:** releases from `main` as features land (`docs/RELEASES.md`); keep the leak check at 0 unbudgeted bytes at each pret bump. |
-| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15; double, Safari, Battle Frontier, partner multi battles, contests and every move background tested and fixed on 2026-12-15, "Wide battles 2" below; untested: link battles, which need a link). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (done 2026-12-15, "Music at every speed" below). 5. QoL W2 (done 2026-12-15, below): reusable TMs, trade evolutions without trading, forget HMs. 6. QoL W3 (items 1 to 16 done 2026-12-15, below); INSTANT TEXT no longer waits for fanfares (fixed 2026-12-15, "INSTANT TEXT and the fanfares" below). 7. The map zoom-out. 8. A web companion app on the LAN, in the style of the 3DS's second screen (owner, 2026-12-15): after everything above, planning first ("Later" below). |
+| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15; double, Safari, Battle Frontier, partner multi battles, contests and every move background tested and fixed on 2026-12-15, "Wide battles 2" below; untested: link battles, which need a link). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (done 2026-12-15, "Music at every speed" below). 5. QoL W2 (done 2026-12-15, below): reusable TMs, trade evolutions without trading, forget HMs. 6. QoL W3 (items 1 to 16 done 2026-12-15, below); INSTANT TEXT no longer waits for fanfares (fixed 2026-12-15, "INSTANT TEXT and the fanfares" below). 7. The map zoom-out. 8. A web companion app on the LAN, in the style of the 3DS's second screen (owner, 2026-12-15): v1 built 2026-12-16 ("The companion app" below); the OLED test is the owner's. |
 | **C. Translation** | Waves 1 to 3 of `docs/TRANSLATION.md` are done (2026-12-14, branch `w11-ptbr-waves`): 43,300 words, 25% of the text, and patches 0111 to 0118 for natural Portuguese behind `PortLanguageIsPtBr()`. Patches 0150–0153 add the runtime LANGUAGE setting and the catalog overlay. Wave 4 started on 2026-12-15 and covers the story from Dewford to the Hall of Fame, plus contests, Secret Bases, the S.S. Tidal and Trainer Hill (67,312 more words, 64.9% total coverage). Native-speaker review and artwork with English words remain open. D3 verified all 5,750 catalog pairs against both host builds. |
 | **Owner** | Test on the OLED: profiles, the forwarder, and the `boot.log` `profile:` lines read over FTP. D4 decided 2026-12-15 (option C). D5 keeps the box-art icon. Left from D5: turn on "Keep my email address private" and "Block command line pushes that expose my email" (GitHub → Settings → Emails; the `gh` token lacks the `user` scope), and optionally ask GitHub Support to purge the pre-rewrite commits, which GitHub still serves by SHA. |
 
@@ -156,6 +156,8 @@ replay. Both expected images were regenerated deliberately on 2026-12-14.
 | SPEED STEP | 1× (default) to 8× | LEFT/RIGHT change the increment for the next ZL or ZR press |
 | REMAP BUTTONS | A opens the swap screen | choose two physical buttons with LEFT/RIGHT, move between rows with UP/DOWN, then A on SWAP exchanges the two displayed actions. B goes back |
 | RESET BUTTONS | A restores all 14 assignments | keeps SPEED STEP, SCREEN, FILTER and LANGUAGE |
+| COMPANION | OFF (default), ON | starts or stops the LAN companion app at once; saved as `companion=on` |
+| ADDRESS | shown only | `192.168.1.5:8765`, STARTING or NO NETWORK; the cursor skips it |
 
 Original settings screenshots: `docs/evidence/settings/`: both pages in the NRO under
 Ryujinx (`nx-option-game.png`, `nx-option-port.png`,
@@ -213,9 +215,10 @@ file.
 Port settings have a number in the patched header, a row in
 `platform/settings.c` and, for visible settings, a row in the OPTION
 patch. Zero is the default. SPEED STEP stores an index (0–7) internally,
-and the visible value (1–8) in the file. The port page fills its seven
-rows; the QoL toggles have their own page, QOL (patches 0190, 0193), which
-scrolls.
+and the visible value (1–8) in the file. The port page has nine rows
+(2026-12-16: COMPANION and its ADDRESS line after RESET BUTTONS, patch 0271)
+and scrolls like the QOL page; the QoL toggles have their own page, QOL
+(patches 0190, 0193).
 
 ### Adding a setting
 
@@ -984,6 +987,40 @@ passed, 0 failed; `tools/evidence/g7.sh` passed every check (menus 21,021
 frames, first-gym 21,664), its evidence unchanged; the evidence script
 regenerated `docs/evidence/wide-battles2/` byte for byte after the merge.
 
+## The companion app (2026-12-16, branch `companion`)
+
+The owner's goal: a page on a phone or tablet on the same Wi-Fi, like the 3DS's
+lower screen, served by the running game. Built to `docs/COMPANION.md`'s shape B:
+the game thread builds a versioned JSON snapshot at the host frame hook (about
+10 Hz, only while a client asked, only when the text changed) into a wait-free
+mailbox, and one non-blocking server thread only moves bytes (HTTP/1.1, SSE at
+`/api/events`, `/api/state` as the first paint and the polling fallback). No
+pret code runs off the game thread.
+
+- **What the owner sees:** OPTION, R, PORT OPTION, COMPANION ON (SEGUNDA TELA);
+  the ADDRESS line shows `IP:port` (8765, else 8766-8774) or NO NETWORK; the
+  header warns that anyone on the Wi-Fi can watch. The page has Party, Battle
+  (it opens by itself in a battle), Where, Trainer and Bag, in English or
+  Portuguese as the game is, light and dark, phone and tablet.
+- **Decisions (each easy to change, `docs/COMPANION.md` 10):** no PIN, read-only,
+  only the console's subnet; OFF by default; icons from RAM, none in the web
+  bundle; IVs/EVs and the real Hidden Power type only with SUMMARY IV/EV on, foe
+  types and move effectiveness only with EFFECTIVENESS on, an Egg is "Egg"; no QR
+  code and no input from the phone yet.
+- **OFF is the original game:** no thread, no socket, no nifm session (tested:
+  no socket, one thread, the same pictures, run log and trace as with it ON).
+  The only change a player sees is the PORT page's layout (CANCEL is a scroll
+  away). Patches 0270 and 0271.
+- **Tests:** `tests/companion/run.sh` (the `companion` group of
+  `tools/perf-gates.sh`), `tests/companion/run-nx.sh` under Ryujinx, evidence in
+  `docs/evidence/companion/` (`tools/evidence/companion.sh`).
+- **Frame cost** and the numbers: `docs/COMPANION.md` 7.
+- **Left for the owner:** the OLED test (`docs/COMPANION.md` 9: HOME, sleep,
+  Wi-Fi off and on are unverified on a console; every transition is a
+  `companion:` line in `boot.log`). Then, the owner's call: v1.1 (a QR code of
+  the address, front sprites, the foe's type chart), v2 (the Hoenn map, the
+  Pokedex, input from the phone, which would need a token).
+
 ## Still open
 
 - **QoL:** which features to add.
@@ -992,25 +1029,6 @@ regenerated `docs/evidence/wide-battles2/` byte for byte after the merge.
 
 - **Map zoom-out in the PokeDaisy style:** a wider view of the overworld.
   The reference still needs to be studied when this starts.
-- **A companion app on the LAN** (owner, 2026-12-15: "Um webserver para um
-  companion app no estilo da tela secundária do 3DS"). After everything
-  above, planning first; nothing is built yet.
-  - **What:** an HTTP server on the Switch, on the local network, serving a
-    web app that a phone or tablet opens beside the console, like the 3DS's
-    lower screen.
-  - **Possible content:** the party with HP and status, IVs and EVs, the
-    map with the player's position, the Pokédex, the bag, walkthrough
-    hints, the current battle's move effectiveness, Match Call.
-  - **Possible controls:** shortcuts that send input to the game.
-  - **Open questions:** security (LAN only, a pairing code or a token);
-    the CPU budget at 60 fps (a server thread on a spare core); libnx
-    sockets and nifm; read-only or with input.
-  - **Next step:** a design plan by Codex Astra, which the owner keeps for
-    investigation and planning.
-  - **Phase 1 done (2026-12-16, branch `companion`):** `docs/COMPANION.md`
-    traces what the feature touches, measured a listening socket in the host
-    build and in the NRO under Ryujinx (the guest's socket is reachable from
-    Linux), designs two shapes and recommends one (the game thread builds a
-    versioned JSON snapshot, a separate thread only moves bytes over SSE). The
-    probe is `platform/companion_probe.c`; nothing else is built. HOME, sleep
-    and Wi-Fi loss are untested on the console (`docs/COMPANION.md` section 9).
+- **The companion app on the LAN** (owner, 2026-12-15): built, v1, 2026-12-16
+  ("The companion app" below). Left: the owner's OLED test, then the v1.1 and
+  v2 items there.

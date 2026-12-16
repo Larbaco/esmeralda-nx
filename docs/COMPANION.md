@@ -1,16 +1,18 @@
-# Companion app on the LAN (design, phase 1)
+# Companion app on the LAN (v1, built 2026-12-16)
 
 Owner's request (2026-12-15, `docs/NEXT.md` "Later"): a web page, served by
 the running game to a phone or tablet on the same Wi-Fi, in the style of the
-3DS's second screen. This file is phase 1: the trace of what the feature
+3DS's second screen. This file began as phase 1 (the trace of what the feature
 touches, a feasibility run of a socket listener, two designs and a
-recommendation. Nothing of the feature itself is built; the listener in
-`platform/companion_probe.c` is a probe (commit "PROBE") and the real server
-replaces it.
+recommendation) and now also records phase 2: shape B was built (section 1.1),
+with its measurements (7), its tests and evidence (6) and the owner's test on
+the OLED (9). The phase 1 listener (`platform/companion_probe.c`) and its scripts
+are gone; its measurements stay in section 3 as history (the scripts are in
+`git show 0fd2efa`).
 
 Citations: `platform/...` and `docs/...` are this repo at `8629ce7`
 (`p1-build`) unless a line says otherwise; `pret/...` is the patched pret copy
-(`build/*/pret`, pin `c2dcc629` plus patches 0001-0261). "Measured" is a run
+(`build/*/pret`, pin `c2dcc629` plus patches 0001-0271). "Measured" is a run
 in this session, "inferred" is read from code, "UNVERIFIED" was not checked.
 
 ## 1. Verdict
@@ -26,6 +28,60 @@ in this session, "inferred" is read from code, "UNVERIFIED" was not checked.
   owner a test script for the OLED.
 - Everything is OFF by default; with the toggle off no thread, no socket and
   no nifm session exists, so every existing gate stays byte for byte.
+
+### 1.1 As built (v1)
+
+How the owner uses it: START, OPTION, R to PORT OPTION, scroll down to
+COMPANION (SEGUNDA TELA in Portuguese), RIGHT sets it ON. The ADDRESS line under
+it shows `192.168.x.y:8765` (or STARTING, or NO NETWORK); while the cursor is on
+COMPANION the header warns that anyone on the Wi-Fi can watch. On a phone or
+tablet on the same Wi-Fi, open `http://ADDRESS/`. The setting is `companion` in
+`settings.txt`, OFF by default, remembered.
+
+| Part | Files |
+|---|---|
+| Glue: lifecycle, 10 Hz sampling, the host options | `platform/companion.c`, `companion.h`, `main.c` (`--companion-port`, `--companion-log`, `--companion-hold`) |
+| The mailbox (a wait-free triple buffer, the only shared object) | `platform/companion_mailbox.c` |
+| Server thread: HTTP/1.1 + SSE, non-blocking, no pret | `platform/companion_net.c`, `companion_net.h` |
+| OS layers: sockets, address, thread, applet, battery | `platform/companion_os_host.c`, `platform/switch/companion_os_nx.c` |
+| Snapshot builder (game thread, the only part with pret headers), JSON writer, charmap | `platform/companion_state.c`, `companion_json.c`, `companion_text.c`, `tools/companion/gen_charmap.py` |
+| The page (HTML, CSS, JS; no game art, no game text) | `web/companion/`, embedded by `tools/companion/embed.py` |
+| The setting and the OPTION rows | patches 0270 and 0271, `platform/settings.c` |
+| Contract and checks | `docs/companion.schema.json`, `tools/companion/check-schema.py` |
+| Tests and evidence | `tests/companion/`, `tools/evidence/companion.sh`, `tools/companion/{shots.mjs,mock-server.py,load-client.py}` |
+
+What differs from the phase 1 text (each is easy to change where it says):
+
+- The page's `ivs` and `evs` keys replace the `stats` key the first draft of 5.2
+  named; `stats` is the five stats the summary shows, always sent.
+- `scene` is `title` until a game starts, not only until the save blocks exist:
+  the save is already in RAM at the copyright screen (`LoadGameSave`), so the
+  builder also checks that the play-time counter is running and that the main
+  callback is not in `intro.c`, `title_screen.c` or `main_menu.c`
+  (`no_game_yet` in `companion_state.c`).
+- The foe is listed while its health box sprite is in use and visible (found
+  with a replay and a screenshot of every frame: it appears one sample before
+  the box's first pixel, never before the slide-in starts). A status the game
+  animates later is held back while the battle script is between its
+  `statusanimation` command and the end of `statusAnimActive` (reproduced with
+  THUNDER WAVE: PAR was published only after the animation in all six sampling
+  phases); the message "is paralyzed!" still prints after the icon.
+- `trainer.play` has seconds, so a snapshot differs every second while a client
+  watches: one event a second even when nothing else changes.
+- The PORT page has nine rows in a window of seven and scrolls as the QOL page
+  does (patch 0271). At scroll 0 only the seventh line changes against the old
+  page (CANCEL became COMPANION); the header, lines 0-5, the game's page and
+  the QOL page are pixel-identical (`docs/evidence/settings/`).
+- The server samples only while a client asked in the last 5 s, and holds an
+  `/api/state` or a new stream until the game has sampled after the request
+  (at most 400 ms), so the first paint is never stale. Host tests force
+  sampling with `--companion-log`.
+- Connect, reject and error log lines are rate-limited per kind (the first 20,
+  then one a minute) so a phone polling every second cannot fill the SD card;
+  `client closed` is logged for event streams and abnormal ends.
+- The tests have a replay verb `pause-ms N` (a wall-clock pause, the only verb
+  that reads the host's clock, off the frame watchdog) so a client outside the
+  game can look at a held state.
 
 ## 2. Trace
 
@@ -595,22 +651,20 @@ that `input.c` reads at the frame boundary; v2, needs the token of 5.6).
 
 - Foe: no IVs, EVs, nature, shininess, held item, ability, moves, PP, exact HP
   or stats; only name, level, gender, status and the 48-pixel bar. The foe is
-  shown only after the game has drawn it (gate on `gMain.inBattle` and a
-  main function past the intro, e.g. the first action prompt; UNVERIFIED which
-  symbol, to be fixed in phase 2 with a replay), because `gEnemyParty[0]` is
-  filled earlier. The trainer's unsent Pokemon are not listed.
+  shown only after the game has drawn it (its health box sprite is in use and
+  visible, section 1.1), because `gEnemyParty[0]` is filled earlier. The trainer's unsent Pokemon are not listed.
 - Eggs: no species, no moves, no hatch counter beyond the summary's four words.
 - Your own Pokemon: species, level, HP, moves, PP, item, ability and nature
   are on the summary screen. **IVs and EVs are sent only while the QoL toggle
   `qol_summary_ivs` is ON** (and then only for your own Pokemon), under the
-  JSON key `stats`; with it OFF the key is absent, not zero. **Hidden Power's
+  JSON keys `ivs` and `evs`; with it OFF the keys are absent, not zero. **Hidden Power's
   real type is shown only with the same toggle ON** (as
   `pokemon_summary_screen.c:3595-3613` does); otherwise the move shows
   `gBattleMoves[move].type`, Normal, as the vanilla move menu does.
 - Move effectiveness (and the foe's types it needs) only while
   `qol_move_effectiveness` is ON; it ignores abilities, as the QoL icon does.
-- Status: until the badge or animation lands, hold the old value while
-  `statusAnimActive` (UNVERIFIED), so the phone does not spoil the message.
+- Status: held while the animation runs (section 1.1), so the phone does not
+  show it before the icon does.
 - Friendship, personality, TID/SID, the clock, the RTC offset, save contents
   and the SD folder are never in the JSON.
 
@@ -637,11 +691,13 @@ colours only (CSS).
   no nifm session, and the sampling call returns at its first line.
 - It lives on the **PORT page** (page 2), not on the QOL page: QOL rows change
   the game, this is a service of the port, next to SCREEN, FILTER and
-  LANGUAGE. Two rows: `COMPANION  OFF/ON`, then a display-only row (like
-  EVENT TICKETS, `option_menu.c:1126`) showing `192.168.1.5:8765`, `NO
-  NETWORK` or `STARTING`, refreshed from `companion_address()`. PT-BR label:
-  `SEGUNDA TELA`. A one-line warning on the row's help text: anyone on the
-  same Wi-Fi can watch.
+  LANGUAGE. Two rows after RESET BUTTONS: `COMPANION  OFF/ON` (PT-BR label
+  `SEGUNDA TELA`) and a display-only ADDRESS row (the cursor skips it) showing
+  `192.168.1.5:8765`, `STARTING`/`INICIANDO` or `NO NETWORK`/`SEM REDE`, redrawn
+  by itself four times a second when its text changes. With the cursor on
+  COMPANION the header shows the warning "ANYONE ON THE WI-FI CAN WATCH" ("QUEM
+  ESTA NO WI-FI PODE VER") in place of the title. The page scrolls (nine rows,
+  seven shown) and the list moves so the address stays under the toggle.
 - v1 shows the address as text. A QR code is v1.1: drawn by our own code (a
   small encoder such as Nayuki's QR Code generator, MIT, with attribution
   per `CLAUDE.md` rule 4) into the host overlay that already draws the speed
@@ -682,20 +738,24 @@ LAN only, read-only, no PIN in v1:
 ### 5.7 Logging
 
 All through `nx_host_log` (boot.log) on the Switch and stderr on the host,
-prefix `companion:`; the evidence scripts redact addresses.
+prefix `companion:`; the evidence scripts redact addresses (to 192.0.2.7).
 
 ```
-companion: enabled port=8765 via=settings|boot
-companion: net up (socket init ok, nifm ok)         companion: address a.b.c.d/24 (nifm)  | address none
-companion: listening 0.0.0.0:8765                   companion: applet focus=1 mode=0
-companion: client a.b.c.d connect path=/api/events clients=1/4
-companion: client closed reason=eof|error|ping served=N bytes=B
-companion: reject a.b.c.d reason=subnet|host|full|method|bad-request|timeout
-companion: error op=accept errno=N; listener rebuilt (n=3)
-companion: publish seq=412 bytes=3811 build_us=180   (first 20, then one a minute)
-companion: stats 60s: requests=.. events=.. clients=.. build_us_p99=.. battery=87% charging=0
-companion: disabled | stopped (joined rc=0x0 closed rc=0x0)
+companion: enabled port=8765 via=settings|boot|option      companion: disabled
+companion: net up (socket init ok, nifm ok)                 companion: applet focus=1 mode=0
+companion: address A.B.C.D/N  |  address none               companion: listening 0.0.0.0:8766
+companion: client A.B.C.D connect path=/api/events clients=1/4
+companion: client closed reason=eof|error|ping|stalled|server served=N bytes=B
+companion: reject A.B.C.D reason=subnet|host|full|method|bad-request|timeout|path
+companion: error op=accept errno=N; listener rebuilt (n=3)   companion: address changed; listener rebuilt
+companion: error op=recv errno=104; client A.B.C.D dropped
+companion: publish seq=412 bytes=3811 build_us=180          (the first 20, then one a minute)
+companion: stats 60s: requests=R events=E clients=C build_us_max=U battery=87% charging=0
+companion: stopped: S served, E errors, R rebuilds          companion: thread joined (rc=0x0) and closed (rc=0x0)
 ```
+
+Connect, reject and error lines are rate-limited per kind (the first 20, then
+one a minute). `battery` is psm's on the Switch and `n/a` on the host.
 
 ### 5.8 Charmap to UTF-8
 
@@ -709,48 +769,52 @@ code with no globals, so the unit test runs on the host over every name table.
 
 ## 6. Tests and evidence
 
-`tools/perf-gates.sh` gets a `companion` group: `tests/companion/run.sh
-[BUILD] [OUT]` (needs `ESMERALDA_ROM`), the same shape as `tests/qol-w2/run.sh`.
+`tools/perf-gates.sh` has a `companion` group: `tests/companion/run.sh [BUILD]
+[OUT]` (needs `ESMERALDA_ROM`), which runs, in this order:
 
-1. **Schema, no sockets.** Replays reach a party screen, a wild and a trainer
-   battle, the bag and a no-save title; a new replay command
-   `companion-dump PATH` writes the current snapshot. `tools/companion/
-   check-schema.py` validates every dump against `docs/companion.schema.json`
-   (standard library only), cross-checks species, level, HP, moves and money
-   against the replay's own `log` facts, and checks the rules of 5.2: with the
-   QoL toggles OFF no `stats`, no foe `moves`/`item`/`ability`/`ivs`, an egg has
-   no species; with ON the player's `stats` is present and the foe's is not.
-   Dumps are fixtures under `docs/evidence/companion/`.
-2. **Sockets.** The group starts the host build with `--headless` and a replay
-   that ends in a new `hold MS` command (a wall-clock pause once, headless
-   only), reads the bound port from `companion: listening` (the test uses port
-   0) and checks with `curl`: `/api/state` equals the dump; `/api/events` sends
-   the state within 1 s and a `: ping`; the fifth client gets 503; a client
-   that sends nothing does not delay another; `POST`, `/../x`, an over-long
-   request line and a bad `Host` get 405, 404, 414 and 403 and the server
-   keeps answering; the log has no `error`.
-3. **OFF is the original game.** Every existing gate (`ppu`, `menus`,
-   `saves`, `settings`, `qol*`, `wide-battles2`...) passes unchanged with the
-   toggle at its default; the `settings` group's expected file gains one line
-   (`companion=off`); and a run with it OFF has no `companion:` line and no
-   listening socket (`ss -ltnp` shows none).
-4. **Ryujinx.** `tests/companion/run-nx.sh` (under `flock
-   /tmp/esmeralda-ryujinx.lock`) plays the same replay in the NRO with the
-   toggle on, curls the guest from Linux (this probe already did), compares the
-   dump to the host's byte for byte, and runs `frames.csv` through
-   `tools/frame-stats.py`: G2 unchanged with the toggle ON and a 10 req/s
-   client, and `companion_ms` p99 under 0.5 ms (accepted only on an idle host,
-   `docs/NX_GAME.md`).
-5. **Leak check.** `tools/dist/leak-check.py` with all five `--fail-on` flags
-   stays at 0 bytes (the probe NRO already does).
-6. **Page.** Phone-width (390x844) and tablet (820x1180) screenshots of the
-   page rendered by a headless browser against the dump fixtures, EN and
-   PT-BR, party/battle/bag/trainer, in `docs/evidence/companion/` (taken by a
-   Haiku subagent, per the owner's rule for screenshots).
+1. **net** (`tests/companion/net.sh`, no ROM, no game build): the real server
+   against a fake game thread, plain (counting allocations) and under ASan and
+   UBSan: routes, headers and refusals (subnet by `127.0.0.2`, Host, 405, 404,
+   414, 431, 400, the fifth client's 503), freshness, event streams, slow,
+   silent and stalled clients, address changes and listener rebuilds through
+   `COMPANION_FAKE_ADDR_FILE`, the port fallback, stop in under 300 ms, 200
+   simultaneous connects, the parser fuzzed (150,000 inputs, every prefix) and
+   hostile bytes; a stats line after a minute.
+2. **state** (`tests/companion/state.sh`): replays with `--companion-log`, every
+   published line checked by `tools/companion/check-schema.py` against
+   `docs/companion.schema.json` and the rules of 5.2 (title, continue, new game,
+   field, wild, double, Safari, status, a maxed fixture that truncates, English
+   and Portuguese, `qol_summary_ivs` and `qol_move_effectiveness` off and on),
+   cross-checked against pret's source text, the save's bytes and the replay's
+   own facts; the checker rejects 30 faults put into real snapshots; the charmap
+   converter round-trips every name of the game; the icons; and sampling changes
+   nothing: `menus.replay` and `first-gym.replay` give the same run log, trace
+   and pictures with and without it.
+3. **e2e** (`tests/companion/e2e.py`): the game plays `hold.replay` with the
+   server on while a client outside it checks, at three holds (field, Route 102,
+   a wild battle), that `/api/state` is the snapshot the log wrote for that seq
+   and valid, that the stream delivered every seq in order and a new stream gets
+   the current text at once, that `/`, `/app.js`, `/app.css` are `web/companion/`'s
+   bytes with the CSP and no CORS, an icon is 1056 bytes, the refusals, silent
+   clients and the fifth client. Then the same run with the server OFF: no
+   socket, one thread, no `companion:` line, and its three pictures, run log and
+   trace are byte for byte the run with the server ON. Then `companion=on` in
+   `settings.txt` starts it at boot.
+4. **page**: the page's own fixtures pass the schema.
 
-Evidence: `docs/evidence/companion/` with `gate.txt`, `*.json` dumps,
-`ryujinx-curl.txt` (redacted), `frames-*.txt`, `phone-*.png`, regenerated by
-`tools/evidence/companion.sh [--nx NRO]`.
+`tests/companion/run-nx.sh` (not a host gate; under `flock
+/tmp/esmeralda-ryujinx.lock`) plays the same replay in the NRO under Ryujinx
+with `companion=on` and the same client on Linux: each hold's `/api/state` is
+the host build's byte for byte after `seq`, the stream, the bundle, a refusal,
+the clean thread exit and an empty heap probe.
+
+Evidence (`docs/evidence/companion/`, regenerated by `tools/evidence/companion.sh`):
+`phone-` (390x844) and `tablet-` (820x1180) screenshots of each tab in English and
+Portuguese, the game in the field (Route 102) and in a wild battle, plus the dark
+theme; `server-*.log` (the game's `companion:` lines, addresses redacted);
+`state-*.json` (snapshots, validated by the state group); `ryujinx-nx.txt` and
+`frames-ab.txt` (section 7). The probe's evidence of phase 1 stays beside them
+(`README.txt`).
 
 ## 7. Performance and power
 
@@ -777,49 +841,71 @@ Evidence: `docs/evidence/companion/` with `gate.txt`, `*.json` dumps,
   (psm) every minute so one 30-minute handheld test, toggle OFF against ON with
   a phone connected, measures it.
 
-## 8. Phase plan (after this document)
+## 8. Phases
 
-Each step ends in a check, in this order:
-
-1. Settings key, OPTION rows, `companion:` log, server skeleton grown from the
-   probe, `/api/health` only. Check: `settings` gate, OFF byte-identical.
-2. State builder for Party, Trainer, Where, Bag; JSON writer; charmap table;
-   schema; `companion-dump`. Check: group 1 of section 6.
-3. Battle panel and the hidden-information tests. Check: rules of 5.2.
-4. Bundle (page, CSS, EN and PT-BR labels), icons, SSE and fallback. Check:
-   groups 2 and 6.
-5. NRO: Ryujinx run and `frames.csv` gate, then the OLED test of section 9.
-6. v1.1: QR overlay, front sprites, effectiveness. v2: map, Pokedex, input.
+Done 2026-12-16, each step ending in its check: the setting and the OPTION rows
+(`settings` gate), the state builder and its schema (`state`), the battle panel
+and the hidden-information tests (`state`), the bundle, icons, SSE and the
+polling fallback (`net`, `e2e`, `page`), the NRO under Ryujinx (`run-nx.sh`) and
+the frame cost (section 7). Left: the owner's OLED test (section 9). Later:
+v1.1 the QR code of the address (drawn by our own code into the host overlay
+that draws the speed digits), front sprites, the effectiveness chart for the
+foe; v2 the Hoenn map with the player's dot, the Pokedex, input from the phone
+(a token becomes mandatory, 5.6).
 
 ## 9. OLED test script for the owner (read-only for the SD)
 
-Build with the feature (or this probe, with `--companion-probe 8765` in
-`args.txt`), push as usual (needs the owner's OK each session), then:
+The NRO with the feature is in `~/.cache/esmeralda-nx/sd/switch/esmeralda-nx/`
+on the PC; push it as usual (needs the owner's OK each session). The phone must
+be on the same Wi-Fi as the console, not on a guest network that isolates
+clients. Then:
 
-1. Start the game, open `http://<console address>:8765/` on a phone on the
-   same Wi-Fi (the address is in the OPTION row; with the probe, in
-   `boot.log`'s `companion: address` line over FTP). Expect `ok frame=N`.
-2. Press HOME, wait 30 s, return: reload the phone page. Note whether it
-   answers.
-3. Put the console to sleep for 2 minutes, wake it: reload.
-4. Turn airplane mode on for 10 s and off again: reload (the address may change).
-5. Read `boot.log` over FTP (read only). Every transition is a `companion:`
-   line: `address`, `applet focus`, `error ... listener rebuilt`, `beat`.
+1. Start the game and a save. START, OPTION, R (PORT OPTION), scroll down to
+   COMPANION, RIGHT: ON. The ADDRESS line under it shows `A.B.C.D:8765` (a
+   port from 8766 to 8774 if 8765 is taken). Note the line it shows first
+   (STARTING) and after a second (the address).
+2. On the phone open `http://A.B.C.D:8765/`. Expect the page with a green dot
+   and your party. Walk to another map (the place name changes), enter a battle
+   (the Battle tab opens by itself, the foe's bar follows its HP), change
+   LANGUAGE in OPTION (the page's names change), open the bag.
+3. Press HOME, wait 30 s, return to the game. Does the page recover by itself
+   ("Reconnecting", then live)? If not, reload it and note that.
+4. Put the console to sleep for 2 minutes, wake it. Same question.
+5. Turn airplane mode (or Wi-Fi) off for 10 s and on again. The ADDRESS line
+   should say NO NETWORK, then show an address, maybe a different one. Does the
+   old address answer? Does the new one?
+6. Optional, battery: 30 minutes handheld with COMPANION OFF and 30 with it ON
+   and a phone connected; compare the battery lines of `boot.log`
+   (`companion: stats 60s: ... battery=87% charging=0`, one a minute).
+7. Read `boot.log` over FTP (read only). Every transition is a `companion:` line
+   (5.7): `address`, `applet focus`, `error ... listener rebuilt`, `stats 60s`.
+   Send back which steps worked and the `companion:` lines.
 
-## 10. Open decisions for the owner
+Turn COMPANION OFF afterwards if the Wi-Fi is not yours alone: while it is ON
+anyone on that Wi-Fi can open the page.
 
-1. **No PIN in v1** (read-only, LAN-filtered, OFF by default, warning on the
-   row). A token becomes mandatory with input from the phone (v2). Agree?
-2. **Where the toggle lives:** PORT page (recommended) or QOL.
-3. **Port 8765**, falling back to 8766-8774.
-4. **Party icons in v1** (served from RAM, `no-store`, no game art in the
-   bundle). They are the cut line if schedule slips.
-5. **IVs/EVs and Hidden Power's real type** on the page only with
-   `qol_summary_ivs` ON, own Pokemon only; **foe types and effectiveness**
-   only with `qol_move_effectiveness` ON. Foe HP only as the 48-pixel bar.
-6. **QR code** in v1 or v1.1 (recommended v1.1).
-7. **Eggs** show as "Egg" with no species.
-8. **Battery telemetry** (`battery N%` every minute in the log): fine?
-9. Is **input from the phone** wanted at all (v2), given the QoL rule that the
-   game's gates stay the original at defaults?
+## 10. Decisions taken, and where to change each
 
+The owner may correct any of these; each is one place:
+
+1. **No PIN in v1** (read-only, subnet-filtered, OFF by default, warning in the
+   header). `peer_trusted` and `host_allowed` in `platform/companion_net.c`; a
+   token becomes mandatory with input from the phone (v2).
+2. **The toggle is on the PORT page**, before `PORT_BIND_A` in the enum.
+   `PORT_SETTING_COMPANION` (patch 0270), the rows (patch 0271), the `companion`
+   row of `platform/settings.c`.
+3. **Port 8765**, falling back to 8766-8774: `BASE_PORT` and `PORT_TRIES` in
+   `platform/companion.c`. The address is shown in the ADDRESS row.
+4. **Party icons in v1**, from RAM, `no-store`, none in the bundle. The cut is
+   the `/api/icon` route (`companion_state_icon`) and the canvas decoder in
+   `web/companion/app.js`.
+5. **IVs/EVs and Hidden Power's real type** only with `qol_summary_ivs` ON;
+   **foe types and move effectiveness** only with `qol_move_effectiveness` ON;
+   the foe's HP only as the 48-pixel bar: `struct view` in
+   `platform/companion_state.c`.
+6. **QR code**: v1.1.
+7. **Eggs** show as "Egg" (their slot and icon only): `put_party` in
+   `companion_state.c`.
+8. **Battery telemetry**: one `stats 60s` line a minute while the server runs
+   (`companion_os_battery`, `stats_step`).
+9. **No input from the phone** in v1 (v2, the owner decides).

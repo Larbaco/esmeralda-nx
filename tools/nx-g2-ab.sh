@@ -4,7 +4,12 @@
 # run appended to OUT/runs.txt, then the medians of the clean runs: a host
 # under 5 s at >= 95% busy, and no frame over 100 ms (a Ryujinx pause).
 #
-# usage: tools/nx-g2-ab.sh [--docked] [--rounds N] [--out DIR] [--args OPTS] NAME=NRO [NAME=NRO...]
+# usage: tools/nx-g2-ab.sh [--docked] [--rounds N] [--out DIR] [--args OPTS] NAME=NRO[|OPTS] [NAME=NRO[|OPTS]...]
+#   NRO|OPTS  more options for that variant's runs only (after --args's)
+#   AB_LOCK   a lock file each run holds (flock), e.g. /tmp/esmeralda-ryujinx.lock
+#   AB_CLIENT, AB_CLIENT_FOR  a command started in the background for the runs of the variants
+#             named in AB_CLIENT_FOR (space separated) and stopped after each (the companion
+#             app's load, tools/companion/load-client.py)
 #   --rounds  default 2
 #   --args    more options for every run (tools/nx-g2.sh --args), e.g. --uncapped:
 #             then fps is the segment's frames over its time (throughput)
@@ -51,6 +56,12 @@ if rows and "mix_ms" in rows[0]:
                                        "workers_ms", "render_ms"] if c in rows[0])
 else:
     stages = f" | draw {st.mean(float(r['draw_ms']) for r in rows):.3f}"
+comp = ""
+if rows and "companion_ms" in rows[0]:
+    sampled = sorted(float(r["companion_ms"]) for r in rows if float(r["companion_ms"]) > 0)
+    if sampled:
+        comp = (f" | companion_ms n {len(sampled)} p50 {sampled[len(sampled) // 2]:.3f}"
+                f" p99 {sampled[int(0.99 * (len(sampled) - 1))]:.3f} max {sampled[-1]:.3f}")
 hot = float(grab(r"busy, ([0-9.]+) s at >=95%", "999"))
 mem = grab(r"memory pressure full avg10 max ([0-9.]+)%", "?")
 # A Ryujinx pause stops every guest thread for 100 ms or more (seen with
@@ -69,7 +80,7 @@ cpu = st.mean(work) + sum(st.mean(float(r[c]) for r in rows) for c in ("workers_
 cpu_text = f" | cpu/frame {cpu:.3f}" if rows and "workers_ms" in rows[0] else ""
 p99 = grab(r"dt ms .*p99 ([0-9.]+)") if verdict != "uncapped" else f"{dts[int(0.99 * (len(dts) - 1))]:.3f}"
 print(f"{name:<22} trace: {trace} | {fps:.3f} fps | p99 {p99}"
-      f" | work mean {st.mean(work):.3f} p50 {st.median(work):.3f}{stages}{cpu_text}"
+      f" | work mean {st.mean(work):.3f} p50 {st.median(work):.3f}{stages}{cpu_text}{comp}"
       f" | host {grab(r'host cpu: mean ([0-9]+%) busy')} busy, {hot:.1f} s at >=95%, mem pressure {mem}%,"
       f" {pauses} pauses"
       f" | {verdict}")
@@ -80,9 +91,19 @@ for ((r = 1; r <= rounds; r++)); do
   for spec in "$@"; do
     name=${spec%%=*}
     nro=${spec#*=}
+    vargs=""
+    if [[ "$nro" == *"|"* ]]; then vargs="${nro#*|}"; nro="${nro%%|*}"; fi
     label="$name-$mode-$r"
     dir="$out/$label"
-    "$ROOT/tools/nx-g2.sh" "${docked[@]}" --nro "$nro" --out "$dir" --args "$extra" "$label" > /dev/null 2>&1
+    client=""
+    if [[ -n "${AB_CLIENT:-}" && " ${AB_CLIENT_FOR:-} " == *" $name "* ]]; then
+      mkdir -p "$dir"
+      $AB_CLIENT > "$dir/client.out" 2>&1 &
+      client=$!
+    fi
+    # AB_LOCK (a lock file): each run holds it, so another agent's Ryujinx waits between runs.
+    ${AB_LOCK:+flock "$AB_LOCK"} "$ROOT/tools/nx-g2.sh" "${docked[@]}" --nro "$nro" --out "$dir" --args "$extra $vargs" "$label" > /dev/null 2>&1
+    if [[ -n "$client" ]]; then kill "$client" 2> /dev/null; wait "$client" 2> /dev/null; fi
     line "$label" "$dir" | tee -a "$runs"
   done
 done

@@ -94,19 +94,7 @@ if ls "$ROOT"/docs/evidence/companion/state-*.json > /dev/null 2>&1; then
 fi
 
 # --- the base save and the fixtures ------------------------------------------------
-check "base: tests/route/menus.replay passes" "$BUILD/esmeralda" --headless --mute \
-  --replay "$ROOT/tests/route/menus.replay" --replay-out "$OUT/base" > "$OUT/base.out" 2>&1
-cp "$OUT/base/replay.sav" "$OUT/base.sav"
-fixture party party:0 \
-  mon:0:SPECIES_MUDKIP:12:MOVE_TACKLE/MOVE_GROWL/MOVE_WATER_GUN/MOVE_MUD_SLAP:ITEM_ORAN_BERRY \
-  mon:1:SPECIES_RALTS:8:MOVE_GROWL/MOVE_CONFUSION \
-  mon:2:SPECIES_ABRA:10:MOVE_HIDDEN_POWER/MOVE_TELEPORT \
-  mon:3:SPECIES_UNOWN:5:MOVE_HIDDEN_POWER \
-  mon:4:SPECIES_TOGEPI:1:MOVE_GROWL \
-  mon:5:SPECIES_ZIGZAGOON:5:MOVE_TACKLE/MOVE_GROWL \
-  item:ITEM_POTION:5 item:ITEM_ANTIDOTE:2 item:ITEM_CHERI_BERRY:3 item:ITEM_ACRO_BIKE:1 money:3200
-fixture2 field party bag:ITEM_TM28:1 bag:ITEM_HM01:1 egg:4 status:5:8 hp:5:7 nick:0:Kira ppup:0:3/0/0/0 \
-  ivs:2:31/30/31/30/30/30 evs:0:4/0/8/0/252/0 jpn:1 ability:2:0
+check "base: tests/route/menus.replay passes and the field fixture is built" "$HERE/make-field-save.sh" "$BUILD" "$OUT"
 fixture status party:0 mon:0:SPECIES_MUDKIP:12:MOVE_THUNDER_WAVE/MOVE_TACKLE money:100
 fixture double party:0 mon:0:SPECIES_COMBUSKEN:20:MOVE_EMBER/MOVE_SCRATCH/MOVE_DOUBLE_KICK/MOVE_GROWL \
   mon:1:SPECIES_MARSHTOMP:20:MOVE_WATER_GUN/MOVE_TACKLE/MOVE_MUD_SHOT/MOVE_GROWL warp:MAP_ROUTE104:25:16

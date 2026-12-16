@@ -1,0 +1,76 @@
+# tests/companion/run-nx.sh: companion-v1-a.nro under Ryujinx (RYU_BIN=Ryujinx root), clients on Linux. Addresses redacted to 192.0.2.7.
+PASS the NRO started in Ryujinx
+PASS the guest listens (companion: listening)
+PASS the guest log has socketInitialize/net up, the address and the port
+PASS the guest reached hold 1
+PASS 1 /api/state is 200 JSON
+PASS 1 the scene is field
+PASS 1 /api/state equals the host build's at the same hold, byte for byte after seq
+PASS 1 the stream's last event is that seq
+PASS 1 every party icon is 1056 bytes
+PASS 1 / is the bundle with the CSP
+PASS 1 a foreign Host is refused with 403
+PASS 1 /api/health
+PASS the guest reached hold 2
+PASS 2 /api/state is 200 JSON
+PASS 2 the scene is field
+PASS 2 /api/state equals the host build's at the same hold, byte for byte after seq
+PASS 2 the stream's last event is that seq
+PASS the guest reached hold 3
+PASS 3 /api/state is 200 JSON
+PASS 3 the scene is battle
+PASS 3 /api/state equals the host build's at the same hold, byte for byte after seq
+PASS 3 the stream's last event is that seq
+PASS the stream delivered snapshots in order across the run
+PASS the guest log: stopped, thread joined and closed
+PASS the guest log has no companion error
+PASS the heap probe at exit borrows nothing (the thread stack was closed)
+
+# the guest's companion: lines (boot.log)
+[     7.208] companion: enabled port=8765 via=boot
+[     7.238] companion: net up (socket init ok, nifm ok)
+[     7.240] companion: applet focus=1 mode=0
+[     7.346] companion: address 192.0.2.7/24
+[     7.597] companion: listening 192.0.2.7:8766
+[     7.922] companion: client 192.0.2.7 connect path=/api/events clients=1/4
+[     7.956] companion: publish seq=1 bytes=261 build_us=24886
+[     8.250] companion: publish seq=2 bytes=2433 build_us=56225
+[     8.519] companion: publish seq=3 bytes=2433 build_us=355
+[     9.995] companion: client 192.0.2.7 connect path=/api/state clients=2/4
+[    10.427] companion: client 192.0.2.7 connect path=/api/icon clients=2/4
+[    10.429] companion: client 192.0.2.7 connect path=/api/icon clients=2/4
+[    10.480] companion: client 192.0.2.7 connect path=/api/icon clients=2/4
+[    10.545] companion: client 192.0.2.7 connect path=/api/icon clients=2/4
+[    10.596] companion: client 192.0.2.7 connect path=/api/icon clients=2/4
+[    10.600] companion: client 192.0.2.7 connect path=/api/icon clients=2/4
+[    10.651] companion: client 192.0.2.7 connect path=/ clients=2/4
+[    10.711] companion: reject 192.0.2.7 reason=host
+[    10.765] companion: client 192.0.2.7 connect path=/api/health clients=2/4
+[    16.807] companion: publish seq=4 bytes=2433 build_us=212
+[    16.884] companion: publish seq=5 bytes=2433 build_us=953
+[    16.935] companion: publish seq=6 bytes=2432 build_us=918
+[    16.959] companion: publish seq=7 bytes=2432 build_us=187
+[    16.979] companion: publish seq=8 bytes=2432 build_us=181
+[    16.993] companion: publish seq=9 bytes=2432 build_us=170
+[    17.002] companion: publish seq=10 bytes=2433 build_us=173
+[    17.019] companion: publish seq=11 bytes=2429 build_us=222
+[    17.105] companion: publish seq=12 bytes=2429 build_us=251
+[    18.289] companion: client 192.0.2.7 connect path=/api/state clients=2/4
+[    25.168] companion: publish seq=13 bytes=2429 build_us=375
+[    25.203] companion: publish seq=14 bytes=2429 build_us=1006
+[    25.260] companion: publish seq=15 bytes=2429 build_us=395
+[    25.291] companion: publish seq=16 bytes=2429 build_us=382
+[    25.336] companion: publish seq=17 bytes=2429 build_us=6412
+[    25.588] companion: publish seq=18 bytes=2474 build_us=20127
+[    25.762] companion: publish seq=19 bytes=2474 build_us=391
+[    25.795] companion: publish seq=20 bytes=2474 build_us=190
+[    27.514] companion: client 192.0.2.7 connect path=/api/state clients=2/4
+[    34.773] companion: client closed reason=server served=30 bytes=75429
+[    34.786] companion: stopped: 13 served, 0 errors, 0 rebuilds
+[    34.801] companion: thread joined (rc=0x0) and closed (rc=0x0)
+[    34.814] heap probe (before cleanup): borrowed 0x20001c000 +0x9000 perm=0 attr=0x1
+[    34.814] heap probe (before cleanup): borrowed 0x205781000 +0x101000 perm=0 attr=0x1
+[    34.814] heap probe (before cleanup): borrowed 0x206a79000 +0x6000 perm=3 attr=0x1
+[    34.814] heap probe (before cleanup): borrowed 0x206a86000 +0x9000 perm=0 attr=0x1
+[    34.814] heap probe (before cleanup): 41 region(s) in 0x200000000 +3248 MiB, 4 borrowed (a thread stack not threadClosed; hbl fails 0xD401 on it)
+[    35.034] heap probe (final): 1 region(s) in 0x200000000 +3248 MiB, 0 borrowed (a thread stack not threadClosed; hbl fails 0xD401 on it)

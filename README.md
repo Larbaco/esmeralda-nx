@@ -31,6 +31,12 @@ to start without it.
   change the bag's pocket and an effectiveness icon beside each move in
   battle (▲ super effective, ▼ not very, ✕ no effect, a dot neutral, a
   burst for status moves), read from the target's types only.
+- **Companion app, off by default.** OPTION → PORT OPTION → COMPANION serves a
+  page on your Wi-Fi, like the 3DS's lower screen: open the address shown under
+  it on a phone or tablet to see the party, the battle, the place, the trainer
+  card and the bag, live, in English or Português. It is read-only and answers
+  only devices on the console's own network; anyone on that Wi-Fi can watch
+  while it is on (`docs/COMPANION.md`).
 - **mGBA-compatible saves.** The save is the cartridge's 128 KiB flash
   image, so it continues in mGBA (or on a cartridge) and back.
 - **Assets from your ROM.** The program checks the ROM's SHA-1 and copies
@@ -64,7 +70,8 @@ If no ROM matches, the Switch shows an error that names the folder.
 | Y | bag |
 
 In OPTION, press R for the second page, **PORT OPTION**: SCREEN,
-FILTER, LANGUAGE, SPEED STEP, REMAP BUTTONS and RESET BUTTONS, and R again
+FILTER, LANGUAGE, SPEED STEP, REMAP BUTTONS, RESET BUTTONS and COMPANION (the page
+scrolls; the address to open on a phone shows under it), and R again
 for **QOL**: L/R BAG POCKET and EFFECTIVENESS, both OFF by default. L goes
 back a page. They are kept in `sdmc:/switch/esmeralda-nx/settings.txt`,
 never in the save.
@@ -155,7 +162,9 @@ idioma Português (BR) no menu OPTION, trocado na hora (tradução parcial);
 um save por usuário do Switch; velocidade de 1× a 8× em ZL/ZR, X abre o mapa,
 Y abre a mochila e todos os botões podem ser trocados; na página MELHORIAS,
 desligadas de início, L/R trocam o bolso da mochila e um ícone mostra a eficácia
-de cada golpe na batalha; saves no formato do GBA,
+de cada golpe na batalha; em OPTION, SEGUNDA TELA (desligada de início) mostra
+um endereço para abrir no celular, na mesma rede Wi-Fi, com a equipe, a batalha,
+o local, o treinador e a mochila ao vivo; saves no formato do GBA,
 compatíveis com o mGBA.
 
 **Instalação:**

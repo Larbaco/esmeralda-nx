@@ -70,6 +70,8 @@ void nx_host_present(const uint16_t *gba555, int w, int h);
  * workers' CPU time (on their own threads, not in work_ms). */
 #define NX_HOST_STAGES 7
 void nx_host_set_stages(const uint64_t ns[NX_HOST_STAGES]);
+/* Nanoseconds the companion app's sampling took in this frame (frames.csv's companion_ms). */
+void nx_host_set_companion_ns(uint64_t ns);
 
 /* The next picture, h rows: returns its buffer, for nx_host_convert_row
  * (row y, w dots of gba555, converted for the texture; any thread may
