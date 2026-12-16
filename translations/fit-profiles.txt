@@ -826,3 +826,23 @@ use apprb_speechthanks key gText_ApprenticeWinSpeechThanks*
 profile apprentice font=normal width=208 lines=2 scroll=1 var:PLAYER=48 var:STR_VAR_1=60 var:STR_VAR_2=60
 use apprentice file data/text/apprentice.inc
 
+# --- Wave 4: the Battle Frontier (Dome tourney cards, Frontier Brains) ---
+# BATTLE DOME tourney info card (src/battle_dome.c, sInfoCardWindowTemplates): the flavor-text window WIN_TRAINER_FLAVOR_TEXT is
+# 26 tiles wide; the potential (y=4), the battle style (y=20) and the stat emphasis (y=36) are each one line, printed from x=0.
+profile dome_flavor font=normal width=208 lines=1
+use dome_flavor key BattleDome_Text_Potential*
+use dome_flavor key BattleDome_Text_Style*
+use dome_flavor key BattleDome_Text_Emphasizes*
+use dome_flavor key BattleDome_Text_Neglects*
+use dome_flavor key BattleDome_Text_RaisesMonsWellBalanced
+# The match card's title (WIN_MATCH_NUMBER, 23 tiles) is printed in the short font and centered on a 160 dot span (0xA0).
+profile dome_match font=short width=160 lines=1
+use dome_match key BattleDome_Text_Round*
+use dome_match key BattleDome_Text_SemifinalMatch*
+use dome_match key BattleDome_Text_FinalMatch
+# The match card's result line (WIN_MATCH_WIN_TEXT, 26 tiles, one line); {STR_VAR_1} is a trainer name, {STR_VAR_2} a move name (72 dots).
+profile dome_win font=normal width=208 lines=1 var:STR_VAR_1=60 var:STR_VAR_2=72
+use dome_win key BattleDome_Text_LetTheBattleBegin
+use dome_win key BattleDome_Text_Trainer*
+# The Frontier Brains' win and defeat speeches (src/frontier_util.c CopyFrontierBrainText) are shown as the trainer's battle text: 26 tiles, two lines.
+use field file data/text/frontier_brain.inc
