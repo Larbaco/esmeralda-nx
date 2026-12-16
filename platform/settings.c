@@ -7,6 +7,7 @@
 #include <string.h>
 #include <strings.h>
 
+#include "companion.h"
 #include "frame.h"
 #include "input.h"
 #include "host_file.h"
@@ -35,6 +36,11 @@ static void apply_screen(int value)
 static void apply_filter(int value)
 {
     video_set_sharp_filter(value == PORT_FILTER_SHARP);
+}
+
+static void apply_companion(int value)
+{
+    companion_set_enabled(value == PORT_QOL_ON);
 }
 
 static const char *const kScreenNames[PORT_SCREEN_COUNT] = {"wide", "gba"};
@@ -91,6 +97,7 @@ static const struct setting kSettings[PORT_SETTING_COUNT] = {
     QOL(FAST_HEAL, "fast_heal"),
     QOL(B_TO_RUN, "b_to_run"),
     QOL(LAST_BALL, "last_ball"),
+    [PORT_SETTING_COMPANION] = {"companion", kQolNames, PORT_QOL_COUNT, true, apply_companion},
     BIND(A, "a"),
     BIND(B, "b"),
     BIND(SELECT, "select"),

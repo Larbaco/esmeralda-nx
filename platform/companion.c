@@ -1,0 +1,250 @@
+/*
+ * companion.c: the game thread's side of the companion app (companion.h):
+ * the lifecycle of the server thread and the sampling of the snapshot.
+ *
+ * The snapshot is built here, on the game thread, at the host frame hook
+ * (companion_state.c), and handed to the server through the mailbox; the
+ * server thread (companion_net.c) never touches a pret global.
+ */
+#include "companion.h"
+
+#include <stdarg.h>
+#include <stdio.h>
+#include <string.h>
+
+#include "companion_mailbox.h"
+#include "companion_net.h"
+#include "companion_os.h"
+#include "companion_state.h"
+#include "input.h"
+#include "settings.h"
+#ifdef __SWITCH__
+#include "switch/nx_host.h"
+#endif
+
+#define BASE_PORT 8765u
+#define PORT_TRIES 10u
+#define FRAMES_PER_SAMPLE 6u /* about 10 Hz at 1x */
+#define DEMAND_MS 5000u      /* sample while a client asked this recently */
+#define PUBLISH_LOG_FIRST 20u
+#define PUBLISH_LOG_EVERY_MS 60000u
+
+static struct {
+    struct companion_options options;
+    struct companion_net_cfg cfg;
+    bool running;      /* the server thread exists */
+    bool failed;       /* it could not be started */
+    bool sampling;     /* companion_frame has work: the server runs or a log file is open */
+    FILE *log;         /* --companion-log */
+    uint32_t last_frame;
+    uint32_t seq;      /* of the last published snapshot */
+    uint64_t frame_ns;
+    unsigned published;
+    unsigned build_errors;
+    uint64_t next_publish_log_ms;
+    char last_body[COMPANION_JSON_MAX + 1];
+} c;
+
+static void companion_log(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
+static void companion_log(const char *fmt, ...)
+{
+    char line[256];
+    va_list ap;
+
+    va_start(ap, fmt);
+    vsnprintf(line, sizeof line, fmt, ap);
+    va_end(ap);
+#ifdef __SWITCH__
+    nx_host_log("companion: %s", line);
+#else
+    fprintf(stderr, "companion: %s\n", line);
+#endif
+}
+
+static void net_log(const char *line)
+{
+    companion_log("%s", line);
+}
+
+static void thread_entry(void)
+{
+    companion_net_main(&c.cfg);
+}
+
+static void start_server(const char *via)
+{
+    if (c.running)
+        return;
+    c.cfg = (struct companion_net_cfg){
+        .port = c.options.port_given ? c.options.port : BASE_PORT,
+        .port_tries = c.options.port_given ? 1u : PORT_TRIES,
+        .log = net_log,
+        .icon = companion_state_icon,
+    };
+    companion_mailbox_reset(); /* no thread runs: a restart serves no stale snapshot */
+    c.seq = 0;
+    c.published = 0;
+    c.last_body[0] = '\0';
+    c.last_frame = 0;
+    companion_net_prepare();
+    companion_log("enabled port=%u via=%s", c.cfg.port, via);
+    if (companion_os_thread_start(thread_entry) != 0) {
+        companion_log("error op=thread errno=0; the server did not start");
+        c.failed = true;
+        return;
+    }
+    c.failed = false;
+    c.running = true;
+    c.sampling = true;
+}
+
+static void stop_server(void)
+{
+    if (!c.running)
+        return;
+    companion_net_request_stop();
+    companion_os_thread_join();
+    c.running = false;
+    c.sampling = c.log != NULL;
+}
+
+void companion_init(const struct companion_options *options)
+{
+    c.options = *options;
+    companion_mailbox_reset();
+    if (c.options.log_path != NULL) {
+#ifdef __SWITCH__
+        companion_log("--companion-log is a host option; ignored");
+#else
+        c.log = fopen(c.options.log_path, "w");
+        if (c.log == NULL)
+            companion_log("error op=log path=%s; no snapshot log", c.options.log_path);
+        else
+            c.sampling = true;
+#endif
+    }
+    if (c.options.port_given)
+        start_server("option");
+    else if (PlatformSettingGet(PORT_SETTING_COMPANION) == PORT_QOL_ON)
+        start_server("boot");
+}
+
+void companion_set_enabled(bool on)
+{
+    if (c.options.port_given)
+        return; /* a test run's server follows the command line */
+    if (on)
+        start_server("settings");
+    else if (c.running) {
+        companion_log("disabled");
+        stop_server();
+    }
+}
+
+static void log_publish(uint32_t seq, size_t bytes, unsigned us, uint64_t now_ms)
+{
+    if (c.published <= PUBLISH_LOG_FIRST || now_ms >= c.next_publish_log_ms) {
+        companion_log("publish seq=%u bytes=%zu build_us=%u", seq, bytes, us);
+        c.next_publish_log_ms = now_ms + PUBLISH_LOG_EVERY_MS;
+    }
+}
+
+void companion_frame(uint32_t frame)
+{
+    unsigned period;
+    uint64_t t0, t1, now_ms;
+    struct companion_doc *doc;
+    const char *body;
+    size_t size;
+    unsigned us;
+
+    c.frame_ns = 0;
+    if (!c.sampling)
+        return;
+    period = FRAMES_PER_SAMPLE * (unsigned)(input_speed() > 1 ? input_speed() : 1);
+    if (frame - c.last_frame < period)
+        return;
+    t0 = companion_os_now_ns();
+    now_ms = t0 / 1000000u;
+    if (c.log == NULL && now_ms - companion_mailbox_demand_ms() > DEMAND_MS)
+        return; /* nobody is watching */
+    c.last_frame = frame;
+    doc = companion_mailbox_begin();
+    size = companion_state_build(doc->json, sizeof doc->json, c.seq + 1);
+    if (size == 0) {
+        if (c.build_errors++ % 600u == 0)
+            companion_log("error op=build; no snapshot (%u so far)", c.build_errors);
+        c.frame_ns = companion_os_now_ns() - t0;
+        return;
+    }
+    body = companion_state_body(doc->json);
+    if (c.seq == 0 || strcmp(body, c.last_body) != 0) {
+        c.seq++;
+        doc->seq = c.seq;
+        doc->size = (uint32_t)size;
+        snprintf(c.last_body, sizeof c.last_body, "%s", body);
+        companion_mailbox_commit(doc);
+        c.published++;
+        t1 = companion_os_now_ns();
+        us = (unsigned)((t1 - t0) / 1000u);
+        log_publish(c.seq, size, us, now_ms);
+        if (c.log != NULL) {
+            fwrite(doc->json, 1, size, c.log);
+            fputc('\n', c.log);
+            fflush(c.log);
+        }
+    }
+    companion_mailbox_note_sample(now_ms);
+    t1 = companion_os_now_ns();
+    c.frame_ns = t1 - t0;
+    companion_mailbox_note_build((uint32_t)(c.frame_ns / 1000u));
+}
+
+uint64_t companion_frame_ns(void)
+{
+    return c.frame_ns;
+}
+
+void companion_hold(void)
+{
+    if (!c.running || c.options.hold_seconds == 0)
+        return;
+    companion_log("hold %u s", c.options.hold_seconds);
+    for (unsigned ms = 0; ms < c.options.hold_seconds * 1000u; ms += 50u)
+        companion_os_sleep_ms(50);
+}
+
+void companion_shutdown(void)
+{
+    stop_server();
+    if (c.log != NULL)
+        fclose(c.log);
+    c.log = NULL;
+    c.sampling = false;
+}
+
+int PlatformCompanionStatus(char *address, int size)
+{
+    struct companion_net_status st;
+
+    if (size > 0)
+        address[0] = '\0';
+    if (c.failed)
+        return PORT_COMPANION_NO_NETWORK;
+    if (!c.running)
+        return PORT_COMPANION_OFF;
+    companion_net_status(&st);
+    switch (st.state) {
+    case COMPANION_NET_LISTENING: {
+        const uint8_t *b = (const uint8_t *)&st.ip_be;
+
+        if (size > 0)
+            snprintf(address, (size_t)size, "%u.%u.%u.%u:%u", b[0], b[1], b[2], b[3], (unsigned)st.port);
+        return PORT_COMPANION_LISTENING;
+    }
+    case COMPANION_NET_NO_NETWORK:
+        return PORT_COMPANION_NO_NETWORK;
+    default:
+        return PORT_COMPANION_STARTING;
+    }
+}

@@ -215,6 +215,8 @@ if(NINTENDO_SWITCH)
     "${CMAKE_SOURCE_DIR}/platform/switch/nx_sound.c" "${CMAKE_SOURCE_DIR}/platform/switch/nx_lines.c"
     "${CMAKE_SOURCE_DIR}/platform/switch/nx_profile.c")
   list(FILTER PLATFORM_SOURCES EXCLUDE REGEX "/platform/line_workers\\.c$")
+  list(FILTER PLATFORM_SOURCES EXCLUDE REGEX "/platform/companion_os_host\\.c$")
+  list(APPEND PLATFORM_SOURCES "${CMAKE_SOURCE_DIR}/platform/switch/companion_os_nx.c")
 else()
   find_package(SDL2 CONFIG QUIET)
   if(SDL2_FOUND)
@@ -240,6 +242,16 @@ add_custom_command(OUTPUT "${REPLAY_NAMES}"
           "${PRET_DIR}/include/platform/port_settings.h"
   COMMENT "Generating the replay name table")
 list(APPEND PLATFORM_SOURCES "${REPLAY_NAMES}")
+
+# The companion app's web bundle (web/companion/*, the port's own HTML, CSS and
+# JS), embedded as C arrays so the page and the API always match the NRO.
+file(GLOB COMPANION_WEB_FILES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/web/companion/*")
+set(COMPANION_WEB "${CMAKE_BINARY_DIR}/companion_web.c")
+add_custom_command(OUTPUT "${COMPANION_WEB}"
+  COMMAND python3 -I "${CMAKE_SOURCE_DIR}/tools/companion/embed.py" "${CMAKE_SOURCE_DIR}/web/companion" "${COMPANION_WEB}"
+  DEPENDS "${CMAKE_SOURCE_DIR}/tools/companion/embed.py" ${COMPANION_WEB_FILES}
+  COMMENT "Embedding the companion app's web bundle")
+list(APPEND PLATFORM_SOURCES "${COMPANION_WEB}")
 
 # pret's flash driver and RTC talk to cartridge hardware; platform/flash.c
 # and platform/rtc_siirtc.c replace them at link time.
@@ -275,7 +287,7 @@ if(SDL2_FOUND)
 endif()
 if(NOT NINTENDO_SWITCH)
   find_package(Threads REQUIRED)
-  target_link_libraries(esmeralda PRIVATE Threads::Threads) # companion_probe.c
+  target_link_libraries(esmeralda PRIVATE Threads::Threads) # companion_os_host.c
 endif()
 set_target_properties(esmeralda PROPERTIES
   POSITION_INDEPENDENT_CODE ON

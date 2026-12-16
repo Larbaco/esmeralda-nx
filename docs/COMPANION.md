@@ -364,47 +364,104 @@ The game thread never waits for the network: it writes into a free slot of a
 triple buffer and publishes with one release store (wait-free). The server
 never touches pret: it only moves bytes and answers from `const` tables.
 
-### 4.1 The snapshot (wire format, versioned)
+### 4.1 The snapshot (wire format v1, the contract)
 
-One JSON object, compact, UTF-8, at most 8 KiB (typical 3-5 KiB). `v` is the
-major schema version (additive changes keep it; the page shows "update"
-when it sees another major). `seq` counts published snapshots, and a new
-`seq` is published only when the text changed. The page uses `seq` as the SSE
-`id`.
+One JSON object, compact (no whitespace), UTF-8, at most 8 KiB (typical 3-5
+KiB), built on the game thread. `v` is the major schema version (additive
+changes keep it; the page says "update the page" when it sees another major).
+`seq` counts published snapshots; one is published only when the text after
+`seq` changed, and the page uses `seq` as the SSE `id`. A section the game
+cannot show yet is `null` (no save blocks yet, scene `title`: everything but
+`v`, `seq`, `lang`, `scene` and `types` is `null`). Numbers are integers.
+Strings are the names the game itself shows, already in the language of
+`lang` (`PortText` and the catalogs; species names and nicknames are the same
+in both), converted from the game's charmap to UTF-8 and JSON-escaped.
 
 ```json
 {"v":1,"seq":412,"lang":"pt-BR","scene":"battle",
+ "types":["NORMAL","LUTADOR","VOADOR","VENENO","TERRA","PEDRA","INSETO","FANTASMA","ACO","???","FOGO","AGUA","PLANTA","ELETRICO","PSIQUICO","GELO","DRAGAO","SOMBRIO"],
  "trainer":{"name":"MAY","gender":"F","id":12345,"money":3200,"badges":[1,1,1,0,0,0,0,0],
             "play":[12,34,56],"dex":{"seen":87,"owned":42}},
  "where":{"map":"ROTA 104","mapsec":24},
- "party":[{"slot":0,"species":280,"name":"RALTS","nick":"Kira","egg":false,"lv":12,"hp":34,"max":36,
-           "status":"","gender":"F","item":"Oran Berry","types":["PSY"],"ability":"Synchronize",
-           "nature":"Timid","moves":[{"n":"Growl","t":"NOR","pp":40,"max":40}]}],
- "battle":{"kind":"wild","you":[{"slot":0,"lv":12,"hp":34,"max":36,"status":""}],
-           "foe":[{"name":"ZIGZAGOON","lv":3,"bar":48,"status":"","gender":"M"}]},
- "bag":{"items":[{"n":"Potion","q":5}],"balls":[],"tms":[],"berries":[],"key":[]}}
+ "party":[{"slot":0,"icon":280,"egg":false,"species":280,"name":"RALTS","nick":"Kira","lv":12,
+           "hp":34,"max":36,"status":"","gender":"F","item":"Oran Berry","types":[14],
+           "ability":"Synchronize","nature":"Timid",
+           "stats":{"atk":14,"def":12,"spa":22,"spd":20,"spe":25},
+           "moves":[{"n":"Growl","t":0,"pp":40,"max":40}]},
+          {"slot":1,"icon":412,"egg":true}],
+ "battle":{"kind":"wild","double":false,
+           "you":[{"slot":0,"icon":280,"name":"RALTS","nick":"Kira","lv":12,"hp":34,"max":36,
+                   "status":"","gender":"F","moves":[{"n":"Growl","t":0,"pp":40,"max":40}]}],
+           "foe":[{"icon":263,"name":"ZIGZAGOON","lv":3,"bar":48,"status":"","gender":"M"}]},
+ "bag":{"items":[{"n":"Potion","q":5}],"balls":[],"tms":[{"n":"TM28","q":1,"mv":"Dig"}],
+        "berries":[],"key":[{"n":"Acro Bike"}]}}
 ```
 
-Rules: no whitespace; strings escaped for JSON; numbers are integers; a
-section the game cannot show yet is `null` (no save: everything but `scene`
-is `null`); `species` is the internal species number, used only for
-`/api/icon/<species>`; an egg carries `"egg":true`, the name the game shows
-for it and nothing else. If the text would pass 8 KiB the bag
-is dropped first and `"truncated":true` is set.
+Fields:
+
+- `scene`: `title` (no save blocks yet: the intro, the title, the continue
+  screen), `field` (the overworld and every menu over it) or `battle`
+  (`gMain.inBattle`). `lang` is `en` or `pt-BR`. `types` is the 18 type names
+  (`gTypeNames` through `PortText`), indexed by type id; every other type
+  field is an id into it.
+- `trainer`: the trainer card. `name` (up to 7 characters), `gender` `M` or
+  `F`, `id` the 16 bits the card shows, `money`, `badges` eight 0/1 in order,
+  `play` hours, minutes, seconds as the card shows (`999,59,59` capped),
+  `dex` `{seen, owned}` as the card counts them (the Hoenn or the National
+  count by the card's own rule), or `null` until the player has the Pokedex.
+- `where`: `map` is the map name the game's area popup shows (secret bases
+  and the special cases as `GetMapName` does) and `mapsec` the region map
+  section id. No coordinates.
+- `party`: the live party, `[]` while it is empty, up to 6 entries in order.
+  Every entry has `slot`, `icon` (the id for `/api/icon/<icon>`: the icon
+  species, so an Unown letter has its own, an Egg is 412) and `egg`. An egg
+  has nothing else. A Pokemon also has `species` (internal number), `name`
+  (the species name), `nick` (its nickname; equal to `name` when not
+  renamed), `lv`, `hp`, `max`, `status` (`""`, `SLP`, `PSN`, `PAR`, `BRN`,
+  `FRZ`; Toxic is `PSN`), `gender` (`M`, `F` or `""`), `item` (the held
+  item's name or `""`), `types` (one or two type ids, one when both are the
+  same), `ability`, `nature`, `stats` (the five stats the summary shows) and
+  `moves` (1 to 4 of `{n, t, pp, max}`: name, type id, PP, PP with PP Ups;
+  Hidden Power's `t` is Normal unless `qol_summary_ivs` is ON, section 5.2).
+  Only with `qol_summary_ivs` ON a Pokemon also has `ivs` and `evs`
+  (`{hp, atk, def, spa, spd, spe}`); with it OFF the keys are absent.
+- `battle`: only while `scene` is `battle`, else `null`. `kind` is `wild`,
+  `trainer`, `safari` or `other` (Frontier and the like), `double` the
+  format. `you` are the player's own battlers, each `slot` (party index),
+  `icon`, `name`, `nick`, `lv`, `hp`, `max`, `status`, `gender` and `moves`
+  from the battler (`{n, t, pp, max}`). `foe` is each opposing battler the
+  game has drawn: `icon`, `name`, `lv`, `bar` (HP as the 48-pixel bar the game
+  draws, 0 to 48), `status`, `gender`; `foe` is `[]` until the game has
+  put the foe's health box on screen. Only with `qol_move_effectiveness` ON,
+  each foe also has `types` (type ids) and each move of `you` has `eff`, one
+  number per foe in the order of `foe` (0 neutral, 1 super effective, 2 not
+  very effective, 3 no effect, 4 status move: the codes of the in-game icon,
+  which ignores abilities). With it OFF those keys are absent.
+- `bag`: `items`, `balls`, `tms`, `berries`, `key`, the five pockets in the
+  game's order, each a list of `{n, q}` (`q` the count; key items have no
+  `q`; a TM or HM has `mv`, its move's name). A pocket with nothing in it is
+  `[]`.
+- When the text would pass 8 KiB, `bag` becomes `null` and `"truncated":true`
+  is added (after `bag`); nothing else is ever dropped.
+
+Never in it (section 5.2): anything of the foe but the fields above, an
+egg's species or moves, friendship, personality, trait values, TID/SID, the
+clock, save contents.
 
 When it is sampled: every sixth frame at 1x (about 10 Hz), scaled by the
 speed step so it stays near 10 Hz of wall time, from `host_frame` right after
-`trace_frame`. Change detection is `memcmp` of the new text against the last
-published one. With no client connected (no request in 5 s, an atomic the
-server sets) the game thread skips the sample entirely.
+`trace_frame`. Change detection is `strcmp` of the text after `seq` against
+the last published one. With no client connected (no request in 5 s, an
+atomic the server sets) the game thread skips the sample entirely; the server
+holds a request until the game has sampled after it arrived (at most 400 ms),
+so a first paint is never stale.
 
-Cost per sample (inferred, to be measured: a `companion_ms` column in
-`frames.csv`): about 150 `GetMonData` calls (each decrypts and re-encrypts 48
-bytes: tens of ns on x86, a few hundred on an A57) and 2-5 KiB of `snprintf`,
-so roughly 0.1-0.3 ms on the console once per six frames, against a frame of
-16.74 ms in which the game thread's own work is under 1 ms
-(`docs/NX_GAME.md`, G6). Acceptance in phase 2: p99 of the sample under
-0.5 ms on Ryujinx and no change in G2's p99 (16.745-16.773 ms).
+Cost per sample (to be measured: a `companion_ms` column in `frames.csv`):
+about 150 `GetMonData` calls (each decrypts and re-encrypts 48 bytes) and 2-5
+KiB of text, so roughly 0.1-0.3 ms on the console once per six frames, against
+a frame of 16.74 ms in which the game thread's own work is under 1 ms
+(`docs/NX_GAME.md`, G6). Acceptance: p99 of the sample under 0.5 ms on
+Ryujinx and no change in G2's p99.
 
 ### 4.2 Two shapes
 

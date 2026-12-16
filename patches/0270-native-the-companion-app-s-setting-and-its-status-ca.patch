@@ -1,0 +1,45 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 03:12:00 -0300
+Subject: [PATCH] native: the companion app's setting and its status call
+
+PORT_SETTING_COMPANION, before the bindings, and PlatformCompanionStatus for
+the PORT page's row (docs/COMPANION.md). The platform keeps the setting in
+settings.txt; OFF starts no thread and no socket.
+---
+ include/platform/port_settings.h | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/include/platform/port_settings.h b/include/platform/port_settings.h
+index dffb29a5e..200715ada 100644
+--- a/include/platform/port_settings.h
++++ b/include/platform/port_settings.h
+@@ -42,6 +42,7 @@ enum
+     PORT_SETTING_QOL_REMATCH_CALLS,
+     PORT_SETTING_QOL_BAG_TO_PC,
+     PORT_SETTING_QOL_PARTY_RELEARN,
++    PORT_SETTING_COMPANION,
+     PORT_BIND_A,
+     PORT_BIND_B,
+     PORT_BIND_SELECT,
+@@ -111,6 +112,20 @@ enum
+     PORT_BAR_SPEED_COUNT,
+ };
+ 
++// PORT_SETTING_COMPANION: the LAN companion app (docs/COMPANION.md), OFF or
++// ON (PORT_QOL_OFF, PORT_QOL_ON). OFF starts no thread and no socket.
++// PlatformCompanionStatus tells the OPTION row what to show: 0 off,
++// 1 starting, 2 no network, 3 listening, with address "A.B.C.D:PORT" in
++// ASCII (empty otherwise).
++enum
++{
++    PORT_COMPANION_OFF,
++    PORT_COMPANION_STARTING,
++    PORT_COMPANION_NO_NETWORK,
++    PORT_COMPANION_LISTENING,
++};
++int PlatformCompanionStatus(char *address, int size);
++
+ // boot.log lines for the QoL features.
+ void PlatformQolBagPocket(int key, int fromPocket);
+ void PlatformQolMoveEffect(int move, int type1, int type2, int effect);
