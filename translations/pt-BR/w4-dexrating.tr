@@ -3,27 +3,29 @@
 < Are you curious about how your\n
 < POKéDEX is coming along?
 > PROF. BIRCH: Ah, {PLAYER}{KUN}!\p
-> Quer saber como anda a sua POKéDEX?
+> Quer saber como anda a sua\n
+> POKéDEX?
 
 @ gBirchDexRatingText_Cancel
 < Hm? Oh, you haven't caught enough\n
 < POKéMON to make it worthwhile.
-> Hum? Ah, você ainda capturou poucos\n
-> POKéMON pra valer a pena avaliar.
+> Hum? Ah, você ainda capturou\n
+> poucos POKéMON pra valer a pena\l
+> avaliar.
 
 @ gBirchDexRatingText_SoYouveSeenAndCaught
 < Hmhm…\p
 < So, you've seen {STR_VAR_1} POKéMON,\n
 < and you've caught {STR_VAR_2} POKéMON…
 > Hum, hum…\p
-> Então você viu {STR_VAR_1} POKéMON e capturou\n
-> {STR_VAR_2}…
+> Então você viu {STR_VAR_1} POKéMON e\n
+> capturou {STR_VAR_2}…
 
 @ gBirchDexRatingText_LessThan10
 < Go into grassy areas more and look\n
 < for POKéMON more carefully.
-> Explore mais a grama alta e procure os\n
-> POKéMON com mais atenção.
+> Explore mais a grama alta e procure\n
+> os POKéMON com mais atenção.
 
 @ gBirchDexRatingText_LessThan20
 < I guess you're getting the hang\n
@@ -35,73 +37,76 @@
 < Some POKéMON only appear in\n
 < certain areas.\l
 < You must be persistent.
-> Certos POKéMON só aparecem em alguns\n
-> lugares. É preciso persistir.
+> Certos POKéMON só aparecem em\n
+> alguns lugares. É preciso persistir.
 
 @ gBirchDexRatingText_LessThan40
 < Well, it could use more quantity,\n
 < but this is looking more like\l
 < a POKéDEX now.
-> Bom, ainda faltam vários, mas agora já\n
-> está com cara de POKéDEX.
+> Bom, ainda faltam vários, mas agora\n
+> já está com cara de POKéDEX.
 
 @ gBirchDexRatingText_LessThan50
 < This is coming along pretty good.\n
 < Keep up the effort.
-> Está indo muito bem. Continue assim.
+> Está indo muito bem. Continue\n
+> assim.
 
 @ gBirchDexRatingText_LessThan60
 < Are you using any RODS?\n
 < There are many POKéMON in the sea.
-> Tem usado as VARAS DE PESCA? Há muitos\n
-> POKéMON no mar.
+> Tem usado as VARAS DE PESCA? Há\n
+> muitos POKéMON no mar.
 
 @ gBirchDexRatingText_LessThan70
 < Instead of just catching POKéMON,\n
 < how about making them evolve, too?
-> Além de capturar POKéMON, que tal fazer\n
-> com que eles evoluam?
+> Além de capturar POKéMON, que tal\n
+> fazer com que eles evoluam?
 
 @ gBirchDexRatingText_LessThan80
 < This is going to be a fantastic\n
 < POKéDEX.\l
 < That's the feeling I'm getting.
-> Tenho a impressão de que essa POKéDEX\n
-> vai ficar fantástica.
+> Tenho a impressão de que essa\n
+> POKéDEX vai ficar fantástica.
 
 @ gBirchDexRatingText_LessThan90
 < You've collected this many…\n
 < Your talent is remarkable!
-> Já conseguiu tantos assim… Que talento\n
-> impressionante!
+> Já conseguiu tantos assim… Que\n
+> talento impressionante!
 
 @ gBirchDexRatingText_LessThan100
 < Have you visited the SAFARI ZONE?\p
 < I hear there are some POKéMON that\n
 < can only be caught there.
 > Já visitou a ZONA SAFÁRI?\p
-> Ouvi dizer que alguns POKéMON só podem\n
-> ser capturados lá.
+> Ouvi dizer que alguns POKéMON só\n
+> podem ser capturados lá.
 
 @ gBirchDexRatingText_LessThan110
 < You've finally reached\n
 < the 100-kind mark.\p
 < This is an impressive POKéDEX!
-> Você finalmente chegou à marca de 100\n
-> espécies.\p
+> Você finalmente chegou à marca de\n
+> 100 espécies.\p
 > Que POKéDEX impressionante!
 
 @ gBirchDexRatingText_LessThan120
 < There might be POKéMON that can be\n
 < found using ROCK SMASH.
-> Quem sabe você não encontra alguns\n
-> POKéMON usando ESMAGA-PEDRA?
+> Quem sabe você não encontra\n
+> alguns POKéMON usando\l
+> ESMAGA-PEDRA?
 
 @ gBirchDexRatingText_LessThan130
 < You should get some more POKéMON\n
 < by trading with others.
-> Tente conseguir mais POKéMON fazendo\n
-> trocas com outras pessoas.
+> Tente conseguir mais POKéMON\n
+> fazendo trocas com outras\l
+> pessoas.
 
 @ gBirchDexRatingText_LessThan140
 < I've heard of POKéMON that evolve\n
@@ -115,25 +120,27 @@
 < I had no idea that there were so\n
 < many POKéMON species in the HOENN\l
 < region.
-> Nem eu sabia que havia tantas espécies\n
-> de POKéMON na região de HOENN.
+> Nem eu sabia que havia tantas\n
+> espécies de POKéMON na região de\l
+> HOENN.
 
 @ gBirchDexRatingText_LessThan160
 < On occasion, some POKéMON appear\n
 < in large numbers like outbreaks.\p
 < Don't miss opportunities like\n
 < those.
-> Às vezes, certos POKéMON aparecem em\n
-> grandes bandos de uma hora pra outra.\p
+> Às vezes, certos POKéMON aparecem\n
+> em grandes bandos de uma hora pra\l
+> outra.\p
 > Não perca essas oportunidades.
 
 @ gBirchDexRatingText_LessThan170
 < One can get a very good idea about\n
 < the POKéMON of the HOENN region\l
 < by looking through your POKéDEX.
-> Só de consultar a sua POKéDEX, já dá pra\n
-> ter uma ótima ideia dos POKéMON que\l
-> vivem em HOENN.
+> Só de consultar a sua POKéDEX, já\n
+> dá pra ter uma ótima ideia dos\l
+> POKéMON que vivem em HOENN.
 
 @ gBirchDexRatingText_LessThan180
 < I would say you already qualify as\n
@@ -145,20 +152,22 @@
 @ gBirchDexRatingText_LessThan190
 < With a POKéDEX this complete,\n
 < you're a real professional at this!
-> Com uma POKéDEX tão completa, você já é\n
-> profissional no assunto!
+> Com uma POKéDEX tão completa, você\n
+> já é profissional no assunto!
 
 @ gBirchDexRatingText_LessThan200
 < You're very close to completing\n
 < this POKéDEX.\l
 < I can feel it in my bones!
-> Falta muito pouco pra completar esta\n
-> POKéDEX. Tenho um pressentimento!
+> Falta muito pouco pra completar\n
+> esta POKéDEX. Tenho um\l
+> pressentimento!
 
 @ gBirchDexRatingText_DexCompleted
 < Congratulations!\n
 < Your POKéDEX is complete!
-> Parabéns! Sua POKéDEX está completa!
+> Parabéns! Sua POKéDEX está\n
+> completa!
 
 @ gBirchDexRatingText_OnANationwideBasis
 < Hmhm…\n
@@ -167,4 +176,5 @@
 < and you've caught {STR_VAR_2} POKéMON…
 > Hum, hum…\n
 > Em todo o país…\p
-> Você viu {STR_VAR_1} POKéMON e capturou {STR_VAR_2}…
+> Você viu {STR_VAR_1} POKéMON e capturou\n
+> {STR_VAR_2}…

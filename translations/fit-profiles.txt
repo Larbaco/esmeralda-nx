@@ -564,7 +564,7 @@ var key MossdeepCity_House4_Text_YouMadeSecretBaseNearX STR_VAR_1=120
 var key MossdeepCity_SpaceCenter_1F_Text_*SuccessfulLaunchNumber STR_VAR_1=24
 # GetDaysUntilPacifidlogTMAvailable returns a u16, even after clock changes.
 var key PacifidlogTown_House2_Text_GetGoodTMInXDays STR_VAR_1=30
-use field file data/text/pokedex_rating.inc
+use call file data/text/pokedex_rating.inc
 # Seen/caught totals are bounded by the National Dex.
 var file data/text/pokedex_rating.inc STR_VAR_1=18 STR_VAR_2=18
 use field file data/text/move_tutors.inc
@@ -673,3 +673,66 @@ use field file data/text/questionnaire.inc
 var key sText_MysteryGiftStampCard STR_VAR_1=18
 var key TrainerHill_Entrance_Text_TrainersUpToFloorX STR_VAR_1=6
 var key TrainerHill_Entrance_Text_ChallengeTime STR_VAR_1=18 STR_VAR_2=12 STR_VAR_3=12
+
+# Both Match Call windows are 28 tiles wide with the portrait at x=0..31.
+# Leave another tile at the right for the advance prompt. Birch also uses
+# his ordinary Pokédex assessments when responding via the PokéNav.
+profile call font=normal width=184 lines=2 scroll=1 var:PLAYER=42 var:RIVAL=42
+use call file data/text/match_call.inc
+var file data/text/match_call.inc STR_VAR_1=60 STR_VAR_2=60 STR_VAR_3=30
+var key MatchCall_*RouteBattleRequestText* STR_VAR_2=120
+var key MatchCall_PersonalizedText1 STR_VAR_2=120
+var key MatchCall_PersonalizedText51 STR_VAR_2=120
+var key MatchCall_PersonalizedText55 STR_VAR_2=120
+var key MatchCall_Battle*Text* STR_VAR_2=144
+# Check page, pokenav_list.c: four independent lines at x=2 in 16 tiles.
+profile contact font=narrow width=126 lines=1
+use contact file src/data/text/match_call_messages.h
+# PokeNav region map: PrintLandmarkNames uses the 12-tile info window.
+profile landmark font=narrow width=96 lines=1
+use landmark file src/landmark.c
+
+# Trading: two 32-pixel sprites for CANCEL, six for bottom prompts.
+# The text message box is 22 tiles by 4.
+profile trade_option font=normal width=64 lines=1
+profile trade_prompt font=normal width=192 lines=1
+profile trade_message font=normal width=176 lines=2
+use trade_option key src/data/trade.h:sText_Cancel
+use trade_option key src/data/trade.h:sText_Summary*
+use trade_option key src/data/trade.h:sText_Trade*
+use trade_prompt key src/data/trade.h:sText_CancelTrade
+use trade_prompt key src/data/trade.h:sText_ChooseAPkmn
+use trade_prompt key src/data/trade.h:sText_IsThisTradeOkay
+use trade_message file src/data/trade.h
+use trade_message file src/mystery_gift_scripts.c
+profile mystery_event font=normal width=175 lines=2
+use mystery_event file src/mystery_event_msg.c
+var file src/mystery_event_msg.c STR_VAR_1=42 STR_VAR_2=42
+
+# Berry Program has a 28x8 body. Results in the Blender have 21 tiles:
+# names take seven, the berry column starts at x=84, numbers align right.
+profile berry_fix font=normal width=224 lines=4
+profile berry_title font=normal width=208 lines=1
+profile berry_game font=small width=112 lines=1
+profile blend_result font=normal width=168 lines=1
+profile blend_stat font=normal width=102 lines=1
+profile blend_player font=normal width=42 lines=1 maxchars=7
+profile blend_tail font=normal width=160 lines=2
+use berry_title key src/berry_fix_program.c:sText_BerryProgramUpdate
+use berry_game key src/berry_fix_program.c:sText_RubySapphire
+use berry_game key src/berry_fix_program.c:sText_Emerald
+use berry_fix file src/berry_fix_program.c
+use blend_player key src/berry_blender.c:sText_Mister
+use blend_player key src/berry_blender.c:sText_Laddie
+use blend_player key src/berry_blender.c:sText_Lassie
+use blend_player key src/berry_blender.c:sText_Master
+use blend_player key src/berry_blender.c:sText_Dude
+use blend_player key src/berry_blender.c:sText_Miss
+use blend_stat key src/berry_blender.c:sText_MaximumSpeed
+use blend_stat key src/berry_blender.c:sText_Time
+use blend_stat key src/berry_blender.c:sText_WasMade
+use blend_result key src/berry_blender.c:sText_BlendingResults
+use blend_result key src/berry_blender.c:sText_Ranking
+use blend_tail key src/berry_blender.c:sText_HasNoBerriesToPut
+use blend_tail key src/berry_blender.c:sText_ApostropheSPokeblockCaseIsFull
+use field file src/berry_blender.c

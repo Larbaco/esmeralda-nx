@@ -1,0 +1,1110 @@
+@ MatchCall_WildBattleText1
+< Hi! {PLAYER}{KUN}, hello!\n
+< This is {STR_VAR_1}.\p
+< I saw this {STR_VAR_2} a while back\n
+< but I couldn't catch it.\p
+< It was so close, too!\n
+< Well, see you again!
+> Oi! Alô, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}.\p
+> Vi um {STR_VAR_2} outro dia, mas não\n
+> consegui capturar.\p
+> Foi por tão pouco! Bom, até a\n
+> próxima!
+
+@ MatchCall_WildBattleText2
+< Hello, {PLAYER}{KUN}.\n
+< It's {STR_VAR_1}.\p
+< I tried to catch a nice {STR_VAR_2}\n
+< a little while ago.\p
+< But, it got away.\n
+< I was sure disappointed!\p
+< Okay, bye!
+> Olá, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\p
+> Agora há pouco, tentei pegar um\n
+> {STR_VAR_2} bem legal.\p
+> Mas ele escapou. Que decepção!\p
+> Bom, tchau!
+
+@ MatchCall_WildBattleText3
+< Hey there, {PLAYER}!\n
+< It's me, {STR_VAR_1}.\p
+< I just took a shot at catching\n
+< this {STR_VAR_2}, but it took off.\p
+< I came oh so close, too!\p
+< It spoiled my day…\n
+< All right, see you!
+> E aí, {PLAYER}! Aqui é {STR_VAR_1}.\p
+> Acabei de tentar pegar um\n
+> {STR_VAR_2}, mas ele se mandou.\p
+> E olha que faltou bem pouquinho!\p
+> Estragou meu dia… Falou, até mais!
+
+@ MatchCall_WildBattleText4
+< Hey, {PLAYER}{KUN}.\n
+< {STR_VAR_1} here.\p
+< You know the POKéMON {STR_VAR_2}?\n
+< I came close to getting one.\p
+< It was just a while back.\n
+< I thought I had it but it escaped.\p
+< If I see it again, I'll get it for\n
+< sure, though.\p
+< Okay, catch you later.
+> Oi, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\p
+> Conhece o POKéMON {STR_VAR_2}?\n
+> Quase peguei um.\p
+> Foi agora há pouco. Achei que já\n
+> era meu, mas ele fugiu.\p
+> Se eu vir esse POKéMON de novo, ele\n
+> não me escapa.\p
+> Tá bom, até mais.
+
+@ MatchCall_WildBattleText5
+< Hiya, {PLAYER}{KUN}!\n
+< It's {STR_VAR_1}.\l
+< Catching any POKéMON lately?\p
+< A little while ago I came close to\n
+< nabbing one, but it got loose.\p
+< Right, take care!
+> Opa, {PLAYER}{KUN}! Aqui é {STR_VAR_1}.\n
+> Tem pegado muitos POKéMON?\p
+> Outro dia quase peguei um, mas ele\n
+> se soltou.\p
+> Bom, se cuida!
+
+@ MatchCall_WildBattleText6
+< Hey, {PLAYER}{KUN}.\n
+< {STR_VAR_1} here.\l
+< Caught any POKéMON lately?\p
+< I nearly nabbed one the other day.\n
+< But it evaded me somehow.\p
+< You take care.
+> Ei, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\n
+> Pegou algum POKéMON ultimamente?\p
+> Quase peguei um outro dia. Mas ele\n
+> deu um jeito de escapar.\p
+> Se cuida.
+
+@ MatchCall_WildBattleText7
+< …Uh, {PLAYER}{KUN}?\n
+< It's me, {STR_VAR_1}.\p
+< Oh, wait! Wait!\n
+< I can catch this {STR_VAR_2}…\p
+< Aaarrrgh! It bolted loose!\n
+< That wasn't just close!
+> …É… {PLAYER}{KUN}? Sou eu, {STR_VAR_1}.\p
+> Ah, espera! Espera! Dá pra pegar\n
+> esse {STR_VAR_2}…\p
+> Aaaargh! Ele escapou! E olha que eu\n
+> já tava com ele na mão!
+
+@ MatchCall_WildBattleText8
+< Oh, {PLAYER}{KUN}, how do you do?\n
+< This is {STR_VAR_1} speaking.\p
+< Have you had success catching\n
+< POKéMON lately?\p
+< I came very close a little while\n
+< ago, but my target got free.\p
+< I need to try harder!\n
+< See you again!
+> Ah, {PLAYER}{KUN}, como vai? Quem fala é\n
+> {STR_VAR_1}.\p
+> Tem tido sorte nas capturas de\n
+> POKéMON?\p
+> Há pouco, cheguei bem perto de\n
+> pegar um, mas ele se soltou.\p
+> Preciso me esforçar mais! Até a\n
+> próxima!
+
+@ MatchCall_WildBattleText9
+< Oh, {PLAYER}{KUN}, hi there!\n
+< This is {STR_VAR_1}!\p
+< So? Are you getting more POKéMON\n
+< together?\p
+< I'm having a rotten time of it!\n
+< They all get away from me!\p
+< See you!
+> Ah, oi, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}!\p
+> E aí? Já juntou mais POKéMON?\p
+> Eu tô numa maré de azar! Todos\n
+> escapam de mim!\p
+> Até mais!
+
+@ MatchCall_WildBattleText10
+< Oh, {PLAYER}{KUN}, hello…\n
+< This is {STR_VAR_1}.\p
+< Listen, I came within a whisker of\n
+< catching this {STR_VAR_2}…\p
+< But, it gave me the slip…\p
+< I need to try harder.\n
+< See you around.
+> Ah, olá, {PLAYER}{KUN}… Aqui é\n
+> {STR_VAR_1}.\p
+> Sabe, faltou um tiquinho pra eu\n
+> pegar um {STR_VAR_2}…\p
+> Mas ele me deu um baile e fugiu…\p
+> Preciso me esforçar mais. Até por\n
+> aí.
+
+@ MatchCall_WildBattleText11
+< Ah, {PLAYER}{KUN}.\n
+< This is {STR_VAR_1}.\l
+< How are things with you?\p
+< I tried to catch a wild {STR_VAR_2}\n
+< earlier, but it managed to flee.\p
+< I feel defeated…
+> Ah, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\n
+> Como vão as coisas?\p
+> Tentei capturar um {STR_VAR_2}\n
+> selvagem há pouco, mas ele\l
+> conseguiu fugir.\p
+> Que sensação de derrota…
+
+@ MatchCall_WildBattleText12
+< Hello, {PLAYER}{KUN}.\n
+< It's me, {STR_VAR_1}.\l
+< Are you still catching POKéMON?\p
+< I've been trying to catch them\n
+< myself, but it's not so easy.\p
+< The way of POKéMON is deep!
+> Olá, {PLAYER}{KUN}. Sou eu, {STR_VAR_1}.\n
+> Continua pegando POKéMON?\p
+> Também tenho tentado, mas não é\n
+> tão fácil assim.\p
+> O mundo dos POKéMON tem muito a\n
+> ensinar!
+
+@ MatchCall_WildBattleText13
+< Ah, hello, {PLAYER}{KUN}!\n
+< This is {STR_VAR_1}!\l
+< Have you been catching POKéMON?\p
+< I've been trying to catch them\n
+< myself, but with little success.\p
+< The way of POKéMON is deep!
+> Ah, olá, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}! Tem capturado\l
+> POKéMON?\p
+> Eu bem que tenho tentado, mas sem\n
+> muito sucesso.\p
+> O mundo dos POKéMON tem muito a\n
+> ensinar!
+
+@ MatchCall_WildBattleText14
+< Oh, hi, {PLAYER}{KUN}, how do you do?\n
+< This is {STR_VAR_1}.\p
+< Just now, I tried to catch a cute\n
+< {STR_VAR_2}.\p
+< It got away, though!\n
+< Oh, you bet I was disappointed!\p
+< Bye-bye!
+> Ah, oi, {PLAYER}{KUN}, como vai? Aqui é\n
+> {STR_VAR_1}.\p
+> Acabei de tentar pegar um\n
+> {STR_VAR_2} tão fofo!\p
+> Mas ele fugiu! Nem imagina a minha\n
+> decepção!\p
+> Tchauzinho!
+
+@ MatchCall_WildBattleText15
+< Hey, {PLAYER}!\n
+< This is {STR_VAR_1}!\p
+< I've been thinking about trying\n
+< to catch me some POKéMON.\p
+< But I can't seem to find any.\n
+< It's a real puzzler for me!\p
+< I'm at my wit's end!\n
+< See you around!
+> Ei, {PLAYER}! Aqui é {STR_VAR_1}!\p
+> Tava pensando em sair pra pegar\n
+> uns POKéMON.\p
+> Mas não acho nenhum. Que mistério!\p
+> Já não sei mais o que fazer! Até por\n
+> aí!
+
+@ MatchCall_NegativeBattleText1
+< Hi! {PLAYER}{KUN}, hello!\n
+< This is {STR_VAR_1}.\p
+< I tried battling another TRAINER,\n
+< but I lost.\p
+< It was really disappointing.\n
+< Well, see you again!
+> Oi! Alô, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}.\p
+> Fui batalhar com outro TREINADOR,\n
+> mas perdi.\p
+> Que decepção! Bom, até a próxima!
+
+@ MatchCall_NegativeBattleText2
+< Hello, {PLAYER}{KUN}.\n
+< It's {STR_VAR_1}.\p
+< I challenged someone else after\n
+< we battled.\p
+< I came close, but I ended up\n
+< losing. Oh, well!
+> Olá, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\p
+> Depois da nossa batalha, desafiei\n
+> outra pessoa.\p
+> Quase ganhei, mas acabei perdendo.\n
+> Fazer o quê!
+
+@ MatchCall_NegativeBattleText3
+< Hey there, {PLAYER}!\n
+< It's me, {STR_VAR_1}.\p
+< I just got cleaned in a battle.\p
+< I guess I need to raise my team\n
+< some more!
+> E aí, {PLAYER}! Sou eu, {STR_VAR_1}.\p
+> Acabei de levar uma surra numa\n
+> batalha.\p
+> Acho que preciso treinar mais minha\n
+> equipe!
+
+@ MatchCall_NegativeBattleText4
+< Hey, {PLAYER}.\n
+< {STR_VAR_1} here.\p
+< I tried another battle yesterday,\n
+< but I couldn't pull out the win.\p
+< My team needs more raising.\n
+< Okay, catch you later.
+> Ei, {PLAYER}. Aqui é {STR_VAR_1}.\p
+> Tentei outra batalha ontem, mas\n
+> não consegui vencer.\p
+> Minha equipe precisa de mais\n
+> treino. Beleza, até mais.
+
+@ MatchCall_NegativeBattleText5
+< Hiya, {PLAYER}!\n
+< It's {STR_VAR_1}.\p
+< How are things with you?\p
+< I've been battling on,\n
+< but I haven't won very often.\p
+< I can't get it together.\n
+< Right, take care!
+> Opa, {PLAYER}! Aqui é {STR_VAR_1}.\p
+> Como vão as coisas?\p
+> Continuo batalhando, mas não\n
+> tenho ganhado muito.\p
+> Não consigo acertar o passo. Bom,\n
+> se cuida!
+
+@ MatchCall_NegativeBattleText6
+< Hey, {PLAYER}.\n
+< {STR_VAR_1} here.\p
+< How's it going for you?\p
+< I've been battling hard lately,\n
+< but to little success.\p
+< I can't get into the groove.\n
+< You take care.
+> Ei, {PLAYER}. Aqui é {STR_VAR_1}.\p
+> Como vão as coisas por aí?\p
+> Ando batalhando pra valer, mas sem\n
+> muito sucesso.\p
+> Não consigo entrar no ritmo. Se\n
+> cuida.
+
+@ MatchCall_NegativeBattleText7
+< {STR_VAR_1} here.\n
+< How's it going lately?\p
+< I lost a battle yesterday,\n
+< and it's filled my thoughts.\p
+< I have to devise a plan…\n
+< See you.
+> Aqui é {STR_VAR_1}. Como anda a\n
+> vida?\p
+> Perdi uma batalha ontem e não\n
+> consigo pensar em outra coisa.\p
+> Preciso bolar um plano… Até mais.
+
+@ MatchCall_NegativeBattleText8
+< Oh, {PLAYER}{KUN}, how do you do?\n
+< This is {STR_VAR_1} speaking.\p
+< How are your POKéMON doing?\n
+< I lost a match the other day.\p
+< I need to try harder!\n
+< See you again!
+> Ah, {PLAYER}{KUN}, como vai? Quem fala é\n
+> {STR_VAR_1}.\p
+> Como estão seus POKéMON? Perdi\n
+> uma batalha outro dia.\p
+> Preciso me esforçar mais! Até a\n
+> próxima!
+
+@ MatchCall_NegativeBattleText9
+< Oh, {PLAYER}{KUN}, hi there!\n
+< This is {STR_VAR_1}!\p
+< Listen, listen, you have to hear\n
+< this!\p
+< I had a POKéMON battle earlier,\n
+< but I lost at the last second.\p
+< Oh, it burns me up!
+> Ah, oi, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}!\p
+> Escuta, escuta! Você precisa ouvir\n
+> essa!\p
+> Tive uma batalha POKéMON agora há\n
+> pouco, mas perdi no último segundo.\p
+> Ai, que raiva!
+
+@ MatchCall_NegativeBattleText10
+< Oh, {PLAYER}{KUN}, hello…\n
+< This is {STR_VAR_1}.\p
+< A little earlier, I was in a battle.\n
+< I lost, though.\p
+< I need to raise my POKéMON more.\n
+< See you around.
+> Ah, olá, {PLAYER}{KUN}… Aqui é\n
+> {STR_VAR_1}.\p
+> Participei de uma batalha há pouco.\n
+> Mas perdi.\p
+> Preciso treinar mais meus POKéMON.\n
+> Até por aí.
+
+@ MatchCall_NegativeBattleText11
+< Ah, {PLAYER}{KUN}.\n
+< This is {STR_VAR_1}.\l
+< How are your POKéMON?\p
+< I just lost yet another battle.\p
+< Well, see you!
+> Ah, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\n
+> Como estão seus POKéMON?\p
+> Acabei de perder mais uma batalha.\p
+> Bom, até mais!
+
+@ MatchCall_NegativeBattleText12
+< Hello, {PLAYER}{KUN}.\n
+< It's me, {STR_VAR_1}.\l
+< Are you still battling hard?\p
+< As for me, I lost recently, so I've\n
+< been training my team all over.\p
+< Let's meet again.
+> Olá, {PLAYER}{KUN}. Sou eu, {STR_VAR_1}.\n
+> Continua firme nas batalhas?\p
+> Eu perdi uma há pouco tempo, então\n
+> recomecei o treino da equipe do\l
+> zero.\p
+> Vamos nos ver de novo.
+
+@ MatchCall_NegativeBattleText13
+< Ah, hello, {PLAYER}{KUN}!\n
+< This is {STR_VAR_1}!\p
+< I hope you've been keeping well.\p
+< I was in a battle just a little\n
+< while before this.\p
+< {PLAYER}{KUN}, try to be active like me.\n
+< See you again!
+> Ah, olá, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}!\p
+> Espero que esteja tudo bem com\n
+> você.\p
+> Eu estava batalhando até agora há\n
+> pouco.\p
+> {PLAYER}{KUN}, procure se mexer como\n
+> eu. Até a próxima!
+
+@ MatchCall_NegativeBattleText14
+< Oh, hi, {PLAYER}{KUN}.\n
+< This is {STR_VAR_1}.\p
+< Are you doing good?\p
+< You should go home every so often,\n
+< though.\p
+< Bye-bye!
+> Ah, oi, {PLAYER}{KUN}. Aqui é\n
+> {STR_VAR_1}.\p
+> Tudo bem por aí?\p
+> Não se esqueça de voltar pra casa\n
+> de vez em quando, viu?\p
+> Tchauzinho!
+
+@ MatchCall_PositiveBattleText1
+< Hi! {PLAYER}{KUN}, hello!\n
+< This is {STR_VAR_1}!\p
+< I battled another TRAINER earlier.\n
+< I won! I won!\p
+< My {STR_VAR_2} really worked hard\n
+< for me. This is so great!
+> Oi! Alô, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}!\p
+> Batalhei com outro TREINADOR\n
+> agora há pouco. Ganhei! Ganhei!\p
+> Meu {STR_VAR_2} deu tudo de si por\n
+> mim. Que demais!
+
+@ MatchCall_PositiveBattleText2
+< Hello, {PLAYER}{KUN}!\n
+< It's {STR_VAR_1}!\p
+< I had a battle yesterday and\n
+< I won! It's fantastic!
+> Olá, {PLAYER}{KUN}! Aqui é {STR_VAR_1}!\p
+> Ontem tive uma batalha e ganhei!\n
+> Que maravilha!
+
+@ MatchCall_PositiveBattleText3
+< Hey there, {PLAYER}!\n
+< It's me, {STR_VAR_1}!\l
+< How's your battling?\p
+< Me, I had a battle the other day,\n
+< and my {STR_VAR_2} came up huge!\p
+< The next time I battle you,\n
+< {PLAYER}, it won't be me losing!
+> E aí, {PLAYER}! Sou eu,\n
+> {STR_VAR_1}! Como vão as batalhas?\p
+> Batalhei outro dia e meu\n
+> {STR_VAR_2} arrasou!\p
+> Na nossa próxima batalha,\n
+> {PLAYER}, quem vai perder não sou\l
+> eu!
+
+@ MatchCall_PositiveBattleText4
+< Hey, {PLAYER}.\n
+< {STR_VAR_1} here.\p
+< I had a match earlier.\n
+< I managed to win, but it was close.\p
+< My {STR_VAR_2} put on one\n
+< inspired showing.
+> Ei, {PLAYER}. Aqui é {STR_VAR_1}.\p
+> Tive uma batalha há pouco. Ganhei\n
+> por um triz.\p
+> Meu {STR_VAR_2} teve uma atuação\n
+> inspirada.
+
+@ MatchCall_PositiveBattleText5
+< Hiya, {PLAYER}{KUN}!\n
+< It's {STR_VAR_1}.\p
+< How are things with you?\n
+< Battling much?\p
+< I just won a while back!\n
+< My {STR_VAR_2} was brilliant!\p
+< You wait. I'm going to beat you\n
+< next time! Right, take care!
+> Opa, {PLAYER}{KUN}! Aqui é {STR_VAR_1}.\p
+> Como vão as coisas? Tem batalhado\n
+> muito?\p
+> Acabei de vencer uma batalha! Meu\n
+> {STR_VAR_2} brilhou!\p
+> Espere só. Na próxima eu te venço!\n
+> Bom, se cuida!
+
+@ MatchCall_PositiveBattleText6
+< Hey, {PLAYER}{KUN}.\n
+< {STR_VAR_1} here.\p
+< How's it going for you?\p
+< I've been riding a hot streak.\n
+< Why, I just won a battle.\p
+< When we have our next battle,\n
+< I'm sure not going to lose!
+> Ei, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\p
+> Como vão as coisas por aí?\p
+> Estou numa maré de sorte. Acabei\n
+> de ganhar outra batalha.\p
+> Na próxima vez que a gente se\n
+> enfrentar, não vou perder!
+
+@ MatchCall_PositiveBattleText7
+< {PLAYER}{KUN}?\n
+< {STR_VAR_1} here.\p
+< My {STR_VAR_2} is a force!\n
+< It won me another battle just now!\p
+< I can't wait to have a rematch\n
+< with you.
+> {PLAYER}{KUN}? Aqui é {STR_VAR_1}.\p
+> Meu {STR_VAR_2} é uma força da\n
+> natureza! Acabou de ganhar outra\l
+> batalha pra mim!\p
+> Mal posso esperar pela revanche\n
+> com você.
+
+@ MatchCall_PositiveBattleText8
+< Oh, {PLAYER}{KUN}, how do you do?\n
+< This is {STR_VAR_1} speaking.\p
+< I hope you've been well.\n
+< I wanted to tell you I just won.\p
+< My {STR_VAR_2} worked especially\n
+< hard to get the win.\p
+< See you again!
+> Ah, {PLAYER}{KUN}, como vai? Quem fala é\n
+> {STR_VAR_1}.\p
+> Espero que esteja tudo bem. Queria\n
+> contar que acabei de ganhar.\p
+> Meu {STR_VAR_2}, em especial, se\n
+> esforçou muito pela vitória.\p
+> Até a próxima!
+
+@ MatchCall_PositiveBattleText9
+< Oh, {PLAYER}{KUN}, hi there!\n
+< This is {STR_VAR_1}!\p
+< How are your POKéMON holding up?\n
+< Mine just won a battle!\p
+< My {STR_VAR_2} was spectacular,\n
+< I must say!\p
+< I wish I could've shown you!\n
+< See you again!
+> Ah, oi, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}!\p
+> Como estão seus POKéMON? Os meus\n
+> acabaram de vencer uma batalha!\p
+> Tenho que dizer, meu {STR_VAR_2}\n
+> deu um espetáculo!\p
+> Queria que você tivesse visto! Até\n
+> a próxima!
+
+@ MatchCall_PositiveBattleText10
+< Oh, {PLAYER}{KUN}, hello…\n
+< This is {STR_VAR_1}.\p
+< How has life been treating you?\p
+< My POKéMON appear to be charged\n
+< with energy.\p
+< I just won a battle with them.\n
+< See you around.
+> Ah, olá, {PLAYER}{KUN}… Aqui é\n
+> {STR_VAR_1}.\p
+> Como anda a vida?\p
+> Meus POKéMON parecem cheios de\n
+> energia.\p
+> Acabei de ganhar uma batalha com\n
+> eles. Até por aí.
+
+@ MatchCall_PositiveBattleText11
+< Ah, {PLAYER}{KUN}.\n
+< This is {STR_VAR_1}.\p
+< Been in any battles lately?\n
+< I just won another one today!\p
+< I'm on a roll! Gahahaha!\n
+< Well, see you!
+> Ah, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\p
+> Tem batalhado ultimamente? Hoje\n
+> ganhei mais uma!\p
+> Ninguém me segura! Gahahaha! Bom,\n
+> até mais!
+
+@ MatchCall_PositiveBattleText12
+< Hello, {PLAYER}{KUN}.\n
+< It's me, {STR_VAR_1}.\p
+< I trust you've been well?\n
+< I'm still bursting with life!\p
+< Why, just now, I won another match.\n
+< I'm not stepping aside to you\l
+< youngsters yet!
+> Olá, {PLAYER}{KUN}. Sou eu, {STR_VAR_1}.\p
+> Está tudo bem, espero! Eu continuo\n
+> com a corda toda!\p
+> Pois não é que acabei de ganhar\n
+> outra batalha? Ainda não vou dar\l
+> lugar à garotada!
+
+@ MatchCall_PositiveBattleText13
+< Ah, hello, {PLAYER}{KUN}!\n
+< This is {STR_VAR_1}!\p
+< I hope you've been keeping well.\n
+< I still have a bounce in my step!\p
+< Why, I just won a battle yet again.\n
+< Oh, I won't lose to young people\l
+< quite yet!\p
+< See you again!
+> Ah, olá, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}!\p
+> Espero que esteja tudo bem. Eu\n
+> ainda tenho muita disposição!\p
+> Acabei de vencer mais uma batalha.\n
+> Ainda não vou perder pra essa\l
+> juventude!\p
+> Até a próxima!
+
+@ MatchCall_PositiveBattleText14
+< Oh, hi, {PLAYER}{KUN}.\n
+< This is {STR_VAR_1}.\p
+< I was in a battle recently, and my\n
+< {STR_VAR_2} was exceptional!\p
+< I wish you could have seen it,\n
+< {PLAYER}{KUN}. Bye-bye!
+> Ah, oi, {PLAYER}{KUN}. Aqui é\n
+> {STR_VAR_1}.\p
+> Batalhei há pouco e meu\n
+> {STR_VAR_2} foi excepcional!\p
+> Queria que você tivesse visto,\n
+> {PLAYER}{KUN}. Tchauzinho!
+
+@ MatchCall_SameRouteBattleRequestText1
+< Hi! {PLAYER}, hello!\n
+< This is {STR_VAR_1}.\p
+< Huh? Wait, you're near\n
+< {STR_VAR_2}?\p
+< Oh, wow, we have to battle, then!\n
+< I'll be waiting! See you!
+> Oi! Alô, {PLAYER}! Aqui é\n
+> {STR_VAR_1}.\p
+> Hã? Espera, você está perto de\n
+> {STR_VAR_2}?\p
+> Uau, então temos que batalhar! Vou\n
+> te esperar! Até mais!
+
+@ MatchCall_SameRouteBattleRequestText2
+< Hello, {PLAYER}!\n
+< It's {STR_VAR_1}.\p
+< Oh? You happen to be around\n
+< {STR_VAR_2} right now?\p
+< Would you like to battle now?\n
+< I'll wait for you! See you!
+> Olá, {PLAYER}! Aqui é {STR_VAR_1}.\p
+> Ah, por acaso você está perto de\n
+> {STR_VAR_2} agora?\p
+> Quer batalhar? Vou te esperar! Até\n
+> mais!
+
+@ MatchCall_SameRouteBattleRequestText3
+< Hey there, {PLAYER}!\n
+< It's me, {STR_VAR_1}.\p
+< Oh, hey, are you near\n
+< {STR_VAR_2} right now?\p
+< How would you like to battle with\n
+< me right now?\p
+< I'm not losing again!\n
+< I'll be waiting! Catch you soon!
+> E aí, {PLAYER}! Sou eu, {STR_VAR_1}.\p
+> Ei, você tá perto de\n
+> {STR_VAR_2} agora?\p
+> Que tal batalhar comigo agora\n
+> mesmo?\p
+> Não vou perder de novo! Tô te\n
+> esperando! Até já!
+
+@ MatchCall_SameRouteBattleRequestText4
+< Hey, {PLAYER}{KUN}.\n
+< {STR_VAR_1} here.\p
+< Whereabouts are you now?\n
+< Huh? {STR_VAR_2}?\p
+< Want to battle now?\n
+< I'll wait for you. See you!
+> Ei, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\p
+> Por onde você anda? Hã?\n
+> {STR_VAR_2}?\p
+> Quer batalhar agora? Vou te\n
+> esperar. Até mais!
+
+@ MatchCall_SameRouteBattleRequestText5
+< Hiya, {PLAYER}{KUN}!\n
+< It's {STR_VAR_1}.\l
+< How are things with you?\p
+< You're where now?\n
+< {STR_VAR_2}?\p
+< Well, how about we have a quick\n
+< rematch right away?\p
+< I'll keep an eye out for you.\n
+< See you soon!
+> Opa, {PLAYER}{KUN}! Aqui é {STR_VAR_1}.\n
+> Como vão as coisas?\p
+> Você tá onde agora?\n
+> {STR_VAR_2}?\p
+> Bom, que tal uma revanche rapidinha\n
+> agora mesmo?\p
+> Vou ficar de olho pra ver se você\n
+> aparece. Até já!
+
+@ MatchCall_SameRouteBattleRequestText6
+< Hey, {PLAYER}{KUN}.\n
+< {STR_VAR_1} here.\l
+< How are your POKéMON keeping?\p
+< Oh, is that right? You're around\n
+< {STR_VAR_2}?\p
+< Well, then, we'd better have\n
+< a rematch.\p
+< I can wait, sure.\n
+< See you!
+> Ei, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\n
+> Como estão seus POKéMON?\p
+> Ah, é mesmo? Você tá perto de\n
+> {STR_VAR_2}?\p
+> Bom, então tá na hora de uma\n
+> revanche.\p
+> Claro, posso esperar. Até mais!
+
+@ MatchCall_SameRouteBattleRequestText7
+< …Er, {PLAYER}{KUN}?\n
+< {STR_VAR_1} here…\p
+< Oh, you happen to be around\n
+< {STR_VAR_2}?\p
+< Then, let's battle.\n
+< Right away, I mean.\p
+< I'll show you my POKéMON.\n
+< I'll wait for you.
+> …É… {PLAYER}{KUN}? Aqui é {STR_VAR_1}…\p
+> Ah, por acaso você tá perto de\n
+> {STR_VAR_2}?\p
+> Então vamos batalhar. Agora mesmo,\n
+> quero dizer.\p
+> Vou te mostrar meus POKéMON. Vou\n
+> te esperar.
+
+@ MatchCall_SameRouteBattleRequestText8
+< Oh, {PLAYER}{KUN}, how do you do?\n
+< This is {STR_VAR_1} speaking.\p
+< I hope you're doing well.\n
+< Oh, you're near {STR_VAR_2}.\p
+< Would you like to have a battle\n
+< with me, then?\p
+< I'll wait for you.\n
+< See you soon!
+> Ah, {PLAYER}{KUN}, como vai? Quem fala é\n
+> {STR_VAR_1}.\p
+> Espero que esteja tudo bem. Ah,\n
+> você está perto de\l
+> {STR_VAR_2}.\p
+> Nesse caso, gostaria de batalhar\n
+> comigo?\p
+> Vou esperar por você. Até breve!
+
+@ MatchCall_SameRouteBattleRequestText9
+< Oh, {PLAYER}{KUN}, hi there!\n
+< This is {STR_VAR_1}!\p
+< Are you keeping up?\n
+< Oh, you're near {STR_VAR_2}?\p
+< Oh, well, then don't you think we\n
+< should battle?\p
+< Don't keep me waiting too long!
+> Ah, oi, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}!\p
+> Tudo em ordem? Ah, você tá perto de\n
+> {STR_VAR_2}?\p
+> Então não acha que a gente devia\n
+> batalhar?\p
+> Não me faça esperar muito!
+
+@ MatchCall_SameRouteBattleRequestText10
+< Oh, {PLAYER}{KUN}, hello…\n
+< This is {STR_VAR_1}.\p
+< How are things with you?\n
+< Oh, you're near {STR_VAR_2}.\p
+< We should have a battle now, then.\p
+< I'm ready and waiting.\n
+< Be quick!
+> Ah, olá, {PLAYER}{KUN}… Aqui é\n
+> {STR_VAR_1}.\p
+> Como vão as coisas? Ah, você está\n
+> perto de {STR_VAR_2}.\p
+> Então vamos batalhar agora.\p
+> Já estou à sua espera. Depressa!
+
+@ MatchCall_SameRouteBattleRequestText11
+< Ah, {PLAYER}{KUN}.\n
+< This is {STR_VAR_1}.\p
+< Ah, so where you are now is\n
+< {STR_VAR_2}?\p
+< Well, then, we just have to have\n
+< a battle, don't you think?\p
+< I'll wait around for you!\n
+< See you real quick!
+> Ah, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\p
+> Ah, então você está em\n
+> {STR_VAR_2}?\p
+> Nesse caso, não dá pra ficar sem\n
+> uma batalha, não acha?\p
+> Vou te esperar por aqui! Até já!
+
+@ MatchCall_SameRouteBattleRequestText12
+< Hello, {PLAYER}{KUN}.\n
+< It's me, {STR_VAR_1}.\l
+< Where might you be now?\p
+< {STR_VAR_2}?\n
+< That's quite close by!\p
+< What do you say we have a battle\n
+< now?\p
+< I can wait.\n
+< See you!
+> Olá, {PLAYER}{KUN}. Sou eu, {STR_VAR_1}.\n
+> Por onde anda agora?\p
+> {STR_VAR_2}? É bem aqui\n
+> perto!\p
+> Que tal uma batalha agora?\p
+> Posso esperar. Até mais!
+
+@ MatchCall_SameRouteBattleRequestText13
+< Ah, hello, {PLAYER}{KUN}!\n
+< This is {STR_VAR_1}!\p
+< I hope you've been keeping well.\n
+< Oh, you're near {STR_VAR_2}?\p
+< Since that's not very far away,\n
+< come see me for a battle.\p
+< I'll wait for you.\n
+< Bye for now.
+> Ah, olá, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}!\p
+> Espero que esteja tudo bem. Ah,\n
+> você está perto de\l
+> {STR_VAR_2}?\p
+> Já que não está longe, venha me ver\n
+> pra uma batalha.\p
+> Vou esperar por você. Até daqui a\n
+> pouco.
+
+@ MatchCall_SameRouteBattleRequestText14
+< Oh, hi, {PLAYER}{KUN}.\n
+< This is {STR_VAR_1}.\p
+< You're what? …{STR_VAR_2}?\n
+< That's very close.\p
+< Don't you think we ought to have\n
+< a battle?\p
+< I'll be looking for you!\n
+< Bye-bye!
+> Ah, oi, {PLAYER}{KUN}. Aqui é\n
+> {STR_VAR_1}.\p
+> Onde você tá?\n
+> …{STR_VAR_2}? Fica bem\l
+> pertinho.\p
+> Não acha que a gente devia\n
+> batalhar?\p
+> Vou ver se te encontro!\n
+> Tchauzinho!
+
+@ MatchCall_DifferentRouteBattleRequestText1
+< Hi! {PLAYER}, hello!\n
+< This is {STR_VAR_1}.\p
+< Want to have a battle with me?\p
+< I'll be waiting for you around\n
+< {STR_VAR_2}!
+> Oi! Alô, {PLAYER}! Aqui é\n
+> {STR_VAR_1}.\p
+> Quer batalhar comigo?\p
+> Vou te esperar perto de\n
+> {STR_VAR_2}!
+
+@ MatchCall_DifferentRouteBattleRequestText2
+< Hello, {PLAYER}!\n
+< It's {STR_VAR_1}.\p
+< Would you like to have a battle\n
+< with me again?\p
+< You can find me around\n
+< {STR_VAR_2}. I'll be waiting!
+> Olá, {PLAYER}! Aqui é {STR_VAR_1}.\p
+> Quer batalhar comigo de novo?\p
+> Pode me encontrar perto de\n
+> {STR_VAR_2}. Vou te\l
+> esperar!
+
+@ MatchCall_DifferentRouteBattleRequestText3
+< Hey there, {PLAYER}!\n
+< It's me, {STR_VAR_1}.\p
+< My POKéMON have grown a lot\n
+< tougher since last time.\p
+< I want to see how strong they've\n
+< become with your POKéMON, {PLAYER}.\p
+< So, let's have a battle!\p
+< I'll be waiting for you around\n
+< {STR_VAR_2}.
+> E aí, {PLAYER}! Sou eu, {STR_VAR_1}.\p
+> Meus POKéMON ficaram bem mais\n
+> fortes desde a última vez.\p
+> Quero testar essa força contra os\n
+> seus POKéMON, {PLAYER}.\p
+> Então vamos batalhar!\p
+> Vou te esperar perto de\n
+> {STR_VAR_2}.
+
+@ MatchCall_DifferentRouteBattleRequestText4
+< Hey, {PLAYER}{KUN}.\n
+< {STR_VAR_1} here.\l
+< How are things with you?\p
+< My POKéMON have grown pretty\n
+< tough lately.\p
+< Hey, how would you like to have\n
+< another battle with me?\p
+< Let's meet up around\n
+< {STR_VAR_2}, okay?
+> Ei, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\n
+> Como vão as coisas?\p
+> Meus POKéMON andam bem fortes.\p
+> Ei, que tal mais uma batalha\n
+> comigo?\p
+> A gente se encontra perto de\n
+> {STR_VAR_2}, tá?
+
+@ MatchCall_DifferentRouteBattleRequestText5
+< Hiya, {PLAYER}{KUN}!\n
+< It's {STR_VAR_1}.\p
+< My POKéMON are growing up in\n
+< decent ways.\p
+< I'd really like to have another\n
+< battle with you.\p
+< I'll keep an eye out for you around\n
+< {STR_VAR_2}. See you soon!
+> Opa, {PLAYER}{KUN}! Aqui é {STR_VAR_1}.\p
+> Meus POKéMON estão progredindo\n
+> bem.\p
+> Tô com muita vontade de batalhar\n
+> com você de novo.\p
+> Vou ficar de olho pra ver se você\n
+> aparece perto de\l
+> {STR_VAR_2}. Até já!
+
+@ MatchCall_DifferentRouteBattleRequestText6
+< Hey, {PLAYER}{KUN}.\n
+< {STR_VAR_1} here.\l
+< I hope you're on top of things.\p
+< I was thinking I'd like another\n
+< battle with you. What do you say?\p
+< If you feel like a battle,\n
+< come to {STR_VAR_2}.\p
+< See you!
+> Ei, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\n
+> Espero que esteja tudo em ordem.\p
+> Eu queria batalhar com você de\n
+> novo. O que me diz?\p
+> Se quiser, venha até\n
+> {STR_VAR_2}.\p
+> Até mais!
+
+@ MatchCall_DifferentRouteBattleRequestText7
+< …Er, {PLAYER}{KUN}?\n
+< {STR_VAR_1} here…\l
+< So? Are your POKéMON growing?\p
+< Mine sure got stronger.\n
+< I'd like to show you.\p
+< I'll be around {STR_VAR_2}.\n
+< Come see me for a match.\p
+< See you around.
+> …É… {PLAYER}{KUN}? Aqui é {STR_VAR_1}…\n
+> E aí, seus POKéMON estão\l
+> crescendo?\p
+> Os meus ficaram bem mais fortes.\n
+> Queria te mostrar.\p
+> Vou ficar perto de\n
+> {STR_VAR_2}. Venha\l
+> batalhar comigo.\p
+> Até por aí.
+
+@ MatchCall_DifferentRouteBattleRequestText8
+< Oh, {PLAYER}{KUN}, how do you do?\n
+< This is {STR_VAR_1} speaking.\p
+< I hope you're doing well.\n
+< My POKéMON are very frisky.\p
+< If you're ever in the area, please\n
+< give me a rematch.\p
+< I'll be around {STR_VAR_2}.\n
+< Until then, good-bye!
+> Ah, {PLAYER}{KUN}, como vai? Quem fala é\n
+> {STR_VAR_1}.\p
+> Espero que esteja tudo bem. Meus\n
+> POKéMON estão muito animados.\p
+> Se passar por aqui, me dê uma\n
+> revanche, por favor.\p
+> Vou ficar perto de\n
+> {STR_VAR_2}. Até lá!
+
+@ MatchCall_DifferentRouteBattleRequestText9
+< Oh, {PLAYER}{KUN}, hi there!\n
+< This is {STR_VAR_1}!\l
+< How are your POKéMON doing?\p
+< My POKéMON keep getting better.\n
+< I'd like to show you, {PLAYER}{KUN}.\p
+< I'm around {STR_VAR_2} now,\n
+< so let's battle if you're close by.\p
+< Hope I see you soon!
+> Ah, oi, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}! Como estão seus\l
+> POKéMON?\p
+> Meus POKéMON estão cada vez\n
+> melhores. Queria te mostrar,\l
+> {PLAYER}{KUN}.\p
+> Estou perto de\n
+> {STR_VAR_2} agora. Se\l
+> estiver por aqui, vamos batalhar.\p
+> Espero te ver logo!
+
+@ MatchCall_DifferentRouteBattleRequestText10
+< Oh, {PLAYER}{KUN}, hello…\n
+< This is {STR_VAR_1}.\l
+< So, how are things with you?\p
+< My POKéMON have grown much\n
+< stronger than before.\p
+< I'd love another battle with you,\n
+< {PLAYER}{KUN}.\p
+< I'll be around {STR_VAR_2}.\n
+< Come see me if you're close.
+> Ah, olá, {PLAYER}{KUN}… Aqui é\n
+> {STR_VAR_1}. E aí, como vão as\l
+> coisas?\p
+> Meus POKéMON estão bem mais\n
+> fortes que antes.\p
+> Adoraria batalhar com você de\n
+> novo, {PLAYER}{KUN}.\p
+> Vou ficar perto de\n
+> {STR_VAR_2}. Se estiver\l
+> por aqui, venha me ver.
+
+@ MatchCall_DifferentRouteBattleRequestText11
+< Ah, {PLAYER}{KUN}.\n
+< This is {STR_VAR_1}.\l
+< Where might you be now?\p
+< My POKéMON are full of life.\n
+< They appear to be looking forward\l
+< to seeing your POKéMON, {PLAYER}{KUN}.\p
+< I'm around {STR_VAR_2} now.\n
+< I hope you'll seek us out.
+> Ah, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\n
+> Por onde você anda agora?\p
+> Meus POKéMON estão cheios de vida.\n
+> Acho que querem muito rever os\l
+> seus, {PLAYER}{KUN}.\p
+> Estou perto de\n
+> {STR_VAR_2} agora.\l
+> Espero que venha nos procurar.
+
+@ MatchCall_DifferentRouteBattleRequestText12
+< Hello, {PLAYER}{KUN}.\n
+< It's me, {STR_VAR_1}.\p
+< I should tell you, my POKéMON have\n
+< grown to be quite robust lately.\p
+< I would like to see them in a battle\n
+< with you, {PLAYER}{KUN}.\p
+< We'll be around {STR_VAR_2}.\n
+< Come see us anytime!
+> Olá, {PLAYER}{KUN}. Sou eu, {STR_VAR_1}.\p
+> Preciso te contar, meus POKéMON\n
+> ficaram muito fortes ultimamente.\p
+> Quero ver como eles se saem numa\n
+> batalha com você, {PLAYER}{KUN}.\p
+> Estaremos perto de\n
+> {STR_VAR_2}. Venha nos\l
+> ver quando quiser!
+
+@ MatchCall_DifferentRouteBattleRequestText13
+< Ah, hello, {PLAYER}{KUN}!\n
+< This is {STR_VAR_1}!\l
+< Are your POKéMON keeping well?\p
+< My POKéMON have been so healthy,\n
+< they don't look capable of losing!\p
+< I would surely love to have another\n
+< battle with you.\p
+< If you're near {STR_VAR_2},\n
+< do come see us.
+> Ah, olá, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}! Seus POKéMON estão\l
+> bem?\p
+> Os meus estão tão saudáveis que\n
+> nem parecem capazes de perder!\p
+> Adoraria batalhar com você outra\n
+> vez.\p
+> Se estiver perto de\n
+> {STR_VAR_2}, venha nos\l
+> ver.
+
+@ MatchCall_DifferentRouteBattleRequestText14
+< Oh, hi, {PLAYER}{KUN}.\n
+< This is {STR_VAR_1}.\l
+< Keeping well, I hope.\p
+< Oh, yes! My POKéMON are\n
+< much stronger than before.\p
+< Don't you think we ought to have\n
+< a battle, {PLAYER}{KUN}?\p
+< We'll be waiting for you around\n
+< {STR_VAR_2}.\p
+< Come see us anytime, okay?
+> Ah, oi, {PLAYER}{KUN}. Aqui é\n
+> {STR_VAR_1}. Espero que esteja\l
+> tudo bem.\p
+> Ah, é! Meus POKéMON estão bem mais\n
+> fortes que antes.\p
+> Não acha que a gente devia\n
+> batalhar, {PLAYER}{KUN}?\p
+> Vamos te esperar perto de\n
+> {STR_VAR_2}.\p
+> Venha quando quiser, tá?
