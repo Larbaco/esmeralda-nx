@@ -110,6 +110,9 @@ keep 4 key gText_EasyChatKeyboard_MNOPQRS
 keep 4 key gText_EasyChatKeyboard_TUVWXYZ
 keep 4 key gText_UnionRoomChatKeyboard_*
 keep 4 key src/dodrio_berry_picking.c:sText_Letters
+keep 4 key src/data/union_room.h:sText_Communicating
+keep 4 key src/data/union_room.h:sText_CommunicatingWithPlayer
+keep 4 key src/data/union_room.h:sText_PleaseWaitAWhile
 # The other Mechadoll answers are translated. These are species names.
 keep 4 key gTrickHouse_Mechadoll_Oddish
 keep 4 key gTrickHouse_Mechadoll_Poochyena
