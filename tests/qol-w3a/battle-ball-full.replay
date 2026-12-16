@@ -1,0 +1,42 @@
+# R: LAST BALL (qol_last_ball) with the party and the PC both full, from a
+# fixture (battle-fixture.py --full-storage): R is refused with the game's
+# "box is full" message and the bag keeps its ball, as the bag's own POKe BALL
+# does (and the Safari Zone's BALL); OFF, R does nothing.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+expect party_count=6
+walk-to 29 17
+hold RIGHT until map=MAP_ROUTE102 & field max 600
+walk-to 3 5
+label find
+hold RIGHT until in_battle | x>=8 max 300
+goto found if in_battle
+hold LEFT until in_battle | x<=3 max 300
+goto find if !in_battle
+label found
+auto until choosing max 3000
+wait 30
+expect bag:ITEM_POKE_BALL=14
+screenshot menu
+press R
+wait 20
+goto on if setting:PORT_SETTING_QOL_LAST_BALL=PORT_QOL_ON
+screenshot after-r
+expect in_battle & choosing
+log R did nothing: the original
+goto done
+
+label on
+wait 60
+screenshot box-full
+expect in_battle & !choosing
+expect bag:ITEM_POKE_BALL=14
+press A until choosing max 600
+wait 30
+expect bag:ITEM_POKE_BALL=14
+screenshot menu-again
+log R was refused: the box is full
+
+label done

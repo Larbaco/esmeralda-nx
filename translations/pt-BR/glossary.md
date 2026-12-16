@@ -179,3 +179,37 @@ authority for every name; this lists the rules that built them.
 | Link and Mystery Gift | `CARTÃO MARAVILHA`, `NOTÍCIAS MARAVILHA`, `SELO`, `SALA DE UNIÃO`, `Adaptador Sem Fio`, `bate-papo` | own |
 | Mini-games | `ESMAGA-FRUTAS` (Berry Crush), `PULO POKéMON`, `COLHEITA DO DODRIO` | own |
 | Pokénav, Easy Chat | the Easy Chat tabs are at most 9 characters (`SAUDAÇÕES`, `PESSOAS`, `VOZES`, `GÍRIAS`); `MATCH CALL` stays English | own |
+
+### Wave 4
+
+| English | PT-BR | Source |
+|---|---|---|
+| KNUCKLE BADGE | INSÍGNIA PUNHO | own |
+| DEWFORD HALL | SALÃO DE DEWFORD | own |
+| trendy phrase | expressão da moda | own. Allow space for two Easy Chat words in Dewford dialogue. |
+| SEASHORE HOUSE / MR. SEA | CASA DA PRAIA / SR. MAR | own |
+| BATTLE TENT | TENDA DE BATALHA | own |
+| Battle Swap Tournament | Torneio de Batalhas com Troca | own |
+| Set KO Tourney | Torneio de Nocaute em Ordem Fixa | own |
+| CYCLING ROAD | CICLOVIA | own |
+| TRICK HOUSE / TRICK MASTER | CASA DOS TRUQUES / MESTRE DOS TRUQUES | own |
+| GAME CORNER / COINS | SALÃO DE JOGOS / MOEDAS | own |
+| DYNAMO BADGE | INSÍGNIA DÍNAMO | own |
+| MOVE TUTOR | TUTOR DE GOLPES | own |
+| FOSSIL MANIAC | MANÍACO POR FÓSSEIS | own |
+| HEAT BADGE / FEATHER BADGE | INSÍGNIA CALOR / INSÍGNIA PENA | own |
+| WEATHER INSTITUTE | INSTITUTO DO CLIMA | own |
+| MIMIC CIRCLE | CÍRCULO DA MÍMICA | own |
+| MOVE DELETER | APAGADOR DE GOLPES | own |
+| COVE LILY MOTEL | POUSADA COVE LILY | own |
+| LILYCOVE DEPARTMENT STORE | LOJA DE DEPARTAMENTOS DE LILYCOVE | own |
+| POKéMON CONTEST HALL | SALÃO DE CONCURSOS POKéMON | own |
+| POKéBLOCK FEEDER | COMEDOURO DE {POKEBLOCK}S | own |
+| MIND BADGE | INSÍGNIA MENTE | own |
+| RAIN BADGE | INSÍGNIA CHUVA | own |
+| VICTORY ROAD / HALL OF FAME | ESTRADA VITÓRIA / SALÃO DA FAMA | wave 1 map and menu labels |
+| BLEND MASTER | MESTRE DA MISTURA | own |
+| JUDGE / MC / appeal | JURADO / APRESENTADOR / APELO | Lilycove spectators and move menus |
+| FAVOR LADY / QUIZ LADY / CONTEST LADY | DAMA DOS FAVORES / DAMA DO QUIZ / DAMA DOS CONCURSOS | own |
+| TRAINER HILL / Time Board | COLINA TREINADOR / QUADRO DE TEMPOS | menu labels |
+| CABLE CLUB / WIRELESS CLUB / DIRECT CORNER | CLUBE DO CABO / CLUBE SEM FIO / ESPAÇO DIRETO | own |

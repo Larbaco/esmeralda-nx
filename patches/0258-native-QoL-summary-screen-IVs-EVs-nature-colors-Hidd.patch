@@ -1,0 +1,359 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 12:56:35 -0300
+Subject: [PATCH 258/258] native: QoL summary screen, IVs, EVs, nature colors,
+ Hidden Power's type
+
+SUMMARY IV/EV, with qol_summary_ivs on. The skills page draws the numbers
+of ATTACK to SPEED red where the nature raises the stat and blue where it
+lowers it, the game's own text colors. A cycles the numbers STATS, IVs,
+EVs, STATS with SE_SELECT (HP shows one value in the IV and EV views); the
+title tab names the view and the page shows the "A SWITCH" prompt. Leaving
+the page or changing the Pokemon goes back to STATS. On the moves pages
+HIDDEN POWER's type icon, the move being learned too, shows the type its
+IVs make, as Cmd_hiddenpowercalc computes it, instead of NORMAL. Each A is
+logged (summary view N) and each icon (summary hidden power type N). The
+view is session state; nothing is saved and no graphic is replaced.
+
+The IV and EV titles are declared here and defined in src/port_qol.c.
+Off is the original screen, pixel for pixel.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/pokemon_summary_screen.c | 219 ++++++++++++++++++++++++++++++++++-
+ src/port_qol.c               |   6 +
+ 2 files changed, 223 insertions(+), 2 deletions(-)
+
+diff --git a/src/pokemon_summary_screen.c b/src/pokemon_summary_screen.c
+index 69a659602..13f4e84a0 100644
+--- a/src/pokemon_summary_screen.c
++++ b/src/pokemon_summary_screen.c
+@@ -49,6 +49,11 @@
+ #include "constants/region_map_sections.h"
+ #include "constants/rgb.h"
+ #include "constants/songs.h"
++#ifdef PLATFORM_NATIVE
++#include "constants/battle_move_effects.h"
++#include "platform/language.h"
++#include "platform/port_settings.h"
++#endif
+ 
+ enum {
+     PSS_PAGE_INFO,
+@@ -194,6 +199,27 @@ EWRAM_DATA u8 gLastViewedMonIndex = 0;
+ static EWRAM_DATA u8 sMoveSlotToReplace = 0;
+ ALIGNED(4) static EWRAM_DATA u8 sAnimDelayTaskId = 0;
+ 
++#ifdef PLATFORM_NATIVE
++// QoL SUMMARY IV/EV (include/platform/port_settings.h): on the skills page A
++// cycles the numbers through the stats, the IVs and the EVs, and the stats
++// are colored by nature. The view is session state, never saved.
++enum {
++    QOL_SUMMARY_STATS,
++    QOL_SUMMARY_IVS,
++    QOL_SUMMARY_EVS,
++    QOL_SUMMARY_VIEWS
++};
++
++#define QOL_SUMMARY_ON() (PlatformSettingGet(PORT_SETTING_QOL_SUMMARY_IVS) == PORT_QOL_ON)
++
++extern const u8 gText_QolSummaryIvs[];
++extern const u8 gText_QolSummaryEvs[];
++extern const u8 gText_QolSummaryIvsPt[];
++extern const u8 gText_QolSummaryEvsPt[];
++
++static u8 sQolSummaryView;
++#endif
++
+ // forward declarations
+ static bool8 LoadGraphics(void);
+ static void CB2_InitSummaryScreen(void);
+@@ -314,6 +340,10 @@ static void DestroyMoveSelectorSprites(u8);
+ static void SetMainMoveSelectorColor(u8);
+ static void KeepMoveSelectorVisible(u8);
+ static void SummaryScreen_DestroyAnimDelayTask(void);
++#ifdef PLATFORM_NATIVE
++static void QolCycleSummaryView(void);
++static void QolPrintSkillsTitle(void);
++#endif
+ 
+ // const rom data
+ #include "data/text/move_descriptions.h"
+@@ -1108,6 +1138,9 @@ void ShowPokemonSummaryScreen(u8 mode, void *mons, u8 monIndex, u8 maxMonIndex,
+     sMonSummaryScreen->curMonIndex = monIndex;
+     sMonSummaryScreen->maxMonIndex = maxMonIndex;
+     sMonSummaryScreen->callback = callback;
++#ifdef PLATFORM_NATIVE
++    sQolSummaryView = QOL_SUMMARY_STATS;
++#endif
+ 
+     if (mode == SUMMARY_MODE_BOX)
+         sMonSummaryScreen->isBoxMon = TRUE;
+@@ -1571,6 +1604,12 @@ static void Task_HandleInput(u8 taskId)
+                     SwitchToMoveSelection(taskId);
+                 }
+             }
++#ifdef PLATFORM_NATIVE
++            else if (QOL_SUMMARY_ON())
++            {
++                QolCycleSummaryView();
++            }
++#endif
+         }
+         else if (JOY_NEW(B_BUTTON))
+         {
+@@ -1682,6 +1721,13 @@ static void Task_ChangeSummaryMon(u8 taskId)
+         PrintMonInfo();
+         break;
+     case 11:
++#ifdef PLATFORM_NATIVE
++        if (sQolSummaryView != QOL_SUMMARY_STATS)
++        {
++            sQolSummaryView = QOL_SUMMARY_STATS;
++            QolPrintSkillsTitle();
++        }
++#endif
+         PrintPageSpecificText(sMonSummaryScreen->currPageIndex);
+         LimitEggSummaryPageDisplay();
+         break;
+@@ -1777,6 +1823,9 @@ static void ChangePage(u8 taskId, s8 delta)
+         return;
+ 
+     PlaySE(SE_SELECT);
++#ifdef PLATFORM_NATIVE
++    sQolSummaryView = QOL_SUMMARY_STATS;
++#endif
+     ClearPageWindowTilemaps(sMonSummaryScreen->currPageIndex);
+     sMonSummaryScreen->currPageIndex += delta;
+     data[0] = 0;
+@@ -2914,6 +2963,13 @@ static void PutPageWindowTilemaps(u8 page)
+         PutWindowTilemap(PSS_LABEL_WINDOW_POKEMON_INFO_TYPE);
+         break;
+     case PSS_PAGE_SKILLS:
++#ifdef PLATFORM_NATIVE
++        if (QOL_SUMMARY_ON())
++        {
++            QolPrintSkillsTitle();
++            PutWindowTilemap(PSS_LABEL_WINDOW_PROMPT_SWITCH);
++        }
++#endif
+         PutWindowTilemap(PSS_LABEL_WINDOW_POKEMON_SKILLS_TITLE);
+         PutWindowTilemap(PSS_LABEL_WINDOW_POKEMON_SKILLS_STATS_LEFT);
+         PutWindowTilemap(PSS_LABEL_WINDOW_POKEMON_SKILLS_STATS_RIGHT);
+@@ -2964,6 +3020,10 @@ static void ClearPageWindowTilemaps(u8 page)
+         ClearWindowTilemap(PSS_LABEL_WINDOW_POKEMON_INFO_TYPE);
+         break;
+     case PSS_PAGE_SKILLS:
++#ifdef PLATFORM_NATIVE
++        if (QOL_SUMMARY_ON())
++            ClearWindowTilemap(PSS_LABEL_WINDOW_PROMPT_SWITCH);
++#endif
+         ClearWindowTilemap(PSS_LABEL_WINDOW_POKEMON_SKILLS_STATS_LEFT);
+         ClearWindowTilemap(PSS_LABEL_WINDOW_POKEMON_SKILLS_STATS_RIGHT);
+         ClearWindowTilemap(PSS_LABEL_WINDOW_POKEMON_SKILLS_EXP);
+@@ -3399,8 +3459,156 @@ static void PrintRibbonCount(void)
+     PrintTextOnWindow(AddWindowFromTemplateList(sPageSkillsTemplate, PSS_DATA_WINDOW_SKILLS_RIBBON_COUNT), text, x, 1, 0, 0);
+ }
+ 
++#ifdef PLATFORM_NATIVE
++#define QOL_STAT_STRING_SIZE (3 + 7 + 1) // a color code, 7 digits, the end
++
++static const u8 sQolIvData[] = {MON_DATA_HP_IV, MON_DATA_ATK_IV, MON_DATA_DEF_IV, MON_DATA_SPEED_IV, MON_DATA_SPATK_IV, MON_DATA_SPDEF_IV};
++static const u8 sQolEvData[] = {MON_DATA_HP_EV, MON_DATA_ATK_EV, MON_DATA_DEF_EV, MON_DATA_SPEED_EV, MON_DATA_SPATK_EV, MON_DATA_SPDEF_EV};
++
++// A stat's IV or EV, for the view on (STAT_HP..STAT_SPDEF).
++static u16 QolIvOrEv(u8 stat)
++{
++    return GetMonData(&sMonSummaryScreen->currentMon, sQolSummaryView == QOL_SUMMARY_IVS ? sQolIvData[stat] : sQolEvData[stat]);
++}
++
++// Red where the nature raises the stat, blue where it lowers it, as the
++// later games do: text colors of the summary's palette. A color stays on
++// for the rows below it in the same text, so a neutral stat sets the
++// plain one again.
++static u8 QolNatureColor(s8 natureMod)
++{
++    if (natureMod > 0)
++        return TEXT_COLOR_LIGHT_RED;
++    if (natureMod < 0)
++        return TEXT_COLOR_BLUE;
++    return TEXT_COLOR_WHITE;
++}
++
++// color 0 prints the number in the text's own color.
++static void QolBufferStat(u8 *dst, u16 value, u32 digits, u8 color, u32 strId)
++{
++    u8 *number = dst;
++
++    if (color != TEXT_COLOR_TRANSPARENT)
++    {
++        *number++ = EXT_CTRL_CODE_BEGIN;
++        *number++ = EXT_CTRL_CODE_COLOR;
++        *number++ = color;
++    }
++    ConvertIntToDecimalStringN(number, value, STR_CONV_MODE_RIGHT_ALIGN, digits);
++    DynamicPlaceholderTextUtil_SetPlaceholderPtr(strId, dst);
++}
++
++static void QolBufferLeftColumnStats(void)
++{
++    const struct PokeSummary *summary = &sMonSummaryScreen->summary;
++    const s8 *natureMod = gNatureStatTable[summary->nature];
++    u8 hp[QOL_STAT_STRING_SIZE], maxHp[QOL_STAT_STRING_SIZE], atk[QOL_STAT_STRING_SIZE], def[QOL_STAT_STRING_SIZE];
++
++    DynamicPlaceholderTextUtil_Reset();
++    if (sQolSummaryView == QOL_SUMMARY_STATS)
++    {
++        QolBufferStat(hp, summary->currentHP, 3, TEXT_COLOR_TRANSPARENT, 0);
++        QolBufferStat(maxHp, summary->maxHP, 3, TEXT_COLOR_TRANSPARENT, 1);
++        QolBufferStat(atk, summary->atk, 7, QolNatureColor(natureMod[STAT_ATK - 1]), 2);
++        QolBufferStat(def, summary->def, 7, QolNatureColor(natureMod[STAT_DEF - 1]), 3);
++        DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, sStatsLeftColumnLayout);
++    }
++    else
++    {
++        QolBufferStat(hp, QolIvOrEv(STAT_HP), 7, TEXT_COLOR_TRANSPARENT, 0);
++        QolBufferStat(atk, QolIvOrEv(STAT_ATK), 7, TEXT_COLOR_TRANSPARENT, 1);
++        QolBufferStat(def, QolIvOrEv(STAT_DEF), 7, TEXT_COLOR_TRANSPARENT, 2);
++        DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, sStatsRightColumnLayout);
++    }
++}
++
++static void QolBufferRightColumnStats(void)
++{
++    const struct PokeSummary *summary = &sMonSummaryScreen->summary;
++    const s8 *natureMod = gNatureStatTable[summary->nature];
++    u8 spAtk[QOL_STAT_STRING_SIZE], spDef[QOL_STAT_STRING_SIZE], speed[QOL_STAT_STRING_SIZE];
++
++    DynamicPlaceholderTextUtil_Reset();
++    if (sQolSummaryView == QOL_SUMMARY_STATS)
++    {
++        QolBufferStat(spAtk, summary->spatk, 3, QolNatureColor(natureMod[STAT_SPATK - 1]), 0);
++        QolBufferStat(spDef, summary->spdef, 3, QolNatureColor(natureMod[STAT_SPDEF - 1]), 1);
++        QolBufferStat(speed, summary->speed, 3, QolNatureColor(natureMod[STAT_SPEED - 1]), 2);
++    }
++    else
++    {
++        QolBufferStat(spAtk, QolIvOrEv(STAT_SPATK), 3, TEXT_COLOR_TRANSPARENT, 0);
++        QolBufferStat(spDef, QolIvOrEv(STAT_SPDEF), 3, TEXT_COLOR_TRANSPARENT, 1);
++        QolBufferStat(speed, QolIvOrEv(STAT_SPEED), 3, TEXT_COLOR_TRANSPARENT, 2);
++    }
++    DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, sStatsRightColumnLayout);
++}
++
++// The title tab names the view: the game's "POKéMON SKILLS" for the stats.
++static void QolPrintSkillsTitle(void)
++{
++    const u8 *title = gText_PkmnSkills;
++
++    if (sQolSummaryView == QOL_SUMMARY_IVS)
++        title = PortLanguageIsPtBr() ? gText_QolSummaryIvsPt : gText_QolSummaryIvs;
++    else if (sQolSummaryView == QOL_SUMMARY_EVS)
++        title = PortLanguageIsPtBr() ? gText_QolSummaryEvsPt : gText_QolSummaryEvs;
++    FillWindowPixelBuffer(PSS_LABEL_WINDOW_POKEMON_SKILLS_TITLE, PIXEL_FILL(0));
++    PrintTextOnWindow(PSS_LABEL_WINDOW_POKEMON_SKILLS_TITLE, title, 2, 1, 0, 1);
++}
++
++static void QolCycleSummaryView(void)
++{
++    u8 leftWindowId = AddWindowFromTemplateList(sPageSkillsTemplate, PSS_DATA_WINDOW_SKILLS_STATS_LEFT);
++    u8 rightWindowId = AddWindowFromTemplateList(sPageSkillsTemplate, PSS_DATA_WINDOW_SKILLS_STATS_RIGHT);
++
++    PlaySE(SE_SELECT);
++    sQolSummaryView = (sQolSummaryView + 1) % QOL_SUMMARY_VIEWS;
++    PlatformQolEvent("summary view %d", sQolSummaryView);
++    QolPrintSkillsTitle();
++    FillWindowPixelBuffer(leftWindowId, PIXEL_FILL(0));
++    FillWindowPixelBuffer(rightWindowId, PIXEL_FILL(0));
++    BufferLeftColumnStats();
++    PrintLeftColumnStats();
++    BufferRightColumnStats();
++    PrintRightColumnStats();
++}
++
++// The type icon of a move: HIDDEN POWER shows the type its IVs make, as the
++// battle computes it (Cmd_hiddenpowercalc).
++static u8 QolSummaryMoveType(u16 move)
++{
++    struct Pokemon *mon = &sMonSummaryScreen->currentMon;
++    u8 bits, type;
++
++    if (!QOL_SUMMARY_ON() || gBattleMoves[move].effect != EFFECT_HIDDEN_POWER)
++        return gBattleMoves[move].type;
++    bits = (GetMonData(mon, MON_DATA_HP_IV) & 1)
++         | ((GetMonData(mon, MON_DATA_ATK_IV) & 1) << 1)
++         | ((GetMonData(mon, MON_DATA_DEF_IV) & 1) << 2)
++         | ((GetMonData(mon, MON_DATA_SPEED_IV) & 1) << 3)
++         | ((GetMonData(mon, MON_DATA_SPATK_IV) & 1) << 4)
++         | ((GetMonData(mon, MON_DATA_SPDEF_IV) & 1) << 5);
++    type = ((NUMBER_OF_MON_TYPES - 3) * bits) / 63 + 1;
++    if (type >= TYPE_MYSTERY)
++        type++;
++    PlatformQolEvent("summary hidden power type %d", type);
++    return type;
++}
++#else
++#define QolSummaryMoveType(move) gBattleMoves[move].type
++#endif
++
+ static void BufferLeftColumnStats(void)
+ {
++#ifdef PLATFORM_NATIVE
++    if (QOL_SUMMARY_ON())
++    {
++        QolBufferLeftColumnStats();
++        return;
++    }
++#endif
+     u8 *currentHPString = Alloc(8);
+     u8 *maxHPString = Alloc(8);
+     u8 *attackString = Alloc(8);
+@@ -3431,6 +3639,13 @@ static void PrintLeftColumnStats(void)
+ 
+ static void BufferRightColumnStats(void)
+ {
++#ifdef PLATFORM_NATIVE
++    if (QOL_SUMMARY_ON())
++    {
++        QolBufferRightColumnStats();
++        return;
++    }
++#endif
+     ConvertIntToDecimalStringN(gStringVar1, sMonSummaryScreen->summary.spatk, STR_CONV_MODE_RIGHT_ALIGN, 3);
+     ConvertIntToDecimalStringN(gStringVar2, sMonSummaryScreen->summary.spdef, STR_CONV_MODE_RIGHT_ALIGN, 3);
+     ConvertIntToDecimalStringN(gStringVar3, sMonSummaryScreen->summary.speed, STR_CONV_MODE_RIGHT_ALIGN, 3);
+@@ -3855,7 +4070,7 @@ static void SetMoveTypeIcons(void)
+     for (i = 0; i < MAX_MON_MOVES; i++)
+     {
+         if (summary->moves[i] != MOVE_NONE)
+-            SetTypeSpritePosAndPal(gBattleMoves[summary->moves[i]].type, 85, 32 + (i * 16), i + SPRITE_ARR_ID_TYPE);
++            SetTypeSpritePosAndPal(QolSummaryMoveType(summary->moves[i]), 85, 32 + (i * 16), i + SPRITE_ARR_ID_TYPE);
+         else
+             SetSpriteInvisibility(i + SPRITE_ARR_ID_TYPE, TRUE);
+     }
+@@ -3883,7 +4098,7 @@ static void SetNewMoveTypeIcon(void)
+     else
+     {
+         if (sMonSummaryScreen->currPageIndex == PSS_PAGE_BATTLE_MOVES)
+-            SetTypeSpritePosAndPal(gBattleMoves[sMonSummaryScreen->newMove].type, 85, 96, SPRITE_ARR_ID_TYPE + 4);
++            SetTypeSpritePosAndPal(QolSummaryMoveType(sMonSummaryScreen->newMove), 85, 96, SPRITE_ARR_ID_TYPE + 4);
+         else
+             SetTypeSpritePosAndPal(NUMBER_OF_MON_TYPES + gContestMoves[sMonSummaryScreen->newMove].contestCategory, 85, 96, SPRITE_ARR_ID_TYPE + 4);
+     }
+diff --git a/src/port_qol.c b/src/port_qol.c
+index a8ee33d5a..4a89ec37e 100644
+--- a/src/port_qol.c
++++ b/src/port_qol.c
+@@ -20,6 +20,12 @@
+ #include "constants/items.h"
+ #include "constants/songs.h"
+ 
++// QoL SUMMARY IV/EV: the skills page's title in its IV and EV views.
++const u8 gText_QolSummaryIvs[] = _("POKéMON IVs");
++const u8 gText_QolSummaryEvs[] = _("POKéMON EVs");
++const u8 gText_QolSummaryIvsPt[] = _("IVs POKéMON");
++const u8 gText_QolSummaryEvsPt[] = _("EVs POKéMON");
++
+ static const u8 sText_RepelWoreOffUseAnother[] = _("REPEL's effect wore off…\nUse another {STR_VAR_2}?");
+ static const u8 sText_RepelWoreOffUseAnotherPt[] = _("O efeito do REPELENTE acabou…\nUsar outro {STR_VAR_2}?");
+ 

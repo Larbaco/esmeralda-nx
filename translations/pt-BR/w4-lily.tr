@@ -1,0 +1,2647 @@
+@ LilycoveCity_Text_MayShoppingLetsBattle
+< MAY: Oh, hey?\n
+< {PLAYER}{KUN}, are you shopping, too?\p
+< I bought a whole bunch of DOLLS and\n
+< POSTERS.\p
+< Of course, I've also caught a lot of\n
+< POKéMON, and I'm raising them\l
+< properly, too.\p
+< Actually, I'm more worried if you're\n
+< raising POKéMON properly, {PLAYER}{KUN}.\p
+< I'll battle with you, so you can show\n
+< me your POKéMON, {PLAYER}{KUN}.
+> MAY: Ué? {PLAYER}{KUN}, você também veio\n
+> fazer compras?\p
+> Comprei um monte de BONECOS e\n
+> PÔSTERES.\p
+> Claro que também capturei muitos\n
+> POKéMON e estou cuidando direitinho\l
+> deles.\p
+> O que me preocupa mesmo é saber se você\n
+> está criando bem os seus, {PLAYER}{KUN}.\p
+> Vamos batalhar pra você me mostrar\n
+> seus POKéMON, {PLAYER}{KUN}.
+
+@ LilycoveCity_Text_MayNotRaisingPokemon
+< MAY: Oh, why? {PLAYER}{KUN}, haven't you\n
+< been raising your POKéMON?\p
+< That's not a very good showing as a\n
+< TRAINER…
+> MAY: Ué, por quê? {PLAYER}{KUN}, não tem\n
+> cuidado dos seus POKéMON?\p
+> Isso não pega bem pra um TREINADOR…
+
+@ LilycoveCity_Text_MayBattleMe
+< MAY: Come on, battle with me, so I can\n
+< check out your POKéMON!
+> MAY: Vamos, batalhe comigo! Quero dar\n
+> uma olhada nos seus POKéMON!
+
+@ LilycoveCity_Text_MayWontBeBeaten
+< MAY: The POKéMON I raised won't be\n
+< beaten by your POKéMON, {PLAYER}{KUN}!
+> MAY: Os POKéMON que eu criei não vão\n
+> perder pros seus, {PLAYER}{KUN}!
+
+@ LilycoveCity_Text_MayDefeat
+< … … … … … … … …\p
+< I remember the battle I had with you,\n
+< {PLAYER}{KUN}, on ROUTE 103.\p
+< That battle helped you become this\n
+< strong, {PLAYER}{KUN}, didn't it?
+> … … … … … … … …\p
+> Ainda lembro da nossa batalha na ROTA\n
+> 103, {PLAYER}{KUN}.\p
+> Aquela batalha ajudou você a ficar tão\n
+> forte assim, não foi, {PLAYER}{KUN}?
+
+@ LilycoveCity_Text_MayGoingBackToLittleroot
+< MAY: I'm thinking of going back to\n
+< LITTLEROOT soon.\p
+< I've caught a decent group of POKéMON,\n
+< and my POKéDEX is coming along, so\l
+< I'm going home to show my dad.
+> MAY: Estou pensando em voltar logo pra\n
+> LITTLEROOT.\p
+> Já capturei uma turma boa de POKéMON e\n
+> minha POKéDEX está indo bem. Vou pra\l
+> casa mostrar pro meu pai.
+
+@ LilycoveCity_Text_MayYouGoingToCollectBadges
+< {PLAYER}{KUN}, what are you going to do?\p
+< Collect all the GYM BADGES and take\n
+< the POKéMON LEAGUE challenge?\p
+< Well, while you're collecting BADGES,\n
+< {PLAYER}{KUN}, I'm going to work on my\l
+< POKéDEX. I'll complete it before you!\p
+< See you!
+> E você, {PLAYER}{KUN}, o que vai fazer?\p
+> Juntar todas as INSÍGNIAS DE GINÁSIO\n
+> e desafiar a LIGA POKéMON?\p
+> Bom, enquanto você junta INSÍGNIAS,\n
+> {PLAYER}{KUN}, vou cuidar da minha POKéDEX.\l
+> Vou completar antes de você!\p
+> Até mais!
+
+@ LilycoveCity_Text_MayYouGoingToPokemonLeague
+< {PLAYER}{KUN}, what are you going to do?\p
+< Are you taking the POKéMON LEAGUE\n
+< challenge?\p
+< Or, are you going to complete your\n
+< POKéDEX?\p
+< I might've lost to you in battling,\n
+< but I'll finish my POKéDEX before you!\p
+< See you!
+> E você, {PLAYER}{KUN}, o que vai fazer?\p
+> Vai desafiar a LIGA POKéMON?\p
+> Ou vai completar sua POKéDEX?\p
+> Posso até ter perdido a batalha, mas\n
+> vou completar minha POKéDEX antes de\l
+> você!\p
+> Até mais!
+
+@ LilycoveCity_Text_MayYouGoingToBattleFrontier
+< {PLAYER}{KUN}, what are you going to do?\p
+< Are you taking the BATTLE FRONTIER\n
+< challenge?\p
+< Or, are you going to complete your\n
+< POKéDEX?\p
+< I might've lost to you in battling,\n
+< but I'll finish my POKéDEX before you!\p
+< See you!
+> E você, {PLAYER}{KUN}, o que vai fazer?\p
+> Vai encarar a FRONTEIRA DE BATALHA?\p
+> Ou vai completar sua POKéDEX?\p
+> Posso até ter perdido a batalha, mas\n
+> vou completar minha POKéDEX antes de\l
+> você!\p
+> Até mais!
+
+@ LilycoveCity_Text_BrendanShoppingLetsBattle
+< BRENDAN: Oh, hey, it's {PLAYER}.\p
+< I'm running an errand for my dad.\n
+< No, I'm not buying any DOLLS.\p
+< Anyways, it's been a while.\p
+< Want to have a battle to see who's been\n
+< raising POKéMON better?
+> BRENDAN: Olha só, é {PLAYER}!\p
+> Vim fazer um favor pro meu pai. Não, não\n
+> vim comprar BONECOS.\p
+> Mas, e aí? Quanto tempo!\p
+> Quer batalhar pra ver quem criou melhor\n
+> os POKéMON?
+
+@ LilycoveCity_Text_BrendanNoConfidence
+< BRENDAN: Oh, what's the matter?\n
+< Don't have the confidence?
+> BRENDAN: Ué, o que foi? Faltou\n
+> confiança?
+
+@ LilycoveCity_Text_BrendanBattleMe
+< BRENDAN: Want to battle to see who's\n
+< been raising POKéMON better?
+> BRENDAN: Quer batalhar pra ver quem\n
+> criou melhor os POKéMON?
+
+@ LilycoveCity_Text_BrendanWontBeBeaten
+< BRENDAN: Aww, but you know I'm not\n
+< going to lose to no {PLAYER}.
+> BRENDAN: Ah, mas você sabe que eu não\n
+> vou perder logo pra você, {PLAYER}.
+
+@ LilycoveCity_Text_BrendanDefeat
+< Humph…\n
+< You've done a lot of raising.\p
+< That stings a bit--I had a head start\n
+< on you as a TRAINER…
+> Hum… Você treinou bastante.\p
+> Até que dói um pouco. Comecei a treinar\n
+> POKéMON antes de você…
+
+@ LilycoveCity_Text_BrendanGoingBackToLittleroot
+< BRENDAN: I…\n
+< I plan on going home to LITTLEROOT.\p
+< You know I'm helping out my dad on his\n
+< POKéDEX. It's coming together pretty\l
+< decently, so I should go show him.
+> BRENDAN: Eu… Estou pensando em voltar\n
+> pra casa em LITTLEROOT.\p
+> Sabe que estou ajudando meu pai com a\n
+> POKéDEX, né? Está indo bem, então é\l
+> melhor ir mostrar pra ele.
+
+@ LilycoveCity_Text_BrendanYouGoingToCollectBadges
+< {PLAYER}, what are you going to do?\p
+< Collect all the GYM BADGES and take\n
+< the POKéMON LEAGUE challenge?\p
+< Maybe I'll do that, too…\p
+< Well, anyway, hang in there!
+> E você, {PLAYER}, o que vai fazer?\p
+> Juntar todas as INSÍGNIAS DE GINÁSIO\n
+> e desafiar a LIGA POKéMON?\p
+> Talvez eu faça isso também…\p
+> Bom, seja como for, não desista!
+
+@ LilycoveCity_Text_BrendanYouGoingToPokemonLeague
+< {PLAYER}, what are you going to do?\p
+< Since you're that strong, are you\n
+< taking the POKéMON LEAGUE challenge?\p
+< Heh, even me--if I trained my POKéMON\n
+< a bit more, I should be stronger than\l
+< you, {PLAYER}.\p
+< Well, anyway, hang in there!
+> E você, {PLAYER}, o que vai fazer?\p
+> Com toda essa força, vai desafiar a\n
+> LIGA POKéMON?\p
+> Hehe, até eu, se treinasse mais um pouco\n
+> meus POKéMON, ficaria mais forte que\l
+> você, {PLAYER}.\p
+> Bom, seja como for, não desista!
+
+@ LilycoveCity_Text_BrendanYouGoingToBattleFrontier
+< {PLAYER}, what are you going to do?\p
+< Are you taking the BATTLE FRONTIER\n
+< challenge?\p
+< Or, are you going to complete your\n
+< POKéDEX?\p
+< Since you're that strong, you should\n
+< consider the BATTLE FRONTIER.\p
+< Heh, if I train my POKéMON a bit more,\n
+< I'll get stronger than you, {PLAYER}.\p
+< Maybe I should go to the BATTLE\n
+< FRONTIER.\p
+< Well, anyway, hang in there!
+> E você, {PLAYER}, o que vai fazer?\p
+> Vai encarar a FRONTEIRA DE BATALHA?\p
+> Ou vai completar sua POKéDEX?\p
+> Com toda essa força, vale a pena pensar\n
+> na FRONTEIRA DE BATALHA.\p
+> Hehe, se eu treinar mais um pouco meus\n
+> POKéMON, fico mais forte que você,\l
+> {PLAYER}.\p
+> Talvez eu devesse ir pra FRONTEIRA DE\n
+> BATALHA.\p
+> Bom, seja como for, não desista!
+
+@ LilycoveCity_Text_MovedLootIntoHideoutToday
+< Fufufu…\p
+< We moved more loot into our secret\n
+< HIDEOUT today…\p
+< Wh-who are you?!\n
+< I was just talking to myself!
+> Hehehe…\p
+> Hoje levamos mais um monte de coisas\n
+> roubadas pro nosso COVIL secreto…\p
+> Q-quem é você?! Eu só estava falando\n
+> comigo mesmo!
+
+@ LilycoveCity_Text_ChanceToDoBigThings
+< I'm just a GRUNT, so I don't know what\n
+< the BOSS is thinking…\p
+< But being on TEAM AQUA, I know I'll get\n
+< the chance to do big things!\p
+< Wh-who are you?!\n
+< I was just talking to myself!
+> Sou só um RECRUTA, não sei o que o CHEFE\n
+> tem em mente…\p
+> Mas sei que na EQUIPE AQUA vou ter a\n
+> chance de fazer grandes coisas!\p
+> Q-quem é você?! Eu só estava falando\n
+> comigo mesmo!
+
+@ LilycoveCity_Text_DontGoNearCaveInCove
+< Hey, you!\p
+< Don't go near the cave in the cove!\p
+< Why? You don't need a reason why!\n
+< I'm an adult, so you just listen to me!
+> Ei, você!\p
+> Não chegue perto da caverna na\n
+> enseada!\p
+> Por quê? Não precisa saber por quê! Eu\n
+> sou adulto, então me obedeça!
+
+@ LilycoveCity_Text_IfWorldBecomesOurs
+< If this whole wide world becomes ours,\n
+< TEAM AQUA's, it will be a happier\l
+< place for POKéMON, too.
+> Quando o mundo inteiro for nosso, da\n
+> EQUIPE AQUA, os POKéMON também vão\l
+> viver mais felizes.
+
+@ LilycoveCity_Text_WailmerLeapOutOfWater
+< There! WAILMER!\n
+< Leap out of the water now!
+> Vamos, WAILMER! Saltem pra fora da água\n
+> agora!
+
+@ LilycoveCity_Text_GetLostMessingUpTraining
+< Hunh? What do you want?\p
+< You're messing up our training,\n
+< so can you, like, get lost?
+> Hein? O que você quer?\p
+> Está atrapalhando nosso treino. Dá pra\n
+> sumir daqui?
+
+@ LilycoveCity_Text_ContestHallInTown
+< There's a POKéMON CONTEST HALL\n
+< right in this here town. \p
+< That means well-raised POKéMON will\n
+< come from all over the country.\p
+< My heart swells with excitement!
+> Tem um SALÃO DE CONCURSOS POKéMON bem\n
+> aqui na cidade.\p
+> Isso quer dizer que vêm POKéMON bem\n
+> treinados de todo o país.\p
+> Meu coração até dispara de emoção!
+
+@ LilycoveCity_Text_StrangeCaveInCove
+< Have you seen that strange cave in\n
+< the cove at the edge of town?
+> Já viu aquela caverna estranha na\n
+> enseada, na saída da cidade?
+
+@ LilycoveCity_Text_GoingToMoveDeleterForHMs
+< I'm going to teach my POKéMON some new\n
+< moves for entering a CONTEST.\p
+< So, I'm going to see the MOVE DELETER\n
+< and make it forget HM moves.
+> Vou ensinar golpes novos ao meu\n
+> POKéMON pra entrar num CONCURSO.\p
+> Por isso, vou procurar o APAGADOR DE\n
+> GOLPES pra fazer meu POKéMON esquecer\l
+> os golpes de MO.
+
+@ LilycoveCity_Text_ImFromKanto
+< I came from KANTO.\p
+< The HOENN region is beautiful with\n
+< all its water and verdant nature.\p
+< Hunh? Wait a second…\p
+< Could there be rare POKéMON that live\n
+< only in this area?
+> Vim de KANTO.\p
+> A região de HOENN é linda, com tanta\n
+> água e tanto verde.\p
+> Hein? Espere aí…\p
+> Será que tem POKéMON raros que só vivem\n
+> nesta região?
+
+@ LilycoveCity_Text_TeamAquaBeenTrainingWailmer
+< TEAM AQUA's been training their\n
+< WAILMER in the cove.\p
+< We SAILORS can't get our boats out\n
+< to sea with them in the way!
+> A EQUIPE AQUA anda treinando os\n
+> WAILMER na enseada.\p
+> Com eles no caminho, nós, MARINHEIROS,\n
+> não conseguimos sair pro mar com os\l
+> barcos!
+
+@ LilycoveCity_Text_SomeonePuntedTeamAquaOut
+< Ahoy, did you know?\p
+< Someone punted TEAM AQUA out of\n
+< the way for us!\p
+< That got the WAILMER out of the cove,\n
+< so we can get our boats out again.
+> Ei, já soube?\p
+> Alguém tirou a EQUIPE AQUA do nosso\n
+> caminho!\p
+> Os WAILMER saíram da enseada e já dá\n
+> pra sair com os barcos de novo.
+
+@ LilycoveCity_Text_SomeoneStoleMyPokemon
+< I was taking a relaxing snooze at the\n
+< seaside inn to the sound of waves…\p
+< When someone stole my POKéMON!\p
+< Who's the abductor?\n
+< TEAM AQUA? Is it TEAM AQUA?
+> Eu estava tirando uma soneca tranquila\n
+> na pousada à beira-mar, ao som das\l
+> ondas…\p
+> Quando roubaram meu POKéMON!\p
+> Quem foi? A EQUIPE AQUA? Foi a EQUIPE\n
+> AQUA?
+
+@ LilycoveCity_Text_MissingPokemonCameBack
+< My missing POKéMON…\n
+< It came back without me noticing!
+> Meu POKéMON desaparecido… Voltou sem\n
+> eu perceber!
+
+@ LilycoveCity_Text_ImArtDealer
+< I'm an ART DEALER.\p
+< I am a buyer and seller of fine art,\n
+< especially paintings.\p
+< I've heard that the MUSEUM here has\n
+< magnificent works on exhibit…
+> Sou NEGOCIANTE DE ARTE.\p
+> Compro e vendo obras de arte,\n
+> principalmente pinturas.\p
+> Ouvi dizer que o MUSEU daqui está\n
+> expondo obras magníficas…
+
+@ LilycoveCity_Text_SeaRemainsForeverYoung
+< Even as we grow old and wrinkled,\n
+< the sea remains forever young with\l
+< the vivid brilliance of life…\p
+< Fwohoho fwohohohoho…
+> A gente envelhece e se enche de rugas,\n
+> mas o mar continua sempre jovem, cheio\l
+> de vida e de brilho…\p
+> Hohoho, hohohohoho…
+
+@ LilycoveCity_Text_SixtyYearsAgoHusbandProposed
+< It was sixty years ago that my husband\n
+< proposed to me here.\l
+< The sea remains as beautiful as ever.\p
+< Mufufufu mufufufufufu…
+> Foi aqui que meu marido me pediu em\n
+> casamento, há sessenta anos. O mar\l
+> continua lindo como sempre.\p
+> Mufufufu, mufufufufufu…
+
+@ LilycoveCity_Text_TeamAquaRenovatedCavern
+< Hm, you know of the peculiar cavern\n
+< in this cove?\p
+< That had been a natural formation,\n
+< but then that TEAM AQUA lot came\l
+< along and made their renovations.\p
+< They call themselves\n
+< the “nature-loving TEAM AQUA”!\p
+< But what they do and what they say\n
+< don't match at all!
+> Hum, conhece a caverna curiosa que fica\n
+> nesta enseada?\p
+> Era uma formação natural, até que o\n
+> pessoal da EQUIPE AQUA veio e reformou\l
+> tudo.\p
+> E ainda se dizem a “EQUIPE AQUA que ama\n
+> a natureza”!\p
+> O que fazem não tem nada a ver com o\n
+> que dizem!
+
+@ LilycoveCity_Text_TeamAquaLotGoneForGood
+< That cave in the cove…\p
+< I didn't notice it right away,\n
+< but it's completely empty now.\p
+< That TEAM AQUA lot, they must\n
+< have gone away for good.
+> Aquela caverna na enseada…\p
+> Demorei pra perceber, mas agora está\n
+> completamente vazia.\p
+> Acho que a turma da EQUIPE AQUA foi\n
+> embora de vez.
+
+@ LilycoveCity_Text_CitySign
+< LILYCOVE CITY\p
+< “Where the land ends and the\n
+< sea begins.”
+> CIDADE LILYCOVE\p
+> “Onde termina a terra e começa o mar.”
+
+@ LilycoveCity_Text_ContestHallSign
+< POKéMON CONTEST HALL\n
+< “The gathering place for TRAINERS!”
+> SALÃO DE CONCURSOS POKéMON\n
+> “Ponto de encontro dos TREINADORES!”
+
+@ LilycoveCity_Text_MotelSign
+< COVE LILY MOTEL\p
+< “Remember us as COVE LILY of\n
+< LILYCOVE.”
+> POUSADA COVE LILY\p
+> “Não se esqueça, em LILYCOVE é COVE\n
+> LILY.”
+
+@ LilycoveCity_Text_MuseumSign
+< LILYCOVE MUSEUM\p
+< “POKéMON Masterpiece Collection\n
+< on exhibit!”
+> MUSEU DE LILYCOVE\p
+> “Em exposição, a coleção de\n
+> obras-primas POKéMON!”
+
+@ LilycoveCity_Text_MuseumSignPlayersExhibit
+< LILYCOVE MUSEUM\p
+< “{PLAYER}'s POKéMON Collection\n
+< on exhibit!”
+> MUSEU DE LILYCOVE\p
+> “Em exposição, a coleção POKéMON de\n
+> {PLAYER}!”
+
+@ LilycoveCity_Text_HarborSignUnderConstruction
+< LILYCOVE CITY HARBOR\p
+< “The ferry S.S. TIDAL is under\n
+< construction in SLATEPORT CITY.\p
+< “Service is scheduled to begin\n
+< shortly.”
+> PORTO DA CIDADE LILYCOVE\p
+> “A balsa S.S. TIDAL está em construção\n
+> na CIDADE SLATEPORT.\p
+> “O início das viagens está previsto\n
+> para breve.”
+
+@ LilycoveCity_Text_HarborSign
+< LILYCOVE CITY HARBOR\p
+< “Enjoy a delightful cruise on\n
+< the ferry S.S. TIDAL.”
+> PORTO DA CIDADE LILYCOVE\p
+> “Desfrute de um lindo passeio a bordo\n
+> da balsa S.S. TIDAL.”
+
+@ LilycoveCity_Text_TrainerFanClubSign
+< POKéMON TRAINER FAN CLUB\p
+< The names of TRAINERS are scribbled\n
+< all over the sign…
+> FÃ-CLUBE DE TREINADORES POKéMON\p
+> A placa está toda rabiscada com nomes\n
+> de TREINADORES…
+
+@ LilycoveCity_Text_DepartmentStoreSign
+< LILYCOVE DEPARTMENT STORE\p
+< “Overflowing with great merchandise\n
+< and excitement!\p
+< “A great place to find that something\n
+< you need!”
+> LOJA DE DEPARTAMENTOS DE LILYCOVE\p
+> “Uma loja cheia de produtos incríveis e\n
+> muita diversão!\p
+> “O lugar certo pra encontrar o que você\n
+> procura!”
+
+@ LilycoveCity_Text_MoveDeletersHouseSign
+< MOVE DELETER'S HOUSE\p
+< “Unwanted POKéMON moves deleted.”
+> CASA DO APAGADOR DE GOLPES\p
+> “Apagamos golpes que seu POKéMON não\n
+> precisa mais saber.”
+
+@ LilycoveCity_Text_DoYouKnowAboutBerryBlender
+< Do you know about the machine\n
+< BERRY BLENDER?
+> Conhece a máquina chamada PROCESSADOR\n
+> DE FRUTAS?
+
+@ LilycoveCity_Text_FasterSpinBetterPokeblocks
+< People have to work together to get it\n
+< to spin faster.\p
+< The faster you can make it spin, the\n
+< better {POKEBLOCK}S you can get, I've heard.
+> Todo mundo precisa colaborar pra fazer\n
+> a máquina girar mais rápido.\p
+> Ouvi dizer que, quanto mais rápido ela\n
+> gira, melhores ficam os {POKEBLOCK}S.
+
+@ LilycoveCity_Text_ExplainBerryBlender
+< It's used for making a kind of candy\n
+< called a {POKEBLOCK}.\p
+< If you give a good {POKEBLOCK} to a POKéMON,\n
+< its condition will improve by a lot.
+> Ela serve pra fazer um tipo de doce\n
+> chamado {POKEBLOCK}.\p
+> Um bom {POKEBLOCK} melhora muito a condição\n
+> de um POKéMON.
+
+@ LilycoveCity_Text_HeardTowerCalledSkyPillar
+< I heard there's a tower somewhere out\n
+< on the sea routes.\p
+< It's called the SKY PILLAR, I hear.
+> Ouvi dizer que existe uma torre em algum\n
+> ponto das rotas marítimas.\p
+> Parece que se chama PILAR DO CÉU.
+
+@ LilycoveCity_Text_SawTallTowerOnRoute131
+< I saw this tall tower somewhere\n
+< around ROUTE 131.\p
+< Could that possibly be…?
+> Vi uma torre alta lá pelos lados da ROTA\n
+> 131.\p
+> Será que era…?
+
+@ LilycoveCity_Text_JustArrivedAndSawRarePokemon
+< We just arrived here on our\n
+< honeymoon vacation.\p
+< We happened to see a DRAGON-type\n
+< POKéMON flying way up in the sky.\p
+< Do cool POKéMON like that live in\n
+< the HOENN region?
+> Acabamos de chegar pra nossa lua de\n
+> mel.\p
+> Por acaso, vimos um POKéMON do tipo\n
+> DRAGÃO voando bem alto no céu.\p
+> Aqui na região de HOENN tem POKéMON\n
+> incríveis assim?
+
+@ LilycoveCity_Text_HoneymoonVowToSeeRarePokemon
+< On our honeymoon, we vowed to see as\n
+< many rare POKéMON as we can.\p
+< So we were delighted to see a rare\n
+< POKéMON as soon as we arrived.\p
+< I mean, we are totally happy!
+> Prometemos ver o maior número possível\n
+> de POKéMON raros na lua de mel.\p
+> Foi uma alegria ver um POKéMON raro logo\n
+> na chegada.\p
+> Estamos muito, muito felizes!
+
+@ LilycoveCity_ContestHall_Text_TodayWonSmartnessContest
+< This POKéMON won the BEAUTY CONTEST\n
+< here before.\p
+< Well, guess what? Today, I made it\n
+< win a SMARTNESS CONTEST!\p
+< My abilities scare even me…
+> Este POKéMON já venceu o CONCURSO DE\n
+> BELEZA aqui.\p
+> E adivinhe só! Hoje, fiz com que\n
+> ganhasse um CONCURSO DE ESPERTEZA!\p
+> Até eu me assusto com o meu talento…
+
+@ LilycoveCity_ContestHall_Text_EnteredBunchOfContests
+< I've entered a bunch of CONTESTS,\n
+< so I'm seeing how things work.\p
+< If you're in a COOLNESS CONTEST,\n
+< cool moves go over as appeals.\p
+< But smart moves and cute moves\n
+< don't go over well, for instance.
+> Já participei de vários CONCURSOS e\n
+> estou pegando o jeito.\p
+> Num CONCURSO DE ESTILO, por exemplo,\n
+> golpes estilosos rendem bons APELOS.\p
+> Já os golpes espertos ou fofos não\n
+> fazem tanto sucesso.
+
+@ LilycoveCity_ContestHall_Text_ManWhoWonEarlierHadPokeblocks
+< That young man who won earlier had\n
+< a whole bunch of different {POKEBLOCK}S.\p
+< Can you win if you had that many\n
+< of those things?
+> O rapaz que ganhou agora há pouco\n
+> tinha um monte de {POKEBLOCK}S diferentes.\p
+> Será que é só ter um monte daquilo pra\n
+> ganhar?
+
+@ LilycoveCity_ContestHall_Text_IsntThisPlaceHumongous
+< Whoa, isn't this place humongous!\p
+< The tension in the air… It's not\n
+< like a CONTEST hall in the sticks.
+> Nossa, como este lugar é enorme!\p
+> Dá pra sentir a tensão no ar… Bem\n
+> diferente de um salão de CONCURSOS do\l
+> interior.
+
+@ LilycoveCity_ContestHall_Text_GiveItBestSmartAppeal
+< MC: Okay, SMART POKéMON and their\n
+< TRAINERS, are you ready?!\p
+< Give it your best showing!\n
+< Let's appeal!
+> APRESENTADOR: POKéMON ESPERTOS e seus\n
+> TREINADORES, tudo pronto?!\p
+> Caprichem na apresentação! É hora do\n
+> APELO!
+
+@ LilycoveCity_ContestHall_Text_AreYouEnjoyingThisContest
+< JUDGE: Are you enjoying this CONTEST?\p
+< Come back with three friends, and\n
+< all of you may enter a CONTEST!
+> JURADO: Está gostando deste CONCURSO?\p
+> Volte com três amigos e vocês quatro\n
+> poderão participar de um CONCURSO!
+
+@ LilycoveCity_ContestHall_Text_EnteredWrongContest
+< Ayayayay…\n
+< I entered the wrong CONTEST.\p
+< I entered this tough POKéMON in\n
+< the SMARTNESS CONTEST…\p
+< Come on, wow them with a smart-looking\n
+< ROCK SMASH.
+> Ai, ai, ai… Entrei no CONCURSO errado.\p
+> Inscrevi este POKéMON durão no\n
+> CONCURSO DE ESPERTEZA…\p
+> Vamos lá, impressione o público com um\n
+> ESMAGA-PEDRA bem esperto.
+
+@ LilycoveCity_ContestHall_Text_RaisedMonToBeSmart
+< I've spent many a year, and all my\n
+< wisdom besides, raising this POKéMON\l
+< to be smart.\p
+< It won't be easily bested by some\n
+< young pup's POKéMON.\p
+< My dear wife, are you seeing this?
+> Levei muitos anos e usei toda a minha\n
+> sabedoria pra criar um POKéMON esperto.\p
+> Não vai perder tão fácil pro POKéMON de\n
+> um pirralho qualquer.\p
+> Está vendo isso, minha querida esposa?
+
+@ LilycoveCity_ContestHall_Text_IfMonPullsSmartMoveNext
+< There it is!\p
+< If my POKéMON pulls a smart move next,\n
+< the audience's excitement will peak!
+> É agora!\p
+> Se meu POKéMON usar um golpe esperto\n
+> na próxima vez, a plateia vai ao delírio!
+
+@ LilycoveCity_ContestHall_Text_DontAppreciateCuteLeechLife
+< Oh, dear, no!\p
+< My darling ZUBAT's LEECH LIFE is so\n
+< cute I kept using it over and over!\p
+< But these mean people don't appreciate\n
+< it at all!
+> Ah, não!\p
+> O SUGA-VIDAS do meu querido ZUBAT é\n
+> tão fofo que usei o golpe várias vezes\l
+> seguidas!\p
+> Mas esse povo malvado não dá valor\n
+> nenhum!
+
+@ LilycoveCity_ContestHall_Text_YoureBeautifulGrandpa
+< Kiyaaah! You're beautiful, Grandpa!
+> Aaaah! Você está lindo, vovô!
+
+@ LilycoveCity_ContestHall_Text_AllSeemToUseDifferentMoves
+< Even when TRAINERS enter the same\n
+< kind of POKéMON, they all seem to use\l
+< different moves for appeals.\p
+< It's just like the way people have\n
+< different styles for battling.
+> Mesmo quando os TREINADORES inscrevem\n
+> a mesma espécie de POKéMON, cada um usa\l
+> golpes diferentes nos APELOS.\p
+> É como nas batalhas, cada um tem seu\n
+> estilo.
+
+@ LilycoveCity_ContestHall_Text_PokemonSmarterThanTrainers
+< I think the POKéMON look smarter\n
+< than their TRAINERS. By a lot.
+> Acho que os POKéMON parecem mais\n
+> espertos que seus TREINADORES. E\l
+> muito!
+
+@ LilycoveCity_ContestHall_Text_StillLoveSmartnessContests
+< When all's said and done, I still love\n
+< SMARTNESS CONTESTS.\p
+< That intellectual green color…\n
+< It's so… So… Cool.
+> No fim das contas, ainda prefiro os\n
+> CONCURSOS DE ESPERTEZA.\p
+> Aquele verde tão intelectual… É tão…\n
+> Tão legal.
+
+@ LilycoveCity_ContestHall_Text_AreYouEnteringBeautyContest
+< MC: Are you entering the BEAUTY\n
+< CONTEST, too? Good luck!
+> APRESENTADOR: Também vai entrar no\n
+> CONCURSO DE BELEZA? Boa sorte!
+
+@ LilycoveCity_ContestHall_Text_EveryPokemonPristineBeauty
+< JUDGE: Ah, every POKéMON here is\n
+< a model of pristine beauty!\p
+< Why, I almost forgot to score them!
+> JURADO: Ah, cada POKéMON aqui é um\n
+> exemplo de beleza em sua forma mais\l
+> pura!\p
+> Quase me esqueci de dar as notas!
+
+@ LilycoveCity_ContestHall_Text_EyesWillBeGluedToMyBeauty
+< A POKéMON this beautiful…\n
+< There isn't another one like it.\p
+< Everyone's eyes will be glued to\n
+< my beauty.
+> Um POKéMON tão lindo assim… Não existe\n
+> outro igual.\p
+> Todos os olhares vão se voltar pra\n
+> minha belezinha.
+
+@ LilycoveCity_ContestHall_Text_OverdidGrooming
+< Waaaah!\p
+< I brushed and groomed my POKéMON\n
+< carefully for this CONTEST…\p
+< But I overdid it…\n
+< My POKéMON's coat turned all scraggly…\p
+< What should I do?
+> Buááá!\p
+> Escovei e arrumei meu POKéMON com\n
+> tanto cuidado pra este CONCURSO…\p
+> Mas exagerei… O pelo dele ficou todo\n
+> espigado…\p
+> O que eu faço?
+
+@ LilycoveCity_ContestHall_Text_JudgeWontSeeAuroraBeam
+< This AURORA BEAM is so dazzling,\n
+< the JUDGE won't be able to see it.\p
+< Uh, wait a second…\n
+< That'll be meaningless, then!
+> Este RAIO AURORA é tão ofuscante que o\n
+> JURADO nem vai conseguir ver.\p
+> Ah, espere aí… Então não vai adiantar\n
+> nada!
+
+@ LilycoveCity_ContestHall_Text_PokemonLooksLikeYoungerMe
+< This pretty POKéMON looks just like\n
+< me when I was younger.\p
+< Right when I said that, my husband\n
+< spewed the coffee he was drinking.\p
+< Did I say something funny?
+> Este POKéMON lindo é a minha cara\n
+> quando eu era mais nova.\p
+> Foi só eu dizer isso que meu marido\n
+> cuspiu o café que estava tomando.\p
+> Falei alguma coisa engraçada?
+
+@ LilycoveCity_ContestHall_Text_WinBeautyContestMakesMeHappy
+< You know, if I win at a BEAUTY\n
+< CONTEST, sure it makes me\l
+< happy. More than usual, anyway.
+> Quer saber? Quando ganho um CONCURSO\n
+> DE BELEZA, fico feliz mesmo. Mais do que\l
+> de costume, pelo menos.
+
+@ LilycoveCity_ContestHall_Text_GanderAtAllThosePrettyPokemon
+< Wahahahah!\p
+< Will you take a gander at all those\n
+< pretty POKéMON!\l
+< I just love this sort of glitz!
+> Uahahaha!\p
+> Olhe só quantos POKéMON lindos! Adoro\n
+> todo esse brilho!
+
+@ LilycoveCity_ContestHall_Text_CantWinOnBeautyAlone
+< You can't always win on just beauty\n
+< alone.\p
+< You have to groom your POKéMON so\n
+< it's nice and glossy like mine.
+> Nem sempre dá pra ganhar só com beleza.\p
+> Tem que cuidar bem do seu POKéMON pra\n
+> ele ficar brilhante como o meu.
+
+@ LilycoveCity_ContestHall_Text_InTheMiddleOfContest
+< MC: Uh-oh! Hello!\n
+< We're in the middle of a CONTEST!\p
+< Please enter at our registration\n
+< counter and come out, okay?
+> APRESENTADOR: Opa! Olá! Estamos no meio\n
+> de um CONCURSO!\p
+> Faça a inscrição no balcão e venha\n
+> participar, está bem?
+
+@ LilycoveCity_ContestHall_Text_SuchCharmingCuteAppeals
+< JUDGE: Oh, such charming and cute\n
+< appeals!\p
+< Oh, my goodness! What a perfectly\n
+< adorable WATER SPORT appeal!
+> JURADO: Ah, que APELOS fofos e\n
+> encantadores!\p
+> Meu Deus! Que APELO adorável com\n
+> ESPORTE ÁGUA!
+
+@ LilycoveCity_ContestHall_Text_MyAzurillWasDistracted
+< Oh, no… My sweet AZURILL was\n
+< distracted by another POKéMON.
+> Ah, não… Meu doce AZURILL se distraiu\n
+> com outro POKéMON.
+
+@ LilycoveCity_ContestHall_Text_NeverWonBattleButContest
+< My POKéMON has never won in a battle,\n
+< but put it in a CONTEST and look out!
+> Meu POKéMON nunca ganhou uma batalha,\n
+> mas é só pôr num CONCURSO pra ver!
+
+@ LilycoveCity_ContestHall_Text_PetalDanceIsMarvel
+< My POKéMON's PETAL DANCE is a marvel\n
+< of elegance.\p
+< I won't let anyone disturb its\n
+< performance.
+> A DANÇA PÉTALA do meu POKéMON é um\n
+> espetáculo de elegância.\p
+> Não vou deixar ninguém atrapalhar a\n
+> apresentação dele.
+
+@ LilycoveCity_ContestHall_Text_MyMonAppealSoMuchCuter
+< Everyone's POKéMON are very cute.\p
+< However, if my POKéMON were to make\n
+< a cute appeal…\p
+< I'm sure that it would be so much \n
+< cuter than the others.
+> Os POKéMON de todo mundo são uma\n
+> fofura.\p
+> Mas, se o meu POKéMON fizesse um APELO\n
+> fofo…\p
+> Tenho certeza de que seria muito mais\n
+> fofo que os outros.
+
+@ LilycoveCity_ContestHall_Text_MyChildIsInContest
+< My child is in this CONTEST.
+> Meu filho está neste CONCURSO.
+
+@ LilycoveCity_ContestHall_Text_ComeOnDear
+< Come on, dear. Go for it!\n
+< Your POKéMON is the best!
+> Vamos, meu bem! Mande ver! Seu POKéMON\n
+> é o melhor!
+
+@ LilycoveCity_ContestHall_Text_ThatGirlThereIsCutest
+< I think that girl over there is\n
+< the cutest of the lot.\p
+< What's that? They're judging\n
+< POKéMON by their looks?
+> Pra mim, aquela menina ali é a mais fofa\n
+> de todas.\p
+> Como é? Estão julgando a aparência dos\n
+> POKéMON?
+
+@ LilycoveCity_ContestHall_Text_WantCuteMonOfMyOwn
+< Ohh, seeing all these cute POKéMON,\n
+< they make we want to get my own!\p
+< I'm going to go catch some!
+> Ah, vendo tantos POKéMON fofinhos, dá\n
+> vontade de ter os meus também!\p
+> Vou pegar alguns!
+
+@ LilycoveCity_ContestHall_Text_BeautyContestStage
+< BEAUTY CONTEST STAGE\n
+< BE ALLURED BY BEAUTIFUL POKéMON!
+> PALCO DO CONCURSO DE BELEZA\n
+> FASCINE-SE COM OS BELOS POKéMON!
+
+@ LilycoveCity_ContestHall_Text_CuteContestStage
+< CUTENESS CONTEST STAGE\n
+< BE CHARMED BY CUTE POKéMON!
+> PALCO DO CONCURSO DE FOFURA\n
+> ENCANTE-SE COM OS POKéMON FOFOS!
+
+@ LilycoveCity_ContestHall_Text_SmartContestStage
+< SMARTNESS CONTEST STAGE\n
+< BE IMPRESSED BY SMART POKéMON!
+> PALCO DO CONCURSO DE ESPERTEZA\n
+> ADMIRE OS POKéMON ESPERTOS!
+
+@ LilycoveCity_ContestLobby_Text_LadyGaveMePokeblockCase
+< Yippee!\p
+< The lady at the reception counter\n
+< gave me a case for {POKEBLOCK}S!
+> Oba!\p
+> A moça do balcão me deu um\n
+> PORTA-{POKEBLOCK}!
+
+@ LilycoveCity_ContestLobby_Text_MakePokeblocksDifferentBerries
+< Make {POKEBLOCK}S and put them in there.\p
+< When you make a {POKEBLOCK}, everyone\n
+< has to put in a different BERRY.
+> Faça {POKEBLOCK}S e guarde lá dentro.\p
+> Pra fazer um {POKEBLOCK}, cada pessoa tem\n
+> que pôr uma FRUTA diferente.
+
+@ LilycoveCity_ContestLobby_Text_YourPokemonSpurredMeToPaint
+< Congratulations!\p
+< I did a painting of your POKéMON to\n
+< commemorate its victory…\p
+< Well, your POKéMON's appeals were\n
+< so fantastic, it spurred me into\l
+< painting better than I usually do.\l
+< Look, see?
+> Parabéns!\p
+> Pintei um quadro do seu POKéMON para\n
+> comemorar a vitória dele…\p
+> Os APELOS do seu POKéMON foram tão\n
+> fantásticos que me inspiraram a pintar\l
+> melhor do que de costume. Quer ver?
+
+@ LilycoveCity_ContestLobby_Text_ShouldITakePaintingToMuseum
+< What do you think? I'm confident in\n
+< what I've done, but do you like it?\p
+< A work of this caliber, it wouldn't look\n
+< out of place in an art museum.\p
+< Huh? An art museum really is looking\n
+< for paintings?\p
+< Do you think I should take this there?
+> O que acha? Eu gostei do resultado, mas\n
+> e você?\p
+> Uma obra deste nível ficaria bem num\n
+> museu de arte.\p
+> Hein? Tem mesmo um museu de arte\n
+> procurando quadros?\p
+> Acha que devo levar este pra lá?
+
+@ LilycoveCity_ContestLobby_Text_IllTakePaintingToMuseum
+< What, really? Then, sure, I will take\n
+< this painting there right now.\p
+< I'll give it a proper title, too.\p
+< I hope they'll like it and consider\n
+< exhibiting this.\p
+< Please check if they did accept this.\n
+< Thank you!
+> É mesmo? Então vou levar o quadro pra\n
+> lá agora mesmo.\p
+> E vou dar um belo título a ele.\p
+> Espero que gostem e pensem em\n
+> colocá-lo em exposição.\p
+> Depois veja se aceitaram o quadro, por\n
+> favor. Agradeço!
+
+@ LilycoveCity_ContestLobby_Text_TakeMementoOfPainting
+< Oh, that's right!\p
+< As a memento of me painting your\n
+< POKéMON, please take this.
+> Ah, é mesmo!\p
+> Como lembrança de quando pintei seu\n
+> POKéMON, aceite isto.
+
+@ LilycoveCity_ContestLobby_Text_ReceivedARibbon
+< {PLAYER} received a RIBBON.
+> {PLAYER} recebeu uma FITA.
+
+@ LilycoveCity_ContestLobby_Text_PutTheRibbonOnMon
+< {PLAYER} put the RIBBON on\n
+< {STR_VAR_1}.
+> {PLAYER} colocou a FITA em {STR_VAR_1}.
+
+@ LilycoveCity_ContestLobby_Text_OkaySeeYou
+< Okay, see you!
+> Certo, até mais!
+
+@ LilycoveCity_ContestLobby_Text_TakeHomeButIdLikeToTakeToMuseum
+< Oh… Then, I guess I'll just take\n
+< this home with me…\p
+< But, you know, I would like to take\n
+< this to the art museum… Okay?
+> Ah… Então acho que vou levar o quadro\n
+> pra casa…\p
+> Mas, sabe, queria tanto levar este\n
+> quadro ao museu de arte… Posso?
+
+@ LilycoveCity_ContestLobby_Text_FineThatsTheWayItIs
+< Oh, fine, that's the way it is.\n
+< I will hang this in my own house.\p
+< I'll just have to try harder next time.\n
+< Well, be seeing you.
+> Ah, está bem. Vou pendurar o quadro lá\n
+> em casa.\p
+> Da próxima vez, vou ter que me esforçar\n
+> mais. Até a vista.
+
+@ LilycoveCity_ContestLobby_Text_MasterRankHereICome
+< Hoo, boy… Master Rank CONTESTS,\n
+< here I come.\p
+< The world will know that my dearest\n
+< POKéMON is the cutest being in all\l
+< existence. The time has come!\l
+< Uheheheh.
+> Ufa… Lá vou eu pros CONCURSOS de Nível\n
+> Mestre.\p
+> O mundo vai saber que meu querido\n
+> POKéMON é o ser mais fofo que já\l
+> existiu. Chegou a hora! Hehehe.
+
+@ LilycoveCity_ContestLobby_Text_WholeVarietyOfPokemonHere
+< You can see a whole variety of\n
+< POKéMON here.\p
+< That's why I make this place a regular\n
+< part of my daily stroll.
+> Dá pra ver todo tipo de POKéMON aqui.\p
+> Por isso, sempre passo por aqui na minha\n
+> caminhada diária.
+
+@ LilycoveCity_ContestLobby_Text_ContestFeastForEyes
+< Wow, coming out to a CONTEST is\n
+< a feast for these eyes!\p
+< Would you look at all the POKéMON\n
+< that just scream to be painted?
+> Nossa, vir a um CONCURSO é um banquete\n
+> para os olhos!\p
+> Olhe quantos POKéMON estão pedindo pra\n
+> virar um quadro!
+
+@ LilycoveCity_ContestLobby_Text_ToughContestIsExtreme
+< The TOUGHNESS CONTEST is like\n
+< extreme, man!\p
+< Those muscular appeals…\n
+< Cascading sweat… I swoon!
+> Cara, o CONCURSO DE DUREZA é radical!\p
+> Esses APELOS cheios de músculos… O\n
+> suor escorrendo… Até perco o ar!
+
+@ LilycoveCity_ContestLobby_Text_LavishedCareOnMon
+< Day in and day out, I lavished my care\n
+< on this POKéMON.\p
+< Its condition is peaking.\n
+< Today, victory is mine!
+> Dia após dia, dei todo o meu carinho a\n
+> este POKéMON.\p
+> Ele está no auge da forma. Hoje a\n
+> vitória é minha!
+
+@ LilycoveCity_ContestLobby_Text_MadePokeblocksWithFamily
+< I made {POKEBLOCK}S with Mom, Dad, and\n
+< Big Sister. They turned out great!\p
+< I bet you can make smoother, better\n
+< {POKEBLOCK}S if you have more people.
+> Fiz {POKEBLOCK}S com a mamãe, o papai e minha\n
+> irmã mais velha. Ficaram ótimos!\p
+> Aposto que, com mais gente, dá pra\n
+> fazer {POKEBLOCK}S melhores e mais macios.
+
+@ LilycoveCity_CoveLilyMotel_1F_Text_GuestsDoubledByMascot
+< Hm, so they doubled the guests by\n
+< using POKéMON as attractions?\p
+< Hm, well, maybe I should make a cute\n
+< POKéMON our inn's mascot.\p
+< I wonder if that will attract more\n
+< guests to stay with us?
+> Hum, então dobraram o número de\n
+> hóspedes usando POKéMON como\l
+> atração?\p
+> Talvez eu devesse escolher um POKéMON\n
+> fofo como mascote da pousada.\p
+> Será que isso vai trazer mais hóspedes?
+
+@ LilycoveCity_CoveLilyMotel_1F_Text_NoGuestsWithTeamAqua
+< Oh, sorry, sorry!\n
+< I was too involved in watching TV!\p
+< Since that TEAM AQUA came to town,\n
+< the tourists have been staying away.
+> Ah, desculpe, desculpe! Estava de olho\n
+> na TV e nem vi você!\p
+> Desde que a EQUIPE AQUA chegou à\n
+> cidade, os turistas sumiram.
+
+@ LilycoveCity_CoveLilyMotel_1F_Text_CantSeeTheTV
+< Hey, down in front!\n
+< I can't see the TV!
+> Ei, aí na frente! Não consigo ver a TV!
+
+@ LilycoveCity_CoveLilyMotel_1F_Text_MonFoundLostItem
+< Amazing! You're telling me a POKéMON\n
+< found someone's lost item?\p
+< That's something. If we had some smart\n
+< POKéMON like that…\p
+< We could recover anything that our\n
+< guests mislaid…
+> Incrível! Quer dizer que um POKéMON\n
+> achou um objeto que alguém perdeu?\p
+> Que coisa! Se tivéssemos um POKéMON\n
+> esperto assim…\p
+> A gente podia recuperar tudo que os\n
+> hóspedes perdessem…
+
+@ LilycoveCity_CoveLilyMotel_1F_Text_HeardAquaHideoutBusted
+< Oh, sorry, sorry!\n
+< I was too involved in watching TV!\p
+< I heard that someone busted\n
+< the TEAM AQUA HIDEOUT.\p
+< Thanks to that, we just booked\n
+< a reservation from a big group.\p
+< It was a company called… Uh…\n
+< GAME something…
+> Ah, desculpe, desculpe! Estava de olho\n
+> na TV e nem vi você!\p
+> Ouvi dizer que alguém acabou com o\n
+> COVIL DA EQUIPE AQUA.\p
+> Graças a isso, acabamos de receber a\n
+> reserva de um grupo grande.\p
+> Era uma empresa chamada… Ahn… GAME\n
+> alguma coisa…
+
+@ LilycoveCity_CoveLilyMotel_1F_Text_HouseSittingMonCaughtBurglar
+< Amazing! A house-sitting POKéMON\n
+< caught a burglar?\p
+< That's something. If we had a tough\n
+< POKéMON as a security guard…\p
+< We would be able to provide our guests\n
+< with greater safety.
+> Incrível! Um POKéMON que estava\n
+> tomando conta da casa pegou um ladrão?\p
+> Que coisa! Se tivéssemos um POKéMON\n
+> forte como vigia…\p
+> Poderíamos dar mais segurança aos\n
+> nossos hóspedes.
+
+@ LilycoveCity_CoveLilyMotel_1F_Text_BetterGetWorkingOnGuestsDinner
+< Oh, sorry, sorry!\n
+< I was too involved in watching TV.\p
+< Oh, yes. A big group of guests arrived\n
+< a little while ago.\p
+< They booked in as GAME FREAK,\n
+< so I guess they must make games.\p
+< Uh-oh, I'd better get working on\n
+< their dinner!
+> Ah, desculpe, desculpe! Estava de olho\n
+> na TV e nem vi você.\p
+> Ah, sim. Há pouco chegou um grupo\n
+> grande de hóspedes.\p
+> Fizeram a reserva em nome da GAME\n
+> FREAK, então devem fazer jogos.\p
+> Epa, preciso começar a preparar o\n
+> jantar deles!
+
+@ LilycoveCity_CoveLilyMotel_2F_Text_ShowMeCompletedDex
+< I'm the GAME DESIGNER.\p
+< Oh, is that right?\n
+< You're working on a POKéDEX?\p
+< It's tough trying to complete it,\n
+< but don't give up.\p
+< If you do complete it, please come\n
+< show me.
+> Sou o DESIGNER DO JOGO.\p
+> Ah, é mesmo? Está trabalhando numa\n
+> POKéDEX?\p
+> É difícil completar a POKéDEX, mas não\n
+> desista.\p
+> Quando conseguir, venha me mostrar, por\n
+> favor.
+
+@ LilycoveCity_CoveLilyMotel_2F_Text_FilledPokedexGiveYouThis
+< Wow! That's awesome!\n
+< Yep, it's totally awesome!\p
+< This POKéDEX is completely filled!\n
+< You really must love POKéMON!\p
+< I'm so impressed!\p
+< Let me give you something in\n
+< recognition of your feat!
+> Uau! Incrível! Sim, é incrível mesmo!\p
+> Esta POKéDEX está completa! Você deve\n
+> adorar POKéMON!\p
+> Que façanha impressionante!\p
+> Quero dar uma coisa a você em\n
+> reconhecimento a essa conquista!
+
+@ LilycoveCity_CoveLilyMotel_2F_Text_ImTheProgrammer
+< Me? You're talking to me?\n
+< I'm the PROGRAMMER.\p
+< I wonder what the SLOTS are\n
+< like here.
+> Eu? Está falando comigo? Sou o\n
+> PROGRAMADOR.\p
+> Como será que são os CAÇA-NÍQUEIS\n
+> daqui?
+
+@ LilycoveCity_CoveLilyMotel_2F_Text_ImTheGraphicArtist
+< I'm the GRAPHIC ARTIST! Aren't the\n
+< POKéMON of HOENN interesting?
+> Sou o ARTISTA GRÁFICO! Os POKéMON de\n
+> HOENN são interessantes, não são?
+
+@ LilycoveCity_CoveLilyMotel_2F_Text_GirlsAreCute
+< The girl TUBERS, they're cute, hey?\n
+< To battle against a cute TUBER…\p
+< Whoop, it's so awesome!\p
+< And the TWINS! Aren't they cute?\n
+< A 2-on-2 battle with TWINS…\p
+< Whoop, it's unbearably fun!
+> As BANHISTAS são uma graça, né? Uma\n
+> batalha com uma BANHISTA fofa…\p
+> Uau, que máximo!\p
+> E as GÊMEAS? Não são fofas? Uma\n
+> batalha de dois contra dois com as\l
+> GÊMEAS…\p
+> Uau, é diversão demais!
+
+@ LilycoveCity_CoveLilyMotel_2F_Text_SeaBreezeTicklesHeart
+< The sea breeze tickles my heart.\n
+< It feels wonderful here!
+> A brisa do mar faz cócegas no meu\n
+> coração. Como é bom estar aqui!
+
+@ LilycoveCity_CoveLilyMotel_2F_Text_NeverLeaveWithoutGameBoy
+< You never know when and where\n
+< people will challenge you.\p
+< That's why I never leave home without\n
+< my GAME BOY ADVANCE.
+> Nunca se sabe quando e onde alguém vai\n
+> desafiar você.\p
+> Por isso, nunca saio de casa sem meu\n
+> GAME BOY ADVANCE.
+
+@ LilycoveCity_CoveLilyMotel_2F_Text_SnoozingPreferBattles
+< SCOTT: … … … … …\n
+< … … … … … Zzz…\p
+< … … … … … Huh?!\n
+< Oh, sorry, sorry! I was snoozing!\p
+< I came to check out this POKéMON\n
+< CONTEST thing.\p
+< I have to admit, it does look quite\n
+< entertaining, but…\p
+< Consider me a purist--I prefer\n
+< battles and tough TRAINERS.\p
+< But that's just me.\p
+< {PLAYER}{KUN}, I hope you'll enjoy everything\n
+< like the GYMS, CONTESTS, BATTLE TENT,\l
+< the whole works!
+> SCOTT: … … … … …\n
+> … … … … … Zzz…\p
+> … … … … … Hein?! Ah, desculpe, desculpe!\n
+> Estava cochilando!\p
+> Vim ver como é esse negócio de CONCURSO\n
+> POKéMON.\p
+> Confesso que parece bem divertido,\n
+> mas…\p
+> Sou da velha guarda. Prefiro batalhas e\n
+> TREINADORES fortes.\p
+> Mas isso é coisa minha.\p
+> {PLAYER}{KUN}, espero que você aproveite\n
+> tudo! GINÁSIOS, CONCURSOS, TENDA DE\l
+> BATALHA, tudo mesmo!
+
+@ LilycoveCity_CoveLilyMotel_2F_Text_ContestsDoTakeStrategy
+< SCOTT: I think it does take strategy\n
+< to win a CONTEST.\p
+< Devising CONTEST strategies is one way\n
+< of becoming a better TRAINER, I'd say.
+> SCOTT: Acho que é preciso estratégia\n
+> pra ganhar um CONCURSO.\p
+> Na minha opinião, bolar estratégias pra\n
+> CONCURSOS é um jeito de melhorar como\l
+> TREINADOR.
+
+@ LilycoveCity_DepartmentStoreRooftop_Text_SetDatesForClearOutSales
+< Don't they have set dates for their\n
+< clear-out sales?\p
+< I watch TV, but they never show any\n
+< commercials.
+> Será que não tem dia certo pra queima\n
+> de estoque?\p
+> Fico de olho na TV, mas nunca passa um\n
+> anúncio.
+
+@ LilycoveCity_DepartmentStoreRooftop_Text_BeenWaitingForClearOutSale
+< Yes! I've been waiting a long time for\n
+< this clear-out sale.\p
+< They have items that you can only get\n
+< here. I'm going to load up, that I am!
+> Oba! Esperei muito por essa queima de\n
+> estoque.\p
+> Tem coisas que só se encontram aqui.\n
+> Vou encher a sacola, ah, se vou!
+
+@ LilycoveCity_DepartmentStoreRooftop_Text_BoneDryThirsty
+< Ohh… I'm bone-dry thirsty!
+> Ah… Estou morrendo de sede!
+
+@ LilycoveCity_DepartmentStoreRooftop_Text_WhichDrinkWouldYouLike
+< It's a VENDING MACHINE.\n
+< Which drink would you like?
+> É uma MÁQUINA DE BEBIDAS. O que deseja\n
+> beber?
+
+@ LilycoveCity_DepartmentStoreRooftop_Text_CanOfDrinkDroppedDown
+< Clang!\p
+< A can of {STR_VAR_1} dropped down.
+> Clanc!\p
+> Caiu uma lata de {STR_VAR_1}.
+
+@ LilycoveCity_DepartmentStoreRooftop_Text_ExtraCanOfDrinkDroppedDown
+< Clang!\p
+< Score! An extra can of {STR_VAR_1}\n
+< dropped down!
+> Clanc!\p
+> Que sorte! Caiu uma lata extra de\n
+> {STR_VAR_1}!
+
+@ LilycoveCity_DepartmentStoreRooftop_Text_NotEnoughMoney
+< Not enough money…
+> Não há dinheiro suficiente…
+
+@ LilycoveCity_DepartmentStoreRooftop_Text_DecidedAgainstBuyingDrink
+< Decided against buying a drink.
+> Melhor não comprar nada pra beber.
+
+@ LilycoveCity_DepartmentStore_1F_Text_WelcomeToDeptStore
+< Welcome to LILYCOVE DEPARTMENT STORE.
+> Boas-vindas à LOJA DE DEPARTAMENTOS\n
+> DE LILYCOVE.
+
+@ LilycoveCity_DepartmentStore_1F_Text_IBuyAllSortsOfThings
+< Whenever I come to the DEPARTMENT\n
+< STORE, I always end up buying all sorts\l
+< of things because it's so fun.
+> É tão divertido vir à LOJA DE\n
+> DEPARTAMENTOS que sempre acabo\l
+> comprando de tudo um pouco.
+
+@ LilycoveCity_DepartmentStore_1F_Text_MomBuyingMeFurniture
+< Today, my mom is going to buy me some\n
+< nice furniture.
+> Hoje minha mãe vai comprar uns móveis\n
+> bem bonitos pra mim.
+
+@ LilycoveCity_DepartmentStore_1F_Text_BuyingSomethingForAzumarill
+< I'm buying something for my AZUMARILL\n
+< as a reward for winning a CONTEST.
+> Vim comprar um presente pro meu\n
+> AZUMARILL porque ele ganhou um\l
+> CONCURSO.
+
+@ LilycoveCity_DepartmentStore_1F_Text_Azumarill
+< AZUMARILL: Maririroo!
+> AZUMARILL: Maririruuu!
+
+@ LilycoveCity_DepartmentStore_1F_Text_FloorNamesSign
+< 1F: SERVICE COUNTER\n
+<     LOTTERY CORNER\p
+< 2F: TRAINER'S ZONE\p
+< 3F: BATTLE COLLECTION\p
+< 4F: TM CORNER\p
+< 5F: POKé DOLL FLOOR\p
+< ROOFTOP: ROOFTOP PLAZA
+> 1º ANDAR: ATENDIMENTO E LOTERIA\p
+> 2º ANDAR: ESPAÇO DO TREINADOR\p
+> 3º ANDAR: ARTIGOS DE BATALHA\p
+> 4º ANDAR: SETOR DE MTs\p
+> 5º ANDAR: BONECOS POKé\p
+> TERRAÇO: PRAÇA AO AR LIVRE
+
+@ LilycoveCity_DepartmentStore_1F_Text_WirelessCommIsFun
+< Wireless Communication is a\n
+< lot of fun, isn't it?\p
+< I think it lets you do things that\n
+< weren't possible before.\p
+< For instance, you can now trade\n
+< with people you couldn't before.\p
+< I think it's going to be exciting!
+> A Comunicação Sem Fio é muito divertida,\n
+> não é?\p
+> Acho que permite fazer coisas que\n
+> antes eram impossíveis.\p
+> Agora, por exemplo, dá pra trocar\n
+> POKéMON com gente com quem antes não\l
+> dava.\p
+> Acho que vai ser emocionante!
+
+@ LilycoveCity_DepartmentStore_1F_Text_SpreadWordAboutWirelessComm
+< I want to spread the word about how\n
+< fun Wireless Communication can be.
+> Quero contar pra todo mundo como a\n
+> Comunicação Sem Fio pode ser divertida.
+
+@ LilycoveCity_DepartmentStore_2F_Text_LearnToUseItemsProperly
+< Learn to use items properly.\n
+< That's basic, really.
+> Aprenda a usar os itens do jeito certo.\n
+> É o básico.
+
+@ LilycoveCity_DepartmentStore_2F_Text_GoodGiftForHusband
+< My husband is waiting at home.\n
+< What would make a good gift for him?
+> Meu marido está me esperando em casa.\n
+> Que presente será que ele ia gostar de\l
+> ganhar?
+
+@ LilycoveCity_DepartmentStore_2F_Text_StockUpOnItems
+< I'm leaving on a long journey soon.\n
+< I need to stock up on items.
+> Logo vou fazer uma viagem longa.\n
+> Preciso fazer um estoque de itens.
+
+@ LilycoveCity_DepartmentStore_3F_Text_ItemsBestForTougheningPokemon
+< For quickly toughening up POKéMON,\n
+< items are the best.\p
+< PROTEIN boosts ATTACK,\n
+< and CALCIUM raises SP. ATK.
+> Pra fortalecer os POKéMON rapidinho,\n
+> nada melhor que os itens.\p
+> PROTEÍNA aumenta o ATAQUE e CÁLCIO\n
+> aumenta o AT. ESP.
+
+@ LilycoveCity_DepartmentStore_3F_Text_WantMoreEndurance
+< I want my POKéMON to have more\n
+< endurance.\p
+< I'm trying to decide whether to raise\n
+< DEFENSE with IRON, or SP. DEF with ZINC.
+> Quero que meu POKéMON tenha mais\n
+> resistência.\p
+> Não sei se aumento a DEFESA com FERRO\n
+> ou a DEF. ESP. com ZINCO.
+
+@ LilycoveCity_DepartmentStore_3F_Text_GaveCarbosToSpeedUpMon
+< I gave a CARBOS to my POKéMON,\n
+< and its SPEED went up.
+> Dei CARBONO ao meu POKéMON e a\n
+> VELOCIDADE dele aumentou.
+
+@ LilycoveCity_DepartmentStore_4F_Text_AttackOrDefenseTM
+< Hmm…\p
+< An attacking move…\n
+< Or a defensive move…\p
+< It's no easy matter to decide which TM\n
+< moves should be taught to POKéMON…
+> Hum…\p
+> Um golpe de ataque… Ou um de defesa…\p
+> Não é fácil decidir quais golpes de MT\n
+> ensinar aos POKéMON…
+
+@ LilycoveCity_DepartmentStore_4F_Text_FiftyDifferentTMs
+< There are so many different kinds of\n
+< TM moves.\p
+< A catalog I read said there are fifty\n
+< different kinds.
+> Existem tantos golpes de MT\n
+> diferentes!\p
+> Li num catálogo que existem cinquenta\n
+> ao todo.
+
+@ LilycoveCity_DepartmentStore_4F_Text_PokemonOnlyHaveFourMoves
+< I'd like to get all the different TMs,\n
+< but a POKéMON learns only four moves.
+> Queria ter todas as MTs, mas um POKéMON\n
+> só pode saber quatro golpes.
+
+@ LilycoveCity_DepartmentStore_5F_Text_PlaceFullOfCuteDolls
+< This place is full of cute DOLLS.\p
+< I should buy some for me, instead of\n
+< just for my children.
+> Este lugar está cheio de BONECOS fofos.\p
+> Devia comprar alguns pra mim também, em\n
+> vez de comprar só pros meus filhos.
+
+@ LilycoveCity_DepartmentStore_5F_Text_GettingDollInsteadOfPokemon
+< I'm not big enough to raise POKéMON,\n
+< so I'm getting a cute DOLL instead.
+> Ainda não tenho idade pra criar\n
+> POKéMON, então vou ganhar um BONECO\l
+> fofo.
+
+@ LilycoveCity_DepartmentStore_5F_Text_SellManyCuteMatsHere
+< They sell many cute MATS here.\p
+< I wonder which one I should get?\n
+< Maybe I'll buy them all…
+> Vendem tantos TAPETES fofos aqui!\p
+> Qual será que eu levo? Talvez eu compre\n
+> todos…
+
+@ LilycoveCity_DepartmentStore_5F_Text_ClosedRooftopForWeather
+< I think they closed the rooftop\n
+< because the weather is wild today.
+> Acho que fecharam o terraço porque\n
+> hoje o tempo está muito ruim.
+
+@ LilycoveCity_Harbor_Text_FerryUnavailable
+< I beg your pardon?\n
+< You're looking for a ship?\p
+< I'm sorry, the ferry service isn't\n
+< available at present…
+> Como? Você procura um navio?\p
+> Sinto muito, mas a balsa ainda não está\n
+> em serviço…
+
+@ LilycoveCity_Harbor_Text_MayISeeYourTicket
+< Hello, are you here for the ferry?\n
+< May I see your TICKET?
+> Olá, veio pegar a balsa? Posso ver seu\n
+> BILHETE?
+
+@ LilycoveCity_Harbor_Text_NoTicket
+< {PLAYER} doesn't have the TICKET…\p
+< I'm terribly sorry.\p
+< You must have a TICKET to board\n
+< the ferry.
+> {PLAYER} não tem o BILHETE…\p
+> Sinto muitíssimo.\p
+> É preciso ter um BILHETE para embarcar\n
+> na balsa.
+
+@ LilycoveCity_Harbor_Text_FlashTicketWhereTo
+< {PLAYER} flashed the TICKET.\p
+< Perfect! That's all you need!\p
+< And where would you like to go?
+> {PLAYER} mostrou o BILHETE.\p
+> Perfeito! É só disso que precisa!\p
+> E para onde deseja ir?
+
+@ LilycoveCity_Harbor_Text_SailAnotherTime
+< Please sail with us another time!
+> Viaje conosco numa próxima ocasião!
+
+@ LilycoveCity_Harbor_Text_SlateportItIs
+< SLATEPORT CITY it is, then!
+> Então, rumo à CIDADE SLATEPORT!
+
+@ LilycoveCity_Harbor_Text_BattleFrontierItIs
+< BATTLE FRONTIER it is, then!
+> Então, rumo à FRONTEIRA DE BATALHA!
+
+@ LilycoveCity_Harbor_Text_PleaseBoard
+< Please board the ferry and wait for\n
+< departure.
+> Por favor, embarque na balsa e aguarde\n
+> a partida.
+
+@ LilycoveCity_Harbor_Text_WhereWouldYouLikeToGo
+< Then, where would you like to go?
+> Então, para onde deseja ir?
+
+@ LilycoveCity_Harbor_Text_SailorFerryUnavailable
+< Until they finish making the ferry,\n
+< we sailors have nothing to do…\p
+< I wish they'd get a move on, the folks\n
+< at the SHIPYARD in SLATEPORT.
+> Enquanto não terminam a balsa, nós,\n
+> marinheiros, não temos o que fazer…\p
+> Bem que o pessoal do ESTALEIRO de\n
+> SLATEPORT podia se apressar.
+
+@ LilycoveCity_Harbor_Text_SailorFerryAvailable
+< The ferry S.S. TIDAL is finally in\n
+< operation.\p
+< The folks at the SHIPYARD in SLATEPORT\n
+< must've worked extra hard.\p
+< Well, it's my turn to get busy now!
+> A balsa S.S. TIDAL finalmente entrou em\n
+> operação.\p
+> O pessoal do ESTALEIRO de SLATEPORT\n
+> deve ter trabalhado dobrado.\p
+> Bom, agora é minha vez de pôr a mão na\n
+> massa!
+
+@ LilycoveCity_House1_Text_PokemonPartnersNotTools
+< POKéMON are partners to people.\n
+< They aren't our tools.\p
+< Unfortunately, there are some people\n
+< who fail to understand that…
+> Os POKéMON são nossos parceiros. Não\n
+> são ferramentas.\p
+> Infelizmente, tem gente que não\n
+> entende isso…
+
+@ LilycoveCity_House1_Text_Kecleon
+< KECLEON: Ruroro?
+> KECLEON: Rurorô?
+
+@ LilycoveCity_House2_Text_NotAwakeYetHaveThis
+< Huh? What? What's that?\p
+< I'm not near awake yet…\n
+< You can have this…
+> Hein? Hã? O que foi?\p
+> Ainda nem acordei direito… Pode ficar\n
+> com isto…
+
+@ LilycoveCity_House2_Text_SleepIsEssential
+< Yawn…\p
+< Sleep is essential for good health…\n
+< Sleep and regain health…
+> Uááá…\p
+> Dormir é essencial pra saúde… Durma pra\n
+> recuperar a saúde…
+
+@ LilycoveCity_House3_Text_LearnFromMasterOfPokeblocks
+< Oh, my, my! Are you traveling alone?\n
+< But you're so young! Good for you!\p
+< I'm sure my kids could learn a thing\n
+< or two from you!\p
+< Me? I'm a master of {POKEBLOCK}S.\p
+< If I get serious just a little, why,\n
+< I can concoct great {POKEBLOCK}S.\p
+< Would you like to learn from me,\n
+< a master of {POKEBLOCK}S?
+> Nossa! Você viaja por conta própria?\n
+> Com tão pouca idade! Que maravilha!\p
+> Meus filhos podiam aprender umas\n
+> coisas com você!\p
+> Eu? Sou especialista em {POKEBLOCK}S.\p
+> É só me dedicar um pouquinho que faço\n
+> {POKEBLOCK}S incríveis.\p
+> Quer aprender com quem entende de\n
+> {POKEBLOCK}S?
+
+@ LilycoveCity_House3_Text_OhAreYouSure
+< Oh? Are you sure?\p
+< You shouldn't always try to do\n
+< everything by yourself, dear!
+> Ah, tem certeza?\p
+> Não precisa tentar fazer tudo por\n
+> conta própria, meu bem!
+
+@ LilycoveCity_House3_Text_ExplainPokeblocks
+< Oh, good! You're a smart soul!\n
+< This is a bit long, so listen up!\p
+< Are you ready?\p
+< If you look at {POKEBLOCK}S, you should see\n
+< that they are rated on how they feel.\p
+< The lower the feel rating,\n
+< the better it is. Don't forget this!\p
+< A good {POKEBLOCK} has a low feel\n
+< rating and a high level.\p
+< A POKéMON can eat more good\n
+< {POKEBLOCK}S than ordinary ones, too.\p
+< And this is important.\p
+< If you want to make smooth {POKEBLOCK}S,\n
+< use different kinds of BERRIES.\p
+< Don't be stingy--the kinds of BERRIES\n
+< affect the smoothness of {POKEBLOCK}S.\p
+< And another thing.\p
+< The more people blending BERRIES,\n
+< the smoother the {POKEBLOCK}S.\p
+< That's why you should talk to other\n
+< people and make {POKEBLOCK}S together.\p
+< That's about all you need to know to\n
+< make good {POKEBLOCK}S.\p
+< If everyone had POKéMON they love,\n
+< smooth {POKEBLOCK}S, and a loving family,\l
+< the world would be a happier place.\p
+< Don't give up, dear!
+> Que bom! Você tem a cabeça no lugar! É\n
+> meio longo, então preste atenção!\p
+> Tudo pronto?\p
+> Se olhar os {POKEBLOCK}S, vai ver que eles\n
+> têm uma nota de TEXTURA.\p
+> Quanto menor a nota de TEXTURA, melhor.\n
+> Não se esqueça!\p
+> Um bom {POKEBLOCK} tem nota de TEXTURA\n
+> baixa e nível alto.\p
+> Um POKéMON consegue comer mais\n
+> {POKEBLOCK}S bons do que comuns.\p
+> E preste atenção nisto.\p
+> Pra fazer {POKEBLOCK}S macios, use FRUTAS de\n
+> tipos diferentes.\p
+> Nada de economizar! O tipo de FRUTA\n
+> influencia a maciez dos {POKEBLOCK}S.\p
+> E tem mais uma coisa.\p
+> Quanto mais gente misturando FRUTAS,\n
+> mais macios os {POKEBLOCK}S.\p
+> Por isso, fale com outras pessoas e\n
+> façam {POKEBLOCK}S em grupo.\p
+> É basicamente isso que precisa saber\n
+> pra fazer bons {POKEBLOCK}S.\p
+> Se todo mundo tivesse POKéMON pra\n
+> amar, {POKEBLOCK}S macios e uma família\l
+> carinhosa, o mundo seria mais feliz.\p
+> Não desista, meu bem!
+
+@ LilycoveCity_House3_Text_HappyToHaveQuadruplets
+< When my wife gave birth to quadruplets,\n
+< you bet I was shocked.\p
+< But, now, seeing them play together,\n
+< it makes me happy.
+> Quando minha esposa deu à luz\n
+> quadrigêmeos, levei um susto daqueles.\p
+> Mas agora fico tão feliz vendo os\n
+> quatro brincarem juntos!
+
+@ LilycoveCity_House3_Text_GoingToWinMultiBattles
+< We're having MULTI BATTLES, but I know\n
+< I'm going to win.
+> Estamos disputando BATALHAS\n
+> MÚLTIPLAS, mas já sei que vou ganhar.
+
+@ LilycoveCity_House3_Text_LikeMixingAtRecordCorner
+< We like mixing stuff at\n
+< the RECORD CORNER.\p
+< But what gets mixed up?
+> A gente gosta de misturar as coisas no\n
+> CANTO DOS RECORDES.\p
+> Mas o que será que a gente mistura?
+
+@ LilycoveCity_House3_Text_MakePokeblocksWithBerryBlender
+< We're going to make super {POKEBLOCK}S\n
+< with a BERRY BLENDER!
+> Vamos fazer super {POKEBLOCK}S com o\n
+> PROCESSADOR DE FRUTAS!
+
+@ LilycoveCity_House3_Text_GoingToEnterContest
+< I want to brag about how tough my\n
+< POKéMON is, so we're going to enter\l
+< a CONTEST together.
+> Quero mostrar como meu POKéMON é\n
+> durão, então vamos entrar juntos num\l
+> CONCURSO.
+
+@ LilycoveCity_House4_Text_MysteriesAtBottomOfSea
+< This planet's biggest mysteries are\n
+< at the bottom of the sea.\p
+< Somebody said that, but I don't know…
+> Os maiores mistérios deste planeta\n
+> estão no fundo do mar.\p
+> Ouvi alguém dizer isso, mas não sei, não…
+
+@ LilycoveCity_House4_Text_UnderwaterTrenchMossdeepSootopolis
+< There's a deep underwater trench\n
+< between MOSSDEEP and SOOTOPOLIS.\p
+< That's what someone told me, anyway.
+> Existe uma fossa submarina profunda\n
+> entre MOSSDEEP e SOOTOPOLIS.\p
+> Pelo menos foi o que me contaram.
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_WelcomeToLilycoveMuseum
+< Welcome to LILYCOVE MUSEUM.\p
+< Please take the time to enjoy our\n
+< collection of fantastic artwork\l
+< featuring POKéMON.
+> Boas-vindas ao MUSEU DE LILYCOVE.\p
+> Aprecie com calma nossa fantástica\n
+> coleção de obras de arte sobre POKéMON.
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_ImCuratorHaveYouViewedOurPaintings
+< I'm the CURATOR of this MUSEUM of\n
+< fine arts.\p
+< It's heartening to see someone so\n
+< young as you in our MUSEUM.\p
+< Have you viewed our collection of\n
+< paintings already?
+> Sou o CURADOR deste MUSEU de\n
+> belas-artes.\p
+> É uma alegria ver alguém tão jovem como\n
+> você no nosso MUSEU.\p
+> Já viu nossa coleção de pinturas?
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_NotDisturbYouTakeYourTime
+< Ah, then let me not disturb you.\n
+< Please, do take your time.
+> Ah, então não vou atrapalhar. Fique à\n
+> vontade.
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_HaveYouAnInterestInPaintings
+< Oh? I do believe that you seem to\n
+< be a POKéMON TRAINER.\p
+< Have you an interest in paintings,\n
+< too?
+> Ah, pelo jeito você é um TREINADOR\n
+> POKéMON.\p
+> Também se interessa por pintura?
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_HonoredYoudVisitInSpiteOfThat
+< I see…\p
+< I'm honored that you would visit\n
+< us in spite of that.
+> Entendo…\p
+> É uma honra receber sua visita mesmo\n
+> assim.
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_ExcellentCanYouComeWithMe
+< Ah, excellent!\n
+< You do like paintings!\p
+< Then, may I ask you to come with me?
+> Ah, excelente! Então você gosta de\n
+> pintura!\p
+> Nesse caso, poderia me acompanhar?
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_VeryOldPainting
+< It's a very old painting.\n
+< The paint is peeling here and there.
+> Uma pintura muito antiga. A tinta está\n
+> descascando em alguns pontos.
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_OddLandscapeFantasticScenery
+< It's an odd landscape with bizarre\n
+< and fantastic scenery.
+> Uma paisagem curiosa, cheia de formas\n
+> estranhas e fantásticas.
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_PaintingOfBeautifulWoman
+< It's a painting of a beautiful, smiling\n
+< woman with a POKéMON on her lap.
+> Uma pintura de uma bela mulher\n
+> sorridente com um POKéMON no colo.
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_PaintingOfLegendaryPokemon
+< It's a painting of a legendary POKéMON\n
+< from long ago.\p
+< The artist painted this from\n
+< imagination.
+> Uma pintura de um POKéMON lendário de\n
+> tempos remotos.\p
+> O artista pintou o que imaginou.
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_PaintingOfGrassPokemon
+< It's a painting of GRASS POKéMON\n
+< swaying in a breeze.\p
+< They appear to be enjoying the wind's\n
+< gentle caress.
+> Uma pintura de POKéMON PLANTA\n
+> balançando com a brisa.\p
+> Parecem gostar da carícia suave do\n
+> vento.
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_PaintingOfBerries
+< It's a delicious-looking painting\n
+< of BERRIES.\p
+< This painting could make you hungry!
+> Uma deliciosa pintura de FRUTAS.\p
+> Até dá fome olhar pra esse quadro!
+
+@ LilycoveCity_LilycoveMuseum_Text_BirdPokemonSculptureReplica
+< It's a replica of a famous sculpture.\p
+< It depicts an ancient BIRD POKéMON.
+> Uma réplica de uma escultura famosa.\p
+> Representa um antigo POKéMON AVE.
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_BigPokeBallCarvedFromStone
+< It's a big POKé BALL carved from\n
+< a black stone.\p
+< It was apparently used in festivals\n
+< in the olden days.
+> Uma grande POKé BOLA esculpida em\n
+> pedra negra.\p
+> Parece que era usada em festivais de\n
+> antigamente.
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_StoneTabletWithAncientText
+< It's a huge stone tablet inscribed\n
+< with POKéMON and dense text in the\l
+< small characters of an ancient,\l
+< unreadable language.
+> Uma enorme placa de pedra com figuras\n
+> de POKéMON e um texto longo em letras\l
+> miúdas, num idioma antigo e\l
+> indecifrável.
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_WorksOfMagnificence
+< Hmmm…\n
+< What works of great magnificence…
+> Hum… Que obras magníficas…
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_MustntForgetLoveForFineArts
+< Battling with POKéMON is fun,\n
+< I'll grant you that.\p
+< But one mustn't forget our love for\n
+< the fine arts.
+> Batalhar com POKéMON é divertido, eu\n
+> admito.\p
+> Mas não podemos esquecer nosso amor\n
+> pelas belas-artes.
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_ThisMuseumIsInspiration
+< This ART MUSEUM… Well, you could\n
+< see many fantastic paintings.\p
+< And the CURATOR is a wonderful person.\p
+< Among artists like myself, this MUSEUM\n
+< is an inspiration.
+> Neste MUSEU DE ARTE… Bem, aqui se veem\n
+> muitas pinturas fantásticas.\p
+> E o CURADOR é uma pessoa maravilhosa.\p
+> Para artistas como eu, este MUSEU é uma\n
+> inspiração.
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_ThisLadyIsPretty
+< This lady is pretty!\n
+< She's like Mommy!
+> Que moça bonita! Parece a mamãe!
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_ThisPokemonIsAdorable
+< This POKéMON is adorable!\n
+< Just like our little boy!
+> Que POKéMON adorável! É a cara do nosso\n
+> menino!
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_HeardMuseumGotNewPaintings
+< I'd heard that this ART MUSEUM got\n
+< in some new paintings.\p
+< So, naturally I hurried over.\p
+< Are the new paintings up on\n
+< the second floor?
+> Soube que chegaram quadros novos\n
+> neste MUSEU DE ARTE.\p
+> Claro que vim correndo.\p
+> Será que os quadros novos estão no\n
+> segundo andar?
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_CuratorHasBeenCheerful
+< Lately, the CURATOR has been\n
+< unusually cheerful.\p
+< I bet something good happened for him.\n
+< Definitely.
+> Ultimamente, o CURADOR anda mais alegre\n
+> do que de costume.\p
+> Aposto que aconteceu algo de bom com\n
+> ele. Só pode ser.
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_AimToSeeGreatPaintings
+< I aim to see many great paintings\n
+< here and learn from them.\p
+< I have this dream of one day having\n
+< my artwork exhibited here.
+> Vim ver grandes pinturas e aprender com\n
+> elas.\p
+> Sonho em ter uma obra minha exposta\n
+> aqui um dia.
+
+@ LilycoveCity_LilycoveMuseum_1F_Text_MuseumTouristDestination
+< The ART MUSEUM has become a favorite\n
+< tourist destination.\p
+< It's great for LILYCOVE…\n
+< No, great for the HOENN region!\p
+< This is what I've heard--a lone TRAINER\n
+< procured all the paintings upstairs.
+> O MUSEU DE ARTE virou um dos pontos\n
+> turísticos mais procurados.\p
+> É ótimo pra LILYCOVE… Aliás, pra toda a\n
+> região de HOENN!\p
+> Ouvi dizer que um único TREINADOR\n
+> conseguiu todos os quadros do andar de\l
+> cima.
+
+@ LilycoveCity_LilycoveMuseum_2F_Text_ThisIsExhibitHall
+< This is our special exhibit hall.
+> Esta é a nossa sala de exposições\n
+> especiais.
+
+@ LilycoveCity_LilycoveMuseum_2F_Text_ExplainExhibitHall
+< As you can plainly see, there is not\n
+< a single painting on exhibit.\p
+< Here, I don't wish to exhibit works of\n
+< so-called classical art.\p
+< Such classical works you can see on\n
+< our ground floor.\p
+< I wish to exhibit work that is far\n
+< different from the classics.\p
+< Art, after all, is not restricted to old,\n
+< famous works!\p
+< This exhibit hall, I wish to fill it with…\p
+< Modern and vibrant artworks of\n
+< POKéMON seemingly ready to spring\l
+< forth into glorious life!
+> Como pode ver, não há um quadro sequer\n
+> em exposição.\p
+> Não quero expor aqui obras da chamada\n
+> arte clássica.\p
+> Essas obras você já pode ver no térreo.\p
+> Quero expor algo bem diferente dos\n
+> clássicos.\p
+> Afinal, a arte vai muito além das obras\n
+> antigas e famosas!\p
+> Quero encher esta sala de…\p
+> Obras modernas e vibrantes, com\n
+> POKéMON que parecem prestes a ganhar\l
+> vida e saltar da tela!
+
+@ LilycoveCity_LilycoveMuseum_2F_Text_PleaseObtainPaintingsForExhibit
+< I beg your pardon. I didn't intend\n
+< to monopolize the conversation.\p
+< Now, as you are young, and yet\n
+< obviously well traveled…\p
+< You must encounter lively POKéMON\n
+< and works of art depicting them.\p
+< If you were to come across such\n
+< a painting, may we ask you to obtain\l
+< the artist's permission to exhibit\l
+< it here?
+> Perdoe-me. Não queria monopolizar a\n
+> conversa.\p
+> Você é jovem, mas já viajou bastante,\n
+> pelo que vejo…\p
+> Deve encontrar POKéMON cheios de vida\n
+> e obras de arte que os retratam.\p
+> Se encontrar um quadro assim, poderia\n
+> pedir ao artista permissão para expor a\l
+> obra aqui?
+
+@ LilycoveCity_LilycoveMuseum_2F_Text_WishToFillExhibit
+< I wish to fill this exhibit hall with\n
+< modern and vibrant paintings of\l
+< POKéMON.
+> Quero encher esta sala de pinturas\n
+> modernas e vibrantes de POKéMON.
+
+@ LilycoveCity_LilycoveMuseum_2F_Text_ThanksAddedNewPainting
+< Thanks to you, we've added a new\n
+< painting to our collection!\p
+< I've heard it depicts your POKéMON.\n
+< Truly magnificent!\p
+< Thank you so very, very much!
+> Graças a você, nossa coleção ganhou\n
+> mais um quadro!\p
+> Soube que é um retrato do seu POKéMON.\n
+> É magnífico!\p
+> Agradeço de todo o coração!
+
+@ LilycoveCity_LilycoveMuseum_2F_Text_ItsYouPlayer
+< Ah! It's you!\n
+< {PLAYER}!
+> Ah, é você! {PLAYER}!
+
+@ LilycoveCity_LilycoveMuseum_2F_Text_PaintingsAttractedMoreGuests
+< Isn't this marvelous?\n
+< This collection of paintings!\p
+< Each one of them flawless!\n
+< None better than another!\p
+< These paintings have attracted\n
+< more guests to our ART MUSEUM.\p
+< Sincerely, I thank you, {PLAYER}.\n
+< This is my dream come true!
+> Não é maravilhosa esta coleção de\n
+> pinturas?\p
+> Todas perfeitas! Não há uma melhor que\n
+> a outra!\p
+> Esses quadros atraíram mais visitantes\n
+> ao nosso MUSEU DE ARTE.\p
+> Agradeço de coração, {PLAYER}. Meu\n
+> sonho se realizou!
+
+@ LilycoveCity_LilycoveMuseum_2F_Text_TokenOfGratitude
+< This is merely a token of my gratitude.
+> É só uma pequena prova da minha\n
+> gratidão.
+
+@ LilycoveCity_LilycoveMuseum_2F_Text_KeepThisForYou
+< I will keep this for you until we\n
+< meet again.
+> Vou guardar isto para você até nos\n
+> encontrarmos de novo.
+
+@ LilycoveCity_LilycoveMuseum_2F_Text_HonorToHaveYouVisit
+< Ah, so good to see you, {PLAYER}!\p
+< It's an honor to have you visit us\n
+< on your busy journeys.\p
+< Please, relax and do enjoy your\n
+< visit with us.
+> Ah, que bom ver você, {PLAYER}!\p
+> É uma honra receber sua visita em meio a\n
+> tantas viagens.\p
+> Por favor, fique à vontade e aproveite\n
+> a visita.
+
+@ LilycoveCity_LilycoveMuseum_2F_Text_ItsPinkPictureFrame
+< It's a picture frame with pink-colored\n
+< adornments.
+> Uma moldura com enfeites cor-de-rosa.
+
+@ LilycoveCity_LilycoveMuseum_2F_Text_ItsYellowPictureFrame
+< It's a picture frame with\n
+< yellow-colored adornments.
+> Uma moldura com enfeites amarelos.
+
+@ LilycoveCity_LilycoveMuseum_2F_Text_ItsBluePictureFrame
+< It's a picture frame with\n
+< blue-colored adornments.
+> Uma moldura com enfeites azuis.
+
+@ LilycoveCity_LilycoveMuseum_2F_Text_ItsRedPictureFrame
+< It's a picture frame with\n
+< red-colored adornments.
+> Uma moldura com enfeites vermelhos.
+
+@ LilycoveCity_LilycoveMuseum_2F_Text_ItsGreenPictureFrame
+< It's a picture frame with\n
+< green-colored adornments.
+> Uma moldura com enfeites verdes.
+
+@ LilycoveCity_LilycoveMuseum_2F_Text_ItsPaintingOfPokemon
+< It's a painting of POKéMON.
+> Uma pintura de POKéMON.
+
+@ LilycoveCity_LilycoveMuseum_2F_Text_NewPaintingsSurprisedMe
+< I've been away awhile, so the new\n
+< paintings up here surprised me.\p
+< I wish someone would paint my POKéMON\n
+< this pretty.
+> Passei um tempo fora e me surpreendi\n
+> com os novos quadros aqui em cima.\p
+> Queria que alguém pintasse meu POKéMON\n
+> assim, bem bonito.
+
+@ LilycoveCity_LilycoveMuseum_2F_Text_NewPaintingsRatherAmusing
+< Well… So this is where they show\n
+< the topical POKéMON paintings.\p
+< I see, these new paintings are indeed\n
+< rather amusing.
+> Então… É aqui que expõem os quadros de\n
+> POKéMON de que todo mundo fala.\p
+> Entendo, essas pinturas novas são\n
+> mesmo bem interessantes.
+
+@ LilycoveCity_LilycoveMuseum_2F_Text_ThesePaintingsOfYourPokemon
+< Wow, is that right?\n
+< These paintings are of your POKéMON.\p
+< Isn't that just the ultimate joy for\n
+< a TRAINER?
+> Uau, é mesmo? São seus POKéMON nesses\n
+> quadros?\p
+> Tem alegria maior pra um TREINADOR?
+
+@ LilycoveCity_MoveDeletersHouse_Text_ICanMakeMonForgetMove
+< Uh…\n
+< Oh, yes, I'm the MOVE DELETER.\p
+< I can make POKéMON forget their moves.\p
+< Would you like me to do that?
+> Ahn… Ah, sim, sou o APAGADOR DE GOLPES.\p
+> Posso fazer os POKéMON esquecerem\n
+> seus golpes.\p
+> Quer que eu faça isso?
+
+@ LilycoveCity_MoveDeletersHouse_Text_WhichMonShouldForget
+< Which POKéMON should forget a move?
+> Qual POKéMON deve esquecer um golpe?
+
+@ LilycoveCity_MoveDeletersHouse_Text_WhichMoveShouldBeForgotten
+< Which move should be forgotten?
+> Qual golpe deve ser esquecido?
+
+@ LilycoveCity_MoveDeletersHouse_Text_MonOnlyKnowsOneMove
+< {STR_VAR_1} knows only one move\n
+< so it can't be forgotten…
+> {STR_VAR_1} só sabe um golpe e não pode\n
+> esquecê-lo…
+
+@ LilycoveCity_MoveDeletersHouse_Text_MonsMoveShouldBeForgotten
+< Hm! {STR_VAR_1}'s {STR_VAR_2}?\n
+< That move should be forgotten?
+> Hum! Quer mesmo que {STR_VAR_1}\n
+> esqueça o golpe {STR_VAR_2}?
+
+@ LilycoveCity_MoveDeletersHouse_Text_MonHasForgottenMove
+< It worked to perfection!\p
+< {STR_VAR_1} has forgotten\n
+< {STR_VAR_2} completely.
+> Funcionou perfeitamente!\p
+> {STR_VAR_1} esqueceu por completo o\n
+> golpe {STR_VAR_2}.
+
+@ LilycoveCity_MoveDeletersHouse_Text_ComeAgain
+< Come again if there are moves that\n
+< need to be forgotten.
+> Volte quando quiser apagar mais algum\n
+> golpe.
+
+@ LilycoveCity_MoveDeletersHouse_Text_EggCantForgetMoves
+< What?\n
+< No EGG should know any moves.
+> O quê? Um OVO não deveria saber golpe\n
+> nenhum.
+
+@ LilycoveCity_MoveDeletersHouse_Text_CantForgetSurf
+< Hm!\p
+< Your {STR_VAR_1} doesn't seem willing\n
+< to forget SURF.
+> Hum!\p
+> Parece que seu {STR_VAR_1} não quer\n
+> esquecer SURFAR.
+
+@ LilycoveCity_PokemonCenter_1F_Text_HowManyKindsOfPokemon
+< I wonder how many kinds of POKéMON\n
+< there are in the world.\p
+< It'd be great to cross seas and\n
+< trade POKéMON with people far away.
+> Quantas espécies de POKéMON será que\n
+> existem no mundo?\p
+> Seria ótimo cruzar os mares e trocar\n
+> POKéMON com gente de longe.
+
+@ LilycoveCity_PokemonCenter_1F_Text_HeardAboutRottenScoundrels
+< I've been hearing about some rotten\n
+< scoundrels who steal POKéMON and rip\l
+< off METEORITES.
+> Tenho ouvido falar de uns canalhas que\n
+> roubam POKéMON e levam METEORITOS.
+
+@ LilycoveCity_PokemonCenter_1F_Text_HaventSeenRottenScoundrels
+< Those rotten scoundrels who steal\n
+< POKéMON and rip off METEORITES…\p
+< I haven't seen them around recently.
+> Aqueles canalhas que roubam POKéMON e\n
+> levam METEORITOS…\p
+> Ultimamente, não tenho visto nenhum\n
+> deles por aqui.
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_OhWowItsPlayer
+< Oh, wow!\n
+< It's {PLAYER}!
+> Nossa! É {PLAYER}!
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_HeardAboutYouImYourFan
+< I've heard the news!\n
+< You're really strong, aren't you?\p
+< We always argue about who is the\n
+< strongest of all TRAINERS here.\p
+< So when I heard about you, I decided\n
+< to be your fan!\p
+< I hope you'll keep on battling other\n
+< tough TRAINERS.\p
+< That way, we'll be able to see more\n
+< of your hot, hot battles.\p
+< That will make the others here see\n
+< exactly how great you are.\p
+< Remember, I'm cheering for you,\n
+< {PLAYER}!
+> Fiquei sabendo! Você é forte mesmo,\n
+> hein?\p
+> Aqui a gente vive discutindo quem é o\n
+> mais forte de todos os TREINADORES.\p
+> Quando ouvi falar de você, resolvi\n
+> entrar na torcida!\p
+> Espero que continue enfrentando\n
+> outros TREINADORES fortes.\p
+> Assim a gente vai poder ver mais\n
+> daquelas batalhas de tirar o fôlego.\p
+> Aí todo mundo aqui vai ver como você é\n
+> incrível.\p
+> Não se esqueça, estou na torcida por\n
+> você, {PLAYER}!
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_YoureOneWeWantToWin
+< Yo, {PLAYER}!\n
+< You're the one we want to win!
+> Ei, {PLAYER}! É por você que a gente\n
+> torce!
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_OthersDontKnowYoureTheBest
+< The others, they don't know that\n
+< you're the best of the best!\p
+< Isn't that right, {PLAYER}?\n
+< Show them you've got guts!
+> Os outros nem imaginam que ninguém\n
+> chega aos seus pés!\p
+> Não é, {PLAYER}? Mostre pra eles que\n
+> você tem garra!
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_TrainersPowerIsOutOfTheOrdinary
+< I hate to say this, but the TRAINER\n
+< everybody's talking about is\l
+< {STR_VAR_1}, no question about it!\p
+< That TRAINER's power…\n
+< It's out of the ordinary.
+> Custa admitir, mas o TREINADOR de quem\n
+> todo mundo fala é {STR_VAR_1}, sem\l
+> dúvida!\p
+> A força desse TREINADOR… É fora do\n
+> comum.
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_TrainerIsBestNoOneWantsToListen
+< Darn it… I've been telling people\n
+< that {STR_VAR_1} is the best now…\p
+< But no one wants to listen…
+> Droga… Vivo dizendo que agora ninguém\n
+> supera {STR_VAR_1}…\p
+> Mas ninguém quer me ouvir…
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_HearingAboutToughNewTrainer
+< I've been hearing things about\n
+< a tough new TRAINER.\p
+< This TRAINER's supposed to be beating\n
+< GYM LEADERS, even.\p
+< Do you know anything about this\n
+< new TRAINER?
+> Ouvi falar de um novo TREINADOR muito\n
+> forte.\p
+> Dizem que já anda vencendo até LÍDERES\n
+> DE GINÁSIO.\p
+> Você sabe alguma coisa sobre esse novo\n
+> TREINADOR?
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_ImPullingForYou
+< Oh!\n
+< {PLAYER}!\p
+< Go for it!\n
+< I'm pulling for you!
+> Ah! {PLAYER}!\p
+> Mande ver! Estou na torcida!
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_BrawlyNoImYourFan
+< Sigh…\n
+< BRAWLY…\p
+< Oh, no! Wait!\n
+< That's not right! No, no, no!\p
+< I'm your fan through and through!\p
+< So make me proud!\n
+< Go for it!
+> Ah… BRAWLY…\p
+> Ah, não! Espere! Não é isso! Não, não,\n
+> não!\p
+> Torço por você de coração!\p
+> Quero sentir orgulho de você! Mande\n
+> ver!
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_ICantHelpLikingBrawly
+< I can't help it, I can only get to\n
+< like BRAWLY…
+> Não consigo evitar, só tenho olhos pro\n
+> BRAWLY…
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_NobodyUnderstandsBrawly
+< Nobody understands the charm of\n
+< BRAWLY…\p
+< I don't care!\p
+< Even if I'm the only one, I'm going\n
+< to keep cheering for BRAWLY!
+> Ninguém entende o charme do BRAWLY…\p
+> Não quero nem saber!\p
+> Mesmo que só sobre eu, vou continuar\n
+> torcendo pelo BRAWLY!
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_MyFavoriteTrainerIsBrawly
+< Whatever anyone says, my favorite\n
+< TRAINER is DEWFORD's GYM LEADER\l
+< BRAWLY!
+> Digam o que quiserem, meu TREINADOR\n
+> favorito é o BRAWLY, LÍDER DO GINÁSIO\l
+> de DEWFORD!
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_YouveSurpassedYourFather
+< You've surpassed your own father in\n
+< every regard!\p
+< I'm telling you, so there's no question\n
+< about it at all!
+> Você superou seu pai em tudo!\p
+> Sou eu que estou dizendo, então pode\n
+> ter certeza!
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_YourFatherNeverGaveUpSoKeepOnBattling
+< Even when things turned bleak,\n
+< your father never gave up.\p
+< This I know to be true.\p
+< You never give up even if you lose!\n
+< So keep on battling!
+> Mesmo quando tudo parecia perdido, seu\n
+> pai nunca desistia.\p
+> Disso eu sei.\p
+> Você também não desiste, nem quando\n
+> perde! Então continue batalhando!
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_LongWayToGoComparedToNorman
+< NORMAN battled with more power,\n
+< charisma, and showmanship than you.\p
+< Even though people may say that\n
+< you're strong…\p
+< You've still got a long way to go\n
+< compared to your father.
+> NORMAN batalhava com mais força, mais\n
+> carisma e mais talento pra dar\l
+> espetáculo que você.\p
+> Por mais que digam que você é forte…\p
+> Ainda falta muito pra chegar aos pés do\n
+> seu pai.
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_YouAndNormanAreDifferent
+< You're beginning to get the same\n
+< air of awe NORMAN exudes.\p
+< But there's something conclusively\n
+< different between you and NORMAN.\p
+< I can't tell you what that is.\n
+< You'll have to find it yourself.
+> Você está começando a impor o mesmo\n
+> respeito que o NORMAN.\p
+> Mas há uma diferença fundamental entre\n
+> você e o NORMAN.\p
+> Não posso dizer qual é. Você vai ter que\n
+> descobrir por conta própria.
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_WeDiscussStrongestTrainers
+< Everyone here, we're all huge fans\n
+< of POKéMON battles.\p
+< We discuss who we consider to be\n
+< the strongest of all TRAINERS.\p
+< If you were to become famous,\n
+< we might even become your fans!
+> Aqui todo mundo é fã de batalhas\n
+> POKéMON.\p
+> A gente discute quem é o mais forte de\n
+> todos os TREINADORES.\p
+> Se você ganhar fama por aí, quem sabe a\n
+> gente vira seu fã também?
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_OhWoweeItsPlayer
+< Oh, woweee! It's {PLAYER}!\n
+< For real, too!\p
+< Please, shake my hand, shake my hand!
+> Uau! É {PLAYER}! Em carne e osso!\p
+> Por favor, aperte minha mão! Aperte\n
+> minha mão!
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_AlwaysCheerForYou
+< I'll always cheer for you, {PLAYER}!\n
+< Always, always!\p
+< I don't want to see you lose ever,\n
+< {PLAYER}.\p
+< Because I know you're really,\n
+< really strong, {PLAYER}!
+> Vou torcer sempre por você, {PLAYER}!\n
+> Sempre, sempre!\p
+> Não quero ver você perder nunca,\n
+> {PLAYER}.\p
+> Sei que você é forte de verdade,\n
+> {PLAYER}!
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_EveryoneThinksTrainerIsCool
+< {STR_VAR_1} is really cool…\p
+< Everyone thinks so, right, right?
+> {STR_VAR_1} é demais…\p
+> Todo mundo acha isso, né? Né?
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_TrainerIsReallyCoolItsJustMe
+< {STR_VAR_1} really is cool, don't\n
+< you think so?\p
+< Even if it's just me, I'm going to keep\n
+< cheering my favorite TRAINER.
+> {STR_VAR_1} é demais, não acha?\p
+> Mesmo que só sobre eu, vou continuar\n
+> torcendo pelo meu TREINADOR favorito.
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_WishThereWasTrainerLikeThat
+< My favorite TRAINER is…\p
+< Cool…\p
+< Strong…\p
+< And really nice…\p
+< I wish there was a TRAINER like that…
+> Meu TREINADOR favorito é…\p
+> Legal…\p
+> Forte…\p
+> E muito gentil…\p
+> Queria que existisse um TREINADOR\n
+> assim…
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_WantToBeStrongLikeYou
+< Whoa! It's {PLAYER}!\n
+< Wicked!\p
+< When I grow up, I want to be strong\n
+< like you, {PLAYER}!
+> Uau! É {PLAYER}! Que demais!\p
+> Quando crescer, quero ser forte como\n
+> você, {PLAYER}!
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_OnlyOneWhoCheersForYou
+< Even if I'm the only one…\p
+< You'll always be the only one\n
+< I cheer for, {PLAYER}!\p
+< Because I believe in you, {PLAYER}!
+> Mesmo que só sobre eu…\p
+> Vou torcer sempre e só por você,\n
+> {PLAYER}!\p
+> É que eu acredito em você, {PLAYER}!
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_TrainerIsWickedlyCool
+< {STR_VAR_1} is so wickedly cool…\n
+< I want to shake hands with my hero.
+> {STR_VAR_1} é demais… Queria apertar a\n
+> mão do meu ídolo.
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_NeverGoingToStopBeingTrainersFan
+< Even if I'm the only one…\p
+< I'm never going to stop being\n
+< {STR_VAR_1}'s fan!\p
+< Because I've heard, {STR_VAR_1}\n
+< never loses!
+> Mesmo que só sobre eu…\p
+> Nunca vou deixar de ser fã de\n
+> {STR_VAR_1}!\p
+> É que ouvi dizer que {STR_VAR_1} nunca\n
+> perde!
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_YoureAmazingAfterAll
+< {PLAYER}!\n
+< You are amazing after all!\p
+< Ever since I set eyes on you,\n
+< I knew that you were great.\p
+< It looks like my eyes didn't deceive me.
+> {PLAYER}! Você é mesmo incrível!\p
+> Desde a primeira vez que vi você, sabia\n
+> que tinha talento.\p
+> Pelo visto, meus olhos não me\n
+> enganaram.
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_ImInYourCorner
+< Who cares about the others.\n
+< I'm in your corner!\p
+< You don't need to worry. Just get\n
+< out there and battle like always.
+> Que se danem os outros. Estou do seu\n
+> lado!\p
+> Não se preocupe. Vá lá e batalhe como\n
+> sempre.
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_ThinkTrainerIsNumberOne
+< You're a pretty decent TRAINER,\n
+< I think.\p
+< But I also think that {STR_VAR_1}\n
+< is number one right now.\p
+< That's just my opinion.\n
+< Don't worry about it too much.
+> Acho que você é um bom TREINADOR.\p
+> Mas acho que, no momento, ninguém\n
+> supera {STR_VAR_1}.\p
+> É só minha opinião. Não esquente a\n
+> cabeça com isso.
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_YoureMaybeStrongerThanTrainer
+< Wow, you really are strong.\n
+< Maybe even stronger than {STR_VAR_1}.\p
+< But {STR_VAR_1} needs me.\p
+< If I don't cheer for {STR_VAR_1},\n
+< who will?
+> Nossa, você é forte mesmo. Talvez até\n
+> mais que {STR_VAR_1}.\p
+> Mas {STR_VAR_1} precisa de mim.\p
+> Se eu não torcer por {STR_VAR_1}, quem\n
+> vai torcer?
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_YouChangedMyMind
+< You've changed my mind!\n
+< You are strong, aren't you?\p
+< I'd like you to tell me how you managed\n
+< to get so strong!
+> Você me fez mudar de ideia! É forte\n
+> mesmo, hein?\p
+> Me conte como conseguiu ficar tão\n
+> forte!
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_YouBattleAttractivelyInToughSituation
+< The tougher the situation, the more\n
+< attractively you battle.\p
+< I can't wait for your next battle!
+> Quanto mais difícil a situação, mais\n
+> bonito é ver você batalhar.\p
+> Mal posso esperar pela próxima batalha!
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_TrainerIsStandout
+< Among the recently hot TRAINERS,\n
+< {STR_VAR_1} is the standout.\p
+< That toughness, it's simply not normal.\p
+< You're doing okay, but you're not in\n
+< the same class as {STR_VAR_1}.
+> Entre os TREINADORES que andam em\n
+> alta, o destaque é {STR_VAR_1}.\p
+> Aquela força não é normal.\p
+> Você até que vai bem, mas não está no\n
+> nível de {STR_VAR_1}.
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_NoOneCanKnockYouButTrainerStronger
+< You are really popular…\p
+< You're strong, and you're caring to\n
+< POKéMON. No one can knock you.\p
+< But, you know, I believe in {STR_VAR_1}.\p
+< {STR_VAR_1} is definitely stronger!\n
+< I'm positive!
+> Você faz muito sucesso…\p
+> Tem força e trata os POKéMON com\n
+> carinho. Ninguém pode falar mal de você.\p
+> Mas, sabe, eu acredito em {STR_VAR_1}.\p
+> {STR_VAR_1} é mais forte! Tenho\n
+> certeza!
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_YouImpressive
+< You…\p
+< Impressive!
+> Você…\p
+> Que impressionante!
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_OnlyIRecognizeYourTrueWorth
+< Your true worth, it is fine if only\n
+< I recognized it.\p
+< The others I doubt will understand\n
+< the hidden power that beats within.
+> Não faz mal se só eu reconhecer o seu\n
+> verdadeiro valor.\p
+> Duvido que os outros entendam o poder\n
+> oculto que pulsa dentro de você.
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_HaventRealizedPotential
+< Yes, I see strength in your eyes.\p
+< But!\p
+< You still haven't realized your\n
+< potential.
+> Sim, vejo força nos seus olhos.\p
+> Mas!\p
+> Você ainda não descobriu todo o seu\n
+> potencial.
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_YourePowerfulButNotTrueStrength
+< It is true that you are tremendously\n
+< powerful.\p
+< But!\n
+< I can tell…\p
+< That strength cannot be considered\n
+< true strength yet!\p
+< True strength is…!\n
+< … …\p
+< Actually, I have no idea, either.
+> É verdade que você tem uma força\n
+> extraordinária.\p
+> Mas! Eu sei…\p
+> Essa força ainda não é a verdadeira\n
+> força!\p
+> A verdadeira força é…! … …\p
+> Na verdade, eu também não faço ideia.

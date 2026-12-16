@@ -1,0 +1,750 @@
+@ MagmaHideout_1F_Text_Grunt1Intro
+< When TEAM MAGMA has roll call, we get\n
+< important guarding assignments in\l
+< the order that we line up.\p
+< That's why I'm stuck off in this corner.\n
+< I'm always late to roll call!
+> Na chamada da EQUIPE MAGMA, os postos\n
+> de guarda mais importantes vão pra\l
+> quem chega primeiro na fila.\p
+> Por isso vim parar neste canto. Sempre\n
+> me atraso pra chamada!
+
+@ MagmaHideout_1F_Text_Grunt1Defeat
+< I'm always late for training sessions,\n
+< too!\p
+< I hate to say it, but I'm wimpy…
+> Também vivo chegando tarde aos\n
+> treinos!\p
+> É duro admitir, mas sou um fracote…
+
+@ MagmaHideout_1F_Text_Grunt1PostBattle
+< Okay, I'll try to put a little more\n
+< effort into things from now on…
+> Está bem, vou tentar me esforçar um\n
+> pouco mais daqui pra frente…
+
+@ MagmaHideout_1F_Text_Grunt2Intro
+< Our leader told us to dig into\n
+< MT. CHIMNEY, so we dug and dug.\p
+< And in the course of digging, we came\n
+< across something that blew our minds!\p
+< What did we find?\p
+< Fuhahaha!\n
+< I'll tell you if you beat me!
+> Nosso líder mandou escavar o MONTE\n
+> CHIMNEY. E lá fomos nós, cavando sem\l
+> parar.\p
+> Até que, no meio da escavação,\n
+> encontramos algo de cair o queixo!\p
+> O que foi?\p
+> Muahahaha! Eu conto se você me vencer!
+
+@ MagmaHideout_1F_Text_Grunt2Defeat
+< Arrgh!\n
+< Taken down!
+> Argh! Caí!
+
+@ MagmaHideout_1F_Text_Grunt2PostBattle
+< I won't tell you after all.\n
+< You'll find out when you get there!\p
+< It'd be better if you saved surprises\n
+< to the end, don't you think?
+> Pensando bem, não vou contar. Você vai\n
+> descobrir quando chegar lá!\p
+> É melhor guardar as surpresas pro final,\n
+> não acha?
+
+@ MagmaHideout_2F_1R_Text_Grunt14Intro
+< What, what, what?\p
+< Only TEAM MAGMA members are supposed\n
+< to be in here!\p
+< But you're not dressed in TEAM MAGMA's\n
+< uniform…\p
+< You rouse my suspicion!\n
+< Battle with me!
+> O quê? O quê? O quê?\p
+> Aqui só entra gente da EQUIPE MAGMA!\p
+> Mas você não está com o uniforme da\n
+> EQUIPE MAGMA…\p
+> Que história suspeita! Vamos batalhar!
+
+@ MagmaHideout_2F_1R_Text_Grunt14Defeat
+< Aiyiyi…\n
+< My pride as a TEAM MAGMA member…
+> Ai, ai, ai… Meu orgulho de fazer parte da\n
+> EQUIPE MAGMA…
+
+@ MagmaHideout_2F_1R_Text_Grunt14PostBattle
+< If you suffer from chills, you should\n
+< join TEAM MAGMA.
+> Se você vive sentindo frio, devia entrar\n
+> pra EQUIPE MAGMA.
+
+@ MagmaHideout_2F_1R_Text_Grunt3Intro
+< Hold it right there!\p
+< You don't really expect me to keep\n
+< my trap shut and let you waltz by me?
+> Alto lá!\p
+> Acha mesmo que vou ficar de bico calado\n
+> e deixar você passar numa boa?
+
+@ MagmaHideout_2F_1R_Text_Grunt3Defeat
+< Ooh wow!\n
+< I concede!
+> Nossa! Eu me rendo!
+
+@ MagmaHideout_2F_1R_Text_Grunt3PostBattle
+< Maybe it would've been better if I did\n
+< just let you go unchallenged…
+> Talvez fosse melhor ter deixado você\n
+> passar sem batalhar…
+
+@ MagmaHideout_2F_1R_Text_Grunt4Intro
+< Ahah!\n
+< An intruder!
+> Ahá! Alguém invadiu o COVIL!
+
+@ MagmaHideout_2F_1R_Text_Grunt4Defeat
+< Graaah!
+> Graaah!
+
+@ MagmaHideout_2F_1R_Text_Grunt4PostBattle
+< I've already lost.\p
+< Do I really need to keep running\n
+< around in a circle?
+> Já perdi.\p
+> Ainda preciso ficar correndo em\n
+> círculos?
+
+@ MagmaHideout_2F_1R_Text_Grunt5Intro
+< Oh, oh!\n
+< An intruder!
+> Opa, opa! Alguém invadiu o COVIL!
+
+@ MagmaHideout_2F_1R_Text_Grunt5Defeat
+< Mutter…
+> Hm, hm…
+
+@ MagmaHideout_2F_1R_Text_Grunt5PostBattle
+< Actually, I'm no expert at battling…
+> Na verdade, batalha não é o meu forte…
+
+@ MagmaHideout_2F_2R_Text_Grunt15Intro
+< I don't have a bone to pick with you.\n
+< I'm just following orders!
+> Não tenho nada contra você. Só estou\n
+> cumprindo ordens!
+
+@ MagmaHideout_2F_2R_Text_Grunt15Defeat
+< I may have lost, but…
+> Posso até ter perdido, mas…
+
+@ MagmaHideout_2F_2R_Text_Grunt15PostBattle
+< We dug up something beyond belief!\n
+< And, we got the BLUE ORB!\p
+< All that's left is for our leader to…\n
+< Fufufu… Fwahahaha!
+> Desenterramos uma coisa inacreditável!\n
+> E conseguimos o ORBE AZUL!\p
+> Agora só falta nosso líder… Hehehe…\n
+> Muahahaha!
+
+@ MagmaHideout_2F_2R_Text_Grunt6Intro
+< I can't stand heat. Maybe I should've\n
+< joined TEAM AQUA instead…
+> Não suporto calor. Devia ter entrado\n
+> pra EQUIPE AQUA…
+
+@ MagmaHideout_2F_2R_Text_Grunt6Defeat
+< Yeah, I really may not be right for\n
+< TEAM MAGMA…
+> É, acho que meu lugar não é na EQUIPE\n
+> MAGMA mesmo…
+
+@ MagmaHideout_2F_2R_Text_Grunt6PostBattle
+< Don't you get lonely for the sea\n
+< being in a place like this?
+> Num lugar desses, não bate uma saudade\n
+> do mar?
+
+@ MagmaHideout_2F_2R_Text_Grunt7Intro
+< You can hear tremors here sometimes.\p
+< Could it be the volcano rattling?\n
+< Or is it GROU…\p
+< Whoops!\n
+< No, no, never mind!
+> Às vezes dá pra ouvir uns estrondos\n
+> aqui.\p
+> Será o vulcão tremendo? Ou será o GROU…\p
+> Opa! Não, não, esqueça!
+
+@ MagmaHideout_2F_2R_Text_Grunt7Defeat
+< You're a fiery battler.\n
+< Just like a volcano!
+> Você batalha com o fogo de um vulcão!
+
+@ MagmaHideout_2F_2R_Text_Grunt7PostBattle
+< You just happened to win this time,\n
+< but that doesn't matter.\p
+< TEAM MAGMA's goal is about to be\n
+< reached!
+> Você deu sorte e ganhou desta vez, mas\n
+> isso não importa.\p
+> A EQUIPE MAGMA está prestes a atingir\n
+> seu objetivo!
+
+@ MagmaHideout_2F_2R_Text_Grunt8Intro
+< One of our guys was freaking out that\n
+< he lost his MAGMA EMBLEM…\p
+< Wait a minute!\n
+< Was it you who found it?
+> Um dos nossos estava em pânico porque\n
+> perdeu o BRASÃO MAGMA…\p
+> Espere aí! Foi você que achou?
+
+@ MagmaHideout_2F_2R_Text_Grunt8Defeat
+< I'm having trouble believing this…
+> Está difícil acreditar nisso…
+
+@ MagmaHideout_2F_2R_Text_Grunt8PostBattle
+< I'm getting this feeling that our plan\n
+< is going to end in failure…
+> Estou com um pressentimento de que\n
+> nosso plano vai dar errado…
+
+@ MagmaHideout_3F_1R_Text_Grunt9Intro
+< What did I do to deserve this guard\n
+< posting?\p
+< My left ear is burning up!
+> O que eu fiz pra merecer ficar de guarda\n
+> bem aqui?\p
+> Minha orelha esquerda está pegando\n
+> fogo!
+
+@ MagmaHideout_3F_1R_Text_Grunt9Defeat
+< I'm getting heat exhaustion…
+> Estou passando mal de tanto calor…
+
+@ MagmaHideout_3F_1R_Text_Grunt9PostBattle
+< Do you think it's odd that we're wearing\n
+< hoods in this magma-filled volcano?
+> Acha estranho a gente usar capuz aqui\n
+> dentro de um vulcão cheio de magma?
+
+@ MagmaHideout_3F_1R_Text_Grunt16Intro
+< We joined so we can help our leader\n
+< achieve his fantastic vision.\p
+< I don't care if you're with TEAM AQUA\n
+< or if you're just some kid passing by.\p
+< No one interferes with us and gets\n
+< away with it!
+> Entramos na equipe pra ajudar nosso\n
+> líder a realizar seu grande sonho.\p
+> Não me importa se você é da EQUIPE AQUA\n
+> ou só uma criança de passagem.\p
+> Ninguém se mete com a gente e sai de\n
+> fininho!
+
+@ MagmaHideout_3F_1R_Text_Grunt16Defeat
+< Oh, no!\n
+< You're not to be trusted at all!
+> Ah, não! Não dá mesmo pra confiar em\n
+> você!
+
+@ MagmaHideout_3F_1R_Text_Grunt16PostBattle
+< Listen to me.\n
+< TEAM MAGMA is right!\p
+< Don't listen to TEAM AQUA.\n
+< Don't believe their lies!
+> Escute bem. A EQUIPE MAGMA tem razão!\p
+> Não dê ouvidos à EQUIPE AQUA. Não\n
+> acredite nas mentiras deles!
+
+@ MagmaHideout_3F_2R_Text_Grunt10Intro
+< I understand everything our leader\n
+< says. But you know what?\p
+< Doing stuff like digging up a super-\n
+< ancient POKéMON and ripping off\l
+< someone's METEORITE…\p
+< I think we're going a little too far.\n
+< What do you think?
+> Entendo tudo que nosso líder diz. Mas\n
+> quer saber?\p
+> Desenterrar um POKéMON ancestral,\n
+> roubar o METEORITO de outra pessoa…\p
+> Acho que estamos indo longe demais. O\n
+> que você acha?
+
+@ MagmaHideout_3F_2R_Text_Grunt10Defeat
+< Yeah, I think we are doing something\n
+< wrong somehow.
+> É, acho que tem alguma coisa errada no\n
+> que estamos fazendo.
+
+@ MagmaHideout_3F_2R_Text_Grunt10PostBattle
+< You know, losing to you cleared my mind.\p
+< The next time I see our leader,\n
+< I'm going to ask him about what we do.
+> Sabe, perder pra você me ajudou a\n
+> pensar com mais clareza.\p
+> Da próxima vez que eu vir nosso líder,\n
+> vou perguntar sobre o que estamos\l
+> fazendo.
+
+@ MagmaHideout_4F_Text_Grunt11Intro
+< I want to see GROUDON, too, but they\n
+< won't let me see even its tail…\p
+< It's got me feeling really frustrated.\p
+< Oh, no!\n
+< I blabbed about GROUDON!
+> Eu também quero ver o GROUDON, mas não\n
+> me deixam ver nem a cauda dele…\p
+> Que frustração!\p
+> Ah, não! Deixei escapar o segredo do\n
+> GROUDON!
+
+@ MagmaHideout_4F_Text_Grunt11Defeat
+< I guess it's impossible to win if one\n
+< doesn't have a calm mind…
+> Acho que é impossível vencer sem\n
+> manter a cabeça fria…
+
+@ MagmaHideout_4F_Text_Grunt11PostBattle
+< I wonder if GROUDON even has a tail?
+> Será que o GROUDON tem cauda?
+
+@ MagmaHideout_4F_Text_Grunt12Intro
+< Fuhahaha!\n
+< Soon! Very soon!\l
+< Our grand objective will be achieved!
+> Muahahaha! Logo, logo! Vamos atingir\n
+> nosso grande objetivo!
+
+@ MagmaHideout_4F_Text_Grunt12Defeat
+< Grrr…\n
+< I've come so far, but now this?
+> Grrr… Depois de chegar tão longe,\n
+> acontece isso?
+
+@ MagmaHideout_4F_Text_Grunt12PostBattle
+< MAXIE, sir!\n
+< An intruder is headed your way!
+> Senhor MAXIE! Tem alguém indo na sua\n
+> direção sem autorização!
+
+@ MagmaHideout_4F_Text_Grunt13Intro
+< You're not finished yet!\n
+< You're not getting by me easily!
+> Ainda não acabou! Não vou deixar você\n
+> passar tão fácil!
+
+@ MagmaHideout_4F_Text_Grunt13Defeat
+< Was I that easy to knock down?
+> Foi tão fácil assim me derrubar?
+
+@ MagmaHideout_4F_Text_Grunt13PostBattle
+< C-come on, one more match…
+> V-vamos, só mais uma batalha…
+
+@ MagmaHideout_4F_Text_TabithaIntro
+< Hehehe!\n
+< You made it this far, so I'll tell you!\p
+< That's right!\n
+< Up ahead, GROUDON is sleeping!\p
+< MAXIE went to GROUDON just seconds\n
+< ago!\p
+< It's going to awaken real soon!\n
+< Hehe! Hehehe!
+> Hehehe! Já que chegou até aqui, vou\n
+> contar!\p
+> Isso mesmo! O GROUDON está dormindo\n
+> logo ali na frente!\p
+> O MAXIE acabou de ir até ele!\p
+> Já, já ele vai acordar! Hehe! Hehehe!
+
+@ MagmaHideout_4F_Text_TabithaDefeat
+< Taken down again…\n
+< Hehe…
+> Perdi de novo… Hehe…
+
+@ MagmaHideout_4F_Text_TabithaPostBattle
+< …And while you wasted time with me,\n
+< MAXIE should have awakened GROUDON…
+> …Enquanto você perdia tempo comigo, o\n
+> MAXIE já deve ter despertado o\l
+> GROUDON…
+
+@ MagmaHideout_4F_Text_MaxieAwakenGroudon
+< MAXIE: GROUDON…\p
+< Nothing could awaken you from your\n
+< sleep bathed in magma…\p
+< This BLUE ORB is what you sought.\n
+< Wasn't it?\p
+< I have brought you the BLUE ORB.\n
+< Let its shine awaken you!\p
+< And show me…\n
+< Show me the full extent of your power!
+> MAXIE: GROUDON…\p
+> Nada conseguia despertar você desse\n
+> sono em meio ao magma…\p
+> Era este ORBE AZUL que você procurava,\n
+> não era?\p
+> Trouxe o ORBE AZUL para você. Desperte\n
+> com o brilho dele!\p
+> E mostre-me… Mostre-me toda a\n
+> extensão do seu poder!
+
+@ MagmaHideout_4F_Text_MaxieGroudonWhatsWrong
+< MAXIE: GROUDON!\n
+< What's wrong?\p
+< Wasn't the BLUE ORB the key?\p
+< GROUDON!\n
+< Where have you gone…
+> MAXIE: GROUDON! O que houve?\p
+> A chave não era o ORBE AZUL?\p
+> GROUDON! Aonde você foi…
+
+@ MagmaHideout_4F_Text_MaxieOhItWasYou
+< MAXIE: Oh, so it was you?\p
+< I've seen you poking around uninvited\n
+< here and there…\p
+< I get it now!\n
+< You must have pulled a cheap stunt!
+> MAXIE: Ah, então foi você?\p
+> Já vi você se intrometendo por aí sem\n
+> que ninguém chamasse…\p
+> Agora entendi! Você deve ter usado\n
+> algum truque sujo!
+
+@ MagmaHideout_4F_Text_MaxieDefeat
+< What makes you so adept at handling\n
+< POKéMON?
+> Como você consegue lidar tão bem com os\n
+> POKéMON?
+
+@ MagmaHideout_4F_Text_MaxieImGoingAfterGroudon
+< MAXIE: There has to be some reason\n
+< why GROUDON fled…\p
+< That's what you're trying to say,\n
+< aren't you?\p
+< … … … … … …\n
+< … … … … … …\p
+< Humph…\n
+< You think I didn't know that?\p
+< With GROUDON gone, there is no longer\n
+< any need for this blasted volcano.\p
+< I am going after GROUDON, so this\n
+< is where we part!
+> MAXIE: Tem que haver algum motivo para\n
+> o GROUDON ter fugido…\p
+> É isso que está tentando dizer, não é?\p
+> … … … … … …\n
+> … … … … … …\p
+> Hum… Acha que eu não sabia disso?\p
+> Agora que o GROUDON se foi, não preciso\n
+> mais deste maldito vulcão.\p
+> Vou atrás do GROUDON. Aqui nos\n
+> despedimos!
+
+@ AquaHideout_1F_Text_OurBossIsSnatchingSomething
+< What? What? What do you want with \n
+< TEAM AQUA?\p
+< Our BOSS isn't here! He's gone off to\n
+< snatch something important!\p
+< … …\n
+< Where did he go?\p
+< Wahaha! Do you really think I'd tell\n
+< you something that crucial?
+> O quê? O quê? O que você quer com a\n
+> EQUIPE AQUA?\p
+> Nosso CHEFE não está aqui! Saiu pra\n
+> roubar uma coisa importante!\p
+> … … Aonde ele foi?\p
+> Uahaha! Acha mesmo que eu ia contar uma\n
+> coisa tão importante?
+
+@ AquaHideout_1F_Text_WhereMightMagmaHideoutBe
+< What? What?\n
+< Are you a TEAM MAGMA grunt?\p
+< I hear that TEAM MAGMA is trying to\n
+< awaken an awesome POKéMON at their\l
+< HIDEOUT.\p
+< But where might their HIDEOUT be?
+> O quê? O quê? Você é da tropa da EQUIPE\n
+> MAGMA?\p
+> Ouvi dizer que a EQUIPE MAGMA está\n
+> tentando despertar um POKéMON\l
+> incrível no COVIL deles.\p
+> Mas onde será que fica esse COVIL?
+
+@ AquaHideout_1F_Text_BossWentToJackASubmarine
+< What? What? What do you want with \n
+< TEAM AQUA?\p
+< Our BOSS isn't here!\n
+< He's gone off to jack a submarine!\p
+< … …\n
+< Where did he go?\p
+< Wahaha! Do you really think I'd tell\n
+< you something that crucial?
+> O quê? O quê? O que você quer com a\n
+> EQUIPE AQUA?\p
+> Nosso CHEFE não está aqui! Saiu pra\n
+> roubar um submarino!\p
+> … … Aonde ele foi?\p
+> Uahaha! Acha mesmo que eu ia contar uma\n
+> coisa tão importante?
+
+@ AquaHideout_1F_Text_BossIsOnRoute122
+< What? What? What do you want with \n
+< TEAM AQUA?\p
+< Our BOSS isn't here! He's on his way to\n
+< MT. PYRE on ROUTE 122!\p
+< … …\n
+< Why did he go?\p
+< Wahaha! Do you really think I'd tell\n
+< you something that crucial?
+> O quê? O quê? O que você quer com a\n
+> EQUIPE AQUA?\p
+> Nosso CHEFE não está aqui! Está a\n
+> caminho do MONTE PYRE, na ROTA 122!\p
+> … … Por que ele foi?\p
+> Uahaha! Acha mesmo que eu ia contar uma\n
+> coisa tão importante?
+
+@ AquaHideout_1F_Text_TeamMagmaAtMtChimney
+< What? What?\n
+< Are you a TEAM MAGMA grunt?\p
+< I hear that TEAM MAGMA is after\n
+< an awesome POKéMON at MT. CHIMNEY.\p
+< But what is that POKéMON like?
+> O quê? O quê? Você é da tropa da EQUIPE\n
+> MAGMA?\p
+> Ouvi dizer que a EQUIPE MAGMA está\n
+> atrás de um POKéMON incrível no MONTE\l
+> CHIMNEY.\p
+> Mas como será esse POKéMON?
+
+@ AquaHideout_1F_Text_BossIsInSlateportCity
+< What? What? What do you want with\n
+< TEAM AQUA?\p
+< Our BOSS isn't here!\n
+< He's on his way to SLATEPORT CITY!\p
+< … …\n
+< Why did he go?\p
+< Wahaha! Do you really think I'd tell\n
+< you something that crucial?
+> O quê? O quê? O que você quer com a\n
+> EQUIPE AQUA?\p
+> Nosso CHEFE não está aqui! Está a\n
+> caminho da CIDADE SLATEPORT!\p
+> … … Por que ele foi?\p
+> Uahaha! Acha mesmo que eu ia contar uma\n
+> coisa tão importante?
+
+@ AquaHideout_1F_Text_Grunt1Intro
+< Ayiyiyi!\n
+< Suspicious character spotted!
+> Ai, ai, ai! Pessoa suspeita à vista!
+
+@ AquaHideout_1F_Text_Grunt1Defeat
+< Grrrrr…\n
+< I lost it!
+> Grrrr… Perdi!
+
+@ AquaHideout_1F_Text_Grunt1PostBattle
+< I took the loss for the TEAM,\n
+< but I did my job…
+> Perdi pela EQUIPE, mas fiz meu\n
+> trabalho…
+
+@ AquaHideout_B1F_Text_Grunt2Intro
+< If you want to know the secret about\n
+< our HIDEOUT, you have me to beat!
+> Quer saber o segredo do nosso COVIL?\n
+> Vai ter que me vencer!
+
+@ AquaHideout_B1F_Text_Grunt2Defeat
+< I can't win at all…
+> Não consigo ganhar de jeito nenhum…
+
+@ AquaHideout_B1F_Text_Grunt2PostBattle
+< Our HIDEOUT's secret?\p
+< Well, let's just say…\n
+< There's a submarine at the far end!\p
+< But, by now…\n
+< Kekekeke…
+> O segredo do nosso COVIL?\p
+> Bom, digamos que… Tem um submarino lá\n
+> no fundo!\p
+> Mas, a essa altura… Hehehehe…
+
+@ AquaHideout_B1F_Text_Grunt3Intro
+< Fuel supply loaded A-OK!\n
+< In-cruise snacks loaded A-OK!\p
+< Nothing left to do but KO a pesky\n
+< meddler!
+> Combustível a bordo, tudo certo!\n
+> Lanchinho pra viagem, tudo certo!\p
+> Agora só falta nocautear quem veio\n
+> atrapalhar!
+
+@ AquaHideout_B1F_Text_Grunt3Defeat
+< I took a serious licking!
+> Levei uma surra daquelas!
+
+@ AquaHideout_B1F_Text_Grunt3PostBattle
+< Humph!\n
+< This was supposed to happen!\p
+< My mission was to just hold you up!
+> Hum! Era pra ser assim mesmo!\p
+> Minha missão era só atrasar você!
+
+@ AquaHideout_B1F_Text_Grunt5Intro
+< Yawn… Keeping watch over the\n
+< HIDEOUT bores me. I'll take you on.
+> Uááá… Que tédio ficar de guarda no\n
+> COVIL. Vou enfrentar você.
+
+@ AquaHideout_B1F_Text_Grunt5Defeat
+< Yawn…\n
+< Oh, I lost…
+> Uááá… Ah, perdi…
+
+@ AquaHideout_B1F_Text_Grunt5PostBattle
+< If you scurry too much, other TEAM\n
+< AQUA members might get you.
+> Se ficar correndo por aí, o resto da\n
+> EQUIPE AQUA pode pegar você.
+
+@ AquaHideout_B1F_Text_Grunt7Intro
+< Hey!\n
+< You there!\p
+< Which do you think is cooler?\n
+< TEAM AQUA's uniform or TEAM MAGMA's?
+> Ei! Você aí!\p
+> Qual uniforme você acha mais legal? O da\n
+> EQUIPE AQUA ou o da EQUIPE MAGMA?
+
+@ AquaHideout_B1F_Text_Grunt7Defeat
+< I lost in a cool way…
+> Perdi com estilo…
+
+@ AquaHideout_B1F_Text_Grunt7PostBattle
+< If you have a cool uniform, you look\n
+< good even in a loss, don't you think?
+> Com um uniforme legal, a gente fica bem\n
+> até na derrota, não acha?
+
+@ AquaHideout_B2F_Text_MattIntro
+< Hehehe…\p
+< Got here already, did you?\n
+< We underestimated you!\p
+< But this is it!\p
+< I'm a cut above the GRUNTS you've seen\n
+< so far.\p
+< I'm not stalling for time.\n
+< I'm going to pulverize you!
+> Hehehe…\p
+> Já chegou aqui? A gente subestimou\n
+> você!\p
+> Mas daqui você não passa!\p
+> Estou um nível acima dos RECRUTAS que\n
+> você viu até agora.\p
+> Não estou tentando ganhar tempo. Vou\n
+> pulverizar você!
+
+@ AquaHideout_B2F_Text_MattDefeat
+< Hehehe…\n
+< So, I lost, too…
+> Hehehe… Então eu também perdi…
+
+@ AquaHideout_B2F_Text_OurBossGotThroughHisPreparations
+< Hehehe!\p
+< While I was toying with you, our BOSS\n
+< got through his preparations!
+> Hehehe!\p
+> Enquanto eu brincava com você, nosso\n
+> CHEFE terminou os preparativos!
+
+@ AquaHideout_B2F_Text_MattPostBattle
+< Hehehe!\p
+< Our BOSS has already gone on his way to\n
+< some cave under the sea!\p
+< If you're going to give chase, you'd\n
+< better search the big, wide sea beyond\l
+< LILYCOVE.\p
+< But will you find it then?\n
+< Hehehe!
+> Hehehe!\p
+> Nosso CHEFE já partiu rumo a uma\n
+> caverna no fundo do mar!\p
+> Se pretende ir atrás dele, é melhor\n
+> vasculhar aquele mar imenso além de\l
+> LILYCOVE.\p
+> Mas será que vai achar a caverna?\n
+> Hehehe!
+
+@ AquaHideout_B2F_Text_Grunt4Intro
+< Wahahah, I grew weary of waiting!\n
+< You owe me a battle, too!
+> Uahaha, cansei de esperar! Você também\n
+> me deve uma batalha!
+
+@ AquaHideout_B2F_Text_Grunt4Defeat
+< Tired of waiting…\n
+< Lost and dazed…
+> Cansei de esperar… Perdi e fiquei sem\n
+> rumo…
+
+@ AquaHideout_B2F_Text_Grunt4PostBattle
+< BOSS…\n
+< Is this good enough?
+> CHEFE… Assim está bom?
+
+@ AquaHideout_B2F_Text_Grunt6Intro
+< Warp panels, the HIDEOUT's pride\n
+< and joy!\p
+< You're clueless about where you are,\n
+< aren't you?\p
+< Fluster and tire out the enemy, then\n
+< lower the boom! That's our plan!
+> Pisos de teletransporte, o orgulho do\n
+> nosso COVIL!\p
+> Você não faz ideia de onde está, né?\p
+> Confundir e cansar o inimigo, depois dar\n
+> o golpe final! Esse é o plano!
+
+@ AquaHideout_B2F_Text_Grunt6Defeat
+< What's wrong with you?\n
+< You're not tired at all!
+> Qual é a sua? Você nem se cansou!
+
+@ AquaHideout_B2F_Text_Grunt6PostBattle
+< That reminds me… I can't remember\n
+< where I put the MASTER BALL.\p
+< If I fail to guard it, our BOSS will\n
+< chew me out…
+> Por falar nisso… Não lembro onde pus a\n
+> BOLA MESTRA.\p
+> Se eu não tomar conta dela, vou levar\n
+> uma bronca do CHEFE…
+
+@ AquaHideout_B2F_Text_Grunt8Intro
+< When I joined TEAM AQUA, the first\n
+< thing I had to learn was how these\l
+< warp panels connected.
+> Quando entrei pra EQUIPE AQUA, a\n
+> primeira coisa que tive que aprender foi\l
+> qual piso de teletransporte leva a qual.
+
+@ AquaHideout_B2F_Text_Grunt8Defeat
+< I was too occupied thinking about\n
+< the warp panels…
+> Fiquei pensando demais nos pisos de\n
+> teletransporte…
+
+@ AquaHideout_B2F_Text_Grunt8PostBattle
+< I'll have to learn about how I can\n
+< battle more effectively…
+> Preciso aprender a batalhar melhor…

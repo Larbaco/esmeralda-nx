@@ -1,0 +1,73 @@
+# QoL W3 SUMMARY IV/EV, HIDDEN POWER's type icon, from the menus replay's save
+# in Petalburg plus TM10 (fixture tm10): no party Pokemon knows HIDDEN POWER, so
+# Mudkip is taught it as a player does, from the bag, forgetting TACKLE. The
+# summary screen shows the move's type from the IVs (STEEL for this Mudkip)
+# instead of NORMAL: first as the new move being learned, then on the moves page.
+goto start
+
+label settle
+wait 30
+wait-until !fade max 600
+return
+
+label summary-idle
+wait 30
+wait-until task:pokemon_summary_screen.c:Task_HandleInput & !fade max 300
+return
+
+label open-summary
+press START until task:Task_ShowStartMenu max 300
+press UP until u8:start_menu.c:sStartMenuCursorPos=0 max 300
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=1 max 300
+press A until cb2=CB2_UpdatePartyMenu max 600
+call settle
+press A until task:party_menu.c:Task_HandleSelectionMenuInput max 300
+call settle
+press A until task:pokemon_summary_screen.c:Task_HandleInput max 600
+call settle
+return
+
+label start
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+# No cry has played yet this session: closing the summary of the move being
+# forgotten stops a cry player that does not exist (the port crashed there
+# before its sound.c patch).
+
+# --- BAG, TMs & HMs: TM10 on Mudkip, which knows four moves ----------------------
+press START until task:Task_ShowStartMenu max 300
+press UP until u8:start_menu.c:sStartMenuCursorPos=0 max 300
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=2 max 300
+press A until cb2=CB2_BagMenuRun max 600
+call settle
+press RIGHT
+wait-until !task:item_menu.c:Task_SwitchBagPocket max 300
+press RIGHT
+wait-until !task:item_menu.c:Task_SwitchBagPocket max 300
+wait 10
+expect bag_pocket=2
+press A
+wait 20
+press A
+press A until cb2=CB2_UpdatePartyMenu & !fade max 1200
+call settle
+press A
+press A until task:pokemon_summary_screen.c:Task_HandleReplaceMoveInput max 1800
+call settle
+screenshot select-move
+# TACKLE is the first move and the cursor starts on it: A forgets it.
+press A
+press A until cb2=CB2_BagMenuRun & !fade max 1800
+call settle
+press B until field max 1200
+expect cb2=CB2_Overworld
+
+# --- The moves page: HIDDEN POWER took TACKLE's place ----------------------------
+call open-summary
+press RIGHT
+call summary-idle
+press RIGHT
+call summary-idle
+screenshot moves

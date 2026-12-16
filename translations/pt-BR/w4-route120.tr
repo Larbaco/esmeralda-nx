@@ -1,0 +1,739 @@
+@ Route120_Text_StevenGreeting
+< STEVEN: Hm? {PLAYER}{KUN}, hi.\n
+< It's been a while.\p
+< There's something here that you can't\n
+< see, right?\p
+< Now, if I were to use this device on\n
+< the invisible obstacle…\p
+< No, no. Rather than describing it,\n
+< I should just show you.\l
+< That would be more fun.\p
+< {PLAYER}{KUN}, are your POKéMON ready for\n
+< battle?
+> STEVEN: Hum? Oi, {PLAYER}{KUN}. Quanto\n
+> tempo!\p
+> Tem alguma coisa aqui que você não\n
+> consegue ver, certo?\p
+> Agora, se eu usar este aparelho no\n
+> obstáculo invisível…\p
+> Não, não. Melhor mostrar como funciona.\n
+> Vai ser mais divertido.\p
+> {PLAYER}{KUN}, seus POKéMON estão prontos\n
+> pra batalha?
+
+@ Route120_Text_StevenIllWaitHere
+< STEVEN: No?\p
+< I'll wait here, so you can get ready.
+> STEVEN: Não?\p
+> Vou esperar aqui enquanto você se\n
+> prepara.
+
+@ Route120_Text_StevenReadyForBattle
+< STEVEN: {PLAYER}{KUN}, are your POKéMON\n
+< ready for battle?
+> STEVEN: {PLAYER}{KUN}, seus POKéMON estão\n
+> prontos pra batalha?
+
+@ Route120_Text_StevenShowMeYourPower
+< STEVEN: {PLAYER}{KUN}, show me your true\n
+< power as a TRAINER!
+> STEVEN: {PLAYER}{KUN}, quero ver toda a sua\n
+> força de TREINADOR!
+
+@ Route120_Text_StevenUsedDevonScope
+< STEVEN used the DEVON SCOPE.\p
+< An invisible POKéMON became completely\n
+< visible!\p
+< The startled POKéMON attacked!
+> STEVEN usou o ESCOPO DEVON.\p
+> Um POKéMON invisível ficou totalmente\n
+> visível!\p
+> O POKéMON se assustou e atacou!
+
+@ Route120_Text_StevenGiveDevonScope
+< STEVEN: I see…\n
+< Your battle style is intriguing.\p
+< Your POKéMON have obviously grown\n
+< since I first met you in DEWFORD.\p
+< I'd like you to have this\n
+< DEVON SCOPE.\p
+< Who knows, there may be other\n
+< concealed POKéMON.
+> STEVEN: Entendo… Seu estilo de batalha\n
+> é intrigante.\p
+> Seus POKéMON cresceram muito desde\n
+> que nos conhecemos em DEWFORD.\p
+> Quero que fique com este ESCOPO DEVON.\p
+> Quem sabe não há outros POKéMON\n
+> escondidos por aí?
+
+@ Route120_Text_StevenGoodbye
+< STEVEN: {PLAYER}{KUN}.\p
+< I enjoy seeing POKéMON and TRAINERS\n
+< who strive together.\p
+< I think you're doing great.\p
+< Well, let's meet again somewhere.
+> STEVEN: {PLAYER}{KUN}.\p
+> Gosto de ver POKéMON e TREINADORES se\n
+> esforçando juntos.\p
+> Acho que você está indo muito bem.\p
+> Bom, a gente se encontra por aí.
+
+@ Kecleon_Text_SomethingUnseeable
+< Something unseeable is in the way.
+> Algo invisível bloqueia o caminho.
+
+@ Kecleon_Text_WantToUseDevonScope
+< Something unseeable is in the way.\p
+< Want to use the DEVON SCOPE?
+> Algo invisível bloqueia o caminho.\p
+> Quer usar o ESCOPO DEVON?
+
+@ Kecleon_Text_UseDevonScopeMonAttacked
+< {PLAYER} used the DEVON SCOPE.\p
+< An invisible POKéMON became completely\n
+< visible!\p
+< The startled POKéMON attacked!
+> {PLAYER} usou o ESCOPO DEVON.\p
+> Um POKéMON invisível ficou totalmente\n
+> visível!\p
+> O POKéMON se assustou e atacou!
+
+@ Route120_Text_RouteSignFortree
+< ROUTE 120\n
+< {LEFT_ARROW} FORTREE CITY
+> ROTA 120\n
+> {LEFT_ARROW} CIDADE FORTREE
+
+@ Route120_Text_RouteSign121
+< {RIGHT_ARROW} ROUTE 121\n
+< {LEFT_ARROW} ROUTE 120
+> {RIGHT_ARROW} ROTA 121\n
+> {LEFT_ARROW} ROTA 120
+
+@ Route121_Text_OkayMoveOutToMtPyre
+< Okay!\n
+< We're to move out to MT. PYRE!
+> Certo! Vamos partir pro MONTE PYRE!
+
+@ Route121_Text_AheadLoomsMtPyre
+< Ahead looms MT. PYRE…\p
+< It is a natural monument to the spirits \n
+< of departed POKéMON…
+> À frente se ergue o MONTE PYRE…\p
+> Um monumento natural aos espíritos dos\n
+> POKéMON que já se foram…
+
+@ Route121_Text_MtPyrePierSign
+< MT. PYRE PIER\p
+< …The sign is old and worn out.\n
+< The words are barely legible…
+> CAIS DO MONTE PYRE\p
+> …A placa está velha e gasta. Mal dá pra\n
+> ler o que está escrito…
+
+@ Route121_Text_SafariZoneSign
+< “Filled with rare POKéMON!”\n
+< SAFARI ZONE
+> “Cheia de POKéMON raros!”\n
+> ZONA SAFÁRI
+
+@ Route120_Text_ColinIntro
+< Do you have any moves that can strike\n
+< a flying POKéMON?
+> Tem algum golpe que acerte um POKéMON\n
+> em pleno voo?
+
+@ Route120_Text_ColinDefeat
+< You soared above me!
+> Você voou mais alto que eu!
+
+@ Route120_Text_ColinPostBattle
+< The move FLY is convenient,\n
+< don't you think?\p
+< While the POKéMON is flying,\n
+< almost no moves can strike it.
+> O golpe VOAR é bem prático, não acha?\p
+> Enquanto o POKéMON está no ar, quase\n
+> nenhum golpe consegue acertá-lo.
+
+@ Route120_Text_RobertIntro
+< My POKéMON is strong!\n
+< How about yours?
+> Meu POKéMON é forte! E o seu?
+
+@ Route120_Text_RobertDefeat
+< Your POKéMON were stronger…
+> Seus POKéMON eram mais fortes…
+
+@ Route120_Text_RobertPostBattle
+< A POKéMON that grows steadily is one\n
+< you can count on.
+> Um POKéMON que cresce aos poucos, sem\n
+> parar, é um companheiro de confiança.
+
+@ Route120_Text_RobertRegister
+< You can be counted on to get better.\n
+< I'd like to register you in my POKéNAV!
+> Sei que você vai continuar melhorando.\n
+> Quero registrar você no meu POKéNAV!
+
+@ Route120_Text_RobertRematchIntro
+< A POKéMON that grows steadily is one\n
+< you can count on.
+> Um POKéMON que cresce aos poucos, sem\n
+> parar, é um companheiro de confiança.
+
+@ Route120_Text_RobertRematchDefeat
+< Your POKéMON are seriously strong.
+> Seus POKéMON são fortes pra valer.
+
+@ Route120_Text_RobertPostRematch
+< My POKéMON are growing stronger.\n
+< I have to grow stronger, too.
+> Meus POKéMON estão ficando mais\n
+> fortes. Preciso ficar mais forte\l
+> também.
+
+@ Route120_Text_LorenzoIntro
+< I'll check your POKéMON and see if\n
+< they're fit for the outdoors.
+> Vou ver se seus POKéMON estão em forma\n
+> pra vida ao ar livre.
+
+@ Route120_Text_LorenzoDefeat
+< With POKéMON that strong, you're in\n
+< no danger of needing rescue!
+> Com POKéMON tão fortes, você não vai\n
+> precisar de resgate!
+
+@ Route120_Text_LorenzoPostBattle
+< To travel wherever your heart desires\n
+< with POKéMON…\l
+< That's the joy of being a TRAINER.
+> Viajar com os POKéMON pra onde o\n
+> coração mandar… Essa é a alegria de ser\l
+> TREINADOR.
+
+@ Route120_Text_JennaIntro
+< How's your physical fitness?\n
+< If you're not fit, you could have a\l
+< rough time in critical situations.
+> Como anda seu preparo físico? Quem\n
+> está fora de forma pode passar aperto\l
+> numa emergência.
+
+@ Route120_Text_JennaDefeat
+< I'm totally fit, but…
+> Estou em plena forma, mas…
+
+@ Route120_Text_JennaPostBattle
+< Fitness training is in my routine.\n
+< I always run with my POKéMON.
+> Exercícios fazem parte da minha rotina.\n
+> Sempre corro com meus POKéMON.
+
+@ Route120_Text_JeffreyIntro
+< … … … … … …\n
+< … … … … … …\l
+< Want to battle?
+> … … … … … …\n
+> … … … … … …\l
+> Quer batalhar?
+
+@ Route120_Text_JeffreyDefeat
+< Lost it…
+> Perdi…
+
+@ Route120_Text_JeffreyPostBattle
+< … … … … … …\n
+< … … … … … …\l
+< I'll try harder…
+> … … … … … …\n
+> … … … … … …\l
+> Vou me esforçar mais…
+
+@ Route120_Text_JeffreyRegister
+< … … … … … …\n
+< … … … … … …\l
+< Do you have a POKéNAV…?
+> … … … … … …\n
+> … … … … … …\l
+> Você tem um POKéNAV…?
+
+@ Route120_Text_JeffreyRematchIntro
+< … … … … … …\n
+< … … … … … …\l
+< Want to battle again?
+> … … … … … …\n
+> … … … … … …\l
+> Quer batalhar de novo?
+
+@ Route120_Text_JeffreyRematchDefeat
+< … … … … … …\n
+< I lost again…
+> … … … … … …\n
+> Perdi de novo…
+
+@ Route120_Text_JeffreyPostRematch
+< … … … … … …\n
+< … … … … … …\l
+< I'll try harder…\l
+< For my precious BUG POKéMON…
+> … … … … … …\n
+> … … … … … …\l
+> Vou me esforçar mais…\l
+> Pelos meus queridos POKéMON INSETO…
+
+@ Route120_Text_JenniferIntro
+< POKéMON have many special abilities.\n
+< If you want to become a first-class\l
+< TRAINER, learn about them.
+> Os POKéMON têm muitas habilidades\n
+> especiais. Pra ser um TREINADOR de\l
+> primeira, você precisa conhecê-las.
+
+@ Route120_Text_JenniferDefeat
+< You're obviously thinking.
+> Dá pra ver que você pensa no que faz.
+
+@ Route120_Text_JenniferPostBattle
+< The special abilities of POKéMON\n
+< will make battle styles change.
+> As habilidades especiais dos POKéMON\n
+> mudam o jeito de batalhar.
+
+@ Route120_Text_ChipIntro
+< Who might you be?\p
+< Are you perhaps searching for ancient\n
+< ruins that are rumored to possibly\l
+< exist according to legend?
+> Quem seria você?\p
+> Por acaso está em busca das ruínas\n
+> antigas que, segundo a lenda, talvez\l
+> existam por aqui?
+
+@ Route120_Text_ChipDefeat
+< What a disgraceful setback…
+> Que derrota vergonhosa…
+
+@ Route120_Text_ChipPostBattle
+< That giant rock… I would like to\n
+< believe it may indeed contain ancient\l
+< ruins. But I see no entrance.
+> Aquela rocha gigantesca… Quero\n
+> acreditar que haja mesmo ruínas\l
+> antigas ali dentro. Mas não vejo\l
+> entrada alguma.
+
+@ Route120_Text_ClarissaIntro
+< Why am I carrying this parasol?\p
+< I'll tell you if you can win against me.
+> Por que estou com esta sombrinha?\p
+> Eu conto se você me vencer.
+
+@ Route120_Text_ClarissaDefeat
+< A parasol can't ward off POKéMON\n
+< attacks…
+> Uma sombrinha não protege dos ataques\n
+> dos POKéMON…
+
+@ Route120_Text_ClarissaPostBattle
+< I don't think strong sunlight is good\n
+< for my POKéMON.\l
+< So I shield them with my parasol.
+> Acho que sol forte não faz bem pros\n
+> meus POKéMON. Por isso, faço sombra pra\l
+> eles com a sombrinha.
+
+@ Route120_Text_AngelicaIntro
+< Me, POKéMON, and my parasol…\p
+< If any one of them is missing,\n
+< the picture of beauty will be ruined.
+> Eu, meus POKéMON e minha sombrinha…\p
+> Se faltar um só desses elementos, acaba\n
+> toda a beleza do conjunto.
+
+@ Route120_Text_AngelicaDefeat
+< You've completely ruined my beauty…
+> Você acabou com a minha beleza…
+
+@ Route120_Text_AngelicaPostBattle
+< A parasol wouldn't suit you at all.\p
+< Why, something like this would only\n
+< get in your way.
+> Uma sombrinha não combina nada com\n
+> você.\p
+> Aliás, uma coisa dessas só ia\n
+> atrapalhar.
+
+@ Route120_Text_KeigoIntro
+< I will adopt the movements of POKéMON\n
+< and create new ninja techniques.
+> Vou imitar os movimentos dos POKéMON e\n
+> criar novas técnicas ninja.
+
+@ Route120_Text_KeigoDefeat
+< The creation of new ninja techniques\n
+< is but a distant dream…
+> Criar novas técnicas ninja ainda é um\n
+> sonho distante…
+
+@ Route120_Text_KeigoPostBattle
+< Perhaps I ought to apprentice under\n
+< a ninja sensei.
+> Talvez eu devesse virar aprendiz de um\n
+> mestre ninja.
+
+@ Route120_Text_RileyIntro
+< We ninja conceal ourselves under our\n
+< camouflage cloaks.\l
+< I bet you didn't know where I was!
+> Nós, ninjas, nos escondemos sob capas\n
+> de camuflagem. Aposto que você não\l
+> sabia onde eu estava!
+
+@ Route120_Text_RileyDefeat
+< I lost!\n
+< I should camouflage my shame!
+> Perdi! Preciso camuflar minha vergonha!
+
+@ Route120_Text_RileyPostBattle
+< Our camouflage cloaks are all\n
+< handmade.
+> Nossas capas de camuflagem são todas\n
+> feitas à mão.
+
+@ Route120_Text_CallieIntro
+< If you don't pay attention,\n
+< you could get hurt!
+> Se não prestar atenção, você pode se\n
+> machucar!
+
+@ Route120_Text_CallieDefeat
+< Ouch!\n
+< I was the one to get hurt.
+> Ai! Quem se machucou fui eu.
+
+@ Route120_Text_CalliePostBattle
+< I wonder… Should I evolve my POKéMON?\n
+< They're cute the way they are, though.
+> Será que devo evoluir meus POKéMON?\n
+> Eles são tão fofos assim…
+
+@ Route120_Text_LeonelIntro
+< Your party POKéMON…\n
+< Do you have different types?
+> Os POKéMON da sua equipe… São de tipos\n
+> diferentes?
+
+@ Route120_Text_LeonelDefeat
+< I've seen your policy in action!
+> Vi sua estratégia em ação!
+
+@ Route120_Text_LeonelPostBattle
+< I think it's awesome you're so strong\n
+< battling with your favorite POKéMON.
+> Acho incrível você ser tão forte\n
+> batalhando com seus POKéMON favoritos.
+
+@ Route121_Text_VanessaIntro
+< Will you play with my delightfully\n
+< pretty POKéMON?
+> Quer brincar com meus lindos e\n
+> adoráveis POKéMON?
+
+@ Route121_Text_VanessaDefeat
+< This isn't what I meant!
+> Não era isso que eu queria!
+
+@ Route121_Text_VanessaPostBattle
+< I'm going to a CONTEST in LILYCOVE.\p
+< My POKéMON should have no problem\n
+< sweeping the MASTER CLASS.
+> Vou participar de um CONCURSO em\n
+> LILYCOVE.\p
+> Meus POKéMON vão arrasar no NÍVEL\n
+> MESTRE sem dificuldade.
+
+@ Route121_Text_WalterIntro
+< With my POKéMON, I have traveled\n
+< to the world's four corners.\p
+< You might say I have some confidence\n
+< in my abilities.
+> Com meus POKéMON, já viajei pelos\n
+> quatro cantos do mundo.\p
+> Digamos que tenho certa confiança nas\n
+> minhas habilidades.
+
+@ Route121_Text_WalterDefeat
+< Ah, well played.
+> Ah, bela jogada.
+
+@ Route121_Text_WalterPostBattle
+< I would like to circle the globe once\n
+< again with my POKéMON.
+> Gostaria de dar a volta ao mundo mais\n
+> uma vez com meus POKéMON.
+
+@ Route121_Text_WalterRegister
+< Your POKéMON prowess is remarkable.\n
+< Allow me to register you as a memento.
+> Seu talento com os POKéMON é notável.\n
+> Permita que eu registre você como\l
+> lembrança.
+
+@ Route121_Text_WalterRematchIntro
+< With my POKéMON, I have traveled\n
+< to the world's four corners.\p
+< You might say I have some confidence\n
+< in my abilities.
+> Com meus POKéMON, já viajei pelos\n
+> quatro cantos do mundo.\p
+> Digamos que tenho certa confiança nas\n
+> minhas habilidades.
+
+@ Route121_Text_WalterRematchDefeat
+< Ah, well played.
+> Ah, bela jogada.
+
+@ Route121_Text_WalterPostRematch
+< Your POKéMON and you…\p
+< Your prowess together will be\n
+< considered strong, even overseas.
+> Você e seus POKéMON…\p
+> A força que têm em conjunto seria\n
+> reconhecida até no exterior.
+
+@ Route121_Text_TammyIntro
+< There are powers beyond our\n
+< understanding in the world…
+> Há poderes neste mundo que vão além da\n
+> nossa compreensão…
+
+@ Route121_Text_TammyDefeat
+< I have lost…
+> Perdi…
+
+@ Route121_Text_TammyPostBattle
+< MT. PYRE…\n
+< There is a mysterious power\l
+< at work there…
+> MONTE PYRE… Há uma força misteriosa\n
+> agindo por lá…
+
+@ Route121_Text_KateIntro
+< KATE: Together, we're fearless!\n
+< We'll demonstrate how tough we are!
+> KATE: Juntas, não temos medo de nada!\n
+> Vamos mostrar a nossa força!
+
+@ Route121_Text_KateDefeat
+< KATE: I blew it in front of my junior\n
+< student partner…
+> KATE: Fiz feio na frente da minha colega\n
+> mais nova…
+
+@ Route121_Text_KatePostBattle
+< KATE: When someone's relying on me,\n
+< I get this urge to look cool in front\l
+< of them…
+> KATE: Quando alguém conta comigo, dá\n
+> aquela vontade de impressionar…
+
+@ Route121_Text_KateNotEnoughMons
+< KATE: If you've only got one POKéMON,\n
+< we can't battle with you.\p
+< That would be bullying.
+> KATE: Se só tem um POKéMON, não dá pra\n
+> batalhar com a gente.\p
+> Seria covardia.
+
+@ Route121_Text_JoyIntro
+< JOY: Together, we're fearless!\n
+< We'll demonstrate how tough we are!
+> JOY: Juntas, não temos medo de nada!\n
+> Vamos mostrar a nossa força!
+
+@ Route121_Text_JoyDefeat
+< JOY: Please forgive me, KATE!
+> JOY: Me perdoe, KATE!
+
+@ Route121_Text_JoyPostBattle
+< JOY: Ehehe, I'll have to train with KATE,\n
+< my senior student partner, again.
+> JOY: Hehehe, vou ter que treinar de novo\n
+> com a KATE, minha colega mais velha.
+
+@ Route121_Text_JoyNotEnoughMons
+< JOY: You need at least two POKéMON\n
+< if you're going to challenge us!
+> JOY: Pra desafiar a gente, você precisa\n
+> de pelo menos dois POKéMON!
+
+@ Route121_Text_JessicaIntro
+< Stop! Have a good look at my precious\n
+< POKéMON!
+> Pare! Dê uma boa olhada nos meus\n
+> preciosos POKéMON!
+
+@ Route121_Text_JessicaDefeat
+< Oh, how dare you!\n
+< Don't take it so seriously!
+> Mas que ousadia! Não precisa levar tão\n
+> a sério!
+
+@ Route121_Text_JessicaPostBattle
+< Maybe I'll go catch more POKéMON at\n
+< the SAFARI.
+> Talvez eu vá pegar mais POKéMON no\n
+> SAFÁRI.
+
+@ Route121_Text_JessicaRegister
+< I took it easy on you this time!\n
+< It won't be that way the next time!
+> Desta vez peguei leve com você! Na\n
+> próxima vai ser diferente!
+
+@ Route121_Text_JessicaRematchIntro
+< My precious POKéMON grew!\n
+< Have a good look!
+> Meus preciosos POKéMON cresceram! Dê\n
+> uma boa olhada!
+
+@ Route121_Text_JessicaRematchDefeat
+< Oh, how dare you!\n
+< You still won't take it easy!
+> Mas que ousadia! Você não dá mole\n
+> mesmo!
+
+@ Route121_Text_JessicaPostRematch
+< Maybe I'll go catch more POKéMON at\n
+< the SAFARI.
+> Talvez eu vá pegar mais POKéMON no\n
+> SAFÁRI.
+
+@ Route121_Text_CristinIntro
+< I have this routine.\n
+< Defeat five TRAINERS a day.\l
+< Guess what? You're number five!
+> Tenho uma rotina. Vencer cinco\n
+> TREINADORES por dia. Adivinhe quem é o\l
+> número cinco!
+
+@ Route121_Text_CristinDefeat
+< No!\n
+< You're horrid!
+> Não! Que horror!
+
+@ Route121_Text_CristinPostBattle
+< I didn't expect to lose this easily…\n
+< I'll win next time!
+> Não esperava perder tão fácil… Da\n
+> próxima eu ganho!
+
+@ Route121_Text_CristinRegister
+< That was total humiliation!\n
+< I won't forget you…\l
+< Hand over your POKéNAV!
+> Que humilhação! Não vou esquecer você…\n
+> Passe esse POKéNAV pra cá!
+
+@ Route121_Text_CristinRematchIntro
+< I have this new routine.\n
+< Defeat ten TRAINERS a day.\l
+< Guess what? You're number ten!
+> Tenho uma rotina nova. Vencer dez\n
+> TREINADORES por dia. Adivinhe quem é o\l
+> número dez!
+
+@ Route121_Text_CristinRematchDefeat
+< Wait! That's nasty!\n
+< I demand a rematch!
+> Espere! Que maldade! Exijo uma\n
+> revanche!
+
+@ Route121_Text_CristinPostRematch
+< An opponent I just can't beat…\n
+< Snivel…\l
+< I can't believe this is happening…
+> Alguém que não consigo vencer de jeito\n
+> nenhum… Snif… Não acredito que isso\l
+> está acontecendo…
+
+@ Route121_Text_CaleIntro
+< Can't you see that I have all this\n
+< stuff with me?\p
+< Despite that, you still insist that\n
+< we battle?
+> Não está vendo quanta coisa estou\n
+> carregando?\p
+> E mesmo assim insiste em batalhar?
+
+@ Route121_Text_CaleDefeat
+< Of course I lost!\n
+< I'm holding stuff in both hands!
+> Claro que perdi! Estou com as duas mãos\n
+> ocupadas!
+
+@ Route121_Text_CalePostBattle
+< I bought too much stuff at\n
+< the LILYCOVE DEPT. STORE.\p
+< It's up the road from here.\n
+< I wish I had a BAG like yours.
+> Exagerei nas compras na LOJA DE\n
+> DEPARTAMENTOS DE LILYCOVE.\p
+> É só seguir por esta estrada. Queria ter\n
+> uma MOCHILA como a sua.
+
+@ Route121_Text_MylesIntro
+< There's nothing I love more than\n
+< checking out other people's POKéMON!
+> Não tem nada que eu ame mais que ver os\n
+> POKéMON dos outros!
+
+@ Route121_Text_MylesDefeat
+< Super awesome!
+> Demais!
+
+@ Route121_Text_MylesPostBattle
+< They're great, your POKéMON!\n
+< How do you raise them?
+> Seus POKéMON são incríveis! Como faz\n
+> pra criar POKéMON assim?
+
+@ Route121_Text_PatIntro
+< I want everybody to see the POKéMON\n
+< I've raised!
+> Quero que todo mundo veja os POKéMON\n
+> que criei!
+
+@ Route121_Text_PatDefeat
+< Wow!\n
+< Spectacular!
+> Uau! Espetacular!
+
+@ Route121_Text_PatPostBattle
+< I raise every POKéMON with the same\n
+< love and care--I don't pick favorites.
+> Crio todos os POKéMON com o mesmo amor\n
+> e carinho. Não tenho favoritos.
+
+@ Route121_Text_MarcelIntro
+< My POKéMON have never tasted defeat!\n
+< On their next win, I'm entering them\l
+< in CONTESTS.
+> Meus POKéMON nunca perderam uma\n
+> batalha! Assim que vencerem mais uma,\l
+> vou inscrevê-los em CONCURSOS.
+
+@ Route121_Text_MarcelDefeat
+< Oh, now what happened here?
+> Ué, o que aconteceu aqui?
+
+@ Route121_Text_MarcelPostBattle
+< I may have to train my gang some more\n
+< before entering any CONTEST.
+> Acho que preciso treinar mais a minha\n
+> turma antes de entrar em algum\l
+> CONCURSO.

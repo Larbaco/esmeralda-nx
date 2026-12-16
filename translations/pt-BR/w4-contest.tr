@@ -1,0 +1,748 @@
+@ gText_AppealNumWhichMoveWillBePlayed
+< Appeal no. {STR_VAR_1}!\n
+< Which move will be played?
+> APELO nº {STR_VAR_1}!\n
+> Qual golpe vai usar?
+
+@ gText_AppealNumButItCantParticipate
+< Appeal no. {STR_VAR_1}!\n
+< But it can't participate!
+> APELO nº {STR_VAR_1}!\n
+> Mas não pode competir!
+
+@ gText_MonAppealedWithMove
+< {STR_VAR_1} appealed with\n
+< {STR_VAR_2}!
+> {STR_VAR_1} fez um APELO\n
+> com {STR_VAR_2}!
+
+@ gText_MonWasWatchingOthers
+< {STR_VAR_1} was watching\n
+< the others.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_1} observava os\n
+> outros.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_AllOutOfAppealTime
+< We're all out of\n
+< Appeal Time!{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Acabou o tempo dos\n
+> APELOS!{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_ButAppealWasJammed
+< But the appeal was\n
+< jammed.
+> Mas o APELO foi\n
+> bloqueado.
+
+@ gText_FollowedAnotherMonsLead
+< It followed another\n
+< POKéMON's lead.
+> Seguiu o exemplo de outro\n
+> POKéMON.
+
+@ gText_ButItMessedUp
+< But it messed up.
+> Mas se atrapalhou.
+
+@ gText_WentBetterThanUsual
+< It went better than\n
+< usual.
+> Saiu melhor que de\n
+> costume.
+
+@ gText_JudgeLookedAwayForSomeReason
+< The JUDGE looked away\n
+< for some reason.
+> Por algum motivo, o JURADO\n
+> desviou o olhar.
+
+@ gText_WorkedHardToBuildOnPastMistakes
+< It worked hard to build on\n
+< past mistakes.
+> Se esforçou pra aprender\n
+> com os erros.
+
+@ gText_CantMakeAnyMoreMoves
+< It can't make any more\n
+< moves.
+> Não pode mais usar golpes.
+
+@ gText_WorkedFrighteninglyWell
+< It worked frighteningly\n
+< well.
+> Foi assustadoramente\n
+> bem.
+
+@ gText_WorkedHardAsStandoutMon
+< It worked as hard as the\n
+< standout POKéMON.
+> Se empenhou tanto quanto\n
+> o POKéMON de destaque.
+
+@ gText_JudgedLookedOnExpectantly
+< The JUDGE looked on\n
+< expectantly.
+> O JURADO olhou com\n
+> expectativa.
+
+@ gText_WorkedRatherWell
+< It worked rather well.
+> Foi muito bem.
+
+@ gText_WorkedLittleBetterThanUsual
+< It worked a little better\n
+< than usual.
+> Foi um pouco melhor que de\n
+> costume.
+
+@ gText_MonFailedToStandOutAtAll
+< {STR_VAR_1} failed to\n
+< stand out at all…{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} não teve\n
+> destaque nenhum…{PAUSE_UNTIL_PRESS}
+
+@ gText_MonDidntStandOutVeryMuch
+< {STR_VAR_1} didn't stand\n
+< out very much…{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} se destacou\n
+> pouco…{PAUSE_UNTIL_PRESS}
+
+@ gText_MonCaughtALittleAttention
+< {STR_VAR_1} caught a\n
+< little attention.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} chamou um\n
+> pouco a atenção.{PAUSE_UNTIL_PRESS}
+
+@ gText_MonAttractedALotOfAttention
+< {STR_VAR_1} attracted a\n
+< lot of attention.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} chamou muita\n
+> atenção.{PAUSE_UNTIL_PRESS}
+
+@ gText_MonCommandedTotalAttention
+< {STR_VAR_1} commanded\n
+< total attention.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} atraiu todos\n
+> os olhares.{PAUSE_UNTIL_PRESS}
+
+@ gText_MonHasntMadeItsAppeal
+< {STR_VAR_1} hasn't made\n
+< its appeal.{PAUSE_UNTIL_PRESS}
+> {STR_VAR_1} ainda não fez\n
+> seu APELO.{PAUSE_UNTIL_PRESS}
+
+@ gText_AnticipationSwelledForMonsAppealNext2
+< Anticipation swelled for\n
+< {STR_VAR_1}'s appeal next.
+> Cresceu a expectativa\n
+> pelo APELO de {STR_VAR_1}.
+
+@ gText_JudgesViewsOnMonHeldFirm
+< The JUDGE 's views on\n
+< {STR_VAR_1} held firm.
+> O JURADO não mudou de\n
+> ideia sobre {STR_VAR_1}.
+
+@ gText_MonsXChangedPerceptions
+< {STR_VAR_1}'s {STR_VAR_3}\n
+< changed perceptions.
+> Com {STR_VAR_3},\n
+> {STR_VAR_1} surpreendeu.
+
+@ gText_MonsAppealEffectWoreOff
+< {STR_VAR_1}'s appeal\n
+< effect wore off.
+> Passou o efeito do APELO\n
+> de {STR_VAR_1}.
+
+@ gText_SpecialAppealsEffectWoreOff
+< The special appeal's\n
+< effect wore off.
+> Passou o efeito do APELO\n
+> especial.
+
+@ gText_EveryonesAppealsMadeToLookSame
+< Everyone's appeals were\n
+< made to look the same.
+> Todos os APELOS\n
+> pareceram iguais.
+
+@ gText_CheapenedMonsAppeal
+< It cheapened\n
+< {STR_VAR_2}'s appeal.
+> Tirou o brilho do APELO de\n
+> {STR_VAR_2}.
+
+@ gText_CheapenedAppealOfThoseAhead
+< It cheapened the appeal\n
+< of those ahead.
+> Tirou o brilho dos APELOS\n
+> anteriores.
+
+@ gText_StoleAttentionAwayFromMon
+< It stole attention away\n
+< from {STR_VAR_2}.
+> Desviou a atenção de\n
+> {STR_VAR_2}.
+
+@ gText_CheapenedMonsAppeal2
+< It cheapened\n
+< {STR_VAR_2}'s appeal.
+> Tirou o brilho do APELO de\n
+> {STR_VAR_2}.
+
+@ gText_SeverelyCheapenedOtherAppeals
+< It severely cheapened\n
+< other appeals.
+> Tirou muito do brilho dos\n
+> outros APELOS.
+
+@ gText_AnticipationSwelledForMonsAppealNext
+< Anticipation swelled for\n
+< {STR_VAR_1}'s appeal next.
+> Cresceu a expectativa\n
+> pelo APELO de {STR_VAR_1}.
+
+@ gText_CheapenedAppealOfThoseAhead2
+< It cheapened the appeal\n
+< of those ahead.
+> Tirou o brilho dos APELOS\n
+> anteriores.
+
+@ gText_CheapenedJudgesFavoriteAppeal
+< It cheapened the JUDGE's\n
+< favorite appeal.
+> Ofuscou o APELO favorito\n
+> do JURADO.
+
+@ gText_AppealsOfOthersCheapenedByHalf
+< The appeals of others\n
+< were cheapened by half.
+> Os outros APELOS\n
+> perderam metade do valor.
+
+@ gText_StoodOutToMakeUpForBeingJammed
+< It stood out to make up\n
+< for being jammed.
+> Compensou o bloqueio e se\n
+> destacou.
+
+@ gText_CantParticipateInAppealsAnyMore
+< It can't participate in\n
+< appeals any more.
+> Não pode mais participar\n
+> dos APELOS.
+
+@ gText_TouchedJudgeForFantasticAppeal
+< It touched the JUDGE for\n
+< a fantastic appeal.
+> Comoveu o JURADO com um\n
+> APELO fantástico.
+
+@ gText_AnticipationRoseForUpcomingAppeals
+< Anticipation rose for\n
+< upcoming appeals.
+> A expectativa pelos\n
+> APELOS aumentou.
+
+@ gText_StoodOutAsMuchAsSpecialAppeals
+< It stood out as much as\n
+< special appeals.
+> Brilhou tanto quanto os\n
+> APELOS especiais.
+
+@ gText_StoodOutAsMuchAsMon
+< It stood out as much as\n
+< {STR_VAR_1}.
+> Brilhou tanto quanto\n
+> {STR_VAR_1}.
+
+@ gText_JammedAppealsMadeEvenLessNoticeable
+< Jammed appeals were made\n
+< even less noticeable.
+> APELOS bloqueados\n
+> brilharam ainda menos.
+
+@ gText_EveryonesAppealsMadeSame
+< Everyone's appeals were\n
+< made the same.
+> Todos os APELOS ficaram\n
+> iguais.
+
+@ gText_BecameMoreConsciousOfOtherMons
+< It became more conscious\n
+< of the other POKéMON.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Prestou mais atenção nos\n
+> outros POKéMON.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonCantMakeAnAppealAfterThis
+< {STR_VAR_1} can't make an\n
+< appeal after this.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_1} não pode mais\n
+> fazer APELOS.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_SettledDownJustLittleBit
+< It settled down just a\n
+< little bit.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Se acalmou um pouco.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_BecameObliviousToOtherMons
+< It became oblivious to\n
+< the other POKéMON.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Nem percebeu os outros\n
+> POKéMON.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_BecameLessAwareOfOtherMons
+< It became less aware of\n
+< the other POKéMON.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Prestou menos atenção\n
+> nos outros POKéMON.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_StoppedCaringAboutOtherMons
+< It stopped caring about\n
+< other POKéMON much.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Já nem ligava muito pros\n
+> outros POKéMON.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_TriedToStartleOtherMons
+< It tried to startle the\n
+< other POKéMON.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Tentou assustar os\n
+> outros POKéMON.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_TriedToDazzleOthers
+< It tried to dazzle the\n
+< others.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Tentou deslumbrar os\n
+> outros.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_JudgeLookedAwayFromMon
+< The JUDGE looked away\n
+< from {STR_VAR_1}.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> O JURADO desviou o olhar\n
+> de {STR_VAR_1}.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_TriedToUnnerveNextMon
+< It tried to unnerve the\n
+< next POKéMON.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Tentou deixar o próximo\n
+> POKéMON nervoso.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonBecameNervous
+< {STR_VAR_1} became\n
+< nervous.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_1} ficou\n
+> nervoso.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_AppealTriedToUnnerveWaitingMons
+< The appeal tried to\n
+< unnerve waiting POKéMON.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Tentou deixar nervosos\n
+> os POKéMON na fila.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_TauntedMonsDoingWell
+< It taunted POKéMON\n
+< doing well.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Provocou os POKéMON que\n
+> iam bem.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonRegainedItsForm
+< {STR_VAR_1} regained its\n
+< form.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_1} recuperou a\n
+> forma.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_TriedToJamMonDoingWell
+< It tried to jam POKéMON\n
+< doing well.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Tentou bloquear os\n
+> POKéMON que iam bem.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_StandoutMonHustledEvenMore
+< The standout {STR_VAR_1}\n
+< hustled even more.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_1} já brilhava e\n
+> se esforçou mais!{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_LargelyUnnoticedMonWorkedHard
+< The largely unnoticed\n
+< {STR_VAR_1} worked hard.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Quase sem destaque,\n
+> {STR_VAR_1} se esforçou.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_WorkedAsMuchAsMonBefore
+< It worked as much as\n
+< POKéMON before it.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Se esforçou tanto quanto\n
+> os anteriores.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonsAppealDidNotGoWell
+< {STR_VAR_1}'s appeal did\n
+< not go well.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> O APELO de {STR_VAR_1}\n
+> não foi bem.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_WorkedAsMuchAsPrecedingMon
+< It worked as much as the\n
+< preceding POKéMON.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Se esforçou tanto quanto\n
+> o anterior.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonsAppealDidNotGoWell2
+< {STR_VAR_1}'s appeal did\n
+< not go well.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> O APELO de {STR_VAR_1}\n
+> não foi bem.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonsAppealDidNotGoWell3
+< {STR_VAR_1}'s appeal did\n
+< not go well.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> O APELO de {STR_VAR_1}\n
+> não foi bem.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonsAppealWentSlightlyWell
+< {STR_VAR_1}'s appeal\n
+< went slightly well.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> O APELO de {STR_VAR_1} foi\n
+> razoável.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonsAppealWentPrettyWell
+< {STR_VAR_1}'s appeal\n
+< went pretty well.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> O APELO de {STR_VAR_1} foi\n
+> bom.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonsAppealWentExcellently
+< {STR_VAR_1}'s appeal\n
+< went excellently.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> O APELO de {STR_VAR_1} foi\n
+> excelente.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonsAppealWasDud
+< {STR_VAR_1}'s appeal was\n
+< a dud.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> O APELO de {STR_VAR_1} foi\n
+> um fiasco.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonsAppealDidNotWorkVeryWell
+< {STR_VAR_1}'s appeal did\n
+< not work very well.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> O APELO de {STR_VAR_1}\n
+> ficou a desejar.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonsAppealWentSlightlyWell2
+< {STR_VAR_1}'s appeal\n
+< went slightly well.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> O APELO de {STR_VAR_1} foi\n
+> razoável.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonsAppealWentPrettyWell2
+< {STR_VAR_1}'s appeal\n
+< went pretty well.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> O APELO de {STR_VAR_1} foi\n
+> bom.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonsAppealWentVeryWell
+< {STR_VAR_1}'s appeal\n
+< went very well.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> O APELO de {STR_VAR_1} foi\n
+> muito bom.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonsAppealWentExcellently2
+< {STR_VAR_1}'s appeal\n
+< went excellently.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> O APELO de {STR_VAR_1} foi\n
+> excelente.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_SameTypeAsOneBeforeGood
+< It's the same type as the\n
+< POKéMON before--good!{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Mesmo tipo do APELO\n
+> anterior! Muito bem!{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_NotSameTypeAsOneBeforeGood
+< It's not the same type as\n
+< the one before--good!{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Tipo diferente do APELO\n
+> anterior! Muito bem!{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_StoodOutMuchMoreThanMonBefore
+< It stood out much more\n
+< than the POKéMON before.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Brilhou bem mais que o\n
+> POKéMON anterior.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_DidntDoAsWellAsMonBefore
+< It didn't do as well as the\n
+< POKéMON before.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Foi pior que o POKéMON\n
+> anterior.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonsConditionRoseAboveUsual
+< {STR_VAR_1}'s condition\n
+< rose above usual.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_1} ficou em\n
+> ótima forma.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonsHotStatusMadeGreatAppeal
+< {STR_VAR_1}'s hot status\n
+< made it a great appeal!{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_1} estava em\n
+> forma e arrasou!{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MovedUpInLineForNextAppeal
+< It moved up in line for\n
+< the next appeal.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Avançou na fila para o\n
+> próximo APELO.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MovedBackInLineForNextAppeal
+< It moved back in line once\n
+< for the next appeal.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Recuou uma posição para o\n
+> próximo APELO.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_ScrambledUpOrderForNextTurn
+< It scrambled up the\n
+< order for the next turn.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Embaralhou a ordem da\n
+> próxima rodada.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_JudgeLookedAtMonExpectantly
+< The JUDGE looked at\n
+< {STR_VAR_1} expectantly.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> O JURADO espera muito de\n
+> {STR_VAR_1}.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_AppealComboWentOverWell
+< The appeal combo went\n
+< over well.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> A sequência de APELOS deu\n
+> certo.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_AppealComboWentOverVeryWell
+< The appeal combo went\n
+< over very well.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> A sequência de APELOS foi\n
+> muito boa.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_AppealComboWentOverExcellently
+< The appeal combo went\n
+< over excellently.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> A sequência de APELOS foi\n
+> excelente.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonManagedToAvertGaze
+< {STR_VAR_1} managed to\n
+< avert its gaze.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_1} conseguiu\n
+> desviar o olhar.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonManagedToAvoidSeeingIt
+< {STR_VAR_1} managed to\n
+< avoid seeing it.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_1} conseguiu\n
+> evitar olhar.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonIsntFazedByThatSortOfThing
+< {STR_VAR_1} isn't fazed\n
+< by that sort of thing.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_1} não se abala\n
+> com isso.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonBecameALittleDistracted
+< {STR_VAR_1} became a\n
+< little distracted.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_1} se distraiu um\n
+> pouco.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_TriedToStartleOtherPokemon
+< It tried to startle the\n
+< other POKéMON.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Tentou assustar os\n
+> outros POKéMON.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonLookedDownOutOfDistraction
+< {STR_VAR_1} looked down\n
+< out of distraction.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_1} se distraiu e\n
+> olhou pro chão.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonTurnedBackOutOfDistraction
+< {STR_VAR_1} turned back\n
+< out of distraction.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_1} se distraiu e\n
+> olhou pra trás.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonCouldntHelpUtteringCry
+< {STR_VAR_1} couldn't help\n
+< uttering a cry.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_1} soltou um\n
+> grito sem querer.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonCouldntHelpLeapingUp
+< {STR_VAR_1} couldn't help\n
+< leaping up.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_1} deu um salto\n
+> sem querer.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonTrippedOutOfDistraction
+< {STR_VAR_1} tripped over\n
+< out of distraction.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_1} se distraiu e\n
+> tropeçou.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonWasTooNervousToMove
+< {STR_VAR_1} was too\n
+< nervous to move.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_1} travou de\n
+> nervoso.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_ButItMessedUp2
+< But it messed up.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Mas se atrapalhou.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_ButItFailedToMakeTargetNervous
+< But it failed to make\n
+< the target nervous.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Mas não conseguiu deixar\n
+> o alvo nervoso.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_ButItFailedToMakeAnyoneNervous
+< But it failed to make\n
+< anyone nervous.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Mas não deixou ninguém\n
+> nervoso.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_ButItWasIgnored
+< But it was ignored…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Mas ninguém ligou…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_CouldntImproveItsCondition
+< But it couldn't improve\n
+< its condition…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Mas não conseguiu\n
+> melhorar sua condição…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_BadConditionResultedInWeakAppeal
+< Its bad condition\n
+< resulted in a weak appeal.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Fora de forma, fez um\n
+> APELO fraco.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonWasUnaffected
+< {STR_VAR_1} was\n
+< unaffected.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_1} não se abalou.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_RepeatedAppeal
+< {STR_VAR_1} disappointed\n
+< by repeating an appeal.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_1} decepcionou\n
+> ao repetir o APELO.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonsXWentOverGreat
+< {STR_VAR_1}'s {STR_VAR_3}\n
+< went over great.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_3} de\n
+> {STR_VAR_1} fez sucesso!{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonsXDidntGoOverWell
+< {STR_VAR_1}'s {STR_VAR_3}\n
+< didn't go over well here…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_3} de\n
+> {STR_VAR_1} não agradou…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonsXGotTheCrowdGoing
+< {STR_VAR_1}'s {STR_VAR_3}\n
+< got the crowd going.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Com {STR_VAR_3},\n
+> {STR_VAR_1} empolgou!{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonCantAppealNextTurn
+< {STR_VAR_1} can't appeal\n
+< next turn…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_1} vai perder a\n
+> próxima vez…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_AttractedCrowdsAttention
+< It attracted the crowd's\n
+< attention.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Atraiu a atenção da\n
+> plateia.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_CrowdContinuesToWatchMon
+< The crowd continues to\n
+< watch {STR_VAR_3}.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> A plateia só tem olhos pra\n
+> {STR_VAR_3}.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_MonsMoveIsIgnored
+< {STR_VAR_1}'s\n
+< {STR_VAR_2} is ignored.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> {STR_VAR_1} usou\n
+> {STR_VAR_2} em vão.{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ gText_Contest_Shyness
+< shyness
+> timidez
+
+@ gText_Contest_Anxiety
+< anxiety
+> ansiedade
+
+@ gText_Contest_Laziness
+< laziness
+> preguiça
+
+@ gText_Contest_Hesitancy
+< hesitancy
+> hesitação
+
+@ gText_Contest_Fear
+< fear
+> medo
+
+@ gText_Contest_Coolness
+< coolness
+> estilo
+
+@ gText_Contest_Beauty
+< beauty
+> beleza
+
+@ gText_Contest_Cuteness
+< cuteness
+> fofura
+
+@ gText_Contest_Smartness
+< smartness
+> esperteza
+
+@ gText_Contest_Toughness
+< toughness
+> dureza
+
+@ gText_Tension
+< TENSION
+> TENSÃO
+
+@ gText_CoolMove
+< COOL Move
+> Golpe ESTILO
+
+@ gText_BeautyMove
+< BEAUTY Move
+> Golpe BELEZA
+
+@ gText_CuteMove
+< CUTE Move
+> Golpe FOFURA
+
+@ gText_SmartMove
+< SMART Move
+> Golpe ESPERTEZA
+
+@ gText_ToughMove
+< TOUGH Move
+> Golpe DUREZA

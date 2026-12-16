@@ -1,0 +1,511 @@
+@ FarawayIsland_Interior_Text_TheFeelingOfBeingWatchedFaded
+< The feeling of being watched faded…
+> A sensação de que alguém observava\n
+> você passou…
+
+@ sText_MysteryGiftAlteringCave
+< Thank you for using the MYSTERY\n
+< GIFT System.\p
+< There appears to be a rumor about\n
+< rare POKéMON sightings.\p
+< The sightings reportedly came from\n
+< the ALTERING CAVE on ROUTE 103.\p
+< Perhaps it would be worthwhile for\n
+< you to investigate this rumor.
+> Agradecemos por usar o sistema de\n
+> PRESENTE MISTERIOSO.\p
+> Corre um boato de que avistaram\n
+> POKéMON raros.\p
+> Dizem que foi na CAVERNA ALTERING, na\n
+> ROTA 103.\p
+> Talvez valha a pena investigar esse\n
+> boato.
+
+@ sText_AuroraTicketForYou
+< Thank you for using the MYSTERY\n
+< GIFT System.\p
+< You must be {PLAYER}.\n
+< There is a ticket here for you.
+> Agradecemos por usar o sistema de\n
+> PRESENTE MISTERIOSO.\p
+> Você deve ser {PLAYER}. Temos um\n
+> bilhete para você.
+
+@ sText_AuroraTicketUseAtPort
+< It appears to be for use at the\n
+< LILYCOVE CITY port.\p
+< Why not give it a try and see what\n
+< it is about?
+> Parece que dá pra usar no porto da\n
+> CIDADE LILYCOVE.\p
+> Que tal experimentar pra ver o que\n
+> acontece?
+
+@ sText_AuroraTicketThankYou
+< Thank you for using the MYSTERY\n
+< GIFT System.
+> Agradecemos por usar o sistema de\n
+> PRESENTE MISTERIOSO.
+
+@ sText_AuroraTicketBagFull
+< Oh, I'm sorry, {PLAYER}.\n
+< Your BAG's KEY ITEMS POCKET is full.\p
+< Please store something on your PC,\n
+< then come back for this.
+> Ah, desculpe, {PLAYER}. O bolso de\n
+> ITENS-CHAVE da sua MOCHILA está cheio.\p
+> Guarde alguma coisa no PC e volte pra\n
+> buscar isto.
+
+@ sText_MysteryGiftBattleCountCard
+< Thank you for using the MYSTERY\n
+< GIFT System.\p
+< Your BATTLE COUNT CARD keeps\n
+< track of your battle record against\l
+< TRAINERS with the same CARD.\p
+< Look for and battle TRAINERS who\n
+< have the same CARD as you.\p
+< You may check the overall rankings\n
+< by reading the NEWS.\p
+< Please do give it a try!
+> Agradecemos por usar o sistema de\n
+> PRESENTE MISTERIOSO.\p
+> Seu CARTÃO DE BATALHAS registra seus\n
+> resultados contra TREINADORES que têm\l
+> o mesmo CARTÃO.\p
+> Procure TREINADORES com um CARTÃO\n
+> igual ao seu e batalhe com eles.\p
+> Você pode conferir a classificação\n
+> geral nas NOTÍCIAS.\p
+> Experimente!
+
+@ sText_MysteryGiftBattleCountCard_WonPrize
+< Thank you for using the MYSTERY\n
+< GIFT System.\p
+< Congratulations!\p
+< You have won a prize for winning\n
+< three battles!\p
+< We hope you will be inspired to\n
+< battle some more.
+> Agradecemos por usar o sistema de\n
+> PRESENTE MISTERIOSO.\p
+> Parabéns!\p
+> Você ganhou um prêmio por vencer três\n
+> batalhas!\p
+> Esperamos que isso dê ânimo pra\n
+> batalhar ainda mais.
+
+@ sText_MysticTicketForYou
+< Thank you for using the MYSTERY\n
+< GIFT System.\p
+< You must be {PLAYER}.\n
+< There is a ticket here for you.
+> Agradecemos por usar o sistema de\n
+> PRESENTE MISTERIOSO.\p
+> Você deve ser {PLAYER}. Temos um\n
+> bilhete para você.
+
+@ sText_MysticTicketUseAtPort
+< It appears to be for use at the\n
+< LILYCOVE CITY port.\p
+< Why not give it a try and see what\n
+< it is about?
+> Parece que dá pra usar no porto da\n
+> CIDADE LILYCOVE.\p
+> Que tal experimentar pra ver o que\n
+> acontece?
+
+@ sText_MysticTicketThankYou
+< Thank you for using the MYSTERY\n
+< GIFT System.
+> Agradecemos por usar o sistema de\n
+> PRESENTE MISTERIOSO.
+
+@ sText_MysticTicketBagFull
+< Oh, I'm sorry, {PLAYER}.\n
+< Your BAG's KEY ITEMS POCKET is full.\p
+< Please store something on your PC,\n
+< then come back for this.
+> Ah, desculpe, {PLAYER}. O bolso de\n
+> ITENS-CHAVE da sua MOCHILA está cheio.\p
+> Guarde alguma coisa no PC e volte pra\n
+> buscar isto.
+
+@ sText_MysteryGiftOldSeaMapForYou
+< Thank you for using the MYSTERY\n
+< GIFT System.\p
+< Let me confirm--you are {PLAYER}?\p
+< We received this OLD SEA MAP\n
+< addressed to you.
+> Agradecemos por usar o sistema de\n
+> PRESENTE MISTERIOSO.\p
+> Só pra confirmar, você é {PLAYER}?\p
+> Recebemos este MAPA ANTIGO em seu\n
+> nome.
+
+@ sText_MysteryGiftOldSeaMapUseAtPort
+< It appears to be for use at the\n
+< LILYCOVE CITY port.\p
+< Why not give it a try and see what\n
+< it is about?
+> Parece que dá pra usar no porto da\n
+> CIDADE LILYCOVE.\p
+> Que tal experimentar pra ver o que\n
+> acontece?
+
+@ sText_MysteryGiftOldSeaMapThankYou
+< Thank you for using the MYSTERY\n
+< GIFT System.
+> Agradecemos por usar o sistema de\n
+> PRESENTE MISTERIOSO.
+
+@ sText_MysteryGiftOldSeaMapBagFull
+< Oh, I'm sorry, {PLAYER}.\n
+< Your BAG's KEY ITEMS POCKET is full.\p
+< Please store something on your PC,\n
+< then come back for this.
+> Ah, desculpe, {PLAYER}. O bolso de\n
+> ITENS-CHAVE da sua MOCHILA está cheio.\p
+> Guarde alguma coisa no PC e volte pra\n
+> buscar isto.
+
+@ sText_MysteryGiftEgg
+< Thank you for using the MYSTERY\n
+< GIFT System.\p
+< From the POKéMON CENTER we\n
+< have a gift--a POKéMON EGG!\p
+< Please raise it with love and\n
+< kindness.
+> Agradecemos por usar o sistema de\n
+> PRESENTE MISTERIOSO.\p
+> O CENTRO POKéMON tem um presente para\n
+> você! Um OVO de POKéMON!\p
+> Cuide dele com muito amor e carinho.
+
+@ sText_FullParty
+< Oh, your party appears to be full.\p
+< Please come see me after storing\n
+< a POKéMON on a PC.
+> Ah, parece que sua equipe está\n
+> completa.\p
+> Guarde um POKéMON no PC e volte a falar\n
+> comigo.
+
+@ sText_MysteryGiftStampCard
+< Thank you for using the STAMP CARD\n
+< System.\p
+< You have {STR_VAR_1} more to collect to\n
+< fill your STAMP CARD.
+> Agradecemos por usar o sistema de\n
+> CARTÃO DE SELOS.\p
+> Selos que faltam para completar seu\n
+> CARTÃO DE SELOS: {STR_VAR_1}.
+
+@ sText_MysteryGiftVisitingTrainerInstructions
+< Thank you for using the MYSTERY\n
+< GIFT System.\p
+< By holding this WONDER CARD, you\n
+< may take part in a survey at a\l
+< POKéMON MART.\p
+< Use these surveys to invite\n
+< TRAINERS to SOOTOPOLIS CITY.\p
+< …Let me give you a secret\n
+< password for a survey:\p
+< “GIVE ME\n
+< AWESOME TRAINER”\p
+< Write that in on a survey and send\n
+< it to the WIRELESS\l
+< COMMUNICATION SYSTEM.
+> Agradecemos por usar o sistema de\n
+> PRESENTE MISTERIOSO.\p
+> Com este CARTÃO MARAVILHA, você pode\n
+> responder a uma pesquisa no POKé MART.\p
+> Use as pesquisas para convidar\n
+> TREINADORES para a CIDADE SOOTOPOLIS.\p
+> …Vou revelar uma senha secreta para\n
+> uma pesquisa:\p
+> “GIVE ME\n
+> AWESOME TRAINER”\p
+> Escreva isso na pesquisa e envie ao\n
+> SISTEMA DE COMUNICAÇÃO SEM FIO.
+
+@ sText_MysteryGiftVisitingTrainerArrived
+< Thank you for using the MYSTERY\n
+< GIFT System.\p
+< A TRAINER has arrived in\n
+< SOOTOPOLIS CITY looking for you.\p
+< We hope you will enjoy\n
+< battling the visiting TRAINER.\p
+< You may invite other TRAINERS by\n
+< entering other passwords.\p
+< Try looking for other passwords\n
+< that may work.
+> Agradecemos por usar o sistema de\n
+> PRESENTE MISTERIOSO.\p
+> Um TREINADOR chegou à CIDADE\n
+> SOOTOPOLIS à sua procura.\p
+> Divirta-se na batalha contra o\n
+> TREINADOR visitante.\p
+> Você pode convidar mais TREINADORES\n
+> com outras senhas.\p
+> Tente descobrir outras senhas que\n
+> funcionem.
+
+@ EventTicket_Text_ShowOldSeaMap
+< The ferry to SLATEPORT is…\p
+< I beg your pardon?\n
+< Can we sail to this place on the map?\p
+< I know someone who will help you better.\n
+< Please wait.
+> A balsa para SLATEPORT…\p
+> Como disse? Se dá pra navegar até este\n
+> lugar no mapa?\p
+> Conheço alguém que pode ajudar melhor.\n
+> Aguarde, por favor.
+
+@ EventTicket_Text_ThatPass
+< The ferry to SLATEPORT is…\p
+< Oh?\n
+< That PASS…
+> A balsa para SLATEPORT…\p
+> Ah! Esse PASSE…
+
+@ EventTicket_Text_ShowEonTicket
+< Aye, mate, are you the one who brought\n
+< that mighty odd PASS?\p
+< I'll tell you, you're trying to reach a\n
+< tiny spit of an island far in the south.\p
+< There's no telling what we'll encounter\n
+< once we reach there, aye.\l
+< That shivers my timbers!\p
+< All aboard!
+> Ora, ora! Foi você que trouxe esse\n
+> PASSE tão esquisito?\p
+> Pois saiba que seu destino é uma ilhota\n
+> minúscula lá no extremo sul.\p
+> Vai saber o que vamos encontrar por lá,\n
+> hein? Até me arrepio!\p
+> Todos a bordo!
+
+@ EventTicket_Text_SouthernIslandSailBack
+< Aye, mate, there's nothing here to\n
+< see or do on this forgettable island.\p
+< What say we sail back to LILYCOVE?
+> Pois é, não há nada pra ver nem fazer\n
+> nesta ilha sem graça.\p
+> Que tal voltar pra LILYCOVE?
+
+@ EventTicket_Text_SailHome
+< Aye, right, then!\n
+< Sail home we will!
+> Muito bem, então! De volta pra casa!
+
+@ EventTicket_Text_AsYouLike
+< Aye, right, as you like, then.
+> Pois bem, como quiser.
+
+@ SouthernIsland_Interior_Text_Sign
+< “All dreams are but another reality.\n
+< Never forget…”
+> “Todo sonho é só mais uma realidade.\n
+> Nunca se esqueça…”
+
+@ SouthernIsland_Exterior_Text_Sign
+< “Those whose memories fade seek to\n
+< carve them in their hearts…”
+> “Quem sente as lembranças se apagarem\n
+> tenta gravá-las no coração…”
+
+@ EventTicket_Text_OldSeaMapTooFar
+< What's up, youngster?\p
+< What, it's you who's supposed to have\n
+< a tattered old map?\p
+< Let's have a look.\n
+< … … … … … …\p
+< Boy, this is quite a ways away.\n
+< I'm afraid I can't help you…
+> O que foi, jovem?\p
+> Ah, é você que tem um mapa velho e\n
+> esfarrapado?\p
+> Deixe eu ver.\n
+> … … … … … …\p
+> Nossa, é bem longe. Receio que eu não\n
+> possa ajudar…
+
+@ EventTicket_Text_BrineyHoldOnASecond
+< BRINEY: Hold on a second!\p
+< What's the idea of turning down\n
+< someone that I owe so much to?
+> BRINEY: Espere aí!\p
+> Que história é essa de recusar ajuda a\n
+> quem eu devo tanto?
+
+@ EventTicket_Text_BrineyLetsSail
+< {PLAYER}{KUN}, I'm terribly sorry.\p
+< You came to me seeking my help,\n
+< and we almost turned you away.\p
+< Well, let me make things right.\p
+< We'll sail right away, of course!\p
+< Let's find this island on\n
+< this OLD SEA MAP!
+> {PLAYER}{KUN}, mil desculpas.\p
+> Você veio pedir minha ajuda e a gente\n
+> quase mandou você embora.\p
+> Deixe eu consertar isso.\p
+> Claro que vamos zarpar agora mesmo!\p
+> Vamos encontrar a ilha deste MAPA\n
+> ANTIGO!
+
+@ EventTicket_Text_OddTicketGetOnBoard
+< Is it you who brought that odd\n
+< ticket?\p
+< Where you're trying to go is an island\n
+< that's far, far away.\p
+< No one knows what awaits there…\p
+< The very thought excites my blood\n
+< as a sailing man!\p
+< Get on board, youngster!
+> Foi você que trouxe aquele bilhete\n
+> estranho?\p
+> Seu destino é uma ilha muito, muito\n
+> distante.\p
+> Ninguém sabe o que nos espera lá…\p
+> Só de pensar, meu sangue de marinheiro\n
+> já ferve!\p
+> Suba a bordo, jovem!
+
+@ FarawayIsland_Entrance_Text_SailorReturn
+< CAPT. BRINEY can be so maddeningly\n
+< fickle…\p
+< Do you want to return to LILYCOVE?
+> O CAP. BRINEY muda tanto de ideia que\n
+> dá nos nervos…\p
+> Quer voltar pra LILYCOVE?
+
+@ BirthIsland_Harbor_Text_SailorReturn
+< What an oddly shaped island, eh?\n
+< Do you want to return to LILYCOVE?
+> Essa ilha tem uma forma esquisita, hein?\n
+> Quer voltar pra LILYCOVE?
+
+@ EventTicket_Text_OddTicketsWhereTo
+< Is it you who brought those\n
+< odd tickets?\p
+< … … …Hm.\p
+< These tickets will get you to islands\n
+< that are far, far away.\p
+< No one knows what awaits there,\n
+< or what may happen there.\p
+< The very thought excites my blood\n
+< as a sailing man!\p
+< Get on board, youngster!\n
+< Where shall we sail first?
+> Foi você que trouxe aqueles bilhetes\n
+> estranhos?\p
+> … … …Hum.\p
+> Esses bilhetes levam a ilhas muito,\n
+> muito distantes.\p
+> Ninguém sabe o que nos espera por lá,\n
+> nem o que pode acontecer.\p
+> Só de pensar, meu sangue de marinheiro\n
+> já ferve!\p
+> Suba a bordo, jovem! Pra onde vamos\n
+> primeiro?
+
+@ NavelRock_Harbor_Text_SailorReturn
+< Did… Did you hear that?\n
+< That low growling from deep in there.\p
+< Are you sure it's safe?\n
+< Do you think we should leave?
+> Você… Você ouviu isso? Esse rosnado\n
+> grave vindo lá do fundo.\p
+> Tem certeza de que não há perigo? Não\n
+> acha melhor irmos embora?
+
+@ FarawayIsland_Entrance_Text_Sign
+< The writing is fading as if it was\n
+< written a long time ago…\p
+< “…ber, 6th day\n
+< If any human…sets foot here…\l
+< again…et it be a kindhearted pers…\l
+< …ith that hope, I depar…”
+> A escrita está apagada. Parece bem\n
+> antiga…\p
+> “…bro, dia 6\n
+> Se algum humano… pisar aqui… de novo…\l
+> que seja alguém de bom coraç…\l
+> …essa esperança, eu part…”
+
+@ FarawayIsland_Interior_Text_Mew
+< Myuu…
+> Miuu…
+
+@ Questionnaire_Text_FillOut
+< There is a questionnaire.\n
+< Would you like to fill it out?
+> Há um questionário aqui. Quer\n
+> preencher?
+
+@ Questionnaire_Text_ThankYou
+< Thank you for taking the time to\n
+< fill out our questionnaire.\p
+< Your feedback will be used for\n
+< future reference.
+> Agradecemos por dedicar seu tempo ao\n
+> nosso questionário.\p
+> Suas respostas servirão de referência\n
+> no futuro.
+
+@ Questionnaire_Text_YouKnowThoseWordsGift
+< Oh, hello!\n
+< You know those words?\p
+< That means you must know about\n
+< the MYSTERY GIFT.\p
+< From now on, you should be\n
+< receiving MYSTERY GIFTS!
+> Ah, olá! Conhece essas palavras?\p
+> Então você deve conhecer o PRESENTE\n
+> MISTERIOSO.\p
+> De agora em diante, você poderá receber\n
+> PRESENTES MISTERIOSOS!
+
+@ Questionnaire_Text_YouCanAccessMysteryGift
+< Once you save your game, you can\n
+< access the MYSTERY GIFT.
+> Depois de salvar o jogo, você poderá\n
+> acessar o PRESENTE MISTERIOSO.
+
+@ Questionnaire_Text_YouKnowThoseWordsEvent
+< Oh, hello!\n
+< You know those words?\p
+< That means you must know about\n
+< the MYSTERY EVENT.
+> Ah, olá! Conhece essas palavras?\p
+> Então você deve conhecer o EVENTO\n
+> MISTERIOSO.
+
+@ Questionnaire_Text_YouCanAccessMysteryEvent
+< Once you save your game, you can\n
+< access the MYSTERY EVENT.
+> Depois de salvar o jogo, você poderá\n
+> acessar o EVENTO MISTERIOSO.
+
+@ MysteryGift_Text_TheresATicketForYou
+< Thank you for using the MYSTERY\n
+< EVENT System.\p
+< You must be {PLAYER}.\n
+< There is a ticket here for you.
+> Agradecemos por usar o sistema de\n
+> EVENTOS MISTERIOSOS.\p
+> Você deve ser {PLAYER}. Temos um\n
+> bilhete para você.
+
+@ MysteryGift_Text_TryUsingItAtLilycovePort
+< It appears to be for use at\n
+< the LILYCOVE CITY port.\p
+< Why not give it a try and see what\n
+< it is about?
+> Parece que dá pra usar no porto da\n
+> CIDADE LILYCOVE.\p
+> Que tal experimentar pra ver o que\n
+> acontece?

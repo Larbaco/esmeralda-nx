@@ -1,0 +1,719 @@
+@ FortreeCity_Text_SawGiganticPokemonInSky
+< No one believes me, but I saw this\n
+< gigantic POKéMON in the sky.\p
+< It seemed to squirm as it flew toward\n
+< ROUTE 131.\p
+< By the way… Sniff…\n
+< Um… You, uh…smell singed.\p
+< Were you at a volcano or something?
+> Ninguém acredita em mim, mas vi um\n
+> POKéMON gigantesco no céu.\p
+> Parecia se contorcer enquanto voava\n
+> rumo à ROTA 131.\p
+> Por falar nisso… Snif… Hum… Você está\n
+> com cheiro de queimado.\p
+> Andou perto de um vulcão ou coisa\n
+> assim?
+
+@ FortreeCity_Text_SomethingBlockingGym
+< I want to go to the POKéMON GYM,\n
+< but something's blocking the way.\p
+< After all the bother I went through\n
+< training on ROUTE 120…
+> Quero ir ao GINÁSIO POKéMON, mas tem\n
+> alguma coisa bloqueando o caminho.\p
+> Depois de todo o trabalho que tive pra\n
+> treinar na ROTA 120…
+
+@ FortreeCity_Text_ThisTimeIllBeatWinona
+< I've got my pride-and-joy POKéMON\n
+< with me. This time, I'll beat WINONA.
+> Trouxe o POKéMON que é meu orgulho e\n
+> alegria. Desta vez vou vencer a WINONA.
+
+@ FortreeCity_Text_TreesGrowByDrinkingRainwater
+< The ground absorbs rainwater, and\n
+< trees grow by drinking that water…\p
+< Our FORTREE CITY exists because\n
+< there's both water and soil.
+> A terra absorve a água da chuva e as\n
+> árvores crescem bebendo essa água…\p
+> Nossa CIDADE FORTREE só existe porque\n
+> temos água e terra.
+
+@ FortreeCity_Text_EveryoneHealthyAndLively
+< The CITY consists of homes built on\n
+< trees.\p
+< Perhaps because of that lifestyle,\n
+< everyone is healthy and lively.\p
+< Why, even myself--I feel as if I've\n
+< grown thirty years younger.
+> As casas da CIDADE ficam no alto das\n
+> árvores.\p
+> Talvez seja por isso que todo mundo\n
+> aqui tenha tanta saúde e disposição.\p
+> Só eu já me sinto trinta anos mais\n
+> jovem.
+
+@ FortreeCity_Text_BugPokemonComeThroughWindow
+< Living on top of trees is okay.\p
+< But sometimes BUG POKéMON come in\n
+< through windows.\l
+< It can be really startling.
+> Até que é bom morar no alto das árvores.\p
+> Mas às vezes entram POKéMON INSETO\n
+> pelas janelas. Que susto que a gente\l
+> leva!
+
+@ FortreeCity_Text_PokemonThatEvolveWhenTraded
+< There are POKéMON that evolve when\n
+< you trade them! That's what I heard.
+> Ouvi dizer que tem POKéMON que evolui\n
+> quando a gente troca!
+
+@ FortreeCity_Text_SomethingUnseeable
+< Something unseeable is in the way.
+> Algo invisível bloqueia o caminho.
+
+@ FortreeCity_Text_UnseeableUseDevonScope
+< Something unseeable is in the way.\p
+< Want to use the DEVON SCOPE?
+> Algo invisível bloqueia o caminho.\p
+> Quer usar o ESCOPO DEVON?
+
+@ FortreeCity_Text_UsedDevonScopePokemonFled
+< {PLAYER} used the DEVON SCOPE.\p
+< An invisible POKéMON became completely\n
+< visible!\p
+< The startled POKéMON fled!
+> {PLAYER} usou o ESCOPO DEVON.\p
+> Um POKéMON invisível ficou totalmente\n
+> visível!\p
+> O POKéMON se assustou e fugiu!
+
+@ FortreeCity_Text_CitySign
+< FORTREE CITY\n
+< “The treetop city that frolics with\l
+< nature.”
+> CIDADE FORTREE\n
+> “A cidade que brinca com a natureza na\l
+> copa das árvores.”
+
+@ FortreeCity_Text_GymSign
+< FORTREE CITY POKéMON GYM\n
+< LEADER: WINONA\p
+< “The bird user taking flight into\n
+< the world.”
+> GINÁSIO POKéMON DA CIDADE FORTREE\n
+> LÍDER: WINONA\p
+> “A mestra das aves que alça voo pelo\n
+> mundo.”
+
+@ FortreeCity_DecorationShop_Text_MerchandiseSentToPC
+< Merchandise you buy here is sent to\n
+< your own PC.\p
+< That's fantastic! I wish they could\n
+< also deliver me home like that.
+> Tudo que você compra aqui vai direto\n
+> pro seu PC.\p
+> Que maravilha! Queria que me\n
+> entregassem em casa assim também.
+
+@ FortreeCity_DecorationShop_Text_BuyingDeskForDolls
+< I'm buying a pretty desk and I'm\n
+< putting my cute DOLLS on it.\p
+< If I don't, when I decorate my\n
+< SECRET BASE, my DOLLS will get\l
+< dirty or poked with splinters.
+> Vou comprar uma mesa bonita pra pôr\n
+> meus BONECOS fofinhos em cima.\p
+> Senão, quando eu decorar minha BASE\n
+> SECRETA, meus BONECOS vão se sujar ou\l
+> ficar cheios de farpas.
+
+@ FortreeCity_Gym_Text_GymGuideAdvice
+< Yo, how's it going, CHAMPION-\n
+< bound {PLAYER}?\p
+< FORTREE GYM LEADER WINONA is\n
+< a master of FLYING-type POKéMON.\p
+< She's waiting at the back of this GYM,\n
+< behind the rotating doors.\p
+< She's waiting for new challengers\n
+< who are trying to take wing!\p
+< Okay, go for it!
+> E aí, {PLAYER}? A caminho do título de\n
+> CAMPEÃO?\p
+> WINONA, a LÍDER DO GINÁSIO de FORTREE,\n
+> é mestra em POKéMON do tipo VOADOR.\p
+> Ela está lá no fundo do GINÁSIO, atrás\n
+> das portas giratórias.\p
+> Está à espera de novos desafiantes que\n
+> queiram abrir as asas!\p
+> Vamos lá, mande ver!
+
+@ FortreeCity_Gym_Text_GymGuidePostVictory
+< You did it!\n
+< You've achieved liftoff!
+> Você conseguiu! Já levantou voo!
+
+@ FortreeCity_Gym_Text_JaredIntro
+< Behold the elegant battle style of\n
+< BIRD POKéMON!
+> Admire a elegância dos POKéMON AVE em\n
+> batalha!
+
+@ FortreeCity_Gym_Text_JaredDefeat
+< You…\n
+< You're strong…
+> Você… É forte…
+
+@ FortreeCity_Gym_Text_JaredPostBattle
+< A TRAINER has to be smart to keep\n
+< up with unexpected turns of events.\p
+< Do you have the smarts to get to\n
+< our LEADER?
+> Um TREINADOR tem que pensar rápido pra\n
+> lidar com os imprevistos.\p
+> Será que você tem jogo de cintura pra\n
+> chegar até a nossa LÍDER?
+
+@ FortreeCity_Gym_Text_EdwardoIntro
+< The lovers of BIRD POKéMON aspire\n
+< to join this GYM.\p
+< As a member of the FORTREE GYM,\n
+< I'm not allowed to lose!
+> Quem adora POKéMON AVE sonha em entrar\n
+> neste GINÁSIO.\p
+> Faço parte do GINÁSIO DE FORTREE e não\n
+> posso perder!
+
+@ FortreeCity_Gym_Text_EdwardoDefeat
+< It was too much of a load for me\n
+< to bear…
+> Foi peso demais pras minhas asas…
+
+@ FortreeCity_Gym_Text_EdwardoPostBattle
+< The world is huge, and there are\n
+< countless tough TRAINERS.\p
+< I'm going to keep training and make\n
+< myself even stronger.
+> O mundo é enorme e está cheio de\n
+> TREINADORES fortes.\p
+> Vou continuar treinando pra ficar cada\n
+> vez mais forte.
+
+@ FortreeCity_Gym_Text_FlintIntro
+< There's no need for WINONA, our GYM\n
+< LEADER, to deal with you!\p
+< I'm plenty good enough for you!
+> WINONA, nossa LÍDER DE GINÁSIO, nem vai\n
+> precisar enfrentar você!\p
+> Eu já dou conta do recado!
+
+@ FortreeCity_Gym_Text_FlintDefeat
+< WINONA, I…\n
+< I lost!
+> WINONA, eu… Eu perdi!
+
+@ FortreeCity_Gym_Text_FlintPostBattle
+< WINONA is cute and she's strong.\n
+< She's the ultimate LEADER!\p
+< Blush…
+> A WINONA é uma graça e ainda por cima é\n
+> forte. É a LÍDER perfeita!\p
+> Ai, até corei…
+
+@ FortreeCity_Gym_Text_AshleyIntro
+< WINONA taught me personally!\n
+< You can't beat me easily!
+> Aprendi com a própria WINONA! Não vai\n
+> ser fácil me vencer!
+
+@ FortreeCity_Gym_Text_AshleyDefeat
+< I was beaten…
+> Perdi…
+
+@ FortreeCity_Gym_Text_AshleyPostBattle
+< Thanks to WINONA, the people of\n
+< FORTREE can live without fear.
+> Graças à WINONA, o povo de FORTREE\n
+> pode viver sem medo.
+
+@ FortreeCity_Gym_Text_HumbertoIntro
+< When WINONA takes to battle, her face\n
+< shines with beautiful determination…\p
+< I'm not letting you witness that\n
+< lovely sight!
+> Quando a WINONA entra em batalha, a\n
+> determinação ilumina o rosto dela…\p
+> Não vou deixar você ver essa cena tão\n
+> linda!
+
+@ FortreeCity_Gym_Text_HumbertoDefeat
+< Urk!\n
+< I couldn't stop you.
+> Argh! Não consegui deter você.
+
+@ FortreeCity_Gym_Text_HumbertoPostBattle
+< You'd better watch it!\n
+< Don't get distracted staring at WINONA\l
+< or you'll go crashing down in a heap!
+> Cuidado! Se ficar olhando pra WINONA e\n
+> perder a atenção, vai se esborrachar no\l
+> chão!
+
+@ FortreeCity_Gym_Text_DariusIntro
+< You'd better know that there are all\n
+< sorts of FLYING-type POKéMON.\p
+< You do know that, right?
+> É bom saber que existem POKéMON do tipo\n
+> VOADOR de todo jeito.\p
+> Você sabe disso, não sabe?
+
+@ FortreeCity_Gym_Text_DariusDefeat
+< You seem to know your stuff!
+> Pelo jeito você entende do assunto!
+
+@ FortreeCity_Gym_Text_DariusPostBattle
+< Sure, you beat me all right.\n
+< But you'd better watch it! Our LEADER\l
+< WINONA's POKéMON are all business.
+> Sim, você me venceu. Mas abra o olho! Os\n
+> POKéMON da nossa LÍDER WINONA não\l
+> estão pra brincadeira.
+
+@ FortreeCity_Gym_Text_WinonaIntro
+< I am WINONA. I am the LEADER of\n
+< the FORTREE POKéMON GYM.\p
+< I have become one with BIRD POKéMON\n
+< and have soared the skies…\p
+< However grueling the battle, we have\n
+< triumphed with grace…\p
+< Witness the elegant choreography\n
+< of BIRD POKéMON and I!
+> Sou WINONA, LÍDER do GINÁSIO POKéMON\n
+> DE FORTREE.\p
+> Em sintonia com os POKéMON AVE, voei\n
+> alto pelos céus…\p
+> Por mais árdua que fosse a batalha,\n
+> sempre triunfamos com graça…\p
+> Contemple a elegante coreografia que\n
+> eu e meus POKéMON AVE preparamos!
+
+@ FortreeCity_Gym_Text_WinonaDefeat
+< Never before have I seen a TRAINER\n
+< command POKéMON with more grace\l
+< than I…\p
+< In recognition of your prowess,\n
+< I present to you this GYM BADGE.
+> Nunca vi um TREINADOR comandar\n
+> POKéMON com mais elegância do que eu…\p
+> Em reconhecimento ao seu talento,\n
+> entrego a você esta INSÍGNIA DO\l
+> GINÁSIO.
+
+@ FortreeCity_Gym_Text_ReceivedFeatherBadge
+< {PLAYER} received the FEATHER BADGE\n
+< from WINONA.
+> {PLAYER} recebeu a INSÍGNIA PENA de\n
+> WINONA.
+
+@ FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis
+< With the FEATHER BADGE, all POKéMON up\n
+< to LV 70, even those received through\l
+< trades, will obey your every command.\p
+< You will also be able to use\n
+< the HM move FLY outside of battle.\p
+< And this…\n
+< This is a gift from me.
+> Com a INSÍGNIA PENA, todos os POKéMON\n
+> até o nível 70 vão obedecer às suas\l
+> ordens, até os que vieram de trocas.\p
+> Você também vai poder usar o golpe de\n
+> MO VOAR fora das batalhas.\p
+> E isto… É um presente meu.
+
+@ FortreeCity_Gym_Text_ExplainAerialAce
+< TM40 contains AERIAL ACE.\p
+< Its speed…\n
+< No POKéMON should be able to avoid it.\p
+< … … … … … …
+> A MT40 contém ÁS DOS ARES.\p
+> É tão veloz… Nenhum POKéMON consegue\n
+> escapar.\p
+> … … … … … …
+
+@ FortreeCity_Gym_Text_RegisteredWinona
+< Registered GYM LEADER WINONA\n
+< in the POKéNAV.
+> A LÍDER DE GINÁSIO WINONA foi\n
+> registrada no POKéNAV.
+
+@ FortreeCity_Gym_Text_WinonaPostBattle
+< Though I fell to you, I will remain\n
+< devoted to BIRD POKéMON.
+> Você me derrubou, mas continuarei me\n
+> dedicando aos POKéMON AVE.
+
+@ FortreeCity_Gym_Text_GymStatue
+< FORTREE CITY POKéMON GYM
+> GINÁSIO POKéMON DA CIDADE FORTREE
+
+@ FortreeCity_Gym_Text_GymStatueCertified
+< FORTREE CITY POKéMON GYM\p
+< WINONA'S CERTIFIED TRAINERS:\n
+< {PLAYER}
+> GINÁSIO POKéMON DA CIDADE FORTREE\p
+> TREINADORES APROVADOS POR WINONA:\n
+> {PLAYER}
+
+@ FortreeCity_Gym_Text_WinonaPreRematch
+< WINONA: We humans can never escape\n
+< gravity's pull on the ground.\p
+< But by striving for excellence,\n
+< we have the power to soar!\p
+< You have scaled the pinnacle as\n
+< the reigning CHAMPION.\p
+< Please, allow me to see your power\n
+< at full flight!
+> WINONA: Nós, humanos, nunca vamos\n
+> escapar da gravidade que nos prende ao\l
+> chão.\p
+> Mas, quando buscamos a perfeição,\n
+> temos o poder de voar alto!\p
+> Você chegou ao ponto mais alto e hoje\n
+> detém o título de CAMPEÃO.\p
+> Por favor, deixe que eu veja todo o\n
+> poder do seu voo!
+
+@ FortreeCity_Gym_Text_WinonaRematchDefeat
+< I failed to reach your height again…
+> Mais uma vez, não alcancei sua altura…
+
+@ FortreeCity_Gym_Text_WinonaPostRematch
+< WINONA: Even though I have lost,\n
+< the wings of my heart remain unbroken.\p
+< I can rise and soar again and\n
+< yet again.\p
+< I am convinced of it!
+> WINONA: Apesar da derrota, as asas do\n
+> meu coração continuam intactas.\p
+> Posso me erguer e voltar a voar quantas\n
+> vezes for preciso.\p
+> Tenho certeza disso!
+
+@ FortreeCity_Gym_Text_WinonaRematchNeedTwoMons
+< WINONA: We humans can never escape\n
+< gravity's pull on the ground.\p
+< But by striving for excellence,\n
+< we have the power to soar!\p
+< You have scaled the pinnacle as\n
+< the reigning CHAMPION.\p
+< Please, allow me to see your power\n
+< at full flight!\p
+< Oh, no… Do you have but one\n
+< POKéMON with you?\p
+< Please return with two POKéMON\n
+< at the very least.
+> WINONA: Nós, humanos, nunca vamos\n
+> escapar da gravidade que nos prende ao\l
+> chão.\p
+> Mas, quando buscamos a perfeição,\n
+> temos o poder de voar alto!\p
+> Você chegou ao ponto mais alto e hoje\n
+> detém o título de CAMPEÃO.\p
+> Por favor, deixe que eu veja todo o\n
+> poder do seu voo!\p
+> Ah, não… Só trouxe um POKéMON?\p
+> Por favor, volte com pelo menos dois\n
+> POKéMON.
+
+@ FortreeCity_House1_Text_YouWillTradeWontYou
+< Wrooooaaar! I need it!\n
+< I have to get me a {STR_VAR_1}!\l
+< I'll do anything for it!\p
+< …Uh… Did you hear that?\n
+< My shout from the bottom of my heart?\p
+< Having heard that, you will trade\n
+< your {STR_VAR_1} for my {STR_VAR_2},\l
+< won't you?
+> Aaaaah! Eu preciso! Tenho que\n
+> conseguir um {STR_VAR_1}! Faço qualquer\l
+> coisa!\p
+> …Ahn… Você ouviu? Foi um grito do fundo\n
+> do coração!\p
+> Agora que ouviu, vai trocar seu\n
+> {STR_VAR_1} pelo meu {STR_VAR_2}, não\l
+> vai?
+
+@ FortreeCity_House1_Text_MonYouTakeCare
+< Oh, yeah, right on!\p
+< {STR_VAR_1}, welcome!\n
+< {STR_VAR_2}, you take care!
+> Aê! É isso aí!\p
+> Boas-vindas, {STR_VAR_1}! Cuide-se,\n
+> {STR_VAR_2}!
+
+@ FortreeCity_House1_Text_ThisIsntAMon
+< Uh, no, I don't think so.\n
+< That isn't a {STR_VAR_1}.
+> Ahn, acho que não. Esse não é um\n
+> {STR_VAR_1}.
+
+@ FortreeCity_House1_Text_YouWontTradeMe
+< No? You won't trade me?\n
+< Even after I bared my heart to you?
+> Não? Não vai trocar comigo? Mesmo\n
+> depois de eu abrir o coração?
+
+@ FortreeCity_House1_Text_GoingToMakeVolbeatStrong
+< I'm going to make VOLBEAT super\n
+< strong from this moment on!\p
+< I hope you do the same with PLUSLE!
+> Agora vou deixar o VOLBEAT superforte!\p
+> Espero que faça o mesmo com o PLUSLE!
+
+@ FortreeCity_House1_Text_TradingMemoriesWithOthers
+< Trading POKéMON with others…\p
+< It's as if you're trading your own\n
+< memories with other people.
+> Trocar POKéMON com alguém…\p
+> É como se a gente trocasse lembranças\n
+> com essa pessoa.
+
+@ FortreeCity_House1_Text_Zigzagoon
+< ZIGZAGOON: Gumomoh?
+> ZIGZAGOON: Gumomô?
+
+@ FortreeCity_House2_Text_HiddenPowersArousedByNature
+< People… POKéMON…\p
+< Their hidden powers are aroused by\n
+< living in natural environments…
+> Pessoas… POKéMON…\p
+> Quando vivem em contato com a\n
+> natureza, seus poderes ocultos\l
+> despertam…
+
+@ FortreeCity_House2_Text_CoinInWhichHand
+< Let this old woman see if your hidden\n
+< power has awoken…\p
+< I hold a coin in my hand.\p
+< Now, tell me, have I palmed it in\n
+< the right hand? Or in the left?
+> Deixe esta velha ver se o seu poder\n
+> oculto já despertou…\p
+> Tenho uma moeda na mão.\p
+> Agora me diga, em qual mão escondi a\n
+> moeda? Na direita ou na esquerda?
+
+@ FortreeCity_House2_Text_CorrectTryAgainWhichHand
+< Oh! Yes, correct!\p
+< We shall try again.\p
+< In which hand have I palmed the coin?\n
+< The right or left?
+> Ah! Acertou!\p
+> Vamos tentar de novo.\p
+> Em qual mão escondi a moeda? Na direita\n
+> ou na esquerda?
+
+@ FortreeCity_House2_Text_CorrectTryAgainWhichHand2
+< Oh! Yes, correct!\p
+< We shall try again.\p
+< In which hand have I palmed the coin?\n
+< The right or left?
+> Ah! Acertou!\p
+> Vamos tentar de novo.\p
+> Em qual mão escondi a moeda? Na direita\n
+> ou na esquerda?
+
+@ FortreeCity_House2_Text_YourHiddenPowerHasAwoken
+< Oh! Splendid!\n
+< Your hidden power has awoken!\p
+< Here, take this and awaken the hidden\n
+< power of your POKéMON.
+> Ah! Esplêndido! Seu poder oculto\n
+> despertou!\p
+> Tome isto e desperte o poder oculto dos\n
+> seus POKéMON.
+
+@ FortreeCity_House2_Text_ExplainHiddenPower
+< HIDDEN POWER is a move that changes\n
+< with the POKéMON.
+> PODER OCULTO é um golpe que varia de um\n
+> POKéMON para outro.
+
+@ FortreeCity_House2_Text_YouGuessedWrong
+< No, too bad.\n
+< You guessed wrong.
+> Ah, que pena. Você errou.
+
+@ FortreeCity_House3_Text_MetStevenHadAmazingPokemon
+< While speaking about POKéDEXES,\n
+< I remembered something.\p
+< I met this TRAINER, STEVEN, when\n
+< I was searching for rare stones.\p
+< Hoo, boy, he had some amazing POKéMON\n
+< with him.\p
+< They weren't just rare, they were\n
+< trained to terrifying extremes!\p
+< He might even be stronger than the\n
+< GYM LEADER in this town…
+> Por falar em POKéDEX, me lembrei de uma\n
+> coisa.\p
+> Conheci um TREINADOR chamado STEVEN\n
+> quando procurava pedras raras.\p
+> Rapaz, que POKéMON incríveis ele tinha!\p
+> Além de raros, tinham um nível de treino\n
+> assustador!\p
+> Talvez ele seja até mais forte que a\n
+> LÍDER DO GINÁSIO daqui…
+
+@ FortreeCity_House3_Text_OhYouHavePokedex
+< What's that thing you have there?\p
+< … … … … … …\p
+< Oh, it's called a POKéDEX?\n
+< It's really awesome!
+> O que é isso que você tem aí?\p
+> … … … … … …\p
+> Ah, chama POKéDEX? Que legal!
+
+@ FortreeCity_House4_Text_BringsWorldCloserTogether
+< By being together with POKéMON,\n
+< people make more and more friends.\p
+< And that brings the world closer\n
+< together. I think it's wonderful!
+> Na companhia dos POKéMON, as pessoas\n
+> fazem cada vez mais amigos.\p
+> E assim o mundo inteiro fica mais unido.\n
+> Acho isso lindo!
+
+@ FortreeCity_House4_Text_GoBirdPokemon
+< There!\n
+< Go, BIRD POKéMON!
+> Pronto! Vá, POKéMON AVE!
+
+@ FortreeCity_House4_Text_AskedWingullToRunErrand
+< Heheh, I asked my WINGULL to run\n
+< an errand for me.
+> Hehehe, pedi pro meu WINGULL fazer um\n
+> favor pra mim.
+
+@ FortreeCity_House4_Text_WelcomeWingullTakeMentalHerb
+< Good!\n
+< Welcome back, WINGULL!\p
+< Huh? What is this?\n
+< What is it holding?\p
+< A MENTAL HERB?\n
+< It must have picked it up somewhere.\p
+< But I'm not a TRAINER, so you can\n
+< have it.
+> Que bom que voltou, WINGULL!\p
+> Ué? O que é isso? O que ele está\n
+> segurando?\p
+> Uma ERVA MENTAL? Deve ter achado por\n
+> aí.\p
+> Mas eu não treino POKéMON, então pode\n
+> ficar com ela.
+
+@ FortreeCity_House4_Text_FriendsFarAwayThanksToWingull
+< Thanks to my WINGULL, I have friends\n
+< who live far away.
+> Graças ao meu WINGULL, tenho amigos\n
+> que moram bem longe.
+
+@ FortreeCity_House4_Text_Wingull
+< WINGULL: Pihyoh!
+> WINGULL: Piuu!
+
+@ FortreeCity_House5_Text_TreeHousesAreGreat
+< The tree houses of FORTREE are great!\p
+< I think it's the number one town for\n
+< living together with POKéMON.
+> As casas nas árvores de FORTREE são\n
+> ótimas!\p
+> Acho que é a melhor cidade pra viver\n
+> junto dos POKéMON.
+
+@ FortreeCity_House5_Text_AdaptedToNature
+< POKéMON and people have adapted to\n
+< nature for survival.\p
+< There's no need to make nature\n
+< conform to the way we want to live.
+> POKéMON e pessoas se adaptaram à\n
+> natureza para sobreviver.\p
+> Não precisamos obrigar a natureza a se\n
+> adaptar ao nosso jeito de viver.
+
+@ FortreeCity_House5_Text_Zigzagoon
+< ZIGZAGOON: Bufuu!
+> ZIGZAGOON: Bufuuu!
+
+@ FortreeCity_Mart_Text_SuperRepelBetter
+< SUPER REPEL lasts a long time,\n
+< and it gets the job done.\p
+< It's much better than an ordinary\n
+< REPEL.
+> O SUPERREPELENTE dura bastante e dá\n
+> conta do recado.\p
+> É muito melhor que um REPELENTE comum.
+
+@ FortreeCity_Mart_Text_StockUpOnItems
+< I always stock up on more items than\n
+< I'm sure I'll need.\p
+< You never know what might happen.\n
+< Better to be safe than sorry!
+> Sempre levo mais itens do que acho que\n
+> vou precisar.\p
+> Nunca se sabe o que pode acontecer. É\n
+> melhor prevenir do que remediar!
+
+@ FortreeCity_Mart_Text_RareCandyMakesMonGrow
+< A RARE CANDY makes a POKéMON grow\n
+< immediately by one level.
+> Um DOCE RARO faz um POKéMON subir um\n
+> nível na hora.
+
+@ FortreeCity_PokemonCenter_1F_Text_GoToSafariZone
+< Listen, kid, are you working\n
+< on a POKéDEX?\p
+< Hmm… Go to the SAFARI ZONE.\n
+< That's my suggestion.
+> Ei, criança, está tentando completar\n
+> uma POKéDEX?\p
+> Hum… Vá à ZONA SAFÁRI. É a minha dica.
+
+@ FortreeCity_PokemonCenter_1F_Text_RecordCornerIsNeat
+< Have you done anything at\n
+< the RECORD CORNER?\p
+< It's pretty neat. It mixes and matches\n
+< the records of TRAINERS.\p
+< I don't know quite how it works,\n
+< but it's cool. It's exciting, even!
+> Já experimentou o CANTO DOS RECORDES?\p
+> É bem legal. Ele mistura e combina os\n
+> recordes dos TREINADORES.\p
+> Não sei bem como funciona, mas é legal.\n
+> Dá até um frio na barriga!
+
+@ FortreeCity_PokemonCenter_1F_Text_DoYouKnowAboutPokenav
+< Oh, wow, you have a POKéNAV!\n
+< And it's just like mine!\p
+< Do you know about POKéNAV's\n
+< MATCH CALL system?\p
+< Access it, and you can chat with\n
+< registered TRAINERS anytime.\p
+< It also shows you which TRAINERS\n
+< want a rematch with you.\p
+< It's really nifty! Those DEVON guys\n
+< sure know what they're doing!
+> Nossa, você tem um POKéNAV! É\n
+> igualzinho ao meu!\p
+> Conhece o sistema MATCH CALL do\n
+> POKéNAV?\p
+> Com ele, dá pra conversar com os\n
+> TREINADORES registrados a qualquer\l
+> hora.\p
+> Também dá pra ver quais TREINADORES\n
+> querem uma revanche com você.\p
+> É uma beleza! O pessoal da DEVON sabe\n
+> mesmo o que faz!

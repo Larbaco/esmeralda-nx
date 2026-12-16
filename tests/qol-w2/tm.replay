@@ -1,0 +1,77 @@
+# REUSABLE TMS and FORGET HMS (docs/NEXT.md, QoL W2), from tests/qol-w2/w2-save.py's
+# fixture: an ONIX knowing STRENGTH, TACKLE, HARDEN and BIND, and TM06 (TOXIC).
+# The Petalburg Mart: SELL TM06, then NO at the price; with REUSABLE TMS the
+# clerk does not buy it. Then TM06 from the bag: ONIX forgets STRENGTH (FORGET
+# HMS) or, refused, TACKLE, and learns TOXIC; TM06 stays with REUSABLE TMS.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+expect species:0=SPECIES_ONIX & knows:MOVE_STRENGTH=1 & knows:MOVE_TACKLE=1 & bag:ITEM_TM06=1
+walk-to 25 12
+expect map=MAP_PETALBURG_CITY_MART
+walk-to 3 3
+face LEFT
+press A
+wait 60
+press A
+wait-until task:shop.c:Task_ShopMenu max 600
+press DOWN
+press A until cb2=CB2_BagMenuRun max 600
+wait-until !fade max 300
+press RIGHT
+wait-until !task:item_menu.c:Task_SwitchBagPocket max 300
+press RIGHT
+wait-until !task:item_menu.c:Task_SwitchBagPocket max 300
+expect bag_pocket=2
+wait 30
+screenshot sell-tms
+press A
+wait 90
+screenshot sell-answer
+press B until task:item_menu.c:Task_BagMenu_HandleInput max 600
+expect bag:ITEM_TM06=1
+press B until !task:item_menu.c:Task_BagMenu_HandleInput max 300
+wait-until task:shop.c:Task_ShopMenu & !fade max 1200
+press DOWN 2
+press A until field max 600
+walk-to 3 7
+hold DOWN until map=MAP_PETALBURG_CITY & field max 600
+press Y until task:item_menu.c:Task_BagMenu_HandleInput & !fade max 600
+expect bag_pocket=2
+wait 30
+screenshot bag-tms
+press A
+wait 10
+press A until task:party_menu.c:Task_HandleChooseMonInput & !fade max 1200
+wait 10
+screenshot teach-party
+press A until task:pokemon_summary_screen.c:Task_HandleReplaceMoveInput & !fade max 1200
+wait 30
+screenshot forget-which
+press A
+wait 30
+screenshot forget-strength
+goto forgot if setting:PORT_SETTING_QOL_FORGET_HMS=PORT_QOL_ON
+expect task:pokemon_summary_screen.c:Task_HandleInputCantForgetHMsMoves
+press DOWN
+wait 10
+press A
+label forgot
+press A until task:item_menu.c:Task_BagMenu_HandleInput & !fade max 3000
+wait 30
+screenshot bag-after
+expect knows:MOVE_TOXIC=1
+goto forgot-hm if setting:PORT_SETTING_QOL_FORGET_HMS=PORT_QOL_ON
+expect knows:MOVE_STRENGTH=1 & knows:MOVE_TACKLE=0
+goto kept
+label forgot-hm
+expect knows:MOVE_STRENGTH=0 & knows:MOVE_TACKLE=1
+label kept
+goto reusable if setting:PORT_SETTING_QOL_REUSABLE_TMS=PORT_QOL_ON
+expect bag:ITEM_TM06=0
+goto done
+label reusable
+expect bag:ITEM_TM06=1
+label done
+press B until field & !locked max 1200

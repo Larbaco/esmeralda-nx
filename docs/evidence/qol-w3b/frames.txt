@@ -1,0 +1,4 @@
+scenario off on (frames)
+intro: power-on to the title screen 3209 38
+warps: a door in and a mat out 310 222
+blender: start to spin 518 394

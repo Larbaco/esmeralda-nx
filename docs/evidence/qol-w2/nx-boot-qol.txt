@@ -1,0 +1,9 @@
+# The NRO under Ryujinx (tools/ryu-run.sh) from tests/qol-w2/w2-save.py's fixture:
+# boot.log's qol lines. Each run's log and pictures equal the host's.
+# tests/qol-w2/tm.replay, settings: qol_reusable_tms=on qol_forget_hms=on 
+qol: reusable TM TM06 not sold at frame 961
+qol: forget HM STRENGTH allowed at frame 2203
+qol: reusable TM TM06 kept at frame 2462
+# tests/qol-w2/evo.replay, settings: qol_trade_evolutions=on 
+qol: trade evolution ONIX -> STEELIX, item METAL_COAT at frame 432
+qol: trade evolution KADABRA -> ALAKAZAM, level up at frame 2332

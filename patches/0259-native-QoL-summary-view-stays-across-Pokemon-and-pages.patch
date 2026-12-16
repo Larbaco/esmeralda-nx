@@ -1,0 +1,81 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 19:09:37 -0300
+Subject: [PATCH] native: QoL summary view stays across Pokemon and pages
+
+SUMMARY IV/EV (0258) went back to STATS whenever the Pokemon changed
+(Task_ChangeSummaryMon), the page changed (ChangePage) or the summary
+screen opened again (ShowPokemonSummaryScreen). Studying the IVs or EVs of
+the whole party took an A press on every Pokemon (the owner's OLED run,
+2026-12-15).
+
+The view is now the player's choice for the session: UP and DOWN keep it
+(the skills page prints the new Pokemon's numbers in it, the title tab is
+untouched), so do the other pages, and so does closing and opening the
+summary screen. Nothing is saved. With the toggle off, the next screen
+starts on STATS, so turning it on again does too. The toggle off is still
+the original screen, pixel for pixel.
+
+boot.log: `qol: summary opens on view N` for each screen, `qol: summary
+kept view N for another Pokemon` (skills page, view not STATS) and
+`qol: summary kept view N on the skills page` (the page's arrival).
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ src/pokemon_summary_screen.c | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/src/pokemon_summary_screen.c b/src/pokemon_summary_screen.c
+index 13f4e84..582fd59 100644
+--- a/src/pokemon_summary_screen.c
++++ b/src/pokemon_summary_screen.c
+@@ -1139,7 +1139,12 @@ void ShowPokemonSummaryScreen(u8 mode, void *mons, u8 monIndex, u8 maxMonIndex,
+     sMonSummaryScreen->maxMonIndex = maxMonIndex;
+     sMonSummaryScreen->callback = callback;
+ #ifdef PLATFORM_NATIVE
+-    sQolSummaryView = QOL_SUMMARY_STATS;
++    // The view outlives the summary screen: it is the player's choice for the
++    // session (not saved). Turned off, the next screen starts on STATS.
++    if (!QOL_SUMMARY_ON())
++        sQolSummaryView = QOL_SUMMARY_STATS;
++    else
++        PlatformQolEvent("summary opens on view %d", sQolSummaryView);
+ #endif
+ 
+     if (mode == SUMMARY_MODE_BOX)
+@@ -1722,11 +1727,11 @@ static void Task_ChangeSummaryMon(u8 taskId)
+         break;
+     case 11:
+ #ifdef PLATFORM_NATIVE
+-        if (sQolSummaryView != QOL_SUMMARY_STATS)
+-        {
+-            sQolSummaryView = QOL_SUMMARY_STATS;
+-            QolPrintSkillsTitle();
+-        }
++        // The skills page prints the view that is kept; its title tab is
++        // not touched by PrintPageSpecificText and shows it already.
++        if (QOL_SUMMARY_ON() && sQolSummaryView != QOL_SUMMARY_STATS
++         && sMonSummaryScreen->currPageIndex == PSS_PAGE_SKILLS)
++            PlatformQolEvent("summary kept view %d for another Pokemon", sQolSummaryView);
+ #endif
+         PrintPageSpecificText(sMonSummaryScreen->currPageIndex);
+         LimitEggSummaryPageDisplay();
+@@ -1823,9 +1828,6 @@ static void ChangePage(u8 taskId, s8 delta)
+         return;
+ 
+     PlaySE(SE_SELECT);
+-#ifdef PLATFORM_NATIVE
+-    sQolSummaryView = QOL_SUMMARY_STATS;
+-#endif
+     ClearPageWindowTilemaps(sMonSummaryScreen->currPageIndex);
+     sMonSummaryScreen->currPageIndex += delta;
+     data[0] = 0;
+@@ -2968,6 +2970,8 @@ static void PutPageWindowTilemaps(u8 page)
+         {
+             QolPrintSkillsTitle();
+             PutWindowTilemap(PSS_LABEL_WINDOW_PROMPT_SWITCH);
++            if (sQolSummaryView != QOL_SUMMARY_STATS)
++                PlatformQolEvent("summary kept view %d on the skills page", sQolSummaryView);
+         }
+ #endif
+         PutWindowTilemap(PSS_LABEL_WINDOW_POKEMON_SKILLS_TITLE);

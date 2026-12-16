@@ -1,0 +1,220 @@
+@ SecretBase_Text_TreeCanBeClimbed
+< If some vines drop down, this tree can\n
+< be climbed.
+> Se caísse um cipó, daria pra subir nesta\n
+> árvore.
+
+@ SecretBase_Text_TreeUseSecretPower
+< If some vines drop down, this tree can\n
+< be climbed.\p
+< Use the SECRET POWER?
+> Se caísse um cipó, daria pra subir nesta\n
+> árvore.\p
+> Usar PODER ARCANO?
+
+@ SecretBase_Text_VineDroppedDown
+< A thick vine dropped down!
+> Um cipó grosso caiu!
+
+@ SecretBase_Text_ClumpOfGrass
+< If this clump of grass can be moved,\n
+< it might be possible to go inside.
+> Se desse pra afastar esse tufo de\n
+> grama, talvez desse pra entrar.
+
+@ SecretBase_Text_ClumpUseSecretPower
+< If this clump of grass can be moved,\n
+< it might be possible to go inside.\p
+< Use the SECRET POWER?
+> Se desse pra afastar esse tufo de\n
+> grama, talvez desse pra entrar.\p
+> Usar PODER ARCANO?
+
+@ SecretBase_Text_DiscoveredSmallEntrance
+< Discovered a small entrance!
+> Uma pequena entrada apareceu!
+
+@ SecretBase_Text_AllDecorationsWillBeReturned
+< All decorations and furniture in your\n
+< SECRET BASE will be returned to your PC.\p
+< Is that okay?
+> Toda a decoração e os móveis da sua\n
+> BASE SECRETA vão voltar pro seu PC.\p
+> Tudo bem?
+
+@ SecretBase_Text_WantToRegisterSecretBase
+< Do you want to register\n
+< {STR_VAR_1}'s SECRET BASE?
+> Quer registrar a BASE SECRETA de\n
+> {STR_VAR_1}?
+
+@ SecretBase_Text_AlreadyRegisteredDelete
+< This data is already registered.\n
+< Would you like to delete it?
+> Esta base já está registrada. Quer\n
+> apagar o registro?
+
+@ SecretBase_Text_TooManyBasesDeleteSome
+< Up to 10 locations can be registered.\p
+< Delete a location if you want to\n
+< register another location.
+> Você pode registrar até 10 locais.\p
+> Apague um local para registrar outro.
+
+@ SecretBase_Text_RegistrationCompleted
+< Registration completed.
+> Registro concluído.
+
+@ SecretBase_Text_DataUnregistered
+< Data has been unregistered.
+> Registro removido.
+
+@ SecretBase_Text_BootUpPC
+< {PLAYER} booted up the PC.
+> {PLAYER} ligou o PC.
+
+@ SecretBase_Text_WhatWouldYouLikeToDo
+< What would you like to do?
+> O que deseja fazer?
+
+@ SecretBase_Text_RegistryInfo
+< Once registered, a SECRET BASE will not\n
+< disappear unless the other TRAINER\l
+< moves it to a different location.\p
+< If a SECRET BASE is deleted from the\n
+< registered list, another one may take\l
+< its place.\p
+< Up to ten SECRET BASE locations\n
+< may be registered.
+> Depois de registrada, uma BASE SECRETA\n
+> só desaparece se o outro TREINADOR se\l
+> mudar.\p
+> Se apagar uma BASE SECRETA da lista,\n
+> outra pode tomar o lugar dela.\p
+> Você pode registrar até dez BASES\n
+> SECRETAS.
+
+@ SecretBase_Text_BattleTowerShield
+< A shield of {STR_VAR_2} that marks winning\n
+< {STR_VAR_1} times in a row at the BATTLE TOWER.
+> Um escudo de {STR_VAR_2} pelas {STR_VAR_1} vitórias\n
+> seguidas na TORRE DE BATALHA.
+
+@ SecretBase_Text_ToyTV
+< A realistic toy TV. It could be easily\n
+< mistaken for the real thing.
+> Uma TV de brinquedo tão realista que\n
+> até parece de verdade.
+
+@ SecretBase_Text_SeedotTV
+< A toy TV shaped like a SEEDOT.\n
+< It looks ready to roll away on its own…
+> Uma TV de brinquedo em forma de SEEDOT.\n
+> Parece que vai sair rolando sozinha…
+
+@ SecretBase_Text_SkittyTV
+< A toy TV shaped like a SKITTY.\n
+< It looks ready to stroll away…
+> Uma TV de brinquedo em forma de SKITTY.\n
+> Parece que vai sair passeando…
+
+@ SecretBase_Text_WouldYouLikeToMoveBases
+< You may only make one SECRET BASE.\p
+< Would you like to move from the SECRET\n
+< BASE near {STR_VAR_1}?
+> Você só pode ter uma BASE SECRETA.\p
+> Quer se mudar da BASE SECRETA que fica\n
+> perto de {STR_VAR_1}?
+
+@ SecretBase_Text_MovingCompletedUseSecretPower
+< Moving completed.\p
+< Would you like to use the SECRET POWER?
+> Mudança concluída.\p
+> Quer usar PODER ARCANO?
+
+@ SecretBase_Text_SmallIndentInWall
+< There's a small indent in the wall.
+> Há uma pequena fenda na parede.
+
+@ SecretBase_Text_IndentUseSecretPower
+< There's a small indent in the wall.\p
+< Use the SECRET POWER?
+> Há uma pequena fenda na parede.\p
+> Usar PODER ARCANO?
+
+@ SecretBase_Text_DiscoveredSmallCavern
+< Discovered a small cavern!
+> Uma pequena caverna apareceu!
+
+@ SecretBase_Text_WantToMakeYourSecretBaseHere
+< Want to make your SECRET BASE here?
+> Quer fazer sua BASE SECRETA aqui?
+
+@ Text_ThisIsATestSignpostMsg
+< This is a test message.\n
+< This is a signpost.
+> Esta é uma mensagem de teste.\n
+> Esta é uma placa.
+
+@ gText_AbnormalWeatherEnded_Rain
+< The massive downpour appears to\n
+< have stopped…
+> Parece que o temporal passou…
+
+@ gText_AbnormalWeatherEnded_Sun
+< The intense sunshine appears to\n
+< have subsided…
+> Parece que o sol forte deu uma trégua…
+
+@ Text_PictureBookShelf
+< There's a set of POKéMON picture books.
+> Há uma coleção de livros ilustrados\n
+> sobre POKéMON.
+
+@ Text_BookShelf
+< It's filled with all sorts of books.
+> Tem todo tipo de livro aqui.
+
+@ Text_PokemonCenterBookShelf
+< POKéMON magazines!\n
+< POKéMON PAL…\p
+< POKéMON HANDBOOK…\n
+< ADORABLE POKéMON…
+> Revistas de POKéMON!\n
+> AMIGO POKéMON…\p
+> MANUAL POKéMON…\n
+> POKéMON ADORÁVEIS…
+
+@ Text_Vase
+< This vase looks expensive…\n
+< Peered inside…\p
+< But, it was empty.
+> Esse vaso parece caro… Uma espiada lá\n
+> dentro…\p
+> Mas estava vazio.
+
+@ Text_EmptyTrashCan
+< It's empty.
+> Está vazio.
+
+@ Text_ShopShelf
+< The shelves brim with all sorts of\n
+< POKéMON merchandise.
+> As prateleiras estão cheias de todo\n
+> tipo de produto POKéMON.
+
+@ Text_Blueprint
+< A blueprint of some sort?\n
+< It's too complicated!
+> Será a planta de alguma coisa? Que\n
+> complicado!
+
+@ Text_WouldYouLikeToMixRecords
+< Would you like to mix records with\n
+< other TRAINERS?
+> Quer misturar registros com outros\n
+> TREINADORES?
+
+@ Text_WeHopeToSeeYouAgain
+< We hope to see you again!
+> Esperamos ver você de novo!

@@ -1,0 +1,357 @@
+@ gText_HighlyAppealingMove
+< A highly appealing move.
+> Um golpe de grande APELO.
+
+@ gText_UserMoreEasilyStartled
+< After this move, the user is\n
+< more easily startled.
+> Depois do golpe, o usuário\n
+> se assusta mais fácil.
+
+@ gText_GreatAppealButNoMoreToEnd
+< Makes a great appeal, but\n
+< allows no more to the end.
+> Ótimo APELO, mas impede os\n
+> próximos até o fim.
+
+@ gText_UsedRepeatedlyWithoutBoringJudge
+< Can be repeatedly used\n
+< without boring the JUDGE.
+> Pode ser repetido sem\n
+> entediar o JURADO.
+
+@ gText_AvoidStartledByOthersOnce
+< Can avoid being startled\n
+< by others once.
+> Evita um susto causado por\n
+> outro POKéMON.
+
+@ gText_AvoidStartledByOthers
+< Can avoid being startled\n
+< by others.
+> Evita sustos causados\n
+> pelos outros.
+
+@ gText_AvoidStartledByOthersLittle
+< Can avoid being startled\n
+< by others a little.
+> Reduz um pouco os sustos\n
+> causados pelos outros.
+
+@ gText_UserLessLikelyStartled
+< After this move, the user is\n
+< less likely to be startled.
+> Depois do golpe, o usuário\n
+> se assusta menos.
+
+@ gText_SlightlyStartleFrontMon
+< Slightly startles the\n
+< POKéMON in front.
+> Dá um leve susto no\n
+> POKéMON da frente.
+
+@ gText_SlightlyStartleAppealed
+< Slightly startles those\n
+< that have made appeals.
+> Dá um leve susto em quem já\n
+> fez um APELO.
+
+@ gText_StartleAppealedBeforeUser
+< Startles the POKéMON that\n
+< appealed before the user.
+> Assusta o POKéMON que fez\n
+> o APELO anterior.
+
+@ gText_StartleAllAppealed
+< Startles all POKéMON that\n
+< have done their appeals.
+> Assusta todos que já\n
+> fizeram seus APELOS.
+
+@ gText_BadlyStartleFrontMon
+< Badly startles the\n
+< POKéMON in front.
+> Dá um grande susto no\n
+> POKéMON da frente.
+
+@ gText_BadlyStartleAppealed
+< Badly startles those that\n
+< have made appeals.
+> Dá um grande susto em quem\n
+> já fez um APELO.
+
+@ gText_StartleAppealedBeforeUser2
+< Startles the POKéMON that\n
+< appealed before the user.
+> Assusta o POKéMON que fez\n
+> o APELO anterior.
+
+@ gText_StartleAllAppealed2
+< Startles all POKéMON that\n
+< have done their appeals.
+> Assusta todos que já\n
+> fizeram seus APELOS.
+
+@ gText_ShiftJudgesAttentionFromOthers
+< Shifts the JUDGE's\n
+< attention from others.
+> Desvia a atenção do JURADO\n
+> dos outros.
+
+@ gText_StartleMonHasJudgesAttention
+< Startles the POKéMON that\n
+< has the JUDGE's attention.
+> Assusta o POKéMON que\n
+> atraiu o olhar do JURADO.
+
+@ gText_JamOthersMissesTurn
+< Jams the others, and misses\n
+< one turn of appeals.
+> Atrapalha os outros, mas\n
+> perde uma vez de APELO.
+
+@ gText_StartleMonsMadeSameTypeAppeal
+< Startles POKéMON that\n
+< made a same-type appeal.
+> Assusta quem fez um APELO\n
+> do mesmo tipo.
+
+@ gText_BadlyStartleCoolAppeals
+< Badly startles POKéMON\n
+< that made COOL appeals.
+> Assusta muito quem fez um\n
+> APELO de ESTILO.
+
+@ gText_BadlyStartleBeautyAppeals
+< Badly startles POKéMON\n
+< that made BEAUTY appeals.
+> Assusta muito quem fez um\n
+> APELO de BELEZA.
+
+@ gText_BadlyStartleCuteAppeals
+< Badly startles POKéMON\n
+< that made CUTE appeals.
+> Assusta muito quem fez um\n
+> APELO de FOFURA.
+
+@ gText_BadlyStartleSmartAppeals
+< Badly startles POKéMON\n
+< that made SMART appeals.
+> Assusta muito quem fez um\n
+> APELO de ESPERTEZA.
+
+@ gText_BadlyStartleToughAppeals
+< Badly startles POKéMON\n
+< that made TOUGH appeals.
+> Assusta muito quem fez um\n
+> APELO de DUREZA.
+
+@ gText_MakeMonAfterUserNervous
+< Makes one POKéMON after\n
+< the user nervous.
+> Deixa nervoso um dos\n
+> próximos POKéMON.
+
+@ gText_MakeAllMonsAfterUserNervous
+< Makes all POKéMON after\n
+< the user nervous.
+> Deixa nervosos todos os\n
+> próximos POKéMON.
+
+@ gText_WorsenConditionOfThoseMadeAppeals
+< Worsens the condition of\n
+< those that made appeals.
+> Piora a condição de quem já\n
+> fez um APELO.
+
+@ gText_BadlyStartleMonsGoodCondition
+< Badly startles POKéMON in\n
+< good condition.
+> Assusta muito os POKéMON\n
+> em boa forma.
+
+@ gText_AppealGreatIfPerformedFirst
+< The appeal works great if\n
+< performed first.
+> O APELO é ótimo se for o\n
+> primeiro da rodada.
+
+@ gText_AppealGreatIfPerformedLast
+< The appeal works great if\n
+< performed last.
+> O APELO é ótimo se for o\n
+> último da rodada.
+
+@ gText_AppealAsGoodAsThoseBeforeIt
+< Makes the appeal as good\n
+< as those before it.
+> O APELO é tão bom quanto os\n
+> anteriores.
+
+@ gText_AppealAsGoodAsOneBeforeIt
+< Makes the appeal as good\n
+< as the one before it.
+> O APELO é tão bom quanto o\n
+> anterior.
+
+@ gText_AppealBetterLaterItsPerformed
+< The appeal works better\n
+< the later it is performed.
+> Quanto mais tarde, melhor o\n
+> APELO.
+
+@ gText_AppealVariesDependingOnTiming
+< The appeal's quality varies\n
+< depending on its timing.
+> A qualidade do APELO varia\n
+> com o momento.
+
+@ gText_WorksWellIfSameTypeAsBefore
+< Works well if it's the same\n
+< type as the one before.
+> Bom se for do mesmo tipo\n
+> que o APELO anterior.
+
+@ gText_WorksWellIfDifferentTypeAsBefore
+< Works well if different in\n
+< type than the one before.
+> Bom se for de um tipo\n
+> diferente do anterior.
+
+@ gText_AffectedByAppealInFront
+< Affected by how well the\n
+< appeal in front goes.
+> Depende do sucesso do\n
+> APELO anterior.
+
+@ gText_UpsConditionHelpsPreventNervousness
+< Ups the user's condition.\n
+< Helps prevent nervousness.
+> Melhora a condição e ajuda\n
+> a evitar o nervosismo.
+
+@ gText_AppealWorksWellIfConditionGood
+< The appeal works well if the\n
+< user's condition is good.
+> Ótimo APELO se o usuário\n
+> estiver em boa forma.
+
+@ gText_NextAppealMadeEarlier
+< The next appeal can be\n
+< made earlier next turn.
+> Antecipa a vez de fazer o\n
+> próximo APELO.
+
+@ gText_NextAppealMadeLater
+< The next appeal can be\n
+< made later next turn.
+> Atrasa a vez de fazer o\n
+> próximo APELO.
+
+@ gText_TurnOrderMoreEasilyScrambled
+< Makes the next turn's order\n
+< more easily scrambled.
+> Facilita trocar a ordem da\n
+> próxima rodada.
+
+@ gText_ScrambleOrderOfNextAppeals
+< Scrambles the order of\n
+< appeals on the next turn.
+> Embaralha a ordem dos\n
+> APELOS na próxima rodada.
+
+@ gText_AppealExcitesAudienceInAnyContest
+< An appeal that excites the\n
+< audience in any CONTEST.
+> Empolga a plateia em\n
+> qualquer CONCURSO.
+
+@ gText_BadlyStartlesMonsGoodAppeals
+< Badly startles all POKéMON\n
+< that made good appeals.
+> Assusta muito quem fez um\n
+> bom APELO.
+
+@ gText_AppealBestMoreCrowdExcited
+< The appeal works best the\n
+< more the crowd is excited.
+> Quanto mais a plateia vibra,\n
+> melhor o APELO.
+
+@ gText_TemporarilyStopCrowdExcited
+< Temporarily stops the\n
+< crowd from growing excited.
+> Por um tempo, impede a\n
+> plateia de se empolgar.
+
+@ gText_RainDance
+< RAIN DANCE
+> DANÇA CHUVA
+
+@ gText_Rage
+< RAGE
+> IRA
+
+@ gText_FocusEnergy
+< FOCUS ENERGY
+> CONCENTRAÇÃO
+
+@ gText_Hypnosis
+< HYPNOSIS
+> HIPNOSE
+
+@ gText_Softboiled
+< SOFTBOILED
+> COZIDOS
+
+@ gText_HornAttack
+< HORN ATTACK
+> CHIFRADA
+
+@ gText_SwordsDance
+< SWORDS DANCE
+> DANÇA ESPADA
+
+@ gText_Conversion
+< CONVERSION
+> CONVERSÃO
+
+@ gText_SunnyDay
+< SUNNY DAY
+> DIA DE SOL
+
+@ gText_Rest2
+< REST
+> DESCANSAR
+
+@ gText_Vicegrip
+< VICEGRIP
+> VICE-AGARRAR
+
+@ gText_DefenseCurl
+< DEFENSE CURL
+> ENROSCAR
+
+@ gText_LockOn
+< LOCK-ON
+> MIRAR
+
+@ gContestMoveTypeCoolText
+< COOL
+> ESTILO
+
+@ gContestMoveTypeBeautyText
+< BEAUTY
+> BELEZA
+
+@ gContestMoveTypeCuteText
+< CUTE
+> FOFURA
+
+@ gContestMoveTypeSmartText
+< SMART
+> ESPERTEZA
+
+@ gContestMoveTypeToughText
+< TOUGH
+> DUREZA

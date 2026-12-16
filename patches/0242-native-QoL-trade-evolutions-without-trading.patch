@@ -1,0 +1,165 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 12:35:56 -0300
+Subject: [PATCH] native: QoL trade evolutions without trading
+
+NO-TRADE EVOS: a Pokemon that evolves by trade alone (KADABRA, MACHOKE,
+GRAVELER, HAUNTER) evolves at its next level-up, in a battle or with a RARE
+CANDY, as a trade would at any level; B still stops it and an EVERSTONE
+still prevents it. The items a trade needs held (METAL COAT, KING'S ROCK,
+DRAGON SCALE, UP-GRADE, DEEP SEA TOOTH and SCALE, as gEvolutionTable lists
+them) are used from the bag on the Pokemon as an evolution stone is: the
+party shows NO USE on the others, the evolution cannot be stopped and the item
+is used up, as a trade uses it up. No item is added; the save is a GBA
+save as before. Each evolution is logged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ include/party_menu.h |  3 +++
+ src/item_use.c       | 15 +++++++++++++++
+ src/party_menu.c     | 30 ++++++++++++++++++++++++++++++
+ src/pokemon.c        | 21 +++++++++++++++++++++
+ 4 files changed, 69 insertions(+)
+
+diff --git a/include/party_menu.h b/include/party_menu.h
+index e5f1d43f7..5c5129ea2 100644
+--- a/include/party_menu.h
++++ b/include/party_menu.h
+@@ -59,6 +59,9 @@ void ItemUseCB_TMHM(u8 taskId, TaskFunc task);
+ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task);
+ void ItemUseCB_SacredAsh(u8 taskId, TaskFunc task);
+ void ItemUseCB_EvolutionStone(u8 taskId, TaskFunc task);
++#ifdef PLATFORM_NATIVE
++void ItemUseCB_QolTradeEvolution(u8 taskId, TaskFunc task);
++#endif
+ u8 GetItemEffectType(u16 item);
+ void CB2_PartyMenuFromStartMenu(void);
+ void CB2_ChooseMonToGiveItem(void);
+diff --git a/src/item_use.c b/src/item_use.c
+index be0f8ab54..bba6d158f 100755
+--- a/src/item_use.c
++++ b/src/item_use.c
+@@ -43,6 +43,7 @@
+ #include "constants/songs.h"
+ #ifdef PLATFORM_NATIVE
+ #include "port_qol.h"
++#include "port_qol_moves.h"
+ #endif
+ 
+ static void SetUpItemUseCallback(u8);
+@@ -182,6 +183,10 @@ u8 CheckIfItemIsTMHMOrEvolutionStone(u16 itemId)
+         return ITEM_IS_TM_HM;
+     else if (GetItemFieldFunc(itemId) == ItemUseOutOfBattle_EvolutionStone)
+         return ITEM_IS_EVOLUTION_STONE;
++#ifdef PLATFORM_NATIVE
++    else if (QolIsTradeEvolutionItem(itemId))
++        return ITEM_IS_EVOLUTION_STONE;
++#endif
+     else
+         return ITEM_IS_OTHER;
+ }
+@@ -1128,6 +1133,16 @@ void ItemUseInBattle_EnigmaBerry(u8 taskId)
+ 
+ void ItemUseOutOfBattle_CannotUse(u8 taskId)
+ {
++#ifdef PLATFORM_NATIVE
++    // QoL: NO-TRADE EVOS uses a trade's held item on a Pokemon as a stone.
++    if (QolIsTradeEvolutionItem(gSpecialVar_ItemId) && CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE)
++    {
++        gItemUseCB = ItemUseCB_QolTradeEvolution;
++        gBagMenu->newScreenCallback = sItemUseCallbacks[ITEM_USE_PARTY_MENU - 1];
++        Task_FadeAndCloseBagMenu(taskId);
++        return;
++    }
++#endif
+     DisplayDadsAdviceCannotUseItemMessage(taskId, gTasks[taskId].tUsingRegisteredKeyItem);
+ }
+ 
+diff --git a/src/party_menu.c b/src/party_menu.c
+index fde5369e9..31111ded5 100755
+--- a/src/party_menu.c
++++ b/src/party_menu.c
+@@ -5398,6 +5398,36 @@ void ItemUseCB_EvolutionStone(u8 taskId, TaskFunc task)
+     }
+ }
+ 
++#ifdef PLATFORM_NATIVE
++// QoL NO-TRADE EVOS: the item a trade needs held, used as ItemUseCB_EvolutionStone
++// uses a stone (it has no entry in gItemEffectTable).
++void ItemUseCB_QolTradeEvolution(u8 taskId, TaskFunc task)
++{
++    struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
++    u16 species = GetMonData(mon, MON_DATA_SPECIES);
++    u16 targetSpecies = SPECIES_NONE;
++
++    PlaySE(SE_SELECT);
++    gCB2_AfterEvolution = gPartyMenu.exitCallback;
++    if (!GetMonData(mon, MON_DATA_IS_EGG))
++        targetSpecies = GetEvolutionTargetSpecies(mon, EVO_MODE_ITEM_USE, gSpecialVar_ItemId);
++    if (targetSpecies == SPECIES_NONE)
++    {
++        gPartyMenuUseExitCallback = FALSE;
++        DisplayPartyMenuMessage(gText_WontHaveEffect, TRUE);
++        ScheduleBgCopyTilemapToVram(2);
++        gTasks[taskId].func = task;
++    }
++    else
++    {
++        QolLogTradeEvolution(species, targetSpecies, gSpecialVar_ItemId);
++        BeginEvolutionScene(mon, targetSpecies, FALSE, gPartyMenu.slotId);
++        RemoveBagItem(gSpecialVar_ItemId, 1);
++        FreePartyPointers();
++    }
++}
++#endif
++
+ u8 GetItemEffectType(u16 item)
+ {
+     const u8 *itemEffect;
+diff --git a/src/pokemon.c b/src/pokemon.c
+index c638f83a4..bfaf1d902 100644
+--- a/src/pokemon.c
++++ b/src/pokemon.c
+@@ -1,5 +1,9 @@
+ #include "global.h"
+ #include "platform/language.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/port_settings.h"
++#include "port_qol_moves.h"
++#endif
+ #include "malloc.h"
+ #include "apprentice.h"
+ #include "battle.h"
+@@ -5569,6 +5573,16 @@ u16 GetEvolutionTargetSpecies(struct Pokemon *mon, u8 mode, u16 evolutionItem)
+                 if (gEvolutionTable[species][i].param <= beauty)
+                     targetSpecies = gEvolutionTable[species][i].targetSpecies;
+                 break;
++#ifdef PLATFORM_NATIVE
++            // QoL: a Pokemon that evolves by trade alone evolves at its next level-up.
++            case EVO_TRADE:
++                if (PlatformSettingGet(PORT_SETTING_QOL_TRADE_EVOS))
++                {
++                    targetSpecies = gEvolutionTable[species][i].targetSpecies;
++                    QolLogTradeEvolution(species, targetSpecies, ITEM_NONE);
++                }
++                break;
++#endif
+             }
+         }
+         break;
+@@ -5595,8 +5609,15 @@ u16 GetEvolutionTargetSpecies(struct Pokemon *mon, u8 mode, u16 evolutionItem)
+     case EVO_MODE_ITEM_CHECK:
+         for (i = 0; i < EVOS_PER_MON; i++)
+         {
++#ifdef PLATFORM_NATIVE
++            // QoL: the item a trade needs held is used as an evolution stone.
++            if ((gEvolutionTable[species][i].method == EVO_ITEM
++                 || (gEvolutionTable[species][i].method == EVO_TRADE_ITEM && QolIsTradeEvolutionItem(evolutionItem)))
++             && gEvolutionTable[species][i].param == evolutionItem)
++#else
+             if (gEvolutionTable[species][i].method == EVO_ITEM
+              && gEvolutionTable[species][i].param == evolutionItem)
++#endif
+             {
+                 targetSpecies = gEvolutionTable[species][i].targetSpecies;
+                 break;

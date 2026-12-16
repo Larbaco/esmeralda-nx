@@ -1,0 +1,10 @@
+Subject: [PATCH] Export translated labels from the Mystery Gift script object
+
+diff --git a/data/mystery_gift.s b/data/mystery_gift.s
+--- a/data/mystery_gift.s
++++ b/data/mystery_gift.s
+@@ -1,3 +1,4 @@
++#include "platform/ptbr_gift_labels.inc"
+ #include "constants/global.h"
+ #include "constants/flags.h"
+ #include "constants/items.h"

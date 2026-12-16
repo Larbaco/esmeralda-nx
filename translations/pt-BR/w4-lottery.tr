@@ -1,0 +1,123 @@
+@ LilycoveCity_DepartmentStore_1F_Text_LotteryCornerDrawTicket
+< This is the POKéMON LOTTERY CORNER.\p
+< All shoppers at our DEPARTMENT STORE\n
+< get to draw a POKéMON LOTO TICKET.\p
+< If the LOTO TICKET's number matches\n
+< the ID number of any of your POKéMON,\l
+< you will receive a fabulous gift.\p
+< Would you like to draw a POKéMON\n
+< LOTO TICKET?
+> Aqui é a LOTERIA POKéMON.\p
+> Todos os clientes da nossa LOJA DE\n
+> DEPARTAMENTOS podem tirar um BILHETE\l
+> da LOTERIA POKéMON.\p
+> Se o número do BILHETE coincidir com o\n
+> Nº ID de um dos seus POKéMON, você\l
+> ganha um presente incrível.\p
+> Quer tirar um BILHETE da LOTERIA\n
+> POKéMON?
+
+@ LilycoveCity_DepartmentStore_1F_Text_ComeBackTomorrow
+< Please come back tomorrow.
+> Volte amanhã, por favor.
+
+@ LilycoveCity_DepartmentStore_1F_Text_PleaseVisitAgain
+< Please do visit again.
+> Volte sempre!
+
+@ LilycoveCity_DepartmentStore_1F_Text_PleasePickTicket
+< Please pick a LOTO TICKET.\n
+< …{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+> Escolha um BILHETE, por favor.\n
+> …{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}
+
+@ LilycoveCity_DepartmentStore_1F_Text_TicketNumberIsXPleaseWait
+< The LOTO TICKET number is {STR_VAR_1}.\p
+< I need to run a check on this number\n
+< to see if it matches any of your\l
+< POKéMON's ID numbers. Please wait.
+> O número do BILHETE é {STR_VAR_1}.\p
+> Vou conferir se ele coincide com o Nº ID\n
+> de algum dos seus POKéMON. Aguarde, por\l
+> favor.
+
+@ LilycoveCity_DepartmentStore_1F_Text_TicketMatchesPartyMon
+< Congratulations!\p
+< The ID number of your team's\n
+< {STR_VAR_1} matches your\l
+< LOTO TICKET's number!
+> Parabéns!\p
+> O Nº ID de {STR_VAR_1}, da sua\n
+> equipe, combina com o número do seu\l
+> BILHETE!
+
+@ LilycoveCity_DepartmentStore_1F_Text_TicketMatchesPCMon
+< Congratulations!\p
+< The ID number of your PC-boxed\n
+< {STR_VAR_1} matches your\l
+< LOTO TICKET's number!
+> Parabéns!\p
+> O Nº ID de {STR_VAR_1}, numa CAIXA\n
+> do seu PC, combina com o número do seu\l
+> BILHETE!
+
+@ LilycoveCity_DepartmentStore_1F_Text_NoNumbersMatched
+< I'm sorry.\n
+< None of the numbers matched.
+> Que pena. Nenhum número deu certo.
+
+@ LilycoveCity_DepartmentStore_1F_Text_TwoDigitsMatched
+< Two digits matched, so you win the\n
+< third prize!\l
+< You've won the {STR_VAR_1}!
+> Você acertou dois dígitos e ganhou o\n
+> terceiro prêmio! Você ganhou\l
+> {STR_VAR_1}!
+
+@ LilycoveCity_DepartmentStore_1F_Text_ThreeDigitsMatched
+< Three digits matched, so you win the\n
+< second prize!\l
+< You've won the {STR_VAR_1}!
+> Você acertou três dígitos e ganhou o\n
+> segundo prêmio! Você ganhou\l
+> {STR_VAR_1}!
+
+@ LilycoveCity_DepartmentStore_1F_Text_FourDigitsMatched
+< Four digits matched, so you win the\n
+< first prize!\l
+< You've won the {STR_VAR_1}!
+> Você acertou quatro dígitos e ganhou o\n
+> primeiro prêmio! Você ganhou\l
+> {STR_VAR_1}!
+
+@ LilycoveCity_DepartmentStore_1F_Text_AllFiveDigitsMatched
+< Oh, my goodness, all five digits\n
+< matched!\p
+< You've won the jackpot prize!\n
+< You've won the {STR_VAR_1}!
+> Nossa, você acertou os cinco dígitos!\p
+> Levou o prêmio máximo! Você ganhou\n
+> {STR_VAR_1}!
+
+@ LilycoveCity_DepartmentStore_1F_Text_NoRoomForThis
+< Oh?\n
+< You seem to have no room for this.\p
+< Please make room in your BAG and\n
+< let me know.
+> Ah! Parece que você não tem espaço pra\n
+> levar o prêmio.\p
+> Libere espaço na MOCHILA e fale comigo.
+
+@ LilycoveCity_DepartmentStore_1F_Text_PrizeWeveBeenHolding
+< {PLAYER}?\n
+< Yes, I've been expecting you.\p
+< This is the prize we've been holding\n
+< for you.
+> {PLAYER}? Sim, eu estava esperando\n
+> você.\p
+> Aqui está o prêmio que guardamos pra\n
+> você.
+
+@ LilycoveCity_DepartmentStore_1F_Text_PleaseVisitAgain2
+< Please do visit again.
+> Volte sempre!

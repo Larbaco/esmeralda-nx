@@ -1,0 +1,1029 @@
+@ MauvilleCity_PokemonCenter_1F_Text_WantToTradeDecor
+< Hi, I'm the TRADER.\n
+< Want to trade decorations with me?
+> Oi, sou o NEGOCIANTE. Quer trocar\n
+> decorações comigo?
+
+@ MauvilleCity_PokemonCenter_1F_Text_TraderFeelingTheBlues
+< Oh…\n
+< You've left me feeling the blues…
+> Ah… Agora fiquei na maior tristeza…
+
+@ MauvilleCity_PokemonCenter_1F_Text_WeveAlreadyTraded
+< But we've traded decorations already,\n
+< you and I.
+> Mas nós dois já trocamos decorações.
+
+@ MauvilleCity_PokemonCenter_1F_Text_PickADecorItem
+< If you see any decorative item that\n
+< you want of mine, speak up.
+> Se gostar de alguma das minhas\n
+> decorações, é só falar.
+
+@ MauvilleCity_PokemonCenter_1F_Text_YouDontWantAnything
+< You don't want anything?\n
+< I feel unwanted…
+> Não quer nada? Ninguém me quer…
+
+@ MauvilleCity_PokemonCenter_1F_Text_OnceBelongedToPlayerDoYouWantIt
+< That decorative item once belonged\n
+< to {STR_VAR_1}.\p
+< Do you want it?
+> Essa decoração já pertenceu a\n
+> {STR_VAR_1}.\p
+> Quer ficar com ela?
+
+@ MauvilleCity_PokemonCenter_1F_Text_YouDontHaveAnyDecor
+< Uh… Wait a second. You don't have a\n
+< single piece of decoration!
+> Ei… Espere um pouco. Você não tem uma\n
+> única decoração!
+
+@ MauvilleCity_PokemonCenter_1F_Text_PickTheDecorToTrade
+< Okay, pick the decoration that you'll\n
+< trade to me.
+> Certo, escolha a decoração que vai me\n
+> dar em troca.
+
+@ MauvilleCity_PokemonCenter_1F_Text_YouDontWantToTrade
+< You won't trade with me?\n
+< I feel unwanted…
+> Não quer trocar comigo? Ninguém me\n
+> quer…
+
+@ MauvilleCity_PokemonCenter_1F_Text_YouveNoRoomForThis
+< You've got all the {STR_VAR_2}S that can\n
+< be stored. You've no room for this.
+> Você atingiu o limite de\n
+> {STR_VAR_2}.\l
+> Não há espaço para mais.
+
+@ MauvilleCity_PokemonCenter_1F_Text_SoWellTradeTheseDecor
+< Okay, so we'll trade my {STR_VAR_3}\n
+< for your {STR_VAR_2}?
+> Então eu dou {STR_VAR_3} e você\n
+> me dá {STR_VAR_2}?
+
+@ MauvilleCity_PokemonCenter_1F_Text_ThatDecorIsInUse
+< That piece of decoration is in use.\n
+< You can't trade it.
+> Essa decoração está em uso. Não dá pra\n
+> trocar.
+
+@ MauvilleCity_PokemonCenter_1F_Text_SendDecorToYourPC
+< Then we'll trade!\n
+< I'll send my decoration to your PC.
+> Vamos trocar, então! Vou mandar minha\n
+> decoração pro seu PC.
+
+@ MauvilleCity_PokemonCenter_1F_Text_CantTradeThatOne
+< Oops! Sorry! That's a really rare\n
+< piece of decoration.\l
+< I can't trade that one away!\p
+< Can I interest you in something else?
+> Opa, desculpe! Essa decoração é muito\n
+> rara. Não posso trocá-la!\p
+> Que tal outra coisa?
+
+@ MauvilleCity_PokemonCenter_1F_Text_WillYouHearMyTale
+< I'm the STORYTELLER.\n
+< I'll tell you tales of legendary\l
+< TRAINERS.\p
+< Will you hear my tale?
+> Sou o CONTADOR DE HISTÓRIAS. Conheço\n
+> histórias de TREINADORES lendários.\p
+> Quer ouvir uma?
+
+@ MauvilleCity_PokemonCenter_1F_Text_StorytellerFeelingTheBlues
+< Oh…\n
+< You've left me feeling the blues…
+> Ah… Agora fiquei na maior tristeza…
+
+@ MauvilleCity_PokemonCenter_1F_Text_WhichTaleToTell
+< I know of these legends.\n
+< Which tale will you have me tell?
+> Estas são as lendas que conheço. Qual\n
+> você quer ouvir?
+
+@ MauvilleCity_PokemonCenter_1F_Text_IKnowNoTales
+< But, I know of no legendary TRAINERS.\n
+< Hence, I know no tales.\p
+< Where does one find a TRAINER worthy\n
+< of a legendary tale?
+> Mas não conheço nenhum TREINADOR\n
+> lendário. Portanto, não tenho histórias.\p
+> Onde se encontra um TREINADOR digno de\n
+> uma lenda?
+
+@ MauvilleCity_PokemonCenter_1F_Text_YouDidStatXTimes
+< What's that?!\n
+< You… You…\p
+< {STR_VAR_2}\n
+< {STR_VAR_1} time(s)?!\p
+< That is indeed magnificent!\n
+< It's the birth of a new legend!
+> O quê?! Você… Você…\p
+> {STR_VAR_2}\n
+> {STR_VAR_1} vezes?!\p
+> Que façanha magnífica! Nasce uma nova\n
+> lenda!
+
+@ MauvilleCity_PokemonCenter_1F_Text_CouldThereBeOtherLegends
+< It gets me thinking, could there be\n
+< other TRAINERS with more impressive\l
+< legends awaiting discovery?
+> Fico pensando se não há por aí outros\n
+> TREINADORES com lendas ainda mais\l
+> incríveis por descobrir…
+
+@ MauvilleCity_PokemonCenter_1F_Text_HaveYouAnyLegendaryTales
+< Are you a TRAINER?\p
+< Then tell me, have you any tales that\n
+< are even remotely legendary?
+> Você treina POKéMON?\p
+> Então me diga, tem alguma história que\n
+> chegue perto de ser uma lenda?
+
+@ MauvilleCity_PokemonCenter_1F_Text_HearAnotherLegendaryTale
+< Incidentally… Would you care to hear\n
+< another legendary tale?
+> A propósito… Quer ouvir outra história\n
+> lendária?
+
+@ MauvilleCity_PokemonCenter_1F_Text_NotWorthyOfLegend
+< Hmm…\n
+< I'm not satisfied…\p
+< I wish you would bring me news worthy\n
+< of being called a legend.
+> Hum… Ainda não estou satisfeito…\p
+> Quero que me traga uma novidade digna\n
+> de virar lenda.
+
+@ MauvilleCity_PokemonCenter_1F_Text_IWishMorePeopleWereInterested
+< I wish more people would be interested\n
+< in hearing my epic tales of legendary\l
+< TRAINERS.
+> Queria que mais gente se interessasse\n
+> pelas minhas histórias épicas de\l
+> TREINADORES lendários.
+
+@ MauvilleCity_PokemonCenter_1F_Text_SavedGameTitle
+< The Save-Happy TRAINER
+> O TREINADOR precavido
+
+@ MauvilleCity_PokemonCenter_1F_Text_SavedGameAction
+< Saved the game
+> Salvou o jogo
+
+@ MauvilleCity_PokemonCenter_1F_Text_SavedGameStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER saved the game\n
+< {STR_VAR_1} times!\p
+< A more cautious TRAINER than\n
+< {STR_VAR_3} one will never find!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR salvou o jogo {STR_VAR_1}\n
+> vezes!\p
+> Não existe TREINADOR mais cauteloso\n
+> que {STR_VAR_3}!
+
+@ MauvilleCity_PokemonCenter_1F_Text_TrendsStartedTitle
+< The Trendsetter TRAINER
+> O TREINADOR da moda
+
+@ MauvilleCity_PokemonCenter_1F_Text_TrendsStartedAction
+< Started trends
+> Lançou moda
+
+@ MauvilleCity_PokemonCenter_1F_Text_TrendsStartedStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER started new trends\n
+< {STR_VAR_1} times!\p
+< {STR_VAR_3} is setting trends for all\n
+< the HOENN region!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR lançou moda {STR_VAR_1}\n
+> vezes!\p
+> {STR_VAR_3} dita a moda em toda a região de\n
+> HOENN!
+
+@ MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedTitle
+< The BERRY-Planting TRAINER
+> O cultivo de FRUTAS
+
+@ MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedAction
+< Planted BERRIES
+> Plantou FRUTAS
+
+@ MauvilleCity_PokemonCenter_1F_Text_BerriesPlantedStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER planted BERRIES\n
+< {STR_VAR_1} times!\p
+< {STR_VAR_3} is a legendary lover of\n
+< BERRIES!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR plantou FRUTAS\n
+> {STR_VAR_1} vezes!\p
+> O amor de {STR_VAR_3} pelas FRUTAS é\n
+> lendário!
+
+@ MauvilleCity_PokemonCenter_1F_Text_BikeTradesTitle
+< The BIKE-Loving TRAINER
+> A paixão por BICICLETAS
+
+@ MauvilleCity_PokemonCenter_1F_Text_BikeTradesAction
+< Traded BIKES
+> Trocou de BICICLETA
+
+@ MauvilleCity_PokemonCenter_1F_Text_BikeTradesStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER swapped BIKES\n
+< {STR_VAR_1} times!\p
+< {STR_VAR_3} must love BIKES deeply\n
+< and passionately!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR trocou de BICICLETA\n
+> {STR_VAR_1} vezes!\p
+> A paixão de {STR_VAR_3} pelas BICICLETAS\n
+> não tem limites!
+
+@ MauvilleCity_PokemonCenter_1F_Text_InterviewsTitle
+< The Interviewed TRAINER
+> O TREINADOR das entrevistas
+
+@ MauvilleCity_PokemonCenter_1F_Text_InterviewsAction
+< Got interviewed
+> Deu entrevista
+
+@ MauvilleCity_PokemonCenter_1F_Text_InterviewsStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER got interviewed\n
+< {STR_VAR_1} times!\p
+< {STR_VAR_3} must be a TRAINER who's\n
+< attracting much attention!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR deu entrevista\n
+> {STR_VAR_1} vezes!\p
+> {STR_VAR_3} deve chamar muita atenção por\n
+> onde passa!
+
+@ MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesTitle
+< The Battle-Happy TRAINER
+> O TREINADOR de todas as batalhas
+
+@ MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesAction
+< Battled
+> Batalhou
+
+@ MauvilleCity_PokemonCenter_1F_Text_TrainerBattlesStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER battled {STR_VAR_1} times!\p
+< {STR_VAR_3} must be a TRAINER who can\n
+< never refuse a chance to battle!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR batalhou {STR_VAR_1}\n
+> vezes!\p
+> {STR_VAR_3} não deve recusar nenhuma\n
+> chance de batalhar!
+
+@ MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtTitle
+< The POKéMON-Catching TRAINER
+> A arte de pegar POKéMON
+
+@ MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtAction
+< Caught POKéMON
+> Pegou POKéMON
+
+@ MauvilleCity_PokemonCenter_1F_Text_PokemonCaughtStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER caught\n
+< {STR_VAR_1} POKéMON!\p
+< {STR_VAR_3} is a legendary catcher of\n
+< wild POKéMON!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR pegou {STR_VAR_1}\n
+> POKéMON!\p
+> A habilidade de {STR_VAR_3} para pegar\n
+> POKéMON selvagens é lendária!
+
+@ MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtTitle
+< The Fishing TRAINER
+> A lenda da pescaria
+
+@ MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtAction
+< Caught POKéMON with a ROD
+> Pescou POKéMON com a VARA
+
+@ MauvilleCity_PokemonCenter_1F_Text_FishingPokemonCaughtStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER caught\n
+< {STR_VAR_1} POKéMON while fishing!\p
+< {STR_VAR_3} is a legendary fishing\n
+< expert!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR pescou {STR_VAR_1}\n
+> POKéMON!\p
+> {STR_VAR_3} é uma verdadeira lenda da\n
+> pesca!
+
+@ MauvilleCity_PokemonCenter_1F_Text_EggsHatchedTitle
+< The EGG-Warming TRAINER
+> O TREINADOR dos OVOS
+
+@ MauvilleCity_PokemonCenter_1F_Text_EggsHatchedAction
+< Hatched EGGS
+> Chocou OVOS
+
+@ MauvilleCity_PokemonCenter_1F_Text_EggsHatchedStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER hatched {STR_VAR_1} POKéMON\n
+< from EGGS!\p
+< {STR_VAR_3} is a legendary warmer\n
+< of EGGS!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR viu {STR_VAR_1} POKéMON\n
+> nascerem de OVOS!\p
+> O talento de {STR_VAR_3} para chocar OVOS\n
+> é lendário!
+
+@ MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedTitle
+< The Evolver TRAINER
+> O segredo da evolução
+
+@ MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedAction
+< Evolved POKéMON
+> Evoluiu POKéMON
+
+@ MauvilleCity_PokemonCenter_1F_Text_PokemonEvolvedStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER made {STR_VAR_1} POKéMON\n
+< evolve!\p
+< {STR_VAR_3} is the ultimate evolver\n
+< of POKéMON!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR fez {STR_VAR_1} POKéMON\n
+> evoluírem!\p
+> Ninguém supera {STR_VAR_3} na arte de\n
+> evoluir POKéMON!
+
+@ MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterTitle
+< The POKéMON CENTER-Loving TRAINER
+> A paixão pelos CENTROS POKéMON
+
+@ MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterAction
+< Used POKéMON CENTERS
+> Usou CENTROS POKéMON
+
+@ MauvilleCity_PokemonCenter_1F_Text_UsedPokemonCenterStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER healed POKéMON\n
+< {STR_VAR_1} times at POKéMON CENTERS!\p
+< There could be no greater lover of\n
+< POKéMON CENTERS than {STR_VAR_3}!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR curou seus POKéMON\n
+> {STR_VAR_1} vezes em CENTROS POKéMON!\p
+> Ninguém gosta mais dos CENTROS\n
+> POKéMON que {STR_VAR_3}!
+
+@ MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeTitle
+< The Homebody TRAINER
+> O TREINADOR caseiro
+
+@ MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeAction
+< Rested POKéMON at home
+> Descansou os POKéMON em casa
+
+@ MauvilleCity_PokemonCenter_1F_Text_RestedAtHomeStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER healed POKéMON\n
+< {STR_VAR_1} times at home!\p
+< There could be no more of a homebody\n
+< than {STR_VAR_3}!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR curou seus POKéMON em\n
+> casa {STR_VAR_1} vezes!\p
+> Ninguém gosta tanto de ficar em casa\n
+> quanto {STR_VAR_3}!
+
+@ MauvilleCity_PokemonCenter_1F_Text_SafariGamesTitle
+< The SAFARI-Loving TRAINER
+> A paixão pelo SAFÁRI
+
+@ MauvilleCity_PokemonCenter_1F_Text_SafariGamesAction
+< Entered the SAFARI ZONE
+> Entrou na ZONA SAFÁRI
+
+@ MauvilleCity_PokemonCenter_1F_Text_SafariGamesStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER went into the SAFARI ZONE\n
+< {STR_VAR_1} times!\p
+< {STR_VAR_3} is a TRAINER whose wild side\n
+< must come out in the SAFARI ZONE!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR entrou na ZONA SAFÁRI\n
+> {STR_VAR_1} vezes!\p
+> É na ZONA SAFÁRI que {STR_VAR_3} solta seu\n
+> lado selvagem!
+
+@ MauvilleCity_PokemonCenter_1F_Text_UsedCutTitle
+< The CUT-Frenzy TRAINER
+> A febre de CORTAR
+
+@ MauvilleCity_PokemonCenter_1F_Text_UsedCutAction
+< Used CUT
+> Usou CORTAR
+
+@ MauvilleCity_PokemonCenter_1F_Text_UsedCutStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER used CUT\n
+< {STR_VAR_1} times!\p
+< {STR_VAR_3} is a TRAINER who just must\n
+< love to CUT!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR usou CORTAR {STR_VAR_1}\n
+> vezes!\p
+> {STR_VAR_3} deve adorar sair cortando\n
+> tudo!
+
+@ MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashTitle
+< The ROCK-SMASHING TRAINER
+> O TREINADOR quebra-pedras
+
+@ MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashAction
+< Smashed rocks
+> Quebrou pedras
+
+@ MauvilleCity_PokemonCenter_1F_Text_UsedRockSmashStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER used ROCK SMASH\n
+< {STR_VAR_1} times!\p
+< {STR_VAR_3} must be a TRAINER who\n
+< can't leave a stone unsmashed!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR usou ESMAGA-PEDRA\n
+> {STR_VAR_1} vezes!\p
+> Por onde {STR_VAR_3} passa, não sobra uma\n
+> pedra inteira!
+
+@ MauvilleCity_PokemonCenter_1F_Text_MovedBasesTitle
+< The Move-Loving TRAINER
+> O TREINADOR de mudança
+
+@ MauvilleCity_PokemonCenter_1F_Text_MovedBasesAction
+< Moved the SECRET BASE
+> Mudou a BASE SECRETA de lugar
+
+@ MauvilleCity_PokemonCenter_1F_Text_MovedBasesStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER moved the SECRET BASE\n
+< {STR_VAR_1} times!\p
+< {STR_VAR_3} is a TRAINER who loves\n
+< to move houses often!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR mudou a BASE SECRETA\n
+> de lugar {STR_VAR_1} vezes!\p
+> {STR_VAR_3} adora viver de mudança!
+
+@ MauvilleCity_PokemonCenter_1F_Text_UsedSplashTitle
+< The SPLASH-Happy TRAINER
+> A alegria da BORRIFADA
+
+@ MauvilleCity_PokemonCenter_1F_Text_UsedSplashAction
+< Used SPLASH
+> Usou BORRIFADA
+
+@ MauvilleCity_PokemonCenter_1F_Text_UsedSplashStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER used SPLASH\n
+< {STR_VAR_1} times!\p
+< {STR_VAR_3} is a TRAINER who must love\n
+< SPLASHING around!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR usou BORRIFADA\n
+> {STR_VAR_1} vezes!\p
+> {STR_VAR_3} deve adorar espalhar água por\n
+> aí!
+
+@ MauvilleCity_PokemonCenter_1F_Text_UsedStruggleTitle
+< The Tenacious TRAINER
+> O TREINADOR persistente
+
+@ MauvilleCity_PokemonCenter_1F_Text_UsedStruggleAction
+< Resorted to using STRUGGLE
+> Recorreu à INSISTÊNCIA
+
+@ MauvilleCity_PokemonCenter_1F_Text_UsedStruggleStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER had to rely on STRUGGLE\n
+< {STR_VAR_1} times!\p
+< {STR_VAR_3} is a tenacious TRAINER\n
+< who never gives in to adversity!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR recorreu à INSISTÊNCIA\n
+> {STR_VAR_1} vezes!\p
+> {STR_VAR_3} nunca desiste diante das\n
+> dificuldades!
+
+@ MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsTitle
+< The SLOT Champ
+> A sorte no CAÇA-NÍQUEIS
+
+@ MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsAction
+< Won the jackpot on the SLOTS
+> Tirou a sorte grande no CAÇA-NÍQUEIS
+
+@ MauvilleCity_PokemonCenter_1F_Text_SlotJackpotsStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER won the jackpot on\n
+< the SLOTS {STR_VAR_1} times.\p
+< {STR_VAR_3} is a TRAINER who was lucky\n
+< on the SLOTS!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR tirou a sorte grande no\n
+> CAÇA-NÍQUEIS {STR_VAR_1} vezes!\p
+> Que sorte a de {STR_VAR_3} no\n
+> CAÇA-NÍQUEIS!
+
+@ MauvilleCity_PokemonCenter_1F_Text_RouletteWinsTitle
+< The ROULETTE Champ
+> A vitória na ROLETA
+
+@ MauvilleCity_PokemonCenter_1F_Text_RouletteWinsAction
+< Had consecutive ROULETTE wins of
+> Venceu na ROLETA em sequência
+
+@ MauvilleCity_PokemonCenter_1F_Text_RouletteWinsStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER won in ROULETTE\n
+< {STR_VAR_1} times in a row.\p
+< {STR_VAR_3} was lucky when the ball\n
+< bounced in ROULETTE!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR venceu na ROLETA\n
+> {STR_VAR_1} vezes seguidas!\p
+> A bolinha da ROLETA deu muita sorte a\n
+> {STR_VAR_3}!
+
+@ MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesTitle
+< The BATTLE TOWER Challenger
+> O desafio da TORRE DE BATALHA
+
+@ MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesAction
+< Took the BATTLE TOWER challenge
+> Desafiou a TORRE DE BATALHA
+
+@ MauvilleCity_PokemonCenter_1F_Text_BattleTowerChallengesStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER took the BATTLE TOWER\n
+< challenge {STR_VAR_1} times!\p
+< {STR_VAR_3} is a TRAINER who aspires\n
+< for excellence in the BATTLE TOWER!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR encarou o desafio da\n
+> TORRE DE BATALHA {STR_VAR_1} vezes!\p
+> {STR_VAR_3} busca a perfeição na TORRE DE\n
+> BATALHA!
+
+@ MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksTitle
+< The Blend-Loving TRAINER
+> A arte de misturar
+
+@ MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksAction
+< Made {POKEBLOCK}S
+> Fez {POKEBLOCK}S
+
+@ MauvilleCity_PokemonCenter_1F_Text_MadePokeblocksStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER made {POKEBLOCK}S\n
+< {STR_VAR_1} times!\p
+< There is none better at using a BERRY\n
+< BLENDER than {STR_VAR_3}!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR fez {POKEBLOCK}S {STR_VAR_1}\n
+> vezes!\p
+> Ninguém usa o PROCESSADOR DE FRUTAS\n
+> melhor que {STR_VAR_3}!
+
+@ MauvilleCity_PokemonCenter_1F_Text_EnteredContestsTitle
+< The CONTEST-Loving TRAINER
+> A paixão por CONCURSOS
+
+@ MauvilleCity_PokemonCenter_1F_Text_EnteredContestsAction
+< Entered CONTESTS
+> Participou de CONCURSOS
+
+@ MauvilleCity_PokemonCenter_1F_Text_EnteredContestsStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER entered CONTESTS\n
+< {STR_VAR_1} times!\p
+< {STR_VAR_3} must love showing off\n
+< POKéMON to others!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR participou de\n
+> CONCURSOS {STR_VAR_1} vezes!\p
+> {STR_VAR_3} deve adorar exibir seus\n
+> POKéMON!
+
+@ MauvilleCity_PokemonCenter_1F_Text_WonContestsTitle
+< The CONTEST Master
+> O domínio dos CONCURSOS
+
+@ MauvilleCity_PokemonCenter_1F_Text_WonContestsAction
+< Won CONTESTS
+> Venceu CONCURSOS
+
+@ MauvilleCity_PokemonCenter_1F_Text_WonContestsStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER won CONTESTS\n
+< {STR_VAR_1} times!\p
+< {STR_VAR_3} must be an incredible\n
+< CONTEST master!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR venceu CONCURSOS\n
+> {STR_VAR_1} vezes!\p
+> {STR_VAR_3} deve dominar a arte dos\n
+> CONCURSOS como ninguém!
+
+@ MauvilleCity_PokemonCenter_1F_Text_TimesShoppedTitle
+< The Happy Shopper
+> A alegria das compras
+
+@ MauvilleCity_PokemonCenter_1F_Text_TimesShoppedAction
+< Shopped
+> Fez compras
+
+@ MauvilleCity_PokemonCenter_1F_Text_TimesShoppedStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER bought items in shops\n
+< {STR_VAR_1} times!\p
+< {STR_VAR_3} must be one of those\n
+< people who are born to shop.
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR comprou itens em lojas\n
+> {STR_VAR_1} vezes!\p
+> {STR_VAR_3} é daquelas pessoas que\n
+> nasceram para fazer compras!
+
+@ MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderTitle
+< The Item-Finding TRAINER
+> A caça aos itens
+
+@ MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderAction
+< Used an ITEMFINDER
+> Usou o DETECTOR
+
+@ MauvilleCity_PokemonCenter_1F_Text_UsedItemFinderStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER used an ITEMFINDER\n
+< {STR_VAR_1} times!\p
+< {STR_VAR_3} must enjoy scouring the\n
+< ground for hidden items!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR usou o DETECTOR\n
+> {STR_VAR_1} vezes!\p
+> {STR_VAR_3} deve adorar vasculhar o chão\n
+> em busca de itens escondidos!
+
+@ MauvilleCity_PokemonCenter_1F_Text_TimesRainedTitle
+< The Rain-Soaked TRAINER
+> O TREINADOR na chuva
+
+@ MauvilleCity_PokemonCenter_1F_Text_TimesRainedAction
+< Got rained on
+> Pegou chuva
+
+@ MauvilleCity_PokemonCenter_1F_Text_TimesRainedStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER got soaked by rain\n
+< {STR_VAR_1} times!\p
+< {STR_VAR_3}'s charisma must even\n
+< attract rain!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR tomou banho de chuva\n
+> {STR_VAR_1} vezes!\p
+> O carisma de {STR_VAR_3} deve atrair até a\n
+> chuva!
+
+@ MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexTitle
+< The Avid POKéDEX Reader
+> A paixão pela POKéDEX
+
+@ MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexAction
+< Checked a POKéDEX
+> Consultou a POKéDEX
+
+@ MauvilleCity_PokemonCenter_1F_Text_CheckedPokedexStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER checked a POKéDEX\n
+< {STR_VAR_1} times!\p
+< {STR_VAR_3} must love inspecting\n
+< POKéMON in a POKéDEX!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR consultou a POKéDEX\n
+> {STR_VAR_1} vezes!\p
+> {STR_VAR_3} deve adorar estudar os\n
+> POKéMON na POKéDEX!
+
+@ MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsTitle
+< The RIBBON Collector
+> A coleção de FITAS
+
+@ MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsAction
+< Received RIBBONS
+> Recebeu FITAS
+
+@ MauvilleCity_PokemonCenter_1F_Text_ReceivedRibbonsStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER received RIBBONS\n
+< {STR_VAR_1} times!\p
+< {STR_VAR_3} must be a TRAINER who\n
+< loves to collect RIBBONS!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR recebeu FITAS\n
+> {STR_VAR_1} vezes!\p
+> {STR_VAR_3} deve adorar colecionar FITAS!
+
+@ MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedTitle
+< The Ledge-Jumping TRAINER
+> O salto dos barrancos
+
+@ MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedAction
+< Jumped down ledges
+> Pulou de barrancos
+
+@ MauvilleCity_PokemonCenter_1F_Text_LedgesJumpedStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER jumped down ledges\n
+< {STR_VAR_1} times!\p
+< If there's a ledge to be jumped,\n
+< {STR_VAR_3} can't ignore it!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR pulou de barrancos\n
+> {STR_VAR_1} vezes!\p
+> Se há um barranco de onde pular,\n
+> {STR_VAR_3} não resiste!
+
+@ MauvilleCity_PokemonCenter_1F_Text_TVWatchedTitle
+< The Legendary TV Viewer
+> A lenda da TV
+
+@ MauvilleCity_PokemonCenter_1F_Text_TVWatchedAction
+< Watched TV
+> Assistiu à TV
+
+@ MauvilleCity_PokemonCenter_1F_Text_TVWatchedStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER watched TV\n
+< {STR_VAR_1} times!\p
+< {STR_VAR_3} must love watching TV!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR assistiu à TV {STR_VAR_1}\n
+> vezes!\p
+> {STR_VAR_3} deve adorar ver televisão!
+
+@ MauvilleCity_PokemonCenter_1F_Text_CheckedClockTitle
+< The Time-Conscious TRAINER
+> O TREINADOR pontual
+
+@ MauvilleCity_PokemonCenter_1F_Text_CheckedClockAction
+< Checked the time
+> Conferiu as horas
+
+@ MauvilleCity_PokemonCenter_1F_Text_CheckedClockStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER checked the time\n
+< {STR_VAR_1} times!\p
+< {STR_VAR_3} must be a punctual TRAINER\n
+< who's conscious of the time.
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR conferiu as horas\n
+> {STR_VAR_1} vezes!\p
+> {STR_VAR_3} deve ser um exemplo de\n
+> pontualidade!
+
+@ MauvilleCity_PokemonCenter_1F_Text_WonLotteryTitle
+< The POKéMON LOTTERY Wizard
+> A magia da LOTERIA POKéMON
+
+@ MauvilleCity_PokemonCenter_1F_Text_WonLotteryAction
+< Won POKéMON LOTTERIES
+> Ganhou na LOTERIA POKéMON
+
+@ MauvilleCity_PokemonCenter_1F_Text_WonLotteryStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER won POKéMON LOTTERIES\n
+< {STR_VAR_1} times!\p
+< {STR_VAR_3} must have many friends\n
+< to trade POKéMON with!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR ganhou na LOTERIA\n
+> POKéMON {STR_VAR_1} vezes!\p
+> {STR_VAR_3} deve ter muitos amigos com\n
+> quem trocar POKéMON!
+
+@ MauvilleCity_PokemonCenter_1F_Text_UsedDaycareTitle
+< The DAY CARE-Using Trainer
+> O TREINADOR da CRECHE
+
+@ MauvilleCity_PokemonCenter_1F_Text_UsedDaycareAction
+< Left POKéMON at the DAY CARE
+> Deixou POKéMON na CRECHE
+
+@ MauvilleCity_PokemonCenter_1F_Text_UsedDaycareStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER left POKéMON with the\n
+< DAY CARE {STR_VAR_1} times!\p
+< {STR_VAR_3} must be a real go-getter\n
+< who raises POKéMON aggressively!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR deixou POKéMON na\n
+> CRECHE {STR_VAR_1} vezes!\p
+> {STR_VAR_3} não mede esforços para criar\n
+> POKéMON!
+
+@ MauvilleCity_PokemonCenter_1F_Text_RodeCableCarTitle
+< The CABLE CAR-Loving TRAINER
+> A paixão pelo TELEFÉRICO
+
+@ MauvilleCity_PokemonCenter_1F_Text_RodeCableCarAction
+< Rode the CABLE CAR
+> Andou de TELEFÉRICO
+
+@ MauvilleCity_PokemonCenter_1F_Text_RodeCableCarStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER rode the CABLE CAR\n
+< {STR_VAR_1} times!\p
+< {STR_VAR_3} must be a busy TRAINER\n
+< who's up and down all the time!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR andou de TELEFÉRICO\n
+> {STR_VAR_1} vezes!\p
+> A vida de {STR_VAR_3} deve ser um sobe e\n
+> desce sem fim!
+
+@ MauvilleCity_PokemonCenter_1F_Text_HotSpringsTitle
+< The Hot Spring-Loving TRAINER
+> O banho nas fontes termais
+
+@ MauvilleCity_PokemonCenter_1F_Text_HotSpringsAction
+< Bathed in hot springs
+> Tomou banho nas fontes termais
+
+@ MauvilleCity_PokemonCenter_1F_Text_HotSpringsStory
+< This is a tale of a TRAINER\n
+< named {STR_VAR_3}.\p
+< This TRAINER bathed in hot springs\n
+< {STR_VAR_1} times!\p
+< {STR_VAR_3} must be a TRAINER with\n
+< baby-smooth skin!
+> Esta é a história de {STR_VAR_3}.\p
+> Esse TREINADOR tomou banho nas fontes\n
+> termais {STR_VAR_1} vezes!\p
+> {STR_VAR_3} deve ter a pele lisinha como a\n
+> de um bebê!
+
+@ MauvilleCity_PokemonCenter_1F_Text_HearMyStory
+< I'm GIDDY!\n
+< I have a scintillating story for you!\p
+< Would you like to hear my story?
+> Sou o GIDDY! Tenho uma história\n
+> fantástica pra contar!\p
+> Quer ouvir minha história?
+
+@ MauvilleCity_PokemonCenter_1F_Text_GiddyFeelingTheBlues
+< Oh…\n
+< You've left me feeling the blues…
+> Ah… Agora fiquei na maior tristeza…
+
+@ MauvilleCity_PokemonCenter_1F_Text_AlsoIWasThinking
+< Also, I was thinking…
+> E tem mais uma coisa que eu estava\n
+> pensando…
+
+@ MauvilleCity_PokemonCenter_1F_Text_WeShouldChatAgain
+< That's about it, I think…\p
+< We should chat again!\n
+< Bye-bye!
+> Acho que é só isso…\p
+> Vamos conversar de novo! Tchau, tchau!
+
+@ MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToHearMySong
+< Hi, I'm the BARD.\n
+< Would you like to hear my song?
+> Olá, sou o BARDO. Gostaria de ouvir\n
+> minha canção?
+
+@ MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues1
+< Oh…\n
+< You've left me feeling the blues…
+> Ah… Agora fiquei na maior tristeza…
+
+@ MauvilleCity_PokemonCenter_1F_Text_WishICouldPlaySongForOthers
+< Oh, what a moving song…\n
+< I wish I could play it for others…
+> Ah, que canção comovente… Quem me dera\n
+> poder cantá-la para os outros…
+
+@ MauvilleCity_PokemonCenter_1F_Text_WouldYouLikeToWriteSomeLyrics
+< So?\n
+< How do you like my song?\p
+< But I'm none too happy about\n
+< the lyrics.\p
+< How would you like to write some\n
+< new lyrics for me?
+> E então? Gostou da minha canção?\p
+> Mas não estou muito feliz com a letra.\p
+> Que tal escrever uma letra nova pra\n
+> mim?
+
+@ MauvilleCity_PokemonCenter_1F_Text_BardFeelingTheBlues2
+< Oh…\n
+< You've left me feeling the blues…
+> Ah… Agora fiquei na maior tristeza…
+
+@ MauvilleCity_PokemonCenter_1F_Text_LetMeSingItForYou
+< Thank you kindly!\n
+< Let me sing it for you.
+> Muito obrigado! Vou cantar pra você.
+
+@ MauvilleCity_PokemonCenter_1F_Text_ThatHowYouWantedSongToGo
+< Was that how you wanted your song\n
+< to go?
+> Era assim que queria que sua música\n
+> ficasse?
+
+@ MauvilleCity_PokemonCenter_1F_Text_IllSingThisSongForAWhile
+< Okay! That's it, then.\n
+< I'll sing this song for a while.
+> Ótimo! Então está decidido. Vou cantar\n
+> essa música por um tempo.
+
+@ MauvilleCity_PokemonCenter_1F_Text_TeachWhatsHipAndHappening
+< Hey, yo! They call me the HIPSTER.\n
+< I'll teach you what's hip and happening.
+> E aí! Me chamam de DESCOLADO. Vou te\n
+> ensinar o que está na moda.
+
+@ MauvilleCity_PokemonCenter_1F_Text_IAlreadyTaughtYou
+< But, hey, I taught you what's hip and\n
+< happening already.\p
+< I'd like to spread the good word to\n
+< other folks.
+> Mas, ei, eu já te ensinei o que está na\n
+> moda.\p
+> Agora quero espalhar a novidade pra\n
+> outras pessoas.
+
+@ MauvilleCity_PokemonCenter_1F_Text_IveGotNothingNewToTeach
+< But, hey, you already know a lot about\n
+< what's hip and happening.\p
+< I've got nothing new to teach you!
+> Mas, ei, você já sabe tudo que está na\n
+> moda.\p
+> Não tenho mais nenhuma novidade pra te\n
+> ensinar!
+
+@ MauvilleCity_PokemonCenter_1F_Text_HaveYouHeardOfWord
+< Hey, have you heard about\n
+< “{STR_VAR_1}”?\p
+< What's it mean? Well…\n
+< Ask your daddy or mommy, okay?
+> Ei, já ouviu falar de “{STR_VAR_1}”?\p
+> O que significa? Bom… Pergunte ao papai\n
+> ou à mamãe, tá?

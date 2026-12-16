@@ -1,0 +1,1053 @@
+@ Route110_TrickHouseEnd_Text_YouveMadeItToMe
+< Aak!\n
+< You've made it to me?\l
+< Hmmm… You're sharp!
+> Aaah! Você chegou até mim? Hum… Que\n
+> perspicácia!
+
+@ Route110_TrickHouseEnd_Text_AllNightToPlantTrees
+< It took me all night to plant all those\n
+< trees…\p
+< You're almost my equal in greatness by\n
+< one, two, three, four, five, six places!
+> Passei a noite toda plantando aquelas\n
+> árvores…\p
+> Faltam só uma, duas, três, quatro, cinco,\n
+> seis posições pra você se igualar à\l
+> minha grandeza!
+
+@ Route110_TrickHouseEnd_Text_AllNightToMakeMaze
+< It took me all night to make the maze…\p
+< You're almost my equal in greatness by\n
+< one, two, three, four, five places!
+> Passei a noite toda fazendo o\n
+> labirinto…\p
+> Faltam só uma, duas, três, quatro, cinco\n
+> posições pra você se igualar à minha\l
+> grandeza!
+
+@ Route110_TrickHouseEnd_Text_AllNightToPreparePanels
+< It took me all night to prepare\n
+< the wall panels…\p
+< You're almost my equal in greatness by\n
+< one, two, three, four places!
+> Passei a noite toda preparando os\n
+> painéis das paredes…\p
+> Faltam só uma, duas, três, quatro\n
+> posições pra você se igualar à minha\l
+> grandeza!
+
+@ Route110_TrickHouseEnd_Text_AllNightToShoveBoulders
+< It took me all night to shove in those\n
+< boulders…\p
+< You're almost my equal in greatness by\n
+< one, two, three places!
+> Passei a noite toda empurrando aqueles\n
+> rochedos…\p
+> Faltam só uma, duas, três posições pra\n
+> você se igualar à minha grandeza!
+
+@ Route110_TrickHouseEnd_Text_AllNightToMakeMechadolls
+< It took me all night to make MECHADOLLS\n
+< and another to think up the quiz…\p
+< You're almost my equal in greatness by\n
+< one, two places!
+> Passei uma noite inteira fazendo os\n
+> ROBÔS e outra bolando as perguntas…\p
+> Faltam só uma, duas posições pra você\n
+> se igualar à minha grandeza!
+
+@ Route110_TrickHouseEnd_Text_AllNightToInstallDoors
+< It took me all night to install\n
+< the doors…\p
+< You're almost my equal in greatness!
+> Passei a noite toda instalando as\n
+> portas…\p
+> Você quase se iguala à minha grandeza!
+
+@ Route110_TrickHouseEnd_Text_AllNightSettingUpArrows
+< It took me all night setting up arrows…\p
+< You're my equal in greatness!
+> Passei a noite toda arrumando as\n
+> setas…\p
+> Sua grandeza se iguala à minha!
+
+@ Route110_TrickHouseEnd_Text_AllNightPolishingFloors
+< It took me all night polishing floors…\p
+< You're above me in greatness!\n
+< Possibly…
+> Passei a noite toda polindo o chão…\p
+> Sua grandeza supera a minha! Talvez…
+
+@ Route110_TrickHouseEnd_Text_FountainOfIdeasRunDry
+< Wh-what should I do?\n
+< My fountain of ideas for tricks has\l
+< run dry…\p
+< Perhaps it is time I toured the country\n
+< on a quest to devise new tricks…
+> E-e agora? Minha fonte de ideias para\n
+> truques secou…\p
+> Talvez seja hora de viajar pelo país em\n
+> busca de novos truques…
+
+@ Route110_TrickHouseEnd_Text_DefeatedMePreferWhichTent
+< I hate to admit defeat, but you have\n
+< bested me!\p
+< Still, you must have been reeled in by\n
+< my charisma for you to visit me again\l
+< and again. Yes, you must have!\p
+< But that has nothing to do with my\n
+< losing!\p
+< In recognition of the friendship\n
+< between you, the driven, and the genius\l
+< that is myself, I demand that you take\l
+< this keepsake!\p
+< Actually there are two--\n
+< a RED TENT and a BLUE TENT.\l
+< Which do you prefer?
+> Detesto admitir a derrota, mas você me\n
+> superou!\p
+> Ainda assim, só o meu carisma explica\n
+> por que você voltou aqui tantas vezes.\l
+> Só pode ser!\p
+> Mas isso não tem nada a ver com a minha\n
+> derrota!\p
+> Em nome da amizade entre uma pessoa\n
+> tão persistente como você e um gênio\l
+> como eu, exijo que aceite esta\l
+> lembrança!\p
+> Na verdade, são duas: uma TENDA\n
+> VERMELHA e uma TENDA AZUL. Qual você\l
+> prefere?
+
+@ Route110_TrickHouseEnd_Text_NoRoomInPC
+< What? No room in your PC?\n
+< What am I to make of that?\p
+< I wish I could say that, but I am much\n
+< too kind and caring, so come back later!
+> O quê? Seu PC está cheio? E eu com\n
+> isso?\p
+> Bem que eu queria dizer isso, mas sou\n
+> gentil e atencioso demais. Volte depois!
+
+@ Route110_TrickHouseEnd_Text_LeavingOnJourney
+< … … … … … …\p
+< I am leaving on a journey of discovery.\n
+< A quest in search of new tricks.\p
+< I wish that you will one day visit and\n
+< entertain me again.\p
+< And now, farewell!
+> … … … … … …\p
+> Vou partir numa viagem de descobertas,\n
+> em busca de novos truques.\p
+> Espero que um dia você volte a me\n
+> visitar e a me divertir.\p
+> E agora, adeus!
+
+@ Route110_TrickHouseEnd_Text_YouHaveEarnedThisReward
+< Fine!\n
+< You have earned this reward!
+> Muito bem! Você mereceu esta\n
+> recompensa!
+
+@ Route110_TrickHouseEnd_Text_NoRoomForThis
+< What? Have you no room for this?\n
+< What manner of items do you carry?\p
+< But fine, since you've reached me,\n
+< your reward will be with me till later.
+> O quê? Não tem espaço pra isto? Que\n
+> tipo de item você anda carregando?\p
+> Mas tudo bem. Já que chegou até mim, vou\n
+> guardar sua recompensa pra depois.
+
+@ Route110_TrickHouseEnd_Text_MakeNewTricksToStumpYou
+< Scrub that smug smirk from your face!\n
+< It's much too early to think you've won!\p
+< I'll make new tricks to stump you, I will.\n
+< You may mock me only when you're done.\p
+< Come back for the next exciting\n
+< installment!
+> Tire esse sorrisinho do rosto! Ainda é\n
+> cedo pra cantar vitória!\p
+> Vou criar truques que vão te deixar sem\n
+> saída! Só ria de mim depois de resolver\l
+> todos eles.\p
+> Volte para o próximo desafio\n
+> eletrizante!
+
+@ Route110_TrickHouseEnd_Text_YoureIgnoringMe
+< Now, now! You're ignoring me now?\n
+< Now that, I consider heartbreaking!
+> Ora, ora! Vai me ignorar agora? Assim\n
+> você parte meu coração!
+
+@ Route110_TrickHouseEntrance_Text_YoureBeingWatched
+< You're being watched…
+> Alguém está de olho em você…
+
+@ Route110_TrickHouseEntrance_Text_ConcealedBeneathDesk
+< Hah? Grrr…\p
+< How did you know I concealed myself\n
+< beneath this desk? You're sharp!
+> Hein? Grrr…\p
+> Como descobriu que me escondi debaixo\n
+> desta mesa? Que olho bom!
+
+@ Route110_TrickHouseEntrance_Text_ConcealedBehindTree
+< Hah? Grrr…\p
+< How did you know I concealed myself\n
+< behind this tree? You're sharp!
+> Hein? Grrr…\p
+> Como descobriu que me escondi atrás\n
+> desta árvore? Que olho bom!
+
+@ Route110_TrickHouseEntrance_Text_ConcealedInDresser
+< Hah? Grrr…\p
+< How did you know I concealed myself\n
+< in this dresser? You're sharp!
+> Hein? Grrr…\p
+> Como descobriu que me escondi nesta\n
+> cômoda? Que olho bom!
+
+@ Route110_TrickHouseEntrance_Text_ConealedBeyondWindow
+< Hah? Grrr…\p
+< How did you know I concealed myself\n
+< beyond this window? You're sharp!
+> Hein? Grrr…\p
+> Como descobriu que me escondi do outro\n
+> lado desta janela? Que olho bom!
+
+@ Route110_TrickHouseEntrance_Text_ConcealedInPlanter
+< Hah? Grrr…\p
+< How did you know I concealed myself\n
+< in this planter? You're sharp!
+> Hein? Grrr…\p
+> Como descobriu que me escondi neste\n
+> vaso? Que olho bom!
+
+@ Route110_TrickHouseEntrance_Text_ConcealedInCupboard
+< Hah? Grrr…\p
+< How did you know I concealed myself\n
+< in this cupboard? You're sharp!
+> Hein? Grrr…\p
+> Como descobriu que me escondi neste\n
+> armário? Que olho bom!
+
+@ Route110_TrickHouseEntrance_Text_ConcealedBehindWindow
+< Hah? Grrr…\p
+< How did you know I concealed myself\n
+< behind this window? You're sharp!
+> Hein? Grrr…\p
+> Como descobriu que me escondi atrás\n
+> desta janela? Que olho bom!
+
+@ Route110_TrickHouseEntrance_Text_ConcealedBeneathCushion
+< Hah? Grrr…\p
+< How did you know I concealed myself\n
+< beneath this cushion? You're sharp!
+> Hein? Grrr…\p
+> Como descobriu que me escondi debaixo\n
+> desta almofada? Que olho bom!
+
+@ Route110_TrickHouseEntrance_Text_TheyCallMeTrickMaster
+< Behold!\p
+< For I am the greatest living mystery\n
+< of a man in all of HOENN!\l
+< They call me…\p
+< The TRICK MASTER!\n
+< Wahahaha! Glad to meet you!
+> Contemple!\p
+> Sou o homem mais misterioso de toda a\n
+> região de HOENN! Todos me chamam de…\p
+> MESTRE DOS TRUQUES! Uahahaha! Muito\n
+> prazer!
+
+@ Route110_TrickHouseEntrance_Text_ComeToChallengeTrickHouse
+< You, you've come to challenge\n
+< my TRICK HOUSE, haven't you?\p
+< That's why you're here, isn't it?\n
+< Yes, it is!\p
+< Consider your challenge accepted!\p
+< Enter through the scroll there,\n
+< and let your challenge commence!\p
+< I shall be waiting in the back!
+> Você veio encarar o desafio da minha\n
+> CASA DOS TRUQUES, não veio?\p
+> Foi pra isso que veio, não foi? Claro que\n
+> foi!\p
+> Considero aceito o seu desafio!\p
+> Passe por trás daquele pergaminho e\n
+> que comece o desafio!\p
+> Estarei esperando lá no fundo!
+
+@ Route110_TrickHouseEntrance_Text_ItsAScroll
+< It's a scroll.
+> É um pergaminho.
+
+@ Route110_TrickHouseEntrance_Text_GoInHoleBehindScroll
+< There is a big hole behind the scroll!\p
+< Want to go in?
+> Há um buraco enorme atrás do\n
+> pergaminho!\p
+> Quer entrar?
+
+@ Route110_TrickHouseEntrance_Text_LeavingOnJourneyNote
+< There is a note affixed to the scroll…\p
+< “I am leaving on a journey.\n
+< Don't look for me. TRICK MASTER”
+> Há um bilhete preso ao pergaminho…\p
+> “Saí em viagem. Não me procure.\n
+> MESTRE DOS TRUQUES”
+
+@ Route110_TrickHouseEntrance_Text_NextTimeUseThisTrick
+< For the next time, I'll use this trick,\n
+< and that scheme, and those ruses…\p
+< Mufufufu… If I may say so, it's\n
+< brilliantly difficult, even for me!
+> Da próxima vez, vou usar este truque,\n
+> aquele plano e aquelas artimanhas…\p
+> Mufufufu… Modéstia à parte, vai ser\n
+> genial e difícil até pra mim!
+
+@ Route110_TrickHouseEntrance_Text_InMidstOfDevisingNewChallenges
+< Hah? What?!\n
+< Oh, it's you!\p
+< I'm in the midst of devising new tricky\n
+< challenges!\p
+< It's not too much to ask for a bit more\n
+< time for me to think, is it now?\l
+< You wouldn't begrudge me that?\l
+< Come back in a little while!
+> Hein? O quê?! Ah, é você!\p
+> Estou bolando novos desafios cheios de\n
+> truques!\p
+> Será que é pedir demais um tempinho pra\n
+> pensar? Você me dá esse gostinho, né?\l
+> Volte daqui a pouco!
+
+@ Route110_TrickHouseEntrance_Text_YoureHereToAcceptReward
+< Ah, it's you! You're here to accept the\n
+< reward from before, isn't that right?\l
+< Yes, right I am!\p
+< Here!\n
+< I'll give it to you now!
+> Ah, é você! Veio buscar a recompensa da\n
+> última vez, não é? Eu sabia!\p
+> Aqui está! Vou te entregar agora!
+
+@ Route110_TrickHouseEntrance_Text_DidYouNotComeToClaimReward
+< Hah?\n
+< Did you not come to claim your reward?
+> Hein? Não veio buscar sua recompensa?
+
+@ Route110_TrickHouseEntrance_Text_MechadollWhichTent
+< MECHADOLL 5 I AM!\n
+< IF REWARD IS NOT TAKEN BY YOU,\l
+< THEN TRICK MASTER YOU CANNOT FOLLOW.\p
+< RED TENT OR BLUE TENT,\n
+< WHICH DO YOU PREFER?
+> O ROBÔ 5 EU SOU! SE A RECOMPENSA NÃO\n
+> PEGAR, O MESTRE DOS TRUQUES NÃO PODERÁ\l
+> SEGUIR.\p
+> TENDA VERMELHA OU TENDA AZUL, QUAL\n
+> VOCÊ PREFERE?
+
+@ Route110_TrickHouseEntrance_Text_ThenFarewell
+< THEN FAREWELL.
+> ADEUS, ENTÃO.
+
+@ Route110_TrickHouseEntrance_Text_PCFullAgain
+< YOUR PC STATUS: FULL AGAIN.\n
+< MEAN, YOU ARE.
+> ESTADO DO PC: CHEIO DE NOVO. CRUEL,\n
+> VOCÊ É.
+
+@ Route110_TrickHousePuzzle_Text_FoundAScroll
+< {PLAYER} found a scroll.
+> {PLAYER} achou um pergaminho.
+
+@ Route110_TrickHousePuzzle_Text_MemorizedSecretCode
+< {PLAYER} memorized the secret code\n
+< written on the scroll.
+> {PLAYER} memorizou a senha escrita no\n
+> pergaminho.
+
+@ Route110_TrickHousePuzzle_Text_SecretCodeWrittenOnIt
+< A secret code is written on it.
+> Há uma senha escrita nele.
+
+@ Route110_TrickHouseEntrance_Text_DoorLockedWriteSecretCodeHere
+< The door is locked.\p
+< …On closer inspection, this is written\n
+< on it: “Write the secret code here.”
+> A porta está trancada.\p
+> …Olhando de perto, dá para ler: “Escreva\n
+> a senha aqui.”
+
+@ Route110_TrickHousePuzzle1_Text_WroteSecretCodeLockOpened
+< {PLAYER} wrote down the secret code\n
+< on the door.\p
+< “TRICK MASTER is fabulous.”\n
+< … … … … … … … …\p
+< The lock clicked open!
+> {PLAYER} escreveu a senha na porta.\p
+> “O MESTRE DOS TRUQUES é fabuloso.”\n
+> … … … … … … … …\p
+> Com um clique, a fechadura se abriu!
+
+@ Route110_TrickHousePuzzle1_Text_SallyIntro
+< I'll hack and slash my way to victory\n
+< with the CUT we just learned!
+> Acabamos de aprender CORTAR! Vou abrir\n
+> caminho até a vitória!
+
+@ Route110_TrickHousePuzzle1_Text_SallyDefeat
+< Why are you so serious?
+> Pra que tanta seriedade?
+
+@ Route110_TrickHousePuzzle1_Text_SallyPostBattle
+< I never get tired of hacking\n
+< and slashing!
+> Nunca me canso de sair cortando tudo!
+
+@ Route110_TrickHousePuzzle1_Text_EddieIntro
+< I wandered into this weird house\n
+< by accident…
+> Entrei sem querer nesta casa\n
+> esquisita…
+
+@ Route110_TrickHousePuzzle1_Text_EddieDefeat
+< And now I've lost…
+> E agora perdi…
+
+@ Route110_TrickHousePuzzle1_Text_EddiePostBattle
+< I lost my way, I lost a battle, and I'm\n
+< now even more lost… I can't get out…
+> Perdi o rumo, perdi a batalha e agora\n
+> perdi de vez a noção de onde estou… Não\l
+> consigo sair…
+
+@ Route110_TrickHousePuzzle1_Text_RobinIntro
+< Just who is the TRICK MASTER?
+> Afinal, quem é o MESTRE DOS TRUQUES?
+
+@ Route110_TrickHousePuzzle1_Text_RobinDefeat
+< I lost while I was lost in thought!
+> Me perdi em pensamentos e perdi a\n
+> batalha!
+
+@ Route110_TrickHousePuzzle1_Text_RobinPostBattle
+< You're strong!\n
+< Just who are you?
+> Que força! Afinal, quem é você?
+
+@ Route110_TrickHousePuzzle2_Text_WroteSecretCodeLockOpened
+< {PLAYER} wrote down the secret code\n
+< on the door.\p
+< “TRICK MASTER is smart.”\n
+< … … … … … … … …\p
+< The lock clicked open!
+> {PLAYER} escreveu a senha na porta.\p
+> “O MESTRE DOS TRUQUES é esperto.”\n
+> … … … … … … … …\p
+> Com um clique, a fechadura se abriu!
+
+@ Route110_TrickHousePuzzle2_Text_TedIntro
+< Which switch closes which hole?
+> Qual botão fecha qual buraco?
+
+@ Route110_TrickHousePuzzle2_Text_TedDefeat
+< After that battle, I'm even more\n
+< confused!
+> Depois da batalha, minha cabeça ficou\n
+> ainda mais confusa!
+
+@ Route110_TrickHousePuzzle2_Text_TedPostBattle
+< Can I get you to push all the buttons\n
+< for me?
+> Pode apertar todos os botões pra mim?
+
+@ Route110_TrickHousePuzzle2_Text_PaulIntro
+< Oh! You're on your second TRICK HOUSE\n
+< challenge!
+> Ah! É seu segundo desafio na CASA DOS\n
+> TRUQUES!
+
+@ Route110_TrickHousePuzzle2_Text_PaulDefeat
+< You're good at battling too?
+> Você também manda bem nas batalhas?
+
+@ Route110_TrickHousePuzzle2_Text_PaulPostBattle
+< The TRICK MASTER rigged all the tricks\n
+< in this house all by himself.
+> O MESTRE DOS TRUQUES montou todos os\n
+> truques desta casa sozinho.
+
+@ Route110_TrickHousePuzzle2_Text_GeorgiaIntro
+< I want to make my own GYM one day.\n
+< So, I'm studying how to set traps.
+> Um dia quero ter meu próprio GINÁSIO.\n
+> Por isso estou aprendendo a montar\l
+> armadilhas.
+
+@ Route110_TrickHousePuzzle2_Text_GeorgiaDefeat
+< I didn't study battling enough!
+> Faltou estudar mais as batalhas!
+
+@ Route110_TrickHousePuzzle2_Text_GeorgiaPostBattle
+< You're strong, aren't you?\n
+< Maybe even enough to be a GYM LEADER!
+> Você é forte, hein? Talvez até o\n
+> bastante pra ser LÍDER DE GINÁSIO!
+
+@ Route110_TrickHousePuzzle3_Text_WroteSecretCodeLockOpened
+< {PLAYER} wrote down the secret code\n
+< on the door.\p
+< “TRICK MASTER is coveted.”\n
+< … … … … … … … …\p
+< The lock clicked open!
+> {PLAYER} escreveu a senha na porta.\p
+> “Todos querem o MESTRE DOS TRUQUES.”\n
+> … … … … … … … …\p
+> Com um clique, a fechadura se abriu!
+
+@ Route110_TrickHousePuzzle3_Text_JustinIntro
+< I keep coming back to this same place!
+> Sempre volto pro mesmo lugar!
+
+@ Route110_TrickHousePuzzle3_Text_JustinDefeat
+< I'm already having trouble, and then\n
+< you have to beat me? It's not fair!
+> Já estou com tanta dificuldade e você\n
+> ainda me derrota? Não é justo!
+
+@ Route110_TrickHousePuzzle3_Text_JustinPostBattle
+< It's full of doors here!\n
+< It's too small and dark in here! Help!
+> Quanta porta! É tudo tão apertado e\n
+> escuro aqui! Socorro!
+
+@ Route110_TrickHousePuzzle3_Text_MarthaIntro
+< I don't know what's going on here.\n
+< I'm starting to feel sad…
+> Não sei o que está acontecendo. Estou\n
+> começando a ficar triste…
+
+@ Route110_TrickHousePuzzle3_Text_MarthaDefeat
+< You… You're awful!
+> Você… Você é terrível!
+
+@ Route110_TrickHousePuzzle3_Text_MarthaPostBattle
+< I know I'm weak!\n
+< And, I have no sense of direction!
+> Eu sei que sou fraca! E ainda por cima\n
+> não tenho senso de direção!
+
+@ Route110_TrickHousePuzzle3_Text_AlanIntro
+< I don't get it. What would anyone want\n
+< with a house this bizarre?
+> Não entendo. Pra que alguém ia querer\n
+> uma casa tão esquisita?
+
+@ Route110_TrickHousePuzzle3_Text_AlanDefeat
+< I don't get it.\n
+< How did I lose?
+> Não entendo. Como foi que eu perdi?
+
+@ Route110_TrickHousePuzzle3_Text_AlanPostBattle
+< I don't get it.\n
+< How many traps are in this house?\p
+< You may be the one to solve that.
+> Não entendo. Quantas armadilhas tem\n
+> nesta casa?\p
+> Talvez você consiga descobrir.
+
+@ Route110_TrickHousePuzzle4_Text_WroteSecretCodeLockOpened
+< {PLAYER} wrote down the secret code\n
+< on the door.\p
+< “TRICK MASTER is cool.”\n
+< … … … … … … … …\p
+< The lock clicked open!
+> {PLAYER} escreveu a senha na porta.\p
+> “O MESTRE DOS TRUQUES é demais.”\n
+> … … … … … … … …\p
+> Com um clique, a fechadura se abriu!
+
+@ Route110_TrickHousePuzzle4_Text_CoraIntro
+< It's too much bother to think this out.\n
+< I only wanted to battle!
+> Dá muito trabalho pensar nisso tudo. Eu\n
+> só queria batalhar!
+
+@ Route110_TrickHousePuzzle4_Text_CoraDefeat
+< Even though I lost, I still like battling\n
+< the best!
+> Mesmo perdendo, batalhar ainda é o que\n
+> eu mais gosto de fazer!
+
+@ Route110_TrickHousePuzzle4_Text_CoraPostBattle
+< Wouldn't you agree? You would go\n
+< anywhere if TRAINERS were there.
+> Você concorda, né? Se tiver\n
+> TREINADORES, a gente vai a qualquer\l
+> lugar.
+
+@ Route110_TrickHousePuzzle4_Text_YujiIntro
+< Heh! Boulders like this, I can brush\n
+< aside with one finger!
+> He! Empurro rochedos assim com um dedo\n
+> só!
+
+@ Route110_TrickHousePuzzle4_Text_YujiDefeat
+< I can push boulders, but I can't solve\n
+< the puzzle…
+> Sei empurrar rochedos, mas não consigo\n
+> resolver o enigma…
+
+@ Route110_TrickHousePuzzle4_Text_YujiPostBattle
+< It's not good enough to be brawny…\n
+< You have to use your head. Be brainy!
+> Não basta ter músculos… Tem que usar a\n
+> cabeça! Haja miolos!
+
+@ Route110_TrickHousePuzzle4_Text_PaulaIntro
+< The TRICK HOUSE is getting trickier,\n
+< isn't it?
+> A CASA DOS TRUQUES está cada vez mais\n
+> complicada, hein?
+
+@ Route110_TrickHousePuzzle4_Text_PaulaDefeat
+< Aaak!
+> Aaaah!
+
+@ Route110_TrickHousePuzzle4_Text_PaulaPostBattle
+< Has anyone made it to the end?
+> Será que alguém chegou até o fim?
+
+@ Route110_TrickHousePuzzle5_Text_WroteSecretCodeLockOpened
+< {PLAYER} wrote down the secret code\n
+< on the door.\p
+< “TRICK MASTER is a genius.”\n
+< … … … … … … … …\p
+< The lock clicked open!
+> {PLAYER} escreveu a senha na porta.\p
+> “O MESTRE DOS TRUQUES é um gênio.”\n
+> … … … … … … … …\p
+> Com um clique, a fechadura se abriu!
+
+@ Route110_TrickHousePuzzle5_Text_Mechadoll1Intro
+< CLICKETY-CLACK…\n
+< MECHADOLL 1 AM I!\p
+< IF YOU ANSWER QUIZZES CORRECTLY,\n
+< THEN YOU WILL GO TO MECHADOLL 5.\l
+< THEN YOU CAN OBTAIN THE SECRET CODE.
+> CLIC, CLAC… O ROBÔ 1 EU SOU!\p
+> SE AS PERGUNTAS ACERTAR, AO ROBÔ 5 VAI\n
+> CHEGAR. A SENHA ENTÃO PODERÁ PEGAR.
+
+@ Route110_TrickHousePuzzle5_Text_Mechadoll1Quiz1
+< MECHADOLL 1 QUIZ.\p
+< One of these POKéMON is not found\n
+< on ROUTE 110. Which one is it?
+> PERGUNTA DO ROBÔ 1.\p
+> Qual destes POKéMON não aparece na\n
+> ROTA 110?
+
+@ Route110_TrickHousePuzzle5_Text_Mechadoll1Quiz2
+< MECHADOLL 1 QUIZ.\p
+< One of these POKéMON is not of the\n
+< WATER type. Which one is it?
+> PERGUNTA DO ROBÔ 1.\p
+> Qual destes POKéMON não é do tipo\n
+> ÁGUA?
+
+@ Route110_TrickHousePuzzle5_Text_Mechadoll1Quiz3
+< MECHADOLL 1 QUIZ.\p
+< One of these POKéMON does not use\n
+< LEECH LIFE. Which one is it?
+> PERGUNTA DO ROBÔ 1.\p
+> Qual destes POKéMON não usa\n
+> SUGA-VIDAS?
+
+@ Route110_TrickHousePuzzle5_Text_CorrectGoThrough
+< CONGRATULATIONS. CORRECT YOU ARE.\n
+< GO THROUGH. PLEASE.
+> PARABÉNS. ACERTOU VOCÊ. PASSE, POR\n
+> FAVOR.
+
+@ Route110_TrickHousePuzzle5_Text_DisappointmentError
+< BZZZT. DISAPPOINTMENT.\n
+< ERROR.
+> BZZZT. DECEPÇÃO. ERRO.
+
+@ Route110_TrickHousePuzzle5_Text_Wahahahaha
+< WAHAHAHAHA! WAHAHAHAHA!\n
+< CLICKETY-CLACK!
+> UAHAHAHAHA! UAHAHAHAHA! CLIC, CLAC!
+
+@ Route110_TrickHousePuzzle5_Text_WaitForNextChallenge
+< YOUR NEXT CHALLENGE WE WAIT FOR.
+> SEU PRÓXIMO DESAFIO AGUARDAMOS.
+
+@ Route110_TrickHousePuzzle5_Text_Mechadoll2Intro
+< CLICKETY-CLACK…\n
+< MECHADOLL 2 AM I!\p
+< MECHADOLL 1'S QUIZ DIFFICULTY LEVEL\n
+< IS SET TOO LOW.
+> CLIC, CLAC… O ROBÔ 2 EU SOU!\p
+> BAIXA DEMAIS É A DIFICULDADE DAS\n
+> PERGUNTAS DO ROBÔ 1.
+
+@ Route110_TrickHousePuzzle5_Text_Mechadoll2Quiz1
+< MECHADOLL 2 QUIZ.\p
+< Which of these POKéMON did WALLY\n
+< borrow from your father?
+> PERGUNTA DO ROBÔ 2.\p
+> Qual destes POKéMON seu pai emprestou\n
+> a WALLY?
+
+@ Route110_TrickHousePuzzle5_Text_Mechadoll2Quiz2
+< MECHADOLL 2 QUIZ.\p
+< Which of these POKéMON was chasing\n
+< PROF. BIRCH?
+> PERGUNTA DO ROBÔ 2.\p
+> Qual destes POKéMON perseguia o PROF.\n
+> BIRCH?
+
+@ Route110_TrickHousePuzzle5_Text_Mechadoll2Quiz3
+< MECHADOLL 2 QUIZ.\p
+< Which of these POKéMON did TEAM AQUA\n
+< use in PETALBURG FOREST?
+> PERGUNTA DO ROBÔ 2.\p
+> Qual destes POKéMON a EQUIPE AQUA usou\n
+> no BOSQUE PETALBURG?
+
+@ Route110_TrickHousePuzzle5_Text_Mechadoll3Intro
+< CLICKETY-CLACK…\n
+< MECHADOLL 3 AM I!\p
+< MATTERS OF MONEY ARE MY SOLE FOCUS.
+> CLIC, CLAC… O ROBÔ 3 EU SOU!\p
+> SÓ DE DINHEIRO EU TRATO.
+
+@ Route110_TrickHousePuzzle5_Text_Mechadoll3Quiz1
+< MECHADOLL 3 QUIZ.\p
+< Which costs more?\n
+< Three HARBOR MAILS or one BURN HEAL?
+> PERGUNTA DO ROBÔ 3.\p
+> O que custa mais: três unidades de\n
+> CARTA PORTO ou um CURA QUEIMA?
+
+@ Route110_TrickHousePuzzle5_Text_Mechadoll3Quiz2
+< MECHADOLL 3 QUIZ.\p
+< Sell one GREAT BALL and buy\n
+< one POTION. How much money remains?
+> PERGUNTA DO ROBÔ 3.\p
+> Venda uma GRANDE BOLA e compre uma\n
+> POÇÃO. Quanto dinheiro sobra?
+
+@ Route110_TrickHousePuzzle5_Text_Mechadoll3Quiz3
+< MECHADOLL 3 QUIZ.\p
+< Do one REPEL and SODA POP cost\n
+< more than one SUPER POTION?
+> PERGUNTA DO ROBÔ 3.\p
+> Um REPELENTE e um REFRIGERANTE juntos\n
+> custam mais que uma SUPERPOÇÃO?
+
+@ Route110_TrickHousePuzzle5_Text_Mechadoll4Intro
+< CLICKETY-CLACK…\n
+< MECHADOLL 4 THAT IS ME!\p
+< MY QUIZ IS AN OBJECT OF BEAUTY.
+> CLIC, CLAC… O ROBÔ 4 SOU EU!\p
+> UMA BELEZA É A MINHA PERGUNTA.
+
+@ Route110_TrickHousePuzzle5_Text_Mechadoll4Quiz1
+< MECHADOLL 4 QUIZ.\p
+< In SEASHORE HOUSE, were there more men\n
+< or women?
+> PERGUNTA DO ROBÔ 4.\p
+> Na CASA DA PRAIA havia mais homens ou\n
+> mulheres?
+
+@ Route110_TrickHousePuzzle5_Text_Mechadoll4Quiz2
+< MECHADOLL 4 QUIZ.\p
+< In LAVARIDGE TOWN, were there more\n
+< elderly men or elderly women?
+> PERGUNTA DO ROBÔ 4.\p
+> Na VILA LAVARIDGE havia mais idosos ou\n
+> idosas?
+
+@ Route110_TrickHousePuzzle5_Text_Mechadoll4Quiz3
+< MECHADOLL 4 QUIZ.\p
+< In the TRAINER'S SCHOOL, how many\n
+< girl students were there?
+> PERGUNTA DO ROBÔ 4.\p
+> Quantas alunas havia na ESCOLA DE\n
+> TREINADORES?
+
+@ Route110_TrickHousePuzzle5_Text_Mechadoll5Intro
+< CLICKETY-CLACK…\n
+< MECHADOLL 5 AM I!\p
+< THE MASTER'S BEST AND PROUDEST\n
+< ACHIEVEMENT AM I.
+> CLIC, CLAC… O ROBÔ 5 EU SOU!\p
+> A OBRA-PRIMA E O MAIOR ORGULHO DO\n
+> MESTRE EU SOU.
+
+@ Route110_TrickHousePuzzle5_Text_Mechadoll5Quiz1
+< MECHADOLL 5 QUIZ.\p
+< In SLATEPORT's POKéMON FAN CLUB,\n
+< how many POKéMON were there?
+> PERGUNTA DO ROBÔ 5.\p
+> Quantos POKéMON havia no FÃ-CLUBE\n
+> POKéMON de SLATEPORT?
+
+@ Route110_TrickHousePuzzle5_Text_Mechadoll5Quiz2
+< MECHADOLL 5 QUIZ.\p
+< In FORTREE CITY, how many\n
+< tree houses were there?
+> PERGUNTA DO ROBÔ 5.\p
+> Quantas casas na árvore havia na\n
+> CIDADE FORTREE?
+
+@ Route110_TrickHousePuzzle5_Text_Mechadoll5Quiz3
+< MECHADOLL 5 QUIZ.\p
+< On the CYCLING ROAD, how many\n
+< TRIATHLETES were there?
+> PERGUNTA DO ROBÔ 5.\p
+> Quantos TRIATLETAS havia na CICLOVIA?
+
+@ Route110_TrickHousePuzzle6_Text_WroteSecretCodeLockOpened
+< {PLAYER} wrote down the secret code\n
+< on the door.\p
+< “TRICK MASTER is my life.”\n
+< … … … … … … … …\p
+< The lock clicked open!
+> {PLAYER} escreveu a senha na porta.\p
+> “O MESTRE DOS TRUQUES é minha vida.”\n
+> … … … … … … … …\p
+> Com um clique, a fechadura se abriu!
+
+@ Route110_TrickHousePuzzle6_Text_SophiaIntro
+< When I heard there was a strange\n
+< house, I had to check it out.
+> Quando soube desta casa esquisita,\n
+> tive que vir conferir.
+
+@ Route110_TrickHousePuzzle6_Text_SophiaDefeat
+< I've discovered a tough TRAINER!
+> Achei um TREINADOR forte!
+
+@ Route110_TrickHousePuzzle6_Text_SophiaPostBattle
+< I'm sure having a good time checking\n
+< this place out.\p
+< It's a challenge I've found worth\n
+< repeating!
+> Estou me divertindo muito explorando\n
+> este lugar.\p
+> É um desafio que vale a pena repetir!
+
+@ Route110_TrickHousePuzzle6_Text_BennyIntro
+< Maybe I could get my BIRD POKéMON\n
+< to fly over the wall…
+> Talvez meu POKéMON AVE possa voar por\n
+> cima do muro…
+
+@ Route110_TrickHousePuzzle6_Text_BennyDefeat
+< Gwaaah! I blew it!
+> Aaaah! Estraguei tudo!
+
+@ Route110_TrickHousePuzzle6_Text_BennyPostBattle
+< Ehehehe… I guess I lost because\n
+< I was trying to cheat.
+> Hehehe… Acho que perdi porque tentei\n
+> trapacear.
+
+@ Route110_TrickHousePuzzle6_Text_SebastianIntro
+< I'm getting dizzy from these rotating\n
+< doors…
+> Essas portas giratórias estão me dando\n
+> tontura…
+
+@ Route110_TrickHousePuzzle6_Text_SebastianDefeat
+< Everything's spinning around and\n
+< around. I can't take this anymore…
+> Tudo gira sem parar. Não aguento mais…
+
+@ Route110_TrickHousePuzzle6_Text_SebastianPostBattle
+< You don't seem to be affected at all.\n
+< Or do you have your poker face on?
+> Parece que você nem sentiu nada. Ou\n
+> está disfarçando?
+
+@ Route110_TrickHousePuzzle7_Text_WroteSecretCodeLockOpened
+< {PLAYER} wrote down the secret code\n
+< on the door.\p
+< “TRICK MASTER is huggable.”\n
+< … … … … … … … …\p
+< The lock clicked open!
+> {PLAYER} escreveu a senha na porta.\p
+> “Dá vontade de abraçar o MESTRE DOS\n
+> TRUQUES.”\l
+> … … … … … … … …\p
+> Com um clique, a fechadura se abriu!
+
+@ Route110_TrickHousePuzzle7_Text_JoshuaIntro
+< The TRICK MASTER always vanishes\n
+< like smoke. How does he do it?
+> O MESTRE DOS TRUQUES sempre some feito\n
+> fumaça. Como ele faz isso?
+
+@ Route110_TrickHousePuzzle7_Text_JoshuaDefeat
+< Aiyeeeh! You're much too strong!\n
+< How do you do it?
+> Aaaai! Você é forte demais! Como\n
+> consegue?
+
+@ Route110_TrickHousePuzzle7_Text_JoshuaPostBattle
+< I wish I could appear and disappear as\n
+< if I were smoke, too.
+> Queria aparecer e desaparecer feito\n
+> fumaça também.
+
+@ Route110_TrickHousePuzzle7_Text_PatriciaIntro
+< Going around the same spot…\n
+< It begets ill fortune…
+> Dar voltas no mesmo lugar… Isso dá\n
+> azar…
+
+@ Route110_TrickHousePuzzle7_Text_PatriciaDefeat
+< Defeated!\n
+< It's a bad sign…
+> Uma derrota! É mau sinal…
+
+@ Route110_TrickHousePuzzle7_Text_PatriciaPostBattle
+< I've circled the same spot over ten\n
+< times now… It's ill fortune…
+> Já dei mais de dez voltas no mesmo\n
+> lugar… É azar…
+
+@ Route110_TrickHousePuzzle7_Text_AlexisIntro
+< Whoever wins will get through here\n
+< first. That's the feeling I get.
+> Quem vencer vai passar daqui primeiro. É\n
+> o que me diz a intuição.
+
+@ Route110_TrickHousePuzzle7_Text_AlexisDefeat
+< Oh!\n
+< Well, go ahead, then!
+> Ah! Então vá em frente!
+
+@ Route110_TrickHousePuzzle7_Text_AlexisPostBattle
+< You're solving all the puzzles in the\n
+< TRICK HOUSE. That's the feeling I get.
+> Você vai resolver todos os enigmas da\n
+> CASA DOS TRUQUES. É o que me diz a\l
+> intuição.
+
+@ Route110_TrickHousePuzzle7_Text_MarielaIntro
+< Nufufufu, here at last!\n
+< Let's get right with it!
+> Huhuhuhu, finalmente chegou! Vamos\n
+> direto ao assunto!
+
+@ Route110_TrickHousePuzzle7_Text_MarielaDefeat
+< You're so casual about winning!
+> Você vence com tanta naturalidade!
+
+@ Route110_TrickHousePuzzle7_Text_MarielaPostBattle
+< Humph! I'm not upset!\n
+< Not me!
+> Hunf! Não estou nem aí! Eu, não!
+
+@ Route110_TrickHousePuzzle7_Text_AlvaroIntro
+< I ever so closely watched you coming!
+> Fiquei de olho em cada passo seu até\n
+> aqui!
+
+@ Route110_TrickHousePuzzle7_Text_AlvaroDefeat
+< This outcome I didn't see coming…
+> Esse resultado eu não vi chegar…
+
+@ Route110_TrickHousePuzzle7_Text_AlvaroPostBattle
+< Well, anyway, we both picked a weird\n
+< place to get acquainted.\p
+< As one weirdo to another,\n
+< let's do our best!
+> Enfim, escolhemos um lugar bem estranho\n
+> pra nos conhecer.\p
+> De uma figura esquisita pra outra,\n
+> vamos dar o nosso melhor!
+
+@ Route110_TrickHousePuzzle7_Text_EverettIntro
+< It's awfully cramped in here…
+> Como é apertado aqui dentro…
+
+@ Route110_TrickHousePuzzle7_Text_EverettDefeat
+< Oh, yes, strong you are.
+> Ah, sim, forte você é.
+
+@ Route110_TrickHousePuzzle7_Text_EverettPostBattle
+< I was hoping to switch places with you\n
+< when I beat you, but…
+> Achei que ia trocar de lugar com você\n
+> quando vencesse, mas…
+
+@ Route110_TrickHousePuzzle8_Text_WroteSecretCodeLockOpened
+< {PLAYER} wrote down the secret code\n
+< on the door.\p
+< “TRICK MASTER I love.”\n
+< … … … … … … … …\p
+< The lock clicked open!
+> {PLAYER} escreveu a senha na porta.\p
+> “Eu amo o MESTRE DOS TRUQUES.”\n
+> … … … … … … … …\p
+> Com um clique, a fechadura se abriu!
+
+@ Route110_TrickHousePuzzle8_Text_VincentIntro
+< Not many TRAINERS have made it\n
+< this far.
+> Poucos TREINADORES chegaram até aqui.
+
+@ Route110_TrickHousePuzzle8_Text_VincentDefeat
+< That must mean you're tough, too…
+> Então você também deve ser forte…
+
+@ Route110_TrickHousePuzzle8_Text_VincentPostBattle
+< You've beaten the POKéMON LEAGUE\n
+< CHAMPION? That's too much!
+> Você venceu o CAMPEÃO da LIGA\n
+> POKéMON? É demais!
+
+@ Route110_TrickHousePuzzle8_Text_KeiraIntro
+< Consider yourself lucky to be\n
+< battling me!
+> Que sorte a sua batalhar comigo!
+
+@ Route110_TrickHousePuzzle8_Text_KeiraDefeat
+< This isn't right!\n
+< I can't lose!
+> Não pode ser! Não posso perder!
+
+@ Route110_TrickHousePuzzle8_Text_KeiraPostBattle
+< It's a miracle that you beat me.\n
+< You can brag about it.
+> Foi um milagre você me vencer. Pode se\n
+> gabar por aí.
+
+@ Route110_TrickHousePuzzle8_Text_LeroyIntro
+< You've been slugging through the TRICK\n
+< HOUSE challenge, too.
+> Você também ralou bastante nos\n
+> desafios da CASA DOS TRUQUES.
+
+@ Route110_TrickHousePuzzle8_Text_LeroyDefeat
+< I see…\n
+< You possess an extraordinary style.
+> Entendo… Você tem um estilo fora do\n
+> comum.
+
+@ Route110_TrickHousePuzzle8_Text_LeroyPostBattle
+< Seeing someone like you should please\n
+< the TRICK MASTER.
+> O MESTRE DOS TRUQUES deve ficar feliz\n
+> de ver alguém como você.

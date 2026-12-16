@@ -1,0 +1,302 @@
+@ PacifidlogTown_Text_FastRunningCurrent
+< The sea between PACIFIDLOG and\n
+< SLATEPORT has a fast-running tide.\p
+< If you decide to SURF, you could end\n
+< up swept away somewhere else.
+> A correnteza entre PACIFIDLOG e\n
+> SLATEPORT é muito forte.\p
+> Se resolver usar SURFAR, a água pode\n
+> levar você pra outro lugar.
+
+@ PacifidlogTown_Text_NeatHousesOnWater
+< See, isn't it neat?\n
+< These houses are on water!\p
+< I was born here!
+> Olha só que legal! As casas ficam em\n
+> cima da água!\p
+> Eu nasci aqui!
+
+@ PacifidlogTown_Text_SkyPillarTooScary
+< The SKY PILLAR?\p
+< …Oh, you must mean that tall, tall\n
+< tower a little further out.\p
+< If you asked me, I wouldn't climb it.\n
+< It's too scary to get up that high.\p
+< Life at sea level in PACIFIDLOG,\n
+< that suits me fine.
+> O PILAR DO CÉU?\p
+> …Ah, deve ser aquela torre bem alta, lá\n
+> adiante.\p
+> Eu não subiria lá, não. Dá muito medo\n
+> chegar àquela altura.\p
+> Pra mim, viver ao nível do mar em\n
+> PACIFIDLOG está ótimo.
+
+@ PacifidlogTown_Text_TownSign
+< PACIFIDLOG TOWN\p
+< “Where the morning sun smiles upon\n
+< the waters.”
+> VILA PACIFIDLOG\p
+> “Onde o sol da manhã sorri sobre as\n
+> águas.”
+
+@ PacifidlogTown_House1_Text_RegiStory
+< In the HOENN region, there are three\n
+< POKéMON that represent the power of\l
+< rock, ice, and steel.\p
+< Each of them is said to hide away deep\n
+< inside caves.\p
+< That's the story I heard when I was\n
+< just a little kid.
+> Na região de HOENN, existem três\n
+> POKéMON que representam o poder da\l
+> pedra, do gelo e do aço.\p
+> Dizem que cada um deles se esconde no\n
+> fundo de uma caverna.\p
+> Foi o que me contaram quando eu era\n
+> criança.
+
+@ PacifidlogTown_House1_Text_SixDotsOpenThreeDoors
+< “Six dots open three doors.”\p
+< Grandpa used to say that, but I don't\n
+< know what he meant.
+> “Seis pontos abrem três portas.”\p
+> Meu avô dizia isso, mas não sei o que ele\n
+> queria dizer.
+
+@ PacifidlogTown_House2_Text_ChairmansYoungerBrotherOnVacation
+< Er-hem!\p
+< I am the POKéMON FAN CLUB's most\n
+< important person, the CHAIRMAN's\l
+< younger brother.\p
+< I'm here enjoying my vacation with\n
+< POKéMON, yes, indeed.
+> Aham!\p
+> Sou o irmão mais novo da pessoa mais\n
+> importante do FÃ-CLUBE POKéMON, o\l
+> PRESIDENTE.\p
+> Estou aqui aproveitando as férias com\n
+> meus POKéMON, sim, senhor.
+
+@ PacifidlogTown_House2_Text_AhYourPokemon
+< Ah!\n
+< Your POKéMON…
+> Ah! Seu POKéMON…
+
+@ PacifidlogTown_House2_Text_AdoringPokemonTakeThis
+< It clearly likes you very much.\p
+< A POKéMON that adoring and adorable\n
+< deserves a TM like this, no?
+> Dá pra ver que ele gosta muito de você.\p
+> Um POKéMON tão carinhoso e adorável\n
+> merece uma MT como esta, não acha?
+
+@ PacifidlogTown_House2_Text_PutInSomeMoreEffort
+< Hmm…\n
+< It's not bad, but it's also not good.\p
+< You, as the TRAINER, need to put in\n
+< some more effort.
+> Hum… Não está ruim, mas também não está\n
+> bom.\p
+> Você precisa se esforçar mais nos\n
+> cuidados com ele.
+
+@ PacifidlogTown_House2_Text_ViciousPokemonTakeThis
+< It has a vicious look to it.\p
+< A frightening POKéMON like that\n
+< deserves a TM like this.
+> Ele está com uma cara de poucos amigos.\p
+> Um POKéMON assustador assim merece\n
+> uma MT como esta.
+
+@ PacifidlogTown_House2_Text_ExplainReturnFrustration
+< If a POKéMON likes you a lot, RETURN's\n
+< power is enhanced.\p
+< If it doesn't like you, FRUSTRATION's\n
+< power goes up.
+> Se um POKéMON gosta muito de você, o\n
+> poder de RETORNO aumenta.\p
+> Se ele não gosta de você, aumenta o\n
+> poder de FRUSTRAÇÃO.
+
+@ PacifidlogTown_House2_Text_GetGoodTMInXDays
+< Oh, yes. In about {STR_VAR_1} or so days,\n
+< I should be getting a good TM or two.\p
+< You should come see me then.\n
+< I'll give you a TM that's suitable for\l
+< your POKéMON.
+> Ah, sim. Daqui a uns {STR_VAR_1} dias,\n
+> devo receber uma ou duas MTs boas.\p
+> Volte nessa época. Vou dar uma MT que\n
+> combine com o seu POKéMON.
+
+@ PacifidlogTown_House2_Text_Rurii
+< AZURILL: Rurii.
+> AZURILL: Ruriii.
+
+@ PacifidlogTown_House2_Text_VeryFriendlyWithTrainer
+< It appears to be very friendly with the\n
+< TRAINER.
+> Parece ter muita amizade com seu\n
+> TREINADOR.
+
+@ PacifidlogTown_House2_Text_Rururi
+< AZURILL: Rururi!
+> AZURILL: Rururi!
+
+@ PacifidlogTown_House2_Text_DoesntLikeTrainerVeryMuch
+< It doesn't appear to like the TRAINER\n
+< very much.
+> Parece não gostar muito do seu\n
+> TREINADOR.
+
+@ PacifidlogTown_House3_Text_WillingToTradeIt
+< Check out this {STR_VAR_2}!\p
+< It's the {STR_VAR_2} that I caught\n
+< yesterday to celebrate my birthday!\p
+< Oh, I can see that you want it!\n
+< After all, it's priceless!\p
+< I'll tell you what. I might be willing\n
+< to trade it for a {STR_VAR_1}.
+> Olhe só este {STR_VAR_2}!\p
+> É o {STR_VAR_2} que capturei ontem pra\n
+> comemorar meu aniversário!\p
+> Ah, já vi que você quer ficar com ele!\n
+> Afinal, não tem preço!\p
+> Quer saber? Talvez eu aceite trocar por\n
+> um {STR_VAR_1}.
+
+@ PacifidlogTown_House3_Text_ItsSubtlyDifferentThankYou
+< Oh, so this is a {STR_VAR_1}?\p
+< It's sort of like a {STR_VAR_2},\n
+< and yet it's subtly different.\p
+< Thank you!
+> Ah, então este é um {STR_VAR_1}?\p
+> Até que parece um {STR_VAR_2}, mas tem\n
+> uma pequena diferença.\p
+> Valeu!
+
+@ PacifidlogTown_House3_Text_WontAcceptAnyLessThanRealMon
+< No, no, no! I won't accept any\n
+< less than a real {STR_VAR_1}!
+> Não, não, não! Só aceito um {STR_VAR_1}\n
+> de verdade!
+
+@ PacifidlogTown_House3_Text_NotDesperateOrAnything
+< Oh, so you're not going to go through\n
+< with this?\p
+< That's cool. I'm not desperate to make\n
+< a trade or anything.
+> Ah, então desistiu da troca?\p
+> Tudo bem. Também não estou com tanta\n
+> pressa de trocar.
+
+@ PacifidlogTown_House3_Text_ReallyWantedToGetBagon
+< I know I could go looking for one\n
+< on my own, but…\p
+< But I really wanted to get a BAGON\n
+< that another TRAINER caught…
+> Sei que eu poderia sair à procura de um\n
+> por conta própria, mas…\p
+> Queria mesmo um BAGON capturado por\n
+> outro TREINADOR…
+
+@ PacifidlogTown_House3_Text_IsThatAPokedex
+< Is that a POKéDEX?\p
+< Did you get to meet a lot of different\n
+< POKéMON?\p
+< I wish I was like you.
+> Isso é uma POKéDEX?\p
+> Conheceu muitos POKéMON diferentes?\p
+> Queria ser como você.
+
+@ PacifidlogTown_House4_Text_PeopleSawHighFlyingPokemon
+< People were saying they saw a POKéMON\n
+< flying high above HOENN.\p
+< Is it flying around all the time?\n
+< Doesn't it need to rest somewhere?
+> Dizem que viram um POKéMON voando bem\n
+> alto sobre HOENN.\p
+> Será que ele voa o tempo todo? Não\n
+> precisa parar em algum lugar pra\l
+> descansar?
+
+@ PacifidlogTown_House4_Text_SkyPokemon
+< A sky POKéMON!\n
+< A sky POKéMON!
+> Um POKéMON do céu! Um POKéMON do céu!
+
+@ PacifidlogTown_House4_Text_WhereDidYouComeFrom
+< Where did you come from?
+> De onde você veio?
+
+@ PacifidlogTown_House4_Text_YesTown
+< Yes?\n
+< YES TOWN?\p
+< I've never heard of a place like that.
+> Sim? Da VILA SIM?\p
+> Nunca ouvi falar de um lugar assim.
+
+@ PacifidlogTown_House4_Text_YouHaveToComeFromSomewhere
+< No? That doesn't make any sense.\n
+< You have to come from somewhere.\p
+< Oh! Wait! You're not going to say you\n
+< were born at the bottom of the sea?
+> Não? Isso não faz sentido. Você tem que\n
+> ter vindo de algum lugar.\p
+> Ah! Espere! Não vai me dizer que nasceu\n
+> no fundo do mar?
+
+@ PacifidlogTown_House5_Text_CantSeeMirageIslandToday
+< I can't see MIRAGE ISLAND today…
+> Hoje não consigo ver a ILHA MIRAGE…
+
+@ PacifidlogTown_House5_Text_CanSeeMirageIslandToday
+< Oh! Oh my!\n
+< I can see MIRAGE ISLAND today!
+> Ah! Minha nossa! Hoje consigo ver a\n
+> ILHA MIRAGE!
+
+@ PacifidlogTown_House5_Text_MirageIslandAppearDependingOnWeather
+< MIRAGE ISLAND…\p
+< It must become visible and invisible\n
+< depending on the weather conditions\l
+< that make mirages appear.\p
+< Or is it really appearing and\n
+< disappearing?
+> ILHA MIRAGE…\p
+> Deve ser o clima que faz a ilha ficar\n
+> visível ou invisível, como acontece com\l
+> as miragens.\p
+> Ou será que ela aparece e desaparece de\n
+> verdade?
+
+@ PacifidlogTown_PokemonCenter_1F_Text_WhatColorTrainerCard
+< What color is your TRAINER CARD?\n
+< Mine's copper!
+> De que cor é seu CARTÃO DE TREINADOR?\n
+> O meu é de cobre!
+
+@ PacifidlogTown_PokemonCenter_1F_Text_OnColonyOfCorsola
+< PACIFIDLOG TOWN floats on top of\n
+< a colony of CORSOLA.\p
+< If I told you that, would you believe\n
+< me?
+> A VILA PACIFIDLOG flutua sobre uma\n
+> colônia de CORSOLA.\p
+> Se eu dissesse isso, você acreditaria?
+
+@ PacifidlogTown_PokemonCenter_1F_Text_AncestorsLivedOnBoats
+< The ancestors of the people in\n
+< PACIFIDLOG were said to have been\l
+< born on boats and then lived and died \l
+< aboard them.\p
+< I understand that they lived that way\n
+< because they were searching for\l
+< something.
+> Dizem que os antepassados do povo de\n
+> PACIFIDLOG nasceram em barcos e\l
+> passaram a vida inteira a bordo, até\l
+> morrer.\p
+> Pelo que sei, viviam assim porque\n
+> estavam procurando alguma coisa.

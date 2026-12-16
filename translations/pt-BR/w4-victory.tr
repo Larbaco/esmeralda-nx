@@ -1,0 +1,351 @@
+@ VictoryRoad_1F_Text_WallyNotGoingToLoseAnymore
+< WALLY: Hi! {PLAYER}!\p
+< I bet you're surprised to see me here!\p
+< I made it all the way here, and it's\n
+< all thanks to you!\p
+< {PLAYER}, losing to you that time\n
+< made me stronger!\p
+< But I'm not going to lose anymore!\p
+< I'm going to win! For the POKéMON who\n
+< gave me courage and strength!\p
+< Okay… Here I come!
+> WALLY: Oi, {PLAYER}!\p
+> Aposto que não esperava me ver aqui!\p
+> Cheguei até aqui e devo tudo a você!\p
+> {PLAYER}, foi aquela derrota pra você\n
+> que me fez ficar mais forte!\p
+> Mas agora eu não vou mais perder!\p
+> Vou vencer! Pelos POKéMON que me deram\n
+> força e coragem!\p
+> Muito bem… Lá vou eu!
+
+@ VictoryRoad_1F_Text_WallyEntranceDefeat
+< Wow!\n
+< {PLAYER}, you are strong, after all!
+> Nossa! {PLAYER}, você é forte mesmo!
+
+@ VictoryRoad_1F_Text_WallyPostEntranceBattle
+< WALLY: I couldn't beat you today,\n
+< {PLAYER}, but one of these days, I'll\l
+< catch up to you!
+> WALLY: Hoje eu não consegui te vencer,\n
+> {PLAYER}, mas um dia eu chego lá!
+
+@ VictoryRoad_1F_Text_WallyIntro
+< WALLY: Hi! {PLAYER}!\p
+< I've gotten stronger since that last\n
+< time! I wanted to show you, {PLAYER}!\p
+< Okay… Here I come!
+> WALLY: Oi, {PLAYER}!\p
+> Fiquei mais forte desde a última vez!\n
+> Queria que você visse, {PLAYER}!\p
+> Muito bem… Lá vou eu!
+
+@ VictoryRoad_1F_Text_WallyDefeat
+< Wow!\n
+< {PLAYER}, you are strong, after all!
+> Nossa! {PLAYER}, você é forte mesmo!
+
+@ VictoryRoad_1F_Text_WallyPostBattle
+< WALLY: I couldn't beat you this time,\n
+< too… But one of these days, {PLAYER},\l
+< I'm going to catch up to you…\p
+< And challenge the POKéMON LEAGUE!
+> WALLY: Não consegui te vencer dessa\n
+> vez também… Mas um dia, {PLAYER}, eu\l
+> ainda vou te alcançar…\p
+> E vou desafiar a LIGA POKéMON!
+
+@ VictoryRoad_1F_Text_EdgarIntro
+< I've made it this far a couple times,\n
+< but the last stretch is so long…
+> Já cheguei até aqui umas duas vezes,\n
+> mas esse trecho final é tão longo…
+
+@ VictoryRoad_1F_Text_EdgarDefeat
+< My dream ends here again…
+> E o meu sonho acaba aqui de novo…
+
+@ VictoryRoad_1F_Text_EdgarPostBattle
+< You've made it this far. Keep the\n
+< momentum going and become the\l
+< CHAMPION! If anyone can, it's you!
+> Já chegou até aqui. Continue nesse\n
+> ritmo e conquiste o título! Se alguém\l
+> consegue, é você!
+
+@ VictoryRoad_1F_Text_AlbertIntro
+< I didn't come all this way to lose now.\n
+< That possibility doesn't exist!
+> Não vim de tão longe pra perder agora.\n
+> Nem pensar!
+
+@ VictoryRoad_1F_Text_AlbertDefeat
+< Impossible…\n
+< I lost?
+> Impossível… Eu perdi?
+
+@ VictoryRoad_1F_Text_AlbertPostBattle
+< I lost here…\p
+< That means I lack the qualifications\n
+< to become the CHAMPION…
+> Perdi aqui…\p
+> Quer dizer que ainda me falta muito pra\n
+> conquistar o título de CAMPEÃO…
+
+@ VictoryRoad_1F_Text_HopeIntro
+< This seemingly infinite and harsh road\n
+< lives up to its name of VICTORY.
+> Difícil e sem fim, esta estrada faz jus\n
+> ao nome de VITÓRIA.
+
+@ VictoryRoad_1F_Text_HopeDefeat
+< Your battle style is fantastic…
+> Seu estilo de batalha é fantástico…
+
+@ VictoryRoad_1F_Text_HopePostBattle
+< You seem to have the potential for\n
+< becoming the CHAMPION.
+> Acho que você tem tudo pra conquistar\n
+> o título de CAMPEÃO.
+
+@ VictoryRoad_1F_Text_QuincyIntro
+< What is the VICTORY ROAD?\n
+< I'll tell you if you win!
+> O que é a ESTRADA VITÓRIA? Se você\n
+> ganhar, eu conto!
+
+@ VictoryRoad_1F_Text_QuincyDefeat
+< Okay!\n
+< Well done!
+> Certo! Mandou bem!
+
+@ VictoryRoad_1F_Text_QuincyPostBattle
+< Getting through here safely--that's\n
+< the final test for any TRAINER aiming\l
+< to become the POKéMON CHAMPION.\p
+< That's why it's called the VICTORY\n
+< ROAD.
+> Passar por aqui a salvo é a prova final\n
+> pra quem quer o título de CAMPEÃO\l
+> POKéMON.\p
+> Daí o nome ESTRADA VITÓRIA.
+
+@ VictoryRoad_1F_Text_KatelynnIntro
+< I have nothing to say to anyone\n
+< that's come this far. Come on!
+> Quem chegou até aqui dispensa\n
+> conversa. Vamos lá!
+
+@ VictoryRoad_1F_Text_KatelynnDefeat
+< This is a disgrace…
+> Que vergonha…
+
+@ VictoryRoad_1F_Text_KatelynnPostBattle
+< Humph, go right on ahead.\n
+< See if I care.
+> Hum… Pode passar. Nem ligo.
+
+@ VictoryRoad_B1F_Text_SamuelIntro
+< The thought that I'm getting closer to\n
+< the POKéMON LEAGUE…\p
+< I'm getting stage fright…
+> Só de pensar que a LIGA POKéMON tá\n
+> cada vez mais perto…\p
+> Já me dá um frio na barriga…
+
+@ VictoryRoad_B1F_Text_SamuelDefeat
+< I couldn't do a thing…
+> Não consegui fazer nada…
+
+@ VictoryRoad_B1F_Text_SamuelPostBattle
+< The POKéMON LEAGUE became distant\n
+< again… What a letdown…
+> A LIGA POKéMON ficou longe de novo…\n
+> Que decepção…
+
+@ VictoryRoad_B1F_Text_ShannonIntro
+< To win your way through the POKéMON\n
+< LEAGUE, you need the trust of your\l
+< POKéMON.
+> Pra vencer na LIGA POKéMON, você\n
+> precisa da confiança dos seus POKéMON.
+
+@ VictoryRoad_B1F_Text_ShannonDefeat
+< Your relationship is based on\n
+< solid trust.
+> Vocês confiam muito uns nos outros.
+
+@ VictoryRoad_B1F_Text_ShannonPostBattle
+< By being together all the time, trust\n
+< grows between POKéMON and TRAINERS.
+> Quanto mais tempo passam juntos, maior\n
+> a confiança entre POKéMON e\l
+> TREINADORES.
+
+@ VictoryRoad_B1F_Text_MichelleIntro
+< This isn't the goal. It's only a place\n
+< on the way to the POKéMON LEAGUE.
+> Aqui ainda não é a chegada. É só mais\n
+> uma parada no caminho pra LIGA\l
+> POKéMON.
+
+@ VictoryRoad_B1F_Text_MichelleDefeat
+< That's the way!
+> É assim que se faz!
+
+@ VictoryRoad_B1F_Text_MichellePostBattle
+< You'll do fine, for sure!\n
+< Your POKéMON are all eager to go!
+> Você vai se sair muito bem! Seus\n
+> POKéMON estão loucos pra continuar!
+
+@ VictoryRoad_B1F_Text_MitchellIntro
+< My POKéMON are cosmically\n
+< awe inspiring!
+> O poder dos meus POKéMON é de outro\n
+> mundo!
+
+@ VictoryRoad_B1F_Text_MitchellDefeat
+< I've never met anyone like you before.
+> Nunca conheci ninguém como você.
+
+@ VictoryRoad_B1F_Text_MitchellPostBattle
+< Even outside of battle, I sense\n
+< incredible power emanating from you\l
+< and your POKéMON.
+> Mesmo fora da batalha, sinto um poder\n
+> incrível vindo de você e dos seus\l
+> POKéMON.
+
+@ VictoryRoad_B1F_Text_HalleIntro
+< Okay, no need to get your back up!\n
+< Relax, let's take it easy!
+> Ei, não precisa se armar assim! Relaxe,\n
+> vamos com calma!
+
+@ VictoryRoad_B1F_Text_HalleDefeat
+< Whoa!\n
+< Wonderful!
+> Uau! Que maravilha!
+
+@ VictoryRoad_B1F_Text_HallePostBattle
+< Sure, this is VICTORY ROAD.\p
+< But it's not all that different from\n
+< the path you've taken so far.\p
+< Try to enjoy things the rest of\n
+< the way!
+> É, esta é a ESTRADA VITÓRIA.\p
+> Mas ela não é tão diferente do caminho\n
+> que você percorreu até aqui.\p
+> Aproveite o resto da viagem!
+
+@ VictoryRoad_B2F_Text_VitoIntro
+< I trained together with my whole family,\n
+< every one of us!\l
+< I'm not losing to anyone!
+> Treinei com a família inteira, sem faltar\n
+> ninguém! Não vou perder pra ninguém!
+
+@ VictoryRoad_B2F_Text_VitoDefeat
+< Better than my family?!\n
+< Is that possible?!
+> Melhor que a minha família?! Como\n
+> pode?!
+
+@ VictoryRoad_B2F_Text_VitoPostBattle
+< I was better than everyone in my\n
+< family. I've never lost before…\p
+< I've lost my confidence…\n
+< Maybe I'll go home…
+> Lá em casa, ninguém me superava. Eu\n
+> nunca tinha perdido…\p
+> Perdi a confiança… Acho que vou voltar\n
+> pra casa…
+
+@ VictoryRoad_B2F_Text_OwenIntro
+< I'd heard that there was a tough\n
+< little kid around. Do they mean you?
+> Ouvi falar de uma criança durona por\n
+> aqui. Será que é você?
+
+@ VictoryRoad_B2F_Text_OwenDefeat
+< The little shrimp is tough!
+> Que força pra esse tamanho!
+
+@ VictoryRoad_B2F_Text_OwenPostBattle
+< The rumors I heard, that tough little\n
+< kid is from PETALBURG CITY.
+> Pelo que ouvi, essa criança durona é da\n
+> CIDADE PETALBURG.
+
+@ VictoryRoad_B2F_Text_CarolineIntro
+< You must be getting a little tired.
+> O cansaço já deve estar batendo, hein?
+
+@ VictoryRoad_B2F_Text_CarolineDefeat
+< No signs of tiring at all!
+> Nem sinal de cansaço!
+
+@ VictoryRoad_B2F_Text_CarolinePostBattle
+< VICTORY ROAD and the POKéMON LEAGUE\n
+< are long and grueling challenges.\l
+< Beware of fatigue!
+> A ESTRADA VITÓRIA e a LIGA POKéMON são\n
+> desafios longos e difíceis. Cuidado com\l
+> o cansaço!
+
+@ VictoryRoad_B2F_Text_JulieIntro
+< You shouldn't get complacent just\n
+< because you have a lot of GYM BADGES.\p
+< There's always going to be someone\n
+< who's better than you!
+> Só porque tem um monte de INSÍGNIAS de\n
+> GINÁSIO, não vá se acomodar.\p
+> Sempre vai ter alguém melhor que você!
+
+@ VictoryRoad_B2F_Text_JulieDefeat
+< You're better than me!
+> Você é melhor que eu!
+
+@ VictoryRoad_B2F_Text_JuliePostBattle
+< Gaze on your collected BADGES and\n
+< remember the TRAINERS you've faced.
+> Olhe bem pras suas INSÍGNIAS e lembre\n
+> dos TREINADORES que já enfrentou.
+
+@ VictoryRoad_B2F_Text_FelixIntro
+< I've come this far, but the tension's\n
+< giving me awful stomach pain…
+> Cheguei até aqui, mas essa tensão me dá\n
+> uma dor de estômago terrível…
+
+@ VictoryRoad_B2F_Text_FelixDefeat
+< Ooh…\n
+< It hurts…
+> Ai… Como dói…
+
+@ VictoryRoad_B2F_Text_FelixPostBattle
+< I can't help getting all tense knowing\n
+< that I'm nearing the POKéMON LEAGUE.\p
+< It's all I can do to feign calm.
+> Não consigo evitar esse nervosismo com\n
+> a LIGA POKéMON tão perto.\p
+> Mal consigo disfarçar.
+
+@ VictoryRoad_B2F_Text_DianneIntro
+< The elite among the elite gather in\n
+< this cave.\p
+< How are you finding it?
+> A nata da elite se reúne nesta caverna.\p
+> O que está achando?
+
+@ VictoryRoad_B2F_Text_DianneDefeat
+< Not rattled in the least bit!
+> Nem se abalou!
+
+@ VictoryRoad_B2F_Text_DiannePostBattle
+< You do have guts! I like that!\n
+< Keep it going!
+> Você tem garra! Gosto disso! Continue\n
+> assim!

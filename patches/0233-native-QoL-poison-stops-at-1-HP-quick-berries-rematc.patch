@@ -1,0 +1,291 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 12:56:52 -0300
+Subject: [PATCH] native: QoL poison stops at 1 HP, quick berries, rematch
+ calls only, full bag to the PC
+
+---
+ data/event_scripts.s            |  3 ++
+ data/scripts/port_qol_berry.inc | 60 +++++++++++++++++++++++++++++++++
+ include/event_scripts.h         |  3 ++
+ src/berry_blender.c             | 20 +++++++++++
+ src/field_control_avatar.c      | 10 ++++++
+ src/field_poison.c              | 14 ++++++++
+ src/match_call.c                | 18 ++++++++++
+ src/scrcmd.c                    | 14 ++++++++
+ 8 files changed, 142 insertions(+)
+ create mode 100644 data/scripts/port_qol_berry.inc
+
+diff --git a/data/event_scripts.s b/data/event_scripts.s
+index 6d2f9908e..79ef06b91 100644
+--- a/data/event_scripts.s
++++ b/data/event_scripts.s
+@@ -1059,3 +1059,6 @@ Common_EventScript_LegendaryFlewAway::
+ 	.include "data/text/frontier_brain.inc"
+ 	.include "data/text/save.inc"
+ 	.include "data/text/birch_speech.inc"
++	.ifdef PLATFORM_NATIVE
++	.include "data/scripts/port_qol_berry.inc"
++	.endif
+diff --git a/data/scripts/port_qol_berry.inc b/data/scripts/port_qol_berry.inc
+new file mode 100644
+index 000000000..f5b0e63b7
+--- /dev/null
++++ b/data/scripts/port_qol_berry.inc
+@@ -0,0 +1,60 @@
++@ esmeralda-nx QUICK BERRIES (include/platform/port_settings.h): a berry
++@ tree with fewer messages. GetInteractedObjectEventScript runs this instead
++@ of BerryTreeScript while the toggle is on; the stages it does not change go
++@ to BerryTreeScript.
++QolBerryTreeScript::
++	special ObjectEventInteractionGetBerryTreeData
++	switch VAR_0x8004
++	case BERRY_STAGE_NO_BERRY, QolBerryTree_EventScript_Plant
++	case BERRY_STAGE_PLANTED, QolBerryTree_EventScript_Water
++	case BERRY_STAGE_SPROUTED, QolBerryTree_EventScript_Water
++	case BERRY_STAGE_TALLER, QolBerryTree_EventScript_Water
++	case BERRY_STAGE_FLOWERING, QolBerryTree_EventScript_Water
++	case BERRY_STAGE_BERRIES, QolBerryTree_EventScript_Pick
++	goto BerryTreeScript
++	end
++
++@ Straight to the bag's BERRIES, no question first; B plants nothing.
++QolBerryTree_EventScript_Plant::
++	specialvar VAR_RESULT, PlayerHasBerries
++	goto_if_eq VAR_RESULT, FALSE, BerryTreeScript
++	lock
++	faceplayer
++	fadescreen FADE_TO_BLACK
++	special Bag_ChooseBerry
++	goto_if_eq VAR_ITEM_ID, 0, QolBerryTree_EventScript_Release
++	removeitem VAR_ITEM_ID
++	special ObjectEventInteractionPlantBerryTree
++	incrementgamestat GAME_STAT_PLANTED_BERRIES
++	special IncrementDailyPlantedBerries
++QolBerryTree_EventScript_Release::
++	release
++	end
++
++@ With the WAILMER PAIL the plant is watered at once, with no message.
++QolBerryTree_EventScript_Water::
++	checkitem ITEM_WAILMER_PAIL
++	goto_if_eq VAR_RESULT, FALSE, BerryTreeScript
++	lockall
++	special ObjectEventInteractionWaterBerryTree
++	special DoWateringBerryTreeAnim
++	releaseall
++	end
++
++@ Picked without the question, and one message.
++QolBerryTree_EventScript_Pick::
++	buffernumberstring STR_VAR_2, VAR_0x8006
++	lock
++	faceplayer
++	special ObjectEventInteractionGetBerryCountString
++	special ObjectEventInteractionPickBerryTree
++	goto_if_eq VAR_0x8004, 0, BerryTree_EventScript_BerryPocketFull
++	special IncrementDailyPickedBerries
++	special ObjectEventInteractionRemoveBerryTree
++	message BerryTree_Text_PickedTheBerry
++	playfanfare MUS_OBTAIN_BERRY
++	waitmessage
++	waitfanfare
++	waitbuttonpress
++	release
++	end
+diff --git a/include/event_scripts.h b/include/event_scripts.h
+index 4e0a88f82..02b16468c 100644
+--- a/include/event_scripts.h
++++ b/include/event_scripts.h
+@@ -11,6 +11,9 @@ extern const u8 EventScript_TryDoDoubleRematchBattle[];
+ extern const u8 EventScript_TryDoRematchBattle[];
+ 
+ extern const u8 BerryTreeScript[];
++#ifdef PLATFORM_NATIVE
++extern const u8 QolBerryTreeScript[];
++#endif
+ 
+ extern const u8 gTVBravoTrainerText00[];
+ extern const u8 gTVBravoTrainerText01[];
+diff --git a/src/berry_blender.c b/src/berry_blender.c
+index 86104ce0c..97d6df985 100644
+--- a/src/berry_blender.c
++++ b/src/berry_blender.c
+@@ -38,6 +38,9 @@
+ #include "constants/items.h"
+ #include "constants/rgb.h"
+ #include "constants/songs.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/port_settings.h"
++#endif
+ 
+ enum {
+     SCORE_BEST,
+@@ -1687,6 +1690,23 @@ static void CB2_StartBlenderLocal(void)
+         sBerryBlender->playerToThrowBerry = 0;
+         break;
+     case 11:
++#ifdef PLATFORM_NATIVE
++        // QUICK BERRIES: every player's berry is thrown in at once.
++        if (PlatformSettingGet(PORT_SETTING_QOL_QUICK_BERRIES))
++        {
++            for (i = 0; i < BLENDER_MAX_PLAYERS; i++)
++            {
++                u32 playerId = sPlayerIdMap[sBerryBlender->numPlayers - 2][i];
++                if (playerId < sBerryBlender->numPlayers)
++                    CreateBerrySprite(sBerryBlender->chosenItemId[playerId], i);
++            }
++            PlatformQolEvent("quick berries: %d berries thrown at once", sBerryBlender->numPlayers);
++            sBerryBlender->playerToThrowBerry = sBerryBlender->numPlayers;
++            sBerryBlender->framesToWait = 0;
++            sBerryBlender->mainState++;
++            break;
++        }
++#endif
+         for (i = 0; i < BLENDER_MAX_PLAYERS; i++)
+         {
+             // Throw 1 player's berry in
+diff --git a/src/field_control_avatar.c b/src/field_control_avatar.c
+index 15f1af73f..f56e7e2ec 100644
+--- a/src/field_control_avatar.c
++++ b/src/field_control_avatar.c
+@@ -34,6 +34,9 @@
+ #include "constants/map_types.h"
+ #include "constants/songs.h"
+ #include "constants/trainer_hill.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/port_settings.h"
++#endif
+ 
+ static EWRAM_DATA u8 sWildEncounterImmunitySteps = 0;
+ static EWRAM_DATA u16 sPrevMetatileBehavior = 0;
+@@ -321,6 +324,13 @@ static const u8 *GetInteractedObjectEventScript(struct MapPosition *position, u8
+         script = GetObjectEventScriptPointerByObjectEventId(objectEventId);
+ 
+     script = GetRamScript(gSpecialVar_LastTalked, script);
++#ifdef PLATFORM_NATIVE
++    if (script == BerryTreeScript && PlatformSettingGet(PORT_SETTING_QOL_QUICK_BERRIES))
++    {
++        PlatformQolEvent("quick berries: tree %d", GetObjectEventBerryTreeId(objectEventId));
++        script = QolBerryTreeScript;
++    }
++#endif
+     return script;
+ }
+ 
+diff --git a/src/field_poison.c b/src/field_poison.c
+index 1b8ae9409..acaadb3c7 100644
+--- a/src/field_poison.c
++++ b/src/field_poison.c
+@@ -16,6 +16,9 @@
+ #include "trainer_hill.h"
+ #include "constants/field_poison.h"
+ #include "constants/party_menu.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/port_settings.h"
++#endif
+ 
+ static bool32 IsMonValidSpecies(struct Pokemon *pokemon)
+ {
+@@ -131,6 +134,17 @@ s32 DoPoisonFieldEffect(void)
+         {
+             // Apply poison damage
+             hp = GetMonData(pokemon, MON_DATA_HP);
++#ifdef PLATFORM_NATIVE
++            // POISON: 1 HP: the poison takes no HP below 1 and stops
++            // flashing for a Pokemon at 1, which stays poisoned.
++            if (PlatformSettingGet(PORT_SETTING_QOL_POISON_SURVIVE) && hp <= 1)
++            {
++                pokemon++;
++                continue;
++            }
++            if (PlatformSettingGet(PORT_SETTING_QOL_POISON_SURVIVE) && hp == 2)
++                PlatformQolEvent("poison left slot %d at 1 HP", i);
++#endif
+             if (hp == 0 || --hp == 0)
+                 numFainted++;
+ 
+diff --git a/src/match_call.c b/src/match_call.c
+index 49170215f..063926489 100644
+--- a/src/match_call.c
++++ b/src/match_call.c
+@@ -32,6 +32,9 @@
+ #include "constants/region_map_sections.h"
+ #include "constants/songs.h"
+ #include "constants/trainers.h"
++#ifdef PLATFORM_NATIVE
++#include "platform/port_settings.h"
++#endif
+ 
+ // In this file only the values normally associated with Battle Pike and Factory are swapped.
+ // Note that this is *not* a bug, because they are properly swapped consistently in this file.
+@@ -1108,6 +1111,21 @@ static bool32 SelectMatchCallTrainer(void)
+         return FALSE;
+ 
+     matchCallId = GetTrainerMatchCallId(sMatchCallState.trainerId);
++#ifdef PLATFORM_NATIVE
++    // REMATCH CALLS: only a trainer who would ask for a battle calls (pret
++    // wiki, Get-Match-Calls-Only-If-Caller-Wants-a-Rematch).
++    if (PlatformSettingGet(PORT_SETTING_QOL_REMATCH_CALLS))
++    {
++        if (!((TrainerIsEligibleForRematch(matchCallId) && GetRematchTrainerLocation(matchCallId) == gMapHeader.regionMapSectionId)
++              || ShouldTrainerRequestBattle(matchCallId)))
++        {
++            PlatformQolEvent("match call skipped, trainer %d", sMatchCallState.trainerId);
++            return FALSE;
++        }
++        PlatformQolEvent("match call rematch, trainer %d", sMatchCallState.trainerId);
++        return TRUE;
++    }
++#endif
+     if (GetRematchTrainerLocation(matchCallId) == gMapHeader.regionMapSectionId && !TrainerIsEligibleForRematch(matchCallId))
+         return FALSE;
+ 
+diff --git a/src/scrcmd.c b/src/scrcmd.c
+index b4b91cbf5..5e3c8882b 100644
+--- a/src/scrcmd.c
++++ b/src/scrcmd.c
+@@ -49,6 +49,9 @@
+ #include "tv.h"
+ #include "window.h"
+ #include "constants/event_objects.h"
++#ifdef PLATFORM_NATIVE
++#include "port_qol_w3b.h"
++#endif
+ 
+ typedef u16 (*SpecialFunc)(void);
+ typedef void (*NativeFunc)(void);
+@@ -501,7 +504,11 @@ bool8 ScrCmd_additem(struct ScriptContext *ctx)
+     u16 itemId = VarGet(ScriptReadHalfword(ctx));
+     u32 quantity = VarGet(ScriptReadHalfword(ctx));
+ 
++#ifdef PLATFORM_NATIVE
++    gSpecialVar_Result = QolAddItem(itemId, (u8)quantity);
++#else
+     gSpecialVar_Result = AddBagItem(itemId, (u8)quantity);
++#endif
+     return FALSE;
+ }
+ 
+@@ -519,7 +526,11 @@ bool8 ScrCmd_checkitemspace(struct ScriptContext *ctx)
+     u16 itemId = VarGet(ScriptReadHalfword(ctx));
+     u32 quantity = VarGet(ScriptReadHalfword(ctx));
+ 
++#ifdef PLATFORM_NATIVE
++    gSpecialVar_Result = QolCheckItemSpace(itemId, (u8)quantity);
++#else
+     gSpecialVar_Result = CheckBagHasSpace(itemId, (u8)quantity);
++#endif
+     return FALSE;
+ }
+ 
+@@ -1280,6 +1291,9 @@ bool8 ScrCmd_message(struct ScriptContext *ctx)
+ 
+     if (msg == NULL)
+         msg = (const u8 *)ctx->data[0];
++#ifdef PLATFORM_NATIVE
++    msg = QolItemMessage(msg);
++#endif
+     ShowFieldMessage(msg);
+     return FALSE;
+ }

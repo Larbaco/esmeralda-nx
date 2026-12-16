@@ -36,6 +36,15 @@ from the checked ROM at boot (`docs/DISTRIBUTION.md`, D1).
 | `sdmc:/switch/esmeralda-nx/args.txt` | optional: the host build's options (`--press`, `--frames`, `--shot`, `--save`, `--settings`, `--headless`, `--replay`, `--narrow`, `--filter nearest\|sharp`; the last two for one run, over `settings.txt`), plus `--uncapped` for benchmarks |
 | `sdmc:/switch/esmeralda-nx/logs/<run>/` | `boot.log`, `frames.csv`, `stdout.log`, `stderr.log`, `crash.txt`; `replay/` for a replay (run log, screenshots, save) |
 
+A log with no `exit:` lines is not a crash: closing the game from HOME ends the
+suspended process, so the log just stops, usually after a `pace: N ms behind,
+resync` line (the HOME press, logged when the game ran again). Six of the
+seven earlier runs of the NRO ended that way. A crash is a `crash:` line and
+`crash.txt` (CPU exceptions only), and a hang is frames.csv ending while the
+log's clock goes on (the writer flushes every 200 ms); frames.csv with normal
+rows (`work_ms` under 1 ms) to its last line is a game that was running when it
+was closed (`docs/NEXT.md`, QoL W3 items 1 to 8).
+
 Pad: A, B, L, R, Plus = Start, Minus = Select, D-pad or left stick. X opens the
 region map after getting the PokéNav and Y the bag in the free overworld.
 ZL/ZR decrease/increase speed once per press, from 1× to 8×. The old

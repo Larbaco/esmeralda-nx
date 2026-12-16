@@ -24,7 +24,7 @@ CALL = re.compile(r'\b_{1,2}\s*\(')
 HEX = re.compile(r'0x([0-9a-fA-F]{2})')
 # At this pin all the literals in these sources are the port's own
 # settings / controls / quit / QoL UI. Headers included from them are separate.
-OWN = re.compile(r'(?:^|/)(?:src/(?:option_menu|start_menu|port_qol)\.c|platform/ptbr_\w+\.inc)$')
+OWN = re.compile(r'(?:^|/)(?:src/(?:option_menu|start_menu|port_qol|port_qol_w3b)\.c|platform/ptbr_\w+\.inc)$')
 
 
 def decode(line):

@@ -1,0 +1,777 @@
+@ Route110_Text_WeCantTalkAboutAquaActivities
+< TEAM AQUA's activities…\n
+< We can't talk about them yet.
+> As atividades da EQUIPE AQUA… Ainda\n
+> não podemos falar disso.
+
+@ Route110_Text_KickUpARuckus
+< I want to get going to SLATEPORT and\n
+< kick up a ruckus!
+> Quero ir logo pra SLATEPORT fazer uma\n
+> bela arruaça!
+
+@ Route110_Text_MyFirstJobInAqua
+< This is my first job after joining\n
+< TEAM AQUA. It's a little scary.
+> É meu primeiro trabalho na EQUIPE AQUA.\n
+> Dá um frio na barriga.
+
+@ Route110_Text_AquaActionsBringSmiles
+< TEAM AQUA's actions should bring\n
+< smiles to people's faces!
+> As ações da EQUIPE AQUA devem pôr um\n
+> sorriso no rosto das pessoas!
+
+@ Route110_Text_MayLetsBattle
+< MAY: Hi, {PLAYER}{KUN}, long time no see!\p
+< While I was searching for other\n
+< POKéMON, my POKéMON grew stronger.\p
+< So…\n
+< How about a little battle?
+> MAY: Oi, {PLAYER}{KUN}! Quanto tempo!\p
+> Enquanto eu procurava outros POKéMON,\n
+> os meus ficaram mais fortes.\p
+> E então… Que tal uma batalha?
+
+@ Route110_Text_MayDefeated
+< Yikes!\n
+< You're better than I expected!
+> Nossa! Você superou minhas\n
+> expectativas!
+
+@ Route110_Text_MayTakeThis
+< MAY: {PLAYER}{KUN}, you've been busy\n
+< training, too, haven't you?\p
+< I think you deserve a reward!\n
+< This is from me!
+> MAY: {PLAYER}{KUN}, você também tem\n
+> treinado bastante, hein?\p
+> Acho que merece uma recompensa! Aqui\n
+> vai um presente meu!
+
+@ Route110_Text_MayExplainItemfinder
+< MAY: That's an ITEMFINDER.\p
+< Try it out. If there is an item that's\n
+< not visible, it emits a sound.\p
+< Okay, {PLAYER}{KUN}, let's meet again!\p
+< I know it's a little silly coming from\n
+< me, but I think you should train a lot\l
+< harder for the next time.
+> MAY: É um DETECTOR.\p
+> Experimente usar. Se houver um item\n
+> escondido por perto, ele emite um som.\p
+> Até a próxima, {PLAYER}{KUN}!\p
+> Sei que pode parecer bobagem eu dizer\n
+> isso, mas acho que você devia treinar\l
+> bem mais pra próxima vez.
+
+@ Route110_Text_BrendanLetsBattle
+< BRENDAN: Hey, {PLAYER}.\n
+< So this is where you were.\l
+< How's it going?\p
+< Have you been raising your POKéMON?\n
+< I'll check for you.
+> BRENDAN: Ei, {PLAYER}! Então é aqui que\n
+> você estava. Como vai?\p
+> Tem treinado seus POKéMON? Vou\n
+> conferir.
+
+@ Route110_Text_BrendanDefeated
+< Hmm…\n
+< You're pretty good.
+> Hum… Você manda bem.
+
+@ Route110_Text_BrendanTakeThis
+< BRENDAN: {PLAYER}, you've trained\n
+< without me noticing…\p
+< Good enough!\n
+< Here, take this.
+> BRENDAN: {PLAYER}, você treinou sem eu\n
+> perceber…\p
+> Muito bem! Tome isto.
+
+@ Route110_Text_BrendanExplainItemfinder
+< BRENDAN: That's an ITEMFINDER.\p
+< Use it to root around for items that\n
+< aren't visible.\p
+< If it senses something, it emits\n
+< a sound.\p
+< Anyway, I'm off to look for new\n
+< POKéMON.
+> BRENDAN: É um DETECTOR.\p
+> Use para procurar itens escondidos.\p
+> Quando detecta alguma coisa, ele emite\n
+> um som.\p
+> Bom, vou procurar novos POKéMON.
+
+@ Route110_Text_RideBikeAtFullSpeed
+< Wouldn't it be great to ride a BIKE\n
+< at full speed on CYCLING ROAD?
+> Não seria ótimo andar de BICICLETA a\n
+> toda velocidade na CICLOVIA?
+
+@ Route110_Text_HairStreamsBehindMe
+< How do you like the way my raven-\n
+< colored hair streams behind me?\p
+< I grew my hair out just for that.
+> O que acha dos meus cabelos negros\n
+> esvoaçando ao vento?\p
+> Deixei crescer só pra isso.
+
+@ Route110_Text_YouGotBikeFromRydel
+< Oh, hey, you got that BIKE from RYDEL!\p
+< Oh, it's glaringly obvious.\n
+< It says right on your bike…\p
+< RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\n
+< RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\p
+< RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\n
+< RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\p
+< RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\n
+< RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\p
+< RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\n
+< RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\p
+< RYDEL, RYDEL, RYDEL, RYDEL, RYDEL…\n
+< That name's everywhere.\p
+< You should ride it around all over\n
+< the place--it's good advertising!
+> Ei, essa BICICLETA veio do RYDEL!\p
+> Está na cara! É só ler o que está\n
+> escrito nela…\p
+> RYDEL! RYDEL! RYDEL! RYDEL! RYDEL!\n
+> RYDEL! RYDEL! RYDEL! RYDEL! RYDEL!\p
+> RYDEL! RYDEL! RYDEL! RYDEL! RYDEL!\n
+> RYDEL! RYDEL! RYDEL! RYDEL! RYDEL!\p
+> RYDEL! RYDEL! RYDEL! RYDEL! RYDEL!\n
+> RYDEL! RYDEL! RYDEL! RYDEL! RYDEL!\p
+> RYDEL! RYDEL! RYDEL! RYDEL! RYDEL!\n
+> RYDEL! RYDEL! RYDEL! RYDEL! RYDEL!\p
+> RYDEL! RYDEL! RYDEL! RYDEL! RYDEL…\n
+> O nome dele está por toda parte.\p
+> Você devia pedalar por aí com ela. É uma\n
+> ótima propaganda!
+
+@ Route110_Text_TwoRoads
+< The two roads, one above, one below…\p
+< A road each for people and POKéMON.\n
+< Perhaps that is right and fair.
+> Dois caminhos, um por cima, outro por\n
+> baixo…\p
+> Um para as pessoas, outro para os\n
+> POKéMON. Talvez seja o mais justo.
+
+@ Route110_Text_WalkOnTheLowRoad
+< I don't have a BIKE, so I'll take\n
+< a leisurely walk on the low road.
+> Não tenho BICICLETA, então vou\n
+> passear sem pressa pelo caminho de\l
+> baixo.
+
+@ Route110_Text_BikeTechniques
+< Learning techniques will make BIKE\n
+< riding even more fun.\p
+< There are some places that you can\n
+< reach only by using a BIKE technique.
+> Aprender manobras deixa os passeios de\n
+> BICICLETA ainda mais divertidos.\p
+> Há lugares a que só dá pra chegar\n
+> fazendo uma manobra de BICICLETA.
+
+@ Route110_Text_WhichShouldIChoose
+< Which should I choose?\p
+< Make a beeline for MAUVILLE on\n
+< CYCLING ROAD, or take the low road\l
+< and look for POKéMON?
+> Por onde eu vou?\p
+> Vou direto pra MAUVILLE pela CICLOVIA\n
+> ou procuro POKéMON pelo caminho de\l
+> baixo?
+
+@ Route110_Text_CyclingChallengeResultSummary
+< Number of collisions:\n
+< … … {STR_VAR_1}!\p
+< Total time:\n
+< … … {STR_VAR_2}!
+> Número de colisões:\n
+> … … {STR_VAR_1}!\p
+> Tempo total:\n
+> … … {STR_VAR_2}!
+
+@ Route110_Text_ChallengeReactionBest
+< Bravo! Splendid showing!\p
+< Your love of cycling comes from deep\n
+< within your heart.\l
+< You've shaken me to my very soul!
+> Bravo! Que desempenho esplêndido!\p
+> Seu amor pelo ciclismo vem do fundo do\n
+> coração. Fiquei comovido até a alma!
+
+@ Route110_Text_ChallengeReactionGood
+< Your technique is remarkable.\p
+< I suggest you speed up a bit while\n
+< still avoiding collisions.
+> Sua técnica é admirável.\p
+> Sugiro que aumente um pouco a\n
+> velocidade sem deixar de evitar as\l
+> colisões.
+
+@ Route110_Text_ChallengeReactionOk
+< I would consider you a work in\n
+< progress.\p
+< Still, I hope you don't forget the\n
+< sheer pleasure of cycling.
+> Eu diria que você ainda tem o que\n
+> aprender.\p
+> Mesmo assim, espero que nunca esqueça\n
+> o simples prazer de pedalar.
+
+@ Route110_Text_ChallengeReactionBad
+< My word… Your cycling skills border\n
+< on terrifying.\p
+< Most certainly, you need much more\n
+< practice riding.
+> Minha nossa… Seu jeito de pedalar chega\n
+> a dar medo.\p
+> Você certamente precisa de muito mais\n
+> prática.
+
+@ Route110_Text_ChallengeReactionWorst
+< …I am aghast…\p
+< You're perhaps not cut out for this\n
+< unfortunate cycling business.\p
+< You ought to give serious thought to\n
+< returning that BIKE to RYDEL.
+> …Estou sem palavras…\p
+> Talvez esse negócio de pedalar não seja\n
+> pra você.\p
+> Pense bem se não seria melhor devolver\n
+> a BICICLETA ao RYDEL.
+
+@ Route110_Text_RatedForNumberOfCollisions
+< This is CYCLING ROAD.\p
+< If you were to ride from MAUVILLE to\n
+< SLATEPORT on a MACH BIKE, you would\l
+< be rated for the number of collisions\l
+< and your total time.
+> Esta é a CICLOVIA.\p
+> Se pedalar de MAUVILLE até SLATEPORT\n
+> numa BIKE MACH, sua nota vai depender\l
+> do número de colisões e do tempo total.
+
+@ Route110_Text_AlwaysAimHigher
+< Regardless of the results, I count on\n
+< seeing more challenges from you.\l
+< Always aim higher!
+> Seja qual for o resultado, conto com\n
+> você para novos desafios. Tente sempre\l
+> se superar!
+
+@ Route110_Text_AcroBikesDoNotQualify
+< On this CYCLING ROAD, those riding\n
+< MACH BIKES are rated for their number\l
+< of collisions and their total times.\p
+< ACRO BIKES do not qualify for rating.\n
+< They are easy to turn, so it's not fair.
+> Nesta CICLOVIA, quem usa a BIKE MACH\n
+> recebe uma nota pelo número de colisões\l
+> e pelo tempo total.\p
+> A BIKE ACRO fica de fora. Fazer curvas\n
+> com ela é fácil demais. Não seria justo.
+
+@ Route110_Text_SlateportCitySign
+< ROUTE 110\n
+< {DOWN_ARROW} SLATEPORT CITY
+> ROTA 110\n
+> {DOWN_ARROW} CIDADE SLATEPORT
+
+@ Route110_Text_CyclingRoadSign
+< SEASIDE CYCLING ROAD
+> CICLOVIA À BEIRA-MAR
+
+@ Route110_Text_AquaWasHere
+< “TEAM AQUA was here!”\p
+< Someone painted that onto this sign,\n
+< but then someone else painted over it.\p
+< “TEAM MAGMA rules!” is what it\n
+< says now.
+> “A EQUIPE AQUA esteve aqui!”\p
+> Alguém pintou isso na placa, mas outra\n
+> pessoa pintou por cima.\p
+> Agora está escrito “A EQUIPE MAGMA é a\n
+> maior!”
+
+@ Route110_Text_Route103Sign
+< ROUTE 110\n
+< {LEFT_ARROW} ROUTE 103
+> ROTA 110\n
+> {LEFT_ARROW} ROTA 103
+
+@ Route110_Text_SeasideParkingSign
+< SEASIDE PARKING
+> ESTACIONAMENTO À BEIRA-MAR
+
+@ Route110_Text_MauvilleCitySign
+< ROUTE 110\n
+< {UP_ARROW} MAUVILLE CITY
+> ROTA 110\n
+> {UP_ARROW} CIDADE MAUVILLE
+
+@ Route110_Text_TrainerTipsPrlzSleep
+< TRAINER TIPS\p
+< The foe can be made helpless by\n
+< paralyzing it or causing it to sleep.\p
+< It is an important technique for\n
+< POKéMON battles.
+> DICAS DE TREINADOR\p
+> Paralisar o adversário ou fazê-lo\n
+> dormir pode deixá-lo sem reação.\p
+> É uma técnica importante nas batalhas\n
+> POKéMON.
+
+@ Route110_Text_TrainerTipsRegisterItems
+< TRAINER TIPS\p
+< The items in the BAG can be reorganized\n
+< by pressing SELECT.
+> DICAS DE TREINADOR\p
+> Aperte SELECT para reorganizar os\n
+> itens da MOCHILA.
+
+@ Route110_Text_TrickHouseSign
+< “Three steps {RIGHT_ARROW} and two steps {UP_ARROW}\n
+< to reach the wondrous TRICK HOUSE.”
+> “Três passos {RIGHT_ARROW} e dois passos {UP_ARROW} até a\n
+> incrível CASA DOS TRUQUES.”
+
+@ Route110_Text_BestRecord
+< THE BEST RECORD TO DATE…\p
+< No. of collisions: {STR_VAR_1}\p
+< Elapsed time: {STR_VAR_2}
+> MELHOR MARCA ATÉ HOJE…\p
+> Colisões: {STR_VAR_1}\p
+> Tempo: {STR_VAR_2}
+
+@ Route110_Text_ThereIsNoRecord
+< THE BEST RECORD TO DATE…\p
+< No one seems to have taken the\n
+< challenge. There is no record…
+> MELHOR MARCA ATÉ HOJE…\p
+> Parece que ninguém tentou o desafio.\n
+> Não há registro…
+
+@ Route110_Text_ImagineSeeingYouHere
+< PROF. BIRCH: Oh, {PLAYER}{KUN}!\n
+< Imagine seeing you here!\p
+< And where might my {RIVAL} be?
+> PROF. BIRCH: Ah, {PLAYER}{KUN}! Que surpresa\n
+> te encontrar aqui!\p
+> E por onde anda {RIVAL}?
+
+@ Route110_Text_HeardYouInstallMatchCall
+< Oh, I see!\n
+< You two are running separately.\l
+< Well, that's fine.\p
+< Oh, yes, I heard that your POKéNAV\n
+< had the MATCH CALL system installed.\p
+< Well, then, I should register you in\n
+< my POKéNAV as well.\p
+< That way, even when we're apart,\n
+< I can rate your POKéDEX anytime.\p
+< … … … … … …
+> Ah, entendi! Cada um seguiu seu caminho.\n
+> Tudo bem.\p
+> Ah, sim! Soube que instalaram o sistema\n
+> MATCH CALL no seu POKéNAV.\p
+> Então vou registrar você no meu\n
+> POKéNAV também.\p
+> Assim, mesmo de longe, posso avaliar sua\n
+> POKéDEX a qualquer hora.\p
+> … … … … … …
+
+@ Route110_Text_RegisteredBirchInPokenav
+< Registered PROF. BIRCH\n
+< in the POKéNAV.
+> O PROF. BIRCH foi registrado no\n
+> POKéNAV.
+
+@ Route110_Text_KeepAnEyeOutForRival
+< PROF. BIRCH: {PLAYER}{KUN}…\p
+< Please keep an eye out for my {RIVAL}.\n
+< … … … … … …\p
+< Well, I had better get going.\n
+< See you again, {PLAYER}{KUN}!
+> PROF. BIRCH: {PLAYER}{KUN}…\p
+> Fique de olho em {RIVAL} por mim, por\n
+> favor.\l
+> … … … … … …\p
+> Bom, é melhor eu ir. Até mais, {PLAYER}{KUN}!
+
+@ Route110_SeasideCyclingRoadNorthEntrance_Text_GoAllOutOnCyclingRoad
+< On CYCLING ROAD, you can go all out\n
+< and cycle as fast as you'd like.\p
+< It feels great to go that fast, but try\n
+< not to crash into anyone!
+> Na CICLOVIA, você pode dar tudo de si e\n
+> pedalar tão rápido quanto quiser.\p
+> É uma delícia ir tão depressa, mas tente\n
+> não bater em ninguém!
+
+@ Route110_SeasideCyclingRoadNorthEntrance_Text_TooDangerousToWalk
+< Sorry, you can't walk on CYCLING\n
+< ROAD. It's too dangerous.\p
+< Please come back with a BIKE.
+> Desculpe, mas não dá pra andar a pé na\n
+> CICLOVIA. É muito perigoso.\p
+> Volte com uma BICICLETA, por favor.
+
+@ Route110_SeasideCyclingRoadSouthEntrance_Text_GoAllOutOnCyclingRoad
+< On CYCLING ROAD, you can go all out\n
+< and cycle as fast as you'd like.\p
+< It feels great to go that fast, but try\n
+< not to crash into anyone!
+> Na CICLOVIA, você pode dar tudo de si e\n
+> pedalar tão rápido quanto quiser.\p
+> É uma delícia ir tão depressa, mas tente\n
+> não bater em ninguém!
+
+@ Route110_SeasideCyclingRoadSouthEntrance_Text_TooDangerousToWalk
+< Sorry, you can't walk on CYCLING\n
+< ROAD. It's too dangerous.\p
+< Please come back with a BIKE.
+> Desculpe, mas não dá pra andar a pé na\n
+> CICLOVIA. É muito perigoso.\p
+> Volte com uma BICICLETA, por favor.
+
+@ Route110_Text_JacobIntro
+< Whoa! Watch it!\n
+< I guess you're not used to BIKE racing.
+> Ei, cuidado! Pelo jeito você não tem\n
+> prática em corridas de BICICLETA.
+
+@ Route110_Text_JacobDefeated
+< Whoa!\n
+< My brakes failed!
+> Opa! Meu freio falhou!
+
+@ Route110_Text_JacobPostBattle
+< Flat tires and brake problems can\n
+< cause serious injury!\l
+< Inspect your BIKE for problems!
+> Pneus furados e freios com defeito\n
+> podem causar acidentes graves! Faça\l
+> uma revisão na sua BICICLETA!
+
+@ Route110_Text_AnthonyIntro
+< Yo, you!\n
+< Can you keep up with my speed?
+> Ei, você! Consegue me acompanhar?
+
+@ Route110_Text_AnthonyDefeated
+< Crash and burn!
+> Que tombo!
+
+@ Route110_Text_AnthonyPostBattle
+< Speed alone won't let me win at POKéMON.\n
+< I need to reconsider this…
+> Só velocidade não basta pra vencer uma\n
+> batalha POKéMON. Preciso rever isso…
+
+@ Route110_Text_BenjaminIntro
+< Don't panic if your BIKE's going fast!
+> Não entre em pânico se a BICICLETA\n
+> pegar velocidade!
+
+@ Route110_Text_BenjaminDefeated
+< I shouldn't panic during POKéMON\n
+< battles…
+> Não posso entrar em pânico nas\n
+> batalhas POKéMON…
+
+@ Route110_Text_BenjaminPostBattle
+< There's no need to panic or stress.\n
+< Take it easy. There's plenty of time.
+> Nada de pânico nem estresse. Vá com\n
+> calma, temos tempo de sobra.
+
+@ Route110_Text_BenjaminRegister
+< I'll keep chugging on without stressing.\n
+< Give me a shout if you're up to it.
+> Vou seguir em frente sem estresse. Se\n
+> quiser tentar, é só me chamar.
+
+@ Route110_Text_BenjaminRematchIntro
+< Aren't you going a little too fast?\n
+< Take it easy and let's battle.
+> Não está indo depressa demais? Vá com\n
+> calma e vamos batalhar.
+
+@ Route110_Text_BenjaminRematchDefeated
+< I didn't panic, but I still lost…
+> Não entrei em pânico e mesmo assim\n
+> perdi…
+
+@ Route110_Text_BenjaminRematchPostBattle
+< There's no need to panic or stress.\n
+< Take it easy. There's plenty of time.
+> Nada de pânico nem estresse. Vá com\n
+> calma, temos tempo de sobra.
+
+@ Route110_Text_AbigailIntro
+< The triathlon is hard in the extreme.\p
+< You have to complete the three events\n
+< of swimming, cycling, and running.
+> O triatlo é uma prova duríssima.\p
+> É preciso completar três etapas:\n
+> natação, ciclismo e corrida.
+
+@ Route110_Text_AbigailDefeated
+< POKéMON battles are hard, too!
+> As batalhas POKéMON também são duras!
+
+@ Route110_Text_AbigailPostBattle
+< I'm exhausted, so I need a break.\n
+< It's important to get proper rest.
+> Estou sem forças, preciso parar um\n
+> pouco. Descansar bem é importante.
+
+@ Route110_Text_AbigailRegister
+< You know, I like you!\n
+< Let's have a rematch on CYCLING ROAD.
+> Sabe, gostei de você! Vamos marcar uma\n
+> revanche na CICLOVIA.
+
+@ Route110_Text_AbigailRematchIntro
+< Isn't it neat to hold a battle while\n
+< cycling?
+> Não é legal batalhar enquanto a gente\n
+> pedala?
+
+@ Route110_Text_AbigailRematchDefeated
+< Wow…\n
+< How could you be so strong?
+> Nossa… De onde vem tanta força?
+
+@ Route110_Text_AbigailRematchPostBattle
+< Were you going after a record?\p
+< I'm sorry if I held you up!
+> Estava tentando bater um recorde?\p
+> Desculpe se te atrasei!
+
+@ Route110_Text_JasmineIntro
+< I've been riding without stopping.\n
+< My thighs are like rocks!
+> Estou pedalando sem parar. Minhas\n
+> coxas estão duras como pedra!
+
+@ Route110_Text_JasmineDefeated
+< I'm worried about muscle cramps…
+> Tenho medo de ter uma cãibra…
+
+@ Route110_Text_JasminePostBattle
+< Oh, you have some GYM BADGES?\n
+< No wonder you're so strong!
+> Ah, você já tem INSÍGNIAS DE GINÁSIO?\n
+> Isso explica tanta força!
+
+@ Route110_Text_EdwardIntro
+< I have foreseen your intentions!\n
+< I cannot possibly lose!
+> Previ suas intenções! É impossível eu\n
+> perder!
+
+@ Route110_Text_EdwardDefeated
+< I failed to prophesize my own demise!
+> Não previ minha própria ruína!
+
+@ Route110_Text_EdwardPostBattle
+< I see your future…\p
+< Hmm…\n
+< I see a shining light…
+> Vejo seu futuro…\p
+> Hum… Vejo uma luz brilhante…
+
+@ Route110_Text_JaclynIntro
+< Ahahahaha!\n
+< I'll dazzle you with my wonders!
+> Ahahaha! Vou te ofuscar com minhas\n
+> maravilhas!
+
+@ Route110_Text_JaclynDefeated
+< I wondrously lost!
+> Que derrota maravilhosa!
+
+@ Route110_Text_JaclynPostBattle
+< You managed to win only because it was\n
+< a wonder! Yes, a wonder!\l
+< Don't think you can win all the time!
+> Você só ganhou por milagre! Isso mesmo,\n
+> um milagre! Não pense que vai ganhar\l
+> sempre!
+
+@ Route110_Text_EdwinIntro
+< Could I see your POKéMON?\n
+< Just one look, please?
+> Posso ver seus POKéMON? Só uma\n
+> olhadinha, por favor!
+
+@ Route110_Text_EdwinDefeated
+< I wanted to complete\n
+< my collection…
+> Eu queria completar minha coleção…
+
+@ Route110_Text_EdwinPostBattle
+< When I see a POKéMON that I don't know,\n
+< my passion as a collector is ignited!
+> Quando vejo um POKéMON que não\n
+> conheço, minha paixão de colecionador\l
+> pega fogo!
+
+@ Route110_Text_EdwinRegister
+< I like collecting MATCH CALL\n
+< registrations, too…
+> Também gosto de colecionar contatos no\n
+> MATCH CALL…
+
+@ Route110_Text_EdwinRematchIntro
+< Hi, have you caught any new POKéMON?\p
+< Could I see your POKéMON?\n
+< Just one look, please?
+> Oi, pegou algum POKéMON novo?\p
+> Posso ver seus POKéMON? Só uma\n
+> olhadinha, por favor!
+
+@ Route110_Text_EdwinRematchDefeated
+< Your POKéMON…\n
+< I envy you.
+> Seus POKéMON… Que inveja!
+
+@ Route110_Text_EdwinRematchPostBattle
+< Oh, I long to make all rare POKéMON\n
+< mine!
+> Ah, como eu queria ter todos os POKéMON\n
+> raros!
+
+@ Route110_Text_DaleIntro
+< Hey!\n
+< Don't sneak up behind me like that!
+> Ei! Não chegue de fininho por trás de\n
+> mim!
+
+@ Route110_Text_DaleDefeated
+< I lost!\n
+< Drat!
+> Perdi! Droga!
+
+@ Route110_Text_DalePostBattle
+< Fishing is all about concentration.\n
+< You have to focus on the floater.
+> Pescar exige concentração. Você tem\n
+> que ficar de olho na boia.
+
+@ Route110_Text_IsabelIntro
+< Ahahaha! I would go anywhere to show\n
+< off my delightful POKéMON.
+> Ahahaha! Eu iria a qualquer lugar pra\n
+> exibir meus adoráveis POKéMON.
+
+@ Route110_Text_IsabelDefeated
+< Oh, dear, this won't do.
+> Ah, não! Assim não dá.
+
+@ Route110_Text_IsabelPostBattle
+< Rather than battling, perhaps I should\n
+< show off my POKéMON at the FAN CLUB.
+> Em vez de batalhar, talvez eu devesse\n
+> exibir meus POKéMON no FÃ-CLUBE.
+
+@ Route110_Text_IsabelRegister
+< That wasn't close to what I could\n
+< do to show off my POKéMON.\p
+< I'll have you as my captive audience\n
+< as often as possible!
+> Nem deu pra mostrar do que meus\n
+> POKéMON são capazes.\p
+> Sempre que puder, vou chamar você pra\n
+> ser minha plateia cativa!
+
+@ Route110_Text_IsabelRematchIntro
+< Ahahahaha! I would be happy to show\n
+< off my POKéMON as often as you like!
+> Ahahaha! Vou adorar exibir meus\n
+> POKéMON quantas vezes você quiser!
+
+@ Route110_Text_IsabelRematchDefeated
+< Oh, dear, this won't do.
+> Ah, não! Assim não dá.
+
+@ Route110_Text_IsabelRematchPostBattle
+< I don't think that I could ever stop\n
+< from showing off my POKéMON.\p
+< But I like to battle, too!
+> Acho que nunca vou conseguir parar de\n
+> exibir meus POKéMON.\p
+> Mas gosto de batalhar também!
+
+@ Route110_Text_TimmyIntro
+< I found some cool POKéMON in the grass\n
+< around here!
+> Achei uns POKéMON bem legais na grama\n
+> aqui perto!
+
+@ Route110_Text_TimmyDefeated
+< Being cool isn't enough to win…
+> Só ser legal não garante a vitória…
+
+@ Route110_Text_TimmyPostBattle
+< It's hard to battle with POKéMON you\n
+< just caught.
+> É difícil batalhar com POKéMON que você\n
+> acabou de pegar.
+
+@ Route110_Text_AlyssaIntro
+< I fell off CYCLING ROAD…\p
+< I'll get over my embarrassment by\n
+< battling with you!
+> Caí da CICLOVIA…\p
+> Vou batalhar com você pra esquecer a\n
+> vergonha!
+
+@ Route110_Text_AlyssaDefeated
+< Oops!\n
+< I ended up losing!
+> Opa! Acabei perdendo!
+
+@ Route110_Text_AlyssaPostBattle
+< Falling… Losing…\n
+< This is so humiliating for me!
+> Cair… Perder… Que humilhação!
+
+@ Route110_Text_JosephIntro
+< Okay! Full-throttle time! If you can't\n
+< groove, you get left behind!
+> Agora é a toda! Quem não entrar no ritmo\n
+> vai ficar pra trás!
+
+@ Route110_Text_JosephDefeated
+< You got into the groove all right…
+> Você entrou mesmo no ritmo…
+
+@ Route110_Text_JosephPostBattle
+< This isn't going to bring me down!\n
+< Losing has made me a better man!
+> Isso não vai me derrubar! A derrota me\n
+> fez um homem melhor!
+
+@ Route110_Text_KalebIntro
+< When cute POKéMON help each other…\n
+< You won't see a more adorable sight!
+> Quando POKéMON fofos se ajudam… Não\n
+> há cena mais adorável!
+
+@ Route110_Text_KalebDefeated
+< Have you no compassion or pity?
+> Você não tem pena nem compaixão?
+
+@ Route110_Text_KalebPostBattle
+< Okay, okay, you've done the best you\n
+< could, my pretties.
+> Tudo bem, tudo bem. Vocês deram o\n
+> melhor de si, minhas gracinhas.

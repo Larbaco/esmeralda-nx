@@ -229,6 +229,17 @@ static long fact_species(long slot)
     return party_data(slot, MON_DATA_SPECIES);
 }
 
+static long fact_knows(long move)
+{
+    long count = 0;
+
+    for (int slot = 0; slot < gPlayerPartyCount && slot < PARTY_SIZE; slot++) {
+        for (int i = 0; i < MAX_MON_MOVES; i++)
+            count += party_data(slot, MON_DATA_MOVE1 + i) == move;
+    }
+    return count;
+}
+
 static long fact_flag(long id)
 {
     if (!save_blocks_ready() || id < 0 || id > 0xFFFF)
@@ -332,6 +343,7 @@ const struct rg_fact rg_facts[] = {
     {"hp_pct", RG_NUMBER, RG_NUMBER, "hp_pct:SLOT, HP as a percentage of the maximum", fact_hp_pct},
     {"choosing", RG_NONE, RG_NUMBER, "1 while the player picks a battle action", fact_battle_choosing},
     {"species", RG_NUMBER, RG_NUMBER, "species:SLOT, a SPECIES_* constant", fact_species},
+    {"knows", RG_NUMBER, RG_NUMBER, "knows:MOVE_*, how many party Pokemon know the move", fact_knows},
     {"flag", RG_NUMBER, RG_NUMBER, "flag:FLAG_*, 0 or 1", fact_flag},
     {"var", RG_NUMBER, RG_NUMBER, "var:VAR_*", fact_var},
     {"bag", RG_NUMBER, RG_NUMBER, "bag:ITEM_*, how many the bag holds", fact_bag},

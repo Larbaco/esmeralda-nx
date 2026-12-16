@@ -1,0 +1,28 @@
+# PARTY/PC MENUS, the PC (tests/qol-w3b/run.sh), from the menus replay's save:
+# the PC's first entry is MOVE POKEMON with the toggle, WITHDRAW POKEMON
+# without it. A on it and back: the box screen's last mode says which.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+walk-to 20 16
+wait-until field max 300
+walk-to 10 2
+face UP
+press A until task:script_menu.c:Task_HandleMultichoiceInput max 600
+press A until task:pokemon_storage_system.c:Task_PCMainMenu max 600
+wait 30
+wait-until !fade max 600
+screenshot pc-menu
+press A until task:pokemon_storage_system.c:Task_PokeStorageMain & !fade max 600
+wait 30
+press B until task:pokemon_storage_system.c:Task_PCMainMenu & !fade max 1200
+goto on if setting:PORT_SETTING_QOL_PARTY_SHORTCUTS=PORT_QOL_ON
+expect u8:pokemon_storage_system.c:sPreviousBoxOption=0
+goto done
+label on
+expect u8:pokemon_storage_system.c:sPreviousBoxOption=2
+label done
+wait 30
+screenshot pc-menu-back
+press B until field & !locked max 1200

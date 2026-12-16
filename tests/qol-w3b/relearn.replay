@@ -1,0 +1,39 @@
+# PARTY RELEARN (tests/qol-w3b/run.sh), from a fixture of the menus replay's
+# save: 2 HEART SCALEs, Mudkip has forgotten GROWL. A on Mudkip: with the
+# toggle, RELEARN opens the Move Relearner, GROWL is learned, one HEART SCALE
+# paid, and the party menu is back; without it the fourth entry is CANCEL.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+expect bag:ITEM_HEART_SCALE=2
+press START until task:Task_ShowStartMenu max 300
+press DOWN until u8:start_menu.c:sStartMenuCursorPos=1 max 300
+press A until cb2=CB2_UpdatePartyMenu max 600
+wait 30
+wait-until !fade max 600
+press A until task:party_menu.c:Task_HandleSelectionMenuInput max 300
+wait 10
+screenshot relearn-actions
+# SUMMARY, SWITCH, ITEM, NICKNAME with PARTY/PC MENUS, then RELEARN or CANCEL
+press DOWN 3
+goto nickname if setting:PORT_SETTING_QOL_PARTY_SHORTCUTS=PORT_QOL_ON
+goto chosen
+label nickname
+press DOWN
+label chosen
+goto relearn if setting:PORT_SETTING_QOL_PARTY_RELEARN=PORT_QOL_ON
+press A until task:party_menu.c:Task_HandleChooseMonInput max 300
+expect bag:ITEM_HEART_SCALE=2 & cb2=CB2_UpdatePartyMenu
+goto done
+label relearn
+press A until cb2=move_relearner.c:CB2_MoveRelearnerMain max 600
+wait 30
+wait-until !fade max 600
+screenshot relearn-list
+press A until cb2=CB2_UpdatePartyMenu & !fade max 1800
+wait 30
+screenshot relearn-back
+expect bag:ITEM_HEART_SCALE=1
+label done
+press B until cb2=CB2_Overworld & !fade max 1200

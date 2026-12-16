@@ -1,0 +1,621 @@
+@ Underwater_SeafloorCavern_Text_SubExplorer1
+< “SUBMARINE EXPLORER 1” is painted\n
+< on the hull.\p
+< This is the submarine TEAM AQUA\n
+< stole in SLATEPORT!\p
+< TEAM AQUA must have gone\n
+< ashore here.
+> No casco está escrito “SUBMARINO\n
+> EXPLORER 1”.\p
+> É o submarino que a EQUIPE AQUA roubou\n
+> em SLATEPORT!\p
+> A EQUIPE AQUA deve ter desembarcado\n
+> aqui.
+
+@ SeafloorCavern_Entrance_Text_HearMagmaNearMossdeep
+< Hey!\n
+< I remember your face!\p
+< If you're here, it must mean that\n
+< you're about to mess with us again!\p
+< A punk like you, do you really think\n
+< you can take on TEAM AQUA?\p
+< I'd say you're too early by about\n
+< a trillion years!\p
+< You're a perfect fit for the likes of\n
+< TEAM MAGMA!\p
+< Speaking of TEAM MAGMA, I hear they\n
+< were spotted near MOSSDEEP.\p
+< That bunch of goons, they sure don't\n
+< look good near the sea!
+> Ei! Lembro dessa cara!\p
+> Se você está aqui, é porque vai se meter\n
+> com a gente de novo!\p
+> Acha mesmo que uma criança como você\n
+> pode enfrentar a EQUIPE AQUA?\p
+> Ainda falta um trilhão de anos pra isso!\p
+> Você combina mesmo é com a turma da\n
+> EQUIPE MAGMA!\p
+> Por falar na EQUIPE MAGMA, ouvi dizer\n
+> que viram o pessoal deles perto de\l
+> MOSSDEEP.\p
+> Aquele bando de patetas não combina\n
+> nada com o mar!
+
+@ SeafloorCavern_Entrance_Text_HearMagmaNearMossdeepShort
+< A punk like you, do you really think\n
+< you can take on TEAM AQUA?\p
+< I'd say you're too early by about\n
+< a trillion years!\p
+< You're a perfect fit for the likes of\n
+< TEAM MAGMA!\p
+< Speaking of TEAM MAGMA, I hear they\n
+< were spotted near MOSSDEEP.\p
+< That bunch of goons, they sure don't\n
+< look good near the sea!
+> Acha mesmo que uma criança como você\n
+> pode enfrentar a EQUIPE AQUA?\p
+> Ainda falta um trilhão de anos pra isso!\p
+> Você combina mesmo é com a turma da\n
+> EQUIPE MAGMA!\p
+> Por falar na EQUIPE MAGMA, ouvi dizer\n
+> que viram o pessoal deles perto de\l
+> MOSSDEEP.\p
+> Aquele bando de patetas não combina\n
+> nada com o mar!
+
+@ SeafloorCavern_Room1_Text_Grunt1Intro
+< We don't need a kid around!\n
+< Go on home already!
+> Aqui não é lugar de criança! Vá logo pra\n
+> casa!
+
+@ SeafloorCavern_Room1_Text_Grunt1Defeat
+< I want to go home…
+> Quero ir pra casa…
+
+@ SeafloorCavern_Room1_Text_Grunt1PostBattle
+< I want to get a promotion so I can\n
+< boss around the GRUNTS…
+> Quero uma promoção pra poder mandar\n
+> nos RECRUTAS…
+
+@ SeafloorCavern_Room1_Text_Grunt2Intro
+< That submarine… It's tiny inside.\n
+< I'm sore all over!
+> Aquele submarino… É minúsculo por\n
+> dentro. Estou com o corpo todo doendo!
+
+@ SeafloorCavern_Room1_Text_Grunt2Defeat
+< Losing makes me sore!
+> Perder também dói!
+
+@ SeafloorCavern_Room1_Text_Grunt2PostBattle
+< That submarine we jacked, man,\n
+< it's brutal as a ride.\l
+< It's way too tight in there!
+> Rapaz, viajar no submarino que a gente\n
+> roubou é uma tortura. Que aperto lá\l
+> dentro!
+
+@ SeafloorCavern_Room3_Text_ShellyIntro
+< Ahahahaha!\p
+< How did you manage to get here without\n
+< a submarine?\l
+< What an impressive child!\p
+< But… It won't do to have you\n
+< meddling about here.\p
+< And, I do want payback for what\n
+< happened at the WEATHER INSTITUTE…\p
+< I'm going to give you a little taste\n
+< of pain! Resign yourself to it!
+> Ahahahaha!\p
+> Como conseguiu chegar aqui sem\n
+> submarino? Que criança impressionante!\p
+> Mas… Não podemos deixar você se\n
+> intrometer por aqui.\p
+> E eu quero dar o troco pelo que\n
+> aconteceu no INSTITUTO DO CLIMA…\p
+> Isso vai doer um pouquinho! É melhor ir\n
+> se conformando!
+
+@ SeafloorCavern_Room3_Text_ShellyDefeat
+< Ahahahaha!\p
+< Ouch!
+> Ahahahaha!\p
+> Ai!
+
+@ SeafloorCavern_Room3_Text_ShellyPostBattle
+< Ahahahaha!\n
+< You're so darn strong.\p
+< It's terribly disappointing that you're\n
+< not a TEAM AQUA member.\p
+< You could have enjoyed the fabulous\n
+< world our BOSS has promised as\l
+< one of us…
+> Ahahahaha! Você é forte demais.\p
+> Que pena você não fazer parte da\n
+> EQUIPE AQUA.\p
+> Poderia aproveitar com a gente o mundo\n
+> fabuloso que o nosso CHEFE prometeu…
+
+@ SeafloorCavern_Room3_Text_Grunt5Intro
+< For our dream to become real, we need\n
+< the power of POKéMON.\p
+< But meddlers like you use the power of\n
+< POKéMON to mess with us even at\l
+< a place like this!\p
+< Life just doesn't work the way we\n
+< need it to!
+> Pra realizar nosso sonho, precisamos do\n
+> poder dos POKéMON.\p
+> Mas até num lugar desses aparece gente\n
+> como você usando o poder dos POKéMON\l
+> pra atrapalhar a gente!\p
+> A vida não é mesmo como a gente quer!
+
+@ SeafloorCavern_Room3_Text_Grunt5Defeat
+< Gwah!
+> Uá!
+
+@ SeafloorCavern_Room3_Text_Grunt5PostBattle
+< You know, we don't dare question\n
+< the motives of our leader.\p
+< But here you are, just some punk,\n
+< going up against our BOSS.\p
+< Maybe…\n
+< You must be something…
+> Sabe, a gente não ousa questionar os\n
+> motivos do nosso líder.\p
+> E aí vem uma criança qualquer e\n
+> enfrenta o nosso CHEFE.\p
+> Talvez… Você deve ter algo de especial…
+
+@ SeafloorCavern_Room4_Text_Grunt3Intro
+< Who are you?\n
+< Where did you come in from?
+> Quem é você? Por onde entrou?
+
+@ SeafloorCavern_Room4_Text_Grunt3Defeat
+< Lost it…
+> Perdi…
+
+@ SeafloorCavern_Room4_Text_Grunt3PostBattle
+< I can't find the way out!\p
+< I'm not afraid. Don't get me wrong!
+> Não acho a saída!\p
+> Mas não pense que estou com medo!
+
+@ SeafloorCavern_Room4_Text_Grunt4Intro
+< Who are you?\n
+< Where do you think you're going?
+> Quem é você? Aonde pensa que vai?
+
+@ SeafloorCavern_Room4_Text_Grunt4Defeat
+< I failed to win!
+> Não consegui vencer!
+
+@ SeafloorCavern_Room4_Text_Grunt4PostBattle
+< My partner forgot the map in that\n
+< submarine!\p
+< How's that for being useless?
+> Meu parceiro esqueceu o mapa naquele\n
+> submarino!\p
+> Dá pra ser mais inútil?
+
+@ SeafloorCavern_Room9_Text_ArchieHoldItRightThere
+< ARCHIE: Hold it right there.
+> ARCHIE: Alto lá.
+
+@ SeafloorCavern_Room9_Text_ArchieSoItWasYou
+< ARCHIE: Fufufu…\n
+< So it was you, after all.
+> ARCHIE: Hehehe… Então era você mesmo.
+
+@ SeafloorCavern_Room9_Text_ArchieBeholdKyogre
+< ARCHIE: Behold!\p
+< See how beautiful it is, the sleeping\n
+< form of the ancient POKéMON KYOGRE!\p
+< I have waited so long for this day to\n
+< come…
+> ARCHIE: Contemple!\p
+> Veja que beleza, o POKéMON ancestral\n
+> KYOGRE adormecido!\p
+> Esperei tanto por este dia…
+
+@ SeafloorCavern_Room9_Text_ArchieYouMustDisappear
+< ARCHIE: It surprises me, how you've\n
+< managed to chase me here.\p
+< But that's all over now.\p
+< For the realization of my dream,\n
+< you must disappear now!
+> ARCHIE: É surpreendente que tenha\n
+> conseguido me seguir até aqui.\p
+> Mas agora acabou.\p
+> Para que meu sonho se realize, você\n
+> precisa desaparecer!
+
+@ SeafloorCavern_Room9_Text_ArchieDefeat
+< What?!\n
+< I lost to a mere child like you?!
+> O quê?! Perdi para uma simples criança\n
+> como você?!
+
+@ SeafloorCavern_Room9_Text_ArchieWithThisRedOrb
+< ARCHIE: Fufufu…\p
+< I commend you. I must recognize that\n
+< you are truly gifted.\p
+< But!\n
+< I have this in my possession!\p
+< With this RED ORB, I can make KYOGRE…
+> ARCHIE: Hehehe…\p
+> Meus parabéns. Preciso reconhecer que\n
+> você tem um dom.\p
+> Mas! Veja o que tenho em mãos!\p
+> Com este ORBE VERMELHO, posso fazer\n
+> KYOGRE…
+
+@ SeafloorCavern_Room9_Text_RedOrbShinesByItself
+< The RED ORB suddenly began shining\n
+< by itself!
+> De repente, o ORBE VERMELHO começou a\n
+> brilhar sozinho!
+
+@ SeafloorCavern_Room9_Text_ArchieWhereDidKyogreGo
+< ARCHIE: What?!\p
+< I didn't do anything.\n
+< Why did the RED ORB…\p
+< Where did KYOGRE go?
+> ARCHIE: O quê?!\p
+> Eu não fiz nada. Por que o ORBE\n
+> VERMELHO…\p
+> Aonde foi KYOGRE?
+
+@ SeafloorCavern_Room9_Text_ArchieAMessageFromOutside
+< ARCHIE: Hm? It's a message from our\n
+< members outside…
+> ARCHIE: Hum? Uma mensagem do nosso\n
+> pessoal lá de fora…
+
+@ SeafloorCavern_Room9_Text_ArchieWhatRainingTooHard
+< ARCHIE: Yes, what is it?\p
+< Hm…\n
+< It's raining heavily?\p
+< Good… That should have happened.\n
+< That is why we awakened KYOGRE,\l
+< to realize TEAM AQUA's vision of\l
+< expanding the sea.\p
+< What?!\p
+< It's raining far harder than we\n
+< envisioned? You're in danger?\p
+< That can't be…\n
+< That's just not possible…\p
+< Hold your position and monitor\n
+< the situation!
+> ARCHIE: Sim, o que foi?\p
+> Hum… Está chovendo muito?\p
+> Ótimo… Era o esperado. Despertamos\n
+> KYOGRE justamente para realizar o\l
+> sonho da EQUIPE AQUA de expandir o mar.\p
+> O quê?!\p
+> Está chovendo muito mais do que\n
+> previmos? Vocês correm perigo?\p
+> Não pode ser… Isso é impossível…\p
+> Fiquem onde estão e acompanhem a\n
+> situação!
+
+@ SeafloorCavern_Room9_Text_ArchieWhyDidKyogreDisappear
+< ARCHIE: There's something wrong…\p
+< The RED ORB is supposed to awaken\n
+< and control KYOGRE…\p
+< But… Why?\n
+< Why did KYOGRE disappear?\p
+< Why?!
+> ARCHIE: Tem algo errado…\p
+> O ORBE VERMELHO deveria despertar e\n
+> controlar KYOGRE…\p
+> Mas… Por quê? Por que KYOGRE\n
+> desapareceu?\p
+> Por quê?!
+
+@ SeafloorCavern_Room9_Text_MaxieWhatHaveYouWrought
+< MAXIE: What have you wrought?\p
+< ARCHIE… You've finally awoken KYOGRE,\n
+< haven't you?\p
+< What will happen to the world if this\n
+< downpour continues for all eternity?\p
+< The world's landmass will drown in\n
+< the deepening sea…
+> MAXIE: O que foi que você fez?\p
+> ARCHIE… Finalmente despertou KYOGRE,\n
+> não foi?\p
+> O que vai acontecer com o mundo se esse\n
+> dilúvio durar para sempre?\p
+> O mar vai subir e engolir toda a terra\n
+> firme do planeta…
+
+@ SeafloorCavern_Room9_Text_ArchieDontGetAllHighAndMighty
+< ARCHIE: W-what?!\n
+< Don't get all high and mighty with me!\p
+< Wasn't it you, TEAM MAGMA, that\n
+< infuriated GROUDON?\p
+< So long as I have this RED ORB,\n
+< I should be able to control KYOGRE…\p
+< I should be able to control it…
+> ARCHIE: O-o quê?! Não venha bancar o\n
+> superior comigo!\p
+> Não foram vocês, da EQUIPE MAGMA, que\n
+> enfureceram GROUDON?\p
+> Enquanto eu tiver o ORBE VERMELHO,\n
+> devo ser capaz de controlar KYOGRE…\p
+> Devo ser capaz…
+
+@ SeafloorCavern_Room9_Text_MaxieWeDontHaveTimeToArgue
+< MAXIE: We don't have the time to\n
+< argue about it here!\p
+< Get outside and see for yourself!\p
+< See if what you've wrought is the\n
+< world that we desired!
+> MAXIE: Não temos tempo para discutir\n
+> aqui!\p
+> Saia e veja com seus próprios olhos!\p
+> Veja se o que você criou é o mundo que\n
+> tanto desejávamos!
+
+@ SeafloorCavern_Room9_Text_MaxieComeOnPlayer
+< MAXIE: {PLAYER}, come on, you have\n
+< to get out of here, too!
+> MAXIE: {PLAYER}, vamos! Você também\n
+> precisa sair daqui!
+
+@ Route128_Text_ArchieWhatHappened
+< ARCHIE: What happened…\n
+< What is this wretched scene…\p
+< Did I…make a horrible mistake?
+> ARCHIE: O que aconteceu… Que cena\n
+> terrível é essa…\p
+> Será que eu… cometi um erro horrível?
+
+@ Route128_Text_ArchieIOnlyWanted
+< I…\n
+< I only wanted…
+> Eu… Eu só queria…
+
+@ Route128_Text_MaxieDoYouUnderstandNow
+< MAXIE: Do you understand now,\n
+< ARCHIE?\p
+< Do you finally see how disastrous\n
+< your dream turned out to be?\p
+< We have to hurry! We have to do\n
+< something before the situation goes\l
+< completely out of control!
+> MAXIE: Agora entende, ARCHIE?\p
+> Finalmente vê o desastre que o seu\n
+> sonho causou?\p
+> Depressa! Precisamos agir antes que a\n
+> situação fuja totalmente do controle!
+
+@ Route128_Text_MaxieResposibilityFallsToArchieAndMe
+< MAXIE: {PLAYER}, don't say anything.\p
+< I know that I have no right to be\n
+< critical of ARCHIE…\p
+< But the way things are now, I doubt\n
+< that we humans will be capable of\l
+< doing anything about it.\p
+< But neither can we stand by and\n
+< just watch helplessly.\p
+< The responsibility for putting an end\n
+< to this falls to ARCHIE and me…
+> MAXIE: {PLAYER}, não diga nada.\p
+> Sei que não tenho o direito de criticar\n
+> o ARCHIE…\p
+> Do jeito que as coisas estão, duvido\n
+> que nós, humanos, possamos fazer\l
+> alguma coisa.\p
+> Mas também não podemos ficar de braços\n
+> cruzados, assistindo a tudo sem reagir.\p
+> Cabe a mim e ao ARCHIE pôr um fim a\n
+> isso…
+
+@ Route128_Text_MaxieThisDefiesBelief
+< MAXIE: This defies belief…\p
+< Those super-ancient POKéMON…\p
+< Their power is unbelievable.\n
+< They've upset the balance of nature…
+> MAXIE: Inacreditável…\p
+> Aqueles POKéMON ancestrais…\p
+> É difícil acreditar em tamanho poder.\n
+> Eles romperam o equilíbrio da natureza…
+
+@ Route128_Text_StevenWhatIsHappening
+< STEVEN: {PLAYER}{KUN}!\n
+< What is happening?
+> STEVEN: {PLAYER}{KUN}! O que está\n
+> acontecendo?
+
+@ Route128_Text_StevenWholeWorldWillDrown
+< This is terrible…\p
+< After the scorching heat wave ended,\n
+< this deluge began.\p
+< If this doesn't stop, all of HOENN…\n
+< No, the whole world will drown.\p
+< This huge rain cloud is spreading\n
+< from above SOOTOPOLIS…\p
+< What in the world is taking place there?\p
+< There's no point arguing here…\n
+< SOOTOPOLIS might provide answers…
+> Que horror…\p
+> Foi só a onda de calor escaldante\n
+> passar que começou este dilúvio.\p
+> Se isso não parar, toda a região de\n
+> HOENN… Não, o mundo inteiro vai ficar\l
+> debaixo d'água.\p
+> Essa nuvem imensa de chuva está se\n
+> espalhando a partir de SOOTOPOLIS…\p
+> O que será que está acontecendo lá?\p
+> Não adianta discutir aqui… Talvez a\n
+> resposta esteja em SOOTOPOLIS…
+
+@ Route128_Text_StevenImGoingToSootopolis
+< {PLAYER}{KUN}…\n
+< I don't know what you intend to do,\l
+< but don't do anything reckless.\p
+< Okay.\n
+< I'm going to SOOTOPOLIS.
+> {PLAYER}{KUN}… Não sei o que pretende\n
+> fazer, mas não cometa nenhuma\l
+> imprudência.\p
+> Muito bem. Vou para SOOTOPOLIS.
+
+@ CaveOfOrigin_B1F_Text_WallaceStory
+< Ah, so you are {PLAYER}{KUN}?\n
+< I've heard tales of your exploits.\p
+< My name is WALLACE.\p
+< I was once the GYM LEADER of\n
+< SOOTOPOLIS, but something came up.\p
+< So now, I've entrusted my mentor JUAN\n
+< with the GYM's operation.\p
+< … … … … … …\n
+< … … … … … …\p
+< GROUDON and KYOGRE, the two POKéMON\n
+< wreaking havoc here, are considered\l
+< to be super-ancient POKéMON.\p
+< But there aren't just two super-\n
+< ancient POKéMON.\p
+< There is one more somewhere.\p
+< Somewhere, there is a super-\n
+< ancient POKéMON named RAYQUAZA.\p
+< It's said that it was RAYQUAZA that\n
+< becalmed the two combatants in\l
+< the distant past.\p
+< But even I have no clue as to\n
+< RAYQUAZA's whereabouts…
+> Ah, então você é {PLAYER}{KUN}? Já ouvi\n
+> histórias sobre suas façanhas.\p
+> Meu nome é WALLACE.\p
+> Eu era o LÍDER DO GINÁSIO de\n
+> SOOTOPOLIS, mas surgiu um imprevisto.\p
+> Por isso, confiei o comando do GINÁSIO\n
+> ao meu mestre, JUAN.\p
+> … … … … … …\n
+> … … … … … …\p
+> GROUDON e KYOGRE, os dois POKéMON que\n
+> estão causando todo esse caos, são\l
+> considerados POKéMON ancestrais.\p
+> Mas não existem só dois POKéMON\n
+> ancestrais.\p
+> Há mais um em algum lugar.\p
+> Em algum lugar, existe um POKéMON\n
+> ancestral chamado RAYQUAZA.\p
+> Dizem que foi RAYQUAZA quem acalmou os\n
+> dois adversários num passado distante.\p
+> Mas nem eu tenho ideia de onde\n
+> RAYQUAZA está…
+
+@ CaveOfOrigin_B1F_Text_WhereIsRayquaza
+< WALLACE: {PLAYER}{KUN}, do you perhaps\n
+< know where RAYQUAZA is now?\p
+< If you do, please tell me.
+> WALLACE: {PLAYER}{KUN}, por acaso sabe onde\n
+> RAYQUAZA está agora?\p
+> Se souber, por favor, me diga.
+
+@ CaveOfOrigin_B1F_Text_ButWereInCaveOfOrigin
+< WALLACE: The CAVE OF ORIGIN?\p
+< But that's right here!\n
+< I need you to do better than that!\p
+< Please, I need you to think about\n
+< where RAYQUAZA might be right now.
+> WALLACE: Na CAVERNA DA ORIGEM?\p
+> Mas é aqui que estamos! Preciso de uma\n
+> resposta melhor!\p
+> Por favor, pense em onde RAYQUAZA pode\n
+> estar agora.
+
+@ CaveOfOrigin_B1F_Text_OldLadyDidntMentionThat
+< WALLACE: MT. PYRE?\p
+< But when I met the old lady there\n
+< earlier, she made no mention of it.\p
+< I very much doubt that the old lady\n
+< would try to hide something from me…\p
+< {PLAYER}{KUN}, could you think about this\n
+< more carefully for me?
+> WALLACE: No MONTE PYRE?\p
+> Mas falei com a senhora de lá há pouco\n
+> tempo e ela não mencionou nada disso.\p
+> Duvido muito que aquela senhora fosse\n
+> esconder algo de mim…\p
+> {PLAYER}{KUN}, pode pensar um pouco mais\n
+> nisso, por favor?
+
+@ CaveOfOrigin_B1F_Text_CantYouRememberSomehow
+< WALLACE: Huh? You don't remember?\n
+< Hmm… That's a problem…\p
+< Can't you remember somehow?
+> WALLACE: Hein? Não lembra? Hum… Isso é\n
+> um problema…\p
+> Não tem um jeito de se lembrar?
+
+@ CaveOfOrigin_B1F_Text_WellHeadToSkyPillar
+< WALLACE: The SKY PILLAR?\p
+< That's it!\n
+< It must be the SKY PILLAR!\p
+< {PLAYER}{KUN}, there's not a moment to lose!\n
+< We'll head to the SKY PILLAR right away!
+> WALLACE: No PILAR DO CÉU?\p
+> É isso! Só pode ser o PILAR DO CÉU!\p
+> {PLAYER}{KUN}, não há tempo a perder! Vamos\n
+> agora mesmo ao PILAR DO CÉU!
+
+@ SkyPillar_Outside_Text_DoorIsClosed
+< The door is closed.
+> A porta está fechada.
+
+@ SkyPillar_Outside_Text_OpenedDoorToSkyPillar
+< WALLACE: Oh, my, I'm terribly sorry!\p
+< In my haste, I didn't notice that\n
+< I'd left you behind!\p
+< I've opened the locked door of\n
+< the SKY PILLAR.\p
+< {PLAYER}{KUN}, let's be on our way!
+> WALLACE: Nossa, mil desculpas!\p
+> Na pressa, nem percebi que tinha\n
+> deixado você para trás!\p
+> Já destranquei a porta do PILAR DO CÉU.\p
+> {PLAYER}{KUN}, vamos em frente!
+
+@ SkyPillar_Outside_Text_EarthquakeNotMomentToWaste
+< WALLACE: It's an earthquake!\p
+< There's not a moment to waste!\n
+< We've got to hurry!
+> WALLACE: Um terremoto!\p
+> Não há tempo a perder! Depressa!
+
+@ SkyPillar_Outside_Text_SituationGettingWorse
+< WALLACE: Hmm…\n
+< The situation is getting worse…
+> WALLACE: Hum… A situação está\n
+> piorando…
+
+@ SkyPillar_Outside_Text_GotToGoBackForSootopolis
+< WALLACE: This isn't good…\p
+< The weather distortion is spreading\n
+< even here…\p
+< {PLAYER}{KUN}.\p
+< RAYQUAZA should be farther up\n
+< from here.\p
+< I'm worried about SOOTOPOLIS.\n
+< I've got to go back.\p
+< Everything is in your hands now.\n
+< Don't fail us!
+> WALLACE: Isso não é bom…\p
+> Até aqui o clima já está mudando…\p
+> {PLAYER}{KUN}.\p
+> RAYQUAZA deve estar mais acima.\p
+> Estou preocupado com SOOTOPOLIS.\n
+> Preciso voltar.\p
+> Agora está tudo em suas mãos. Contamos\n
+> com você!
+
+@ SkyPillar_Top_Text_RayquazaFlewOff
+< The awakened RAYQUAZA flew off…
+> RAYQUAZA despertou e saiu voando…

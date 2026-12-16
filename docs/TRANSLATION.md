@@ -5,9 +5,10 @@ L or R, then select LANGUAGE and press LEFT or RIGHT. The page redraws
 immediately. In Portuguese the row is IDIOMA. Both choices always read
 ENGLISH and PORTUGUÊS. The default is English.
 
-Waves 1–3 cover 43,332 source words (25.4%). Of 7,051 covered strings,
-5,750 have a catalog entry and the others intentionally keep their original
-text. Wave 4 and native-speaker review remain open.
+Waves 1–3 and the first part of wave 4 cover 110,644 of 170,504 source
+words (64.9%). Of 11,486 covered strings, 10,185 have a catalog entry.
+The other 1,301 intentionally keep their original text. Coverage includes
+kept names and labels, unlike the inventory of translatable text below.
 
 ```bash
 cmake -S . -B build/dev -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -90,8 +91,9 @@ The existing 0110 fonts work for either selection.
   types took at most 20 bytes in Portuguese and 18 in English. Each
   `BattleMsgData` packet stays 64 bytes. A new source file needs a matching include
   as in 0153. The generator diagnoses a missing include.
-- **Scripts** — 865 records. A generated list of `.global` declarations
-  exposes the labels to the table in `strings.c`. No script operand changes.
+- **Scripts** — 5,300 records. Generated `.global` declarations expose the labels
+  to the table in `strings.c`. Patch 0156 gives `mystery_gift.s` its own
+  list for the 20 labels defined outside `event_scripts.s`. No script operand changes.
   `message` and `ShowFieldMessage` already feed the resolved pointer to
   `StringExpandPlaceholders`.
 - **Places** — 212 records. The key is the name pointer in
@@ -99,7 +101,7 @@ The existing 0110 fonts work for either selection.
   addresses currently resolve to the same Portuguese bytes as their peers.
 
 `platform/language.c` returns the source pointer unchanged in English. The
-first PT-BR lookup builds a 16,384-slot index (128 KiB of BSS on both 64-bit
+first PT-BR lookup builds a 32,768-slot index (256 KiB of BSS on both 64-bit
 targets). The game thread hashes a `uintptr_t` and probes linearly, comparing
 full addresses. A miss passes through, including RAM buffers, user text and
 already translated pointers. Both sets have process lifetime. The setting
@@ -217,7 +219,7 @@ foreign POKéMON's name is the widest prefix plus ten letters.
 **The profiles are checked against pret.** `fit.py --english --slice` runs the
 English text of the slice through the same profiles: 394 of 394 pass. A
 profile that failed pret's own text would be wrong. The translation passes the
-same profiles (5,750 catalog records, 0 reported problems, including the unprofiled records described below).
+same profiles (10,185 catalog records, 0 reported problems, including the unprofiled records described below).
 
 ## 6. Waves
 
@@ -230,7 +232,7 @@ catalog has (a string kept as pret has it, like a species name, counts as done i
 | 1. Intro, menus, battle UI (`strings.c`, `battle_message.c`, the intro, save, nurse, mart, PC, SURF) | 2,246 | 7,391 | 303 str, 1,081 words (15%) / **100%** | 2,184 / 7,285 |
 | 2. Littleroot to Rustboro scripts, common scripts, place names, trainers of Routes 102-104 and 116, the PROFILE MAN | 984 | 14,979 | 241 str, 3,234 words (22%) / **100%** | 984 / 14,979 |
 | 3. Items, moves, abilities, natures, Pokédex, trainer classes, berries, ribbons | 3,821 | 20,962 | 1,253 str, 1,307 words (6%) / **100%** | 2,581 / 19,672 |
-| 4. Everything else: later maps, trainer speech, TV, Match Call, apprentices, contests, Frontier, Easy Chat, credits | 10,019 | 127,172 | 0 / 0 | 0 |
+| 4. Everything else: later maps, trainer speech, TV, Match Call, apprentices, contests, Frontier, Easy Chat, credits | 10,019 | 127,172 | 0 / **52.9%** | 4,435 / 67,312 |
 
 The 12 strings of the PROFILE MAN moved from wave 4 to wave 2 (`waves.txt`): `tests/route/menus.replay`
 prints them, so a first-hour player reads them. The record of how wave 3 was written: moves, abilities and
@@ -243,11 +245,11 @@ a `>` text, fits, and `trace-report.py` finds none of its strings untranslated i
 that reaches them: `tests/translation/run.sh` runs that on `first-gym.replay` and `menus.replay` (0 strings
 untranslated in the 233 and 320 they print).
 
-**Windows.** 1,306 of the 5,750 catalog strings have no fit profile: the labels and messages of screens that
+**Windows.** 1,306 of the 10,185 catalog strings have no fit profile: the labels and messages of screens that
 size themselves (menus, the Battle Frontier, Pokénav, Wonder Cards, the union room), which `fit.py --lint-width`
 checks only against the English width. Each has to be sized from pret's window templates, with the
 checker's `--english` run as proof the profile is the game's (`translations/fit-profiles.txt`
-has the 376 `use`/`var` rules, many sized this run).
+lists the `use` and `var` rules).
 
 ## 7. Tools
 
@@ -299,21 +301,81 @@ Choices that cost something and are worth a look:
 | the rival's parents | `gText_Son` is `nosso filho`, `gText_Daughter` `nossa filha`: the possessive is in the noun |
 | the player's gender | nothing that addresses the player takes a gendered ending |
 
-## 9. What remains
+## 9. Wave 4 progress (2026-12-15)
 
-Wave 4, 127,172 words in 10,019 strings: trainer speech (31,600 words), the rest of the maps, TV, Match Call,
-apprentices, contests, the Frontier, Easy Chat's 998 words, the credits. This run wrote 39,300 words
-in one session of one lead and eight workers in parallel (the English count of the strings: the lead 3,400, two
-Sonnet workers 3,200, six Opus workers 30,100, plus the first run's 4,000 and the existing text); wave 4 is
-three times that, so about three runs of the same shape. A native speaker's review comes first: it changes the style
-guide the later work follows.
+| Catalog area | Strings | Source words |
+|---|---:|---:|
+| Dewford, Brawly, Granite Cave and Routes 105–106 | 143 | 2,389 |
+| Routes 107–109, the beach and Seashore House | 134 | 1,549 |
+| Abandoned Ship | 56 | 686 |
+| Slateport City, museum, harbor, Battle Tent and interviews | 266 | 5,614 |
+| Route 110 and Cycling Road | 105 | 1,450 |
+| Trick House, all eight challenges | 146 | 1,920 |
+| Mauville, New Mauville and the Game Corner | 137 | 2,465 |
+| Mauville's old man and his stories | 148 | 1,530 |
+| Route 117 and Day Care | 95 | 1,087 |
+| Verdanturf and Battle Tent rules | 72 | 1,777 |
+| Routes 111–114, desert, Glass Workshop and trainers | 280 | 3,928 |
+| Fallarbor and its Battle Tent | 59 | 1,262 |
+| Meteor Falls, Steven and Route 115 | 82 | 1,217 |
+| Mt. Chimney, cable car and Jagged Pass | 90 | 1,275 |
+| Lavaridge, hot springs and Flannery | 69 | 1,366 |
+| Route 118 and Good Rod | 38 | 461 |
+| Route 119, the Weather Institute and the rival | 113 | 1,644 |
+| Fortree and Winona | 78 | 1,402 |
+| Roulette, Giddy and Trick House answer menus | 45 | 223 |
+| Routes 120–121 and the Devon Scope | 110 | 1,208 |
+| Safari Zone and expansion | 44 | 695 |
+| Route 123 and trainers | 68 | 702 |
+| Mt. Pyre, both legends | 76 | 1,469 |
+| Lilycove City, rival, hall, harbor, museum and stores | 270 | 5,295 |
+| Magma and Aqua hideouts | 90 | 1,422 |
+| Sootopolis size records and both brothers | 16 | 280 |
+| Routes 124–125, shard trader and Shoal Cave | 98 | 1,319 |
+| Mossdeep, Gym, Space Center and wireless game instructions | 184 | 3,227 |
+| Seafloor Cavern, Route 128, Cave of Origin and Sky Pillar | 56 | 1,261 |
+| Sootopolis and Juan | 136 | 2,652 |
+| Trainers on Routes 126–128 | 85 | 912 |
+| Pacifidlog | 34 | 605 |
+| Routes 129–134 and the currents | 121 | 1,339 |
+| Victory Road and Wally | 54 | 650 |
+| Ever Grande, Elite Four, Wallace and Hall of Fame | 36 | 1,012 |
+| Birch's Pokédex ratings | 25 | 308 |
+| Move tutors | 41 | 838 |
+| Lilycove lottery | 15 | 207 |
+| Secret Bases, furniture, visitors and field messages | 97 | 1,228 |
+| Berry Blender and Blend Master dialogue | 62 | 931 |
+| Lilycove ladies and quizzes | 51 | 591 |
+| Contest Hall registration, rules and announcements | 76 | 1,301 |
+| Contest effects, commentary, link results and paintings | 236 | 1,245 |
+| Cable Club and wireless reception | 76 | 1,139 |
+| Mystery Gift, event tickets and islands | 47 | 1,033 |
+| S.S. Tidal | 48 | 660 |
+| Trainer Hill | 27 | 538 |
+| **Wave 4 so far** | **4,435** | **67,312** |
+
+These counts include rematches and the trainers in `data/text/trainers.inc`.
+Dewford's expressions use two Easy Chat words. The field profiles reserve
+150 dots for each such phrase. The existing replays stop at the first Gym,
+so they cannot verify dialogue on these maps. The field checks include
+separate widths for the 36 story titles and actions in Mauville.
+`tests/translation/frontier_lists.py` expands all 1,024 possible lists of
+banned species in the Battle Tent rules using the names in pret.
+`tests/translation/contests.py` checks all 48 effect descriptions a second
+time in the Move Relearner’s narrow font, all 25 category and rank captions
+in the Contest Hall and 21 combinations of crowd reactions and their subjects.
+The visiting trainer password stays in the language of the Easy Chat menu.
+
+Wave 4 has 59,860 words in 5,584 strings left. Next up are
+Match Call and TV. Other open areas include
+apprentices, the Frontier, Easy Chat, decorations, link menus and credits.
+Native-speaker review is still pending.
 
 Work that is not text:
 - the art with English words (section 10): type chips, `Lv`/`HP`/`EXP`, the summary's pane headers, the
   trainer card, the Pokédex's tabs, the title screen. They need localized graphics;
 - fit profiles for the 1,306 strings that have none;
-- the berries' bare names (`CHERI`) and the Mossdeep scripts that print a Lotad's size in inches
-  (`gSpecialVar` in inches) and the Berry Powder/Contest "inches" texts are wave 4's code;
+- the berries' bare names (`CHERI`) stay as listed in the glossary.
 - the naming screen has no `ã`/`õ` keys by the owner's decision, so a nickname cannot spell them.
 
 ## 10. Code that differs by language
@@ -331,6 +393,11 @@ Patch 0151 puts every language-specific branch in 0112–0118 behind
 | 0116 | `FRUTAS CHERI` | the code writes "<name> BERRIES" |
 | 0117 | a berry's size in `cm` | the tag screen converts to inches |
 | 0118 | `Apelido de WURMPLE?` | the nickname screen prints the species before the title |
+| 0155 | The Sootopolis size records show `50,0 cm` for a default LOTAD or SEEDOT | `FormatMonSizeRecord` converts to inches in English. The saved hash and size comparisons are independent of language. |
+
+`tests/dist/catalog.py` initializes both records in memory and checks their
+linked game readers in each build, switching languages without reinitializing
+the records (`19.6` → `50,0` → `19.6`).
 
 What the catalog solved alone: `MOCHILA` in the battle menu is 2 dots too wide
 for its column, so it is printed in the narrow font

@@ -1,0 +1,259 @@
+@ TrainerHill_Entrance_Text_StillGettingReady
+< This is the TRAINER HILL where\n
+< you may enjoy tag battles with many\l
+< TRAINERS.\p
+< Unfortunately, we're still getting\n
+< things ready. Please come back later!
+> Esta é a COLINA TREINADOR, onde você\n
+> pode disputar batalhas em dupla com\l
+> muitos TREINADORES.\p
+> Infelizmente, ainda estamos preparando\n
+> tudo. Volte mais tarde!
+
+@ TrainerHill_Entrance_Text_WelcomeToTrainerHill
+< Welcome!\p
+< This is the TRAINER HILL where\n
+< you may enjoy tag battles with many\l
+< TRAINERS!
+> Olá!\p
+> Esta é a COLINA TREINADOR, onde você\n
+> pode disputar batalhas em dupla com\l
+> muitos TREINADORES!
+
+@ TrainerHill_Entrance_Text_SaveGameBeforeEnter
+< Is this your first visit here?\p
+< Before you enter, please save\n
+< your game.
+> É sua primeira visita?\p
+> Salve o jogo antes de entrar.
+
+@ TrainerHill_Entrance_Text_TrainersUpToFloorX
+< Let's see…\n
+< The TRAINERS here now are…\p
+< Up to floor no. {STR_VAR_1}.
+> Vamos ver… Por enquanto, temos\n
+> TREINADORES…\p
+> Até o {STR_VAR_1}º andar.
+
+@ TrainerHill_Entrance_Text_TrainersInEveryRoom
+< Let's see…\n
+< The TRAINERS here now are…\p
+< There appear to be TRAINERS gathered\n
+< in every room.
+> Vamos ver… Por enquanto, temos\n
+> TREINADORES…\p
+> Parece que há TREINADORES em todas as\n
+> salas.
+
+@ TrainerHill_Entrance_Text_LikeToChallengeTrainers
+< Would you like to challenge the\n
+< waiting TRAINERS?
+> Quer desafiar os TREINADORES que\n
+> estão à espera?
+
+@ TrainerHill_Entrance_Text_TimeProgessGetSetGo
+< I will time your progress.\n
+< Best of luck!\p
+< On your marks…\p
+< Get set…\p
+< Go!
+> Vou marcar seu tempo. Boa sorte!\p
+> Às suas marcas…\p
+> Preparar…\p
+> Já!
+
+@ TrainerHill_Entrance_Text_PleaseVisitUsAgain
+< Please do visit us again!
+> Volte sempre!
+
+@ TrainerHill_Entrance_Text_TooBadTremendousEffort
+< That was too bad.\p
+< I think you put in a tremendous\n
+< effort in your battling.\p
+< Please come back and try again!
+> Que pena!\p
+> Vi que você deu tudo de si nas batalhas.\p
+> Volte e tente de novo!
+
+@ TrainerHill_Entrance_Text_HopeYouGiveItYourBest
+< I hope you give it your best.
+> Espero que dê o melhor de si.
+
+@ TrainerHill_Entrance_Text_MovedReceptionHereForSwitch
+< When the TRAINERS switch places,\n
+< the movement can be hectic.\p
+< To avoid the stampede, we moved\n
+< the reception counter here.\p
+< I'm sorry for the inconvenience.
+> Quando os TREINADORES trocam de lugar,\n
+> é uma correria só.\p
+> Para fugir do tumulto, mudamos a\n
+> recepção para cá.\p
+> Desculpe pelo transtorno.
+
+@ TrainerHill_Entrance_Text_ThankYouForPlaying
+< Thank you for playing!
+> Agradecemos a participação!
+
+@ TrainerHill_Entrance_Text_ExplainTrainerHill
+< Here at the TRAINER HILL, we conduct\n
+< an event called the Time Attack.\p
+< It is a race that measures how long\n
+< you take to reach our owner on\l
+< the rooftop from this counter.\p
+< The fastest times are posted on\n
+< the Time Board--try competing with\l
+< your friends.\p
+< In TRAINER battles along the way,\n
+< neither Exp. Points nor money will\l
+< be awarded.
+> Aqui na COLINA TREINADOR, temos uma\n
+> prova contra o relógio.\p
+> Contamos quanto tempo você leva pra\n
+> sair deste balcão e chegar até o dono,\l
+> lá na cobertura.\p
+> Os melhores tempos vão para o QUADRO\n
+> DE TEMPOS. Dispute com seus amigos!\p
+> As batalhas contra TREINADORES no\n
+> caminho não rendem Pontos de EXP. nem\l
+> dinheiro.
+
+@ TrainerHill_Entrance_Text_NeedAtLeastTwoPokemon
+< Oh, I'm sorry, but you appear to have\n
+< only one POKéMON with you.\p
+< You will need at least two POKéMON\n
+< to enter this event.
+> Ah, desculpe, mas parece que você só\n
+> tem um POKéMON.\p
+> É preciso ter pelo menos dois POKéMON\n
+> para participar da prova.
+
+@ TrainerHill_Roof_Text_YouFinallyCameBravo
+< Hm! Hm!\p
+< You finally came!\n
+< Yes, you have arrived!\p
+< Wait! Don't say it!\n
+< I know why you came all the way\l
+< here by yourself!\p
+< You wanted to see me, the owner\n
+< of the TRAINER HILL, because…\p
+< You want to form a tag team with me!\n
+< Wa-hoo!\p
+< …Uh?\n
+< That's not it?\p
+< Anyway, I watched you on your way up.\n
+< Marvelous battling! Bravo, indeed!
+> Hum! Hum!\p
+> Você finalmente veio! Sim, chegou até\n
+> aqui!\p
+> Espere! Não diga nada! Já sei por que\n
+> veio até aqui sem companhia!\p
+> Queria conhecer o dono da COLINA\n
+> TREINADOR, ou seja, eu, porque…\p
+> Quer fazer dupla comigo! Iúpi!\p
+> …Hã? Não é isso?\p
+> Bom, acompanhei sua subida. Que\n
+> batalhas maravilhosas! Bravo!
+
+@ TrainerHill_Roof_Text_HaveTheMostMarvelousGift
+< For a marvelous someone like you,\n
+< I have the most marvelous gift!
+> Pra uma pessoa maravilhosa como você,\n
+> tenho um presente mais que\l
+> maravilhoso!
+
+@ TrainerHill_Roof_Text_FullUpBeBackLaterForThis
+< Oh, no, full up with things!\n
+< You'll be back later for this!
+> Ah, não! Você está sem espaço! Volte\n
+> depois pra buscar isto!
+
+@ TrainerHill_Roof_Text_GotHereMarvelouslyQuickly
+< Oh, hold on here! Did you possibly get\n
+< here marvelously quickly?\p
+< How splendid! You needn't have\n
+< hurried so to see me!\p
+< That is so delightful. I'll have the Time\n
+< Board at the reception updated!
+> Ora, espere! Será que você chegou aqui\n
+> num tempo maravilhosamente curto?\p
+> Que esplêndido! Não precisava ter\n
+> tanta pressa pra me ver!\p
+> Que alegria! Vou mandar atualizar o\n
+> QUADRO DE TEMPOS na recepção!
+
+@ TrainerHill_Roof_Text_YouWerentVeryQuick
+< But, oh…\n
+< You weren't very quick getting here.
+> Mas, ah… Você demorou um pouco pra\n
+> chegar aqui.
+
+@ TrainerHill_Roof_Text_ArriveZippierNextTime
+< Perhaps it would please me more if you\n
+< arrived zippier next time.\p
+< Then, I should be pleased to form\n
+< a tag team with you!\p
+< Until we meet again, amigo!
+> Eu ficaria mais feliz se você chegasse\n
+> mais depressa da próxima vez.\p
+> Aí eu teria o maior prazer em fazer\n
+> dupla com você!\p
+> Até a próxima, camarada!
+
+@ TrainerHill_Roof_Text_BuiltTrainerHillToFindPartner
+< I had the TRAINER HILL built for but\n
+< one reason and one only!\p
+< To find the most suitable partner\n
+< with whom I may form a tag team!
+> Mandei construir a COLINA TREINADOR\n
+> por um único motivo!\p
+> Encontrar a pessoa ideal pra fazer\n
+> dupla comigo!
+
+@ TrainerHill_Entrance_Text_ChallengeTime
+< {STR_VAR_1} min. {STR_VAR_2}.{STR_VAR_3} sec.
+> {STR_VAR_1} min {STR_VAR_2},{STR_VAR_3} s
+
+@ TrainerHill_Entrance_Text_WhatSortOfTrainersAreAhead
+< Who knows what sort of TRAINERS\n
+< and POKéMON combos are ahead?\p
+< All I know is that I'll knock aside\n
+< anyone that stands in my way!
+> Quem sabe que combinações de\n
+> TREINADORES e POKéMON vêm por aí?\p
+> Só sei que vou passar por cima de quem\n
+> entrar no meu caminho!
+
+@ TrainerHill_Entrance_Text_CantWaitToTestTheWaters
+< I heard tough TRAINERS come to this\n
+< TRAINER HILL from all over.\p
+< I can't wait to test the waters!\p
+< I'll knock aside anyone that stands\n
+< in my way!
+> Ouvi dizer que vêm TREINADORES fortes\n
+> de toda parte pra COLINA TREINADOR.\p
+> Mal posso esperar pra experimentar!\p
+> Vou passar por cima de quem entrar no\n
+> meu caminho!
+
+@ TrainerHill_Entrance_Text_FriendsTryingToReachTimeBoardTop
+< Do you see the Time Board over there?\p
+< My friends and I are trying to see who\n
+< can reach the top in the least time.
+> Tá vendo o QUADRO DE TEMPOS ali?\p
+> Meus amigos e eu estamos disputando\n
+> quem chega lá em cima em menos tempo.
+
+@ TrainerHill_Entrance_Text_DoYouKnowWhenTheyOpen
+< Do you know when they're opening\n
+< this place up?\p
+< I'm waiting here to be the first\n
+< challenger ever!
+> Sabe quando vão abrir este lugar?\p
+> Estou esperando aqui pra fazer o\n
+> primeiro desafio de todos!
+
+@ TrainerHill_Elevator_Text_ReturnToReception
+< Would you like to return to\n
+< the reception counter?
+> Quer voltar à recepção?

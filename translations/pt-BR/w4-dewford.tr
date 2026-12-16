@@ -1,0 +1,1289 @@
+@ DewfordTown_Text_TinyIslandCommunity
+< DEWFORD is a tiny island community.\n
+< If something gets trendy here,\l
+< everyone picks up on it right away.
+> DEWFORD é uma ilha pequenininha. Quando\n
+> uma coisa entra na moda, todo mundo\l
+> adere na hora.
+
+@ DewfordTown_Text_TownSign
+< DEWFORD TOWN\n
+< “A tiny island in the blue sea.”
+> VILA DEWFORD\n
+> “Uma ilhota no mar azul.”
+
+@ DewfordTown_Text_GymSign
+< DEWFORD TOWN POKéMON GYM\n
+< LEADER: BRAWLY\l
+< “A big wave in fighting!”
+> GINÁSIO POKéMON DA VILA DEWFORD\n
+> LÍDER: BRAWLY\l
+> “Uma onda de força na luta!”
+
+@ DewfordTown_Text_HallSign
+< DEWFORD HALL\n
+< “Everyone's information exchange!”
+> SALÃO DE DEWFORD\n
+> “Aqui todo mundo troca ideias!”
+
+@ DewfordTown_Text_SetSailBackToPetalburg
+< MR. BRINEY: Have you delivered your\n
+< LETTER?\p
+< Or were you meaning to sail back to\n
+< PETALBURG?
+> SR. BRINEY: Já entregou o ENVELOPE?\p
+> Ou quer voltar de barco para\n
+> PETALBURG?
+
+@ DewfordTown_Text_PetalburgWereSettingSail2
+< MR. BRINEY: PETALBURG it is, then!\p
+< Anchors aweigh!\n
+< PEEKO, we're setting sail, my darling!
+> SR. BRINEY: Então, rumo a PETALBURG!\p
+> Levantar âncora!\n
+> PEEKO, vamos zarpar, minha querida!
+
+@ DewfordTown_Text_GoDeliverIllBeWaiting
+< MR. BRINEY: Then you go on and deliver\n
+< the LETTER. I'll be waiting.
+> SR. BRINEY: Então vá entregar o\n
+> ENVELOPE. Espero aqui.
+
+@ DewfordTown_Text_BrineyLandedInDewford
+< MR. BRINEY: Ahoy!\n
+< We've hit land in DEWFORD!\p
+< You just go on and tell me whenever\n
+< you want to set sail again!
+> SR. BRINEY: Ó de bordo!\n
+> Chegamos a DEWFORD!\p
+> É só me avisar quando quiser zarpar de\n
+> novo!
+
+@ DewfordTown_Text_WhereAreWeBound
+< MR. BRINEY: Ahoy!\n
+< For you, I'll go out to sea anytime!\p
+< Now, my friend, where are we bound?
+> SR. BRINEY: Ó de bordo!\n
+> Por você, vou ao mar a qualquer hora!\p
+> Agora me diga: para onde vamos?
+
+@ DewfordTown_Text_PetalburgWereSettingSail
+< MR. BRINEY: PETALBURG, is it?\p
+< Anchors aweigh!\n
+< PEEKO, we're setting sail, my darling!
+> SR. BRINEY: PETALBURG, é?\p
+> Levantar âncora!\n
+> PEEKO, vamos zarpar, minha querida!
+
+@ DewfordTown_Text_SlateportWereSettingSail
+< MR. BRINEY: SLATEPORT, is it?\p
+< Anchors aweigh!\n
+< PEEKO, we're setting sail, my darling!
+> SR. BRINEY: SLATEPORT, é?\p
+> Levantar âncora!\n
+> PEEKO, vamos zarpar, minha querida!
+
+@ DewfordTown_Text_JustTellMeWhenYouNeedToSetSail
+< MR. BRINEY: You just tell me whenever\n
+< you need to set sail again!
+> SR. BRINEY: É só me avisar quando quiser\n
+> zarpar de novo!
+
+@ DewfordTown_Text_GettingItchToFish
+< This is a renowned fishing spot.\n
+< Are you getting the itch to fish?
+> Aqui é um ponto de pesca famoso. Bateu\n
+> aquela vontade de pescar?
+
+@ DewfordTown_Text_GiveYouOneOfMyRods
+< I hear you, and I like what\n
+< you're saying!\p
+< I'll give you one of my fishing RODS.
+> Isso é que eu gosto de ouvir!\p
+> Vou te dar uma das minhas VARAS de\n
+> pesca.
+
+@ DewfordTown_Text_ThrowInFishingAdvice
+< And, as an added bonus, I'll even throw\n
+< in a little fishing advice!\p
+< First, you want to face the water,\n
+< then use the ROD.\p
+< Focus your mind…\n
+< If you get a bite, pull on the ROD.\p
+< Sometimes you can snag something\n
+< immediately, but with bigger catches,\l
+< you need to time the pulls on your ROD\l
+< to haul them in.
+> De quebra, vou te dar umas dicas de\n
+> pesca!\p
+> Primeiro, fique de frente para a água e\n
+> use a VARA.\p
+> Concentre-se…\n
+> Quando sentir uma fisgada, puxe a VARA.\p
+> Às vezes, basta puxar uma vez. Mas, se\n
+> fisgar um dos grandes, vai ter que puxar\l
+> a VARA várias vezes, sempre na hora\l
+> certa.
+
+@ DewfordTown_Text_ThatsTooBadThen
+< Oh, is that so?\n
+< That's too bad, then.
+> Ah, é? Que pena, então.
+
+@ DewfordTown_Text_HowsYourFishing
+< Yo!\n
+< How's your fishing?
+> E aí? Como vai a pescaria?
+
+@ DewfordTown_Text_GreatHaulInSomeBigOnes
+< Is that right! That's great!\n
+< Haul in some big ones!
+> É mesmo? Que beleza!\n
+> Pegue uns bem grandes!
+
+@ DewfordTown_Text_FishingAdvice
+< Oh, hey, don't get down on yourself!\n
+< I'll give you a little fishing advice.\p
+< First, you want to face the water,\n
+< then use the ROD.\p
+< Focus your mind…\n
+< If you get a bite, pull the ROD.\p
+< Sometimes you can snag something\n
+< immediately, but with bigger catches,\l
+< you need to time the pulls on your ROD\l
+< to haul them in.
+> Ei, não desanime! Vou te dar umas dicas\n
+> de pesca.\p
+> Primeiro, fique de frente para a água e\n
+> use a VARA.\p
+> Concentre-se…\n
+> Quando sentir uma fisgada, puxe a VARA.\p
+> Às vezes, basta puxar uma vez. Mas, se\n
+> fisgar um dos grandes, vai ter que puxar\l
+> a VARA várias vezes, sempre na hora\l
+> certa.
+
+@ DewfordTown_Text_XIsTheBiggestHappeningThingRight
+< I like what's hip, happening, and trendy.\n
+< I'm always checking it out.\p
+< Listen, have you heard about this new\n
+< “{STR_VAR_1}”?\p
+< That's right!\n
+< Of course you know!\p
+< I mean, sheesh,\n
+< “{STR_VAR_1}”…\l
+< It's the hottest thing in cool!\p
+< Wherever you're from,\n
+< “{STR_VAR_1}”\l
+< is the biggest happening thing, right?
+> Adoro saber o que está na moda. Estou\n
+> sempre de olho nas novidades.\p
+> Ei, já ouviu falar da nova onda?\n
+> “{STR_VAR_1}”?\p
+> Isso mesmo! Claro que já ouviu!\p
+> Ora, vamos combinar…\n
+> “{STR_VAR_1}”…\l
+> É o máximo!\p
+> Lá de onde você vem,\n
+> “{STR_VAR_1}”\l
+> também é a maior febre, né?
+
+@ DewfordTown_Text_TellMeWhatsNewAndIn
+< Hunh?\n
+< It's not the hip and happening thing?\p
+< Well, hey, you have to tell me,\n
+< what's new and what's “in”?
+> Hein? Não é o que está na moda?\p
+> Então me conta! Qual é a novidade? O\n
+> que está em alta?
+
+@ DewfordTown_Text_OfCourseIKnowAboutThat
+< Hunh?\n
+< “{STR_VAR_2}”?\p
+< … …\p
+< …Uh… Yeah! That's right!\n
+< Yeah, I knew that! Knew it all along!\p
+< Of course I know about that!\n
+< “{STR_VAR_2},” right?\p
+< Yeah, that's it, it's there!\n
+< Isn't “{STR_VAR_2}”\l
+< the coolest, or what?\p
+< It's the hippest thing in hip.\n
+< You think I'd not know about it?\p
+< “{STR_VAR_1}”…\n
+< It's, like, so five minutes ago.\p
+< Now, “{STR_VAR_2}” is\n
+< what's vital and in tune with the times!
+> Hein? “{STR_VAR_2}”?\p
+> … …\p
+> …Ah… É! Isso mesmo!\n
+> Eu sabia! Sempre soube!\p
+> Claro que eu conheço!\n
+> “{STR_VAR_2}”, né?\p
+> É isso aí! Vai dizer que\n
+> “{STR_VAR_2}”\l
+> não é o máximo?\p
+> É a última moda! Acha mesmo que eu não\n
+> ia saber?\p
+> “{STR_VAR_1}”…\n
+> Isso é coisa de cinco minutos atrás.\p
+> Agora a onda é\n
+> “{STR_VAR_2}”!
+
+@ DewfordTown_Text_XHuhIThinkYIsCool
+< Hmm…\n
+< “{STR_VAR_2},” huh?\p
+< But personally, I think\n
+< “{STR_VAR_1}”\l
+< is what's real in cool.
+> Hum…\n
+> “{STR_VAR_2}”, é?\p
+> Mas, pra mim, o que está mesmo em alta é\n
+> “{STR_VAR_1}”.
+
+@ DewfordTown_Text_HearOfAnyTrendsComeShareWithMe
+< Well, if you hear of any happening new\n
+< trends, come share them with me, okay?
+> Se souber de outra novidade, vem me\n
+> contar, tá?
+
+@ DewfordTown_Text_YeahDefinitionOfInRightNow
+< Yeah, absolutely right!\p
+< “{STR_VAR_1}” is the\n
+< definition of “in” right now.
+> É isso mesmo!\p
+> “{STR_VAR_1}”\n
+> é a própria definição de estar na moda!
+
+@ DewfordTown_Gym_Text_GymGuideAdvice
+< Hey, how's it going, CHAMPION-\n
+< bound {PLAYER}?\p
+< DEWFORD's GYM LEADER BRAWLY commands\n
+< FIGHTING-type POKéMON.\p
+< Going against him with NORMAL-type\n
+< POKéMON is asking for trouble.\p
+< FIGHTING POKéMON will lay a serious\n
+< smack down on NORMAL POKéMON,\l
+< so be careful!\p
+< What's worse, the GYM is as dark as\n
+< the ocean floor.\p
+< But it will get brighter after defeating\n
+< the TRAINERS in your way.\p
+< Hey, okay, go for it!
+> E aí, {PLAYER}? A caminho do título de\n
+> CAMPEÃO?\p
+> BRAWLY, o LÍDER DO GINÁSIO de DEWFORD,\n
+> usa POKéMON do tipo LUTA.\p
+> Enfrentá-lo com POKéMON do tipo NORMAL\n
+> é pedir encrenca.\p
+> Os do tipo LUTA dão uma surra nos do\n
+> tipo NORMAL. Tome cuidado!\p
+> Para piorar, o GINÁSIO é tão escuro\n
+> quanto o fundo do mar.\p
+> Mas, a cada TREINADOR que você vencer\n
+> pelo caminho, vai ficar mais claro.\p
+> Vamos lá! Mande ver!
+
+@ DewfordTown_Gym_Text_GymGuidePostVictory
+< Whoah! It's turned too bright in here!\p
+< Your future is bright, too!
+> Nossa! Ficou claro até demais aqui!\p
+> Seu futuro também é brilhante!
+
+@ DewfordTown_Gym_Text_TakaoIntro
+< Might is right!\n
+< Come on!
+> Manda quem tem força!\n
+> Vamos lá!
+
+@ DewfordTown_Gym_Text_TakaoDefeat
+< Not enough power…
+> Faltou força…
+
+@ DewfordTown_Gym_Text_TakaoPostBattle
+< Your skill overcame my strength!\n
+< Your technique is commendable!
+> Sua habilidade superou minha força! Que\n
+> técnica admirável!
+
+@ DewfordTown_Gym_Text_JocelynIntro
+< There's no need for BRAWLY to be\n
+< involved!\p
+< I'll crush you!
+> Nem precisa chamar o BRAWLY!\p
+> Eu mesma vou acabar com você!
+
+@ DewfordTown_Gym_Text_JocelynDefeat
+< But… How?\n
+< How could I lose so easily?
+> Mas… Como? Como pude perder tão fácil?
+
+@ DewfordTown_Gym_Text_JocelynPostBattle
+< I'm not going to waste this loss.\n
+< I'll use it to motivate me to train!\p
+< One day I'll become a GYM LEADER…\p
+< No, I'll become the POKéMON LEAGUE\n
+< CHAMPION!
+> Vou aproveitar essa derrota para\n
+> treinar com mais garra!\p
+> Um dia, vou ser LÍDER DE GINÁSIO…\p
+> Não, vou ser a CAMPEÃ da LIGA POKéMON!
+
+@ DewfordTown_Gym_Text_LauraIntro
+< Don't you dare brush me off!\n
+< It's not my fault if you cry!
+> Nem pense em me subestimar! Se chorar,\n
+> a culpa não é minha!
+
+@ DewfordTown_Gym_Text_LauraDefeat
+< Waaaaaaah!\n
+< I lost!
+> Buáááá! Eu perdi!
+
+@ DewfordTown_Gym_Text_LauraPostBattle
+< I battle in the dark to make my heart\n
+< stronger.\p
+< But because it's so dark, I can never\n
+< see BRAWLY's face…
+> Luto no escuro para fortalecer meu\n
+> coração.\p
+> Mas é tão escuro que nunca consigo ver\n
+> o rosto do BRAWLY…
+
+@ DewfordTown_Gym_Text_LilithIntro
+< Ufufu…\n
+< Are you stumbling around in the dark?
+> Hihihi… Está tropeçando no escuro?
+
+@ DewfordTown_Gym_Text_LilithDefeat
+< Oh, you…\n
+< I don't want to know you!
+> Ah, você… Nem quero mais te ver!
+
+@ DewfordTown_Gym_Text_LilithPostBattle
+< You deserve to stay lost and end up\n
+< back at the entrance again!
+> Tomara que você se perca e vá parar lá\n
+> na entrada de novo!
+
+@ DewfordTown_Gym_Text_BrendenIntro
+< I'll show you the gumption of\n
+< a sailing man!
+> Vou te mostrar a garra de um homem do\n
+> mar!
+
+@ DewfordTown_Gym_Text_BrendenDefeat
+< How'd this happen?\n
+< It's not like me to lose this way!
+> Como foi que isso aconteceu? Não\n
+> costumo perder assim!
+
+@ DewfordTown_Gym_Text_BrendenPostBattle
+< Oh, aye! You're worthy of seeing\n
+< our GYM LEADER.
+> Ah, sim! Você merece conhecer o nosso\n
+> LÍDER DE GINÁSIO.
+
+@ DewfordTown_Gym_Text_CristianIntro
+< If you mean to pass, it has to be\n
+< through me!
+> Quer passar? Só se for por cima de mim!
+
+@ DewfordTown_Gym_Text_CristianDefeat
+< Grrrrr!\n
+< Vastly overpowered!
+> Grrrr! Que diferença de força!
+
+@ DewfordTown_Gym_Text_CristianPostBattle
+< You win!\n
+< Go after that BADGE!
+> Você venceu! Vá atrás da INSÍGNIA!
+
+@ DewfordTown_Gym_Text_BrawlyIntro
+< I'm BRAWLY!\n
+< DEWFORD's GYM LEADER!\p
+< I've been churned in the rough waves\n
+< of these parts, and I've grown tough\l
+< in the pitch-black cave!\p
+< So you wanted to challenge me?\n
+< Let me see what you're made of!
+> Sou BRAWLY, o LÍDER DO GINÁSIO de\n
+> DEWFORD!\p
+> Levei muito caldo nas ondas bravas\n
+> daqui e ganhei força na escuridão total\l
+> da caverna!\p
+> Então quer me desafiar? Vamos ver do\n
+> que você é capaz!
+
+@ DewfordTown_Gym_Text_BrawlyDefeat
+< Whoah, wow! You made a much bigger\n
+< splash than I expected!\p
+< You swamped me!\p
+< Okay, you've got me.\n
+< Take this GYM BADGE!
+> Uau! Você fez uma onda bem maior do que\n
+> eu esperava!\p
+> Levei um caldo e tanto!\p
+> Está bem, você venceu. Tome esta\n
+> INSÍGNIA DE GINÁSIO!
+
+@ DewfordTown_Gym_Text_ReceivedKnuckleBadge
+< {PLAYER} received the KNUCKLE BADGE\n
+< from BRAWLY.
+> {PLAYER} recebeu a INSÍGNIA PUNHO de\n
+> BRAWLY.
+
+@ DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis
+< The KNUCKLE BADGE makes all POKéMON\n
+< up to Level 30, even those you get in\l
+< trades, obey without question.\p
+< And, you'll be able to use the HM move\n
+< FLASH outside of battle.\p
+< If you'd like, use this TECHNICAL\n
+< MACHINE, too.
+> Com a INSÍGNIA PUNHO, todos os POKéMON\n
+> até o nível 30 vão te obedecer sem\l
+> hesitar, até os que vieram de trocas.\p
+> Você também poderá usar o golpe de MO\n
+> CLARÃO fora das batalhas.\p
+> Se quiser, use também esta MÁQUINA\n
+> TÉCNICA.
+
+@ DewfordTown_Gym_Text_ExplainBulkUp
+< That TM08 contains BULK UP.\p
+< It's a move that raises both ATTACK\n
+< and DEFENSE stats.\p
+< … … … … … …
+> Essa MT08 contém FORÇA BRUTA.\p
+> É um golpe que aumenta o ATAQUE e a\n
+> DEFESA de uma só vez.\p
+> … … … … … …
+
+@ DewfordTown_Gym_Text_RegisteredBrawly
+< Registered GYM LEADER BRAWLY\n
+< in the POKéNAV.
+> O LÍDER DE GINÁSIO BRAWLY foi\n
+> registrado no POKéNAV.
+
+@ DewfordTown_Gym_Text_BrawlyPostBattle
+< I can see your talent becoming a giant\n
+< wave to cause a storm of astonishment\l
+< among TRAINERS one day!
+> Já imagino seu talento virando uma onda\n
+> gigante e deixando todos os\l
+> TREINADORES de queixo caído!
+
+@ DewfordTown_Gym_Text_GymStatue
+< DEWFORD TOWN POKéMON GYM
+> GINÁSIO POKéMON DA VILA DEWFORD
+
+@ DewfordTown_Gym_Text_GymStatueCertified
+< DEWFORD TOWN POKéMON GYM\p
+< BRAWLY'S CERTIFIED TRAINERS:\n
+< {PLAYER}
+> GINÁSIO POKéMON DA VILA DEWFORD\p
+> TREINADORES APROVADOS POR BRAWLY:\n
+> {PLAYER}
+
+@ DewfordTown_Gym_Text_BrawlyPreRematch
+< BRAWLY: A wave may draw back, but it\n
+< always returns to the shore.\p
+< A giant wave of a talent like you…\n
+< I knew you would return!\p
+< Show me how much higher\n
+< you've gone!
+> BRAWLY: A onda pode recuar, mas sempre\n
+> volta à praia.\p
+> Com uma onda de talento dessas, eu\n
+> sabia que você ia voltar!\p
+> Mostre até que altura sua onda já\n
+> chega!
+
+@ DewfordTown_Gym_Text_BrawlyRematchDefeat
+< Wow!\n
+< Swamped again!
+> Uau! Levei outro caldo!
+
+@ DewfordTown_Gym_Text_BrawlyPostRematch
+< BRAWLY: Battling is vast and it's deep.\n
+< You can't see the bottom.\l
+< It's just like the sea of HOENN!
+> BRAWLY: O mundo das batalhas é tão\n
+> vasto e profundo que não dá pra ver o\l
+> fundo. É como o mar de HOENN!
+
+@ DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons
+< BRAWLY: A wave may draw back, but it\n
+< always returns to the shore.\p
+< A giant wave of a talent like you…\n
+< I knew you would return!\p
+< Oh? You only have one POKéMON\n
+< that can battle.\p
+< I'm sorry, but I'd like you to come back\n
+< with at least two POKéMON.
+> BRAWLY: A onda pode recuar, mas sempre\n
+> volta à praia.\p
+> Com uma onda de talento dessas, eu\n
+> sabia que você ia voltar!\p
+> Ué? Você só tem um POKéMON em\n
+> condições de batalhar.\p
+> Sinto muito, mas quero que volte com\n
+> pelo menos dois POKéMON.
+
+@ DewfordTown_Hall_Text_CantImagineLifeWithoutTrend
+< What's in vogue? Why, it has to be\n
+< “{STR_VAR_1}”!\p
+< I can't imagine what life would be like\n
+< without “{STR_VAR_1}”!
+> O que está na moda? Só pode ser\n
+> “{STR_VAR_1}”!\p
+> Nem imagino como seria a vida sem\n
+> “{STR_VAR_1}”!
+
+@ DewfordTown_Hall_Text_GettingBoredOfTrend
+< What's in vogue? Why, it has to be\n
+< “{STR_VAR_1}”!\p
+< But I'm getting kind of bored with it.\p
+< I should look for the next big thing.
+> O que está na moda? Só pode ser\n
+> “{STR_VAR_1}”!\p
+> Mas já estou enjoando disso.\p
+> Preciso descobrir qual vai ser a próxima\n
+> febre.
+
+@ DewfordTown_Hall_Text_TeachingMonAboutTrend
+< I'm teaching my POKéMON about\n
+< “{STR_VAR_1},”\l
+< but it's not going well.\p
+< It's a bit too much, I think.
+> Estou ensinando meu POKéMON a\n
+> entender\l
+> “{STR_VAR_1}”, mas não\l
+> está dando certo.\p
+> Acho que é demais pra ele.
+
+@ DewfordTown_Hall_Text_DeepLinkBetweenXAndY
+< I'm studying up on the hip and trendy\n
+< “{STR_VAR_1}” now.\p
+< Is it true that there's a deep link\n
+< between “{STR_VAR_1}”\l
+< and “{STR_VAR_2}”?
+> Estou estudando a última moda,\n
+> “{STR_VAR_1}”.\p
+> É verdade que há uma ligação profunda\n
+> entre “{STR_VAR_1}” e\l
+> “{STR_VAR_2}”?
+
+@ DewfordTown_Hall_Text_MyHunchWasRight
+< Oh!\n
+< So, my hunch was right!\p
+< I'm one step closer to being hip and\n
+< happening, yowza!
+> Ah! Então meu palpite estava certo!\p
+> Oba! Mais um passo e vou ficar por\n
+> dentro de tudo!
+
+@ DewfordTown_Hall_Text_NotEasyToKeepUp
+< What?!\n
+< Is that so?!\p
+< It's not easy for an older fellow like\n
+< me to keep up with trends!
+> O quê?! É mesmo?!\p
+> Não é fácil um velho como eu acompanhar\n
+> a moda!
+
+@ DewfordTown_Hall_Text_TVShowAboutTrend
+< This whole business about\n
+< “{STR_VAR_1}”…\l
+< Isn't there a TV show on it?
+> Essa história toda de\n
+> “{STR_VAR_1}”… Não\l
+> tem um programa de TV sobre isso?
+
+@ DewfordTown_Hall_Text_IsTrendMorePopularAcrossSea
+< Across the sea…\p
+< Is “{STR_VAR_1}”\n
+< even more popular?
+> Do outro lado do mar…\p
+> Será que\n
+> “{STR_VAR_1}” faz\l
+> ainda mais sucesso?
+
+@ DewfordTown_Hall_Text_CollectTrendMerchandise
+< I collect official\n
+< “{STR_VAR_1}”\l
+< licensed merchandise.\p
+< I have official\n
+< “{STR_VAR_1}” DOLLS…\p
+< Official “{STR_VAR_1}”\n
+< brand clothing…\p
+< And officially licensed\n
+< “{STR_VAR_1}”\l
+< picture books.\p
+< Heheh, I own!\n
+< I'm not sharing anything with you!
+> Coleciono produtos oficiais de\n
+> “{STR_VAR_1}”.\p
+> Tenho BONECOS oficiais de\n
+> “{STR_VAR_1}”…\p
+> Roupas da grife\n
+> “{STR_VAR_1}”…\p
+> E livros ilustrados com o selo oficial de\n
+> “{STR_VAR_1}”.\p
+> Hehehe, é tudo meu! Não vou dividir nada\n
+> com você!
+
+@ DewfordTown_Hall_Text_BooksAboutTrend
+< IDENTIFYING GOOD\n
+< “{STR_VAR_1}” &\l
+< BAD “{STR_VAR_1}”…\p
+< THE LINK BETWEEN\n
+< “{STR_VAR_1}” AND\l
+< POKéMON…\p
+< USEFUL\n
+< “{STR_VAR_1}”…\p
+< It's neatly jammed with books about\n
+< “{STR_VAR_1}.”
+> COMO DISTINGUIR O BOM\n
+> “{STR_VAR_1}” DO MAU\l
+> “{STR_VAR_1}”…\p
+> A LIGAÇÃO ENTRE\n
+> “{STR_VAR_1}” E OS\l
+> POKéMON…\p
+> A UTILIDADE DE\n
+> “{STR_VAR_1}”…\p
+> A estante está cheia de livros bem\n
+> arrumados sobre\l
+> “{STR_VAR_1}”.
+
+@ DewfordTown_Hall_Text_TrendsScream
+< “{STR_VAR_1}'S\n
+< SCREAM” is the title.
+> O título é “O GRITO DE\n
+> {STR_VAR_1}”.
+
+@ DewfordTown_Hall_Text_TrendsSmile
+< “{STR_VAR_1}'S\n
+< SMILE” is the title.
+> O título é “O SORRISO DE\n
+> {STR_VAR_1}”.
+
+@ DewfordTown_Hall_Text_LastTrend
+< It's titled “THE LAST\n
+< {STR_VAR_1}”.
+> O título é “O ÚLTIMO\n
+> {STR_VAR_1}”.
+
+@ DewfordTown_Hall_Text_BirthOfTrend
+< It's titled “THE BIRTH OF\n
+< {STR_VAR_1}”.
+> O título é “O NASCIMENTO DE\n
+> {STR_VAR_1}”.
+
+@ DewfordTown_Hall_Text_SawTrendCoolestThing
+< I saw “{STR_VAR_1}”!\n
+< Cool, huh?\p
+< It's, like, the coolest thing going!\p
+< It was awesome!\n
+< It was the real thing, oh yeah!
+> Eu vi “{STR_VAR_1}”!\n
+> Legal, né?\p
+> É a coisa mais incrível do momento!\p
+> Foi demais! Vi de verdade, pode crer!
+
+@ DewfordTown_Hall_Text_AllegedTrendNotAuthentic
+< Oh, no, no, no.\p
+< That alleged\n
+< “{STR_VAR_1}”\l
+< you claim to have seen--it's not.\p
+< The authentic article is much…\n
+< How should I say it?\l
+< Sharper, yet more mellow!\p
+< Ah, no matter. It's astonishing!
+> Ah, não, não, não.\p
+> Isso que você diz que viu não era\n
+> “{STR_VAR_1}” de\l
+> verdade.\p
+> O original é muito mais… Como posso\n
+> dizer? Mais intenso e ao mesmo tempo\l
+> mais suave!\p
+> Ah, tanto faz. É de espantar!
+
+@ DewfordTown_Hall_Text_ComposedTrendThemeSong
+< Hey, listen, I composed a theme song\n
+< for “{STR_VAR_1}.”\p
+< “{STR_VAR_1}”\n
+< is really popular right now.\p
+< Okay, listen!\n
+< … …\p
+< Oh!\n
+< {STR_VAR_1}!\p
+< Wonderful\n
+< {STR_VAR_1}!
+> Ei, compus uma música tema para\n
+> “{STR_VAR_1}”.\p
+> “{STR_VAR_1}” está\n
+> fazendo o maior sucesso.\p
+> Escuta só!\n
+> … …\p
+> Ó!\n
+> {STR_VAR_1}!\p
+> Que maravilha!\n
+> {STR_VAR_1}!
+
+@ DewfordTown_Hall_Text_WorkOnYourSinging
+< … …\p
+< I dare say, chap, it would pay for you\n
+< to work on your singing before you\l
+< trifle yourself with\l
+< “{STR_VAR_1}.”
+> … …\p
+> Meu caro, acho que lhe faria bem ter\n
+> umas aulas de canto antes de se meter\l
+> com “{STR_VAR_1}”.
+
+@ DewfordTown_Hall_Text_OrganizeTrendParty
+< Anyway, as I was saying earlier, we\n
+< should get together and organize a\l
+< “{STR_VAR_1}” party\l
+< on the island.
+> Enfim, como eu ia dizendo, devíamos\n
+> juntar a turma e dar uma festa de\l
+> “{STR_VAR_1}” aqui na\l
+> ilha.
+
+@ DewfordTown_Hall_Text_BrilliantIndeed
+< Oh, a smashing good idea!\p
+< It will settle once and for all\n
+< who is the best at\l
+< “{STR_VAR_1}.”\l
+< Brilliant, indeed!\p
+< Starting today, our lives will revolve\n
+< around “{STR_VAR_1}”!
+> Que ideia genial!\p
+> Vamos descobrir de uma vez por todas\n
+> quem é o melhor em\l
+> “{STR_VAR_1}”.\l
+> Brilhante!\p
+> De hoje em diante, nossa vida vai girar\n
+> em torno de\l
+> “{STR_VAR_1}”!
+
+@ DewfordTown_Hall_Text_TrendHasBecomePartOfLife
+< I was thinking, though…\p
+< Wouldn't you agree that\n
+< “{STR_VAR_1}” has\l
+< grown from being something trendy to\l
+< being a part of our daily lives?
+> Mas fiquei pensando…\p
+> Você não acha que\n
+> “{STR_VAR_1}” deixou\l
+> de ser só uma moda e já faz parte do\l
+> nosso dia a dia?
+
+@ DewfordTown_Hall_Text_TrendWeighsHeavilyOnMind
+< Beg pardon?\n
+< That much, what?\p
+< However, it's true that\n
+< “{STR_VAR_1}”\l
+< weighs heavily on your mind, whether\l
+< you're awake or asleep.\p
+< Absolutely, you're the\n
+< “{STR_VAR_1}”\l
+< PROFESSOR, old sport!
+> Como é? A esse ponto?\p
+> Pensando bem, é verdade que\n
+> “{STR_VAR_1}” não sai\l
+> da sua cabeça nem quando você dorme.\p
+> Meu caro, você é mesmo o PROFESSOR de\n
+> “{STR_VAR_1}”!
+
+@ DewfordTown_Hall_Text_IfWeTeamUpWellBeInvincible
+< If you and me team up as a combo,\n
+< we'll be invincible when it comes to all\l
+< things “{STR_VAR_1}”!
+> Se nós dois formarmos uma dupla,\n
+> ninguém vai nos vencer em matéria de\l
+> “{STR_VAR_1}”!
+
+@ DewfordTown_Hall_Text_WellBeTrendDuo
+< Spot on, my friend!\p
+< We shall be the\n
+< “{STR_VAR_1}” DUO!\p
+< Isn't that a ripe image?\n
+< Hahahah!
+> Acertou em cheio, meu amigo!\p
+> Seremos a DUPLA\n
+> “{STR_VAR_1}”!\p
+> Já imaginou a cena? Hahaha!
+
+@ DewfordTown_Hall_Text_GiveYouSludgeBomb
+< For me, SLUDGE BOMB is at the peak\n
+< of popularity. It's the one.\p
+< Hunh? You're telling me that you don't\n
+< know about SLUDGE BOMB?\p
+< That's outright pitiful.\n
+< I'll give you one.
+> Pra mim, BOMBA LODO está no auge da\n
+> fama. É o golpe do momento.\p
+> Hein? Vai me dizer que não conhece\n
+> BOMBA LODO?\p
+> Que tristeza! Vou te dar uma MT.
+
+@ DewfordTown_Hall_Text_LoveSludgeBombButTrendInToo
+< I love SLUDGE BOMB.\p
+< But POKéMON with the move\n
+< “{STR_VAR_1}”\l
+< are in, too.
+> Adoro BOMBA LODO.\p
+> Mas os POKéMON que sabem usar\n
+> “{STR_VAR_1}” também\l
+> estão na moda.
+
+@ DewfordTown_House1_Text_LotToBeSaidForLivingOnIsland
+< There's a lot to be said for living on\n
+< a small island like this in harmony with\l
+< POKéMON and the family.
+> É muito bom viver numa ilhota assim, em\n
+> harmonia com os POKéMON e a família.
+
+@ DewfordTown_House1_Text_LifeGoesSlowlyOnIsland
+< I left the major port of SLATEPORT\n
+< CITY when I married my husband here.\p
+< Life goes by slowly on this little\n
+< island. But being surrounded by the\l
+< beautiful sea--that's happiness, too.
+> Quando me casei, deixei o grande porto\n
+> da CIDADE SLATEPORT e vim morar aqui\l
+> com meu marido.\p
+> A vida passa devagar nesta ilhota. Mas\n
+> viver cercada por esse mar lindo também\l
+> é uma felicidade.
+
+@ DewfordTown_House1_Text_Zigzagoon
+< ZIGZAGOON: Guguuh!
+> ZIGZAGOON: Guguuh!
+
+@ DewfordTown_House2_Text_WantYouToHaveSilkScarf
+< Gorge your eyes on this!\p
+< It's a SILK SCARF. It's right at the\n
+< cutting edge of fashion, yeah!\p
+< Oh, I can see your eyes twinkling!\n
+< You appreciate my dazzling style!\p
+< Oh, you're a delight!\n
+< Here you go. I want you to have it!
+> Encha os olhos com isto!\p
+> É um XALE DE SEDA. É o último grito da\n
+> moda, hein?\p
+> Ah, vi seus olhos brilharem! Você sabe\n
+> apreciar meu estilo deslumbrante!\p
+> Que encanto! Tome, quero que fique com\n
+> ele!
+
+@ DewfordTown_House2_Text_NoRoom
+< Oh, you don't have room?\p
+< Now, listen tight, this SCARF is a must-\n
+< have! Why, I would sell all my items\l
+< in order to get it!
+> Ah, está sem espaço?\p
+> Escute bem, este XALE é indispensável!\n
+> Eu venderia todos os meus itens só para\l
+> ter um!
+
+@ DewfordTown_House2_Text_ExplainSilkScarf
+< The SILK SCARF raises the power of\n
+< NORMAL-type moves.\p
+< It's a marvelous SCARF that will go\n
+< with almost all POKéMON!
+> O XALE DE SEDA aumenta o poder dos\n
+> golpes do tipo NORMAL.\p
+> É um XALE maravilhoso que combina com\n
+> quase todos os POKéMON!
+
+@ DewfordTown_House2_Text_BrawlySoCool
+< Wow, you bothered to cross the sea\n
+< to visit DEWFORD?\p
+< Did you maybe come here because you\n
+< heard about BRAWLY?\p
+< He's so cool…\n
+< Everyone idolizes him.
+> Nossa, você atravessou o mar só pra\n
+> conhecer DEWFORD?\p
+> Será que veio porque ouviu falar do\n
+> BRAWLY?\p
+> Ele é tão legal… Todo mundo é fã dele.
+
+@ DewfordTown_PokemonCenter_1F_Text_StoneCavern
+< There's a stone cavern at the edge\n
+< of town.\p
+< I've heard you can find rare stones\n
+< there.
+> Tem uma caverna de pedra nos arredores\n
+> da vila.\p
+> Ouvi dizer que dá pra achar pedras\n
+> raras lá.
+
+@ DewfordTown_PokemonCenter_1F_Text_FaintedMonCanUseHM
+< Even if a POKéMON faints and can't\n
+< battle, it can still use a move learned\l
+< from a HIDDEN MACHINE (HM).
+> Mesmo se desmaiar e não puder batalhar,\n
+> um POKéMON ainda pode usar um golpe que\l
+> aprendeu com uma MÁQUINA OCULTA (MO).
+
+@ GraniteCave_1F_Text_GetsDarkAheadHereYouGo
+< Hey, you.\n
+< It gets awfully dark ahead.\l
+< It'll be tough trying to explore.\p
+< That guy who came by earlier…\n
+< STEVEN, I think it was.\p
+< He knew how to use FLASH, so he ought\n
+< to be all right, but…\p
+< Well, for us HIKERS, helping out those\n
+< that we meet is our motto.\p
+< Here you go, I'll pass this on to you.
+> Ei, você! Daqui pra frente é um breu. Vai\n
+> ser difícil explorar a caverna.\p
+> Aquele rapaz que passou aqui antes…\n
+> Acho que se chamava STEVEN.\p
+> Ele sabia usar CLARÃO, então deve se\n
+> virar bem, mas…\p
+> Bom, o lema de nós, MONTANHISTAS, é\n
+> ajudar quem cruza nosso caminho.\p
+> Tome, vou te passar isto.
+
+@ GraniteCave_1F_Text_ExplainFlash
+< Teach that hidden move FLASH to\n
+< a POKéMON and use it.\p
+< It lights up even the inky darkness\n
+< of caves.\p
+< But, to use it, you need the GYM BADGE\n
+< from DEWFORD's POKéMON GYM.
+> Ensine o golpe oculto CLARÃO a um\n
+> POKéMON e use o golpe.\p
+> Ele ilumina até os cantos mais escuros\n
+> das cavernas.\p
+> Mas, para usá-lo, você precisa da\n
+> INSÍGNIA do GINÁSIO POKéMON de\l
+> DEWFORD.
+
+@ GraniteCave_StevensRoom_Text_ImStevenLetterForMe
+< My name is STEVEN.\p
+< I'm interested in rare stones,\n
+< so I travel here and there.\p
+< Oh?\n
+< A LETTER for me?
+> Meu nome é STEVEN.\p
+> Viajo de um lado para o outro em busca\n
+> de pedras raras.\p
+> Ah? Um ENVELOPE para mim?
+
+@ GraniteCave_StevensRoom_Text_ThankYouTakeThis
+< STEVEN: Okay, thank you.\p
+< You went through all this trouble to\n
+< deliver that. I need to thank you.\p
+< Let me see…\n
+< I'll give you this TM.\p
+< It contains my favorite move,\n
+< STEEL WING.
+> STEVEN: Muito obrigado.\p
+> Você teve todo esse trabalho para me\n
+> entregar o ENVELOPE. Preciso retribuir.\p
+> Vejamos… Vou te dar esta MT.\p
+> Ela contém meu golpe favorito, ASA DE\n
+> AÇO.
+
+@ GraniteCave_StevensRoom_Text_CouldBecomeChampionLetsRegister
+< STEVEN: Your POKéMON appear quite\n
+< capable.\p
+< If you keep training, you could even\n
+< become the CHAMPION of the POKéMON\l
+< LEAGUE one day. That's what I think.\p
+< I know, since we've gotten to know each\n
+< other, let's register one another in\l
+< our POKéNAVS.\p
+< … … … … … …
+> STEVEN: Seus POKéMON parecem bem\n
+> treinados.\p
+> Se continuar treinando, acho que um dia\n
+> você pode até conquistar o título de\l
+> CAMPEÃO da LIGA POKéMON.\p
+> Já sei! Agora que nos conhecemos, que\n
+> tal registrarmos nossos contatos no\l
+> POKéNAV?\p
+> … … … … … …
+
+@ GraniteCave_StevensRoom_Text_RegisteredSteven
+< Registered STEVEN\n
+< in the POKéNAV.
+> STEVEN foi registrado no POKéNAV.
+
+@ GraniteCave_StevensRoom_Text_IveGotToHurryAlong
+< Now, I've got to hurry along.
+> Agora preciso ir. Estou com pressa.
+
+@ GraniteCave_StevensRoom_Text_OhBagIsFull
+< Oh, your BAG is full…\n
+< That's too bad, then.
+> Ah, sua MOCHILA está cheia… Que pena.
+
+@ Route106_Text_TrainerTips
+< TRAINER TIPS\p
+< Advice on catching POKéMON with a ROD:\n
+< Press the A Button if you get a bite.
+> DICAS DE TREINADOR\p
+> Para pegar POKéMON com uma VARA,\n
+> aperte o Botão A ao sentir uma fisgada.
+
+@ Route105_Text_FosterIntro
+< There's supposed to be a mystical\n
+< rock around here.\l
+< Do you know anything about it?
+> Dizem que há uma rocha mística por aqui.\n
+> Sabe de alguma coisa?
+
+@ Route105_Text_FosterDefeated
+< I was thinking too much about that\n
+< rock, while my POKéMON remained weak…
+> Só pensei naquela rocha e meus POKéMON\n
+> continuaram fracos…
+
+@ Route105_Text_FosterPostBattle
+< I can spend hours and hours staring\n
+< at a nice rock without growing bored.
+> Posso passar horas e horas admirando\n
+> uma bela rocha sem me cansar.
+
+@ Route105_Text_LuisIntro
+< Whew! I was worried that a kid was\n
+< drowning when I saw you.\p
+< You seem to be okay, so what do you\n
+< say to a battle?
+> Ufa! Quando vi uma criança aqui, achei\n
+> que estava se afogando.\p
+> Já que está tudo bem, que tal uma\n
+> batalha?
+
+@ Route105_Text_LuisDefeated
+< Glub… Glub…
+> Glub… Glub…
+
+@ Route105_Text_LuisPostBattle
+< If you are drowning, the signal is to\n
+< wave one arm toward the beach.
+> Se estiver se afogando, acene com um\n
+> braço na direção da praia.
+
+@ Route105_Text_DominikIntro
+< Swimming the deep blue sea…\n
+< It feels the greatest!
+> Nadar nesse mar azul sem fim… Não tem\n
+> coisa melhor!
+
+@ Route105_Text_DominikDefeated
+< I lost…\n
+< Now I'm feeling blue…
+> Perdi… Agora tudo ficou cinza…
+
+@ Route105_Text_DominikPostBattle
+< Why is the sea blue?\p
+< I learned about that at the MUSEUM in\n
+< SLATEPORT, but I forgot.
+> Por que o mar é azul?\p
+> Aprendi isso no MUSEU de SLATEPORT, mas\n
+> já esqueci.
+
+@ Route105_Text_BeverlyIntro
+< My body feels lighter in the water.\n
+< It's as if I've gotten slimmer!
+> Meu corpo fica mais leve na água. Parece\n
+> até que emagreci!
+
+@ Route105_Text_BeverlyDefeated
+< I'm floating…
+> Estou boiando…
+
+@ Route105_Text_PostBattle
+< Your body weight is reduced to just\n
+< one tenth in the water.\p
+< That would make me…\n
+< Whoops! I'm not telling you my weight!
+> Na água, você só sente um décimo do seu\n
+> peso.\p
+> Então eu pesaria… Opa! Não vou contar\n
+> quanto eu peso!
+
+@ Route105_Text_ImaniIntro
+< The blue, blue sky…\n
+< The vast sea…\l
+< It's so peaceful…
+> O céu tão azul… O mar imenso… Que paz…
+
+@ Route105_Text_ImaniDefeated
+< I lost while I was lounging!
+> Fiquei aqui de papo pro ar e perdi!
+
+@ Route105_Text_ImaniPostBattle
+< I want to be told I'm relaxing to be\n
+< with. Giggle.
+> Queria que dissessem que a minha\n
+> companhia traz paz. Hihihi!
+
+@ Route105_Text_AndresIntro
+< I'm convinced that the sea keeps\n
+< secrets from us.
+> Tenho certeza de que o mar guarda\n
+> segredos.
+
+@ Route105_Text_AndresDefeated
+< Yes…\n
+< I am no good at battling…
+> Pois é… Não levo jeito pra batalhar…
+
+@ Route105_Text_AndresPostBattle
+< I'm sure there are many secrets to be\n
+< discovered in the world's seas.\p
+< I mean to find them all!
+> Sei que ainda há muitos segredos por\n
+> descobrir nos mares do mundo.\p
+> Vou desvendar todos eles!
+
+@ Route105_Text_AndresRegister
+< Huh? I'm so weak, but you're willing\n
+< to register me in your POKéNAV?
+> Ué? Mesmo eu sendo tão fraco, você quer\n
+> me registrar no POKéNAV?
+
+@ Route105_Text_AndresRematchIntro
+< I've told you that I'm weak…\n
+< Are you sure you want to do this?
+> Já falei que sou fraco… Quer mesmo\n
+> batalhar?
+
+@ Route105_Text_AndresRematchDefeated
+< Yes…\n
+< I didn't think I could win.
+> Pois é… Eu sabia que não ia ganhar.
+
+@ Route105_Text_AndresRematchPostBattle
+< I may be weak at battling, but my\n
+< drive to explore can't be bested.\p
+< I will travel the seas all around\n
+< the world!
+> Posso ser fraco nas batalhas, mas\n
+> ninguém supera minha vontade de\l
+> explorar.\p
+> Vou navegar pelos mares do mundo todo!
+
+@ Route105_Text_JosueIntro
+< I'm exhausted from swimming.\n
+< I'm just not used to it.\p
+< I need a battle for a change of pace!
+> Estou exausto de tanto nadar. É falta\n
+> de costume.\p
+> Preciso de uma batalha pra variar!
+
+@ Route105_Text_JosueDefeated
+< I lost because I battled at sea.
+> Perdi porque batalhei no mar.
+
+@ Route105_Text_JosuePostBattle
+< Yeah, for me, the sky is a much better\n
+< match than the sea.
+> É, o céu combina bem mais comigo do que\n
+> o mar.
+
+@ Route106_Text_ElliotIntro
+< Which do you prefer, fishing in the\n
+< sea or a stream?
+> Onde você prefere pescar? No mar ou\n
+> num riacho?
+
+@ Route106_Text_ElliotDefeated
+< Like in deep-sea fishing, I lost\n
+< spectacularly!
+> Essa derrota foi das grandes, feito\n
+> peixe de alto-mar!
+
+@ Route106_Text_ElliotPostBattle
+< Fishing is the greatest whether it's\n
+< in the sea or a stream.\l
+< You agree with me, right?
+> Pescar é bom demais, seja no mar ou num\n
+> riacho. Você concorda, né?
+
+@ Route106_Text_ElliotRegister
+< Fishing's great, but so is battling.\n
+< If you don't mind, can we meet again?
+> Pescar é ótimo, mas batalhar também.\n
+> Podemos nos encontrar de novo?
+
+@ Route106_Text_ElliotRematchIntro
+< I caught a bunch of POKéMON fishing.\n
+< I'll show you an impressive battle!
+> Pesquei um monte de POKéMON.\n
+> Prepare-se para uma batalha e tanto!
+
+@ Route106_Text_ElliotRematchDefeated
+< I lost again spectacularly!
+> Mais uma derrota daquelas!
+
+@ Route106_Text_ElliotRematchPostBattle
+< Win or lose, POKéMON are the greatest!\n
+< You agree with me, right?
+> Ganhando ou perdendo, os POKéMON são\n
+> demais! Você concorda, né?
+
+@ Route106_Text_NedIntro
+< What do people do if they need to go\n
+< to a washroom?\p
+< What if my ROD hooks a big one while\n
+< I'm in the washroom? I just can't go…
+> O que a gente faz quando dá vontade de\n
+> ir ao banheiro?\p
+> E se eu fisgar um dos grandes bem nessa\n
+> hora? Não dá pra sair daqui…
+
+@ Route106_Text_NedDefeated
+< I lost because I'm trying to not go\n
+< to the washroom…
+> Perdi porque estou me segurando pra\n
+> não ir ao banheiro…
+
+@ Route106_Text_NedPostBattle
+< Oh, no! I've got this feeling I'll hook\n
+< a big one!
+> Ah, não! Estou sentindo que vou fisgar\n
+> um dos grandes!
+
+@ Route106_Text_DouglasIntro
+< Hahahah! I'm a lousy runner, but in\n
+< the water you can't catch me!
+> Hahaha! Sou péssimo de corrida, mas na\n
+> água você não me pega!
+
+@ Route106_Text_DouglasDefeated
+< I give up!
+> Desisto!
+
+@ Route106_Text_DouglasPostBattle
+< I wouldn't lose in a swim race…
+> Se fosse uma prova de natação, eu não\n
+> perderia…
+
+@ Route106_Text_KylaIntro
+< The sea is my backyard. I'm not going\n
+< to take it easy because you're a kid!
+> O mar é meu quintal. Não vou pegar leve\n
+> só porque você é criança!
+
+@ Route106_Text_KylaDefeated
+< Did you take it easy on me by any\n
+< chance?
+> Por acaso você pegou leve comigo?
+
+@ Route106_Text_KylaPostBattle
+< Drifting along with the waves…\n
+< I love it! Why don't you give it a try?
+> Adoro me deixar levar pelas ondas… Por\n
+> que você não experimenta?

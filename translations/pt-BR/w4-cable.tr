@@ -1,0 +1,614 @@
+@ CableClub_Text_WelcomeWhichCableClubService
+< Welcome to the POKéMON CABLE\n
+< CLUB.\p
+< Which of our services do you wish\n
+< to use?
+> Olá! Este é o CLUBE DO CABO POKéMON.\p
+> Qual dos nossos serviços deseja usar?
+
+@ CableClub_Text_WhichService
+< Which of our services do you wish\n
+< to use?
+> Qual dos nossos serviços deseja usar?
+
+@ CableClub_Text_TradeUsingLinkCable
+< Trade POKéMON with another player\n
+< using a GBA Game Link cable.
+> Troque POKéMON com outro jogador\n
+> usando um cabo Game Link do GBA.
+
+@ CableClub_Text_BattleUsingLinkCable
+< You may battle another TRAINER\n
+< using a GBA Game Link cable.
+> Batalhe com outro TREINADOR usando um\n
+> cabo Game Link do GBA.
+
+@ CableClub_Text_RecordCornerUsingLinkCable
+< You can use the RECORD CORNER with\n
+< others using a GBA Game Link cable.
+> Acesse o CANTO DOS RECORDES com\n
+> outros jogadores usando um cabo Game\l
+> Link do GBA.
+
+@ CableClub_Text_CloseThisMenu
+< Close this menu.
+> Fecha este menu.
+
+@ CableClub_Text_NeedTwoMonsForDoubleBattle
+< For a DOUBLE BATTLE, you must\n
+< have at least two POKéMON.
+> Para uma BATALHA DUPLA, é preciso ter\n
+> pelo menos dois POKéMON.
+
+@ CableClub_Text_NeedTwoMonsToTrade
+< For trading, you must have at\n
+< least two POKéMON with you.
+> Para fazer trocas, é preciso ter pelo\n
+> menos dois POKéMON com você.
+
+@ CableClub_Text_CantTradeEnigmaBerry
+< A POKéMON holding the {STR_VAR_1}\n
+< BERRY can't be traded.
+> Não se pode trocar um POKéMON que\n
+> segura a FRUTA {STR_VAR_1}.
+
+@ gText_PleaseWaitForLink
+< Please wait.\n
+< … … B Button: Cancel
+> Aguarde.\n
+> … … Botão B: Cancelar
+
+@ gText_ConfirmLinkWhenPlayersReady
+< When all players are ready…\n
+< A Button: Confirm\l
+< B Button: Cancel
+> Quando todos estiverem a postos…\n
+> Botão A: Confirmar\l
+> Botão B: Cancelar
+
+@ gText_ConfirmStartLinkWithXPlayers
+< Start link with {STR_VAR_1} players.\n
+< A Button: Confirm\l
+< B Button: Cancel
+> Conectar {STR_VAR_1} jogadores.\n
+> Botão A: Confirmar\l
+> Botão B: Cancelar
+
+@ gText_AwaitingLinkup
+< Awaiting linkup…\n
+< … … B Button: Cancel
+> Aguardando conexão…\n
+> … … Botão B: Cancelar
+
+@ CableClub_Text_OkayToSaveProgress
+< Your progress must be saved before\n
+< linking. Is it okay to save?
+> É preciso salvar o jogo antes de se\n
+> conectar. Quer salvar?
+
+@ CableClub_Text_PleaseEnter
+< Please enter.
+> Pode entrar, por favor.
+
+@ CableClub_Text_DirectYouToYourRoom
+< I'll direct you to your room now.
+> Vou levar você até a sua sala.
+
+@ Text_SomeoneIsNotReadyToLink
+< Someone is not ready to link.\p
+< Please come back after everyone\n
+< has made preparations.
+> Alguém ainda não pode se conectar.\p
+> Volte quando todos estiverem a postos.
+
+@ Text_LinkErrorPleaseReset
+< Sorry, we have a link error…\n
+< Please reset and try again.
+> Desculpe, houve um erro de conexão…\n
+> Reinicie o jogo e tente de novo.
+
+@ Text_PlayersMadeDifferentSelections
+< The link partners appear to have\n
+< made different selections.
+> Parece que os jogadores fizeram\n
+> escolhas diferentes.
+
+@ CableClub_Text_PleaseVisitAgain
+< Please do visit again.
+> Volte sempre!
+
+@ CableClub_Text_IncorrectNumberOfParticipants
+< The number of participants is\n
+< incorrect.
+> O número de participantes está\n
+> incorreto.
+
+@ CableClub_Text_CantSingleBattleWithXPlayers
+< The SINGLE BATTLE Mode can't be\n
+< played by {STR_VAR_1} players.
+> Não é possível jogar no modo BATALHA\n
+> SIMPLES com {STR_VAR_1} jogadores.
+
+@ CableClub_Text_CantDoubleBattleWithXPlayers
+< The DOUBLE BATTLE Mode can't be\n
+< played by {STR_VAR_1} players.
+> Não é possível jogar no modo BATALHA\n
+> DUPLA com {STR_VAR_1} jogadores.
+
+@ CableClub_Text_NeedFourPlayers
+< There must be four players to play\n
+< this Battle Mode.
+> É preciso ter quatro jogadores para\n
+> jogar neste modo de batalha.
+
+@ CableClub_Text_PleaseConfirmNumberAndRestart
+< Please confirm the number of\n
+< players and start again.
+> Confira o número de jogadores e comece\n
+> de novo.
+
+@ Text_TerminateLinkConfirmation
+< The link will be terminated if you\n
+< leave the room. Is that okay?
+> Se sair da sala, a conexão será\n
+> encerrada. Tudo bem?
+
+@ Text_TerminateLinkPleaseWait
+< Terminating link…\n
+< You will be escorted out of\l
+< the room. Please wait.
+> Encerrando a conexão… Vamos levar você\n
+> até a saída da sala. Aguarde.
+
+@ CableClub_Text_TooBusyToNotice
+< This TRAINER is too busy to\n
+< notice…
+> Este TREINADOR tem tanto a fazer que\n
+> nem percebeu…
+
+@ CableClub_Text_GotToLookAtTrainerCard
+< Score! Got to look at {STR_VAR_1}'s\n
+< TRAINER CARD!
+> Legal! Deu pra ver o CARTÃO DE\n
+> TREINADOR de {STR_VAR_1}!
+
+@ CableClub_Text_GotToLookAtColoredTrainerCard
+< Score! Got to look at {STR_VAR_1}'s\n
+< TRAINER CARD!\p
+< It's a {STR_VAR_2} card!
+> Legal! Deu pra ver o CARTÃO DE\n
+> TREINADOR de {STR_VAR_1}!\p
+> É um cartão {STR_VAR_2}!
+
+@ BattleColosseum_2P_Text_TakePlaceStartBattle
+< Please take your place and start\n
+< your battle.
+> Tome seu lugar e comece a batalha.
+
+@ TradeCenter_Text_TakeSeatStartTrade
+< Please take your seat and start\n
+< your trade.
+> Sente-se e comece a troca.
+
+@ RecordCorner_Text_ThanksForComing
+< Thanks for coming.
+> Agradecemos a visita.
+
+@ CableClub_Text_TrainerCardDataOverwritten
+< The TRAINER CARD data will\n
+< be overwritten.
+> Os dados do CARTÃO DE TREINADOR serão\n
+> substituídos.
+
+@ CableClub_Text_HopeToSeeYouAgain
+< I hope to see you again!
+> Espero ver você de novo!
+
+@ CableClub_Text_NotSetUpForFarAwayRegion
+< I'm awfully sorry.\p
+< We're not set up to conduct trades\n
+< with TRAINERS far away in another\l
+< region yet…
+> Sinto muito.\p
+> Ainda não podemos fazer trocas com\n
+> TREINADORES de outras regiões\l
+> distantes…
+
+@ CableClub_Text_OtherTrainerNotReady
+< The other TRAINER is not ready.
+> O outro TREINADOR ainda não está a\n
+> postos.
+
+@ CableClub_Text_YouHaveAMonThatCantBeTaken
+< You have at least one POKéMON\n
+< that can't be taken.
+> Você tem pelo menos um POKéMON que não\n
+> pode levar.
+
+@ RecordCorner_Text_TakeSeatAndWait
+< Please take your seat and wait.
+> Sente-se e aguarde.
+
+@ RecordCorner_Text_PlayerSentOverOneX
+< {STR_VAR_1} sent over one\n
+< {STR_VAR_2}.
+> {STR_VAR_1} enviou {STR_VAR_2}.
+
+@ CableClub_Text_CantMixWithJapaneseGame
+< Sorry, there is a transmission error.\p
+< You may not mix records with  \n
+< Japanese Ruby or Sapphire games.\p
+< Also, you can't mix records with\n
+< Japanese Emerald and overseas Ruby\l
+< or Sapphire games at the same time.
+> Desculpe, houve um erro de transmissão.\p
+> Não é possível misturar registros com\n
+> as versões japonesas de Ruby ou\l
+> Sapphire.\p
+> Também não dá para misturar registros\n
+> de Emerald japonês com versões\l
+> estrangeiras de Ruby ou Sapphire ao\l
+> mesmo tempo.
+
+@ CableClub_Text_AdapterNotConnected
+< The Wireless Adapter is not\n
+< connected properly.
+> O Adaptador Sem Fio está mal conectado.
+
+@ CableClub_Text_ParticipantsStepUpToCounter
+< Participants are asked to step up\n
+< to the reception counter.
+> Pedimos aos participantes que se\n
+> dirijam à recepção.
+
+@ CableClub_Text_Hello
+< Hello!
+> Olá!
+
+@ CableClub_Text_PleaseWait
+< Please wait.
+> Aguarde, por favor.
+
+@ CableClub_Text_YouMayTradeHere
+< You may trade your POKéMON here\n
+< with another TRAINER.
+> Aqui você pode trocar POKéMON com\n
+> outro TREINADOR.
+
+@ CableClub_Text_YouMayBattleHere
+< You may battle with your friends\n
+< here.
+> Aqui você pode batalhar com seus\n
+> amigos.
+
+@ CableClub_Text_CanMakeBerryPowder
+< Two to five TRAINERS can make\n
+< BERRY POWDER together.
+> De dois a cinco TREINADORES podem\n
+> fazer PÓ DE FRUTA juntos.
+
+@ CableClub_Text_CanMixRecords
+< The records of two to four players\n
+< can be mixed together.
+> Misture os registros de dois a quatro\n
+> jogadores.
+
+@ CableClub_Text_GuideToVariousServices
+< A guide to the WIRELESS CLUB's\n
+< various services.
+> Conheça os serviços do CLUBE SEM FIO.
+
+@ CableClub_Text_CancelSelectedItem
+< Cancels the selected MENU item.
+> Cancela a opção selecionada no MENU.
+
+@ CableClub_Text_WhichBattleMode
+< Which battle mode would you like?
+> Qual modo de batalha deseja jogar?
+
+@ CableClub_Text_ReturnsToPreviousStep
+< Returns to the previous step.
+> Volta à etapa anterior.
+
+@ CableClub_Text_NeedBerryForBerryCrush
+< To use the BERRY CRUSH service,\n
+< you must have at least one BERRY.
+> Para usar o ESMAGA-FRUTAS, é preciso\n
+> ter pelo menos uma FRUTA.
+
+@ CableClub_Text_NeedTwoMonsForUnionRoom
+< To enter the UNION ROOM, you must\n
+< have at least two POKéMON.
+> Para entrar na SALA DE UNIÃO, é preciso\n
+> ter pelo menos dois POKéMON.
+
+@ CableClub_Text_NoEnigmaBerryInUnionRoom
+< No POKéMON holding the {STR_VAR_1}\n
+< BERRY may enter the UNION ROOM.
+> POKéMON segurando a FRUTA {STR_VAR_1}\n
+> não podem entrar na SALA DE UNIÃO.
+
+@ CableClub_Text_UnionRoomAdapterNotConnected
+< This is the POKéMON WIRELESS CLUB\n
+< UNION ROOM.\p
+< Unfortunately, your Wireless\n
+< Adapter is not connected properly.\p
+< Please do come again.
+> Esta é a SALA DE UNIÃO do CLUBE SEM FIO\n
+> POKéMON.\p
+> Infelizmente, o Adaptador Sem Fio está\n
+> mal conectado.\p
+> Volte sempre!
+
+@ CableClub_Text_OhExcuseMe
+< Oh…\n
+< Excuse me!
+> Ah… Com licença!
+
+@ CableClub_Text_PlayerIsWaiting
+< It appears as if {STR_VAR_1} is playing\n
+< right now.\l
+< Go for it!
+> Parece que {STR_VAR_1} está jogando\n
+> agora. Vai nessa!
+
+@ CableClub_Text_WelcomeWhichDirectCornerRoom
+< Welcome to the POKéMON WIRELESS\n
+< CLUB DIRECT CORNER.\p
+< You may interact directly with\n
+< your friends here.\p
+< Which room would you like to\n
+< enter?
+> Este é o ESPAÇO DIRETO do CLUBE SEM\n
+> FIO POKéMON.\p
+> Aqui você pode interagir diretamente\n
+> com seus amigos.\p
+> Em qual sala deseja entrar?
+
+@ CableClub_Text_TradePokemon
+< Would you like to trade POKéMON?
+> Quer trocar POKéMON?
+
+@ CableClub_Text_PlayWhichBattleMode
+< Which Battle Mode would you like\n
+< to play?
+> Qual modo de batalha deseja jogar?
+
+@ CableClub_Text_AccessRecordCorner
+< Would you like to access\n
+< the RECORD CORNER?
+> Quer acessar o CANTO DOS RECORDES?
+
+@ CableClub_Text_UseBerryCrush
+< Would you like to use the\n
+< BERRY CRUSH System?
+> Quer usar o ESMAGA-FRUTAS?
+
+@ CableClub_Text_ExplainBattleModes
+< There are three Battle Modes.\p
+< SINGLE BATTLE is for two TRAINERS\n
+< with one or more POKéMON each.\p
+< Each TRAINER can have one POKéMON\n
+< in battle at a time.\p
+< DOUBLE BATTLE is for two TRAINERS\n
+< with two or more POKéMON each.\p
+< Each TRAINER will send out two\n
+< POKéMON in battle at a time.\p
+< MULTI BATTLE is for four TRAINERS\n
+< with one or more POKéMON each.\p
+< Each TRAINER can have one POKéMON\n
+< in battle at a time.
+> Há três modos de batalha.\p
+> A BATALHA SIMPLES é para dois\n
+> TREINADORES com um ou mais POKéMON\l
+> cada.\p
+> Cada TREINADOR pode usar um POKéMON\n
+> por vez na batalha.\p
+> A BATALHA DUPLA é para dois\n
+> TREINADORES com dois ou mais POKéMON\l
+> cada.\p
+> Cada TREINADOR envia dois POKéMON por\n
+> vez para a batalha.\p
+> A BATALHA MÚLTIPLA é para quatro\n
+> TREINADORES com um ou mais POKéMON\l
+> cada.\p
+> Cada TREINADOR pode usar um POKéMON\n
+> por vez na batalha.
+
+@ CableClub_Text_ChooseGroupLeaderOfTwo
+< Please decide which of you two\n
+< will become the LEADER.\p
+< The other player must then choose\n
+< “JOIN GROUP.”
+> Decidam qual dos dois será o LÍDER.\p
+> O outro jogador deve escolher “ENTRAR\n
+> NO GRUPO”.
+
+@ CableClub_Text_ChooseGroupLeaderOfFour
+< Please decide which of you four\n
+< will become the GROUP LEADER.\p
+< The other players must then choose\n
+< “JOIN GROUP.”
+> Decidam qual dos quatro será o LÍDER DO\n
+> GRUPO.\p
+> Os demais jogadores devem escolher\n
+> “ENTRAR NO GRUPO”.
+
+@ CableClub_Text_ChooseGroupLeader
+< Please decide which of you will\n
+< become the GROUP LEADER.\p
+< The other players must then choose\n
+< “JOIN GROUP.”
+> Decidam quem será o LÍDER DO GRUPO.\p
+> Os demais jogadores devem escolher\n
+> “ENTRAR NO GRUPO”.
+
+@ CableClub_Text_WelcomeUnionRoomEnter
+< Welcome to the POKéMON WIRELESS\n
+< CLUB UNION ROOM.\p
+< You may interact directly with\n
+< other TRAINERS here, some of\l
+< whom you may not even know.\p
+< Would you like to enter the ROOM?
+> Esta é a SALA DE UNIÃO do CLUBE SEM FIO\n
+> POKéMON.\p
+> Aqui você pode interagir diretamente\n
+> com outros TREINADORES, até com quem\l
+> você ainda não conhece.\p
+> Quer entrar na SALA?
+
+@ CableClub_Text_UnionRoomInfo
+< The TRAINERS in the UNION ROOM\n
+< will be those players around you\l
+< who have also entered the ROOM.\p
+< You may do all sorts of things\n
+< here, such as exchanging greetings.\p
+< You may enter two POKéMON up to\n
+< Lv. 30 for a one-on-one battle.\p
+< You may take part in a chat with\n
+< two to five people.\p
+< Or, you may register a POKéMON for\n
+< trade.\p
+< Would you like to enter the ROOM?
+> Os TREINADORES na SALA DE UNIÃO são\n
+> jogadores perto de você que também\l
+> entraram na SALA.\p
+> Aqui dá pra fazer muita coisa, como\n
+> trocar saudações.\p
+> Você pode inscrever dois POKéMON de\n
+> até NV. 30 para uma batalha individual.\p
+> Pode conversar num bate-papo de duas a\n
+> cinco pessoas.\p
+> Ou pode registrar um POKéMON para\n
+> troca.\p
+> Quer entrar na SALA?
+
+@ CableClub_Text_EnjoyUnionRoom
+< I hope you enjoy your time in\n
+< the UNION ROOM.
+> Divirta-se na SALA DE UNIÃO!
+
+@ CableClub_Text_FirstTimeRightThisWay
+< Hello!\n
+< My name is TEALA.\p
+< This must be your first time\n
+< up here.\p
+< I'll show you how the Wireless\n
+< Communication System works.\p
+< First, I need to show you this\n
+< floor of our POKéMON CENTER.\p
+< Right this way, please.
+> Olá! Meu nome é TEALA.\p
+> Deve ser a sua primeira vez aqui em cima.\p
+> Vou mostrar como funciona o Sistema de\n
+> Comunicação Sem Fio.\p
+> Primeiro, preciso apresentar este andar\n
+> do nosso CENTRO POKéMON.\p
+> Por aqui, por favor.
+
+@ CableClub_Text_ExplainWirelessClubFirstTime
+< On the top floor, there are two\n
+< rooms.\p
+< First, the room on the left.\n
+< It's the UNION ROOM.\p
+< You may link up with TRAINERS\n
+< around you who have also entered\l
+< the UNION ROOM.\p
+< With them, you may do things like\n
+< chat, battle, and trade.\p
+< Second, the room on the right is\n
+< the DIRECT CORNER.\p
+< You may trade or battle POKéMON\n
+< with your friends in this room.\p
+< If the Wireless Adapter isn't\n
+< connected, you may still link up\l
+< using a GBA Game Link cable.\p
+< If that is the case, you must go\n
+< to the DIRECT CORNER.\p
+< I hope you enjoy the Wireless \n
+< Communication System.
+> No andar de cima, há duas salas.\p
+> A da esquerda é a SALA DE UNIÃO.\p
+> Você pode se conectar a TREINADORES\n
+> por perto que também entraram na SALA\l
+> DE UNIÃO.\p
+> Com eles, você pode conversar, batalhar\n
+> e fazer trocas.\p
+> À direita fica o ESPAÇO DIRETO.\p
+> Nessa sala, você pode trocar POKéMON\n
+> com seus amigos ou batalhar com eles.\p
+> Se o Adaptador Sem Fio não estiver\n
+> conectado, ainda dá pra usar um cabo\l
+> Game Link do GBA.\p
+> Nesse caso, vá ao ESPAÇO DIRETO.\p
+> Espero que se divirta com o Sistema de\n
+> Comunicação Sem Fio.
+
+@ CableClub_Text_AskAboutLinking
+< Hello, {PLAYER}!\p
+< It's me, TEALA, the POKéMON\n
+< CENTER 2F attendant.\p
+< Is there something you needed to\n
+< ask me about linking?
+> Olá, {PLAYER}!\p
+> Sou eu, TEALA, a atendente do 2º andar\n
+> do CENTRO POKéMON.\p
+> Tem alguma dúvida sobre a conexão?
+
+@ CableClub_Text_ExplainWirelessClub
+< Let me explain how the POKéMON\n
+< WIRELESS CLUB works.\p
+< On this, the top floor, there are\n
+< two rooms.\p
+< First, the room on the left.\n
+< It's the UNION ROOM.\p
+< You may link up with TRAINERS\n
+< around you who have also entered\l
+< the UNION ROOM.\p
+< With them, you may do things like\n
+< chat, battle, and trade.\p
+< Second, the room on the right is\n
+< the DIRECT CORNER.\p
+< You may trade or battle POKéMON\n
+< with your friends in this room.\p
+< Sometimes, you may not be able to\n
+< find your friends in the UNION ROOM\l
+< or the DIRECT CORNER.\p
+< In that case, please move closer\n
+< to your friends.\p
+< If the Wireless Adapter isn't\n
+< connected, you may still link up\l
+< using a GBA Game Link cable.\p
+< If that is the case, you must go\n
+< to the DIRECT CORNER.\p
+< I hope you enjoy the Wireless \n
+< Communication System.
+> Vou explicar como funciona o CLUBE SEM\n
+> FIO POKéMON.\p
+> Aqui no andar de cima, há duas salas.\p
+> A da esquerda é a SALA DE UNIÃO.\p
+> Você pode se conectar a TREINADORES\n
+> por perto que também entraram na SALA\l
+> DE UNIÃO.\p
+> Com eles, você pode conversar, batalhar\n
+> e fazer trocas.\p
+> À direita fica o ESPAÇO DIRETO.\p
+> Nessa sala, você pode trocar POKéMON\n
+> com seus amigos ou batalhar com eles.\p
+> Às vezes, você pode ter dificuldade pra\n
+> encontrar seus amigos na SALA DE UNIÃO\l
+> ou no ESPAÇO DIRETO.\p
+> Nesse caso, chegue mais perto dos seus\n
+> amigos.\p
+> Se o Adaptador Sem Fio não estiver\n
+> conectado, ainda dá pra usar um cabo\l
+> Game Link do GBA.\p
+> Nesse caso, vá ao ESPAÇO DIRETO.\p
+> Espero que se divirta com o Sistema de\n
+> Comunicação Sem Fio.
+
+@ CableClub_Text_HopeYouEnjoyWirelessSystem
+< I hope you enjoy the Wireless\n
+< Communication System.
+> Espero que se divirta com o Sistema de\n
+> Comunicação Sem Fio.

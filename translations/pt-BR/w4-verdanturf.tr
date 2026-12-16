@@ -1,0 +1,791 @@
+@ VerdanturfTown_Text_ManTryingToDigTunnel
+< My papa told me.\p
+< He says this tunnel is full of\n
+< timid POKéMON.\p
+< They get all scared of loud noise and\n
+< make a big uproar.\p
+< So they had to stop the big tunnel\n
+< project.\p
+< But there's one man. He's trying to dig\n
+< the tunnel by himself!
+> Meu pai me contou.\p
+> Disse que esse túnel é cheio de POKéMON\n
+> tímidos.\p
+> Eles se assustam com barulho alto e\n
+> fazem o maior alvoroço.\p
+> Por isso tiveram que parar a grande\n
+> obra do túnel.\p
+> Mas tem um homem tentando cavar o\n
+> túnel sozinho!
+
+@ VerdanturfTown_Text_ManDugTunnelForLove
+< There was a man who dug a tunnel for\n
+< a lady he loved.\p
+< I don't really get it, but hey!
+> Um homem cavou um túnel pela mulher que\n
+> amava.\p
+> Não entendi muito bem, mas que coisa,\n
+> hein?
+
+@ VerdanturfTown_Text_AirCleanHere
+< The way the winds blow, volcanic ash\n
+< is never blown in this direction.\p
+< The air is clean and delicious here.\n
+< Living here should do wonders for even\l
+< frail and sickly people.
+> Do jeito que o vento sopra, as cinzas do\n
+> vulcão nunca vêm pra cá.\p
+> O ar aqui é puro e gostoso. Morar aqui\n
+> deve fazer muito bem até a quem tem a\l
+> saúde frágil.
+
+@ VerdanturfTown_Text_MakeBattleTentDebut
+< My POKéMON and I, we've been riding\n
+< a hot winning streak.\p
+< So I decided to make my BATTLE TENT\n
+< debut in this town.
+> Meu POKéMON e eu estamos numa bela\n
+> sequência de vitórias.\p
+> Por isso decidi estrear na TENDA DE\n
+> BATALHA desta vila.
+
+@ VerdanturfTown_Text_GuyTryingToBustThroughCave
+< Did you see the cave next to the\n
+< POKéMON MART?\p
+< There's a guy in there who's trying to\n
+< bust up boulders so he can bust out\l
+< through to the other side.\p
+< It'd be great if we could go through…\n
+< It'll make it easy to visit RUSTBORO.
+> Viu a caverna ao lado do POKé MART?\p
+> Tem um rapaz lá dentro tentando\n
+> quebrar as rochas pra abrir passagem\l
+> pro outro lado.\p
+> Seria ótimo poder atravessar… Ia ficar\n
+> fácil visitar RUSTBORO.
+
+@ VerdanturfTown_Text_EasyToGetToRustboroNow
+< That cave next to the POKéMON MART\n
+< is now a tunnel to the other side.\p
+< It's great--it's easy to go shop for\n
+< new DEVON products in RUSTBORO now.
+> A caverna ao lado do POKé MART agora é\n
+> um túnel que dá no outro lado.\p
+> Que beleza! Ficou fácil ir a RUSTBORO\n
+> comprar as novidades da DEVON.
+
+@ VerdanturfTown_Text_TownSign
+< VERDANTURF TOWN\p
+< “The windswept highlands with the\n
+< sweet fragrance of grass.”
+> VILA VERDANTURF\p
+> “Nas terras altas, o vento traz o doce\n
+> aroma da relva.”
+
+@ VerdanturfTown_Text_WandasHouse
+< WANDA'S HOUSE
+> CASA DE WANDA
+
+@ VerdanturfTown_Text_BattleTentSign
+< BATTLE TENT VERDANTURF SITE\n
+< “Feast Your Eyes on Battles!”
+> TENDA DE BATALHA DE VERDANTURF\n
+> “Encha os olhos com as batalhas!”
+
+@ VerdanturfTown_Text_RusturfTunnelSign
+< RUSTURF TUNNEL\n
+< “Linking RUSTBORO and VERDANTURF\p
+< “The tunnel project has been\n
+< canceled.”
+> TÚNEL RUSTURF\n
+> “Ligação entre RUSTBORO e VERDANTURF\p
+> “A obra do túnel foi cancelada.”
+
+@ VerdanturfTown_ContestHall_Text_WhichContestYouEntering
+< Which CONTEST are you entering?\n
+< Want a piece of advice?\p
+< In any CONTEST, for example, a CUTE\n
+< CONTEST, I don't think they judge you\l
+< only on cuteness in the first round.\p
+< You need to work out ways for raising\n
+< POKéMON better.
+> De qual CONCURSO você vai participar?\n
+> Quer uma dica?\p
+> Em qualquer CONCURSO, mesmo no de\n
+> FOFURA, por exemplo, acho que não\l
+> avaliam só a fofura na primeira rodada.\p
+> É preciso descobrir novas formas de\n
+> criar melhor os POKéMON.
+
+@ VerdanturfTown_ContestHall_Text_RaisedMonToBeCute
+< I raised my POKéMON to be cute.\p
+< I found out you can put POKéMON in\n
+< a CONTEST for cuteness!\p
+< I'm so glad I raised my POKéMON with\n
+< loving care…
+> Criei meu POKéMON pra ser bem fofo.\p
+> Descobri que dá pra inscrever POKéMON\n
+> num CONCURSO de FOFURA!\p
+> Ainda bem que criei meu POKéMON com\n
+> tanto carinho…
+
+@ VerdanturfTown_ContestHall_Text_MyMonRules
+< My POKéMON rules!\p
+< It's cool, tough yet beautiful, cute,\n
+< and smart. It's complete!\p
+< I may as well go for wins in every\n
+< single CONTEST.
+> Meu POKéMON é o máximo!\p
+> Tem estilo e dureza sem perder a beleza.\n
+> Ainda é fofo e esperto. É completo!\p
+> Acho que vou tentar vencer todos os\n
+> CONCURSOS.
+
+@ VerdanturfTown_ContestHall_Text_NormalRankStage
+< POKéMON CONTESTS\n
+< NORMAL RANK STAGE!
+> CONCURSOS POKéMON\n
+> PALCO DO NÍVEL NORMAL!
+
+@ VerdanturfTown_BattleTentLobby_Text_MonsReluctantToUseDislikedMoves
+< If it doesn't like a certain move,\n
+< a POKéMON will be reluctant to use it.\p
+< It doesn't matter how strong it is,\n
+< either.\p
+< For example, a POKéMON with a GENTLE\n
+< nature probably won't enjoy hurting\l
+< its opponents.\p
+< If it can't seem to live up to its\n
+< potential, it's probably failing at\l
+< using a disliked move against its will.
+> Se não gosta de um golpe, o POKéMON vai\n
+> hesitar em usá-lo.\p
+> E não importa a força que ele tenha.\p
+> Por exemplo, um POKéMON de natureza\n
+> GENTIL provavelmente não vai gostar de\l
+> machucar os adversários.\p
+> Se não mostrar todo o seu potencial,\n
+> talvez esteja tentando usar um golpe\l
+> de que não gosta.
+
+@ VerdanturfTown_BattleTentLobby_Text_GentleMonsScaryIfAngry
+< My big sister is gentle usually.\n
+< But when she gets angry,\l
+< she's really, really scary!\p
+< I bet a gentle POKéMON will be scary\n
+< if it gets angry!
+> Minha irmã mais velha é gentil, mas,\n
+> quando fica brava, dá muito medo!\p
+> Aposto que um POKéMON gentil também\n
+> assusta quando fica bravo!
+
+@ VerdanturfTown_BattleTentLobby_Text_AttractionRunsDeep
+< My feelings toward my POKéMON…\n
+< The attraction runs deep…\p
+< Oh, hi, you didn't see that, did you?\n
+< Well, it doesn't matter.\p
+< How would you like this TM for\n
+< your POKéMON?
+> O que sinto por meus POKéMON… É uma\n
+> atração tão forte…\p
+> Ah, oi! Você não viu isso, viu? Bom, não\n
+> importa.\p
+> Que tal esta MT pros seus POKéMON?
+
+@ VerdanturfTown_BattleTentLobby_Text_AttractionMutual
+< My feelings toward my POKéMON…\n
+< I'm sure the attraction is mutual!\p
+< They battle exactly the way I want\n
+< them to!
+> O que sinto por meus POKéMON… Tenho\n
+> certeza de que a atração é mútua!\p
+> Eles batalham exatamente do jeito que\n
+> eu quero!
+
+@ VerdanturfTown_BattleTentLobby_Text_TaughtWhatKindsOfMoves
+< What kind of moves have you taught\n
+< your POKéMON?\p
+< I think you would give yourself\n
+< an advantage if they knew how to\l
+< heal or protect themselves.
+> Que golpes ensinou aos seus POKéMON?\p
+> Acho que você levaria vantagem se eles\n
+> soubessem se curar ou se proteger.
+
+@ VerdanturfTown_BattleTentLobby_Text_ScottCanMeetToughTrainers
+< SCOTT: Hey there, {PLAYER}{KUN}!\n
+< I thought I might see you here.\p
+< A BATTLE TENT's a place where\n
+< you can meet tough TRAINERS.\p
+< It doesn't matter what the rules are,\n
+< or how battles are waged, either.\p
+< {PLAYER}{KUN}, I expect you to do\n
+< the best you can!
+> SCOTT: Oi, {PLAYER}{KUN}! Achei que ia te\n
+> encontrar aqui.\p
+> Na TENDA DE BATALHA dá pra conhecer\n
+> TREINADORES fortes.\p
+> Não importam as regras nem a maneira de\n
+> batalhar.\p
+> {PLAYER}{KUN}, quero ver você dar o melhor\n
+> de si!
+
+@ VerdanturfTown_BattleTentLobby_Text_ScottVisitRegularly
+< SCOTT: I visit here regularly in hopes\n
+< of seeing tough TRAINERS in action\l
+< in whatever the situation.
+> SCOTT: Venho sempre aqui pra ver\n
+> TREINADORES fortes em ação nas mais\l
+> diversas situações.
+
+@ VerdanturfTown_FriendshipRatersHouse_Text_SeeHowMuchPokemonLikesYou
+< Let me see your POKéMON.\n
+< I'll check to see how much it likes you.\p
+< Oh.\n
+< Your POKéMON…
+> Deixe eu ver seu POKéMON. Vou ver\n
+> quanto ele gosta de você.\p
+> Ah. Seu POKéMON…
+
+@ VerdanturfTown_FriendshipRatersHouse_Text_AdoresYou
+< It adores you.\n
+< It can't possibly love you any more.\l
+< I even feel happy seeing it.
+> Ele te adora. Não tem como gostar mais\n
+> de você. Até eu fico feliz de ver!
+
+@ VerdanturfTown_FriendshipRatersHouse_Text_VeryHappy
+< It seems to be very happy.\n
+< It obviously likes you a whole lot.
+> Ele parece muito feliz. Dá pra ver que\n
+> gosta demais de você.
+
+@ VerdanturfTown_FriendshipRatersHouse_Text_LikesYouQuiteALot
+< It likes you quite a lot.\n
+< It seems to want to be babied a little.
+> Ele gosta bastante de você. Parece que\n
+> quer mais um pouquinho de mimo.
+
+@ VerdanturfTown_FriendshipRatersHouse_Text_GettingUsedToYou
+< It's getting used to you.\n
+< It seems to believe in you.
+> Ele está se acostumando com você.\n
+> Parece confiar em você.
+
+@ VerdanturfTown_FriendshipRatersHouse_Text_NotUsedToYou
+< It's not very used to you yet.\n
+< It neither loves nor hates you.
+> Ele ainda não se acostumou muito com\n
+> você. Não te ama nem te odeia.
+
+@ VerdanturfTown_FriendshipRatersHouse_Text_VeryWary
+< It's very wary.\n
+< It has scary viciousness in its eyes.\l
+< It doesn't like you much at all.
+> Ele está muito desconfiado. Tem uma\n
+> ferocidade assustadora no olhar. Não\l
+> gosta muito de você.
+
+@ VerdanturfTown_FriendshipRatersHouse_Text_DetestsYou
+< This is a little hard for me to say…\p
+< Your POKéMON simply detests you.\n
+< Doesn't that make you uncomfortable?
+> É meio difícil dizer isso…\p
+> Seu POKéMON simplesmente te detesta.\n
+> Isso não te incomoda?
+
+@ VerdanturfTown_FriendshipRatersHouse_Text_Pikachu
+< PIKACHU: Pika pika!
+> PIKACHU: Pika pika!
+
+@ VerdanturfTown_House_Text_TrainersGatherAtPokemonLeague
+< Far away, deep in EVER GRANDE CITY,\n
+< is the POKéMON LEAGUE.\p
+< The TRAINERS who gather there are\n
+< all frighteningly well skilled.
+> Bem longe daqui, lá no fim de EVER\n
+> GRANDE, fica a LIGA POKéMON.\p
+> Os TREINADORES que se reúnem lá são\n
+> tão bons que até assustam.
+
+@ VerdanturfTown_House_Text_DefeatEliteFourInARow
+< In the POKéMON LEAGUE, I think the\n
+< rules say that you have to battle the\l
+< ELITE FOUR all in a row.\p
+< If you lose to any of them, you have\n
+< to begin your challenge again from the\l
+< first one.
+> Acho que as regras da LIGA POKéMON\n
+> exigem que você enfrente toda a ELITE\l
+> DOS QUATRO de uma vez, em sequência.\p
+> Se perder pra qualquer um deles, tem que\n
+> recomeçar o desafio desde o primeiro.
+
+@ VerdanturfTown_Mart_Text_XSpecialIsCrucial
+< For any POKéMON match, X SPECIAL\n
+< is crucial.\p
+< It jacks up the power of some moves\n
+< even though it's only for one battle.
+> O ATAQUE ESP. X é essencial em qualquer\n
+> batalha POKéMON.\p
+> Aumenta a força de alguns golpes, mas\n
+> só por uma batalha.
+
+@ VerdanturfTown_Mart_Text_NoStrategyGuidesForBattleTent
+< They don't seem to sell any winning\n
+< strategy guides for the BATTLE TENT…\p
+< It seems one must rely on one's\n
+< own wits after all…
+> Parece que não vendem guias de\n
+> estratégia pra vencer na TENDA DE\l
+> BATALHA…\p
+> Pelo jeito, só dá pra contar com a\n
+> própria cabeça…
+
+@ VerdanturfTown_Mart_Text_NestBallOnWeakenedPokemon
+< The NEST BALL works better on\n
+< weakened POKéMON.\p
+< VERDANTURF is the only place you can\n
+< buy it.
+> A BOLA DE NINHO funciona melhor com\n
+> POKéMON fracos.\p
+> VERDANTURF é o único lugar onde dá pra\n
+> comprar uma.
+
+@ VerdanturfTown_PokemonCenter_1F_Text_FaithInYourPokemon
+< You can't consider yourself a real\n
+< TRAINER if you don't have faith\l
+< in your POKéMON.\p
+< Only those people who can believe\n
+< in their battling POKéMON can win\l
+< through to the very end.
+> Um TREINADOR de verdade precisa ter fé\n
+> nos seus POKéMON.\p
+> Só quem acredita nos POKéMON que lutam\n
+> a seu lado consegue vencer até o fim.
+
+@ VerdanturfTown_PokemonCenter_1F_Text_VisitForBattleTent
+< The reason why anyone would visit\n
+< VERDANTURF…\p
+< It's the BATTLE TENT. It goes without\n
+< saying.\p
+< Or is there somebody here that you\n
+< came to see?
+> O que traz alguém a VERDANTURF?\p
+> A TENDA DE BATALHA, é claro!\p
+> Ou será que você veio ver alguém?
+
+@ VerdanturfTown_WandasHouse_Text_StrongerSpeech
+< WALLY: I lost to you, {PLAYER}, but I'm\n
+< not feeling down anymore.\p
+< Because I have a new purpose in life.\n
+< Together with my RALTS, I'm going\l
+< to challenge POKéMON GYMS and become\l
+< a great TRAINER.\p
+< Please watch me, {PLAYER}.\n
+< I'm going to be stronger than you.\p
+< When I do, I'm going to challenge you\n
+< to another battle.
+> WALLY: Perdi pra você, {PLAYER}, mas já\n
+> não estou mais triste.\p
+> É que agora tenho um objetivo na vida.\n
+> Vou desafiar os GINÁSIOS POKéMON com\l
+> meu RALTS e me tornar um grande\l
+> TREINADOR.\p
+> Fique de olho em mim, {PLAYER}. Vou\n
+> ficar mais forte que você.\p
+> Quando isso acontecer, vou te desafiar\n
+> pra outra batalha.
+
+@ VerdanturfTown_WandasHouse_Text_StrongerSpeechShort
+< WALLY: Please watch me, {PLAYER}.\n
+< I'm going to get stronger than you.\p
+< When I do, I'm going to challenge you\n
+< to another battle.
+> WALLY: Fique de olho em mim, {PLAYER}.\n
+> Vou ficar mais forte que você.\p
+> Quando isso acontecer, vou te desafiar\n
+> pra outra batalha.
+
+@ VerdanturfTown_WandasHouse_Text_WallysNextDoor
+< UNCLE: Oh! {PLAYER}{KUN}!\n
+< WALLY's next door.\p
+< But, boy, there's something I have to\n
+< tell you.\p
+< This natural environment is doing\n
+< wonders for WALLY's health.\p
+< Maybe it's not just the environment.\n
+< It could be POKéMON that are giving\l
+< the boy hope.
+> TIO: Ah, {PLAYER}{KUN}! O WALLY está no\n
+> quarto ao lado.\p
+> Puxa, preciso te contar uma coisa.\p
+> A natureza daqui está fazendo\n
+> maravilhas pela saúde do WALLY.\p
+> Talvez não seja só o ambiente. Pode ser\n
+> que os POKéMON estejam dando\l
+> esperança ao menino.
+
+@ VerdanturfTown_WandasHouse_Text_WallySlippedOff
+< WALLY's gone away…\n
+< He slipped off on his own…
+> O WALLY foi embora… Saiu sozinho, sem\n
+> avisar…
+
+@ VerdanturfTown_WandasHouse_Text_WallyGoneThatFar
+< UNCLE: Is that right?\n
+< WALLY's gone away that far all by\l
+< himself…\p
+< Well, I have to give him credit--he is\n
+< my little brother's son.
+> TIO: É mesmo? O WALLY foi tão longe\n
+> sozinho…\p
+> Tenho que tirar o chapéu pra ele. É\n
+> mesmo filho do meu irmão caçula.
+
+@ VerdanturfTown_WandasHouse_Text_MeetWanda
+< WANDA: You are?\n
+< Oh, right, I get it!\p
+< You're the {PLAYER} who WALLY was\n
+< telling me about.\p
+< I'm WALLY's cousin.\n
+< Glad to meet you!\p
+< I think WALLY's become a lot more lively\n
+< and healthy since he came here.
+> WANDA: Você é…? Ah, já sei!\p
+> {PLAYER}! O WALLY me falou de você.\p
+> Sou prima do WALLY. Prazer em conhecer\n
+> você!\p
+> Acho que o WALLY ficou muito mais\n
+> animado e saudável desde que veio pra\l
+> cá.
+
+@ VerdanturfTown_WandasHouse_Text_DontWorryAboutWally
+< WANDA: Don't worry about WALLY.\n
+< He'll be just fine.\p
+< I know my little cousin, and he has\n
+< POKéMON with him, too.
+> WANDA: Não se preocupe com o WALLY. Ele\n
+> vai ficar bem.\p
+> Conheço meu priminho. E os POKéMON\n
+> estão com ele.
+
+@ VerdanturfTown_WandasHouse_Text_CanSeeGirlfriendEveryDay
+< Thanks to you, I can see my girlfriend\n
+< every day.\l
+< Happy? You bet I am!
+> Graças a você, posso ver minha namorada\n
+> todo dia. Se estou feliz? Pode apostar!
+
+@ VerdanturfTown_WandasHouse_Text_DaughtersBoyfriendDriven
+< My daughter's boyfriend is a very\n
+< driven and passionate sort of person.\p
+< He's been digging a tunnel nonstop\n
+< just so he can see my daughter.\p
+< My daughter's a little concerned,\n
+< so she goes out to the tunnel a lot.
+> O namorado da minha filha é muito\n
+> determinado e apaixonado.\p
+> Está cavando um túnel sem parar só pra\n
+> poder ver minha filha.\p
+> Ela anda um pouco preocupada, por isso\n
+> vive indo ao túnel.
+
+@ VerdanturfTown_WandasHouse_Text_DaughtersBoyfriendWasDigging
+< It's amazing. My daughter's boyfriend\n
+< was digging the tunnel by hand!\p
+< It's so incredible!
+> É incrível! O namorado da minha filha\n
+> estava cavando o túnel com as próprias\l
+> mãos!\p
+> Que coisa extraordinária!
+
+@ VerdanturfTown_WandasHouse_Text_IfAnythingHappenedToWally
+< If anything were to happen to WALLY,\n
+< I would never be able to look his\l
+< parents in PETALBURG in the eye…
+> Se acontecesse algo com o WALLY, eu\n
+> nunca mais conseguiria olhar nos olhos\l
+> dos pais dele em PETALBURG…
+
+@ VerdanturfTown_WandasHouse_Text_WallyWasInEverGrande
+< WALLY was in EVER GRANDE?\p
+< His parents in PETALBURG would be\n
+< astonished to hear that!
+> O WALLY estava em EVER GRANDE?\p
+> Os pais dele em PETALBURG vão ficar de\n
+> queixo caído!
+
+@ VerdanturfTown_BattleTentLobby_Text_WelcomeToBattleTent
+< I welcome you to the BATTLE TENT\n
+< VERDANTURF SITE!\p
+< Here, the TRAINER's trust toward\n
+< POKéMON is tested.
+> Boas-vindas à TENDA DE BATALHA DE\n
+> VERDANTURF!\p
+> Aqui, a confiança do TREINADOR em seus\n
+> POKéMON é posta à prova.
+
+@ VerdanturfTown_BattleTentLobby_Text_TakeChallenge
+< Do you wish to take the VERDANTURF\n
+< BATTLE TENT challenge?
+> Deseja encarar o desafio da TENDA DE\n
+> BATALHA DE VERDANTURF?
+
+@ VerdanturfTown_BattleTentLobby_Text_ExplainVerdanturfTent
+< In the VERDANTURF BATTLE TENT,\n
+< there is one crucial rule that must\l
+< be obeyed.\p
+< TRAINERS are permitted only to switch\n
+< their POKéMON in and out.\p
+< TRAINERS are otherwise forbidden to\n
+< command their POKéMON.\p
+< The POKéMON are to behave according\n
+< to their nature and battle on their own.\p
+< You must put your trust in your\n
+< POKéMON and watch over them.\p
+< If you achieve the honor of beating\n
+< three TRAINERS in succession,\l
+< we will present you with a prize.\p
+< If you want to interrupt your\n
+< challenge, please save the game.\p
+< If you don't save before interrupting,\n
+< you will be disqualified.
+> Na TENDA DE BATALHA DE VERDANTURF há\n
+> uma regra fundamental.\p
+> A única ação permitida ao TREINADOR é\n
+> trocar o POKéMON que está em campo.\p
+> Fora isso, é proibido dar ordens aos\n
+> POKéMON.\p
+> Os POKéMON agem de acordo com sua\n
+> natureza e batalham por conta própria.\p
+> Confie em seus POKéMON e acompanhe a\n
+> batalha.\p
+> Se conseguir vencer três TREINADORES\n
+> seguidos, receberá um prêmio.\p
+> Se precisar interromper o desafio,\n
+> salve o jogo.\p
+> Se sair sem salvar, você perde o direito\n
+> de continuar o desafio.
+
+@ VerdanturfTown_BattleTentLobby_Text_ReturnFortified
+< When you have fortified your heart\n
+< and POKéMON, you must return.
+> Volte quando tiver fortalecido seu\n
+> coração e seus POKéMON.
+
+@ VerdanturfTown_BattleTentLobby_Text_WhichLevelMode
+< There are two levels of difficulty,\n
+< Level 50 and Open Level.\l
+< Which is your choice of a challenge?
+> Há duas dificuldades: Nível 50 e Nível\n
+> Livre. Qual desafio deseja encarar?
+
+@ VerdanturfTown_BattleTentLobby_Text_NotEnoughValidMonsLv50
+< Sigh…\p
+< You do not have the three POKéMON\n
+< required for the challenge.\p
+< To enter, you must provide three\n
+< different kinds of POKéMON.\p
+< They also must not be holding\n
+< the same kinds of items.\p
+< EGGS{STR_VAR_1} ineligible.\p
+< Come back when you have made\n
+< your preparations.
+> Ai, ai…\p
+> Você não tem os três POKéMON\n
+> necessários para este desafio.\p
+> Para participar, escolha três POKéMON\n
+> de espécies diferentes.\p
+> Eles também não podem segurar itens\n
+> iguais.\p
+> OVOS{STR_VAR_1} proibidos.\p
+> Volte quando terminar os preparativos.
+
+@ VerdanturfTown_BattleTentLobby_Text_NotEnoughValidMonsLvOpen
+< Sigh…\p
+< You do not have the three POKéMON\n
+< required for the challenge.\p
+< To enter, you must provide three\n
+< different kinds of POKéMON.\p
+< They also must not be holding\n
+< the same kinds of items.\p
+< EGGS{STR_VAR_1} ineligible.\p
+< Come back when you have made\n
+< your preparations.
+> Ai, ai…\p
+> Você não tem os três POKéMON\n
+> necessários para este desafio.\p
+> Para participar, escolha três POKéMON\n
+> de espécies diferentes.\p
+> Eles também não podem segurar itens\n
+> iguais.\p
+> OVOS{STR_VAR_1} proibidos.\p
+> Volte quando terminar os preparativos.
+
+@ VerdanturfTown_BattleTentLobby_Text_SelectThreeMons
+< Good. Now, you must select your\n
+< three POKéMON.
+> Muito bem. Agora escolha seus três\n
+> POKéMON.
+
+@ VerdanturfTown_BattleTentLobby_Text_SaveBeforeChallenge
+< I must save before I show you to\n
+< the BATTLE TENT. Is that okay?
+> Preciso salvar o jogo antes de levar\n
+> você à TENDA DE BATALHA. Tudo bem?
+
+@ VerdanturfTown_BattleTentLobby_Text_NowFollowMe
+< Good.\n
+< Now, follow me.
+> Muito bem. Agora me acompanhe.
+
+@ VerdanturfTown_BattleTentLobby_Text_ResultsWillBeRecorded
+< I feel privileged for having seen\n
+< your POKéMON's exploits.\p
+< The results will be recorded.\n
+< I must ask you to briefly wait.
+> Foi uma honra assistir às façanhas dos\n
+> seus POKéMON.\p
+> Vou registrar os resultados. Aguarde um\n
+> momento, por favor.
+
+@ VerdanturfTown_BattleTentLobby_Text_AchievedThreeWinStreak
+< To achieve a 3-win streak…\p
+< The bonds that bind your heart with\n
+< your POKéMON seem firm and true.
+> Três vitórias seguidas…\p
+> Os laços que unem seu coração aos seus\n
+> POKéMON parecem fortes e verdadeiros.
+
+@ VerdanturfTown_BattleTentLobby_Text_FeatWillBeRecorded
+< Your feat will be recorded.\n
+< I must ask you to briefly wait.
+> Vou registrar sua façanha. Aguarde um\n
+> momento, por favor.
+
+@ VerdanturfTown_BattleTentLobby_Text_PresentYouWithPrize
+< For the feat of your 3-win streak,\n
+< we present you with this prize.
+> Pelas três vitórias seguidas,\n
+> oferecemos este prêmio.
+
+@ VerdanturfTown_BattleTentLobby_Text_RulesAreListed2
+< The VERDANTURF BATTLE TENT\n
+< rules are listed.
+> Aqui estão as regras da TENDA DE\n
+> BATALHA DE VERDANTURF.
+
+@ VerdanturfTown_BattleTentLobby_Text_ReadWhichHeading
+< Which heading do you want to read?
+> Qual tópico deseja ler?
+
+@ VerdanturfTown_BattleTentLobby_Text_ExplainBasicRules
+< Here at the VERDANTURF BATTLE TENT,\n
+< POKéMON are required to think and\l
+< battle by themselves.\p
+< Unlike in the wild, POKéMON that live\n
+< with people behave differently\l
+< depending on their nature.
+> Aqui na TENDA DE BATALHA DE\n
+> VERDANTURF, os POKéMON precisam\l
+> pensar e batalhar por conta própria.\p
+> Ao contrário dos selvagens, os POKéMON\n
+> que vivem com pessoas agem de formas\l
+> diferentes conforme sua natureza.
+
+@ VerdanturfTown_BattleTentLobby_Text_ExplainNatureRules
+< Depending on its nature, a POKéMON\n
+< may prefer to attack no matter what.\p
+< Another POKéMON may prefer to protect\n
+< itself from any harm.\p
+< Yet another may enjoy vexing or\n
+< confounding its foes.\p
+< Depending on its nature, a POKéMON\n
+< will have favorite moves that it is good\l
+< at using.\p
+< It may also dislike certain moves that\n
+< it has trouble using.
+> Dependendo da natureza, um POKéMON\n
+> pode preferir atacar a qualquer custo.\p
+> Outro pode preferir se proteger de todo\n
+> perigo.\p
+> Um terceiro pode gostar de provocar ou\n
+> confundir os adversários.\p
+> Conforme sua natureza, cada POKéMON\n
+> terá golpes favoritos que sabe usar\l
+> bem.\p
+> Também pode não gostar de certos\n
+> golpes que tem dificuldade de usar.
+
+@ VerdanturfTown_BattleTentLobby_Text_ExplainMoveRules
+< There are offensive moves that inflict\n
+< direct damage on the foe.\p
+< There are defensive moves that are\n
+< used to prepare for enemy attacks or\l
+< used to heal HP and so on.\p
+< There are also other somewhat-odd\n
+< moves that may enfeeble the foes with\l
+< stat problems including poison and \l
+< paralysis.\p
+< POKéMON will consider using moves in\n
+< these three categories.
+> Há golpes ofensivos que causam dano\n
+> direto ao adversário.\p
+> Já os golpes defensivos servem para se\n
+> preparar para ataques, recuperar PS e\l
+> muito mais.\p
+> Há também golpes curiosos que podem\n
+> enfraquecer o inimigo com problemas de\l
+> estado, como veneno e paralisia.\p
+> Os POKéMON vão considerar golpes\n
+> dessas três categorias.
+
+@ VerdanturfTown_BattleTentLobby_Text_ExplainUnderpoweredRules
+< When not under command by its TRAINER,\n
+< a POKéMON may be unable to effectively\l
+< use certain moves.\p
+< A POKéMON is not good at using any\n
+< move that it dislikes.\p
+< If a POKéMON only knows moves that\n
+< do not match its nature, it will often\l
+< be unable to live up to its potential.
+> Sem ordens do TREINADOR, o POKéMON\n
+> pode não conseguir usar bem certos\l
+> golpes.\p
+> Um POKéMON tem dificuldade de usar\n
+> golpes de que não gosta.\p
+> Se só conhecer golpes que não combinam\n
+> com sua natureza, dificilmente mostrará\l
+> todo o seu potencial.
+
+@ VerdanturfTown_BattleTentLobby_Text_ExplainWhenInDangerRules
+< Depending on its nature, a POKéMON may\n
+< start using moves that don't match its\l
+< nature when it is in trouble.\p
+< If a POKéMON begins behaving oddly\n
+< in a pinch, watch it carefully.
+> Dependendo da natureza, um POKéMON em\n
+> apuros pode começar a usar golpes que\l
+> não combinam com ela.\p
+> Se ele agir de um jeito estranho num\n
+> momento difícil, observe com atenção.
+
+@ BattleTentLobby_Text_ExplainLevelRules
+< At this BATTLE TENT, the levels of\n
+< your opponents will be adjusted to\l
+< match the levels of your POKéMON.\p
+< However, no TRAINER you face will\n
+< have any POKéMON below Level 30.
+> Nesta TENDA DE BATALHA, os níveis dos\n
+> adversários se ajustam aos níveis dos\l
+> seus POKéMON.\p
+> Mas nenhum TREINADOR que você\n
+> enfrentar terá POKéMON abaixo do nível\l
+> 30.
+
+@ VerdanturfTown_BattleTentLobby_Text_RulesAreListed
+< The VERDANTURF BATTLE TENT\n
+< rules are listed.
+> Aqui estão as regras da TENDA DE\n
+> BATALHA DE VERDANTURF.

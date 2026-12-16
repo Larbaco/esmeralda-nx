@@ -1,0 +1,108 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 12:36:41 -0300
+Subject: [PATCH] native: QoL forget HMs anywhere
+
+FORGET HMS: an HM move can be forgotten for a new one wherever a move is
+learned: the party menu (a TM, an HM, a tutor, the Move Relearner), a
+battle's level-up and the evolution scenes. The summary screen's choice no
+longer says "HM moves can't be forgotten now." and the battle's and the
+evolution scenes' own checks let it through. An HM stays in the bag, so it
+can be taught again. The Move Deleter is unchanged: it already deletes HM
+moves, and still keeps the last POKEMON that knows SURF from forgetting it.
+Each HM chosen to be forgotten is logged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/battle_script_commands.c |  5 +++++
+ src/evolution_scene.c        | 11 +++++++++++
+ src/pokemon_summary_screen.c |  8 ++++++++
+ 3 files changed, 24 insertions(+)
+
+diff --git a/src/battle_script_commands.c b/src/battle_script_commands.c
+index 42e246165..c57698b4c 100644
+--- a/src/battle_script_commands.c
++++ b/src/battle_script_commands.c
+@@ -53,6 +53,7 @@
+ #include "constants/trainers.h"
+ #ifdef PLATFORM_NATIVE
+ #include "platform/port_settings.h"
++#include "port_qol_moves.h"
+ #endif
+ 
+ extern const u8 *const gBattleScriptsForMoveEffects[];
+@@ -5529,7 +5530,11 @@ static void Cmd_yesnoboxlearnmove(void)
+             else
+             {
+                 u16 move = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_MOVE1 + movePosition);
++#ifdef PLATFORM_NATIVE
++                if (QolHmCantBeForgotten(move, FALSE))
++#else
+                 if (IsHMMove2(move))
++#endif
+                 {
+                     PrepareStringBattle(STRINGID_HMMOVESCANTBEFORGOTTEN, gActiveBattler);
+                     gBattleScripting.learnMoveState = 6;
+diff --git a/src/evolution_scene.c b/src/evolution_scene.c
+index 0c13e7938..9658cc430 100644
+--- a/src/evolution_scene.c
++++ b/src/evolution_scene.c
+@@ -1,5 +1,8 @@
+ #include "global.h"
+ #include "malloc.h"
++#ifdef PLATFORM_NATIVE
++#include "port_qol_moves.h"
++#endif
+ #include "battle.h"
+ #include "battle_message.h"
+ #include "bg.h"
+@@ -974,7 +977,11 @@ static void Task_EvolutionScene(u8 taskId)
+                 {
+                     // Selected move to forget
+                     u16 move = GetMonData(mon, var + MON_DATA_MOVE1);
++#ifdef PLATFORM_NATIVE
++                    if (QolHmCantBeForgotten(move, FALSE))
++#else
+                     if (IsHMMove2(move))
++#endif
+                     {
+                         // Can't forget HMs
+                         BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_HMMOVESCANTBEFORGOTTEN - BATTLESTRINGS_TABLE_START]);
+@@ -1356,7 +1363,11 @@ static void Task_TradeEvolutionScene(u8 taskId)
+                 {
+                     // Selected move to forget
+                     u16 move = GetMonData(mon, var + MON_DATA_MOVE1);
++#ifdef PLATFORM_NATIVE
++                    if (QolHmCantBeForgotten(move, FALSE))
++#else
+                     if (IsHMMove2(move))
++#endif
+                     {
+                         // Can't forget HMs
+                         BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_HMMOVESCANTBEFORGOTTEN - BATTLESTRINGS_TABLE_START]);
+diff --git a/src/pokemon_summary_screen.c b/src/pokemon_summary_screen.c
+index 4c7fdc5b2..69a659602 100644
+--- a/src/pokemon_summary_screen.c
++++ b/src/pokemon_summary_screen.c
+@@ -1,5 +1,8 @@
+ #include "global.h"
+ #include "main.h"
++#ifdef PLATFORM_NATIVE
++#include "port_qol_moves.h"
++#endif
+ #include "battle.h"
+ #include "battle_anim.h"
+ #include "frontier_util.h"
+@@ -2250,7 +2253,12 @@ static bool8 CanReplaceMove(void)
+ {
+     if (sMonSummaryScreen->firstMoveIndex == MAX_MON_MOVES
+         || sMonSummaryScreen->newMove == MOVE_NONE
++#ifdef PLATFORM_NATIVE
++        // QoL FORGET HMS: the summary's choice is where an HM is let go (logged).
++        || !QolHmCantBeForgotten(sMonSummaryScreen->summary.moves[sMonSummaryScreen->firstMoveIndex], TRUE))
++#else
+         || IsMoveHm(sMonSummaryScreen->summary.moves[sMonSummaryScreen->firstMoveIndex]) != TRUE)
++#endif
+         return TRUE;
+     else
+         return FALSE;

@@ -1,0 +1,95 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Tue, 15 Dec 2026 12:48:59 -0300
+Subject: [PATCH 254/258] native: QoL repeat medicine from the party menu
+
+ON, a medicine (a Potion or any other HP/status item), a Rare Candy or a PP
+item (Ether, Elixir, PP UP, PP MAX) used from the field bag leaves the party
+menu open on the same Pokemon, asking "Use on which POKeMON?", for as long as
+the bag holds another of the item. B or CANCEL leaves to the bag as before,
+and the last one used returns to the bag as it did. "Won't have any effect"
+returns to the party menu too. A Rare Candy that ends in an evolution, or in
+a move forgotten through the summary screen, returns to the party menu
+afterwards. Battle use, TMs, Sacred Ash and the other items are unchanged.
+
+The one place it acts is Task_ClosePartyMenuAfterText, which every one of
+those flows ends in; the party menu's action and the item's callback decide
+whether it applies. Each stay is logged.
+
+OFF is the original game: every new line is behind the toggle.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/party_menu.c | 41 ++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 40 insertions(+), 1 deletion(-)
+
+diff --git a/src/party_menu.c b/src/party_menu.c
+index e2c1fa69e..6d147d595 100755
+--- a/src/party_menu.c
++++ b/src/party_menu.c
+@@ -4626,10 +4626,35 @@ static void Task_DisplayHPRestoredMessage(u8 taskId)
+     gTasks[taskId].func = Task_ClosePartyMenuAfterText;
+ }
+ 
++#ifdef PLATFORM_NATIVE
++// QoL REPEAT MEDICINE: a medicine, Rare Candy or PP item used from the field
++// bag leaves the party menu open for the next one while the bag holds more.
++static bool8 IsRepeatableItemUse(void)
++{
++    return PlatformSettingGet(PORT_SETTING_QOL_REPEAT_MEDICINE) == PORT_QOL_ON
++        && gPartyMenu.menuType == PARTY_MENU_TYPE_FIELD
++        && !MenuHelpers_IsLinkActive()
++        && (gItemUseCB == ItemUseCB_Medicine || gItemUseCB == ItemUseCB_RareCandy
++         || gItemUseCB == ItemUseCB_PPRecovery || gItemUseCB == ItemUseCB_PPUp)
++        && CheckBagHasItem(gSpecialVar_ItemId, 1);
++}
++#endif
++
+ static void Task_ClosePartyMenuAfterText(u8 taskId)
+ {
+     if (IsPartyMenuTextPrinterActive() != TRUE)
+     {
++#ifdef PLATFORM_NATIVE
++        if (gPartyMenu.action == PARTY_ACTION_USE_ITEM && IsRepeatableItemUse())
++        {
++            PlatformQolEvent("repeat medicine, item %d", gSpecialVar_ItemId);
++            ClearStdWindowAndFrameToTransparent(WIN_MSG, FALSE);
++            ClearWindowTilemap(WIN_MSG);
++            DisplayPartyMenuStdMessage(PARTY_MSG_USE_ON_WHICH_MON);
++            gTasks[taskId].func = Task_HandleChooseMonInput;
++            return;
++        }
++#endif
+         if (gPartyMenuUseExitCallback == FALSE)
+             sPartyMenuInternal->exitCallback = NULL;
+         Task_ClosePartyMenu(taskId);
+@@ -5078,7 +5103,14 @@ static void CB2_ShowSummaryScreenToForgetMove(void)
+ 
+ static void CB2_ReturnToPartyMenuWhileLearningMove(void)
+ {
+-    InitPartyMenu(PARTY_MENU_TYPE_FIELD, PARTY_LAYOUT_SINGLE, PARTY_ACTION_CHOOSE_MON, TRUE, PARTY_MSG_NONE, Task_ReturnToPartyMenuWhileLearningMove, gPartyMenu.exitCallback);
++    u8 action = PARTY_ACTION_CHOOSE_MON;
++
++#ifdef PLATFORM_NATIVE
++    // The item's use goes on after the move: Task_ClosePartyMenuAfterText asks for this action.
++    if (IsRepeatableItemUse())
++        action = PARTY_ACTION_USE_ITEM;
++#endif
++    InitPartyMenu(PARTY_MENU_TYPE_FIELD, PARTY_LAYOUT_SINGLE, action, TRUE, PARTY_MSG_NONE, Task_ReturnToPartyMenuWhileLearningMove, gPartyMenu.exitCallback);
+ }
+ 
+ static void Task_ReturnToPartyMenuWhileLearningMove(u8 taskId)
+@@ -5325,6 +5357,13 @@ static void PartyMenuTryEvolution(u8 taskId)
+     {
+         FreePartyPointers();
+         gCB2_AfterEvolution = gPartyMenu.exitCallback;
++#ifdef PLATFORM_NATIVE
++        if (IsRepeatableItemUse())
++        {
++            PlatformQolEvent("repeat medicine, item %d", gSpecialVar_ItemId);
++            gCB2_AfterEvolution = CB2_ShowPartyMenuForItemUse;
++        }
++#endif
+         BeginEvolutionScene(mon, targetSpecies, TRUE, gPartyMenu.slotId);
+         DestroyTask(taskId);
+     }

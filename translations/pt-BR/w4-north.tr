@@ -1,0 +1,939 @@
+@ Route111_Text_BattleOurFamily
+< Hello! I take it you're a traveler.\p
+< How's this? What do you say to taking\n
+< on our family of four in a series of\l
+< POKéMON battles?
+> Olá! Vejo que está de viagem.\p
+> Que tal enfrentar nós quatro, um de\n
+> cada vez, numa série de batalhas\l
+> POKéMON em família?
+
+@ Route111_Text_IsThatSo
+< Is that so?\n
+< Drop in, if you change your mind!
+> Ah, é? Se mudar de ideia, apareça!
+
+@ Route111_Text_VictorIntro
+< That's the spirit! I like you!
+> É desse espírito que eu gosto! Gostei\n
+> de você!
+
+@ Route111_Text_VictorDefeat
+< Aiyah!\n
+< You're a lot tougher than I expected!
+> Nossa! Você é bem mais forte do que eu\n
+> esperava!
+
+@ Route111_Text_VictorPostBattle
+< Hey, all!\n
+< I've found a pretty strong TRAINER!
+> Ei, pessoal! Achei um TREINADOR bem\n
+> forte!
+
+@ Route111_Text_VictoriaIntro
+< Oh, my goodness! Aren't you young?\p
+< You must be quite the TRAINER to beat\n
+< my husband, though.\p
+< It's my turn to battle now!
+> Minha nossa! Mas você é tão jovem!\p
+> Deve ter muito talento pra conseguir\n
+> derrotar meu marido.\p
+> Agora é minha vez de batalhar!
+
+@ Route111_Text_VictoriaDefeat
+< Oh, gosh!\n
+< I can't get over how strong you are!
+> Caramba! Ainda não acredito na sua\n
+> força!
+
+@ Route111_Text_VictoriaPostBattle
+< There's a strong TRAINER here!\n
+< This one's really strong!
+> Tem um TREINADOR forte aqui! Forte de\n
+> verdade!
+
+@ Route111_Text_ViviIntro
+< You're stronger than Mommy? Wow!\p
+< But I'm strong, too!\n
+< Really! Honestly!
+> Você é mais forte que a mamãe? Uau!\p
+> Mas eu também sou forte! Juro! É sério!
+
+@ Route111_Text_ViviDefeat
+< Huh? Did I just lose?
+> Ué? Eu perdi?
+
+@ Route111_Text_ViviPostBattle
+< This stinks…\p
+< …Snivel… Grandma!
+> Que droga…\p
+> …Snif… Vovó!
+
+@ Route111_Text_VickyIntro
+< How dare you make my granddaughter\n
+< cry!\p
+< For that, I'm going to smack you!\n
+< Prepare to lose!
+> Como ousa fazer minha neta chorar?!\p
+> Por isso vou te dar uma surra!\n
+> Prepare-se para perder!
+
+@ Route111_Text_VickyDefeat
+< Kwah! You are strong…\n
+< My granddaughter was right…
+> Argh! Você é forte… Minha neta tinha\n
+> razão…
+
+@ Route111_Text_VickyPostBattle
+< If you're not in any hurry,\n
+< visit with us awhile.
+> Se não tiver pressa, fique um pouco com\n
+> a gente.
+
+@ Route111_Text_ToughToKeepWinningUpTheRanks
+< If you don't raise your POKéMON some\n
+< more, it could be tough to keep winning\l
+< up through the ranks.\p
+< I've heard the POKéMON LEAGUE's\n
+< ELITE FOUR are far stronger than\l
+< any GYM LEADER.
+> Se não treinar mais os seus POKéMON,\n
+> pode ser difícil continuar vencendo os\l
+> desafios.\p
+> Ouvi dizer que a ELITE DOS QUATRO da\n
+> LIGA POKéMON é bem mais forte que\l
+> qualquer LÍDER DE GINÁSIO.
+
+@ Route111_Text_WinstrateFamilyDestroyedMe
+< I challenged the WINSTRATE family,\n
+< but four matches in a row is tough\l
+< going… They destroyed me.
+> Desafiei a família WINSTRATE, mas\n
+> quatro batalhas seguidas é de matar…\l
+> Eles acabaram comigo.
+
+@ Route111_Text_RouteSignMauville
+< ROUTE 111\n
+< {DOWN_ARROW} MAUVILLE CITY
+> ROTA 111\n
+> {DOWN_ARROW} CIDADE MAUVILLE
+
+@ Route111_Text_WinstrateHouseSign
+< “Our family's hearts beat as one!”\n
+< THE WINSTRATE'S HOUSE
+> “Nossos corações batem como um só!”\n
+> CASA DA FAMÍLIA WINSTRATE
+
+@ Route111_Text_RouteSign112
+< ROUTE 111\n
+< {LEFT_ARROW} ROUTE 112
+> ROTA 111\n
+> {LEFT_ARROW} ROTA 112
+
+@ Route111_Text_RouteSign113
+< ROUTE 111\n
+< {LEFT_ARROW} ROUTE 113
+> ROTA 111\n
+> {LEFT_ARROW} ROTA 113
+
+@ Route111_Text_OldLadysRestStopSign
+< OLD LADY'S REST STOP\n
+< “Come in and rest your tired bones.”
+> PARADA DA VOVÓ\n
+> “Entre e descanse esses ossos\l
+> cansados.”
+
+@ Route111_Text_TrainerTipsSpAtkSpDef
+< TRAINER TIPS\p
+< One of the indicators of a POKéMON's\n
+< powerfulness is SP. ATK. It stands for\l
+< “SPECIAL ATTACK.”\p
+< Likewise, SP. DEF stands for “SPECIAL\n
+< DEFENSE.”
+> DICAS DE TREINADOR\p
+> Uma das medidas do poder de um POKéMON\n
+> é o AT. ESP., abreviação de “ATAQUE\l
+> ESPECIAL”.\p
+> Do mesmo modo, DEF. ESP. significa\n
+> “DEFESA ESPECIAL”.
+
+@ Route111_Text_ShouldBeMirageTowerAroundHere
+< There should be a tower made of sand\n
+< around here somewhere.\p
+< But for some reason, it can be seen\n
+< sometimes, and sometimes not.\p
+< That's why I call it the MIRAGE TOWER.
+> Devia haver uma torre de areia por aqui.\p
+> Mas, por algum motivo, às vezes ela\n
+> aparece e às vezes não.\p
+> Por isso eu a chamo de TORRE MIRAGE.
+
+@ Route111_Text_MirageTowerClearlyVisible
+< I see it!\n
+< The tower of sand!\p
+< The sand tower they called a mirage\n
+< is clearly visible!\p
+< But it looks so fragile…\n
+< It could crumble away anytime…\p
+< I want to go inside it, but I can't\n
+< get my courage up for it…
+> Estou vendo! A torre de areia!\p
+> A torre que diziam ser uma miragem está\n
+> bem ali, à vista de todos!\p
+> Mas parece tão frágil… Pode desmoronar\n
+> a qualquer momento…\p
+> Quero entrar, mas não consigo criar\n
+> coragem…
+
+@ Route111_Text_ThatWasShockingSandRainedDown
+< Whoa…\n
+< That was shocking.\p
+< Sand rained down in chunks all of\n
+< a sudden.\p
+< What was it like inside?\n
+< Were there sandy ghosts and such?
+> Nossa… Que susto!\p
+> De repente, começaram a chover blocos\n
+> de areia.\p
+> Como era lá dentro? Tinha fantasmas de\n
+> areia e coisas assim?
+
+@ Route111_Text_MirageTowerHasntBeenSeenSince
+< Since I spoke to you, the tower of sand\n
+< hasn't been seen.\p
+< Perhaps it really was\n
+< the MIRAGE TOWER…
+> Desde que falei com você, ninguém mais\n
+> viu a torre de areia.\p
+> Talvez fosse mesmo a TORRE MIRAGE…
+
+@ Route111_Text_ClawFossilDisappeared
+< The CLAW FOSSIL disappeared into\n
+< the sand…
+> O FÓSSIL GARRA sumiu na areia…
+
+@ Route111_Text_RootFossilDisappeared
+< The ROOT FOSSIL disappeared into\n
+< the sand…
+> O FÓSSIL RAIZ sumiu na areia…
+
+@ Route111_Text_MauvilleUncleToldMeToTakeRockSmash
+< Oh, no!\p
+< My uncle in MAUVILLE told me to take\n
+< ROCK SMASH with me if I was going to\l
+< ROUTE 111!\p
+< My uncle? He lives across from\n
+< the bike shop in MAUVILLE.
+> Ah, não!\p
+> Meu tio de MAUVILLE disse pra eu levar\n
+> ESMAGA-PEDRA se fosse à ROTA 111!\p
+> Meu tio? Ele mora em frente à loja de\n
+> bicicletas de MAUVILLE.
+
+@ Route111_Text_TrainerHillSign
+< {RIGHT_ARROW} TRAINER HILL ENTRANCE\p
+< “Scale the heights, you hot-blooded\n
+< TRAINERS!”
+> {RIGHT_ARROW} ENTRADA DA COLINA TREINADOR\p
+> “Cheguem ao topo, TREINADORES de\n
+> sangue quente!”
+
+@ Route111_OldLadysRestStop_Text_RestUpHere
+< Oh, dear, dear.\n
+< Aren't your POKéMON exhausted?\p
+< If you'd like, rest up here.\n
+< That's a fine idea! You should do that.
+> Ai, meu bem! Seus POKéMON não estão\n
+> exaustos?\p
+> Se quiser, descanse aqui. Que ótima\n
+> ideia! Faça isso mesmo.
+
+@ Route111_OldLadysRestStop_Text_TakeYourTimeRestUp
+< That's right.\n
+< Take your time and rest up!
+> Isso mesmo. Descanse sem pressa!
+
+@ Route111_OldLadysRestStop_Text_StillTiredTakeAnotherRest
+< Oh, dear, dear.\n
+< Are your POKéMON still tired?\p
+< You should take another rest here.\n
+< That's a fine idea. You should do that.
+> Ai, meu bem! Seus POKéMON ainda estão\n
+> cansados?\p
+> Descanse mais um pouco aqui. Que ótima\n
+> ideia! Faça isso mesmo.
+
+@ Route111_OldLadysRestStop_Text_DontNeedToBeShy
+< Is that so?\n
+< You don't need to be shy about it.
+> Ah, é? Não precisa ficar com vergonha.
+
+@ Route111_WinstrateFamilysHouse_Text_MySonIsStrongerThanYou
+< You're the first TRAINER I've seen who\n
+< deploys POKéMON so masterfully.\p
+< But, I should tell you--my son is\n
+< stronger than you.\p
+< He even took the POKéMON LEAGUE\n
+< challenge, I'll have you know.
+> Nunca vi ninguém comandar POKéMON com\n
+> tanta habilidade.\p
+> Mas vou te contar uma coisa. Meu filho é\n
+> mais forte que você.\p
+> Ele até encarou o desafio da LIGA\n
+> POKéMON, sabia?
+
+@ Route111_WinstrateFamilysHouse_Text_LikeYouToHaveMachoBrace
+< We use this MACHO BRACE to more\n
+< effectively strengthen our POKéMON\l
+< in training.\p
+< Since you've beaten all of us here,\n
+< I don't know if you need it, but we\l
+< would like you to have our MACHO BRACE.
+> Usamos este BRAÇAL MACHO pra\n
+> fortalecer nossos POKéMON de um jeito\l
+> mais eficiente nos treinos.\p
+> Já que venceu todos nós, nem sei se\n
+> precisa dele, mas queremos que fique\l
+> com o nosso BRAÇAL MACHO.
+
+@ Route111_WinstrateFamilysHouse_Text_PassionateAboutBattles
+< When it comes to POKéMON battles,\n
+< we tend to be pretty passionate.
+> Quando o assunto é batalha POKéMON, a\n
+> gente se empolga pra valer.
+
+@ Route111_WinstrateFamilysHouse_Text_StrongerFamilyMembers
+< Mommy is stronger than Daddy.\p
+< I'm stronger than Mommy.\p
+< And Grandma's stronger than me!\p
+< But my big brother is even stronger\n
+< than Grandma.
+> A mamãe é mais forte que o papai.\p
+> Eu sou mais forte que a mamãe.\p
+> E a vovó é mais forte que eu!\p
+> Mas meu irmão mais velho é ainda mais\n
+> forte que a vovó.
+
+@ Route111_WinstrateFamilysHouse_Text_GrandsonStrong
+< There's no question that you're strong.\p
+< But if you were to battle my grandson,\n
+< you'd end up crying in frustration.\p
+< He's much stronger than any TRAINER\n
+< our family knows.\p
+< He must be challenging the POKéMON\n
+< LEAGUE CHAMPION by now.\p
+< Knowing my grandson, he could be the\n
+< CHAMPION already!
+> Não há dúvida de que você é forte.\p
+> Mas, se enfrentasse meu neto, ia chorar\n
+> de frustração.\p
+> Ele é muito mais forte que qualquer\n
+> TREINADOR que nossa família conhece.\p
+> A esta altura, já deve estar desafiando\n
+> o CAMPEÃO da LIGA POKéMON.\p
+> Conhecendo meu neto, é capaz de ele já\n
+> ser o CAMPEÃO!
+
+@ Route111_WinstrateFamilysHouse_Text_GrandsonStrongShort
+< My grandson must be challenging the\n
+< POKéMON LEAGUE CHAMPION by now.\p
+< Knowing my grandson, he could be the\n
+< CHAMPION already!
+> A esta altura, meu neto já deve estar\n
+> desafiando o CAMPEÃO da LIGA POKéMON.\p
+> Conhecendo meu neto, é capaz de ele já\n
+> ser o CAMPEÃO!
+
+@ Route112_Text_LeaderGoingToAwakenThing
+< Hey, man, is our leader really going\n
+< to awaken that thing?
+> Ei, o nosso líder vai mesmo acordar\n
+> aquela coisa?
+
+@ Route112_Text_YeahWeNeedMeteorite
+< Sounds like it, yeah. But I heard\n
+< we need a METEORITE to do it.
+> Pelo jeito, vai. Mas ouvi dizer que\n
+> precisamos de um METEORITO pra isso.
+
+@ Route112_Text_OhThatsWhyCrewWentToFallarbor
+< Oh, I get it now. That's why the rest\n
+< of the crew went out to FALLARBOR.
+> Ah, agora entendi. Foi por isso que o\n
+> resto do pessoal foi pra FALLARBOR.
+
+@ Route112_Text_CantLetAnyonePassUntilTheyreBack
+< You got it. And until they come back,\n
+< we're not to let anyone pass, right.
+> Acertou. E até eles voltarem, nossa\n
+> ordem é não deixar ninguém passar.
+
+@ Route112_Text_NotEasyToGetBackToLavaridge
+< Eh, I'd like to get to MAUVILLE, but if\n
+< I went down these ledges, it'd be no\l
+< easy matter to get back to LAVARIDGE.
+> Queria ir a MAUVILLE, mas, se eu descer\n
+> esses barrancos, vai ser difícil voltar\l
+> pra LAVARIDGE.
+
+@ Route112_Text_MtChimneyCableCarSign
+< MT. CHIMNEY CABLE CAR\n
+< “A short walk {UP_ARROW} way!”
+> TELEFÉRICO DO MONTE CHIMNEY\n
+> “A poucos passos daqui! {UP_ARROW}”
+
+@ Route112_Text_MtChimneySign
+< MT. CHIMNEY\p
+< “For LAVARIDGE TOWN or the summit,\n
+< please take the CABLE CAR.”
+> MONTE CHIMNEY\p
+> “Para a VILA LAVARIDGE ou o cume,\n
+> pegue o TELEFÉRICO.”
+
+@ Route112_Text_RouteSignLavaridge
+< ROUTE 112\n
+< {LEFT_ARROW} LAVARIDGE TOWN
+> ROTA 112\n
+> {LEFT_ARROW} VILA LAVARIDGE
+
+@ Route112_CableCarStation_Text_CableCarReadyGetOn
+< The CABLE CAR is ready to go up.\n
+< Would you like to be on it?
+> O TELEFÉRICO já vai subir. Quer\n
+> embarcar?
+
+@ Route112_CableCarStation_Text_StepThisWay
+< Please step this way.
+> Por aqui, por favor.
+
+@ Route112_CableCarStation_Text_RideAnotherTime
+< Please ride with us another time.
+> Viaje conosco numa próxima ocasião.
+
+@ Route113_Text_AshCanBeFashionedIntoGlass
+< Wahahaha! Today's technology is a\n
+< wondrous thing!\p
+< Take this volcanic ash here.\n
+< It can be fashioned into glass.
+> Uahahaha! A tecnologia de hoje é uma\n
+> maravilha!\p
+> Veja estas cinzas vulcânicas. Dá pra\n
+> fazer vidro com elas.
+
+@ Route113_Text_FunWalkingThroughAsh
+< It's fun walking through the volcano's\n
+< ashes on the ground and grass.\p
+< You can see where you walked--it's\n
+< really neat!
+> É divertido andar por cima das cinzas do\n
+> vulcão que cobrem o chão e a grama.\p
+> Dá pra ver por onde a gente passou! É\n
+> muito legal!
+
+@ Route113_Text_RouteSign111
+< ROUTE 113\n
+< {RIGHT_ARROW} ROUTE 111
+> ROTA 113\n
+> {RIGHT_ARROW} ROTA 111
+
+@ Route113_Text_RouteSignFallarbor
+< ROUTE 113\n
+< {LEFT_ARROW} FALLARBOR TOWN
+> ROTA 113\n
+> {LEFT_ARROW} VILA FALLARBOR
+
+@ Route113_Text_TrainerTipsRegisterKeyItems
+< TRAINER TIPS\p
+< You may register one of the KEY ITEMS\n
+< in your BAG as SELECT.\p
+< Simply press SELECT to use\n
+< the registered item conveniently.
+> DICAS DE TREINADOR\p
+> Você pode registrar um dos ITENS-CHAVE\n
+> da MOCHILA no botão SELECT.\p
+> Depois é só apertar SELECT para usar o\n
+> item registrado.
+
+@ Route113_Text_GlassWorkshopSign
+< GLASS WORKSHOP\n
+< “Turning Volcanic Ash into Glass Items”
+> OFICINA DE VIDRO\n
+> “Transformamos cinzas vulcânicas em\l
+> peças de vidro.”
+
+@ Route113_GlassWorkshop_Text_GoCollectAshWithThis
+< This area is covered in volcanic ash,\n
+< huff-puff!\p
+< I'm specially gifted, huff-puff.\p
+< I make glass out of volcanic ash\n
+< and make items, huff-puff.\p
+< Go collect ashes with this, huff-puff.
+> Esta região está coberta de cinzas\n
+> vulcânicas, fuu, fuu!\p
+> Tenho um talento especial, fuu, fuu.\p
+> Transformo cinza vulcânica em vidro e\n
+> faço objetos, fuu, fuu.\p
+> Use isto pra juntar cinzas, fuu, fuu.
+
+@ Route113_GlassWorkshop_Text_ExplainSootSack
+< Just take that SOOT SACK and walk\n
+< through piles of ash, huff-puff.\p
+< And it will fill up with the volcanic ash,\n
+< huff-puff.\p
+< Once you think you've collected a good\n
+< amount, come see me, huff-puff.
+> Pegue esse SACO DE CINZA e ande pelas\n
+> pilhas de cinzas, fuu, fuu.\p
+> O saco vai se encher de cinzas\n
+> vulcânicas, fuu, fuu.\p
+> Quando achar que já tem bastante,\n
+> volte aqui, fuu, fuu.
+
+@ Route113_GlassWorkshop_Text_LetsSeeCollectedAshes
+< Have you collected ashes, huff-puff?\n
+< Let me see, huff-puff.
+> Já juntou cinzas, fuu, fuu? Deixe eu\n
+> ver, fuu, fuu.
+
+@ Route113_GlassWorkshop_Text_NotEnoughAshNeedX
+< Hmmm…\n
+< There's not enough ash here, huff-puff.\l
+< I can't make glass with this, huff-puff.\p
+< Let's see… {STR_VAR_1} is the number of steps\n
+< you'll need to walk for me to make you\l
+< a BLUE FLUTE, huff-puff.
+> Hum… Falta cinza, fuu, fuu. Não dá pra\n
+> fazer vidro, fuu, fuu.\p
+> Vejamos… Faltam {STR_VAR_1} passos pra eu\n
+> poder fazer um PIFE AZUL, fuu, fuu.
+
+@ Route113_GlassWorkshop_Text_WhichGlassItemWoudYouLike
+< Oh!\n
+< You've got a lot of ashes, huff-puff!\p
+< I'll make you a glass item, huff-puff!\n
+< Which one would you like, huff-puff?
+> Ah! Quanta cinza, fuu, fuu!\p
+> Vou fazer uma peça de vidro pra você,\n
+> fuu, fuu! Qual vai querer, fuu, fuu?
+
+@ Route113_GlassWorkshop_Text_IsThatTheItemForYou
+% var STR_VAR_1=84
+< A {STR_VAR_1}, huff-puff?\n
+< Is that the one for you, huff-puff?
+> {STR_VAR_1}, fuu, fuu? É isso mesmo\n
+> que quer, fuu, fuu?
+
+@ Route113_GlassWorkshop_Text_WhichWouldYouLike
+< Which one would you like, huff-puff?
+> Qual vai querer, fuu, fuu?
+
+@ Route113_GlassWorkshop_Text_IllMakeItemForYou
+% var STR_VAR_1=84
+< A {STR_VAR_1} it is, then, huff-puff!\p
+< Okay! I'll make it for you, huff-puff.\n
+< Just wait a little while, huff-puff.
+> Combinado!\n
+> {STR_VAR_1}, fuu, fuu!\p
+> Certo! Vou fazer, fuu, fuu. É só esperar\n
+> um pouco, fuu, fuu.
+
+@ Route113_GlassWorkshop_Text_NotEnoughAshToMakeItem
+% var STR_VAR_1=84
+< A {STR_VAR_1}, huff-puff?\p
+< There's not enough ash here to make\n
+< that, though, huff-puff.\p
+< Let's see… {STR_VAR_2} is the number of steps\n
+< you'll need to walk through volcanic ash\l
+< for me to make that item, huff-puff.\p
+< Which item would you rather have me\n
+< make instead, huff-puff?
+> {STR_VAR_1}, fuu, fuu?\p
+> Não tem cinza suficiente pra fazer\n
+> isso, fuu, fuu.\p
+> Vejamos… Pra essa peça, você precisa\n
+> andar mais {STR_VAR_2} passos nas cinzas\l
+> vulcânicas, fuu, fuu.\p
+> Qual peça quer que eu faça no lugar\n
+> dela, fuu, fuu?
+
+@ Route113_GlassWorkshop_Text_AllThatAshButDontWantAnything
+< You've collected all that ash, but you\n
+< don't want anything, huff-puff?
+> Juntou toda essa cinza e não quer nada,\n
+> fuu, fuu?
+
+@ Route113_GlassWorkshop_Text_IveFinishedGlassItem
+% var STR_VAR_1=84
+< Ah, I've finished your {STR_VAR_1}.\n
+< Take it, huff-puff.
+> Pronto, terminei!\n
+> {STR_VAR_1}! Pode levar, fuu, fuu.
+
+@ Route113_GlassWorkshop_Text_NoRoomInBag
+< Oh?\n
+< You've no room in your BAG, huff-puff.\p
+< I'll hold on to it, so come back later,\n
+< huff-puff.
+> Ué? Sua MOCHILA está cheia, fuu, fuu.\p
+> Vou guardar a peça. Volte depois, fuu,\n
+> fuu.
+
+@ Route113_GlassWorkshop_Text_NoRoomInPC
+< Oh?\n
+< You've no room in your PC, huff-puff?\p
+< I'll hold on to it, so come back later,\n
+< huff-puff.
+> Ué? Seu PC está cheio, fuu, fuu?\p
+> Vou guardar a peça. Volte depois, fuu,\n
+> fuu.
+
+@ Route113_GlassWorkshop_Text_HaventGotYourSootSack
+< Hah? You haven't got your SOOT SACK\n
+< with you, huff-puff.\p
+< You have to keep it with you to collect\n
+< volcanic ash, huff-puff.
+> Hein? Você está sem o SACO DE CINZA,\n
+> fuu, fuu.\p
+> Tem que levar o saco pra recolher as\n
+> cinzas vulcânicas, fuu, fuu.
+
+@ Route113_GlassWorkshop_Text_FunToBlowGlassFlute
+< It's fun to blow a glass flute while\n
+< my boss is talking.\p
+< Huff-huff! Puff-puff!
+> É divertido soprar um pife de vidro\n
+> enquanto meu chefe fala.\p
+> Fuu, fuu! Fuu, fuu!
+
+@ Route114_Text_AllMyMonDoesIsRoarTakeThis
+< All my POKéMON does is ROAR…\n
+< No one dares to come near me…\p
+< Sigh… If you would, please take\n
+< this TM away…
+> Meu POKéMON só sabe usar RUGIDO…\n
+> Ninguém ousa chegar perto de mim…\p
+> Ai, ai… Por favor, leve esta MT daqui…
+
+@ Route114_Text_ExplainRoar
+< TM05 contains ROAR.\n
+< A ROAR sends POKéMON scurrying.
+> A MT05 contém RUGIDO. Um RUGIDO põe os\n
+> POKéMON pra correr.
+
+@ Route114_Text_Poochyena
+< Bow! Bowwow!
+> Au! Au, au!
+
+@ Route114_Text_MeteorFallsSign
+< METEOR FALLS\n
+< RUSTBORO CITY THROUGH HERE
+> QUEDAS METEORO\n
+> PARA A CIDADE RUSTBORO, SIGA POR AQUI
+
+@ Route114_Text_FossilManiacsHouseSign
+< FOSSIL MANIAC'S HOUSE\n
+< “Fossils gratefully accepted!”
+> CASA DO MANÍACO POR FÓSSEIS\n
+> “Aceitamos fósseis de bom grado!”
+
+@ Route114_Text_LanettesHouse
+< LANETTE'S HOUSE
+> CASA DE LANETTE
+
+@ Route114_FossilManiacsHouse_Text_HaveThisToDigLikeMyBrother
+< My big brother's the FOSSIL MANIAC…\n
+< He's a nice guy who loves FOSSILS…\p
+< He loves digging holes, too…\n
+< He dug this hole by himself…\p
+< You can have this, so you can DIG\n
+< holes just like my big brother…
+> Meu irmão mais velho é o MANÍACO POR\n
+> FÓSSEIS… Ele é legal e adora FÓSSEIS…\p
+> Também adora cavar buracos… Cavou\n
+> este aqui sozinho…\p
+> Tome isto. Assim você pode CAVAR\n
+> buracos como meu irmão…
+
+@ Route114_FossilManiacsHouse_Text_DigReturnsYouToEntrance
+< If you make a POKéMON DIG inside a\n
+< cave, you're returned to the entrance…
+> Se um POKéMON usar CAVAR numa caverna,\n
+> você volta à entrada…
+
+@ Route114_FossilManiacsHouse_Text_RocksFillDisplayCase
+< Rocks in peculiar shapes fill\n
+< the display case…
+> A vitrine está cheia de pedras de\n
+> formatos curiosos…
+
+@ Route114_FossilManiacsHouse_Text_CrammedWithBooks
+< THE COMPOSITION OF STRATA…\n
+< HOW RAIN SHAPES THE LAND…\l
+< STONES, SOIL, AND ROCK…\p
+< It's crammed with books.
+> A COMPOSIÇÃO DOS ESTRATOS…\n
+> COMO A CHUVA MOLDA A TERRA…\l
+> PEDRAS, SOLO E ROCHA…\p
+> A estante está lotada de livros.
+
+@ Route114_FossilManiacsTunnel_Text_LookInDesertForFossils
+< I'm the FOSSIL MANIAC…\n
+< I'm a nice guy who loves FOSSILS…\p
+< Do you want a FOSSIL?\p
+< But the FOSSILS around these parts all\n
+< belong to me… None for you…\p
+< If you can't bear to go without\n
+< a FOSSIL, look in a desert where there\l
+< are boulders and sand that may hide\l
+< FOSSILS…
+> Sou o MANÍACO POR FÓSSEIS… Sou um cara\n
+> legal que adora FÓSSEIS…\p
+> Você quer um FÓSSIL?\p
+> Mas todos os FÓSSEIS daqui são meus…\n
+> Nenhum pra você…\p
+> Se não aguentar ficar sem um FÓSSIL,\n
+> procure no deserto… Pode haver\l
+> FÓSSEIS escondidos entre as rochas e a\l
+> areia…
+
+@ Route114_FossilManiacsTunnel_Text_DevonCorpRevivingFossils
+< You found a FOSSIL, didn't you?\n
+< That's so nice… It's so dreamy…\p
+< What are you going to do with that\n
+< FOSSIL?\p
+< From what I've heard, DEVON is doing\n
+< research on reviving POKéMON from\l
+< FOSSILS…\p
+< I love my FOSSILS, so I would never\n
+< do anything like that…
+> Você achou um FÓSSIL, né? Que beleza… É\n
+> um sonho…\p
+> O que vai fazer com esse FÓSSIL?\p
+> Ouvi dizer que a DEVON pesquisa como\n
+> reviver POKéMON a partir de FÓSSEIS…\p
+> Eu amo meus FÓSSEIS, então nunca faria\n
+> uma coisa dessas…
+
+@ Route114_FossilManiacsTunnel_Text_FossilsAreWonderful
+< FOSSILS are so… Wonderful…\n
+< It's so dreamy…
+> FÓSSEIS são tão… Maravilhosos… É um\n
+> sonho…
+
+@ Route114_FossilManiacsTunnel_Text_NotSafeThatWay
+< Oh…\n
+< It's not safe that way…\p
+< I was digging away, you see…\n
+< When the whole wall collapsed…\p
+< I think there's a giant cavern\n
+< underneath now…\p
+< But I've left it alone because I don't\n
+< think there are any FOSSILS there…
+> Ah… Não é seguro ir por aí…\p
+> Eu estava cavando, sabe… Aí a parede\n
+> inteira desabou…\p
+> Acho que agora tem uma caverna enorme\n
+> lá embaixo…\p
+> Mas deixei pra lá porque acho que não\n
+> tem FÓSSEIS ali…
+
+@ Route114_LanettesHouse_Text_EverythingClutteredKeepThis
+< LANETTE: Oh! {PLAYER}{KUN}!\p
+< I'm sorry everything is so cluttered…\n
+< When I get engrossed in research,\l
+< things end up this way…\p
+< This is embarrassing… Please keep\n
+< this a secret in exchange for this.
+> LANETTE: Ah! {PLAYER}{KUN}!\p
+> Desculpe a bagunça… Quando mergulho na\n
+> pesquisa, acaba ficando tudo assim…\p
+> Que vergonha… Tome isto e guarde\n
+> segredo, por favor.
+
+@ Route114_LanettesHouse_Text_OrganizeYourBoxes
+< May I offer advice about my POKéMON\n
+< Storage System?\p
+< You should organize your BOXES so you\n
+< can tell which POKéMON are in them.
+> Posso dar uma dica sobre meu Sistema de\n
+> Armazenamento POKéMON?\p
+> Organize suas CAIXAS de modo que\n
+> consiga identificar os POKéMON em cada\l
+> uma.
+
+@ Route114_LanettesHouse_Text_ResearchNotesPage1
+< It's LANETTE's research notes.\n
+< There's information about BOXES.\p
+< Design BOXES to hold 30 POKéMON each.\p
+< Each TRAINER should be able to store\n
+< 420 POKéMON on the PC system.\p
+< Keep reading?
+> São as anotações de pesquisa de\n
+> LANETTE. Há informações sobre CAIXAS.\p
+> Projetar CAIXAS com capacidade para 30\n
+> POKéMON cada.\p
+> Cada TREINADOR poderá armazenar 420\n
+> POKéMON no sistema do PC.\p
+> Continuar lendo?
+
+@ Route114_LanettesHouse_Text_ResearchNotesPage2
+< A marking system should be added to\n
+< make POKéMON easier to organize.\p
+< The name and wallpaper design of each\n
+< BOX will be made changeable to please\l
+< the stored POKéMON.\p
+< Keep reading?
+> Adicionar um sistema de marcas para\n
+> facilitar a organização dos POKéMON.\p
+> Permitir a troca do nome e do papel de\n
+> parede de cada CAIXA para agradar aos\l
+> POKéMON guardados.\p
+> Continuar lendo?
+
+@ Route114_LanettesHouse_Text_ResearchNotesPage3
+< When storing a POKéMON, it should be\n
+< sent to the BOX inspected last.\p
+< If that BOX is full, the received\n
+< POKéMON is stored in the next BOX.\p
+< In other words, when a BOX is examined,\n
+< it is automatically selected as the BOX\l
+< to which POKéMON are sent.
+> Ao guardar um POKéMON, enviá-lo à\n
+> última CAIXA consultada.\p
+> Se estiver cheia, guardar o POKéMON na\n
+> CAIXA seguinte.\p
+> Ou seja, ao consultar uma CAIXA, ela\n
+> será escolhida automaticamente como\l
+> destino dos POKéMON.
+
+@ Route114_LanettesHouse_Text_ClosedTheNotebook
+< {PLAYER} closed the notebook.
+> {PLAYER} fechou o caderno.
+
+@ Route114_LanettesHouse_Text_EmailFromBill
+< There's an e-mail from someone on\n
+< the PC.\p
+< “… … … … … … …\p
+< “Your Storage System offers more\n
+< convenience than mine.\p
+< “It has a lot of user-friendly features\n
+< that make it fun and useful, too.\p
+< “It makes me proud that I played\n
+< a part in its development.\p
+< “Here's hoping that you'll continue\n
+< research in Storage Systems.\p
+< “From BILL\n
+< … … … … … … … …”
+> Há um e-mail no PC.\p
+> “… … … … … … …\p
+> “Seu Sistema de Armazenamento é mais\n
+> prático que o meu.\p
+> “Tem muitos recursos fáceis de usar\n
+> que o tornam útil e divertido.\p
+> “Tenho orgulho de ter participado do\n
+> desenvolvimento dele.\p
+> “Espero que continue pesquisando os\n
+> Sistemas de Armazenamento.\p
+> “De BILL\n
+> … … … … … … … …”
+
+@ Route111_Text_MakingRoomUseTMToMakeYourOwn
+< What's that?\n
+< What am I doing?\p
+< I'm thinking about making my own room\n
+< here using a POKéMON move.\p
+< I know! I'll give you this TM.\n
+< Will you use it to make your own room?
+> Como? O que estou fazendo?\p
+> Estou pensando em usar um golpe\n
+> POKéMON pra montar meu próprio quarto\l
+> aqui.\p
+> Já sei! Vou te dar esta MT. Quer usá-la\n
+> pra criar seu próprio quarto?
+
+@ Route111_Text_ExplainSecretPower
+< Find a big tree that looks like it might\n
+< drop some vines.\p
+< Use SECRET POWER in front of the tree.\n
+< Some vines should get free and drop\l
+< down, so you can climb the tree.\p
+< You'll find a lot of space for putting\n
+< your favorite things.\p
+< It'll be your own secret room…\n
+< A SECRET BASE!\p
+< You should make one, too.\p
+< Another thing, you don't always have\n
+< to make your SECRET BASE in a tree.\p
+< Try using SECRET POWER on rock walls\n
+< that have small indents in them.\p
+< I'm going to look for other places, too.\n
+< Okay, bye!
+> Procure uma árvore grande com cipós\n
+> que pareçam prestes a cair.\p
+> Use PODER ARCANO na frente dela. Alguns\n
+> cipós vão se soltar e você poderá subir\l
+> na árvore.\p
+> Lá em cima há bastante espaço para pôr\n
+> suas coisas favoritas.\p
+> Vai ser seu próprio quarto secreto… Uma\n
+> BASE SECRETA!\p
+> Você devia fazer uma também.\p
+> Ah, e não precisa fazer sua BASE\n
+> SECRETA sempre numa árvore.\p
+> Experimente usar PODER ARCANO em\n
+> paredes de pedra com pequenas\l
+> cavidades.\p
+> Vou procurar outros lugares também.\n
+> Até mais!
+
+@ Route111_Text_DontWantThis
+< Oh, you don't want this?\n
+< If you change your mind, tell me, okay?
+> Ah, não quer? Se mudar de ideia, me\n
+> avise, tá?
+
+@ Route111_Text_DontHaveAnyRoom
+< Oh, you don't have any room for this.\p
+< I'll hold on to it, so come back for it\n
+< another time, okay?
+> Ah, você está sem espaço.\p
+> Vou guardar pra você. Volte pra buscar\n
+> outra hora, tá?
+
+@ DesertUnderpass_Text_FoundRootFossil
+< {PLAYER} found the ROOT FOSSIL.
+> {PLAYER} achou o FÓSSIL RAIZ.
+
+@ DesertUnderpass_Text_FoundClawFossil
+< {PLAYER} found the CLAW FOSSIL.
+> {PLAYER} achou o FÓSSIL GARRA.
+
+@ MirageTower_4F_Text_TakeRootFossil
+< You found the ROOT FOSSIL.\p
+< If this FOSSIL is taken, the ground\n
+< around it will likely crumble away…\p
+< Take the ROOT FOSSIL anyway?
+> Você achou o FÓSSIL RAIZ.\p
+> Se retirar este FÓSSIL, o chão ao redor\n
+> pode desmoronar…\p
+> Levar o FÓSSIL RAIZ mesmo assim?
+
+@ MirageTower_4F_Text_LeftRootFossilAlone
+< {PLAYER} left the ROOT FOSSIL alone.
+> {PLAYER} deixou o FÓSSIL RAIZ onde\n
+> estava.
+
+@ MirageTower_4F_Text_TakeClawFossil
+< You found the CLAW FOSSIL.\p
+< If this FOSSIL is taken, the ground\n
+< around it will likely crumble away…\p
+< Take the CLAW FOSSIL anyway?
+> Você achou o FÓSSIL GARRA.\p
+> Se retirar este FÓSSIL, o chão ao redor\n
+> pode desmoronar…\p
+> Levar o FÓSSIL GARRA mesmo assim?
+
+@ MirageTower_4F_Text_LeaveClawFossilAlone
+< {PLAYER} left the CLAW FOSSIL alone.
+> {PLAYER} deixou o FÓSSIL GARRA onde\n
+> estava.

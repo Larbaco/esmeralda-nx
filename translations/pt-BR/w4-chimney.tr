@@ -1,0 +1,690 @@
+@ MtChimney_Text_MeteoriteWillActivateVolcano
+< The power contained in the METEORITE…\p
+< By amplifying its power with this\n
+< machine, MT. CHIMNEY's volcanic\l
+< activity will instantly intensify…\p
+< Its energy will grow deep inside\n
+< the crater and…\l
+< Fufufu…
+> O poder contido no METEORITO…\p
+> Se eu o amplificar com esta máquina, a\n
+> atividade vulcânica do MONTE CHIMNEY\l
+> vai se intensificar na mesma hora…\p
+> A energia vai se acumular no fundo da\n
+> cratera e… Hehehe…
+
+@ MtChimney_Text_MaxieIntro
+< MAXIE: Hm?\n
+< Who are you?\p
+< … … … … … …\n
+< … … … … … …\p
+< I'd heard ARCHIE bemoaning a child\n
+< who's been meddling in TEAM AQUA's\l
+< affairs.\p
+< It must be you he meant.\p
+< Humph! So you're thinking of\n
+< interfering with us, TEAM MAGMA?\p
+< Now you listen.\n
+< Long ago, living things used the\l
+< land to live and grow.\p
+< That is why land is all important!\n
+< It is the cradle of all!\p
+< That is why TEAM MAGMA is dedicated\n
+< to the expansion of the land mass.\p
+< It is for further advancement of\n
+< humankind and POKéMON!\p
+< And for that, we need the power of\n
+< what sleeps within this mountain…\p
+< Oh! There was no need for you to\n
+< learn that much.\p
+< But, no matter!\n
+< I'll teach you the consequences of\l
+< meddling in our grand design!
+> MAXIE: Hum? Quem é você?\p
+> … … … … … …\n
+> … … … … … …\p
+> Ouvi o ARCHIE se queixar de uma criança\n
+> que anda se metendo nos assuntos da\l
+> EQUIPE AQUA.\p
+> Só pode ser você.\p
+> Hum! Então agora pensa em atrapalhar a\n
+> nossa EQUIPE MAGMA?\p
+> Escute bem. Desde tempos remotos, os\n
+> seres vivos dependem da terra para\l
+> viver e se desenvolver.\p
+> É por isso que a terra é tão importante!\n
+> É o berço de toda a vida!\p
+> É por isso que a EQUIPE MAGMA se dedica\n
+> a expandir a área de terra firme.\p
+> Pelo progresso da humanidade e dos\n
+> POKéMON!\p
+> E, para isso, precisamos do poder\n
+> daquilo que dorme dentro desta\l
+> montanha…\p
+> Ah! Acabei falando mais do que devia.\p
+> Mas não importa! Vou lhe ensinar o preço\n
+> de interferir nos nossos grandiosos\l
+> planos!
+
+@ MtChimney_Text_MaxieDefeat
+< What?!\p
+< I, MAXIE, was caught off guard?!
+> O quê?!\p
+> Como é que eu, MAXIE, me deixei pegar de\n
+> surpresa?!
+
+@ MtChimney_Text_MaxieYouHaventSeenLastOfMagma
+< MAXIE: But, enough.\n
+< I will back off this time.\p
+< But don't think that this is the last\n
+< you've seen of TEAM MAGMA.\p
+< Fufufu…\p
+< Even without the METEORITE, if we\n
+< obtain that ORB… Fufufu…
+> MAXIE: Mas chega. Desta vez, vou recuar.\p
+> Não pense que se livrou da EQUIPE\n
+> MAGMA.\p
+> Hehehe…\p
+> Mesmo sem o METEORITO, se conseguirmos\n
+> aquele ORBE… Hehehe…
+
+@ MtChimney_Text_TabithaIntro
+< Hehehe!\p
+< So you've come all the way here!\p
+< But you're too late!\n
+< I've already delivered the METEORITE\l
+< from METEOR FALLS to the BOSS!
+> Hehehe!\p
+> Então você veio até aqui!\p
+> Mas chegou tarde! Já entreguei ao\n
+> CHEFE o METEORITO das QUEDAS METEORO!
+
+@ MtChimney_Text_TabithaDefeat
+< Hehehe…\p
+< Even though I've lost, if our leader\n
+< awakens that thing…
+> Hehehe…\p
+> Eu perdi, mas, se o nosso líder\n
+> conseguir despertar aquela coisa…
+
+@ MtChimney_Text_TabithaPostBattle
+< BOSS, hurry!\n
+< Give it the METEORITE's energy!\p
+< Hehehe…
+> Depressa, CHEFE! Transfira a energia do\n
+> METEORITO pra ela!\p
+> Hehehe…
+
+@ MtChimney_Text_Grunt2Intro
+< We of TEAM MAGMA are working hard for\n
+< everyone's sake.\p
+< Like, if that thing's power made more\n
+< land, there'd be more places to live.\p
+< Everyone'd be happy!
+> Nós da EQUIPE MAGMA trabalhamos duro\n
+> pelo bem de todos.\p
+> Pense bem. Se o poder daquela coisa\n
+> criar mais terra, vai ter mais lugar pra\l
+> morar.\p
+> Todo mundo vai ficar feliz!
+
+@ MtChimney_Text_Grunt2Defeat
+< Hunh?\n
+< What do you mean I lost?
+> Hein? Como assim, eu perdi?
+
+@ MtChimney_Text_Grunt2PostBattle
+< Our BOSS says, “It will make everyone\n
+< happy.”\p
+< But why does everyone keep getting\n
+< in our way?
+> Nosso CHEFE diz que isso vai deixar\n
+> todo mundo feliz.\p
+> Então por que é que vivem atrapalhando\n
+> a gente?
+
+@ MtChimney_Text_Grunt1Intro
+< If there were more land, I'd be able\n
+< to get a big house of my own!\p
+< I'm going to build it on hardened lava!
+> Com mais terra, vou poder ter uma casa\n
+> enorme só pra mim!\p
+> Vou construir em cima da lava\n
+> endurecida!
+
+@ MtChimney_Text_Grunt1Defeat
+< My dream of a big house…
+> Meu sonho de ter uma casa enorme…
+
+@ MtChimney_Text_Grunt1PostBattle
+< A kid like you, you ought to be\n
+< splashing about in the waves!
+> Criança como você devia estar na praia\n
+> brincando nas ondas!
+
+@ MtChimney_Text_TeamAquaAlwaysMessingWithPlans
+< That annoying TEAM AQUA…\n
+< They always mess with our plans!
+> Que raiva dessa EQUIPE AQUA… Sempre\n
+> estragando nossos planos!
+
+@ MtChimney_Text_MeteoritesPackAmazingPower
+< METEORITES pack amazing power!
+> Os METEORITOS têm um poder incrível!
+
+@ MtChimney_Text_YouBetterNotMessWithUs
+< You'd better not mess with us!\p
+< We're trying to awaken that thing\n
+< for the benefit of everyone!
+> É melhor não se meter com a gente!\p
+> Queremos despertar aquela coisa pelo\n
+> bem de todos!
+
+@ MtChimney_Text_AquasNameSimilar
+< We're TEAM MAGMA!\p
+< They're TEAM AQUA!\p
+< It totally annoys me that they'd\n
+< use a name like ours!
+> Somos a EQUIPE MAGMA!\p
+> Eles são a EQUIPE AQUA!\p
+> Que raiva! Precisavam escolher um nome\n
+> tão parecido com o nosso?
+
+@ MtChimney_Text_DouseThemInFire
+< Yeah!\n
+< Douse them in fire!
+> Isso! Faça chover fogo!
+
+@ MtChimney_Text_KeepMakingMoreLand
+< We're going to keep making more land!
+> Vamos criar cada vez mais terra firme!
+
+@ MtChimney_Text_Bufoh
+< Bufoh!
+> Bufuuu!
+
+@ MtChimney_Text_ArchieGoStopTeamMagma
+< ARCHIE: Grr, {PLAYER}!\n
+< I should've guessed you'd show up!\p
+< See for yourself what the fanatics\n
+< of TEAM MAGMA are up to!\p
+< They're trying to inject the stolen\n
+< METEORITE's power into the volcano!\p
+< Doing something like that will cause\n
+< the volcano's eruption!
+> ARCHIE: Grrr, {PLAYER}! Eu devia saber\n
+> que você ia aparecer!\p
+> Veja só o que esses fanáticos da\n
+> EQUIPE MAGMA estão fazendo!\p
+> Estão tentando injetar no vulcão a\n
+> energia do METEORITO que roubaram!\p
+> Desse jeito, o vulcão vai entrar em\n
+> erupção!
+
+@ MtChimney_Text_ArchieIHaveMyHandsFull
+< ARCHIE: Grrr…\p
+< I want to stop that MAXIE,\n
+< but I can't!\p
+< Not when I have my hands full battling\n
+< three opponents at once!
+> ARCHIE: Grrr…\p
+> Quero deter aquele MAXIE, mas não\n
+> consigo!\p
+> Já tenho trabalho demais enfrentando\n
+> três de uma vez!
+
+@ MtChimney_Text_ArchieThankYou
+< ARCHIE: {PLAYER}!\n
+< Thank you!\p
+< With your help, we thwarted TEAM\n
+< MAGMA's destructive plan!\p
+< But… You…\n
+< Whose side are you on?\p
+< Ah, it doesn't matter.\p
+< We will remain vigilant and keep up\n
+< our pursuit of TEAM MAGMA.\p
+< {PLAYER}, we shall meet again!
+> ARCHIE: {PLAYER}! Muito obrigado!\p
+> Com a sua ajuda, impedimos a EQUIPE\n
+> MAGMA de pôr seu plano de destruição em\l
+> prática!\p
+> Mas… Você… De que lado está?\p
+> Ah, não importa.\p
+> Vamos ficar de olho e continuar no\n
+> encalço da EQUIPE MAGMA.\p
+> {PLAYER}, ainda vamos nos encontrar!
+
+@ MtChimney_Text_MagmaOutnumbersUs
+< Darn… TEAM MAGMA outnumbers us!\n
+< We can't keep up with them!
+> Droga… A EQUIPE MAGMA tem mais gente!\n
+> Assim não vamos dar conta!
+
+@ MtChimney_Text_LessHabitatForWaterPokemon
+< If they expand the land, there'll be\n
+< less habitats for WATER POKéMON!
+> Se aumentarem a área de terra firme, os\n
+> POKéMON de ÁGUA vão perder espaço pra\l
+> viver!
+
+@ MtChimney_Text_MagmasNameSimilar
+< We're TEAM AQUA!\p
+< They're TEAM MAGMA!\p
+< It burns me up that they'd use such\n
+< a confusing name!
+> Somos a EQUIPE AQUA!\p
+> Eles são a EQUIPE MAGMA!\p
+> Fico uma fera! Pra que escolher um nome\n
+> que dá tanta confusão?
+
+@ MtChimney_Text_Bushaa
+< Bushaa!
+> Buchááá!
+
+@ MtChimney_Text_LavaCookiesJust200
+< LAVA COOKIES are MT. CHIMNEY's local\n
+< specialty.\p
+< Try one. It's just ¥200.
+> O DOCE DE LAVA é a especialidade do\n
+> MONTE CHIMNEY.\p
+> Quer provar? Custa só ¥200.
+
+@ MtChimney_Text_ThankYouDear
+< Thank you, dear!
+> Muito obrigada, meu bem!
+
+@ MtChimney_Text_YouveNotGotTheMoney
+< Oh, dear. You can't buy a thing if\n
+< you've not got the money.
+> Ai, meu bem… Sem dinheiro não dá pra\n
+> comprar nada.
+
+@ MtChimney_Text_OhFineThen
+< Oh, fine then.
+> Tudo bem, então.
+
+@ MtChimney_Text_MeteoriteFittedOnMachine
+< A METEORITE is fitted on a mysterious\n
+< machine…\p
+< The machine seems to be storing\n
+< energy in the METEORITE.
+> Há um METEORITO encaixado numa\n
+> máquina misteriosa…\p
+> Parece que a máquina está armazenando\n
+> energia no METEORITO.
+
+@ MtChimney_Text_RemoveTheMeteorite
+< A METEORITE is fitted on a mysterious\n
+< machine…\p
+< Do you want to remove the METEORITE?
+> Há um METEORITO encaixado numa\n
+> máquina misteriosa…\p
+> Quer retirar o METEORITO?
+
+@ MtChimney_Text_PlayerRemovedMeteorite
+< {PLAYER} removed the METEORITE from\n
+< the mysterious machine.
+> {PLAYER} retirou o METEORITO da\n
+> máquina misteriosa.
+
+@ MtChimney_Text_PlayerLeftMeteorite
+< {PLAYER} left the METEORITE where\n
+< it was.
+> {PLAYER} deixou o METEORITO onde\n
+> estava.
+
+@ MtChimney_Text_MachineMakesNoResponse
+< This mysterious machine…\n
+< It makes no response whatsoever.
+> Esta máquina misteriosa… Não dá sinal\n
+> de vida.
+
+@ MtChimney_Text_RouteSign
+< {DOWN_ARROW} JAGGED PATH\n
+< LAVARIDGE TOWN AHEAD
+> {DOWN_ARROW} PASSAGEM ÍNGREME\n
+> VILA LAVARIDGE ADIANTE
+
+@ MtChimney_Text_ShelbyIntro
+< I've been to the hot springs and\n
+< refreshed my tired bones.\l
+< Right now I'm feeling strong!
+> Descansei estes ossos cansados nas\n
+> águas termais. Agora estou com a força\l
+> toda!
+
+@ MtChimney_Text_ShelbyDefeat
+< Oh, my goodness.\n
+< Now, aren't you something!
+> Nossa senhora! Você é mesmo uma coisa!
+
+@ MtChimney_Text_ShelbyPostBattle
+< Well, well, I've lost. I can't call\n
+< myself an EXPERT now, can I?
+> Ora, ora, perdi. Acho que já não posso me\n
+> chamar de ESPECIALISTA, hein?
+
+@ MtChimney_Text_ShelbyRegister
+< Thank you, child. It was fun, as if\n
+< I were battling my own grandchild.\p
+< Please, come see me again for\n
+< a rematch.
+> Obrigada, criança. Foi divertido, até\n
+> parecia que eu estava batalhando com\l
+> meu netinho.\p
+> Volte pra me visitar e me dar uma\n
+> revanche.
+
+@ MtChimney_Text_ShelbyRematchIntro
+< If you can mesh your heart with those\n
+< of your POKéMON, why, you should be\l
+< able to achieve great things.
+> Se o seu coração bater no mesmo ritmo\n
+> que o dos seus POKéMON, você vai longe.
+
+@ MtChimney_Text_ShelbyRematchDefeat
+< Oh, my goodness.\n
+< Now, aren't you something!
+> Nossa senhora! Você é mesmo uma coisa!
+
+@ MtChimney_Text_ShelbyPostRematch
+< Perhaps your heart has become one\n
+< with the hearts of your POKéMON.
+> Talvez o seu coração e o dos seus\n
+> POKéMON já batam como um só.
+
+@ MtChimney_Text_MelissaIntro
+< I've got the fire in me, baby.\n
+< I can't stand it! I have to battle!
+> Estou pegando fogo, meu bem! Não\n
+> aguento! Preciso batalhar!
+
+@ MtChimney_Text_MelissaDefeat
+< Ooh, that was a scorching-hot match!
+> Uau, que batalha mais quente!
+
+@ MtChimney_Text_MelissaPostBattle
+< The heat of MT. CHIMNEY warms\n
+< me up, baby!
+> O calor do MONTE CHIMNEY me põe em\n
+> brasa, meu bem!
+
+@ MtChimney_Text_SheilaIntro
+< I've finally made it to MT. CHIMNEY.\n
+< I want to make my POKéMON battle!
+> Finalmente cheguei ao MONTE CHIMNEY.\n
+> Quero pôr meus POKéMON pra batalhar!
+
+@ MtChimney_Text_SheilaDefeat
+< The way you battle…\n
+< It's like a MT. CHIMNEY eruption!
+> Seu jeito de batalhar… Parece o MONTE\n
+> CHIMNEY em erupção!
+
+@ MtChimney_Text_SheilaPostBattle
+< Like I said, I've finally made it to\n
+< MT. CHIMNEY. It would be a shame if\l
+< I only do a little sightseeing…\p
+< I want to get in some battles and buy\n
+< COOKIES as souvenirs.
+> Como eu disse, finalmente cheguei ao\n
+> MONTE CHIMNEY. Seria uma pena só\l
+> passear um pouco…\p
+> Quero batalhar e levar uns DOCES DE\n
+> LAVA de lembrança.
+
+@ MtChimney_Text_ShirleyIntro
+< Since I bathed in the hot springs,\n
+< I've been feeling great!\l
+< I'm sure I'm going to win!
+> Desde que tomei um banho nas águas\n
+> termais, estou me sentindo muito bem!\l
+> Vou ganhar com certeza!
+
+@ MtChimney_Text_ShirleyDefeat
+< Yowch!\n
+< I'm getting a chill out of the water.
+> Ui! Foi só sair da água que bateu um\n
+> frio…
+
+@ MtChimney_Text_ShirleyPostBattle
+< I'll have to take another dip in the\n
+< hot springs. Want to join me?\p
+< Just joking!
+> Vou ter que voltar pras águas termais.\n
+> Quer vir comigo?\p
+> Brincadeirinha!
+
+@ MtChimney_Text_SawyerIntro
+< This is one fine mountain! Plenty of\n
+< hot people around for company!
+> Que montanha maravilhosa! Aqui o que\n
+> não falta é gente de sangue quente pra\l
+> fazer companhia!
+
+@ MtChimney_Text_SawyerDefeat
+< Oh, you're a real firebrand, too!
+> Você também é fogo, hein?
+
+@ MtChimney_Text_SawyerPostBattle
+< I think I need a dip in LAVARIDGE\n
+< HOT SPRING with the locals!
+> Acho que preciso de um banho nas ÁGUAS\n
+> TERMAIS DE LAVARIDGE com o pessoal\l
+> daqui!
+
+@ MtChimney_Text_SawyerRegister
+< I like little fireballs like you.\n
+< Let me register you in my POKéNAV.
+> Gosto de gente cheia de fogo como você.\n
+> Vou registrar você no meu POKéNAV.
+
+@ MtChimney_Text_SawyerRematchIntro
+< I'm happily surrounded by hot people\n
+< around these parts. I won't lose!
+> Que alegria ter tanta gente de sangue\n
+> quente por perto! Não vou perder!
+
+@ MtChimney_Text_SawyerRematchDefeat
+< Gosh, you're still the same\n
+< firebrand as before!
+> Nossa, você continua com o mesmo fogo\n
+> de antes!
+
+@ MtChimney_Text_SawyerPostRematch
+< Actually, it really is hot here.\n
+< I'm overdressed for these parts.
+> Falando sério, aqui faz um calorão. Vim\n
+> com roupa demais.
+
+@ MtChimney_CableCarStation_Text_CableCarReadyGetOn
+< The CABLE CAR is ready to go down.\n
+< Would you like to be on it?
+> O TELEFÉRICO já vai descer. Quer\n
+> embarcar?
+
+@ MtChimney_CableCarStation_Text_StepThisWay
+< Please step this way.
+> Por aqui, por favor.
+
+@ MtChimney_CableCarStation_Text_RideAnotherTime
+< Please ride with us another time.
+> Viaje conosco numa próxima ocasião.
+
+@ JaggedPass_Text_EricIntro
+< MT. CHIMNEY's JAGGED PASS…\p
+< Now this is what I've always wanted\n
+< in a mountain.\p
+< This jagged bumpiness…\n
+< It rocks my soul!
+> A PASSAGEM ÍNGREME do MONTE CHIMNEY…\p
+> É tudo que eu sempre quis numa\n
+> montanha.\p
+> Tantos altos e baixos… Isso mexe\n
+> comigo!
+
+@ JaggedPass_Text_EricDefeat
+< Losing left me bitter!
+> Essa derrota me deixou um gosto\n
+> amargo!
+
+@ JaggedPass_Text_EricPostBattle
+< Yes, I did lose at POKéMON…\p
+< But, when it comes to the love of\n
+< the mountains, I have you beat!
+> Sim, perdi na batalha POKéMON…\p
+> Mas, no amor pelas montanhas, eu ganho\n
+> de você!
+
+@ JaggedPass_Text_DianaIntro
+< This place isn't your casual hike.\n
+< It's not suited for a picnic.
+> Aqui não dá pra fazer uma caminhada\n
+> tranquila. Também não é lugar pra\l
+> piquenique.
+
+@ JaggedPass_Text_DianaDefeat
+< Ohhh, no!\n
+< The ground is too bumpy…
+> Ah, não! O chão é todo esburacado…
+
+@ JaggedPass_Text_DianaPostBattle
+< Did you know?\p
+< Some people cleverly ride their\n
+< bicycles up this horribly bumpy pass.
+> Sabia disso?\p
+> Tem gente que dá um jeito de subir de\n
+> bicicleta por esse caminho cheio de\l
+> solavancos.
+
+@ JaggedPass_Text_DianaRegister
+< Will you ever be back in this area?\n
+< If you do return, I'd like a rematch.
+> Você pretende voltar por aqui? Se\n
+> voltar, quero uma revanche.
+
+@ JaggedPass_Text_DianaRematchIntro
+< Picnics are fun wherever you go.\n
+< Just like POKéMON!
+> Piquenique é divertido em qualquer\n
+> lugar. Igualzinho a POKéMON!
+
+@ JaggedPass_Text_DianaRematchDefeat
+< I only lost because the ground is\n
+< too bumpy!
+> Só perdi porque o chão é todo\n
+> esburacado!
+
+@ JaggedPass_Text_DianaPostRematch
+< I'll forget about losing and just\n
+< enjoy this bumpy hike.
+> Vou esquecer a derrota e aproveitar a\n
+> caminhada aos trancos e barrancos.
+
+@ JaggedPass_Text_EthanIntro
+< JAGGED PASS is hard to walk on.\n
+< It's a good place for training.
+> É difícil andar pela PASSAGEM ÍNGREME.\n
+> É um bom lugar pra treinar.
+
+@ JaggedPass_Text_EthanDefeat
+< It was all over while we were still\n
+< trying to find a good footing…
+> Quando a gente conseguiu se equilibrar,\n
+> já tinha acabado…
+
+@ JaggedPass_Text_EthanPostBattle
+< If I had an ACRO BIKE, I'd be able to\n
+< jump ledges.
+> Se eu tivesse uma BIKE ACRO, dava pra\n
+> saltar os barrancos.
+
+@ JaggedPass_Text_EthanRegister
+< When I get more used to this bumpiness,\n
+< I'll be sure to win!\p
+< Can you register me in your POKéNAV?
+> Quando me acostumar com esses\n
+> solavancos, vou ganhar na certa!\p
+> Pode me registrar no seu POKéNAV?
+
+@ JaggedPass_Text_EthanRematchIntro
+< I got used to this bumpiness.\n
+< I sing while I climb now.
+> Já me acostumei com os solavancos.\n
+> Agora até subo cantando.
+
+@ JaggedPass_Text_EthanRematchDefeat
+< It's still not easy to battle on this\n
+< bumpy ground…
+> Ainda não é fácil batalhar nesse chão\n
+> irregular…
+
+@ JaggedPass_Text_EthanPostRematch
+< I should get an ACRO BIKE from RYDEL\n
+< in MAUVILLE CITY…
+> Acho que vou pegar uma BIKE ACRO com o\n
+> RYDEL na CIDADE MAUVILLE…
+
+@ JaggedPass_Text_GruntIntro
+< Wah!\n
+< What are you doing here?\p
+< What am I doing in a place like this?\p
+< What business is it of yours?
+> Aaah! O que você está fazendo aqui?\p
+> O que eu estou fazendo aqui?\p
+> E o que você tem a ver com isso?
+
+@ JaggedPass_Text_GruntDefeat
+< Urrrgh…\p
+< I should've ducked into our HIDEOUT\n
+< right away…
+> Argh…\p
+> Devia ter entrado logo no nosso COVIL…
+
+@ JaggedPass_Text_GoWhereverYouWant
+< Okay, oh-kay!\n
+< I admit it--you're strong!\p
+< Don't worry about me.\n
+< Go wherever you want!
+> Está bem, está bem! Eu admito, você é\n
+> forte!\p
+> Não ligue pra mim. Vá pra onde quiser!
+
+@ JaggedPass_Text_BoulderShakingInResponseToEmblem
+< Oh! This boulder is shaking in response\n
+< to the MAGMA EMBLEM!
+> Ah! A pedra está tremendo em resposta\n
+> ao BRASÃO MAGMA!
+
+@ JaggedPass_Text_JulioIntro
+< Aiyeeh! It's awfully scary to shoot\n
+< down the mountain in one go!
+> Aaaai! Que medo descer a montanha toda\n
+> de uma vez!
+
+@ JaggedPass_Text_JulioDefeat
+< I feel like I'm falling apart…
+> Parece que estou me desmontando…
+
+@ JaggedPass_Text_JulioPostBattle
+< My bicycle bounced around so much,\n
+< my rear end's sore…
+> A bicicleta pulou tanto que meu\n
+> traseiro ficou doendo…
+
+@ JaggedPass_Text_AutumnIntro
+< I climb this hill every day.\n
+< I have confidence in my strength!
+> Subo esta ladeira todo dia. Confio na\n
+> minha força!
+
+@ JaggedPass_Text_AutumnDefeat
+< Hmm…\n
+< What went wrong?
+> Hum… O que deu errado?
+
+@ JaggedPass_Text_AutumnPostBattle
+< What is that odd rock protrusion\n
+< a little up the hill from here?
+> Que pedra estranha é aquela que sai da\n
+> encosta um pouco mais acima?

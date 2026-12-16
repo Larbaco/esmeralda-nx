@@ -18,6 +18,10 @@
 #           L/R pockets, the move effectiveness icons) and OFF
 #   qol     tests/qol/run.sh: the field, text and battle toggles of the QOL
 #           page, each off (the original game) and on
+#   qol-w2  tests/qol-w2/run.sh: QoL W2 (reusable TMs, trade evolutions
+#           without trading, forget HMs), each off and on
+#   qol-w3b tests/qol-w3b/run.sh: QoL W3 items 9-16, each off and on
+#   qol-w3a tests/qol-w3a/run.sh: QoL W3 items 1 to 8, each off and on
 #   wide-battles2
 #           tests/wide-battles2/run.sh: the widescreen battle cases the routes
 #           never reach (move backgrounds, doubles, the level-up banner,
@@ -68,9 +72,13 @@ saves() {
 settings() { "$ROOT/tests/settings/run.sh" "$BUILD" "$WORK/settings"; }
 qol-ui() { "$ROOT/tests/qol-ui/run.sh" "$BUILD" "$WORK/qol-ui"; }
 qol() { "$ROOT/tests/qol/run.sh" "$BUILD" "$WORK/qol"; }
+qol-w3b() { "$ROOT/tests/qol-w3b/run.sh" "$BUILD" "$WORK/qol-w3b"; }
+qol-w2() { "$ROOT/tests/qol-w2/run.sh" "$BUILD" "$WORK/qol-w2"; }
+qol-w3a() { "$ROOT/tests/qol-w3a/run.sh" "$BUILD" "$WORK/qol-w3a"; }
+
 wide-battles2() { "$ROOT/tests/wide-battles2/run.sh" "$BUILD" "$WORK/wide-battles2"; }
 
-gates=(ppu menus check-route check-menus saves settings qol-ui qol wide-battles2)
+gates=(ppu menus check-route check-menus saves settings qol-ui qol qol-w2 qol-w3b qol-w3a wide-battles2)
 for gate in "${gates[@]}"; do
   ( $gate > "$WORK/$gate.log" 2>&1; echo $? > "$WORK/$gate.status" ) &
 done

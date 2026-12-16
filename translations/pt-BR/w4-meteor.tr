@@ -1,0 +1,652 @@
+@ MeteorFalls_1F_1R_Text_WithThisMeteorite
+< Hehehe!\p
+< With this METEORITE, that thing in\n
+< MT. CHIMNEY will…
+> Hehehe!\p
+> Com este METEORITO, aquela coisa no\n
+> MONTE CHIMNEY vai…
+
+@ MeteorFalls_1F_1R_Text_DontExpectMercyFromMagma
+< Heh?\p
+< I don't know who you are, but if you get\n
+< in the way of TEAM MAGMA, don't\l
+< expect any mercy!
+> Hein?\p
+> Não sei quem é você, mas, se entrar no\n
+> caminho da EQUIPE MAGMA, não espere\l
+> piedade!
+
+@ MeteorFalls_1F_1R_Text_HoldItRightThereMagma
+< Hold it right there, TEAM MAGMA!\p
+< You're badly mistaken if you think you\n
+< can have your way with the world!
+> Alto lá, EQUIPE MAGMA!\p
+> Acham que podem fazer o que bem\n
+> entendem com o mundo? Estão muito\l
+> enganados!
+
+@ MeteorFalls_1F_1R_Text_BeSeeingYouTeamAqua
+< Hehehe!\n
+< Even TEAM AQUA joins us!\p
+< But it's too much trouble to deal with\n
+< you all…\p
+< Heh, it doesn't matter!\p
+< We've got the METEORITE, so off to\n
+< MT. CHIMNEY we go!\p
+< Hehehe! Be seeing you, you TEAM\n
+< AQUA dingbats!
+> Hehehe! Até a EQUIPE AQUA veio fazer\n
+> companhia!\p
+> Mas dar conta de vocês todos vai dar\n
+> muito trabalho…\p
+> Ah, tanto faz!\p
+> Já temos o METEORITO. Vamos ao MONTE\n
+> CHIMNEY!\p
+> Hehehe! Até a próxima, seus patetas da\n
+> EQUIPE AQUA!
+
+@ MeteorFalls_1F_1R_Text_ArchieSeenYouBefore
+< ARCHIE: Didn't I see you before?\n
+< At SLATEPORT's MUSEUM?\p
+< Ah, so your name is {PLAYER}.\p
+< At the time, I thought you were one\n
+< of TEAM MAGMA's goons.\p
+< Humph…\n
+< You're one odd kid.\p
+< TEAM MAGMA is a dangerous group of\n
+< total fanatics.\p
+< They engage in destruction, claiming\n
+< to expand the land mass.\p
+< They are the rivals to us,\n
+< the sea-loving TEAM AQUA!
+> ARCHIE: Já vi você antes, não foi? No\n
+> MUSEU de SLATEPORT?\p
+> Ah, então seu nome é {PLAYER}.\p
+> Naquela hora, achei que você fosse da\n
+> turma da EQUIPE MAGMA.\p
+> Hum… Que criança estranha.\p
+> A EQUIPE MAGMA é um bando de fanáticos\n
+> perigosos.\p
+> Saem destruindo tudo com a desculpa de\n
+> aumentar a área de terra firme.\p
+> São nossos rivais! Nós, da EQUIPE AQUA,\n
+> amamos o mar!
+
+@ MeteorFalls_1F_1R_Text_BossWeShouldChaseMagma
+< BOSS, we should give chase to\n
+< TEAM MAGMA…
+> CHEFE, temos que ir atrás da EQUIPE\n
+> MAGMA…
+
+@ MeteorFalls_1F_1R_Text_ArchieYesNoTellingWhatMagmaWillDo
+< ARCHIE: Yes, yes, we must!\n
+< We've got to hurry.\p
+< There's no telling what TEAM MAGMA\n
+< will do at MT. CHIMNEY!
+> ARCHIE: Sim, sim, temos! Vamos depressa.\p
+> Sabe-se lá o que a EQUIPE MAGMA vai\n
+> aprontar no MONTE CHIMNEY!
+
+@ MeteorFalls_1F_1R_Text_ArchieFarewell
+< ARCHIE: {PLAYER}, you should keep\n
+< an eye out for TEAM MAGMA, too.\p
+< Farewell!
+> ARCHIE: {PLAYER}, fique de olho na\n
+> EQUIPE MAGMA também.\p
+> Até mais!
+
+@ MeteorFalls_1F_1R_Text_MeetProfCozmo
+< I… I'm COZMO…\n
+< I'm a PROFESSOR…\p
+< TEAM MAGMA asked me to guide them\n
+< to METEOR FALLS…\p
+< But they tricked me.\n
+< They even took my METEORITE away…\p
+< And then another similar bunch,\n
+< TEAM AQUA showed up.\p
+< After that…\n
+< I don't understand any of it.\p
+< But that TEAM MAGMA…\p
+< What are they going to do with that\n
+< METEORITE at MT. CHIMNEY?
+> Eu… Sou o COZMO… Sou PROFESSOR…\p
+> A EQUIPE MAGMA me pediu que os guiasse\n
+> até as QUEDAS METEORO…\p
+> Mas me enganaram. Até levaram meu\n
+> METEORITO…\p
+> Aí apareceu outro bando parecido, a\n
+> EQUIPE AQUA.\p
+> Daí em diante… Não entendi mais nada.\p
+> Mas essa EQUIPE MAGMA…\p
+> O que vão fazer com o METEORITO no\n
+> MONTE CHIMNEY?
+
+@ MeteorFalls_1F_1R_Text_WhatsTeamMagmaDoingAtMtChimney
+< PROF. COZMO: But that TEAM MAGMA…\p
+< What are they going to do with that\n
+< METEORITE at MT. CHIMNEY?
+> PROF. COZMO: Mas essa EQUIPE MAGMA…\p
+> O que vão fazer com o METEORITO no\n
+> MONTE CHIMNEY?
+
+@ MeteorFalls_1F_2R_Text_NicolasIntro
+< This is where we DRAGON users do our\n
+< training.\p
+< The CHAMPION even visits.\n
+< Now do you see how special it is here?
+> É aqui que nós, especialistas em\n
+> POKéMON DRAGÃO, treinamos.\p
+> Até o CAMPEÃO vem aqui. Dá pra ver como\n
+> este lugar é especial?
+
+@ MeteorFalls_1F_2R_Text_NicolasDefeat
+< Urgh!\n
+< I didn't expect you to be so strong!
+> Argh! Não esperava que você fosse tão\n
+> forte!
+
+@ MeteorFalls_1F_2R_Text_NicolasPostBattle
+< The road ahead remains long and harsh.\p
+< When will my POKéMON and I become\n
+< the best?
+> O caminho ainda é longo e difícil.\p
+> Quando é que eu e meus POKéMON vamos\n
+> ser os melhores?
+
+@ MeteorFalls_1F_2R_Text_NicolasRegister
+< I want to know more about your power.\n
+< Let me register you in my POKéNAV.
+> Quero saber mais sobre a sua força. Vou\n
+> registrar você no meu POKéNAV.
+
+@ MeteorFalls_1F_2R_Text_NicolasRematchIntro
+< Since we met, we have trained hard\n
+< with our sights on number one.\p
+< Help us see how much stronger we've\n
+< become!
+> Desde que nos conhecemos, treinamos\n
+> duro de olho no primeiro lugar.\p
+> Ajude a gente a descobrir quanto\n
+> melhoramos!
+
+@ MeteorFalls_1F_2R_Text_NicolasRematchDefeat
+< Urgh!\n
+< I didn't expect you to be so strong!
+> Argh! Não esperava que você fosse tão\n
+> forte!
+
+@ MeteorFalls_1F_2R_Text_NicolasPostRematch
+< You've obviously kept up your\n
+< POKéMON training.\p
+< So long as you remain strong, I, too,\n
+< can become stronger!
+> Pelo jeito, você também não parou de\n
+> treinar seus POKéMON.\p
+> Enquanto você continuar forte, eu\n
+> também vou ter como melhorar!
+
+@ MeteorFalls_1F_2R_Text_JohnIntro
+< JOHN: We've always battled POKéMON\n
+< together as a twosome.\l
+< We've confidence in ourselves.
+> JOHN: Sempre batalhamos em dupla com\n
+> nossos POKéMON. Confiamos no nosso\l
+> taco.
+
+@ MeteorFalls_1F_2R_Text_JohnDefeat
+< JOHN: Oh, my.\n
+< We've lost, dear wife.
+> JOHN: Ora, ora… Perdemos, minha querida.
+
+@ MeteorFalls_1F_2R_Text_JohnPostBattle
+< JOHN: We've been married for\n
+< fifty years.\p
+< Come to think of it, I've yet to beat\n
+< my dear wife in a battle.
+> JOHN: Estamos casados há cinquenta\n
+> anos.\p
+> Pensando bem, até hoje não ganhei uma\n
+> batalha da minha querida esposa.
+
+@ MeteorFalls_1F_2R_Text_JohnNotEnoughMons
+< JOHN: Well, well, what a young TRAINER!\p
+< Will you battle with us? If so, you'll\n
+< have to return with more POKéMON.
+> JOHN: Ora, ora, um TREINADOR tão jovem!\p
+> Quer batalhar com a gente? Então volte\n
+> com mais POKéMON.
+
+@ MeteorFalls_1F_2R_Text_JohnRegister
+< JOHN: Young TRAINER, if the chance\n
+< arises, will you battle with us again?
+> JOHN: Jovem TREINADOR, se tiver a\n
+> oportunidade, aceita batalhar conosco\l
+> outra vez?
+
+@ MeteorFalls_1F_2R_Text_JayIntro
+< JAY: We've been married for\n
+< fifty years.\p
+< The bond we share as a couple could\n
+< never be broken.
+> JAY: Estamos casados há cinquenta\n
+> anos.\p
+> Nada no mundo é capaz de romper o laço\n
+> que nos une.
+
+@ MeteorFalls_1F_2R_Text_JayDefeat
+< JAY: Oh, dear.\n
+< We've lost, my dear husband.
+> JAY: Ah, que pena. Perdemos, meu\n
+> querido.
+
+@ MeteorFalls_1F_2R_Text_JayPostBattle
+< JAY: Fifty years of marriage…\p
+< If we ever argued, we always settled\n
+< it with a POKéMON battle…
+> JAY: Cinquenta anos de casados…\p
+> Sempre que a gente discordava, resolvia\n
+> tudo numa batalha POKéMON…
+
+@ MeteorFalls_1F_2R_Text_JayNotEnoughMons
+< JAY: Well, well, aren't you a young\n
+< TRAINER?\p
+< If you'd care to battle with us, you'll\n
+< have to come back with more POKéMON.
+> JAY: Ora, ora, você tem tão pouca idade\n
+> e já é TREINADOR?\p
+> Se quiser batalhar com a gente, volte\n
+> com mais POKéMON.
+
+@ MeteorFalls_1F_2R_Text_JohnRematchIntro
+< JOHN: We've always battled POKéMON\n
+< together as a twosome.\l
+< We've confidence in ourselves.
+> JOHN: Sempre batalhamos em dupla com\n
+> nossos POKéMON. Confiamos no nosso\l
+> taco.
+
+@ MeteorFalls_1F_2R_Text_JohnRematchDefeat
+< JOHN: Oh, my.\n
+< We've lost, dear wife.
+> JOHN: Ora, ora… Perdemos, minha querida.
+
+@ MeteorFalls_1F_2R_Text_JohnPostRematch
+< JOHN: Married for fifty years…\p
+< On reflection, the dear wife and I,\n
+< we battled day in and day out…
+> JOHN: Cinquenta anos de casados…\p
+> Pensando bem, eu e minha querida esposa\n
+> batalhávamos dia sim, dia também…
+
+@ MeteorFalls_1F_2R_Text_JohnRematchNotEnoughMons
+< JOHN: Well, well, what a young TRAINER!\p
+< Will you battle with us? If so, you'll\n
+< have to return with more POKéMON.
+> JOHN: Ora, ora, um TREINADOR tão jovem!\p
+> Quer batalhar com a gente? Então volte\n
+> com mais POKéMON.
+
+@ MeteorFalls_1F_2R_Text_JayRematchIntro
+< JAY: We've been married for\n
+< fifty years.\p
+< We've supported each other all that\n
+< time. We've made ourselves strong.
+> JAY: Estamos casados há cinquenta\n
+> anos.\p
+> Todo esse tempo, um deu apoio ao outro.\n
+> Foi assim que ficamos fortes.
+
+@ MeteorFalls_1F_2R_Text_JayRematchDefeat
+< JAY: Oh, dear.\n
+< We've lost, my dear husband.
+> JAY: Ah, que pena. Perdemos, meu\n
+> querido.
+
+@ MeteorFalls_1F_2R_Text_JayPostRematch
+< JAY: Fifty years of marriage…\n
+< Many things have happened.\p
+< I hope that we will continue to make\n
+< happy memories together.
+> JAY: Cinquenta anos de casados… Tanta\n
+> coisa aconteceu.\p
+> Espero que a gente ainda tenha muitos\n
+> momentos felizes pra recordar.
+
+@ MeteorFalls_1F_2R_Text_JayRematchNotEnoughMons
+< JAY: Well, well, aren't you a young\n
+< TRAINER?\p
+< If you'd care to battle with us, you'll\n
+< have to come back with more POKéMON.
+> JAY: Ora, ora, você tem tão pouca idade\n
+> e já é TREINADOR?\p
+> Se quiser batalhar com a gente, volte\n
+> com mais POKéMON.
+
+@ MeteorFalls_StevensCave_Text_ShouldKnowHowGoodIAmExpectWorst
+< STEVEN: Oh, wow, {PLAYER}{KUN}.\n
+< I'm amazed you knew where to find me.\p
+< Do you, uh…maybe think of me as\n
+< just a rock maniac?\p
+< No, that can't be right.\p
+< We battled alongside each other at\n
+< the SOOTOPOLIS SPACE CENTER.\p
+< You should have a very good idea\n
+< about how good I am.\p
+< Okay, {PLAYER}{KUN}, if you're going to mount\n
+< a serious challenge, expect the worst!
+> STEVEN: Nossa, {PLAYER}{KUN}! Como é que\n
+> você sabia onde me encontrar?\p
+> Você, por acaso… acha que eu só sei\n
+> falar de pedras?\p
+> Não, não pode ser.\p
+> Nós batalhamos lado a lado no CENTRO\n
+> ESPACIAL de MOSSDEEP.\p
+> Você já deve ter uma boa ideia do que eu\n
+> sou capaz.\p
+> Então vamos lá, {PLAYER}{KUN}! Se quer mesmo\n
+> me desafiar, prepare-se para o pior!
+
+@ MeteorFalls_StevensCave_Text_StevenDefeat
+< You…\n
+< I had no idea you'd become so strong…
+> Você… Não fazia ideia de que tinha\n
+> ficado tão forte…
+
+@ MeteorFalls_StevensCave_Text_MyPredictionCameTrue
+< STEVEN: Come to think of it, ever since\n
+< our paths first crossed in GRANITE\l
+< CAVE in DEWFORD, I had this feeling.\p
+< I thought that you would eventually\n
+< become the CHAMPION.\p
+< My predictions usually come true.\p
+< And where will you go from here?\p
+< … … … … … …\n
+< … … … … … …\p
+< Fufufu, even I couldn't tell you that.
+> STEVEN: Sabe, desde que nos\n
+> encontramos na CAVERNA GRANITE, em\l
+> DEWFORD, eu já tinha um pressentimento.\p
+> Sabia que um dia você ia conquistar o\n
+> título de CAMPEÃO.\p
+> Minhas previsões costumam se\n
+> confirmar.\p
+> E agora, aonde você vai?\p
+> … … … … … …\n
+> … … … … … …\p
+> Hehehe, isso nem eu sei dizer.
+
+@ Route115_Text_NeverKnowWhenCavePokemonWillAppear
+< Exploring a cave isn't like walking\n
+< on a road.\p
+< You never know when wild POKéMON will\n
+< appear. It's full of suspense.
+> Explorar uma caverna é bem diferente de\n
+> andar por uma estrada.\p
+> Um POKéMON selvagem pode aparecer a\n
+> qualquer momento. É um suspense só!
+
+@ Route115_Text_RouteSignRustboro
+< ROUTE 115\n
+< {DOWN_ARROW} RUSTBORO CITY
+> ROTA 115\n
+> {DOWN_ARROW} CIDADE RUSTBORO
+
+@ Route115_Text_MeteorFallsSign
+< METEOR FALLS\n
+< FALLARBOR TOWN THROUGH HERE
+> QUEDAS METEORO\n
+> CAMINHO PARA A VILA FALLARBOR
+
+@ Route115_Text_TimothyIntro
+< Hm…\n
+< You seem rather capable…\l
+< Let me keep you company!
+> Hum… Pelo jeito você tem talento… Deixe\n
+> que eu faça companhia!
+
+@ Route115_Text_TimothyDefeat
+< You're much stronger than\n
+< I'd imagined!
+> Você é muito mais forte do que eu\n
+> imaginava!
+
+@ Route115_Text_TimothyPostBattle
+< There is no such thing as a born genius.\n
+< It all depends on effort!\l
+< That is what I believe…
+> Ninguém nasce gênio. Tudo depende do\n
+> esforço! É nisso que acredito…
+
+@ Route115_Text_TimothyRegister
+< Hmm… A loss this thorough has been\n
+< a distant memory.\p
+< If you would allow it, I wish for\n
+< another opportunity to do battle.
+> Hum… Já nem lembrava como era levar uma\n
+> surra dessas.\p
+> Se me permite, gostaria de outra\n
+> oportunidade de batalhar.
+
+@ Route115_Text_TimothyRematchIntro
+< Hm… As always, your agility speaks\n
+< for itself.\l
+< Come, keep me company!
+> Hum… Sua agilidade fala por si, como\n
+> sempre. Venha me fazer companhia!
+
+@ Route115_Text_TimothyRematchDefeat
+< As strong as ever!
+> Forte como sempre!
+
+@ Route115_Text_TimothyPostRematch
+< All it takes is effort!\p
+< I lost because I haven't put in enough\n
+< effort!
+> Tudo depende do esforço!\p
+> Perdi porque não me esforcei o\n
+> bastante!
+
+@ Route115_Text_KoichiIntro
+< You!\p
+< My MACHOP!\p
+< Demand a battle!
+> Ei, você!\p
+> Meus MACHOP…\p
+> Exigem uma batalha!
+
+@ Route115_Text_KoichiDefeat
+< Ouch, ouch, ouch!
+> Ai, ai, ai!
+
+@ Route115_Text_KoichiPostBattle
+< My MACHOP crew!\p
+< So long as they seek power, I will\n
+< grow strong with them!
+> Minha turma de MACHOP!\p
+> Enquanto eles buscarem a força, vou\n
+> ficar mais forte junto com eles!
+
+@ Route115_Text_NobIntro
+< My strongest skill is busting bricks\n
+< with my forehead!
+> Minha especialidade é quebrar tijolos\n
+> com a testa!
+
+@ Route115_Text_NobDefeat
+< Ugwaaaah!\n
+< My head is busted!
+> Uaaaah! Quebrei foi a cabeça!
+
+@ Route115_Text_NobPostBattle
+< I've been teaching my POKéMON karate.\p
+< It looks like they'll get a lot better\n
+< than me. I'm excited about that.
+> Ando ensinando caratê aos meus\n
+> POKéMON.\p
+> Pelo jeito, vão me superar de longe. Mal\n
+> posso esperar!
+
+@ Route115_Text_NobRegister
+< You impress me! Give me a rematch\n
+< after I redo my training!
+> Você me impressionou! Assim que eu\n
+> refizer meu treino, quero uma revanche!
+
+@ Route115_Text_NobRematchIntro
+< After you beat me, we trained hard to\n
+< improve our skills.\l
+< Come on, give us a rematch!
+> Depois que você nos venceu, treinamos\n
+> duro pra aperfeiçoar nossa técnica.\l
+> Vamos, queremos uma revanche!
+
+@ Route115_Text_NobRematchDefeat
+< Ugwaaah!\n
+< We lost again!
+> Uaaaah! Perdemos de novo!
+
+@ Route115_Text_NobPostRematch
+< My POKéMON will grow stronger!\n
+< I'll redouble my training!
+> Meus POKéMON vão ficar mais fortes! Vou\n
+> treinar em dobro!
+
+@ Route115_Text_CyndyIntro
+< This beach is my secret training spot!\n
+< Don't come butting in!
+> Esta praia é meu lugar secreto de\n
+> treino! Não se intrometa!
+
+@ Route115_Text_CyndyDefeat
+< I haven't trained enough!
+> Não treinei o bastante!
+
+@ Route115_Text_CyndyPostBattle
+< The sand acts as a cushion to reduce\n
+< impact and prevent injury.\l
+< This is the perfect place to train.
+> A areia amortece o impacto e evita\n
+> lesões. É o lugar perfeito pra treinar.
+
+@ Route115_Text_CyndyRegister
+< Okay, fine, you're free to come here.\n
+< In return, I'd like to battle you again.
+> Está bem, pode vir aqui à vontade. Em\n
+> troca, quero batalhar com você de novo.
+
+@ Route115_Text_CyndyRematchIntro
+< Okay, let's get this battle on!
+> Muito bem, vamos à batalha!
+
+@ Route115_Text_CyndyRematchDefeat
+< I can battle but my POKéMON…
+> Eu aguento batalhar, mas meus POKéMON…
+
+@ Route115_Text_CyndyPostRematch
+< Even when I lose, I still get some\n
+< enjoyment out of it.\l
+< It must be that I love POKéMON.
+> Até quando perco, me divirto um pouco.\n
+> Deve ser porque adoro POKéMON.
+
+@ Route115_Text_HectorIntro
+< I have a rare POKéMON!\n
+< Would you like me to show you?
+> Tenho um POKéMON raro! Quer ver?
+
+@ Route115_Text_HectorDefeat
+< You…\n
+< You want my POKéMON, don't you?
+> Você… Quer meu POKéMON, não quer?
+
+@ Route115_Text_HectorPostBattle
+< I have this rare POKéMON.\n
+< It's enough to keep me satisfied.
+> Tenho este POKéMON raro. Só isso já me\n
+> deixa feliz.
+
+@ Route115_Text_KyraIntro
+< I'll battle while I'm running!\n
+< Try to keep up with me!
+> Vou batalhar correndo! Tente me\n
+> acompanhar!
+
+@ Route115_Text_KyraDefeat
+< Gasp, gasp…
+> Arf, arf…
+
+@ Route115_Text_KyraPostBattle
+< I made the mistake of trying to battle\n
+< while running!\p
+< I should take a run to calm down…
+> Que ideia a minha, tentar batalhar\n
+> correndo!\p
+> Preciso correr um pouco pra me acalmar…
+
+@ Route115_Text_JaidenIntro
+< Take that!\n
+< Ultra POKéMON ninja attack!
+> Tome essa! Ataque ninja ultra POKéMON!
+
+@ Route115_Text_JaidenDefeat
+< Waaah!\n
+< Our strategy failed!
+> Uaaaah! Nossa estratégia falhou!
+
+@ Route115_Text_JaidenPostBattle
+< But my POKéMON were ultra,\n
+< weren't they?
+> Mas meus POKéMON foram o máximo, não\n
+> foram?
+
+@ Route115_Text_HeleneIntro
+< My POKéMON have black belt-level\n
+< strength!
+> Meus POKéMON têm a força de um\n
+> faixa-preta!
+
+@ Route115_Text_HeleneDefeat
+< This is too humiliating!
+> Que humilhação!
+
+@ Route115_Text_HelenePostBattle
+< I rarely meet anyone who's better\n
+< than me…\p
+< I get it now!\n
+< You're a GYM LEADER, aren't you?
+> É raro eu encontrar alguém melhor do\n
+> que eu…\p
+> Já sei! Você é LÍDER DE GINÁSIO, não é?
+
+@ Route115_Text_AlixIntro
+< Our eyes met!\n
+< There's no getting away now!
+> Nossos olhares se cruzaram! Agora não\n
+> tem escapatória!
+
+@ Route115_Text_AlixDefeat
+< Gah!\n
+< Not bad!
+> Ah! Nada mal!
+
+@ Route115_Text_AlixPostBattle
+< Oh, well.\n
+< I think I will TELEPORT home.
+> Ah, bem… Acho que vou usar TELEPORTE\n
+> pra voltar pra casa.
+
+@ Route115_Text_MarleneIntro
+< You've disturbed my meditation…\n
+< You'll be punished for it.
+> Você perturbou minha meditação… Vai\n
+> pagar por isso.
+
+@ Route115_Text_MarleneDefeat
+< You've broken my concentration!
+> Você acabou com a minha concentração!
+
+@ Route115_Text_MarlenePostBattle
+< I was meditating with my POKéMON.\n
+< But this place isn't very peaceful…
+> Eu estava meditando com meus POKéMON.\n
+> Mas aqui não há muita paz…

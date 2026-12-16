@@ -1,0 +1,855 @@
+@ Route107_Text_DarrinIntro
+< Yawn…\p
+< I must have drifted off to sleep while\n
+< I was drifting in the waves.
+> Aaah…\p
+> Devo ter pegado no sono enquanto\n
+> boiava ao sabor das ondas.
+
+@ Route107_Text_DarrinDefeated
+< Ahaha, I lost…\n
+< I'll take a snooze, I think…
+> Hahaha, perdi… Acho que vou tirar uma\n
+> soneca…
+
+@ Route107_Text_DarrinPostBattle
+< Floating and being rocked by\n
+< the waves--it's like sleeping in\l
+< a plush, comfy bed.
+> Boiar no embalo das ondas é como dormir\n
+> numa cama bem fofinha e gostosa.
+
+@ Route107_Text_TonyIntro
+< The sea is like my backyard.\n
+< Let's battle!
+> O mar é o meu quintal. Vamos batalhar!
+
+@ Route107_Text_TonyDefeated
+< I lost on my home field…\n
+< I'm in shock!
+> Perdi em casa… Estou em choque!
+
+@ Route107_Text_TonyPostBattle
+< I swim the seas with a heart full of\n
+< dreams…\p
+< It's a song!\n
+< Anyways, I'm swimming some more.
+> Nado pelos mares com o coração cheio de\n
+> sonhos…\p
+> É uma música! Bom, vou nadar mais um\n
+> pouco.
+
+@ Route107_Text_TonyRegister
+< You've shocked me to the bone!\n
+< Well, so you won't forget me…
+> Que choque! Até me arrepiei! Bom, pra\n
+> você não se esquecer de mim…
+
+@ Route107_Text_TonyRematchIntro
+< Swimming in the big, wide sea,\n
+< my POKéMON has grown stronger!
+> De tanto nadar nesse mar imenso, meu\n
+> POKéMON ficou mais forte!
+
+@ Route107_Text_TonyRematchDefeated
+< What a shock!\p
+< My POKéMON has gotten stronger, but\n
+< I stayed weak as a TRAINER!
+> Que choque!\p
+> Meu POKéMON ficou mais forte, mas eu\n
+> continuo um TREINADOR fraco!
+
+@ Route107_Text_TonyRematchPostBattle
+< What you learn in battle makes you\n
+< a stronger TRAINER.\l
+< The waves taught me that.
+> Cada lição que se aprende numa batalha\n
+> dá mais força ao TREINADOR. Aprendi\l
+> isso com as ondas.
+
+@ Route107_Text_DeniseIntro
+< Do you know a little town called\n
+< DEWFORD?
+> Conhece uma vilazinha chamada\n
+> DEWFORD?
+
+@ Route107_Text_DeniseDefeated
+< I hate this!
+> Que raiva!
+
+@ Route107_Text_DenisePostBattle
+< A weird saying is getting really\n
+< trendy at DEWFORD HALL.
+> Uma expressão esquisita está virando\n
+> moda no SALÃO DE DEWFORD.
+
+@ Route107_Text_BethIntro
+< Did you want to battle me?\n
+< Sure, I'll go with you!
+> Quer batalhar comigo? Claro, eu topo!
+
+@ Route107_Text_BethDefeated
+< I wasn't good enough for you.
+> Não dei conta de você.
+
+@ Route107_Text_BethPostBattle
+< I think you're going to keep getting\n
+< better. I'll go for it, too!
+> Acho que você vai melhorar cada vez\n
+> mais. Vou me esforçar também!
+
+@ Route107_Text_LisaIntro
+< LISA: We challenge you as a sister\n
+< and brother!
+> LISA: Meu irmão e eu desafiamos você!
+
+@ Route107_Text_LisaDefeated
+< LISA: Awesome.\n
+< You're in a different class of tough.
+> LISA: Nossa! Sua força é de outro nível.
+
+@ Route107_Text_LisaPostBattle
+< LISA: Do you have any friends who\n
+< would go to the beach with you?
+> LISA: Você tem amigos que viriam à praia\n
+> com você?
+
+@ Route107_Text_LisaNotEnoughPokemon
+< LISA: If you want to battle with us,\n
+< bring more POKéMON.
+> LISA: Se quiser batalhar com a gente,\n
+> traga mais POKéMON.
+
+@ Route107_Text_RayIntro
+< RAY: We always battle POKéMON,\n
+< me and my sister.\p
+< I always lose, but we can beat you\n
+< 2-on-2!
+> RAY: Eu e minha irmã sempre fazemos\n
+> batalhas POKéMON.\p
+> Eu sempre perco, mas, numa dupla contra\n
+> você, a gente ganha!
+
+@ Route107_Text_RayDefeated
+< RAY: Wowee, you're at a higher level\n
+< than us!
+> RAY: Nossa, você está num nível bem\n
+> acima do nosso!
+
+@ Route107_Text_RayPostBattle
+< RAY: My sister gave me my POKéMON.\n
+< I raised it, and now it's my important\l
+< partner!
+> RAY: Foi minha irmã que me deu meu\n
+> POKéMON. Eu cuidei dele e hoje ele é meu\l
+> grande parceiro!
+
+@ Route107_Text_RayNotEnoughPokemon
+< RAY: If you want to battle us,\n
+< go bring some more POKéMON!
+> RAY: Quer batalhar com a gente? Então\n
+> vá buscar mais POKéMON!
+
+@ Route107_Text_CamronIntro
+< I'm in the middle of a triathlon,\n
+< but I'm nowhere near tired!
+> Estou no meio de um triatlo e ainda nem\n
+> senti o cansaço!
+
+@ Route107_Text_CamronDefeated
+< That exhausted me…
+> Isso acabou comigo…
+
+@ Route107_Text_CamronPostBattle
+< I still have swimming and running left\n
+< to do after this.\p
+< Am I going to be okay?
+> Ainda tenho que nadar e correr depois\n
+> desta etapa.\p
+> Será que vou aguentar?
+
+@ Route108_Text_JeromeIntro
+< My dream is to swim the world's seven\n
+< seas!
+> Meu sonho é nadar pelos sete mares!
+
+@ Route108_Text_JeromeDefeated
+< I won't be able to swim the seven seas\n
+< like this…
+> Desse jeito, nunca vou nadar pelos sete\n
+> mares…
+
+@ Route108_Text_JeromePostBattle
+< Playing with marine POKéMON is one of\n
+< the pleasures of swimming!
+> Uma das alegrias de nadar é brincar com\n
+> os POKéMON marinhos!
+
+@ Route108_Text_MatthewIntro
+< Ahoy, there! Are you going out to\n
+< the ABANDONED SHIP, too?
+> Ó de bordo! Também vai até o NAVIO\n
+> ABANDONADO?
+
+@ Route108_Text_MatthewDefeated
+< I'm sinking!\n
+< Glub… Glub…
+> Estou afundando! Glub… Glub…
+
+@ Route108_Text_MatthewPostBattle
+< Some people even go inside that\n
+< ABANDONED SHIP.
+> Tem gente que até entra naquele NAVIO\n
+> ABANDONADO.
+
+@ Route108_Text_TaraIntro
+< My liar of a boyfriend told me that\n
+< I look great in a bikini…
+> Meu namorado mentiroso disse que fico\n
+> linda de biquíni…
+
+@ Route108_Text_TaraDefeated
+< Oh, boo!
+> Ah, que droga!
+
+@ Route108_Text_TaraPostBattle
+< Even if it's a lie, I love being told\n
+< I look great…\l
+< We girls are so complex…
+> Mesmo que seja mentira, adoro ouvir que\n
+> estou linda… Nós, garotas, somos tão\l
+> complicadas…
+
+@ Route108_Text_MissyIntro
+< I love the sea!\n
+< I forget all my worries when I swim!
+> Adoro o mar! Quando nado, esqueço\n
+> todas as preocupações!
+
+@ Route108_Text_MissyDefeated
+< When I lose a battle, I get all\n
+< stressed out!
+> Perder uma batalha me deixa tão\n
+> estressada!
+
+@ Route108_Text_MissyPostBattle
+< Work off your stress by swimming!\n
+< It's so healthy!
+> Nade pra aliviar o estresse! Faz tão bem\n
+> à saúde!
+
+@ Route108_Text_CoryIntro
+< I love WATER-type POKéMON.\n
+< I love other POKéMON, too!
+> Adoro POKéMON do tipo ÁGUA. E adoro os\n
+> outros POKéMON também!
+
+@ Route108_Text_CoryDefeated
+< Waaah! I lost!\n
+< Waaah! Waaah!
+> Buááá! Perdi! Buááá! Buááá!
+
+@ Route108_Text_CoryPostBattle
+< Shouting is good for me!\n
+< It uplifts me!
+> Gritar me faz bem! Dá o maior ânimo!
+
+@ Route108_Text_CoryRegister
+< I love tough TRAINERS, too!\n
+< Register me in your POKéNAV!
+> Também adoro TREINADORES fortes! Me\n
+> registre no seu POKéNAV!
+
+@ Route108_Text_CoryRematchIntro
+< Win or lose, I love battling at sea!
+> Ganhe ou perca, adoro batalhar no mar!
+
+@ Route108_Text_CoryRematchDefeated
+< Waaah! I lost again!\n
+< Waaah! Waaah!
+> Buááá! Perdi de novo! Buááá! Buááá!
+
+@ Route108_Text_CoryRematchPostBattle
+< If you're faced with a challenge,\n
+< try shouting at the sea!
+> Quando tiver um desafio pela frente,\n
+> experimente gritar para o mar!
+
+@ Route108_Text_CarolinaIntro
+< I take huge pride in my POKéMON.\n
+< We'll show you one speedy battle!
+> Tenho o maior orgulho do meu POKéMON.\n
+> Vamos mostrar o que é uma batalha\l
+> veloz!
+
+@ Route108_Text_CarolinaDefeated
+< That wasn't cute at all.
+> Isso não teve graça nenhuma.
+
+@ Route108_Text_CarolinaPostBattle
+< Since I'm at sea like this, I wouldn't\n
+< mind putting on a pink, frilly swimsuit…
+> Já que estou no mar, até que eu usaria\n
+> um maiô rosa cheio de babados…
+
+@ Route109_Text_DavidIntro
+< Hiyah! Look at my chiseled abs!\n
+< This is what you call “cut”!
+> Iá! Olhe só meu abdômen! Isto é que é um\n
+> tanquinho!
+
+@ Route109_Text_DavidDefeated
+< Aiyah!\n
+< Flubbed out!
+> Aiá! Fiquei mole!
+
+@ Route109_Text_DavidPostBattle
+< Hiyah!\p
+< My sculpted abs have nothing to do\n
+< with POKéMON battles!
+> Iá!\p
+> Meu abdômen definido não tem nada a ver\n
+> com batalhas POKéMON!
+
+@ Route109_Text_AliceIntro
+< Are you properly protected against\n
+< the sun?
+> Já passou protetor solar?
+
+@ Route109_Text_AliceDefeated
+< Ouch, ouch, ouch!
+> Ai, ai, ai!
+
+@ Route109_Text_AlicePostBattle
+< Cheeks are the most prone to burning!
+> As bochechas queimam com a maior\n
+> facilidade!
+
+@ Route109_Text_HueyIntro
+< I've laid anchor in ports around\n
+< the world, but SLATEPORT's the best.
+> Já ancorei em portos do mundo todo, mas\n
+> o melhor é SLATEPORT.
+
+@ Route109_Text_HueyDefeated
+< You're the best!
+> Você é demais!
+
+@ Route109_Text_HueyPostBattle
+< In the best port was the best\n
+< TRAINER…
+> No melhor porto, encontrei o melhor\n
+> TREINADOR…
+
+@ Route109_Text_EdmondIntro
+< Urrrrppp…\n
+< Battle? With me?
+> Uuurp… Uma batalha? Comigo?
+
+@ Route109_Text_EdmondDefeated
+< Urp… Ooooooohhhhhh…\n
+< Urrrrpppp…
+> Urp… Aaaai… Uuurp…
+
+@ Route109_Text_EdmondPostBattle
+< I'm usually stronger than this!\n
+< I'm just seasick as a dog!\p
+< I'm a SAILOR, but…
+> Normalmente sou mais forte! Estou\n
+> morrendo de enjoo!\p
+> E olha que sou MARINHEIRO…
+
+@ Route109_Text_RickyIntro
+< I'm thirsty… I could go for a SODA POP\n
+< at the SEASHORE HOUSE…
+> Que sede… Bem que eu podia tomar um\n
+> REFRIGERANTE na CASA DA PRAIA…
+
+@ Route109_Text_RickyDefeated
+< Groan…
+> Aaaai…
+
+@ Route109_Text_RickyPostBattle
+< I'm getting famished… My inner tube\n
+< looks like a giant doughnut…
+> A fome está apertando… Minha boia\n
+> parece uma rosquinha gigante…
+
+@ Route109_Text_RickyRegister
+< Will you have another match with me\n
+< when I'm not all thirsty?
+> Topa outra batalha quando eu não\n
+> estiver morrendo de sede?
+
+@ Route109_Text_RickyRematchIntro
+< I'm hungry, but I've got enough pep in\n
+< me for a battle!
+> Estou com fome, mas ainda tenho pique\n
+> pra uma batalha!
+
+@ Route109_Text_RickyRematchDefeated
+< I lost…\n
+< It's because I'm hungry…
+> Perdi… Foi por causa da fome…
+
+@ Route109_Text_RickyRematchPostBattle
+< When you eat on a beach, everything\n
+< seems to taste a little better.
+> Na praia, tudo parece um pouco mais\n
+> gostoso.
+
+@ Route109_Text_LolaIntro
+< Doesn't a beach umbrella look like\n
+< a giant flower?
+> Um guarda-sol não parece uma flor\n
+> gigante?
+
+@ Route109_Text_LolaDefeated
+< Mommy!
+> Mamãe!
+
+@ Route109_Text_LolaPostBattle
+< If you look at the beach from the sky,\n
+< it looks like a big flower garden!
+> Vista lá do céu, a praia parece um jardim\n
+> enorme de flores!
+
+@ Route109_Text_LolaRegister
+< Me?\n
+< I'm here every day!
+> Eu? Venho aqui todo dia!
+
+@ Route109_Text_LolaRematchIntro
+< I'm not losing to you again!\n
+< That's why I have my inner tube!
+> Não vou perder pra você de novo! Pra\n
+> isso é que eu tenho minha boia!
+
+@ Route109_Text_LolaRematchDefeated
+< Mommy!
+> Mamãe!
+
+@ Route109_Text_LolaRematchPostBattle
+< If I have an inner tube, me and my\n
+< POKéMON's cuteness goes way up!
+> Com a boia, eu e meu POKéMON ficamos\n
+> muito mais fofos!
+
+@ Route109_Text_AustinaIntro
+< I can't swim without my inner tube,\n
+< but I won't lose at POKéMON!
+> Não sei nadar sem boia, mas em batalhas\n
+> POKéMON eu não perco!
+
+@ Route109_Text_AustinaDefeated
+< Did I lose because I have an inner\n
+< tube?
+> Será que perdi por causa da boia?
+
+@ Route109_Text_AustinaPostBattle
+< My inner tube is a fashion item.\n
+< I can't be seen without it.
+> Minha boia é um acessório de moda. Não\n
+> posso ser vista sem ela.
+
+@ Route109_Text_GwenIntro
+< Hi, big TRAINER.\n
+< Will you battle with me?
+> Oi, TREINADOR gente grande! Quer\n
+> batalhar comigo?
+
+@ Route109_Text_GwenDefeated
+< Oh, you're strong.
+> Ah, você é forte.
+
+@ Route109_Text_GwenPostBattle
+< How did you get to be so strong?
+> Como você ficou tão forte assim?
+
+@ Route109_Text_CarterIntro
+< Wahahah! This dude's going to catch\n
+< himself a big one!
+> Uahahaha! O papai aqui vai fisgar um dos\n
+> grandes!
+
+@ Route109_Text_CarterDefeated
+< This dude just lost one…
+> O papai aqui deixou um escapar…
+
+@ Route109_Text_CarterPostBattle
+< This dude thinks you're a big one.\n
+< No, you're a big-one-to-be!
+> O papai aqui acha que você já é dos\n
+> grandes. Quer dizer, ainda vai ser!
+
+@ Route109_Text_PaulIntro
+< PAUL: Well, this is a mood-breaker.\p
+< I wish you wouldn't disturb our\n
+< precious time together.
+> PAUL: Que jeito de cortar o clima…\p
+> Queria que você respeitasse nosso\n
+> precioso tempo a sós.
+
+@ Route109_Text_PaulDefeated
+< PAUL: Well, I give up.
+> PAUL: Bom, eu desisto.
+
+@ Route109_Text_PaulPostBattle
+< PAUL: Well, don't tell anyone that\n
+< we're here.\l
+< This is just our private world of two!
+> PAUL: Olha, não conte pra ninguém que\n
+> estamos aqui. Este é o nosso mundinho a\l
+> dois!
+
+@ Route109_Text_PaulNotEnoughPokemon
+< PAUL: We're totally, deeply in love.\n
+< That's why we make our POKéMON battle\l
+< together.
+> PAUL: Nosso amor é tão profundo que até\n
+> os nossos POKéMON batalham juntos.
+
+@ Route109_Text_MelIntro
+< MEL: We're, like, totally in love.\n
+< Our romance is heating up all of HOENN!
+> MEL: A gente se ama de paixão! Nosso\n
+> romance está esquentando HOENN\l
+> inteira!
+
+@ Route109_Text_MelDefeated
+< MEL: We lost, and it's my fault!\n
+< PAUL will hate me!
+> MEL: Perdemos e a culpa é minha! O PAUL\n
+> vai me odiar!
+
+@ Route109_Text_MelPostBattle
+< MEL: Um, PAUL, are you angry with me?\n
+< Please don't be angry.
+> MEL: Hum, PAUL, você está bravo comigo?\n
+> Por favor, não fique bravo.
+
+@ Route109_Text_MelNotEnoughPokemon
+< MEL: We're, like, deeply and truly in love.\n
+< That's why we make our POKéMON\l
+< battle together.
+> MEL: Nosso amor é tão grande e\n
+> verdadeiro que até os nossos POKéMON\l
+> batalham juntos.
+
+@ Route109_Text_ChandlerIntro
+< Tadaah! See?\n
+< My inner tube's round!
+> Tcharam! Viu? Minha boia é redondinha!
+
+@ Route109_Text_ChandlerDefeated
+< Oh, oh!\n
+< Too bad!
+> Ah, não! Que pena!
+
+@ Route109_Text_ChandlerPostBattle
+< After I showed you my round inner\n
+< tube, too…
+> E eu até te mostrei minha boia\n
+> redondinha…
+
+@ Route109_Text_HaileyIntro
+< I can't swim, so I'm pretending\n
+< to swim.
+> Não sei nadar, então estou fingindo que\n
+> sei.
+
+@ Route109_Text_HaileyDefeated
+< I thought so!\n
+< I didn't think we could win.
+> Eu sabia! Achei que a gente não ia\n
+> ganhar.
+
+@ Route109_Text_HaileyPostBattle
+< When I learn how to swim, I think\n
+< my POKéMON will become tougher.
+> Acho que, quando eu aprender a nadar,\n
+> meus POKéMON vão ficar mais fortes.
+
+@ Route109_Text_ElijahIntro
+< For a guy as macho as me, this kind\n
+< of POKéMON is the perfect match!
+> Pra um cara tão másculo quanto eu, esse\n
+> POKéMON é a combinação perfeita!
+
+@ Route109_Text_ElijahDefeated
+< I'm cool even in defeat, hey?
+> Até na derrota eu tenho estilo, hein?
+
+@ Route109_Text_ElijahPostBattle
+< For a guy as macho as me, a port\n
+< is the perfect setting!\p
+< I guess I'll head for SLATEPORT.
+> Pra um cara tão másculo quanto eu, o\n
+> cenário ideal é um porto!\p
+> Acho que vou pra SLATEPORT.
+
+@ DewfordTown_Text_BrineyLandedInSlateportDeliverGoods
+< MR. BRINEY: Ahoy!\n
+< We've made land in SLATEPORT!\p
+< I suppose you're going to visit CAPT.\n
+< STERN and deliver the DEVON GOODS?
+> SR. BRINEY: Ó de bordo!\n
+> Chegamos a SLATEPORT!\p
+> Imagino que agora você vá entregar o\n
+> ARTIGO DEVON ao CAP. STERN, certo?
+
+@ Route109_Text_BrineySailToDewfordQuestion
+< MR. BRINEY: I thought you're supposed\n
+< to deliver the DEVON GOODS.\p
+< Would you like to sail back to\n
+< DEWFORD, then?
+> SR. BRINEY: Achei que você tinha que\n
+> entregar o ARTIGO DEVON.\p
+> Quer voltar de barco para DEWFORD,\n
+> então?
+
+@ Route109_Text_BrineyDewfordItIs
+< MR. BRINEY: DEWFORD it is, then!\p
+< Anchors aweigh!\n
+< PEEKO, we're setting sail, my darling!
+> SR. BRINEY: Então, rumo a DEWFORD!\p
+> Levantar âncora!\n
+> PEEKO, vamos zarpar, minha querida!
+
+@ Route109_Text_BrineyDeliverDevonGoods
+< MR. BRINEY: Then you go on and deliver\n
+< the DEVON GOODS. I'll be waiting.
+> SR. BRINEY: Então vá entregar o ARTIGO\n
+> DEVON. Espero aqui.
+
+@ DewfordTown_Text_BrineyLandedInSlateport
+< MR. BRINEY: Ahoy! We've made land in\n
+< SLATEPORT!\p
+< You just go on and tell me whenever\n
+< you want to set sail again!
+> SR. BRINEY: Ó de bordo!\n
+> Chegamos a SLATEPORT!\p
+> É só me avisar quando quiser zarpar de\n
+> novo!
+
+@ Route109_Text_BrineyWhereAreWeBound
+< MR. BRINEY: Ahoy!\n
+< For you, I'll go out to sea anytime!\p
+< Now, my friend, where are we bound?
+> SR. BRINEY: Ó de bordo!\n
+> Por você, vou ao mar a qualquer hora!\p
+> Agora me diga: para onde vamos?
+
+@ Route109_Text_BrineyTellMeWhenYouNeedToSail
+< MR. BRINEY: You just tell me whenever\n
+< you need to set sail again!
+> SR. BRINEY: É só me avisar quando quiser\n
+> zarpar de novo!
+
+@ Route109_Text_ChillAtMyPapasSpot
+< Yo, TRAINERS!\n
+< Whether you're hot to trot,\l
+< or cool cat not,\l
+< chill at my papa's spot!
+> Ei, TREINADORES!\n
+> Faça sol ou caia um toró,\l
+> na casa do papai a festa é uma só!
+
+@ Route109_Text_LittleKidsDartAround
+< Little kids can dart around so quickly…\p
+< You don't dare take your eyes off them\n
+< for an instant. It's very taxing.\p
+< Mine are with my POKéMON, so they\n
+< should be okay, but…
+> Criança pequena corre pra lá e pra cá\n
+> num piscar de olhos…\p
+> Não dá pra tirar os olhos delas nem por\n
+> um segundo. É uma canseira!\p
+> As minhas estão com meus POKéMON,\n
+> então acho que está tudo bem, mas…
+
+@ Route109_Text_SandCastleTakingLongTime
+< Our sand castle's taking a long time\n
+< to make.
+> Nosso castelo de areia está demorando\n
+> um tempão pra ficar pronto.
+
+@ Route109_Text_YouCanHaveThis
+< You can have this!
+> Pode ficar com isto!
+
+@ Route109_Text_WereGoingToMakeBigCastle
+< We're going to get all the sand from\n
+< the beach and make a big castle!\p
+< And then we're going to be a king and\n
+< queen.\p
+< We'll let you be a servant.
+> Vamos juntar toda a areia da praia e\n
+> fazer um castelo enorme!\p
+> Aí vamos ser o rei e a rainha.\p
+> Você pode trabalhar pra gente.
+
+@ Route109_Text_ZigzagoonPicksUpLitter
+< The water around these parts is clean.\p
+< But, I get my ZIGZAGOON to pick up\n
+< litter from the shoreline at times.\p
+< Dirty water becomes rain and joins our\n
+< rivers, which we drink from…\p
+< If we pollute the sea, it all comes\n
+< back to haunt us eventually.
+> A água aqui é limpa.\p
+> Mesmo assim, às vezes peço ao meu\n
+> ZIGZAGOON que recolha o lixo na beira\l
+> da praia.\p
+> A água suja vira chuva e vai parar nos\n
+> rios de onde vem a água que bebemos…\p
+> Se poluirmos o mar, uma hora ou outra o\n
+> problema volta pra nós.
+
+@ Route109_Text_ZigzagoonCry
+< ZIGZAGOON: Guguu?
+> ZIGZAGOON: Guguu?
+
+@ Route109_Text_SeashoreHouseSign
+< SEASHORE HOUSE\p
+< “May hot battles rage on hot sands!\n
+< The place for hot TRAINERS!”
+> CASA DA PRAIA\p
+> “Batalhas de fogo na areia quente! Aqui\n
+> o bicho pega, TREINADORES!”
+
+@ Route109_Text_TrainerTipsSign
+< TRAINER TIPS\p
+< POKéMON at the same level may not\n
+< always have identical stats.\p
+< POKéMON raised by TRAINERS are said\n
+< to grow stronger than wild POKéMON.
+> DICAS DE TREINADOR\p
+> POKéMON do mesmo nível nem sempre têm\n
+> os mesmos atributos.\p
+> Dizem que os POKéMON criados por\n
+> TREINADORES ficam mais fortes que os\l
+> selvagens.
+
+@ Route109_SeashoreHouse_Text_SeashoreHouseIntro
+< I'm the owner of the SEASHORE HOUSE.\n
+< But you can call me MR. SEA!\p
+< What I love above all is to see hot\n
+< POKéMON battles.\p
+< Let me see that your heart burns hot!\p
+< If you can defeat all the TRAINERS\n
+< here, I'll reward your efforts.
+> Sou o dono da CASA DA PRAIA. Mas pode\n
+> me chamar de SR. MAR!\p
+> O que eu mais gosto de ver é uma batalha\n
+> POKéMON de esquentar a areia!\p
+> Quero ver o fogo no seu coração!\p
+> Se vencer todos os TREINADORES daqui,\n
+> vou recompensar seu esforço.
+
+@ Route109_SeashoreHouse_Text_ShowMeSomeHotMatches
+< Show me some hot matches!\p
+< I run this SEASHORE HOUSE just for\n
+< that reason alone!
+> Quero ver batalhas de tirar o fôlego!\p
+> É só por isso que mantenho a CASA DA\n
+> PRAIA!
+
+@ Route109_SeashoreHouse_Text_TakeTheseSodaPopBottles
+< You're scorching hot!\n
+< Those battles blazed!\l
+< I'm more than just satisfied!\p
+< As thanks for showing me your hot\n
+< streak, I want you to take these.\p
+< It's half a dozen bottles of SODA POP!
+> Você está pegando fogo! Que batalhas\n
+> de arrasar! Estou mais que satisfeito!\p
+> Pra agradecer por essa sequência de\n
+> vitórias, quero que fique com isto.\p
+> É meia dúzia de garrafas de\n
+> REFRIGERANTE!
+
+@ Route109_SeashoreHouse_Text_BagFull
+< Oh, but hey, your BAG's jammed full.\n
+< I'll hang on to these for you.
+> Opa, sua MOCHILA está lotada. Vou\n
+> guardar as garrafas pra você.
+
+@ Route109_SeashoreHouse_Text_WantToBuySodaPop
+< Want to buy some SODA POP?\n
+< POKéMON love it!\p
+< Just ¥300 a bottle!\n
+< Buy some!
+> Quer comprar REFRIGERANTE? Os POKéMON\n
+> adoram!\p
+> Só ¥300 a garrafa! Vai levar?
+
+@ Route109_SeashoreHouse_Text_HereYouGo
+< Here you go!
+> Aqui está!
+
+@ Route109_SeashoreHouse_Text_NotEnoughMoney
+< You don't have the money.
+> Você não tem dinheiro suficiente.
+
+@ Route109_SeashoreHouse_Text_ThatsTooBad
+< No?\n
+< That's too bad.
+> Não? Que pena.
+
+@ Route109_SeashoreHouse_Text_DwayneIntro
+< If you're looking for a battle in the\n
+< SEASHORE HOUSE, you'll find no\l
+< hotter TRAINER than me, matey!
+> Quer uma batalha quente na CASA DA\n
+> PRAIA? Nenhum TREINADOR aqui tem mais\l
+> fogo do que eu!
+
+@ Route109_SeashoreHouse_Text_DwayneDefeated
+< That was a hot battle!\n
+< I can accept that loss, matey!
+> Que batalha quente! Até aceito perder\n
+> assim!
+
+@ Route109_SeashoreHouse_Text_DwaynePostBattle
+< Whenever I'm in SLATEPORT, I enjoy\n
+< hot battles and ice-cold SODA POP!
+> Sempre que venho a SLATEPORT,\n
+> aproveito as batalhas quentes e o\l
+> REFRIGERANTE bem gelado!
+
+@ Route109_SeashoreHouse_Text_JohannaIntro
+< Boring battles aren't worth the effort.\p
+< Fiery hot battles are what toughen up\n
+< TRAINERS and POKéMON!
+> Batalha sem graça é perda de tempo.\p
+> É o calor da batalha que fortalece\n
+> TREINADORES e POKéMON!
+
+@ Route109_SeashoreHouse_Text_JohannaDefeated
+< That's hot!
+> Que calor!
+
+@ Route109_SeashoreHouse_Text_JohannaPostBattle
+< Whew, I'm all thirsty.\n
+< Maybe I'll have a SODA POP.
+> Ufa, que sede! Acho que vou tomar um\n
+> REFRIGERANTE.
+
+@ Route109_SeashoreHouse_Text_SimonIntro
+< I'm going to show you how great\n
+< my POKéMON are, but don't cry!
+> Vou mostrar como meus POKéMON são\n
+> incríveis, mas nada de chorar!
+
+@ Route109_SeashoreHouse_Text_SimonDefeated
+< …I lost, but I won't cry…
+> …Eu perdi, mas não vou chorar…
+
+@ Route109_SeashoreHouse_Text_SimonPostBattle
+< If one of my POKéMON knew the move\n
+< for carrying me across water on its\l
+< back, I could get rid of this inner tube.
+> Se um dos meus POKéMON soubesse o\n
+> golpe que me leva nas costas pela água,\l
+> eu podia me livrar desta boia.

@@ -1,0 +1,63 @@
+# B TO RUN and R: LAST BALL with BUTTON MODE L=A (a fixture, battle-fixture.py
+# --button-mode l=a) and the bag's L/R pockets on, from the menus replay's
+# save: a wild battle in Route 102's grass.
+#  - B takes the cursor from the POKeMON slot to RUN (ON); L is A here.
+#  - R turns the bag's pocket inside the bag (L is A in this mode), and R in
+#    the action menu throws a ball (ON), both in the same battle.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+walk-to 29 17
+hold RIGHT until map=MAP_ROUTE102 & field max 600
+walk-to 3 5
+label find
+hold RIGHT until in_battle | x>=8 max 300
+goto found if in_battle
+hold LEFT until in_battle | x<=3 max 300
+goto find if !in_battle
+label found
+auto until choosing max 3000
+wait 30
+expect u8:gActionSelectionCursor=0
+press DOWN
+expect choosing & u8:gActionSelectionCursor=2
+press B
+wait 10
+goto b-on if setting:PORT_SETTING_QOL_B_TO_RUN=PORT_QOL_ON
+expect u8:gActionSelectionCursor=2
+goto bag
+label b-on
+expect u8:gActionSelectionCursor=3
+screenshot b-to-run
+
+label bag
+press UP
+press RIGHT
+expect u8:gActionSelectionCursor=1
+press A until cb2=CB2_BagMenuRun max 300
+wait 30
+wait-until !fade max 600
+expect bag_pocket=0
+press R
+wait 10
+wait-until !task:item_menu.c:Task_SwitchBagPocket max 300
+expect bag_pocket=1
+screenshot bag-after-r
+press B until cb2!=CB2_BagMenuRun max 300
+wait-until choosing max 600
+wait 30
+expect bag:ITEM_POKE_BALL=14
+press R
+wait 6
+goto r-on if setting:PORT_SETTING_QOL_LAST_BALL=PORT_QOL_ON
+expect bag:ITEM_POKE_BALL=14 & choosing
+log R did nothing in the action menu: the original
+goto done
+
+label r-on
+expect bag:ITEM_POKE_BALL=13
+log R threw a ball in the action menu
+auto until choosing | !in_battle & field max 6000
+
+label done

@@ -1,0 +1,204 @@
+@ Roulette_Text_PlayMinimumWagerIsX
+< The minimum wager at this table\n
+< is {STR_VAR_1}. Do you want to play?
+> A aposta mínima nesta mesa é {STR_VAR_1}.\n
+> Quer jogar?
+
+@ Roulette_Text_NotEnoughCoins
+< You don't have enough COINS.
+> Você não tem MOEDAS suficientes.
+
+@ Roulette_Text_SpecialRateTable
+< Special rate table right now!
+> Preço especial nesta mesa!
+
+@ Roulette_Text_ControlsInstruction
+< Place your wager with the + Control\n
+< Pad, then press the A Button.
+> Aposte com o direcional +\n
+> e aperte o botão A.
+
+@ Roulette_Text_ItsAHit
+< It's a hit!
+> Acertou!
+
+@ Roulette_Text_Jackpot
+< Jackpot!
+> Prêmio máximo!
+
+@ Roulette_Text_NothingDoing
+< Nothing doing!
+> Não foi desta vez!
+
+@ Roulette_Text_YouveWonXCoins
+< You've won {STR_VAR_1} COINS!
+> Você ganhou {STR_VAR_1} MOEDAS!
+
+@ Roulette_Text_NoCoinsLeft
+< No COINS left…
+> Acabaram as MOEDAS…
+
+@ Roulette_Text_KeepPlaying
+< Keep playing?
+> Quer continuar?
+
+@ Roulette_Text_BoardWillBeCleared
+< The ROULETTE board will be cleared.
+> A ROLETA vai ser zerada.
+
+@ Roulette_Text_YouDontHaveACoinCase
+< You don't have a COIN CASE.
+> Você não tem um PORTA-MOEDAS.
+
+@ Roulette_Text_CoinCaseIsFull
+< Your COIN CASE is full!\n
+< Coins can be exchanged for prizes.
+> Seu PORTA-MOEDAS está cheio!\n
+> Troque MOEDAS por prêmios.
+
+@ GiddyText_SoPretty
+<  so pretty!
+>  uma beleza!
+
+@ GiddyText_SoDarling
+<  so darling!
+>  uma graça!
+
+@ GiddyText_SoRelaxed
+<  so relaxed!
+>  pura tranquilidade!
+
+@ GiddyText_SoSunny
+<  so sunny!
+>  um raio de sol!
+
+@ GiddyText_SoDesirable
+<  so desirable!
+>  tudo de bom!
+
+@ GiddyText_SoExciting
+<  so exciting!
+>  de arrepiar!
+
+@ GiddyText_SoAmusing
+<  so amusing!
+>  uma diversão!
+
+@ GiddyText_SoMagical
+<  so magical!
+>  pura magia!
+
+@ GiddyText_Is
+<  is
+>  é
+
+@ GiddyText_DontYouAgree
+< \n
+< Don't you agree?
+> \n
+> Não acha?
+
+@ GiddyText_ISoWantToGoOnAVacation
+< I so want to go on a vacation.\n
+< Would you happen to know a nice place?
+> Que vontade de tirar férias! Conhece\n
+> algum lugar legal?
+
+@ GiddyText_IBoughtCrayonsWith120Colors
+< I bought crayons with 120 colors!\n
+< Don't you think that's nice?
+> Comprei uma caixa com 120 cores de giz\n
+> de cera! Não é o máximo?
+
+@ GiddyText_WouldntItBeNiceIfWeCouldFloat
+< Wouldn't it be nice if we could float\n
+< away on a cloud of bubbles?
+> Já pensou que delícia sair flutuando\n
+> numa nuvem de bolhas de sabão?
+
+@ GiddyText_WhenYouWriteOnASandyBeach
+< When you write on a sandy beach,\n
+< they wash away. It makes me sad.
+> Quando a gente escreve na areia da\n
+> praia, o mar apaga tudo. Isso me dá uma\l
+> tristeza…
+
+@ GiddyText_WhatsTheBottomOfTheSeaLike
+< What's the bottom of the sea like?\n
+< Just once I would so love to go!
+> Como será o fundo do mar? Queria tanto\n
+> ir lá, nem que fosse uma vez só!
+
+@ GiddyText_WhenYouSeeTheSettingSunDoesIt
+< When you see the setting sun, does it\n
+< make you want to go home?
+> Quando vê o sol se pondo, dá vontade de\n
+> voltar pra casa?
+
+@ GiddyText_LyingBackInTheGreenGrass
+< Lying back in the green grass…\n
+< Oh, it's so, so nice!
+> Deitar na grama verdinha… Ah, é bom\n
+> demais!
+
+@ GiddyText_SecretBasesAreSoWonderful
+< SECRET BASES are so wonderful!\n
+< Can't you feel the excitement?
+> BASES SECRETAS são uma maravilha! Dá\n
+> até um friozinho na barriga, não dá?
+
+@ gTrickHouse_Mechadoll_BurnHeal
+< BURN HEAL
+> CURA QUEIMA
+
+@ gTrickHouse_Mechadoll_HarborMail
+< HARBOR MAIL
+> CARTA PORTO
+
+@ gTrickHouse_Mechadoll_SamePrice
+< Same price
+> Mesmo preço
+
+@ gTrickHouse_Mechadoll_Nothing
+< Nothing
+> Nada
+
+@ gTrickHouse_Mechadoll_CostMore
+< They will cost more.
+> Custam mais.
+
+@ gTrickHouse_Mechadoll_CostLess
+< They will cost less.
+> Custam menos.
+
+@ gTrickHouse_Mechadoll_SamePrice2
+< Same price
+> Mesmo preço
+
+@ gTrickHouse_Mechadoll_Male
+< Male
+> Homens
+
+@ gTrickHouse_Mechadoll_Female
+< Female
+> Mulheres
+
+@ gTrickHouse_Mechadoll_Neither
+< Neither
+> Empate
+
+@ gTrickHouse_Mechadoll_ElderlyMen
+< Elderly men
+> Idosos
+
+@ gTrickHouse_Mechadoll_ElderlyLadies
+< Elderly ladies
+> Idosas
+
+@ gTrickHouse_Mechadoll_SameNumber
+< Same number
+> Mesmo número
+
+@ gTrickHouse_Mechadoll_None
+< None
+> Nenhuma

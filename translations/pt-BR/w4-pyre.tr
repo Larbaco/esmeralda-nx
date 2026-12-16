@@ -1,0 +1,714 @@
+@ MtPyre_1F_Text_TakeThisForYourOwnGood
+< All sorts of beings wander the slopes\n
+< of MT. PYRE…\p
+< There is no telling what may happen.\n
+< Take this. It's for your own good.
+> Todo tipo de ser vaga pelas encostas do\n
+> MONTE PYRE…\p
+> Nunca se sabe o que pode acontecer.\n
+> Tome isto. É para o seu bem.
+
+@ MtPyre_1F_Text_ExplainCleanseTag
+< Have a POKéMON hold that\n
+< CLEANSE TAG.\p
+< It will help ward off wild POKéMON.
+> Dê o TALISMÃ PURO a um POKéMON para\n
+> segurar.\p
+> Vai ajudar a afastar os POKéMON\n
+> selvagens.
+
+@ MtPyre_1F_Text_ComeToPayRespects
+< Did you come to pay your respect\n
+< to the spirits of departed POKéMON?\p
+< You must care for your POKéMON a lot.
+> Veio prestar homenagem aos espíritos\n
+> dos POKéMON que já partiram?\p
+> Você deve gostar muito dos seus\n
+> POKéMON.
+
+@ MtPyre_1F_Text_RestingPlaceOfZigzagoon
+< This is the final resting place of my\n
+< ZIGZAGOON. I cherished it…
+> Aqui descansa meu ZIGZAGOON. Eu tinha\n
+> tanto carinho por ele…
+
+@ MtPyre_2F_Text_MemoriesOfSkitty
+< Memories of my darling SKITTY…\n
+< My eyes overflow thinking about it.
+> As lembranças do meu querido SKITTY…\n
+> Só de pensar nele, meus olhos se enchem\l
+> de lágrimas.
+
+@ MtPyre_2F_Text_TumbledFromFloorAbove
+< Ooch, ouch… There are holes in the\n
+< ground here and there.\p
+< I didn't notice and took a tumble from\n
+< the floor above.
+> Ui, ai… Tem buracos por toda parte.\p
+> Não vi e levei um tombo lá do andar de\n
+> cima.
+
+@ MtPyre_2F_Text_MarkIntro
+< Hey! Are you searching for POKéMON?\n
+< You came along after me! You're rude!
+> Ei! Está procurando POKéMON? Cheguei\n
+> primeiro! Que falta de educação!
+
+@ MtPyre_2F_Text_MarkDefeat
+< Ayieeeeh!\n
+< I'm sorry, forgive me, please!
+> Aaaai! Desculpe, me perdoe, por favor!
+
+@ MtPyre_2F_Text_MarkPostBattle
+< People don't come here often, so\n
+< I thought there'd be rare POKéMON.
+> Como pouca gente vem aqui, achei que ia\n
+> encontrar POKéMON raros.
+
+@ MtPyre_2F_Text_LukeIntro
+< LUKE: We're here on a dare.\p
+< Heheh, if I show her how cool I am,\n
+< she'll fall for me. I know it!\p
+< I know! I'll cream you and show her\n
+< how cool I am!
+> LUKE: Viemos aqui numa prova de\n
+> coragem.\p
+> Hehe, se eu mostrar como sou incrível,\n
+> ela vai cair de amores por mim. Tenho\l
+> certeza!\p
+> Já sei! Vou dar uma surra em você pra\n
+> ela ver como sou incrível!
+
+@ MtPyre_2F_Text_LukeDefeat
+< LUKE: Whoopsie!
+> LUKE: Opa!
+
+@ MtPyre_2F_Text_LukePostBattle
+< LUKE: Well, we lost but that's okay!\n
+< I'm right here by your side.\l
+< We'll make it through this dare!
+> LUKE: Perdemos, mas tudo bem! Estou\n
+> aqui do seu lado. Vamos passar nessa\l
+> prova de coragem!
+
+@ MtPyre_2F_Text_LukeNotEnoughMons
+< LUKE: If you want to take me on,\n
+< bring some more POKéMON.\p
+< If you don't, I won't be able to show\n
+< off to my girl how cool I am!
+> LUKE: Se quiser me enfrentar, traga mais\n
+> POKéMON.\p
+> Senão, como vou mostrar pra minha\n
+> namorada que sou incrível?
+
+@ MtPyre_2F_Text_DezIntro
+< DEZ: I came here on a dare with my\n
+< boyfriend.\p
+< It's really scary, but I'm with my\n
+< boyfriend. It's okay.\p
+< I know! I'll get my boyfriend to look\n
+< cool by beating you!
+> DEZ: Vim aqui com meu namorado numa\n
+> prova de coragem.\p
+> Dá muito medo, mas estou com meu\n
+> namorado. Está tudo bem.\p
+> Já sei! Vou fazer meu namorado vencer\n
+> você pra ele ficar bem na fita!
+
+@ MtPyre_2F_Text_DezDefeat
+< DEZ: Waaaah! I'm scared!
+> DEZ: Aaaah! Que medo!
+
+@ MtPyre_2F_Text_DezPostBattle
+< DEZ: We're lovey-dovey, so we don't\n
+< care if we lose!
+> DEZ: Estamos tão apaixonados que nem\n
+> ligamos pra derrota!
+
+@ MtPyre_2F_Text_DezNotEnoughMons
+< DEZ: If you want to challenge us, you\n
+< should bring at least two POKéMON.\p
+< My boyfriend's strong.\n
+< Just one POKéMON won't do at all.
+> DEZ: Se quiser desafiar a gente, traga\n
+> pelo menos dois POKéMON.\p
+> Meu namorado é forte. Um POKéMON só não\n
+> vai dar conta.
+
+@ MtPyre_2F_Text_LeahIntro
+< You are an unfamiliar sight…\n
+< Depart before anything befalls you!
+> Nunca vi você por aqui… Vá embora antes\n
+> que algo lhe aconteça!
+
+@ MtPyre_2F_Text_LeahDefeat
+< Hmm…\n
+< You're durable.
+> Hum… Você aguenta firme.
+
+@ MtPyre_2F_Text_LeahPostBattle
+< Our family has been TRAINERS here\n
+< since my great-grandmother's time…\p
+< It is my duty to protect this\n
+< mountain…
+> Há TREINADORES da minha família aqui\n
+> desde o tempo da minha bisavó…\p
+> É meu dever proteger esta montanha…
+
+@ MtPyre_2F_Text_ZanderIntro
+< Kiyaaaaah!\n
+< I'm terrified!
+> Iáááá! Estou morrendo de medo!
+
+@ MtPyre_2F_Text_ZanderDefeat
+< Nooooooo!\n
+< I lost my wits!
+> Nãããão! Perdi a cabeça!
+
+@ MtPyre_2F_Text_ZanderPostBattle
+< I get freaked out every time I see\n
+< anything move…\p
+< I shouldn't have come here to train…
+> Qualquer coisinha que se mexe já me dá\n
+> um susto…\p
+> Não devia ter vindo treinar aqui…
+
+@ MtPyre_3F_Text_WilliamIntro
+< The rich atmosphere of the mountain\n
+< has elevated my psychic power!\p
+< A mere child like you…\n
+< You dream of winning?
+> A atmosfera intensa desta montanha\n
+> aumentou meu poder psíquico!\p
+> Uma simples criança como você… Ainda\n
+> sonha em vencer?
+
+@ MtPyre_3F_Text_WilliamDefeat
+< I drown in self-pity…
+> Vivo com pena de mim…
+
+@ MtPyre_3F_Text_WilliamPostBattle
+< My psychic powers have surely\n
+< grown several times, but…
+> Meus poderes psíquicos com certeza se\n
+> multiplicaram, mas…
+
+@ MtPyre_3F_Text_KaylaIntro
+< Ahahahaha!\p
+< This is no place for children, least\n
+< of all you!
+> Ahahahaha!\p
+> Aqui não é lugar de criança, ainda mais\n
+> de uma como você!
+
+@ MtPyre_3F_Text_KaylaDefeat
+< I lost that cleanly…
+> Que derrota sem direito a reação…
+
+@ MtPyre_3F_Text_KaylaPostBattle
+< This means my training is still not\n
+< enough…\p
+< I've got to keep working toward the\n
+< summit…\p
+< Go, me!
+> Pelo jeito, ainda não treinei o\n
+> bastante…\p
+> Tenho que continuar me esforçando pra\n
+> chegar ao topo…\p
+> Eu consigo!
+
+@ MtPyre_3F_Text_GabrielleIntro
+< Why have you come here?
+> Por que veio aqui?
+
+@ MtPyre_3F_Text_GabrielleDefeat
+< That was amazing!\n
+< You're a very special TRAINER.
+> Que incrível! Você é um TREINADOR muito\n
+> especial.
+
+@ MtPyre_3F_Text_GabriellePostBattle
+< POKéMON no longer of this world.\n
+< POKéMON that are with you now.\p
+< And the POKéMON that you will meet\n
+< in the future…\p
+< They are all to be equally cherished.\n
+< Please remember that.
+> Os POKéMON que já deixaram este mundo.\n
+> Os POKéMON que estão com você agora.\p
+> E os POKéMON que ainda vai conhecer…\p
+> Todos merecem o mesmo carinho. Por\n
+> favor, lembre-se disso.
+
+@ MtPyre_3F_Text_GabrielleRegister
+< I would like to see your POKéMON\n
+< when they grow up some more…\p
+< Please, I need to see your POKéNAV.
+> Gostaria de ver seus POKéMON quando\n
+> crescerem mais um pouco…\p
+> Por favor, deixe-me ver seu POKéNAV.
+
+@ MtPyre_3F_Text_GabrielleRematchIntro
+< Oh, it's you…\p
+< Have you come to show me your grown\n
+< POKéMON?
+> Ah, é você…\p
+> Veio me mostrar como seus POKéMON\n
+> cresceram?
+
+@ MtPyre_3F_Text_GabrielleRematchDefeat
+< How amazing!\n
+< You are a special person.
+> Que incrível! Você é uma pessoa\n
+> especial.
+
+@ MtPyre_3F_Text_GabriellePostRematch
+< POKéMON no longer of this world.\n
+< POKéMON that are with you now.\p
+< And the POKéMON that you will meet\n
+< in the future…\p
+< They are all to be equally cherished.\n
+< I see that you've remembered that.
+> Os POKéMON que já deixaram este mundo.\n
+> Os POKéMON que estão com você agora.\p
+> E os POKéMON que ainda vai conhecer…\p
+> Todos merecem o mesmo carinho. Vejo que\n
+> você se lembrou disso.
+
+@ MtPyre_5F_Text_AtsushiIntro
+< Teacher…\n
+< Please watch over my progress!
+> Mestre… Por favor, acompanhe meu\n
+> progresso!
+
+@ MtPyre_5F_Text_AtsushiDefeat
+< Teacher…\n
+< Please forgive me!
+> Mestre… Por favor, me perdoe!
+
+@ MtPyre_5F_Text_AtsushiPostBattle
+< Until I improve, my teacher, who rests\n
+< here, will never find true peace…
+> Enquanto eu não melhorar, meu mestre,\n
+> que aqui repousa, nunca vai ter paz de\l
+> verdade…
+
+@ MtPyre_4F_Text_TashaIntro
+< I love all things horrifying…\n
+< It's like a disease…\p
+< When I'm here…\n
+< I shiver with fear…
+> Adoro tudo que dá medo… Parece até\n
+> doença…\p
+> Quando estou aqui… Tremo de medo…
+
+@ MtPyre_4F_Text_TashaDefeat
+< Losing, I dislike…
+> De perder, não gosto…
+
+@ MtPyre_4F_Text_TashaPostBattle
+< I want to see dreadful things…\n
+< I can't leave…\p
+< Stay…\n
+< Won't you stay with me?
+> Quero ver coisas terríveis… Não\n
+> consigo ir embora…\p
+> Fique… Quer ficar aqui comigo?
+
+@ MtPyre_6F_Text_ValerieIntro
+< When I'm here…\n
+< A curious power flows into me…
+> Quando estou aqui… Sinto uma força\n
+> estranha entrar em mim…
+
+@ MtPyre_6F_Text_ValerieDefeat
+< The power is ebbing away…
+> A força está se dissipando…
+
+@ MtPyre_6F_Text_ValeriePostBattle
+< Perhaps the power is from the spirits\n
+< of POKéMON in fitful sleep here…
+> Talvez essa força venha dos espíritos\n
+> dos POKéMON que dormem um sono agitado\l
+> aqui…
+
+@ MtPyre_6F_Text_ValerieRegister
+< Fufufu… I lost the match, but…\n
+< I have this little ability…\p
+< Without ever laying my hands on\n
+< your POKéNAV… Hiyah!
+> Hehehe… Perdi a batalha, mas… Tenho um\n
+> certo dom…\p
+> Sem nem encostar no seu POKéNAV… Iá!
+
+@ MtPyre_6F_Text_ValerieRematchIntro
+< Behind you…\n
+< What is it…
+> Atrás de você… O que é aquilo…
+
+@ MtPyre_6F_Text_ValerieRematchDefeat
+< Something faded away…
+> Algo se dissipou…
+
+@ MtPyre_6F_Text_ValeriePostRematch
+< The POKéMON at rest here…\n
+< Sometimes, they play…
+> Os POKéMON que descansam aqui… Às\n
+> vezes, eles brincam…
+
+@ MtPyre_6F_Text_CedricIntro
+< Have you lost your bearings?\n
+< Have no fear for I am here!
+> Perdeu o rumo? Não se preocupe, estou\n
+> aqui!
+
+@ MtPyre_6F_Text_CedricDefeat
+< Weren't you lost?
+> Ué, você sabia o caminho?
+
+@ MtPyre_6F_Text_CedricPostBattle
+< I had this feeling that a lost TRAINER\n
+< would be panicked and easy to beat.\p
+< It's dirty and I won't try it again…
+> Achei que um TREINADOR perdido\n
+> entraria em pânico e seria fácil de\l
+> vencer.\p
+> Foi um golpe baixo. Não vou fazer isso\n
+> de novo…
+
+@ MtPyre_Summit_Text_Grunt1Intro
+< No! Those TEAM MAGMA goons got\n
+< here ahead of us!\p
+< We can't fall behind!
+> Não! Os capangas da EQUIPE MAGMA\n
+> chegaram antes de nós!\p
+> Não podemos ficar pra trás!
+
+@ MtPyre_Summit_Text_Grunt1Defeat
+< I thought you were one of the MAGMAS\n
+< who happened to come back…
+> Achei que alguém da EQUIPE MAGMA\n
+> tivesse voltado…
+
+@ MtPyre_Summit_Text_Grunt1PostBattle
+< Yeah, so you are strong…\n
+< But there're a lot of us!
+> É, você tem força… Mas nós somos\n
+> muitos!
+
+@ MtPyre_Summit_Text_Grunt2Intro
+< Hah!\n
+< Too bad for you!\p
+< If you came earlier, you only would've\n
+< had to battle the wimpy TEAM MAGMA.\p
+< But since you arrived now, you have\n
+< to take on us toughies!
+> Ahá! Azar o seu!\p
+> Se tivesse chegado antes, só ia ter que\n
+> enfrentar os fracotes da EQUIPE MAGMA.\p
+> Mas, como chegou agora, vai ter que\n
+> enfrentar gente de peso como nós!
+
+@ MtPyre_Summit_Text_Grunt2Defeat
+< Urgh… I should've let you take on\n
+< TEAM MAGMA first…
+> Argh… Devia ter deixado você enfrentar\n
+> a EQUIPE MAGMA primeiro…
+
+@ MtPyre_Summit_Text_Grunt2PostBattle
+< You don't know anything!\n
+< So why are you messing with us?
+> Você não sabe de nada! Então por que se\n
+> mete com a gente?
+
+@ MtPyre_Summit_Text_Grunt3Intro
+< You…\n
+< We saw you at MT. CHIMNEY.\p
+< You don't belong to either TEAM,\n
+< so why would you be here?
+> Você… Vimos você no MONTE CHIMNEY.\p
+> Você não faz parte de nenhuma das\n
+> EQUIPES. O que veio fazer aqui?
+
+@ MtPyre_Summit_Text_Grunt3Defeat
+< If you're going to mess with anyone,\n
+< let it be TEAM MAGMA…
+> Se quiser atrapalhar alguém, que seja a\n
+> EQUIPE MAGMA…
+
+@ MtPyre_Summit_Text_Grunt3PostBattle
+< Heh, it doesn't matter!\n
+< We bought ourselves some time!\p
+< The BOSS should have snatched what\n
+< he was after!
+> Ah, tanto faz! Conseguimos ganhar\n
+> tempo!\p
+> A essa altura, o CHEFE já deve ter\n
+> pegado o que queria!
+
+@ MtPyre_Summit_Text_Grunt4Intro
+< Oh, I know!\n
+< You tried to join TEAM MAGMA,\l
+< but they wouldn't have you!\p
+< Well, don't think that we'll let you\n
+< join our TEAM AQUA!
+> Ah, já sei! Você tentou entrar pra\n
+> EQUIPE MAGMA e não deixaram!\p
+> Pois não pense que vai entrar pra nossa\n
+> EQUIPE AQUA!
+
+@ MtPyre_Summit_Text_Grunt4Defeat
+< If you want to join TEAM AQUA that\n
+< badly, we can consider it…
+> Se quer tanto entrar pra EQUIPE AQUA,\n
+> podemos pensar no seu caso…
+
+@ MtPyre_Summit_Text_Grunt4PostBattle
+< We have a great combination going\n
+< with us members and our leader.
+> A gente se entende muito bem com o\n
+> nosso líder. Que combinação!
+
+@ MtPyre_Summit_Text_ArchieWeGotTheOrbLetsGo
+< ARCHIE: TEAM MAGMA's MAXIE got ahead\n
+< of us, but we also got what we wanted.\p
+< The RED ORB preserved at MT. PYRE…\n
+< I, ARCHIE, now have it in my possession!\p
+< Fufufu… Now we can bring our ultimate\n
+< objective to fruition!\p
+< Okay, TEAM!\n
+< We're pulling out!
+> ARCHIE: O MAXIE da EQUIPE MAGMA saiu na\n
+> frente, mas também conseguimos o que\l
+> queríamos.\p
+> O ORBE VERMELHO guardado no MONTE\n
+> PYRE… Agora está em meu poder, nas mãos\l
+> de ARCHIE!\p
+> Hehehe… Agora podemos realizar nosso\n
+> grande objetivo!\p
+> Muito bem, EQUIPE! Vamos dar o fora!
+
+@ MtPyre_Summit_Text_BothOrbsTakenMagmaLeftThis
+< Oh, no…\n
+< This cannot happen…\p
+< Not only the BLUE ORB, but even\n
+< the RED ORB has been taken…\p
+< The BLUE ORB and RED ORB must never\n
+< be separated. They belong together.\p
+< What are those men trying to do with\n
+< the two ORBS?\p
+< … … … … … …\n
+< … … … … … …\p
+< Oh, yes. Was it TEAM MAGMA who came\n
+< and took the BLUE ORB first?\p
+< Well, in their haste, they left this\n
+< behind.\p
+< I couldn't imagine what exactly it\n
+< could be.\p
+< I would like you to have it.\n
+< Perhaps it will be useful in some way.
+> Ah, não… Isso não pode acontecer…\p
+> Levaram o ORBE AZUL e agora até o ORBE\n
+> VERMELHO…\p
+> O ORBE AZUL e o ORBE VERMELHO jamais\n
+> devem ser separados. Os dois têm que\l
+> ficar juntos.\p
+> O que aqueles homens pretendem fazer\n
+> com os dois ORBES?\p
+> … … … … … …\n
+> … … … … … …\p
+> Ah, sim. Foi a EQUIPE MAGMA que veio\n
+> primeiro e levou o ORBE AZUL, não foi?\p
+> Pois bem, na pressa, deixaram isto para\n
+> trás.\p
+> Não faço ideia do que seja.\p
+> Quero que fique com isto. Talvez lhe\n
+> sirva para alguma coisa.
+
+@ MtPyre_Summit_Text_OrbsHaveBeenTaken
+< The BLUE ORB and RED ORB taken by\n
+< those sinister men…\p
+< They must never be apart…\n
+< I fear something terrible will happen…
+> O ORBE AZUL e o ORBE VERMELHO que\n
+> aqueles homens sinistros levaram…\p
+> Nunca deveriam se separar… Temo que\n
+> algo terrível aconteça…
+
+@ MtPyre_Summit_Text_GroudonKyogreAwakened
+< Oh, my goodness…\p
+< You say that both GROUDON and KYOGRE\n
+< have been awakened?\p
+< It is said that the BLUE ORB and\n
+< the RED ORB quelled the rage of\l
+< the two POKéMON…\p
+< It is also said that the true owner\n
+< of the ORBS still exists.\p
+< However, no one knows who, or what\n
+< exactly, the ORBS belong to.\p
+< It could be a human, or perhaps\n
+< a POKéMON, but no one knows.
+> Meu Deus…\p
+> Está dizendo que tanto GROUDON quanto\n
+> KYOGRE despertaram?\p
+> Dizem que o ORBE AZUL e o ORBE VERMELHO\n
+> aplacaram a fúria dos dois POKéMON…\p
+> Também dizem que o verdadeiro dono dos\n
+> ORBES ainda existe.\p
+> Porém, ninguém sabe exatamente a quem\n
+> ou a quê pertencem os ORBES.\p
+> Pode ser um humano ou até um POKéMON.\n
+> Ninguém sabe.
+
+@ MtPyre_Summit_Text_ThoseTwoMenReturnedOrbs
+< The two men who took the ORBS came\n
+< back to return them on their own.\p
+< Those men…\n
+< Perhaps they are not so evil after all…
+> Os dois homens que levaram os ORBES\n
+> voltaram por vontade própria para\l
+> devolvê-los.\p
+> Aqueles homens… Talvez não sejam tão\n
+> maus assim…
+
+@ MtPyre_Summit_Text_SuperAncientPokemonTaughtUs
+< The embodiments of the land, sea,\n
+< and the sky…\p
+< That is said to be the identities of\n
+< the super-ancient POKéMON…\p
+< In the same way that we humans and\n
+< POKéMON have life, our world, too,\l
+< is alive…\p
+< The super-ancient POKéMON have\n
+< taught us that…
+> As encarnações da terra, do mar e do\n
+> céu…\p
+> Dizem que é isso que os POKéMON\n
+> ancestrais são…\p
+> Assim como nós, humanos e POKéMON,\n
+> temos vida, nosso mundo também está\l
+> vivo…\p
+> Foi o que os POKéMON ancestrais nos\n
+> ensinaram…
+
+@ MtPyre_Summit_Text_WillYouHearOutMyTale
+< MT. PYRE is where we calm the spirits\n
+< of POKéMON that have passed on…\p
+< This is a high place where one can\n
+< see all of HOENN…\p
+< The disembodied spirits of POKéMON\n
+< must find solace here…\p
+< Is it coincidence that you are here…\p
+< Will you hear out my tale? A tale long\n
+< told in the HOENN region?
+> É aqui no MONTE PYRE que acalmamos os\n
+> espíritos dos POKéMON que já partiram…\p
+> Do alto deste monte, avistamos toda a\n
+> região de HOENN…\p
+> Os espíritos dos POKéMON devem\n
+> encontrar consolo aqui…\p
+> Será por acaso que você está aqui?\p
+> Gostaria de ouvir uma história? Uma\n
+> lenda que se conta há muito tempo na\l
+> região de HOENN?
+
+@ MtPyre_Summit_Text_GroudonKyogreTale
+< It happened long, long ago…\p
+< The world was wracked by a ferocious\n
+< clash between the POKéMON of the land\l
+< and the POKéMON of the sea…\p
+< The POKéMON of the land raised\n
+< mountains and created continents…\p
+< The POKéMON of the sea raised huge\n
+< waves and carved out oceans…\p
+< Their fierce duel raged without end.\p
+< The world was engulfed in massive\n
+< infernos and vicious storms.\p
+< The BLUE ORB and the RED ORB brought\n
+< an end to the calamity.\p
+< Light poured from the two ORBS and\n
+< becalmed the enraged adversaries.\p
+< The pair, made docile, dove deep into\n
+< the sea where eventually they\l
+< disappeared…
+> Há muito, muito tempo…\p
+> O mundo estremeceu com o confronto\n
+> feroz entre o POKéMON da terra e o\l
+> POKéMON do mar…\p
+> O POKéMON da terra ergueu montanhas e\n
+> criou continentes…\p
+> O POKéMON do mar levantou ondas\n
+> enormes e escavou oceanos…\p
+> O duelo feroz parecia não ter fim.\p
+> Incêndios devastadores e tempestades\n
+> violentas tomaram conta do mundo.\p
+> O ORBE AZUL e o ORBE VERMELHO puseram\n
+> fim à calamidade.\p
+> Dos dois ORBES jorrou uma luz que\n
+> aplacou a fúria dos adversários.\p
+> Já tranquilos, os dois mergulharam nas\n
+> profundezas do mar, onde acabaram\l
+> desaparecendo…
+
+@ MtPyre_Summit_Text_WellThatTooIsFine
+< I see…\n
+< Well, that, too, is fine…
+> Entendo… Bem, não faz mal…
+
+@ MtPyre_Summit_Text_MaxieSilence
+< MAXIE: {PLAYER}…\p
+< … … … … … …\n
+< … … … … … …
+> MAXIE: {PLAYER}…\p
+> … … … … … …\n
+> … … … … … …
+
+@ MtPyre_Summit_Text_HearTheNewLegendOfHoenn
+< It is my role to pass on the legends\n
+< of HOENN to future generations.\p
+< And the crisis that just ended in\n
+< SOOTOPOLIS rewrote a legend…\p
+< Have you the time to hear the new\n
+< legend of HOENN?
+> Cabe a mim transmitir as lendas de\n
+> HOENN às gerações futuras.\p
+> E a crise que acaba de terminar em\n
+> SOOTOPOLIS reescreveu uma lenda…\p
+> Tem tempo para ouvir a nova lenda de\n
+> HOENN?
+
+@ MtPyre_Summit_Text_HoennTrioTale
+< It happened long, long ago…\p
+< The world was wracked by a ferocious\n
+< clash between the POKéMON of the land\l
+< and the POKéMON of the sea…\p
+< The POKéMON of the land raised\n
+< mountains and created continents…\p
+< The POKéMON of the sea raised huge\n
+< waves and carved out oceans…\p
+< Their fierce duel raged without end.\p
+< The world was engulfed in massive\n
+< fires and vicious storms.\p
+< It was then that the POKéMON of\n
+< the sky descended from a storm.\p
+< The POKéMON, shining a vivid green,\n
+< becalmed the two enraged POKéMON.\p
+< Then, its duty done, the green POKéMON\n
+< flew off into the wild blue yonder…
+> Há muito, muito tempo…\p
+> O mundo estremeceu com o confronto\n
+> feroz entre o POKéMON da terra e o\l
+> POKéMON do mar…\p
+> O POKéMON da terra ergueu montanhas e\n
+> criou continentes…\p
+> O POKéMON do mar levantou ondas\n
+> enormes e escavou oceanos…\p
+> O duelo feroz parecia não ter fim.\p
+> Incêndios devastadores e tempestades\n
+> violentas tomaram conta do mundo.\p
+> Foi então que o POKéMON do céu desceu\n
+> em meio a uma tempestade.\p
+> Com um brilho verde intenso, acalmou os\n
+> dois POKéMON enfurecidos.\p
+> Cumprida a missão, o POKéMON verde\n
+> alçou voo e sumiu na imensidão azul…

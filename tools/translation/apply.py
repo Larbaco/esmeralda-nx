@@ -92,9 +92,16 @@ def generate(root: Path, entries: dict[str, pretscan.Entry], translations: dict[
 
     # .global changes visibility only. The original labels, their contents
     # and the bytecode's slot-relative pointers stay exactly where they were.
-    with (root / 'include/platform/ptbr_labels.inc').open('w', encoding='utf-8') as asm:
-        for label in labels:
-            asm.write(f'\t.global {label}\n')
+    # An assembler directive must be in the object that defines the label.
+    # mystery_gift.s includes its own scripts separately from event_scripts.s.
+    exports = {'ptbr_labels.inc': [], 'ptbr_gift_labels.inc': []}
+    for label in labels:
+        gift = entries[label].file.startswith('data/scripts/gift_')
+        exports['ptbr_gift_labels.inc' if gift else 'ptbr_labels.inc'].append(label)
+    for name, symbols in exports.items():
+        with (root / 'include/platform' / name).open('w', encoding='utf-8') as asm:
+            for label in symbols:
+                asm.write(f'\t.global {label}\n')
 
     declarations = []
     registry = []

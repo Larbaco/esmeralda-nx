@@ -1,0 +1,20 @@
+# POISON: 1 HP (tests/qol-w3b/run.sh), from a fixture of the menus replay's
+# save: Mudkip poisoned at 2 HP. Twelve steps in Petalburg: without the
+# toggle the poison takes 1 HP every 4 steps and Mudkip faints; with it
+# Mudkip stops at 1 HP, still poisoned.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field & !fade max 600
+expect hp:0=2
+walk-to 14 17
+walk-to 17 17
+walk-to 14 17
+walk-to 17 17
+wait-until field & !locked max 1200
+goto on if setting:PORT_SETTING_QOL_POISON_SURVIVE=PORT_QOL_ON
+expect hp:0=0
+goto done
+label on
+expect hp:0=1
+label done

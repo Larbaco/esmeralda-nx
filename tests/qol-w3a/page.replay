@@ -1,0 +1,60 @@
+# The QOL page's W3 rows, items 1 to 8 (patch 0220): each set ON from OFF,
+# the page scrolled to them, then in Portuguese. Run: tests/qol-w3a/run.sh
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press DOWN
+press A until task:option_menu.c:Task_OptionMenuProcessInput max 600
+wait-until !fade max 600
+wait 10
+press R
+wait 4
+press R
+wait 4
+screenshot option-qol
+# The ten W1 rows and the three W2 rows come first.
+press DOWN 13
+expect setting:PORT_SETTING_QOL_HM_FROM_BAG=PORT_QOL_OFF
+press RIGHT
+expect setting:PORT_SETTING_QOL_HM_FROM_BAG=PORT_QOL_ON
+press DOWN
+expect setting:PORT_SETTING_QOL_SURE_BITE=PORT_QOL_OFF
+press RIGHT
+expect setting:PORT_SETTING_QOL_SURE_BITE=PORT_QOL_ON
+press DOWN
+expect setting:PORT_SETTING_QOL_SUMMARY_IVS=PORT_QOL_OFF
+press RIGHT
+expect setting:PORT_SETTING_QOL_SUMMARY_IVS=PORT_QOL_ON
+press DOWN
+expect setting:PORT_SETTING_QOL_BIKE_SWAP=PORT_QOL_OFF
+press RIGHT
+expect setting:PORT_SETTING_QOL_BIKE_SWAP=PORT_QOL_ON
+press DOWN
+expect setting:PORT_SETTING_QOL_REPEAT_MEDICINE=PORT_QOL_OFF
+press RIGHT
+expect setting:PORT_SETTING_QOL_REPEAT_MEDICINE=PORT_QOL_ON
+press DOWN
+expect setting:PORT_SETTING_QOL_FAST_HEAL=PORT_QOL_OFF
+press RIGHT
+expect setting:PORT_SETTING_QOL_FAST_HEAL=PORT_QOL_ON
+press DOWN
+expect setting:PORT_SETTING_QOL_B_TO_RUN=PORT_QOL_OFF
+press RIGHT
+expect setting:PORT_SETTING_QOL_B_TO_RUN=PORT_QOL_ON
+press DOWN
+expect setting:PORT_SETTING_QOL_LAST_BALL=PORT_QOL_OFF
+press RIGHT
+expect setting:PORT_SETTING_QOL_LAST_BALL=PORT_QOL_ON
+press DOWN
+press UP
+wait 4
+screenshot option-qol-w3a
+press L
+expect setting:PORT_SETTING_LANGUAGE=PORT_LANGUAGE_EN
+# On the host FILTER is skipped, so DOWN lands on LANGUAGE.
+press DOWN
+press RIGHT
+expect setting:PORT_SETTING_LANGUAGE=PORT_LANGUAGE_PT_BR
+press R
+wait 4
+screenshot option-qol-w3a-pt
+press B until task:main_menu.c:Task_HandleMainMenuInput & !fade max 600

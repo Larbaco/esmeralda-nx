@@ -1,0 +1,139 @@
+PASS page: page.replay passes
+PASS page: settings.txt says qol_hm_from_bag=on
+PASS page: qol_hm_from_bag=on logged
+PASS page: settings.txt says qol_sure_bite=on
+PASS page: qol_sure_bite=on logged
+PASS page: settings.txt says qol_summary_ivs=on
+PASS page: qol_summary_ivs=on logged
+PASS page: settings.txt says qol_bike_swap=on
+PASS page: qol_bike_swap=on logged
+PASS page: settings.txt says qol_repeat_medicine=on
+PASS page: qol_repeat_medicine=on logged
+PASS page: settings.txt says qol_fast_heal=on
+PASS page: qol_fast_heal=on logged
+PASS page: settings.txt says qol_b_to_run=on
+PASS page: qol_b_to_run=on logged
+PASS page: settings.txt says qol_last_ball=on
+PASS page: qol_last_ball=on logged
+PASS page: the list scrolled to the W3a rows
+PASS page: Portuguese labels
+PASS sure bite off: early A fails (no battle)
+PASS sure bite off: no qol line
+PASS sure bite on: early A, then A, is a battle
+PASS sure bite on: logged
+PASS sure bite: the bite and the miss look different
+PASS sure bite off: a late reel fails (no battle)
+PASS sure bite off: late, no qol line
+PASS sure bite on: a late reel is a battle
+PASS sure bite on: late, logged
+PASS sure bite on, Super Rod: a late reel is a battle
+PASS sure bite on, Super Rod: logged
+PASS bike swap off: R changes nothing
+PASS bike swap off: no qol line
+PASS bike swap on: R swaps standing, moving, not in a wheelie, not on foot
+PASS bike swap on: three swaps, to Acro, Mach, Acro
+PASS bike swap on: the first to the Acro Bike
+PASS bike swap on: back to the Mach Bike
+PASS bike swap: only the Acro Bike pops a wheelie
+PASS bike swap: OFF's R leaves the picture as before
+PASS hm from bag off: Surf at the pond does nothing
+PASS hm from bag off: Surf, no qol line
+PASS hm from bag on: Surf asks and surfs
+PASS hm from bag on: Surf logged
+PASS hm from bag: the prompt shows only with the toggle
+PASS hm from bag on, no badge: no Surf prompt
+PASS hm from bag on, no badge: no qol line
+PASS hm from bag off: no FLY in the party menu
+PASS hm from bag off: FLY, no qol line
+PASS hm from bag on: FLY is the lead's second action, the Fly map, then Petalburg
+PASS hm from bag on: FLY logged
+PASS hm from bag: the action menu differs
+PASS hm from bag on, no badge: FLY says it needs a badge
+PASS hm from bag on, no badge: no qol line
+PASS repeat medicine off: one POTION returns to the bag
+PASS repeat medicine off: no qol line
+PASS repeat medicine on: the party menu stays for 2 POTIONs, a third without effect, B
+PASS repeat medicine on: three stays logged
+PASS repeat medicine on: the last POTION returns to the bag
+PASS repeat medicine on: the last POTION, no qol line
+PASS repeat medicine: the screen after a POTION differs
+PASS repeat medicine off: a RARE CANDY returns to the bag
+PASS repeat medicine off: RARE CANDY, no qol line
+PASS repeat medicine on: RARE CANDYs stay open, through a new move and the evolution
+PASS repeat medicine on: four stays logged (the fourth after the evolution)
+PASS repeat medicine off: a PP UP returns to the bag
+PASS repeat medicine off: PP UP, no qol line
+PASS repeat medicine on: a PP UP leaves the party menu open for the second
+PASS repeat medicine on: one stay logged
+PASS fast heal off: the nurse asks, YES heals
+PASS fast heal off: no qol line
+PASS fast heal on: the nurse heals without a question
+PASS fast heal on: question logged
+PASS fast heal on: hand-over line logged
+PASS fast heal on: bow logged
+PASS fast heal on: farewell logged
+PASS fast heal on: under 60% of the frames of the original
+PASS summary: the skills page, OFF
+PASS summary: the skills page, ON
+PASS summary: the skills page in Portuguese, ON
+PASS summary OFF: no qol line
+PASS summary OFF: A on the skills page does nothing
+PASS summary ON: A logged the IVs view
+PASS summary ON: A logged the EVs view
+PASS summary ON: A logged the STATS view
+PASS summary: stats view ON differs from OFF only in the prompt and the numbers
+PASS summary: the prompt shows
+PASS summary: Gentle nature, SP. DEF red
+PASS summary: SPEED under it is not
+PASS summary: Gentle nature, DEFENSE blue
+PASS summary OFF: no red numbers
+PASS summary OFF: no blue numbers
+PASS summary: a Pokemon with a neutral nature has no colors
+PASS summary: IVs view differs from the stats view only in the title and the numbers
+PASS summary: EVs view differs from the IVs view only in the title and the numbers
+PASS summary: the IVs view's title tab differs from the stats view's
+PASS summary: the EVs view's title tab differs from the IVs view's
+PASS summary: in Portuguese the IVs view's title tab differs from the stats view's
+PASS summary: the IVs title is in Portuguese
+PASS summary: a third A is the stats view again
+PASS summary: leaving the page and coming back starts on STATS
+PASS summary: the next Pokemon starts on STATS
+PASS summary: and the one before it, too
+PASS summary: the info page is the same, ON and OFF
+PASS summary: the info page after the skills page is the same
+PASS summary: the moves page is the same, ON and OFF
+PASS summary: HIDDEN POWER taught from the bag, OFF
+PASS summary: HIDDEN POWER taught from the bag, ON
+PASS summary HP OFF: no qol line
+PASS summary HP ON: type 8 (STEEL) logged
+PASS summary HP: the new move's icon changes, and only the icon
+PASS summary HP: the moves page's icon changes, and only the icon
+PASS b to run off: passes (B does nothing)
+PASS b to run off: no qol line
+PASS b to run: passes (the cursor on RUN, a second B, A runs)
+PASS b to run: logged, once
+PASS b to run: the same menu before B
+PASS b to run: the cursor on RUN differs from the original
+PASS b to run: off, B leaves the menu as it was
+PASS b to run: a second B changes nothing
+PASS last ball off: passes (R does nothing)
+PASS last ball off: no qol line
+PASS last ball: passes (R throws a POKE BALL)
+PASS last ball: logged (POKE BALL is item 4)
+PASS last ball: the throw's text replaces the menu
+PASS last ball off: passes (the bag's GREAT BALL, then R does nothing)
+PASS last ball off: no qol line
+PASS last ball: passes (GREAT BALL from the bag, then R: GREAT BALL, then POKE BALL)
+PASS last ball: logged GREAT BALL (item 3), then POKE BALL (item 4), nothing else
+PASS last ball off: box full, passes (R does nothing)
+PASS last ball off: box full, no qol line
+PASS last ball: box full, passes (R refused, the ball kept)
+PASS last ball: box full, logged
+PASS last ball: box full, no ball thrown
+PASS buttons off: passes (B and R do nothing in the menu; the bag's R turns the pocket)
+PASS buttons off: only the bag pocket's qol line
+PASS buttons: passes (B takes the cursor to RUN; the bag's R turns the pocket; R throws)
+PASS buttons: B to run from the POKEMON slot logged
+PASS buttons: the bag's R still turns the pocket
+PASS buttons: R threw a POKE BALL
+== qol-w3a: all passed

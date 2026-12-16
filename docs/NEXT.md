@@ -17,8 +17,8 @@ used by one agent at a time.
 | Track | Order |
 |---|---|
 | **A. Distribution** (critical path) | D0+D1 (binary assets) and D2 (530 songs) were completed on 2026-12-14. D3 (English text and Latin fonts) was completed on 2026-12-15. It removed 1,013,189 ROM-matching bytes, including all 824,417 bytes of text, and the NRO lost 856,064 bytes. D4 (data tables) was completed on 2026-12-15 under the owner's option C, hybrid: the 112,992 bytes the NRO still held equal to the ROM now load from it (4,067 ranges, 171,145 bytes), and the decompiled structs with native pointers stay code. 192 bytes remain, all budgeted GCC literal pools and newlib's month table (`docs/DISTRIBUTION.md`, D4). D5 was completed on 2026-12-15: the history was audited and rewritten (the Gmail address, the Switch user ID, the LAN address and the machine paths are gone; SHAs from before then map through `docs/evidence/d5/commit-map.txt`), the old Actions runs and artifacts were deleted, the repository is public, and `v0.1.0-preview.1` is released: https://github.com/Larbaco/esmeralda-nx/releases/tag/v0.1.0-preview.1 (`docs/DISTRIBUTION.md`, D5). **Next:** releases from `main` as features land (`docs/RELEASES.md`); keep the leak check at 0 unbudgeted bytes at each pret bump. |
-| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15; double, Safari, Battle Frontier, partner multi battles, contests and every move background tested and fixed on 2026-12-15, "Wide battles 2" below; untested: link battles, which need a link). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (done 2026-12-15, "Music at every speed" below). 5. QoL W2. 6. QoL W3. 7. The map zoom-out, last. |
-| **C. Translation** | Waves 1 to 3 of `docs/TRANSLATION.md` are done (2026-12-14, branch `w11-ptbr-waves`): 43,300 words, 25% of the text, and patches 0111 to 0118 for natural Portuguese behind `PortLanguageIsPtBr()`. Patches 0150–0153 add the runtime LANGUAGE setting and the catalog overlay. A native speaker's review comes next, then the art with English words (type chips, `Lv`/`HP`), then wave 4 (127,000 words, after the release or when the owner asks). D3 verified all 5,750 catalog pairs against both host builds. |
+| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15; double, Safari, Battle Frontier, partner multi battles, contests and every move background tested and fixed on 2026-12-15, "Wide battles 2" below; untested: link battles, which need a link). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (done 2026-12-15, "Music at every speed" below). 5. QoL W2 (done 2026-12-15, below): reusable TMs, trade evolutions without trading, forget HMs. 6. QoL W3 (items 1 to 16 done 2026-12-15, below). 7. The map zoom-out, last. |
+| **C. Translation** | Waves 1 to 3 of `docs/TRANSLATION.md` are done (2026-12-14, branch `w11-ptbr-waves`): 43,300 words, 25% of the text, and patches 0111 to 0118 for natural Portuguese behind `PortLanguageIsPtBr()`. Patches 0150–0153 add the runtime LANGUAGE setting and the catalog overlay. Wave 4 started on 2026-12-15 and covers the story from Dewford to the Hall of Fame, plus contests, Secret Bases, the S.S. Tidal and Trainer Hill (67,312 more words, 64.9% total coverage). Native-speaker review and artwork with English words remain open. D3 verified all 5,750 catalog pairs against both host builds. |
 | **Owner** | Test on the OLED: profiles, the forwarder, and the `boot.log` `profile:` lines read over FTP. D4 decided 2026-12-15 (option C). D5 keeps the box-art icon. Left from D5: turn on "Keep my email address private" and "Block command line pushes that expose my email" (GitHub → Settings → Emails; the `gh` token lacks the `user` scope), and optionally ask GitHub Support to purge the pre-rewrite commits, which GitHub still serves by SHA. |
 
 Why this order:
@@ -104,6 +104,7 @@ Why this order:
       work changes the move menu's layout. The glyphs are drawn in the
       game's style.
   - **W2:** reusable TMs, trade evolutions without trading, forget HMs
+    (done 2026-12-15, below)
     anywhere.
   - **W3** (approved 2026-12-14): the 16 features below, from the research.
     Not in W3: the items listed as rejected, and item 14's second
@@ -346,9 +347,8 @@ colors 7-10 of the move windows' palette, black and unused there.
 - **Doubles:** the icons measure against the battler A would aim at (the
   foe on the left, the right one when the left has fainted); while
   choosing a target they follow the highlighted battler, and B brings them
-  back. No double battle is reachable from the route or the menus replay
-  before the first gym, and no fixture save is shipped, so this path is
-  untested at runtime.
+  back. Tested on 2026-12-15 from a generated fixture
+  (`tests/wide-battles2/case-double.sh`, "Wide battles 2").
 - **boot.log:** each icon logs `qol: effectiveness move=WATER_GUN vs
   types=ROCK,GROUND -> super at frame N`, each L/R turn `qol: bag pocket R
   from pocket 0 at frame N`, and each toggle `scene: qol_move_effectiveness=on`.
@@ -432,6 +432,144 @@ matched all 390 log lines and 12 screenshots in Ryujinx;
 passed every check, its evidence unchanged. Under Ryujinx the NRO played
 `tests/qol/repel.replay` to the host's run log, pictures and `qol:` lines,
 and `tests/qol/page.replay` the same up to its host-only LANGUAGE step.
+
+## QoL W3, items 1 to 8 (2026-12-15)
+
+Items 1 to 8 of W3 are eight more rows of the QOL page, after W1's ten
+and W2's three, before W3's items 9 to 16.
+All are OFF by default, kept in `settings.txt`, never in the save; OFF is
+the original game. Patches 0250-0258; two native crashes the tests found
+are fixed in 0065 and 0066.
+
+| QOL row (Portuguese) | `settings.txt` | ON |
+|---|---|---|
+| HMs FROM BAG (MO DA MOCHILA) | `qol_hm_from_bag` | when no Pokemon knows CUT, SURF, STRENGTH, ROCK SMASH, WATERFALL, DIVE, FLY or FLASH and the bag has its HM, a Pokemon that can learn it (else the first that is not an Egg) uses it; FLY and FLASH appear in the party menu. The badges are still required, as the game checks them |
+| SURE BITE (PESCA CERTA) | `qol_sure_bite` | every cast bites: A during the dots goes to "Oh! A bite!", the line waits for A with no timeout, one round. The wild Pokemon is the game's roll. A map with no fishing Pokemon still says "Not even a nibble" |
+| SUMMARY IV/EV (RESUMO IV/EV) | `qol_summary_ivs` | the skills page colors a stat the nature raises red and one it lowers blue; A cycles STATS, IVs and EVs (the title tab reads POKéMON IVs / EVs, IVs / EVs POKéMON in Portuguese) and the view stays while UP and DOWN change the Pokémon, the page changes and the summary screen closes and opens, until the game is closed (patch 0259); HIDDEN POWER's type icon shows the type its IVs make |
+| R SWAPS BIKE (R TROCA BICI.) | `qol_bike_swap` | R while riding swaps the Mach and Acro Bikes at the next step, with a bell: the bag's bike changes in its slot and the registered item follows, as Rydel's swap writes them. Not in an Acro trick, a forced move, on rails or a muddy slope; on foot R does nothing |
+| REPEAT MEDICINE (REPETIR REMÉDIO) | `qol_repeat_medicine` | a Potion or other medicine, a Rare Candy (also after its evolution or new move) or a PP item used from the field bag leaves the party menu open while the bag has another; B leaves |
+| FAST NURSE (CURA RÁPIDA) | `qol_fast_heal` | the nurse heals without her question (answered YES), her "I'll take your POKéMON", her bow and her farewell: one A, at "We've restored your POKéMON". The heal is the game's script. 410 frames instead of 934 with A mashed |
+| B TO RUN (B VAI P/ FUGIR) | `qol_b_to_run` | B in a wild (or Safari) battle's action menu moves the cursor to RUN |
+| R: LAST BALL (R: ÚLTIMA BOLA) | `qol_last_ball` | R in a wild battle's action menu throws, without the bag, the ball thrown last this session if the bag has one, else the POKé BALLS pocket's first. One ball is used as from the bag; the box-full message refuses it. Not in trainer, link, Frontier or Pyramid battles. Inside the bag R still turns the pocket (L/R BAG POCKET) |
+
+boot.log: `qol: hm from bag, move 57`, `qol: sure bite, rod 0`,
+`qol: summary view 1`, `qol: summary opens on view 2`,
+`qol: summary kept view 2 for another Pokemon`,
+`qol: summary kept view 2 on the skills page`, `qol: summary hidden power type 8`,
+`qol: bike swap to 272`, `qol: repeat medicine, item 13`,
+`qol: fast heal, 0`, `qol: b to run, 0`, `qol: last ball, item 4`, and each
+toggle's `scene: qol_<key>=on`.
+
+Choices the owner may revisit:
+- Which Pokemon uses an HM no one knows: one that can learn it, else the
+  first that is not an Egg (the wiki offers either). The auto-Flash of the
+  wiki is not done: it sets FLAG_SYS_USE_FLASH, which the game would not.
+- SURE BITE keeps the A press at the bite, so an encounter stays a choice.
+- R SWAPS BIKE acts only while riding; the bell is the only feedback.
+- The last ball is remembered for the session only.
+- SUMMARY IV/EV shows IVs and EVs, which the game hides (the owner asked
+  for them); it also works on the Battle Factory's rental Pokemon.
+- The view is the player's choice for the session: kept across Pokemon,
+  pages and screens (not saved, so a new session starts on STATS). The other
+  choice was to go back to STATS when the summary screen closes; the title
+  tab and the "A SWITCH" prompt say which view is up either way. With the
+  toggle off the next screen starts on STATS.
+
+`tests/qol-w3a/run.sh` (the `qol-w3a` group of `tools/perf-gates.sh`) plays
+the page, then each scenario from the menus replay's save in Petalburg and
+fixtures from it (`tests/qol-w3a/fixture.py`: items, badges, a registered
+item, HP), off and on. Untested at runtime: CUT, STRENGTH, ROCK SMASH,
+WATERFALL, DIVE and FLASH (the same hook as SURF and FLY), the Gold Card
+nurse, double battles, the Battle Pyramid, BUTTON MODE LR. Evidence:
+`docs/evidence/qol-w3a/` (`tools/evidence/qol-w3a.sh`).
+
+### SUMMARY IV/EV after the owner's OLED run (2026-12-15)
+
+The owner played NRO 3880fba on the OLED (pt-BR, widescreen, ZR step 3) with
+SUMMARY IV/EV turned on in the OPTION menu at frame 3295, and reported two
+things.
+
+**1. The view was lost between Pokemon.** 0258 set the view back to STATS in
+`Task_ChangeSummaryMon`, `ChangePage` and `ShowPokemonSummaryScreen`. The log
+shows it: the A at frame 48784 made the view IVs (`qol: summary view 1`); the
+Pokemon was then changed with DOWN, UP, UP, DOWN, DOWN (49071 to 49254) and
+the next A, at 49299, logged `view 1` again, where the view kept would have
+been 2 (EVs); the same at 51521 after DOWN, UP, DOWN. Patch 0259 keeps the
+view: UP and DOWN print the next Pokemon's numbers in it, pages and the
+screen keep it, and the toggle off resets it, so turning it on again starts
+on STATS. `tests/qol-w3a/summary-keep.replay` fails at its first `expect`
+after a DOWN without 0259 (line 43, `sQolSummaryView` is 0) and passes with
+it; `summary-skills.replay` and `summary.sh` check the same from the first
+Pokemon's IVs to the second's, the moves page and back.
+
+**2. The "crash" on the IV screen was neither a crash nor a hang of the
+game.** The run's files are `boot.log`, `stderr.log` and `frames.csv`; there
+is no `crash.txt`.
+
+- `frames.csv` has a row for every game frame, 0 to 55317, none missing. The
+  1,983 frames after the last key (DOWN, frames 53326-53334, to the next
+  Pokemon) are the idle summary screen: `game_ms` 0.017 ms and `work_ms`
+  0.4 ms, as in the 2,000 idle frames before the A at 51521. The game was
+  waiting in `Task_HandleInput` when the file ends. A hang stops the rows
+  while the log's clock goes on (the writer thread flushes every 200 ms).
+- The two `pace: N ms behind, resync` lines (frames 46475 and 55142) are one
+  frame each with `late_ms` 1,462 and 1,308 and `work_ms` 0.5: the process
+  was not running, which is HOME (or the console's capture button)
+  suspending it, not the game's work. The log ended 175 frames after the
+  second.
+- A close from HOME ends a log with no `exit:` line, as the system ends the
+  suspended process. Six of the seven earlier runs of the NRO end that way
+  (the last line a `pace:` or `ff:` line, and frames.csv goes on for 149 and
+  326 frames after the `pace:` line in the two that have one); the one with
+  `exit:` lines is QUIT GAME, and the three others are the skeleton. The
+  crash handler writes `crash.txt` for a CPU exception only.
+- "Y bag pressed" (frame 48110) is `input.c` logging the key on any screen;
+  only the field's start menu acts on it (`Y open bag`), and no such line
+  follows. The bag was not opened.
+
+On the host, the owner's party (the save only copied to a temporary folder,
+never committed), pt-BR, the toggle on and the owner's key runs from
+`frames.csv` (each key held and released at its frame) gave the same twelve
+`qol: summary view` lines in the same order, and the same last screens: the
+IVs of the fourth Pokemon at frame 51527, then DOWN to the fifth, shown as
+STATS (the first bug). 166 randomly mashed runs of the summary screen with the
+toggle on (A, UP, DOWN, LEFT, RIGHT, L, R, X, Y, ZL and ZR, 0 to 40 frames
+apart, closing and opening the screen between bursts) did not hang or crash,
+and 100 more on each host build with 0259 and 0260. A UBSAN/ASAN build of
+them showed one memory fault on this screen's path: `PutPageWindowTilemaps`
+put `WINDOW_NONE`'s tilemap (index 255 of `gWindows[32]`), which in the NRO
+is `gMPlayTrack_SE2`'s ninth track (found from `esmeralda.elf`), usually
+zero. Patch 0260 skips it. It is not the owner's "crash": the log shows the
+game healthy until it was closed. What the owner saw cannot be told from the
+files; the first bug is what the IV screen did at 53326. If a freeze or a
+black screen comes back, read `frames.csv` (do the rows go on, is `game_ms`
+still 0.02 ms) and the last `qol: summary` lines.
+
+Gates for the two fixes (patches 0259 and 0260; NRO 5297b22d built from
+729be95, 2026-12-15): `tools/perf-gates.sh` passed all eleven groups on both
+host builds (compiled in and from the ROM; menus 65 screenshots equal, saves
+32 passed and 0 failed, settings 62, qol-ui 41, qol 63, qol-w2 32, qol-w3b 81,
+qol-w3a 159 checks, 21 of them new); `tests/translation/run.sh` passed on
+both; `tests/dist/` catalog (5,750 rows), fonts (5), songs (530) and tables
+(4,067 ranges, `build/dev-rom` and the NRO's build) passed;
+`tools/dist/leak-check.py` found 0 bytes with all five `--fail-on` flags and
+`--elf`; `tests/route/run-nx.sh` matched all 390 log lines and 12 screenshots
+in Ryujinx; `tools/check-saves.sh --nro`, 23 passed and 0 failed.
+
+Gates (branch `qol-w3a` merged with music at every speed, QoL W3 9-16 and
+QoL W2; NRO 145e63cb, 2026-12-15): `tools/perf-gates.sh` passed all eleven
+groups on both host builds (compiled in and from the ROM; menus 65
+screenshots equal, saves 32 passed and 0 failed, settings 62, qol-ui 41,
+qol 63, qol-w2 32, qol-w3b 81, qol-w3a 138 checks);
+`tests/translation/run.sh` passed on both; `tests/dist/` catalog (5,750
+rows), fonts (5), songs (530) and tables (4,067 ranges, `build/dev-rom` and
+the NRO's build) passed; `tools/dist/leak-check.py` found 0 bytes with all
+five `--fail-on` flags and `--elf`; `tests/route/run-nx.sh` matched all 390
+log lines and 12 screenshots in Ryujinx; `tools/check-saves.sh --nro`, 23
+passed and 0 failed; `tools/evidence/g7.sh` passed every check, its
+evidence unchanged. Under Ryujinx the NRO played the FAST NURSE, R SWAPS
+BIKE and R: LAST BALL scenarios to the host's run logs and `qol:` lines
+(`docs/evidence/qol-w3a/nx-boot-qol.txt`).
 
 ## Music at every speed (B4, 2026-12-15)
 
@@ -525,6 +663,153 @@ bytes with all five `--fail-on` flags and `--elf`; `tests/route/run-nx.sh`
 matched all 390 log lines and 12 screenshots; `tools/check-saves.sh
 --nro`, 0 failed; `tools/evidence/music-speed.sh` passed, its numbers
 unchanged by the merge.
+
+## QoL W3, items 9-16 (2026-12-15)
+
+Items 9 to 16 of W3: nine more rows of the QOL page and an EVENT TICKETS
+action, after the earlier rows. All nine toggles are OFF by default and
+kept in `settings.txt`, never in the save. Patches 0230-0233;
+`src/port_qol_w3b.c` holds the tickets, the full bag's fallback and the
+party menu's new words, `data/scripts/port_qol_berry.inc` the berry tree's
+short script.
+
+| Item | Page 3 row (Portuguese) | `settings.txt` | ON |
+|---|---|---|---|
+| 9 | PARTY/PC MENUS (MENUS EQUIPE/PC) | `qol_party_pc_shortcuts` | in the field's party menu SELECT starts SWITCH on the Pokemon under the cursor and a second SELECT swaps; NICKNAME after ITEM for a Pokemon the Name Rater would rename (the player's own, not an Egg); MOVE POKéMON first in the PC's menu |
+| 10 | SKIP INTRO (PULAR ABERTURA) | `qol_skip_intro` | the title screen at frame 38 instead of about 3200: the copyright screen's set-up frame, the save loaded, then the intro's end |
+| 10 | QUICK SAVE (SALVAR DIRETO) | `qol_quick_save` | saving over the same file does not ask "There is already a saved file"; a different file still asks |
+| 10 | FAST WARPS (PASSAGEM RÁPIDA) | `qol_fast_warps` | a warp's fade takes 2 steps each way instead of 8, and the old map's music fades in 16 frames instead of 32 or 64: a door in and a mat out take 222 frames, not 310 |
+| 11 | POISON: 1 HP (VENENO: 1 HP) | `qol_poison_survive` | the field poison takes no HP below 1 and does not flash for a Pokemon at 1, which stays poisoned |
+| 12 | QUICK BERRIES (FRUTAS RÁPIDAS) | `qol_quick_berries` | a tree's berries are picked with one message and no question; an empty patch opens the bag's BERRIES at once (B plants nothing); with the WAILMER PAIL a growing plant is watered with no message; in the BERRY BLENDER every berry goes in at once (124 frames sooner with three players) |
+| 13 | REMATCH CALLS (SÓ REVANCHES) | `qol_rematch_calls_only` | a registered trainer calls only to ask for a rematch (the pret wiki's `Get-Match-Calls-Only-If-Caller-Wants-a-Rematch`) |
+| 14 | FULL BAG TO PC (EXCESSO P/ O PC) | `qol_full_bag_to_pc` | an item a script gives or the player finds, with no room in its pocket, goes to the PC's item storage: "The BAG is full, so the POTION went to the PC." Not Key Items, not in the Battle Pyramid, not shop purchases |
+| 15 | PARTY RELEARN (RELEMBRAR GOLPE) | `qol_party_relearn` | RELEARN in the field's party menu while the bag has a HEART SCALE and the Pokemon a move to relearn: the Move Relearner, then back to the party; a move learned costs one HEART SCALE |
+| 16 | EVENT TICKETS (BILHETES EVENTO) | none: an action | A asks "GET THE EVENT TICKETS?" in the header and NO/YES in the row, NO first; YES gives the EON TICKET, AURORA TICKET, MYSTIC TICKET and OLD SEA MAP with their ship and "received" flags, as the Mystery Gift scripts do. A ticket the player has, was given, or whose Pokemon was met is skipped. Only with a game loaded (OPTION from START); from the title screen the row is faded. The flags and items go in the save when the player saves: the save stays valid and holds event content |
+
+boot.log lines: `scene: qol_skip_intro=on` for each change, and
+`qol: party select: switch from slot 0`, `qol: party nickname, slot 0`,
+`qol: pc menu: MOVE POKEMON first`, `qol: skip intro`, `qol: quick save`,
+`qol: fast warp: fade out` / `fade in`, `qol: poison left slot 0 at 1 HP`,
+`qol: quick berries: tree 11`, `qol: quick berries: 3 berries thrown at
+once`, `qol: match call skipped, trainer 318` or `rematch`, `qol: full bag:
+item 13 sent to the PC`, `qol: party relearn: learned, HEART SCALE paid,
+slot 0`, `qol: event tickets: asked`, `declined`, `gave item 275`, `4
+given`.
+
+Choices the owner may revisit:
+- Item 10 is three rows: skipping the intro, the second save question and
+  the warp fades are separate preferences, and SKIP INTRO changes the boot
+  frames.
+- The party menu's action window holds nine entries. A Pokemon with four
+  field moves shows NICKNAME and not RELEARN.
+- NICKNAME follows the Name Rater's rule (the player's own Pokemon) but
+  airs no Name Rater TV show.
+- FULL BAG TO PC covers what scripts give and items found, not shop
+  purchases, which still say the bag is full.
+- QUICK BERRIES waters at once even a plant already watered at this
+  stage, so its growth message shows only without the WAILMER PAIL.
+- SKIP INTRO skips only the boot's intro; the title screen's idle replay
+  of the intro is unchanged.
+
+`tests/qol-w3b/run.sh` (the `qol-w3b` group of `tools/perf-gates.sh`) plays
+the page from START and from the title screen, then each scenario off and
+on, from the menus replay's save or a fixture `tests/qol-w3b/fixture.py`
+makes from it (a HEART SCALE and a forgotten GROWL, a poisoned Mudkip at 2
+HP, berry trees on Route 104, a continue-game warp to Lilycove's Contest
+lobby with a POKéBLOCK CASE, CALVIN registered, a full ITEMS pocket), with
+every W3 toggle on, and written off. Evidence: `docs/evidence/qol-w3b/`
+(`tools/evidence/qol-w3b.sh`).
+
+Gates (branch `qol-w3b` merged with music at every speed, 2026-12-15):
+`tools/perf-gates.sh` passed all nine groups on both host builds
+(compiled in and from the ROM; menus 65 screenshots equal, saves 32
+passed and 0 failed, settings 62, qol-ui 41, qol 63, qol-w3b 81 checks,
+both `ESMERALDA_PPU_CHECK` runs 0 frames); `tests/translation/run.sh`
+passed on both; `tests/dist/` catalog (5,750 rows), fonts (5), songs (530)
+and tables (4,067 ranges) passed; `tools/dist/leak-check.py` found 0 bytes
+with all five `--fail-on` flags and `--elf`; `tests/route/run-nx.sh`
+matched all 390 log lines and 12 screenshots in Ryujinx;
+`tools/check-saves.sh --nro`, 23 passed, 0 failed; `tools/evidence/g7.sh`
+passed every check, its evidence unchanged. Under Ryujinx the NRO played
+`tests/qol-w3b/party.replay` with every W3 toggle on, `relearn.replay` and
+`berries.replay` to the host's run logs, pictures and `qol:` lines
+(`docs/evidence/qol-w3b/nx-boot-qol.txt`).
+
+## QoL W2: reusable TMs, trade evolutions, forget HMs (2026-12-15)
+
+Three more rows of the QOL page, after W1's ten and before W3's rows 9-16, OFF by default, kept in
+`settings.txt` and never in the save. Patches 0240-0243;
+`src/port_qol_moves.c` holds what they share.
+
+| Page 3 row (Portuguese) | `settings.txt` | ON |
+|---|---|---|
+| REUSABLE TMs (MT REUTILIZÁVEL) | `qol_reusable_tms` | teaching a TM keeps it, as teaching an HM does. The bag shows a TM without its quantity, as it shows an HM. A shop does not buy one ("Oh, no. I can't buy that."), so a TM given once is not lost by a sale; buying is unchanged |
+| NO-TRADE EVOS (EVOL. SEM TROCA) | `qol_trade_evolutions` | KADABRA, MACHOKE, GRAVELER and HAUNTER evolve at their next level-up (a battle or a RARE CANDY), as a trade would at any level; B still stops it and an EVERSTONE prevents it. METAL COAT, KING'S ROCK, DRAGON SCALE, UP-GRADE, DEEP SEA TOOTH and DEEP SEA SCALE are used from the bag on the Pokémon as a stone is: the party shows NO USE on the others, the evolution cannot be stopped, and the item is used up, as a trade uses it up |
+| FORGET HMs (ESQUECER MO) | `qol_forget_hms` | an HM move can be forgotten for a new one wherever a move is learned: TMs, HMs, tutors and the Move Relearner (the summary screen's choice), a battle's level-up, and the evolution scenes |
+
+How they keep the save and the game valid:
+- Nothing new is stored, and no item is added: the save keeps the
+  quantities, species and moves the player has, all vanilla values, so
+  it still loads in mGBA (where a TM is consumed again).
+- The trade-evolution items come from `gEvolutionTable` (`EVO_TRADE_ITEM`),
+  so the list is the game's own.
+- The trigger follows Emerald Legacy
+  (https://mryakobo.github.io/poke-emerald-legacy-docs): a trade's item is
+  used from the bag "like a stone", and the item-less trade evolutions
+  become level-ups. Emerald Legacy puts those at fixed levels (MACHOKE and
+  GRAVELER 38, KADABRA and HAUNTER 42), which also changes difficulty; here
+  they happen at the next level-up, as soon as a trade would allow. Emerald
+  has no Link Cable item, and a new item would change what the save holds.
+- FORGET HMs leaves the Move Deleter as it is: it already deletes HM moves,
+  and it still keeps the last Pokémon that knows SURF from forgetting it.
+  Elsewhere there is no such guard: HMs stay in the bag, so an HM move can
+  be taught again to any Pokémon in the party or the PC that can learn it.
+
+Each action logs a `qol:` line (boot.log on the Switch), naming pret's
+constants: `qol: reusable TM TM06 kept`, `qol: reusable TM TM06 not sold`,
+`qol: trade evolution ONIX -> STEELIX, item METAL_COAT`,
+`qol: trade evolution KADABRA -> ALAKAZAM, level up` (when the evolution
+starts; B can still stop it),
+`qol: forget HM STRENGTH allowed` (once, at the summary's choice). Each change
+of a row logs `scene: qol_reusable_tms=on`.
+
+Choices the owner may revisit:
+- A shop refuses to buy a TM while REUSABLE TMs is ON. The other choice,
+  the vanilla price, would let a sale lose a one-off TM.
+- The item-less trade evolutions happen at the next level-up rather than
+  at Emerald Legacy's fixed levels.
+
+`tests/qol-w2/run.sh` (the `qol-w2` group of `tools/perf-gates.sh`) plays
+the page, then a fixture made from the menus replay's save
+(`tests/qol-w2/w2-save.py`: an ONIX that knows STRENGTH, TACKLE, HARDEN and
+BIND, a KADABRA, TM06, a METAL COAT and a RARE CANDY). It plays the Petalburg
+Mart's SELL and TM06 taught to ONIX, and the METAL COAT and RARE CANDY.
+Each scenario runs with its toggles off and on, then with every toggle
+written off and with the other scenario's toggles on, which give the
+original run. Replays gain `knows:MOVE_*`. The battle's and the evolution
+scenes' HM checks share `QolHmCantBeForgotten` with the summary screen but
+no replay reaches them. Evidence: `docs/evidence/qol-w2/`
+(`tools/evidence/qol-w2.sh`, with `--nx` the NRO's boot.log lines in
+`nx-boot-qol.txt`).
+
+Gates (branch `qol-w2` merged with music at every speed and QoL W3 items
+9-16, 2026-12-15, NRO rev d125ce5ec9): `tools/perf-gates.sh` passed all ten
+groups on both host builds (compiled in and from the ROM; menus 65
+screenshots equal, saves 32 passed and 0 failed, settings 62, qol-ui 41,
+qol 63, qol-w2 32, qol-w3b 81 checks, both `ESMERALDA_PPU_CHECK` runs 0
+frames); `tests/translation/run.sh` passed on both; `tests/dist/` catalog
+(5,750 rows), fonts (5), songs (530) and tables (4,067 ranges, the NRO's and
+the from-ROM build's) passed; `tools/dist/leak-check.py` found 0 bytes with
+all five `--fail-on` flags and `--elf`; `tests/route/run-nx.sh` matched all
+390 log lines and 12 screenshots in Ryujinx; `tools/check-saves.sh --nro`,
+23 passed, 0 failed (before the merge a first run timed out in Ryujinx while
+the machine ran other agents' gates; its rerun and the merged run passed);
+`tools/evidence/g7.sh` passed every check, its evidence unchanged. Under
+Ryujinx the NRO played `tests/qol-w2/tm.replay` (REUSABLE TMs and FORGET
+HMs on) and `evo.replay` (NO-TRADE EVOS on) to the host's run logs (60 and
+37 lines), pictures and `qol:` lines (`docs/evidence/qol-w2/nx-boot-qol.txt`).
+The W2 rows sit after W1's and before W3's rows 9-16 and EVENT TICKETS, so
+each wave's page replay keeps its path.
 
 ## Wide battles 2 (2026-12-15)
 

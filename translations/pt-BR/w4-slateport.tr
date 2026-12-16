@@ -1,0 +1,2689 @@
+@ SlateportCity_Text_EnergyGuruSellWhatYouNeed
+< I'm the ENERGY GURU! I'll go for it and\n
+< sell you what you need!
+> Sou o GURU DA ENERGIA! Vou dar tudo de\n
+> mim pra vender o que você precisa!
+
+@ SlateportCity_Text_OhYourPokemon
+< Oh?\n
+< Your {STR_VAR_1}…
+> Oh? Seu {STR_VAR_1}…
+
+@ SlateportCity_Text_PleaseGiveItThisEffortRibbon
+< Went for it stupendously!\p
+< As its reward, please give it this\n
+< EFFORT RIBBON.
+> Deu tudo de si!\p
+> Como recompensa, dê a ele esta FITA DO\n
+> ESFORÇO.
+
+@ SlateportCity_Text_ReceivedEffortRibbon
+< {PLAYER} received the EFFORT RIBBON.
+> {PLAYER} recebeu a FITA DO ESFORÇO.
+
+@ SlateportCity_Text_PutEffortRibbonOnMon
+< {PLAYER} put the EFFORT RIBBON\n
+< on {STR_VAR_1}.
+> {PLAYER} pôs a FITA DO ESFORÇO em\n
+> {STR_VAR_1}.
+
+@ SlateportCity_Text_GoForItLittleHarder
+< You have to go for it a little harder.\p
+< If you do, I'll give your POKéMON\n
+< something nice.
+> Só falta um pouquinho de esforço.\p
+> Se conseguir, vou dar uma coisa boa ao\n
+> seu POKéMON.
+
+@ SlateportCity_Text_EffortRibbonLooksGoodOnIt
+< Oh! Your {STR_VAR_1}, that EFFORT\n
+< RIBBON looks good on it!
+> Ah, essa FITA DO ESFORÇO ficou ótima no\n
+> seu {STR_VAR_1}!
+
+@ SlateportCity_Text_WonderIfLighthouseStartlesPokemon
+< The light of the lighthouse reaches\n
+< dozens of miles away.\p
+< I wonder if it doesn't startle POKéMON\n
+< in the sea.
+> A luz do farol alcança dezenas de\n
+> quilômetros de distância.\p
+> Será que ela não assusta os POKéMON no\n
+> mar?
+
+@ SlateportCity_Text_SeaweedFullOfLife
+< Ooh, look at this!\p
+< The seaweed you can get around these\n
+< parts is fresh and full of life.\p
+< Why, it looks like it can even rear up\n
+< and attack!
+> Opa, olha só!\p
+> As algas daqui são fresquinhas e cheias\n
+> de vida.\p
+> Parece até que vão se levantar e\n
+> atacar!
+
+@ SlateportCity_Text_HowTownIsBornAndGrows
+< Where the water is clean, the fruits\n
+< of bountiful harvest gather.\p
+< And where people gather, a market\n
+< soon starts.\p
+< That is how a town is born and grows.
+> Onde a água é limpa, vão se juntando os\n
+> frutos de uma boa colheita.\p
+> E onde as pessoas se juntam, logo surge\n
+> um mercado.\p
+> É assim que uma cidade nasce e cresce.
+
+@ SlateportCity_Text_SlateportWonderfulPlace
+< Shopping where you can breathe the\n
+< scent of the ocean…\p
+< SLATEPORT is such a wonderful place!
+> Fazer compras sentindo o cheirinho do\n
+> mar…\p
+> SLATEPORT é uma maravilha!
+
+@ SlateportCity_Text_BuyBricksSoDecorWontGetDirty
+< If you put DOLLS or CUSHIONS on\n
+< the floor, they'll get dirty.\p
+< I'm going to buy some BRICKS so my\n
+< DOLLS and CUSHIONS won't get dirty\l
+< when I leave them out.
+> Se deixar BONECOS ou ALMOFADAS no\n
+> chão, eles vão ficar sujos.\p
+> Vou comprar uns BLOCOS pra pôr meus\n
+> BONECOS e ALMOFADAS em cima. Assim não\l
+> vão sujar.
+
+@ SlateportCity_Text_GoingToCompeteInBattleTent
+< Wroooar! I'm going to compete in\n
+< the BATTLE TENT, too!\p
+< But before that, I need to catch\n
+< some POKéMON!
+> Uooou! Também vou competir na TENDA DE\n
+> BATALHA!\p
+> Mas antes preciso pegar alguns\n
+> POKéMON!
+
+@ SlateportCity_Text_BushedHikingFromMauville
+< Whew… I'm just bushed…\p
+< I hiked over from MAUVILLE CITY.\n
+< But, boy, this city's huge.\p
+< If I'd known this, I would've ridden\n
+< my BIKE here.
+> Ufa… Estou só o pó…\p
+> Vim a pé da CIDADE MAUVILLE. Puxa, como\n
+> esta cidade é grande!\p
+> Se eu soubesse, teria vindo de\n
+> BICICLETA.
+
+@ SlateportCity_Text_EveryoneCallsHimCaptStern
+< STERN, the fellow who built the\n
+< MUSEUM, also happens to be the leader\l
+< of an undersea exploration team.\p
+< So, everyone calls him CAPT. STERN.
+> STERN, o sujeito que construiu o MUSEU,\n
+> também chefia uma equipe de exploração\l
+> submarina.\p
+> Por isso todo mundo o chama de CAP.\n
+> STERN.
+
+@ SlateportCity_Text_WhatsLongLineOverThere
+< What is that over there?\n
+< That long line…
+> O que é aquilo ali? Que fila enorme…
+
+@ SlateportCity_Text_VisitedMuseumOften
+< When I was a child, I visited\n
+< the MUSEUM often.\p
+< I used to dream about the mysteries of\n
+< the sea after seeing the exhibits.
+> Quando eu era criança, vivia no MUSEU.\p
+> Depois de ver as exposições, ficava\n
+> sonhando com os mistérios do mar.
+
+@ SlateportCity_Text_QuitPushing
+< Hey, there! Quit pushing!\n
+< This is the line, can't you see?
+> Ei, pare de empurrar! Não está vendo a\n
+> fila?
+
+@ SlateportCity_Text_AquaHasPolicy
+< TEAM AQUA has a policy of\n
+< assembling and dispersing at\l
+< the operation site.
+> A regra da EQUIPE AQUA é se reunir e se\n
+> dispersar no local da operação.
+
+@ SlateportCity_Text_BossIsBrilliant
+< Our BOSS is brilliant.\p
+< What would he want to do with\n
+< a MUSEUM now?
+> Nosso CHEFE é um gênio.\p
+> O que será que ele quer com um MUSEU\n
+> agora?
+
+@ SlateportCity_Text_WhatsNewSchemeIWonder
+< What's the new scheme, I wonder?\p
+< Our BOSS is scary when he's mad, so\n
+< I'd better not screw things up…
+> Qual será o novo plano?\p
+> O CHEFE dá medo quando fica bravo. É\n
+> melhor eu não fazer besteira…
+
+@ SlateportCity_Text_ShouldTakeItAll
+< If there's something we need in\n
+< the MUSEUM, we should take it all!
+> Se tem algo que a gente quer no MUSEU,\n
+> vamos logo levar tudo!
+
+@ SlateportCity_Text_DontButtIn
+< Hey, you there!\n
+< Don't butt in!
+> Ei, você aí! Nada de furar a fila!
+
+@ SlateportCity_Text_RemindsMeOfLongLineForGames
+< A long line, huh?\p
+< It reminds me of the times I lined up to\n
+< buy smash-hit games…
+> Que fila, hein?\p
+> Lembra as filas que eu pegava pra\n
+> comprar os jogos mais disputados…
+
+@ SlateportCity_Text_WhyAreWeLiningUp
+< Why are we even lining up and paying?\n
+< We should just march in!
+> Por que estamos na fila e ainda vamos\n
+> pagar? Era só entrar de uma vez!
+
+@ SlateportCity_Text_WhatDoYouWant
+< What?\n
+< What do you want?
+> Que foi? O que você quer?
+
+@ SlateportCity_Text_IllReadSignForYou
+< You want to read this sign?\n
+< I'll read it for you!
+> Quer ler a placa? Eu leio pra você!
+
+@ SlateportCity_Text_SaysSomethingLikeSeaIsEndless
+< Let's see…\p
+< Um… I think it says something like\n
+< “the life in the sea is endless.”\p
+< Yup, I'm pretty sure that's what\n
+< it says.
+> Vejamos…\p
+> Hum… Acho que diz algo como “a vida no\n
+> mar não tem fim”.\p
+> É, tenho quase certeza de que é isso.
+
+@ SlateportCity_Text_ShouldveBroughtMyGameBoy
+< Grumble…\p
+< I should've brought my Game Boy\n
+< Advance so I wouldn't get bored in line…\p
+< Grumble…
+> Grrr…\p
+> Devia ter trazido meu Game Boy Advance\n
+> pra passar o tempo na fila…\p
+> Grrr…
+
+@ SlateportCity_Text_HotSpringsAfterOperation
+< When this operation's over, I'll take\n
+< you to a hot spring spa!\p
+< That's what our leader said.\n
+< I can't wait!
+> “Quando a operação acabar, vou levar\n
+> vocês às fontes termais!”\p
+> Foi o que o nosso líder disse. Mal posso\n
+> esperar!
+
+@ SlateportCity_Text_SeaIsSoWet
+< The sea is just so vast…\p
+< Could the sea have been made by\n
+< the tears shed by POKéMON?
+> O mar é tão imenso…\p
+> Será que foram as lágrimas dos POKéMON\n
+> que formaram o mar?
+
+@ SlateportCity_Text_SinkOldBoats
+< Do you know what they do with old\n
+< ships that become too creaky to sail?\p
+< They sink them in the sea so they\n
+< become habitats for POKéMON.
+> Sabe o que fazem com os navios velhos\n
+> que já não aguentam navegar?\p
+> Afundam no mar pra servir de morada aos\n
+> POKéMON.
+
+@ SlateportCity_Text_BuyTooMuch
+< Whenever I visit here, I get carried\n
+< away and buy too much.
+> Sempre que venho aqui, me empolgo e\n
+> compro demais.
+
+@ SlateportCity_Text_GetNameRaterToHelpYou
+< If you want to change your POKéMON's\n
+< nickname, you'll have to get the NAME\l
+< RATER to help you.
+> Se quiser mudar o apelido de um POKéMON,\n
+> procure o AVALIADOR DE NOMES.
+
+@ SlateportCity_Text_CantChangeTradeMonName
+< Any POKéMON you get in a trade,\n
+< you can't change its nickname.\p
+< The original TRAINER's love for that\n
+< POKéMON is in the nickname.
+> Não dá pra mudar o apelido de um\n
+> POKéMON que veio de uma troca.\p
+> O apelido carrega todo o carinho do\n
+> TREINADOR original.
+
+@ SlateportCity_Text_BattleTentBuiltRecently
+< Recently, a BATTLE TENT was built\n
+< in SLATEPORT.\p
+< GYMS are fun, but the BATTLE TENT's\n
+< awesome in its own way.\p
+< You should go find tough POKéMON\n
+< for the BATTLE TENT!
+> Construíram uma TENDA DE BATALHA em\n
+> SLATEPORT faz pouco tempo.\p
+> Os GINÁSIOS são divertidos, mas a TENDA\n
+> DE BATALHA tem um encanto só dela.\p
+> Procure POKéMON fortes pra levar à\n
+> TENDA DE BATALHA!
+
+@ SlateportCity_Text_CaptSternBeingInterviewed
+< I was hoping that it was a famous star\n
+< so I could get an autograph.\p
+< But who's that being interviewed?\n
+< Isn't that CAPT. STERN?
+> Eu torcia pra ser uma estrela famosa.\n
+> Queria pedir um autógrafo.\p
+> Mas quem está dando a entrevista? Não\n
+> é o CAP. STERN?
+
+@ SlateportCity_Text_InterviewerSoCool
+< That lady interviewer is so cool\n
+< and pretty.\p
+< When I grow up, I'm going to be\n
+< an international journalist!
+> A repórter é tão bonita e tão legal!\p
+> Quando eu crescer, vou ser jornalista\n
+> internacional!
+
+@ SlateportCity_Text_SternSaysDiscoveredSomething
+< CAPT. STERN says they discovered\n
+< something at the bottom of the sea.\p
+< I wonder what it is?\n
+< What could it be?
+> O CAP. STERN disse que descobriram algo\n
+> no fundo do mar.\p
+> O que será? O que pode ser?
+
+@ SlateportCity_Text_CaptainComeBackWithBigFish
+< What's going on here?\p
+< Did the good CAPTAIN come back with\n
+< a big fish from the ocean floor?
+> O que está acontecendo aqui?\p
+> Será que o nosso bom CAPITÃO trouxe um\n
+> peixão lá do fundo do mar?
+
+@ SlateportCity_Text_AmIOnTV
+< Hey! Are you watching?\n
+< Am I on TV?
+> Ei! Estão vendo? Estou na TV?
+
+@ SlateportCity_Text_CaptainsACelebrity
+< A TV interview! Here!\n
+< The CAPTAIN's a celebrity!
+> Uma entrevista de TV! Aqui! O CAPITÃO é\n
+> uma celebridade!
+
+@ SlateportCity_Text_BigSmileForCamera
+< TY: Okay, CAPT. STERN, a big smile\n
+< for the camera!
+> TY: Vamos lá, CAP. STERN! Um belo sorriso\n
+> pra câmera!
+
+@ SlateportCity_Text_MostInvaluableExperience
+< GABBY: I see, I see. You've had a most\n
+< invaluable experience…
+> GABBY: Entendo, entendo. Foi uma\n
+> experiência de valor incalculável…
+
+@ SlateportCity_Text_SternMoveAheadWithExploration
+< CAPT. STERN: Yes, indeed. We intend to\n
+< move ahead with our exploration.
+> CAP. STERN: Sem dúvida. Pretendemos dar\n
+> continuidade à exploração.
+
+@ SlateportCity_Text_GabbyWonderfulThanksForInterview
+< GABBY: That's wonderful, CAPT. STERN!\n
+< Thank you for taking the time from\l
+< your busy schedule to talk to us.\p
+< We hope we can interview you again\n
+< with news of more discoveries!
+> GABBY: Que maravilha, CAP. STERN!\n
+> Obrigada por reservar um tempinho na\l
+> sua agenda para falar conosco.\p
+> Esperamos voltar a entrevistá-lo com\n
+> notícias de mais descobertas!
+
+@ SlateportCity_Text_SternWhewFirstInterview
+< CAPT. STERN: Whew…\p
+< That was my first time to be filmed for\n
+< TV. That was nerve-wracking.
+> CAP. STERN: Ufa…\p
+> Foi minha primeira vez na TV. Que\n
+> nervoso!
+
+@ SlateportCity_Text_OhPlayerWeMadeDiscovery
+< Oh! {PLAYER}{KUN}!\n
+< You're looking great!\p
+< We made a huge discovery on our last\n
+< seafloor exploration.\p
+< We found an underwater cavern on\n
+< ROUTE 128.\p
+< We think it's the habitat of a POKéMON\n
+< that's said to have been long extinct.
+> Ah, {PLAYER}{KUN}! Que bom te ver tão bem!\p
+> Fizemos uma grande descoberta na\n
+> última expedição ao fundo do mar.\p
+> Encontramos uma caverna submarina na\n
+> ROTA 128.\p
+> Achamos que é o lar de um POKéMON que\n
+> todos julgavam extinto há muito tempo.
+
+@ SlateportCity_Text_AquaWillAssumeControlOfSubmarine
+< Fufufu…\n
+< CAPT. STERN, I presume.\p
+< We of TEAM AQUA will assume\n
+< control of your submarine!\p
+< Your objections are meaningless!\n
+< We expect your total cooperation!\p
+< Fufufu…\n
+< Just watch and learn what TEAM\l
+< AQUA has planned!
+> Huhuhu… CAP. STERN, suponho.\p
+> Nós, da EQUIPE AQUA, vamos assumir o\n
+> controle do seu submarino!\p
+> É inútil protestar! Esperamos sua total\n
+> cooperação!\p
+> Huhuhu… Agora preste atenção e veja o\n
+> que a EQUIPE AQUA planejou!
+
+@ SlateportCity_Text_SternWhatWasAllThat
+< CAPT. STERN: What was that all about?\p
+< It sounded like someone using\n
+< a megaphone…\p
+< Where did it come from?
+> CAP. STERN: Mas o que foi isso?\p
+> Parecia alguém falando por um\n
+> megafone…\p
+> De onde veio essa voz?
+
+@ SlateportCity_Text_FromHarborTryingToTakeSub
+< It's from the HARBOR!\p
+< The submarine!\n
+< They're trying to take it!
+> Veio do PORTO!\p
+> O submarino! Estão tentando roubá-lo!
+
+@ SlateportCity_Text_PleaseComeWithMe
+< {PLAYER}{KUN}!\n
+< Please, come with me!
+> {PLAYER}{KUN}! Por favor, venha comigo!
+
+@ SlateportCity_Text_BattleTentSign
+< BATTLE TENT SLATEPORT SITE\n
+< “Find it! The ultimate POKéMON!”
+> TENDA DE BATALHA DE SLATEPORT\n
+> “Encontre o POKéMON ideal!”
+
+@ SlateportCity_Text_SternsShipyardWantedSign
+< STERN'S SHIPYARD\p
+< “Wanted: A sailor capable of sailing\n
+< in all currents.”
+> ESTALEIRO DE STERN\p
+> “Procura-se marinheiro capaz de\n
+> navegar em qualquer correnteza.”
+
+@ SlateportCity_Text_SternsShipyardNearsCompletion
+< STERN'S SHIPYARD\p
+< “The ferry S.S. TIDAL nears\n
+< completion for serving the ports of\l
+< SLATEPORT and LILYCOVE.”
+> ESTALEIRO DE STERN\p
+> “A balsa S.S. TIDAL está quase pronta\n
+> para servir os portos de SLATEPORT e\l
+> LILYCOVE.”
+
+@ SlateportCity_Text_SternsShipyardFerryComplete
+< STERN'S SHIPYARD\p
+< “Boarding of the SLATEPORT-LILYCOVE\n
+< ferry S.S. TIDAL is handled at the\l
+< HARBOR.”
+> ESTALEIRO DE STERN\p
+> “O embarque na balsa S.S. TIDAL, que\n
+> liga SLATEPORT a LILYCOVE, é feito no\l
+> PORTO.”
+
+@ SlateportCity_Text_PokemonFanClubSign
+< POKéMON FAN CLUB\n
+< “Calling all fans of POKéMON!”
+> FÃ-CLUBE POKéMON\n
+> “Atenção, fãs de POKéMON!”
+
+@ SlateportCity_Text_OceanicMuseumSign
+< “The endless sea sustains\n
+< all life.”\p
+< OCEANIC MUSEUM
+> “O mar sem fim sustenta toda a vida.”\p
+> MUSEU OCEÂNICO
+
+@ SlateportCity_Text_CitySign
+< SLATEPORT CITY\p
+< “The port where people and POKéMON\n
+< cross paths.”
+> CIDADE SLATEPORT\p
+> “O porto onde os caminhos de pessoas e\n
+> POKéMON se cruzam.”
+
+@ SlateportCity_Text_MarketSign
+< SLATEPORT MARKET\n
+< “Unique items found nowhere else!”
+> MERCADO DE SLATEPORT\n
+> “Itens que você só encontra aqui!”
+
+@ SlateportCity_Text_HarborFerryUnderConstruction
+< SLATEPORT HARBOR\p
+< “The ferry S.S. TIDAL is under\n
+< construction in the SHIPYARD.\p
+< “Service is scheduled to begin\n
+< shortly.”
+> PORTO DE SLATEPORT\p
+> “A balsa S.S. TIDAL está em construção\n
+> no ESTALEIRO.\p
+> “O início das viagens está previsto\n
+> para breve.”
+
+@ SlateportCity_Text_HarborSign
+< SLATEPORT HARBOR\p
+< “Enjoy a delightful cruise on\n
+< the ferry S.S. TIDAL.”
+> PORTO DE SLATEPORT\p
+> “Desfrute de um belo passeio a bordo da\n
+> balsa S.S. TIDAL.”
+
+@ SlateportCity_Text_NameRatersHouseSign
+< NAME RATER'S HOUSE\n
+< “POKéMON nicknames rated.”
+> CASA DO AVALIADOR DE NOMES\n
+> “Avaliamos apelidos de POKéMON.”
+
+@ SlateportCity_Text_ExplainBerries
+< If a wild POKéMON gets hurt, it heals\n
+< itself by chewing on BERRIES.\p
+< Did you know that?\p
+< Somebody saw that and got the idea\n
+< of making medicine from BERRIES.\p
+< Did you know that?\p
+< To turn BERRIES into medicine,\n
+< they must be crushed into powder.\p
+< Did you know that?\p
+< You seem to have an interest\n
+< in BERRIES!\p
+< I've got something good for someone\n
+< like you.
+> Quando um POKéMON selvagem se machuca,\n
+> ele mastiga FRUTAS pra se curar.\p
+> Você sabia?\p
+> Alguém viu isso e teve a ideia de fazer\n
+> remédios com FRUTAS.\p
+> Você sabia?\p
+> Pra fazer remédios, é preciso triturar\n
+> as FRUTAS até virarem pó.\p
+> Você sabia?\p
+> Parece que você se interessa por\n
+> FRUTAS!\p
+> Tenho uma coisa boa pra gente como\n
+> você.
+
+@ SlateportCity_Text_ExplainBerryPowder
+< I recently had machines installed at\n
+< POKéMON CENTERS for crushing BERRIES.\p
+< The BERRY CRUSH machines are at\n
+< the DIRECT CORNER upstairs.\p
+< Did you know?\p
+< Could you make BERRY POWDER for\n
+< me using those machines?\p
+< I can make you all sorts of medicine\n
+< if you bring me lots of BERRY POWDER.
+> Mandei instalar máquinas de triturar\n
+> FRUTAS nos CENTROS POKéMON.\p
+> As máquinas ESMAGA-FRUTAS ficam no\n
+> ESPAÇO DIRETO, no andar de cima.\p
+> Você sabia?\p
+> Poderia usar essas máquinas pra fazer\n
+> PÓ DE FRUTA pra mim?\p
+> Se me trouxer bastante PÓ DE FRUTA,\n
+> posso fazer todo tipo de remédio pra\l
+> você.
+
+@ SlateportCity_Text_BroughtMeSomeBerryPowder
+< Have you brought me some\n
+< BERRY POWDER?
+> Trouxe PÓ DE FRUTA pra mim?
+
+@ SlateportCity_Text_ExchangeWhatWithIt
+< What would you like to exchange\n
+< it with?
+> Pelo que quer trocar?
+
+@ SlateportCity_Text_ExchangeBerryPowderForItem
+< Okay, you want to exchange your\n
+< BERRY POWDER for one {STR_VAR_1}?
+> Então quer trocar seu PÓ DE FRUTA por\n
+> {STR_VAR_1}?
+
+@ SlateportCity_Text_DontHaveEnoughBerryPowder
+< Oh, dear. You don't have enough\n
+< BERRY POWDER.
+> Que pena! Você não tem PÓ DE FRUTA\n
+> suficiente.
+
+@ SlateportCity_Text_FineBerryPowderTradeSomethingElse
+< This is fine BERRY POWDER.\n
+< It will make excellent medicine.\p
+< Would you like to trade more of your\n
+< BERRY POWDER for something else?
+> Que PÓ DE FRUTA fininho! Vai dar um\n
+> ótimo remédio.\p
+> Quer trocar mais PÓ DE FRUTA por outra\n
+> coisa?
+
+@ SlateportCity_Text_WhenYouGetMoreBringItToMe
+< Okay! When you get some more\n
+< BERRY POWDER, bring it to me, please!
+> Certo! Quando conseguir mais PÓ DE\n
+> FRUTA, traga pra mim, por favor!
+
+@ SlateportCity_Text_ComeBackToTradeBerryPowder
+< Come back if you'd like to trade your\n
+< BERRY POWDER for some medicine.\p
+< I'm always running a bazaar here.\p
+< Did you know?
+> Volte quando quiser trocar seu PÓ DE\n
+> FRUTA por remédios.\p
+> Minha barraca está sempre aqui.\p
+> Você sabia?
+
+@ SlateportCity_Text_YouDroveTeamAquaAway
+< SCOTT: Huh?\n
+< I'm sure I met you somewhere before.\p
+< Have I introduced myself to you?\n
+< If not, my name's SCOTT.\p
+< I just saw TEAM AQUA run away from\n
+< here like they were stung.\p
+< Let me guess--you drove them away?
+> SCOTT: Ué? Tenho certeza de que já vi\n
+> você por aí.\p
+> Já me apresentei? Se ainda não, meu\n
+> nome é SCOTT.\p
+> Acabei de ver a EQUIPE AQUA sair daqui\n
+> como se tivesse levado uma ferroada.\p
+> Deixa eu adivinhar… Foi você que botou\n
+> aquele pessoal pra correr?
+
+@ SlateportCity_Text_MaybeThisTrainer
+< SCOTT: Hmm…\n
+< Maybe, just maybe, this TRAINER…
+> SCOTT: Hum… Quem sabe esse talento\n
+> para batalhas…
+
+@ SlateportCity_Text_LetsRegisterEachOther
+< SCOTT: All right! I think you're going\n
+< to become a good friend.\p
+< So, let's register each other in our\n
+< POKéNAVS.\p
+< … … … … … …
+> SCOTT: Muito bem! Acho que vamos ser\n
+> grandes amigos.\p
+> Vamos registrar nossos contatos no\n
+> POKéNAV.\p
+> … … … … … …
+
+@ SlateportCity_Text_RegisteredScott
+< Registered this SCOTT person\n
+< in the POKéNAV.
+> Um tal de SCOTT foi registrado no\n
+> POKéNAV.
+
+@ SlateportCity_Text_KeepEyeOnTrainersBeSeeingYou
+< SCOTT: What I'd like to do is tag along\n
+< with you, but I do want to keep an eye\l
+< on the talents of other people, too.\p
+< So, I'll be off to roam other towns\n
+< a bit more.\p
+< Be seeing you, {PLAYER}{KUN}!
+> SCOTT: Eu bem que queria ir com você,\n
+> mas também quero ficar de olho em\l
+> outros talentos.\p
+> Vou dar mais umas voltas por outras\n
+> cidades.\p
+> Até mais, {PLAYER}{KUN}!
+
+@ SlateportCity_Text_TakingBattleTentChallenge
+< SCOTT: Oh, hey!\n
+< If it isn't {PLAYER}{KUN}!\p
+< {PLAYER}{KUN}, let me guess--you're going\n
+< to take the BATTLE TENT challenge?\p
+< Yeah! That's a good idea!\n
+< That's a really great idea!\p
+< After all, a tough TRAINER is\n
+< the perfect fit for the BATTLE TENT!\p
+< Give it your best effort!
+> SCOTT: Ora, ora! Se não é {PLAYER}{KUN}!\p
+> {PLAYER}{KUN}, deixa eu adivinhar… Vai\n
+> encarar o desafio da TENDA DE BATALHA?\p
+> É uma boa ideia! Uma excelente ideia!\p
+> Afinal, a TENDA DE BATALHA é o lugar\n
+> ideal pra quem tem seu talento!\p
+> Dê o melhor de si!
+
+@ SlateportCity_ContestHall_Text_AdviceForContests
+< Want a tasty little bit of advice\n
+< for CONTESTS?\p
+< Using a certain move after another\n
+< certain kind of move sometimes gets\l
+< you extra attention.\p
+< If you know what you're doing,\n
+< you can score big in appeal.\p
+< Of course, your opponents might try\n
+< disrupting your POKéMON's showing.
+> Quer uma dica de ouro para os\n
+> CONCURSOS?\p
+> Alguns golpes chamam mais atenção\n
+> quando vêm logo depois de certos\l
+> outros golpes.\p
+> Se souber combiná-los, dá pra ganhar\n
+> muitos pontos de APELO.\p
+> É claro que os adversários podem tentar\n
+> atrapalhar a apresentação do seu\l
+> POKéMON.
+
+@ SlateportCity_ContestHall_Text_MyPapaIsContestJudge
+< My papa, he's a CONTEST JUDGE.\p
+< I wonder what I should be when I\n
+< grow up, a JUDGE or a GYM LEADER?
+> Meu pai é JURADO DE CONCURSOS.\p
+> O que será que eu vou ser quando\n
+> crescer? JURADO ou LÍDER DE GINÁSIO?
+
+@ SlateportCity_ContestHall_Text_ImLikeMajorlyCheesed
+< Hey, man, I'm like majorly cheesed,\n
+< you know. Like, you know, I just\l
+< wanted to know why my POKéMON\l
+< never won, you know, like, hey?\p
+< So, like, I gave the JUDGE my two\n
+< cents, you know, they're free.\p
+< And he wouldn't hear me out, like, hey!\n
+< So, like, total bummer, man!\p
+< Hey, like, you! Zip it, you know?\n
+< Just, you know, take this!
+> Pô, cara, tô numa bronca, sabe? Tipo, eu\n
+> só queria saber por que meu POKéMON\l
+> nunca ganhava, sacou?\p
+> Aí eu fui dar uns palpites pro JURADO.\n
+> De graça, sabe?\p
+> E o cara nem quis me ouvir! Pô, que\n
+> decepção!\p
+> Ei, você aí! Nem fala nada, tá? Só pega\n
+> isto aqui!
+
+@ SlateportCity_ContestHall_Text_ExplainTorment
+< That's, like, TM41, you know?\n
+< Hey, it's TORMENT, you hearing me?\p
+< Like, it won't let the other guy\n
+< use the same move twice in a row, see?\p
+< Hey, now, you listen here, like,\n
+< I'm not laying a torment on you!
+> Essa aí é a MT41, sacou? É o golpe\n
+> ATORMENTAR, tá ouvindo?\p
+> Tipo, o outro cara não pode usar o mesmo\n
+> golpe duas vezes seguidas, entendeu?\p
+> Ei, escuta aqui, eu não tô querendo te\n
+> atormentar, não!
+
+@ SlateportCity_ContestHall_Text_MCStepUpTakePartInContest
+< MC: Oh, my, my!\n
+< Now isn't that a dandy of a POKéMON?\p
+< Please! Do step right up and take\n
+< part in our splendid CONTESTS!\p
+< You'll do well! I'm sure of it!\n
+< My eyes have never failed me!
+> APRESENTADOR: Ora, ora! Mas que belo\n
+> POKéMON!\p
+> Venha, por favor! Participe dos nossos\n
+> esplêndidos CONCURSOS!\p
+> Você vai se sair muito bem! Tenho\n
+> certeza! Meus olhos nunca me enganam!
+
+@ SlateportCity_ContestHall_Text_JudgeWouldntDoToMissContest
+< JUDGE: Well, hello there!\n
+< I see that you're a TRAINER!\p
+< Then, it just wouldn't do for you\n
+< to miss a POKéMON CONTEST!\p
+< Get a CONTEST PASS in VERDANTURF\n
+< CITY and enter anytime!
+> JURADO: Ora, olá! Vejo que você treina\n
+> POKéMON!\p
+> Então não pode deixar de participar de\n
+> um CONCURSO POKéMON!\p
+> Pegue uma CREDENCIAL na CIDADE\n
+> VERDANTURF e participe quando quiser!
+
+@ SlateportCity_ContestHall_Text_ItsAppealTime
+< It's appeal time!\n
+< What should I lead with?
+> É hora de mostrar o APELO! Com que\n
+> golpe começo?
+
+@ SlateportCity_ContestHall_Text_DidntPayAttentionToAppeal
+< They didn't pay much attention to\n
+< my POKéMON's appeal…\p
+< Humph, that JUDGE, he doesn't know\n
+< a good thing when he sees it.
+> Não deram muita atenção à\n
+> apresentação do meu POKéMON…\p
+> Hunf, aquele JURADO não sabe\n
+> reconhecer uma coisa boa nem debaixo\l
+> do nariz dele!
+
+@ SlateportCity_ContestHall_Text_RewardWithSageAdvice
+< Oh, hi! You must be a serious fan to get\n
+< this close to the action.\p
+< I'll reward your enthusiasm with\n
+< this sage advice.\p
+< If a move goes over really well,\n
+< the audience will get excited.\p
+< The POKéMON that makes its appeal\n
+< right when everyone's excited…\p
+< Well, you'd think something good has\n
+< to happen!
+> Ah, oi! Pra chegar assim tão perto, você\n
+> deve ser fã de verdade.\p
+> Vou recompensar seu entusiasmo com um\n
+> sábio conselho.\p
+> Quando um golpe faz sucesso, a plateia\n
+> se empolga.\p
+> E se um POKéMON se apresentar bem na\n
+> hora em que todos estão empolgados…\p
+> Bom, só pode acontecer coisa boa, não\n
+> acha?
+
+@ SlateportCity_ContestHall_Text_MoreFreakedOutThanMon
+< I can't do this! I'm more freaked out\n
+< than my POKéMON.\p
+< I'm shivering and my heart is racing!
+> Não vou conseguir! Estou com mais medo\n
+> que meu POKéMON.\p
+> Estou tremendo e meu coração está a\n
+> mil!
+
+@ SlateportCity_ContestHall_Text_BattleAndContestAlike
+< A battle and a CONTEST aren't the\n
+< same, but they are alike, too.\p
+< You need to work hard and believe\n
+< in the POKéMON you've raised.
+> Batalhas e CONCURSOS são diferentes,\n
+> mas também têm algo em comum.\p
+> É preciso se esforçar e acreditar nos\n
+> POKéMON que você criou.
+
+@ SlateportCity_ContestHall_Text_MonLooksOnTopOfGame
+< That POKéMON looks like it's on top\n
+< of its game, huh?\p
+< A POKéMON that does good in the\n
+< secondary judging seems to be more\l
+< relaxed when it's doing appeals.
+> Aquele POKéMON está em ótima forma,\n
+> hein?\p
+> Parece que, quando um POKéMON se sai\n
+> bem na segunda avaliação, fica mais à\l
+> vontade nas apresentações.
+
+@ SlateportCity_ContestHall_Text_MyMonBetterThanThatLot
+< Will you look at that sorry sight?\p
+< Heh, my POKéMON's absolutely better\n
+< than that lot!
+> Mas que cena lamentável, hein?\p
+> Hehe, meu POKéMON é muito melhor que\n
+> todos aqueles ali!
+
+@ SlateportCity_ContestHall_Text_GetUrgeToMoveWithMon
+< Don't you get the urge to move with\n
+< POKéMON if they're putting on an\l
+< energetic appeal?
+> Quando os POKéMON se apresentam com\n
+> toda aquela energia, não dá vontade de\l
+> se mexer junto com eles?
+
+@ SlateportCity_ContestHall_Text_HyperRankStage
+< POKéMON CONTESTS\n
+< HYPER RANK STAGE!
+> CONCURSOS POKéMON\n
+> PALCO DO NÍVEL HIPER!
+
+@ SlateportCity_BattleTentLobby_Text_CouldntFindMonForMe
+< So, like, I couldn't find myself any\n
+< POKéMON that were, like, for me.\p
+< So, I figured, like, hey, I should file\n
+< a complaint to the guy there?\p
+< And he wouldn't hear me out, like, hey!\n
+< So, like, total bummer, man!\p
+< Hey, like, you! Zip it, you know?\n
+< Just, you know, take this!
+> Tipo, eu não achei nenhum POKéMON que\n
+> fosse, assim, a minha cara, sabe?\p
+> Então pensei, tipo, por que não ir\n
+> reclamar com o cara ali?\p
+> E o cara nem quis me ouvir! Pô, que\n
+> decepção!\p
+> Ei, você aí! Nem fala nada, tá? Só pega\n
+> isto aqui!
+
+@ SlateportCity_BattleTentLobby_Text_ExplainTorment
+< That's, like, TM41, you know?\n
+< Hey, it's TORMENT, you hearing me?\p
+< Like, it won't let the other guy\n
+< use the same move twice in a row, see?\p
+< Hey, now, you listen here, like,\n
+< I'm not laying a torment on you!
+> Essa aí é a MT41, sacou? É o golpe\n
+> ATORMENTAR, tá ouvindo?\p
+> Tipo, o outro cara não pode usar o mesmo\n
+> golpe duas vezes seguidas, entendeu?\p
+> Ei, escuta aqui, eu não tô querendo te\n
+> atormentar, não!
+
+@ SlateportCity_BattleTentLobby_Text_IllTryUsingBugMons
+< I don't really like BUG POKéMON,\n
+< but maybe I'll try using some for\l
+< a change of pace.\p
+< Who knows, I might even get to like\n
+< them!
+> Não gosto muito de POKéMON do tipo\n
+> INSETO, mas talvez eu use alguns pra\l
+> variar.\p
+> Quem sabe eu até aprenda a gostar\n
+> deles!
+
+@ SlateportCity_BattleTentLobby_Text_BattleEvenWithoutToughMons
+< You can battle all you want here even\n
+< if you don't have any tough POKéMON.
+> Aqui dá pra batalhar à vontade mesmo\n
+> sem ter POKéMON fortes.
+
+@ SlateportCity_BattleTentLobby_Text_NiceIfMoreSelection
+< Wouldn't it be nice if they had more of\n
+< a selection?
+> Não seria bom se houvesse mais opções?
+
+@ SlateportCity_Harbor_Text_FerryServiceUnavailable
+< I beg your pardon?\n
+< You're looking for a ship?\p
+< I'm sorry, the ferry service isn't\n
+< available at present…
+> Como? Você procura um navio?\p
+> Sinto muito, mas a balsa ainda não está\n
+> em serviço…
+
+@ SlateportCity_Harbor_Text_MayISeeYourTicket
+< Hello, are you here for the ferry?\n
+< May I see your TICKET?
+> Olá, veio pegar a balsa? Posso ver seu\n
+> BILHETE?
+
+@ SlateportCity_Harbor_Text_YouMustHaveTicket
+< {PLAYER} doesn't have the TICKET…\p
+< I'm terribly sorry.\p
+< You must have a TICKET to board\n
+< the ferry.
+> {PLAYER} não tem o BILHETE…\p
+> Sinto muitíssimo.\p
+> É preciso ter um BILHETE para embarcar\n
+> na balsa.
+
+@ SlateportCity_Harbor_Text_FlashedTicketWhereTo
+< {PLAYER} flashed the TICKET.\p
+< Perfect! That's all you need!\p
+< And where would you like to go?
+> {PLAYER} mostrou o BILHETE.\p
+> Perfeito! É só disso que precisa!\p
+> E para onde deseja ir?
+
+@ SlateportCity_Harbor_Text_SailAnotherTime
+< Please sail with us another time!
+> Viaje conosco numa próxima ocasião!
+
+@ SlateportCity_Harbor_Text_LilycoveItIs
+< LILYCOVE CITY it is, then!
+> Então, rumo à CIDADE LILYCOVE!
+
+@ SlateportCity_Harbor_Text_BattleFrontierItIs
+< BATTLE FRONTIER it is, then!
+> Então, rumo à FRONTEIRA DE BATALHA!
+
+@ SlateportCity_Harbor_Text_PleaseBoardFerry
+< Please board the ferry and wait for\n
+< departure.
+> Por favor, embarque na balsa e aguarde\n
+> a partida.
+
+@ SlateportCity_Harbor_Text_WhereWouldYouLikeToGo
+< Then, where would you like to go?
+> Então, para onde deseja ir?
+
+@ SlateportCity_Harbor_Text_LoveToGoDeepUnderwaterSomeday
+< A journey to the bottom of the sea…\n
+< I wonder what it'd be like?\p
+< I'd love to go deep underwater like\n
+< that someday.
+> Uma viagem ao fundo do mar… Como será\n
+> que é?\p
+> Um dia eu adoraria mergulhar tão fundo\n
+> assim.
+
+@ SlateportCity_Harbor_Text_AbnormalWeather
+< For a ship to sail safely, we need to\n
+< know about the weather!\p
+< Speaking of weather, I heard something\n
+< from a guy at the WEATHER INSTITUTE.\p
+< He was saying abnormal weather has\n
+< been reported all over the place!\p
+< You should visit the WEATHER INSTITUTE\n
+< and ask around!
+> Para um navio navegar em segurança,\n
+> precisamos saber como está o tempo!\p
+> Falando nisso, um rapaz do INSTITUTO DO\n
+> CLIMA me contou uma coisa.\p
+> Ele disse que há relatos de fenômenos\n
+> climáticos estranhos por toda parte!\p
+> Vá até o INSTITUTO DO CLIMA e pergunte\n
+> por lá!
+
+@ SlateportCity_Harbor_Text_SubTooSmallForMe
+< I wanted to go with CAPT. STERN on\n
+< the ocean floor exploration.\p
+< But the sub's too small for me.\p
+< If I squeezed in, there wouldn't be\n
+< any room for the CAPTAIN…
+> Eu queria ir com o CAP. STERN explorar o\n
+> fundo do mar.\p
+> Mas o submarino é pequeno demais pra\n
+> mim.\p
+> Se eu me espremesse lá dentro, não\n
+> sobraria lugar pro CAPITÃO…
+
+@ SlateportCity_Harbor_Text_SameThugsTriedToRobAtMuseum
+< CAPT. STERN: Those thugs…\p
+< They're the same lot who tried to rob\n
+< the DEVON GOODS at the MUSEUM.
+> CAP. STERN: Aqueles bandidos…\p
+> São os mesmos que tentaram roubar o\n
+> ARTIGO DEVON no MUSEU.
+
+@ SlateportCity_Harbor_Text_ArchieYouAgainHideoutInLilycove
+< ARCHIE: Oh?\n
+< Not you again…\p
+< You are tenacious to track us here,\n
+< that much I will give you.\p
+< But now…\n
+< No one can stop us! No one!\p
+< Or, will you follow us back to our\n
+< HIDEOUT in LILYCOVE CITY?\p
+< Fwahahahaha…
+> ARCHIE: Ah, não… Você de novo?\p
+> Você teve garra para nos seguir até\n
+> aqui, isso eu admito.\p
+> Mas agora… Ninguém pode nos deter!\n
+> Ninguém!\p
+> Ou vai nos seguir até o nosso COVIL na\n
+> CIDADE LILYCOVE?\p
+> Muahahahaha…
+
+@ SlateportCity_Harbor_Text_CaptSternWhyStealMySubmarine
+< CAPT. STERN: Why…\p
+< Why would TEAM AQUA steal my\n
+< SUBMARINE EXPLORER 1?\p
+< They can't be after the slumbering\n
+< POKéMON at the bottom of the sea…\p
+< But even if I were to chase them,\n
+< I don't stand a chance against them…
+> CAP. STERN: Mas por quê…\p
+> Por que a EQUIPE AQUA roubaria meu\n
+> SUBMARINO EXPLORER 1?\p
+> Será que estão atrás do POKéMON\n
+> adormecido no fundo do mar?\p
+> Mesmo que eu fosse atrás deles, não\n
+> teria a menor chance…
+
+@ SlateportCity_Harbor_Text_TeamAquaLeftNeedDive
+< CAPT. STERN: Oh, {PLAYER}{KUN}…\p
+< Okay… So TEAM AQUA left before you\n
+< could stop them…\p
+< Oh, no, don't blame yourself.\n
+< You're not responsible for this.\p
+< Trying to catch a submarine…\n
+< It's impossible for most people.\p
+< You would need a POKéMON that knows\n
+< how to DIVE…\p
+< Perhaps if you went out to\n
+< MOSSDEEP CITY…\p
+< A lot of divers live out there, so\n
+< someone might teach you…
+> CAP. STERN: Ah, {PLAYER}{KUN}…\p
+> Entendo… A EQUIPE AQUA fugiu antes que\n
+> você pudesse detê-la…\p
+> Não se culpe. Você não tem\n
+> responsabilidade nisso.\p
+> Alcançar um submarino… É impossível\n
+> para a maioria das pessoas.\p
+> Você precisaria de um POKéMON que\n
+> soubesse usar MERGULHO…\p
+> Quem sabe na CIDADE MOSSDEEP…\p
+> Muitos mergulhadores moram lá. Talvez\n
+> alguém possa ensinar o golpe…
+
+@ SlateportCity_Harbor_Text_NeedDiveToCatchSub
+< CAPT. STERN: Trying to catch a\n
+< submarine… It's impossible.\p
+< You would need a POKéMON that knows\n
+< how to DIVE…\p
+< Perhaps if you went out to\n
+< MOSSDEEP CITY…\p
+< A lot of divers live out there, so\n
+< someone might teach you…
+> CAP. STERN: Alcançar um submarino… É\n
+> impossível.\p
+> Você precisaria de um POKéMON que\n
+> soubesse usar MERGULHO…\p
+> Quem sabe na CIDADE MOSSDEEP…\p
+> Muitos mergulhadores moram lá. Talvez\n
+> alguém possa ensinar o golpe…
+
+@ SlateportCity_Harbor_Text_WontBeLongBeforeWeFinishFerry
+< CAPT. STERN: Oh, yes.\n
+< MR. BRINEY came to our SHIPYARD.\p
+< It won't be long now before we finish\n
+< making the ferry!
+> CAP. STERN: Ah, sim! O SR. BRINEY veio ao\n
+> nosso ESTALEIRO.\p
+> Agora falta pouco para terminarmos a\n
+> balsa!
+
+@ SlateportCity_Harbor_Text_FinishedMakingFerry
+< CAPT. STERN: {PLAYER}{KUN}!\p
+< We finally finished making the ferry\n
+< S.S. TIDAL!\p
+< We couldn't have done it without\n
+< your friend MR. BRINEY.\p
+< Please go for a short cruise on it!
+> CAP. STERN: {PLAYER}{KUN}!\p
+> Finalmente terminamos a balsa S.S.\n
+> TIDAL!\p
+> Sem a ajuda do seu amigo SR. BRINEY, não\n
+> teríamos conseguido.\p
+> Venha dar uma voltinha nela!
+
+@ SlateportCity_Harbor_Text_WouldYouTradeScanner
+< CAPT. STERN: Oh?\n
+< {PLAYER}{KUN}, that item you have…\p
+< That's a SCANNER! That would sure\n
+< help us on our explorations.\p
+< {PLAYER}{KUN}, would you trade your\n
+< SCANNER for something?\p
+< Like, say, a DEEPSEATOOTH or\n
+< a DEEPSEASCALE that I have?
+> CAP. STERN: Ué? {PLAYER}{KUN}, esse item que\n
+> você tem aí…\p
+> É um SCANNER! Seria muito útil nas\n
+> nossas expedições.\p
+> {PLAYER}{KUN}, aceitaria trocar seu SCANNER\n
+> por alguma coisa?\p
+> Que tal um DENTE DO MAR ou uma ESCAMA\n
+> DO MAR que tenho aqui?
+
+@ SlateportCity_Harbor_Text_IfYouWantToTradeLetMeKnow
+< CAPT. STERN: Are you certain?\n
+< It's useless to you, {PLAYER}{KUN}…\p
+< Well, okay, then. If you want to trade\n
+< your SCANNER, let me know.
+> CAP. STERN: Tem certeza? Ele não tem\n
+> utilidade pra você, {PLAYER}{KUN}…\p
+> Tudo bem, então. Se quiser trocar seu\n
+> SCANNER, é só me avisar.
+
+@ SlateportCity_Harbor_Text_TradeForDeepSeaTooth
+< CAPT. STERN: So you'll trade it for\n
+< my DEEPSEATOOTH?
+> CAP. STERN: Então aceita trocar pelo\n
+> meu DENTE DO MAR?
+
+@ SlateportCity_Harbor_Text_TradeForDeepSeaScale
+< CAPT. STERN: So you'll trade it for\n
+< my DEEPSEASCALE?
+> CAP. STERN: Então aceita trocar pela\n
+> minha ESCAMA DO MAR?
+
+@ SlateportCity_Harbor_Text_WhichOneDoYouWant
+< CAPT. STERN: Which one do you want?
+> CAP. STERN: Qual dos dois você quer?
+
+@ SlateportCity_Harbor_Text_HandedScannerToStern
+< {PLAYER} handed the SCANNER to\n
+< CAPT. STERN.
+> {PLAYER} entregou o SCANNER ao CAP.\n
+> STERN.
+
+@ SlateportCity_Harbor_Text_ThisWillHelpResearch
+< CAPT. STERN: Thanks, {PLAYER}{KUN}!\n
+< This will help our research a lot!
+> CAP. STERN: Obrigado, {PLAYER}{KUN}! Isto\n
+> vai ajudar muito na pesquisa!
+
+@ SlateportCity_House_Text_NatureToDoWithStatGains
+< My POKéMON has a HASTY nature.\p
+< It has higher SPEED compared to\n
+< my other POKéMON.\p
+< Maybe their nature has something to\n
+< do with the stat gains of POKéMON.
+> Meu POKéMON tem NATUREZA APRESSADA.\p
+> A VELOCIDADE dele é maior que a dos\n
+> meus outros POKéMON.\p
+> Talvez a natureza dos POKéMON\n
+> influencie o aumento dos atributos.
+
+@ SlateportCity_House_Text_MustBeGoingToBattleTent
+< You're a TRAINER, aren't you?\p
+< Since you came to SLATEPORT CITY,\n
+< you must be going to the BATTLE TENT.
+> Você treina POKéMON, né?\p
+> Já que veio à CIDADE SLATEPORT, deve\n
+> estar indo à TENDA DE BATALHA.
+
+@ SlateportCity_Mart_Text_SomeItemsOnlyAtMart
+< The MARKET does have some interesting\n
+< merchandise.\p
+< But there are some items you can only\n
+< get at a POKéMON MART.
+> O MERCADO tem produtos interessantes.\p
+> Mas há itens que você só encontra num\n
+> POKé MART.
+
+@ SlateportCity_Mart_Text_GreatBallIsBetter
+< A GREAT BALL is better than a POKé BALL\n
+< at catching POKéMON.\p
+< With this, I should be able to get that\n
+< elusive POKéMON…
+> Uma GRANDE BOLA é melhor que uma POKé\n
+> BOLA para pegar POKéMON.\p
+> Com ela vou conseguir pegar aquele\n
+> POKéMON que sempre me escapa…
+
+@ SlateportCity_NameRatersHouse_Text_PleasedToRateMonNickname
+< Hi, hi! I'm the NAME RATER!\n
+< I'm the fortune-teller of names!\p
+< I shall be pleased to rate your\n
+< POKéMON's nickname.
+> Olá, olá! Sou o AVALIADOR DE NOMES! Leio\n
+> a sorte nos nomes!\p
+> Será um prazer avaliar o apelido do seu\n
+> POKéMON.
+
+@ SlateportCity_NameRatersHouse_Text_CritiqueWhichMonNickname
+< Which POKéMON's nickname should\n
+< I critique?
+> Qual POKéMON terá o apelido avaliado?
+
+@ SlateportCity_NameRatersHouse_Text_FineNameSuggestBetterOne
+< Hmmm… {STR_VAR_1}, is it? That is\n
+< quite a fine name you bestowed.\p
+< But! What say you, if I were to\n
+< suggest a slightly better name?
+> Hum… {STR_VAR_1}, é? Você escolheu um\n
+> belo nome.\p
+> Mas… E se eu sugerisse um nome um\n
+> pouquinho melhor?
+
+@ SlateportCity_NameRatersHouse_Text_WhatShallNewNameBe
+< Ah, good. Then, what shall the new\n
+< nickname be?
+> Ah, ótimo. Então, qual será o novo\n
+> apelido?
+
+@ SlateportCity_NameRatersHouse_Text_MonShallBeKnownAsName
+< Done! From now on, this POKéMON\n
+< shall be known as {STR_VAR_1}!\p
+< It is a better name than before!\n
+< How fortunate for you!
+> Pronto! De agora em diante, este\n
+> POKéMON se chamará {STR_VAR_1}!\p
+> É um nome melhor que o anterior! Que\n
+> sorte a sua!
+
+@ SlateportCity_NameRatersHouse_Text_DoVisitAgain
+< I see.\n
+< Do come visit again.
+> Entendo. Volte sempre.
+
+@ SlateportCity_NameRatersHouse_Text_NameNoDifferentYetSuperior
+< Done! From now on, this POKéMON\n
+< shall be known as {STR_VAR_1}!\p
+< It looks no different from before,\n
+< and yet, this is vastly superior!\p
+< How fortunate for you!
+> Pronto! De agora em diante, este\n
+> POKéMON se chamará {STR_VAR_1}!\p
+> Parece igual ao anterior, mas é\n
+> muitíssimo melhor!\p
+> Que sorte a sua!
+
+@ SlateportCity_NameRatersHouse_Text_MagnificentName
+< Hmmm… {STR_VAR_1} it is!\p
+< This is a magnificent nickname!\n
+< It is impeccably beyond reproach!\p
+< You'll do well to cherish your\n
+< {STR_VAR_1} now and beyond.
+> Hum… Então é {STR_VAR_1}!\p
+> Que apelido magnífico! Não há um único\n
+> defeito sequer!\p
+> Cuide de {STR_VAR_1} com muito carinho,\n
+> agora e sempre.
+
+@ SlateportCity_NameRatersHouse_Text_ThatIsMerelyAnEgg
+< Now, now.\n
+< That is merely an EGG!
+> Ora, ora. Isso é só um OVO!
+
+@ SlateportCity_OceanicMuseum_1F_Text_WouldYouLikeToEnter
+< Welcome to the OCEANIC MUSEUM.\p
+< The entrance fee is ¥50.\n
+< Would you like to enter?
+> Boas-vindas ao MUSEU OCEÂNICO.\p
+> A entrada custa ¥50. Deseja entrar?
+
+@ SlateportCity_OceanicMuseum_1F_Text_PleaseEnjoyYourself
+< Please enjoy yourself.
+> Aproveite a visita.
+
+@ SlateportCity_OceanicMuseum_1F_Text_NotEnoughMoney
+< Oh? I'm sorry, but you don't seem to\n
+< have enough money.
+> Ah, sinto muito, mas parece que você não\n
+> tem dinheiro suficiente.
+
+@ SlateportCity_OceanicMuseum_1F_Text_CatchUpWithYourGroup
+< Oh? You're with that group that\n
+< went in earlier?\p
+< You're the only one who's late.\n
+< You'd better go catch up to them!
+> Ah, você está com o grupo que entrou há\n
+> pouco?\p
+> Só faltava você. Corra para alcançar o\n
+> pessoal!
+
+@ SlateportCity_OceanicMuseum_1F_Text_AquaExistForGoodOfAll
+< We, TEAM AQUA, exist for the good\n
+< of all!
+> Nós, da EQUIPE AQUA, agimos pelo bem de\n
+> todos!
+
+@ SlateportCity_OceanicMuseum_1F_Text_OurBossIsntHere
+< We were told to assemble here,\n
+< so we did, but…\p
+< Our BOSS, the linchpin, isn't here.
+> Mandaram a gente se reunir aqui e cá\n
+> estamos, mas…\p
+> Cadê o nosso CHEFE? Sem ele nada anda.
+
+@ SlateportCity_OceanicMuseum_1F_Text_WouldStuffHereMakeMeRich
+< If I ripped off the stuff here,\n
+< would it make me rich?
+> Será que eu ficaria rico se roubasse as\n
+> coisas daqui?
+
+@ SlateportCity_OceanicMuseum_1F_Text_CanLearnForNefariousDeeds
+< What I learn here, I can put to use on\n
+< nefarious deeds…
+> Posso usar o que aprender aqui para\n
+> fazer umas maldades…
+
+@ SlateportCity_OceanicMuseum_1F_Text_RustboroBungled
+< If our goons didn't bungle things\n
+< in RUSTBORO, we wouldn't be here!
+> Se os nossos capangas não tivessem\n
+> feito besteira em RUSTBORO, a gente não\l
+> estaria aqui!
+
+@ SlateportCity_OceanicMuseum_1F_Text_DidntHaveMoney
+< I didn't have ¥50, so it took a long\n
+< time getting by the receptionist.
+> Eu não tinha ¥50. Demorei um tempão pra\n
+> passar pela recepcionista.
+
+@ SlateportCity_OceanicMuseum_1F_Text_LearnAboutSeaForBattling
+< I want to learn about the sea and\n
+< use that knowledge for battling.
+> Quero aprender mais sobre o mar e usar o\n
+> que aprender nas batalhas.
+
+@ SlateportCity_OceanicMuseum_1F_Text_SternIsRoleModel
+< I get all giddy and gooey when\n
+< I see the sea!\p
+< For me, CAPT. STERN is the number\n
+< one role model!
+> Quando vejo o mar, fico todo bobo de\n
+> alegria!\p
+> Pra mim, o CAP. STERN é o maior exemplo\n
+> que existe!
+
+@ SlateportCity_OceanicMuseum_1F_Text_MustBePokemonWeDontKnow
+< The sea is vast without end, and\n
+< infinitely deep…\p
+< There must be many POKéMON that\n
+< we don't know about.
+> O mar é imenso e tem uma profundidade\n
+> sem fim…\p
+> Deve haver muitos POKéMON que ainda\n
+> não conhecemos.
+
+@ SlateportCity_OceanicMuseum_1F_Text_WantSeaPokemon
+< I want a sea POKéMON.\p
+< I think it would feel cool and nice\n
+< to hug.
+> Quero um POKéMON do mar.\p
+> Aposto que deve ser fresquinho e\n
+> gostoso de abraçar.
+
+@ SlateportCity_OceanicMuseum_1F_Text_RememberMeTakeThis
+< Aiyeeeh!\n
+< What are you doing here?\p
+< Me? I'm the TEAM AQUA member\n
+< you thumped before, remember?\l
+< Back in RUSTURF TUNNEL?\p
+< Here, take this!\n
+< You have to forgive me!
+> Aaaai! O que você está fazendo aqui?\p
+> Eu? Sou aquele da EQUIPE AQUA em quem\n
+> você deu uma surra, lembra? Lá no TÚNEL\l
+> RUSTURF!\p
+> Tome isto! Você tem que me perdoar!
+
+@ SlateportCity_OceanicMuseum_1F_Text_HopeINeverSeeYouAgain
+< That TM, it suits you more than it\n
+< does me.\p
+< Hope I never see you again!\n
+< Wahahaha!
+> Essa MT combina mais com você do que\n
+> comigo.\p
+> Espero nunca mais te ver! Uahahaha!
+
+@ SlateportCity_OceanicMuseum_1F_Text_YouHaveToTakeThis
+< Awww, come on!\n
+< You have to take this and let me go!
+> Ah, qual é! Pegue isto e me deixe ir!
+
+@ SlateportCity_OceanicMuseum_1F_Text_WhirlpoolExperiment
+< A blue fluid is spiraling inside\n
+< a glass vessel.\p
+< “This is an experiment to create a\n
+< WHIRLPOOL artificially using wind.”
+> Um líquido azul gira em espiral num\n
+> recipiente de vidro.\p
+> “Este experimento usa o vento para\n
+> criar um REDEMOINHO artificial.”
+
+@ SlateportCity_OceanicMuseum_1F_Text_WaterfallExperiment
+< A red ball is bobbing up and down\n
+< inside a glass vessel.\p
+< “This is an experiment simulating a\n
+< WATERFALL using the ball's buoyancy.”
+> Uma bola vermelha sobe e desce num\n
+> recipiente de vidro.\p
+> “Este experimento simula uma\n
+> CACHOEIRA usando a flutuação da bola.”
+
+@ SlateportCity_OceanicMuseum_1F_Text_OceanSoilDisplay
+< It's a sample of soil from the ocean\n
+< floor.\p
+< “Over many years, the remains of\n
+< life-forms settle at the bottom of\l
+< the sea, making sedimentary layers.\p
+< “By analyzing these layers, the\n
+< ancient past is revealed.”
+> É uma amostra do solo do fundo do mar.\p
+> “Ao longo dos anos, restos de seres\n
+> vivos se acumulam no fundo do mar e\l
+> formam camadas de sedimentos.\p
+> “A análise dessas camadas revela o\n
+> passado distante.”
+
+@ SlateportCity_OceanicMuseum_1F_Text_BeachSandDisplay
+< It's a sample of beach sand.\p
+< “Stones from mountains are washed\n
+< down by rivers where they are\l
+< chipped and ground down.\p
+< “They are reduced to grains and end\n
+< up as sand on beaches.”
+> É uma amostra de areia da praia.\p
+> “Os rios trazem pedras das montanhas.\n
+> No caminho, elas se quebram e se\l
+> desgastam.\p
+> “As pedras viram grãos e acabam\n
+> formando a areia das praias.”
+
+@ SlateportCity_OceanicMuseum_1F_Text_OceanicMinifact1
+< “OCEANIC MINIFACT 1\n
+< Why is seawater blue?\p
+< “Light is composed of many colors.\p
+< “When light passes through water,\n
+< most kinds of light lose color.\p
+< “However, blue light retains its\n
+< color, making the sea appear blue.”
+> “CURIOSIDADES DO MAR 1\n
+> Por que o mar é azul?\p
+> “A luz é composta de muitas cores.\p
+> “Quando a luz atravessa a água, a\n
+> maioria das cores é absorvida.\p
+> “A luz azul, porém, conserva sua cor e\n
+> faz o mar parecer azul.”
+
+@ SlateportCity_OceanicMuseum_1F_Text_OceanicMinifact2
+< “OCEANIC MINIFACT 2\n
+< Why is the sea salty?\p
+< “Seawater contains dissolved salt in\n
+< the form of sodium and chlorine ions.\p
+< “These ions leech out of rocks\n
+< and are carried out to sea by rain.\p
+< “The concentration of dissolved salt\n
+< makes the sea salty.”
+> “CURIOSIDADES DO MAR 2\n
+> Por que o mar é salgado?\p
+> “A água do mar contém sal dissolvido na\n
+> forma de íons de sódio e cloreto.\p
+> “A chuva retira esses íons das rochas e\n
+> os leva até o mar.\p
+> “É a concentração de sal dissolvido que\n
+> dá ao mar seu gosto salgado.”
+
+@ SlateportCity_OceanicMuseum_1F_Text_OceanicMinifact3
+< “OCEANIC MINIFACT 3\n
+< Which is bigger? The sea or land?\p
+< “The sea covers about 70% of\n
+< the planet, and the rest is land.\p
+< “The sea is therefore more than twice\n
+< the size of land.”
+> “CURIOSIDADES DO MAR 3\n
+> O que é maior, o mar ou a terra?\p
+> “O mar cobre cerca de 70% do planeta. O\n
+> restante é terra firme.\p
+> “Assim, o mar ocupa mais que o dobro da\n
+> área da terra firme.”
+
+@ SlateportCity_OceanicMuseum_1F_Text_FossilDisplay
+< It's a fossil with wavy ridges on it.\p
+< “Soil on the ocean floor gets scoured\n
+< by the tide.\p
+< “The flowing seawater marks the soil\n
+< with small ridges and valleys.\p
+< “If this soil becomes fossilized, it is\n
+< called a ripple mark.”
+> É um fóssil com marcas onduladas.\p
+> “A maré desgasta o solo no fundo do\n
+> mar.\p
+> “Ao passar, a água forma pequenos\n
+> sulcos e elevações no solo.\p
+> “Quando esse solo se fossiliza, o\n
+> desenho recebe o nome de marca de\l
+> ondulação.”
+
+@ SlateportCity_OceanicMuseum_1F_Text_DepthMeasuringMachine
+< A strange machine is rotating under\n
+< a glass dome.\p
+< Maybe it's for measuring the depth\n
+< of something…
+> Uma máquina estranha gira sob uma\n
+> cúpula de vidro.\p
+> Talvez sirva para medir a profundidade\n
+> de alguma coisa…
+
+@ SlateportCity_OceanicMuseum_2F_Text_ThankYouForTheParts
+< Yes? If you're looking for STERN,\n
+< that would be me.\p
+< Ah! Those must be the parts I ordered\n
+< from MR. STONE of DEVON.\p
+< Thank you! That's great!\n
+< We can prepare for our expedition now.
+> Pois não? Se procura o STERN, sou eu\n
+> mesmo.\p
+> Ah! Essas devem ser as peças que\n
+> encomendei ao SR. STONE, da DEVON.\p
+> Obrigado! Que ótimo! Agora podemos\n
+> preparar nossa expedição.
+
+@ SlateportCity_OceanicMuseum_2F_Text_WellTakeThoseParts
+< Hehehe, hold it!\n
+< We'll take those parts!
+> Hehehe, alto lá! Essas peças ficam com a\n
+> gente!
+
+@ SlateportCity_OceanicMuseum_2F_Text_SternWhoAreYou
+< CAPT. STERN: Wh-what?\n
+< Who are you people?
+> CAP. STERN: O-o quê? Quem são vocês?
+
+@ SlateportCity_OceanicMuseum_2F_Text_WereTeamAqua
+< We're TEAM AQUA!\p
+< Our BOSS wants those parts!\n
+< Shut your yap and fork them over!
+> Somos a EQUIPE AQUA!\p
+> Nosso CHEFE quer essas peças! Cale a\n
+> boca e passe tudo pra cá!
+
+@ SlateportCity_OceanicMuseum_2F_Text_Grunt1Defeat
+< Awaaaah!\n
+< A kid beat me!
+> Aaaah! Perdi pra uma criança!
+
+@ SlateportCity_OceanicMuseum_2F_Text_BossGoingToBeFurious
+< Oh, man, what a disaster…\n
+< The BOSS is going to be furious…
+> Puxa, que desastre… O CHEFE vai ficar\n
+> furioso…
+
+@ SlateportCity_OceanicMuseum_2F_Text_LetMeTakeCareOfThis
+< Humph, sniveling wimp!\n
+< Let me take care of this!
+> Hunf, seu fracote chorão! Deixe isso\n
+> comigo!
+
+@ SlateportCity_OceanicMuseum_2F_Text_Grunt2Defeat
+< What?!\n
+< I lost, too!
+> O quê?! Eu também perdi!
+
+@ SlateportCity_OceanicMuseum_2F_Text_MeddlingKid
+< Now what? If we don't get the parts,\n
+< we're in for it!\p
+< Arrgh, I didn't count on being meddled\n
+< with by some meddling kid!
+> E agora? Se não levarmos as peças,\n
+> estamos fritos!\p
+> Argh! Eu não contava que uma criança\n
+> intrometida fosse atrapalhar tudo!
+
+@ SlateportCity_OceanicMuseum_2F_Text_CameToSeeWhatsTakingSoLong
+< I came to see what was taking so\n
+< long to snatch some parts, and you\l
+< simps are held up by a mere child?
+> Vim ver por que demoravam tanto pra\n
+> roubar umas peças e descubro que uma\l
+> simples criança deteve vocês, seus\l
+> inúteis!
+
+@ SlateportCity_OceanicMuseum_2F_Text_ArchieWarning
+< We are TEAM AQUA,\n
+< and we love the sea!\p
+< And I am TEAM AQUA's leader,\n
+< ARCHIE!\p
+< What makes you interfere with us?\p
+< …No! You can't be!\n
+< You're not one of TEAM MAGMA?\p
+< Wait, that can't be right.\n
+< You're not dressed for the part.\p
+< … … … … … …\n
+< … … … … … …\p
+< POKéMON, people… All life depends on\n
+< the sea.\p
+< So, TEAM AQUA is dedicated to\n
+< the expansion of the sea.\p
+< Don't you agree? What we are doing\n
+< is a magnificent undertaking.\p
+< Ah, fine…\n
+< You're still too young to understand\l
+< our noble objective.\p
+< But, I warn you, don't even consider\n
+< interfering with our plans again.\p
+< The consequences will cost you\n
+< dearly!\p
+< And don't you forget it!
+> Somos a EQUIPE AQUA e amamos o mar!\p
+> E eu sou ARCHIE, o líder da EQUIPE AQUA!\p
+> Por que se mete no nosso caminho?\p
+> …Não! Não pode ser! Você é da EQUIPE\n
+> MAGMA?\p
+> Espere, não faz sentido. Essas roupas\n
+> não são da equipe.\p
+> … … … … … …\n
+> … … … … … …\p
+> POKéMON, pessoas… Toda forma de vida\n
+> depende do mar.\p
+> Por isso, a EQUIPE AQUA se dedica a\n
+> expandir o mar.\p
+> Não concorda que estamos fazendo algo\n
+> grandioso?\p
+> Ah, tudo bem… Você ainda não tem idade\n
+> para entender nosso nobre objetivo.\p
+> Mas fica o aviso. Nem pense em\n
+> interferir nos nossos planos de novo.\p
+> Se insistir, vai pagar caro!\p
+> E não se esqueça disso!
+
+@ SlateportCity_OceanicMuseum_2F_Text_SternThankYouForSavingUs
+< CAPT. STERN: You're…\n
+< Ah, okay, you're {PLAYER}{KUN}…\p
+< Anyway, that was a tense situation!\n
+< Thank you for saving us!\p
+< Oh, yes, I almost forgot that you\n
+< even brought the parts from DEVON!
+> CAP. STERN: Você é… Ah, entendi, é\n
+> {PLAYER}{KUN}…\p
+> Que sufoco! Obrigado por nos salvar!\p
+> Ah, sim! Quase me esqueci das peças da\n
+> DEVON que você trouxe!
+
+@ SlateportCity_OceanicMuseum_2F_Text_SternIveGotToGo
+< CAPT. STERN: Whoops!\n
+< There's no time to lose!\p
+< We have to set out on our ocean-floor\n
+< expedition really soon.\p
+< Thanks again, but now I've got\n
+< to go!\p
+< Feel free to wander around and check\n
+< out our facilities, though.
+> CAP. STERN: Opa! Não há tempo a perder!\p
+> Temos que partir logo para a nossa\n
+> expedição ao fundo do mar.\p
+> Mais uma vez, obrigado! Agora preciso ir.\p
+> Fique à vontade para passear e\n
+> conhecer nossas instalações.
+
+@ SlateportCity_OceanicMuseum_2F_Text_RemindsMeOfAbandonedShip
+< I saw a model of a ship here.\p
+< It reminded me of the ABANDONED SHIP\n
+< near DEWFORD TOWN…
+> Vi uma maquete de navio aqui.\p
+> Me lembrou o NAVIO ABANDONADO perto da\n
+> VILA DEWFORD…
+
+@ SlateportCity_OceanicMuseum_2F_Text_DontRunInMuseum
+< Don't you dare run around inside\n
+< the MUSEUM!
+> Nem pense em correr dentro do MUSEU!
+
+@ SlateportCity_OceanicMuseum_2F_Text_WantToRideSubmarine
+< Wow, the submarine's awesome!\n
+< I want to go for a ride!
+> Nossa, que submarino incrível! Quero\n
+> dar uma volta!
+
+@ SlateportCity_OceanicMuseum_2F_Text_WaterQualitySample1
+< “WATER QUALITY SAMPLE 1,” the\n
+< label says.\p
+< The sea is all connected, but the\n
+< water seems to differ by region.
+> A etiqueta diz “AMOSTRA DE ÁGUA 1”.\p
+> Os mares se comunicam, mas a qualidade\n
+> da água parece variar de região para\l
+> região.
+
+@ SlateportCity_OceanicMuseum_2F_Text_WaterQualitySample2
+< “WATER QUALITY SAMPLE 2,” the\n
+< label says.\p
+< Does the saltiness of seawater differ\n
+< by region, too?
+> A etiqueta diz “AMOSTRA DE ÁGUA 2”.\p
+> Será que a quantidade de sal na água do\n
+> mar também varia de região para região?
+
+@ SlateportCity_OceanicMuseum_2F_Text_PressureExperiment
+< A rubber ball is expanding and\n
+< shrinking.\p
+< “In the sea, the weight of water itself\n
+< exerts pressure.\p
+< “In shallow water, the pressure is not\n
+< very heavy.\p
+< “However, in extremely deep water,\n
+< the pressure can reach even tens of\l
+< thousands of tons on a small area.”
+> Uma bola de borracha aumenta e diminui\n
+> de tamanho.\p
+> “No mar, o próprio peso da água exerce\n
+> pressão.\p
+> “Em águas rasas, a pressão é pequena.\p
+> “Já em águas muito profundas, a força\n
+> sobre uma pequena área pode chegar a\l
+> dezenas de milhares de toneladas.”
+
+@ SlateportCity_OceanicMuseum_2F_Text_HoennModel
+< “MODEL OF HOENN REGION”\p
+< It's a miniature diorama of the\n
+< HOENN region.\p
+< Where is LITTLEROOT TOWN on this?
+> “MAQUETE DA REGIÃO DE HOENN”\p
+> É uma reprodução em miniatura da região\n
+> de HOENN.\p
+> Onde será que fica a VILA LITTLEROOT\n
+> aqui?
+
+@ SlateportCity_OceanicMuseum_2F_Text_DeepSeawaterDisplay
+< It's a display on the flow of seawater.\p
+< “Near the bottom of the sea, water\n
+< flows due to differences in such\l
+< factors as temperature and salinity.”
+> É uma exposição sobre as correntes\n
+> marinhas.\p
+> “Perto do fundo do mar, a água se move\n
+> graças a diferenças de temperatura,\l
+> salinidade e outros fatores.”
+
+@ SlateportCity_OceanicMuseum_2F_Text_SurfaceSeawaterDisplay
+< It's a display on the flow of seawater.\p
+< “Toward the surface, seawater flows\n
+< as currents driven by the winds.”
+> É uma exposição sobre as correntes\n
+> marinhas.\p
+> “Perto da superfície, os ventos\n
+> impulsionam as correntes marinhas.”
+
+@ SlateportCity_OceanicMuseum_2F_Text_SSTidalReplica
+< “THE FERRY S.S. TIDAL\p
+< “A scale replica of the ship under\n
+< construction at STERN'S SHIPYARD.”
+> “A BALSA S.S. TIDAL\p
+> “Réplica em escala do navio em\n
+> construção no ESTALEIRO DE STERN.”
+
+@ SlateportCity_OceanicMuseum_2F_Text_SubmarineReplica
+< “SUBMARINE EXPLORER 1\p
+< “A replica of the high-performance\n
+< ocean floor exploration submarine.”
+> “SUBMARINO EXPLORER 1\p
+> “Réplica do submarino de alto\n
+> desempenho usado para explorar o fundo\l
+> do mar.”
+
+@ SlateportCity_OceanicMuseum_2F_Text_SumbersibleReplica
+< “SUBMERSIBLE POD\p
+< “A replica of a compact, unmanned\n
+< pod for seafloor exploration.”
+> “CÁPSULA SUBMERSÍVEL\p
+> “Réplica de uma pequena cápsula não\n
+> tripulada para explorar o fundo do mar.”
+
+@ SlateportCity_OceanicMuseum_2F_Text_SSAnneReplica
+< “S.S. ANNE\p
+< “A replica of the luxury liner that\n
+< circles the globe.”
+> “S.S. ANNE\p
+> “Réplica do transatlântico de luxo que\n
+> dá a volta ao mundo.”
+
+@ SlateportCity_PokemonCenter_1F_Text_RaiseDifferentTypesOfPokemon
+< Want a tip for battling?\p
+< I'd say it's raising different kinds\n
+< of POKéMON in a balanced manner.\p
+< It's no good to make just one\n
+< POKéMON strong.\p
+< If it has a type disadvantage,\n
+< it might not stand a chance.
+> Quer uma dica para batalhar?\p
+> Treine vários tipos de POKéMON de forma\n
+> equilibrada.\p
+> Não adianta fortalecer um POKéMON só.\p
+> Se ele estiver em desvantagem de tipo,\n
+> pode ficar sem chance de vencer.
+
+@ SlateportCity_PokemonCenter_1F_Text_TradedMonWithFriend
+< I trade POKéMON with my friends.\p
+< If a traded POKéMON is holding an\n
+< item, it makes me twice as happy!
+> Troco POKéMON com meus amigos.\p
+> Quando recebo um POKéMON segurando um\n
+> item, fico duas vezes mais feliz!
+
+@ SlateportCity_PokemonFanClub_Text_MeetChairman
+< Er-hem! I am the CHAIRMAN of the\n
+< POKéMON FAN CLUB!\p
+< Being the CHAIRMAN, I am naturally\n
+< the most important!\p
+< No one can best me when it comes\n
+< to raising POKéMON. No one!\p
+< Well, let me tell you about\n
+< POKéMON CONTESTS.\p
+< They're events where one can show off\n
+< POKéMON for the world to see!\p
+< However, they're held in far-off towns,\n
+< so I cannot participate often enough.\p
+< That is why we gather here to show\n
+< off our POKéMON, and have others\l
+< show us theirs.
+> Aham! Sou o PRESIDENTE do FÃ-CLUBE\n
+> POKéMON!\p
+> Como PRESIDENTE, naturalmente sou a\n
+> pessoa mais importante daqui!\p
+> Ninguém me supera na criação de\n
+> POKéMON. Ninguém!\p
+> Pois bem, deixe-me falar dos CONCURSOS\n
+> POKéMON.\p
+> São eventos em que podemos exibir\n
+> nossos POKéMON para o mundo todo!\p
+> Mas acontecem em cidades distantes e\n
+> não consigo participar tanto quanto\l
+> gostaria.\p
+> Por isso nos reunimos aqui. Mostramos\n
+> nossos POKéMON e os outros nos mostram\l
+> os deles.
+
+@ SlateportCity_PokemonFanClub_Text_LikeToSeeEnteredContestPokemon
+< The POKéMON of a TRAINER who has\n
+< entered a POKéMON CONTEST…\l
+< That, I would like to see.
+> Eu bem que gostaria de ver os POKéMON\n
+> de um TREINADOR que já participou de um\l
+> CONCURSO POKéMON…
+
+@ SlateportCity_PokemonFanClub_Text_AllowMeToExamineYourPokemon
+< Er-hem! I see you've participated in\n
+< a POKéMON CONTEST!\p
+< Please! Allow me to examine how you\n
+< have raised your POKéMON.\p
+< It delights me no end to see POKéMON\n
+< raised by other TRAINERS.\p
+< The happy expressions of POKéMON\n
+< raised with proper care…\p
+< The kindly eyes of the TRAINER that\n
+< nurtured and raised the POKéMON…\p
+< The very thought fills my heart to\n
+< overwhelming with joy.\p
+< Oh! I do beg your pardon!\n
+< Forgive me for prattling on so!\p
+< Please! Allow me to examine how much\n
+< your POKéMON has grown!
+> Aham! Vejo que você já participou de um\n
+> CONCURSO POKéMON!\p
+> Por favor, deixe-me ver como você tem\n
+> criado seu POKéMON.\p
+> Nada me alegra mais que ver os POKéMON\n
+> de outros TREINADORES.\p
+> A expressão feliz de um POKéMON que\n
+> recebeu todos os cuidados…\p
+> O olhar bondoso do TREINADOR que o\n
+> criou com carinho…\p
+> Só de pensar nisso, meu coração\n
+> transborda de alegria.\p
+> Ah! Mil desculpas! Perdoe a minha\n
+> tagarelice!\p
+> Por favor, deixe-me ver quanto seu\n
+> POKéMON cresceu!
+
+@ SlateportCity_PokemonFanClub_Text_HowIsYourPokemonGrowing
+< How is your POKéMON growing?\n
+< Allow me to examine it.
+> Como vai o crescimento do seu POKéMON?\n
+> Deixe-me examiná-lo.
+
+@ SlateportCity_PokemonFanClub_Text_HmHmISee
+< Hm, hm…\n
+< I see…
+> Hum, hum… Entendo…
+
+@ SlateportCity_PokemonFanClub_Text_GiveMonMorePokeblocks
+< Hmmm… It's not bad, but it's not\n
+< good, either…\p
+< You, the TRAINER, must put more\n
+< effort into raising this POKéMON!\p
+< For instance, may I suggest that\n
+< you give it more {POKEBLOCK}S?
+> Hum… Não está ruim, mas também não está\n
+> bom…\p
+> Como TREINADOR, você precisa se\n
+> dedicar mais à criação deste POKéMON!\p
+> Que tal dar mais {POKEBLOCK}S a ele, por\n
+> exemplo?
+
+@ SlateportCity_PokemonFanClub_Text_NoSpaceForReward
+< Oh, my…\p
+< Your POKéMON is growing quite well,\n
+< so you deserve a reward.\p
+< Unfortunately, you have no space for\n
+< this in your BAG.
+> Ah, que pena…\p
+> Seu POKéMON está crescendo tão bem\n
+> que você merece uma recompensa.\p
+> Infelizmente, não há espaço na sua\n
+> MOCHILA para ela.
+
+@ SlateportCity_PokemonFanClub_Text_MonMostImpressiveGiveItThis
+< Your {STR_VAR_1}, it is growing in\n
+< a most impressive manner!\l
+< It is one fine specimen!\p
+< But! If you were to give it this,\n
+< it would grow even better! Indeed!
+> É impressionante como seu {STR_VAR_1}\n
+> está crescendo! Que belo exemplar!\p
+> Mas, se der isto a ele, vai crescer ainda\n
+> mais! Pode acreditar!
+
+@ SlateportCity_PokemonFanClub_Text_ExplainRedScarf
+< Let a POKéMON hold that RED SCARF.\p
+< Everyone will recognize the coolness\n
+< of that POKéMON!
+> Dê o XALE VERMELHO a um POKéMON para\n
+> ele segurar.\p
+> Todos vão notar o ESTILO dele!
+
+@ SlateportCity_PokemonFanClub_Text_ExplainBlueScarf
+< Let a POKéMON hold that BLUE SCARF.\p
+< Its beauty will be accentuated much\n
+< more than now!
+> Dê o XALE AZUL a um POKéMON para ele\n
+> segurar.\p
+> A BELEZA dele vai se destacar ainda\n
+> mais!
+
+@ SlateportCity_PokemonFanClub_Text_ExplainPinkScarf
+< Let a POKéMON hold that PINK SCARF.\p
+< It will draw out the cuteness of\n
+< the POKéMON some more!
+> Dê o XALE ROSA a um POKéMON para ele\n
+> segurar.\p
+> Vai realçar ainda mais a FOFURA dele!
+
+@ SlateportCity_PokemonFanClub_Text_ExplainGreenScarf
+< Let a POKéMON hold that GREEN SCARF.\p
+< That will enhance the\n
+< smartness of POKéMON!
+> Dê o XALE VERDE a um POKéMON para ele\n
+> segurar.\p
+> Vai destacar a ESPERTEZA dele!
+
+@ SlateportCity_PokemonFanClub_Text_ExplainYellowScarf
+< Let a POKéMON hold that YELLOW SCARF.\p
+< It will bolster your POKéMON's\n
+< toughness so much more!
+> Dê o XALE AMARELO a um POKéMON para ele\n
+> segurar.\p
+> A DUREZA dele vai aumentar muito!
+
+@ SlateportCity_PokemonFanClub_Text_NothingElseToGiveYou
+< I'm sorry, but I've nothing else to\n
+< give you! None at all!\p
+< After all, you're blessed with the gift\n
+< of raising POKéMON without resorting\l
+< to any items!
+> Sinto muito, não tenho mais nada para\n
+> lhe dar! Nada mesmo!\p
+> Afinal, você tem o dom de criar POKéMON\n
+> sem precisar recorrer a item algum!
+
+@ SlateportCity_PokemonFanClub_Text_ShowMePokemonThatLoveYou
+< I love seeing POKéMON that love\n
+< their TRAINERS.\p
+< POKéMON are very sensitive to\n
+< the feelings of their TRAINERS.\p
+< If you treat your POKéMON with love\n
+< and care, they'll love you back.\p
+< When your POKéMON grow to love you,\n
+< please come show me.
+> Adoro ver POKéMON que amam seus\n
+> TREINADORES.\p
+> Os POKéMON são muito sensíveis aos\n
+> sentimentos de seus TREINADORES.\p
+> Se você os tratar com amor e carinho,\n
+> eles vão retribuir.\p
+> Quando seus POKéMON se apegarem a\n
+> você, venha me mostrar.
+
+@ SlateportCity_PokemonFanClub_Text_PokemonAdoresYou
+< Your POKéMON really adores you.\p
+< For you, a most compassionate\n
+< TRAINER, a gift from the FAN CLUB!
+> Seu POKéMON adora você de verdade.\p
+> Aqui vai um presente do FÃ-CLUBE por\n
+> todo esse carinho!
+
+@ SlateportCity_PokemonFanClub_Text_TreatPokemonWithLove
+< POKéMON are very sensitive to\n
+< the feelings of their TRAINERS.\p
+< If you treat your POKéMON with love\n
+< and care, they'll love you back.
+> Os POKéMON são muito sensíveis aos\n
+> sentimentos de seus TREINADORES.\p
+> Se você os tratar com amor e carinho,\n
+> eles vão retribuir.
+
+@ SlateportCity_PokemonFanClub_Text_PokemonDontLikeFainting
+< If you keep letting a POKéMON faint\n
+< in battle, it'll come to resent it.\p
+< Soon, it will become less trusting\n
+< of the TRAINER.\p
+< In other words, it certainly won't\n
+< like you very much.
+> Se deixar um POKéMON desmaiar sempre\n
+> nas batalhas, ele vai guardar mágoa.\p
+> Logo vai perder a confiança no\n
+> TREINADOR.\p
+> Em outras palavras, ele não vai gostar\n
+> muito de você.
+
+@ SlateportCity_PokemonFanClub_Text_MonEnjoyedProtein
+< Do POKéMON enjoy having items used\n
+< on them?\p
+< Mine acted really happy when I gave\n
+< it some PROTEIN.
+> Será que os POKéMON gostam que a gente\n
+> use itens neles?\p
+> O meu ficou tão feliz quando dei\n
+> PROTEÍNA pra ele!
+
+@ SlateportCity_PokemonFanClub_Text_Skitty
+< SKITTY: Fffnyaaaah…
+> SKITTY: Fffnyaaaah…
+
+@ SlateportCity_PokemonFanClub_Text_Zigzagoon
+< ZIGZAGOON: Kyuuu…
+> ZIGZAGOON: Kyuuu…
+
+@ SlateportCity_PokemonFanClub_Text_Azumarill
+< AZUMARILL: Marimari?
+> AZUMARILL: Marimari?
+
+@ SlateportCity_SternsShipyard_1F_Text_CantMakeHeadsOrTails
+< Umm… If this goes here, and that\n
+< goes over there…\p
+< Then where does this thing go?\n
+< And what about that doohickey?\p
+< Aaargh! I can't make heads or tails\n
+< of this!
+> Hum… Se isto vai aqui e aquilo ali…\p
+> Onde vai parar este troço? E aquela\n
+> geringonça?\p
+> Argh! Não entendo mais nada!
+
+@ SlateportCity_SternsShipyard_1F_Text_MeetDockDeliverToStern
+< Hm?\n
+< Hi, I'm DOCK.\p
+< CAPT. STERN commissioned me to\n
+< design a ferry.\p
+< Oh! That there…\n
+< Are they DEVON GOODS?\p
+< But, hmm…\n
+< This won't do…\p
+< CAPT. STERN went off somewhere.\n
+< He said he had some work to do.\p
+< Could I get you to go find CAPT.\n
+< STERN and deliver that to him?
+> Hum? Oi, sou o DOCK.\p
+> O CAP. STERN me encomendou o projeto de\n
+> uma balsa.\p
+> Ah! Isso aí… É o ARTIGO DEVON?\p
+> Mas, hum… Temos um problema…\p
+> O CAP. STERN saiu. Disse que tinha um\n
+> trabalho a fazer.\p
+> Pode procurar o CAP. STERN e entregar\n
+> isso a ele?
+
+@ SlateportCity_SternsShipyard_1F_Text_CouldYouFindStern
+< DOCK: Where could CAPT. STERN have\n
+< gone off to?\p
+< Could you go find CAPT. STERN and\n
+< deliver that parcel to him?
+> DOCK: Onde será que o CAP. STERN se\n
+> meteu?\p
+> Pode procurar o CAP. STERN e entregar a\n
+> encomenda a ele?
+
+@ SlateportCity_SternsShipyard_1F_Text_CouldUseAdviceFromVeteran
+< DOCK: Shipbuilding is an art.\p
+< A lot of things can't be figured out\n
+< just by calculating.\p
+< I really could use advice from a veteran\n
+< who knows the seas…
+> DOCK: Construir navios é uma arte.\p
+> Há muita coisa que não se resolve só\n
+> com cálculos.\p
+> Bem que eu precisava dos conselhos de\n
+> um veterano que conheça os mares…
+
+@ SlateportCity_SternsShipyard_1F_Text_BrineyJoinedUs
+< DOCK: Hi! MR. BRINEY's joined us to\n
+< lend us his help.\p
+< Thanks to the veteran sailor, the\n
+< ferry is steadily coming together.
+> DOCK: Oi! O SR. BRINEY veio nos dar uma\n
+> mão.\p
+> Graças a esse velho marinheiro, a balsa\n
+> está tomando forma.
+
+@ SlateportCity_SternsShipyard_1F_Text_FerryIsReady
+< DOCK: The ferry is finally ready!\p
+< The new S.S. TIDAL is truly a marvel\n
+< of technology!\p
+< But, I get the feeling that we can\n
+< make something even better.\p
+< You know, there's never an end to\n
+< technology's march.
+> DOCK: A balsa enfim está pronta!\p
+> A nova S.S. TIDAL é uma verdadeira\n
+> maravilha da tecnologia!\p
+> Mas sinto que podemos fazer algo ainda\n
+> melhor.\p
+> Sabe, a tecnologia nunca para de\n
+> avançar.
+
+@ SlateportCity_SternsShipyard_1F_Text_DecidedToHelpDock
+< MR. BRINEY: Ah, {PLAYER}{KUN}!\n
+< It's been too long!\p
+< Aye, since I met you, this old sea dog's\n
+< been feeling frisky!\p
+< So I've decided to help DOCK make\n
+< a ferry.\p
+< Aye, after all, a ferry would be able\n
+< to carry a lot of people.\p
+< But, you know, that DOCK is really\n
+< something special.\p
+< With his knack for technology and\n
+< my experience, I'm sure that we can\l
+< build one great ship, aye!
+> SR. BRINEY: Ah, {PLAYER}{KUN}! Quanto tempo!\p
+> Pois é, desde que te conheci, este velho\n
+> lobo do mar ganhou novo ânimo!\p
+> Então decidi ajudar o DOCK a construir\n
+> uma balsa.\p
+> Afinal, uma balsa pode levar muita gente\n
+> a bordo.\p
+> Mas vou te contar, aquele DOCK é mesmo\n
+> um sujeito especial.\p
+> Com o talento dele pra tecnologia e a\n
+> minha experiência, vamos construir um\l
+> belo navio, pode apostar!
+
+@ SlateportCity_SternsShipyard_1F_Text_SeaIsLikeLivingThing
+< The seasons, the weather, where\n
+< the moon sits in the sky…\p
+< These and other conditions make\n
+< the sea change its expression.\p
+< That's right!\n
+< The sea is like a living thing!
+> As estações, o tempo, a posição da lua\n
+> no céu…\p
+> Tudo isso e muito mais muda a cara do\n
+> mar.\p
+> É isso mesmo! O mar parece um ser vivo!
+
+@ SlateportCity_SternsShipyard_1F_Text_GetSeasickEasily
+< I get seasick real easily.\n
+< So I get to help out here instead.
+> Enjoo fácil no mar. Por isso fico aqui\n
+> ajudando.
+
+@ SlateportCity_SternsShipyard_2F_Text_ShipDesignMoreLikeBuilding
+< Designing a large ship is more like\n
+< making a big building than putting\l
+< together a transportation vehicle.
+> Projetar um grande navio é mais\n
+> parecido com projetar um prédio enorme\l
+> do que com montar um veículo.
+
+@ SlateportCity_SternsShipyard_2F_Text_FloatsBecauseBuoyancy
+< Don't you think it's strange that\n
+< a ship made of heavy iron floats?\p
+< It floats because of a principle\n
+< called buoyancy.
+> Não acha estranho um navio de ferro tão\n
+> pesado flutuar?\p
+> Ele flutua graças a uma força chamada\n
+> empuxo.
+
+@ SlateportCity_BattleTentLobby_Text_WelcomeToBattleTent
+< Welcome to the BATTLE TENT\n
+< SLATEPORT SITE!\p
+< I am your guide to the Battle Swap\n
+< Tournament.
+> Boas-vindas à TENDA DE BATALHA DE\n
+> SLATEPORT!\p
+> Vou orientar você no Torneio de\n
+> Batalhas com Troca.
+
+@ SlateportCity_BattleTentLobby_Text_TakeChallenge
+< Would you like to take the Battle\n
+< Swap challenge?
+> Quer encarar o desafio de Batalhas com\n
+> Troca?
+
+@ SlateportCity_BattleTentLobby_Text_ExplainSlateportTent
+< Here at the SLATEPORT BATTLE TENT,\n
+< we hold Battle Swap events\l
+< using rental POKéMON.\p
+< First, you will be loaned three\n
+< POKéMON specifically for this event.\p
+< Using the supplied rental POKéMON,\n
+< you must conduct a SINGLE BATTLE.\p
+< If you win, you are permitted to trade\n
+< one of your rental POKéMON.\p
+< Repeat this cycle of battling and\n
+< trading--if you win three times in\l
+< a row, you will earn a fine prize.\p
+< If you want to interrupt your\n
+< challenge, please save the game.\p
+< If you don't save before interrupting,\n
+< you will be disqualified.
+> A TENDA DE BATALHA DE SLATEPORT\n
+> realiza Batalhas com Troca usando\l
+> POKéMON de aluguel.\p
+> Primeiro, você recebe três POKéMON\n
+> emprestados só para este evento.\p
+> Com os POKéMON alugados, você disputa\n
+> uma BATALHA SIMPLES.\p
+> Se vencer, pode trocar um de seus\n
+> POKéMON alugados.\p
+> Continue batalhando e fazendo trocas.\n
+> Se vencer três vezes seguidas, ganhará\l
+> um belo prêmio.\p
+> Se precisar interromper o desafio,\n
+> salve o jogo.\p
+> Se sair sem salvar, você perde o direito\n
+> de continuar o desafio.
+
+@ SlateportCity_BattleTentLobby_Text_LookForwardToNextVisit
+< We look forward to your next visit.
+> Esperamos sua próxima visita.
+
+@ SlateportCity_BattleTentLobby_Text_WhichLevelMode
+< Which level do you wish to challenge?\n
+< Level 50 or Level 100?
+> Qual desafio deseja encarar? Nível 50\n
+> ou nível 100?
+
+@ SlateportCity_BattleTentLobby_Text_SaveBeforeChallenge
+< Before you begin your challenge,\n
+< I need to save data. Is that okay?
+> Antes de começar o desafio, preciso\n
+> salvar os dados. Tudo bem?
+
+@ SlateportCity_BattleTentLobby_Text_HoldMonsForSafekeeping
+< Okay, I will hold your POKéMON for\n
+< safekeeping while you compete.
+> Muito bem. Vou cuidar dos seus POKéMON\n
+> enquanto você compete.
+
+@ SlateportCity_BattleTentLobby_Text_StepThisWay
+< Please step this way.
+> Por aqui, por favor.
+
+@ SlateportCity_BattleTentLobby_Text_ReturnRentalMonsSaveResults
+< Thank you for participating!\p
+< I will return your POKéMON in exchange\n
+< for our rental POKéMON.\p
+< I must also save your event results.\n
+< Please wait.
+> Agradecemos sua participação!\p
+> Vou devolver seus POKéMON e recolher\n
+> os POKéMON alugados.\p
+> Também preciso salvar seus resultados.\n
+> Aguarde um momento.
+
+@ SlateportCity_BattleTentLobby_Text_ReturnMonsExchangeRentals
+< I will return your POKéMON in exchange\n
+< for our rental POKéMON.
+> Vou devolver seus POKéMON e recolher\n
+> os POKéMON alugados.
+
+@ SlateportCity_BattleTentLobby_Text_WonThreeMatchesReturnMons
+< Congratulations!\n
+< You've won three straight matches!\p
+< I will return your POKéMON in exchange\n
+< for our rental POKéMON.\p
+< I must also save your event results.\n
+< Please wait.
+> Parabéns! Você venceu três batalhas\n
+> seguidas!\p
+> Vou devolver seus POKéMON e recolher\n
+> os POKéMON alugados.\p
+> Também preciso salvar seus resultados.\n
+> Aguarde um momento.
+
+@ SlateportCity_BattleTentLobby_Text_AwardYouThisPrize
+< In recognition of your 3-win streak,\n
+< we award you this prize.
+> Por sua sequência de 3 vitórias, você\n
+> recebe este prêmio.
+
+@ SlateportCity_BattleTentLobby_Text_NoRoomInBagMakeRoom
+< Oh?\n
+< You seem to have no room for this.\p
+< Please make room in your BAG and\n
+< let me know.
+> Ah! Parece que não há espaço para isto.\p
+> Abra espaço na MOCHILA e me avise, por\n
+> favor.
+
+@ SlateportCity_BattleTentLobby_Text_BeenWaitingForYou
+< We've been waiting for you!\p
+< Before we resume your challenge,\n
+< I must save the game.
+> Estávamos esperando por você!\p
+> Antes de retomar o desafio, preciso\n
+> salvar o jogo.
+
+@ SlateportCity_BattleTentLobby_Text_DidntSaveBeforeQuitting
+< I'm sorry to say this, but you didn't\n
+< save before you quit playing last time.\p
+< As a result, you have been disqualified\n
+< from your challenge.
+> Sinto muito, mas da última vez você saiu\n
+> sem salvar o jogo.\p
+> Por isso, perdeu o direito de continuar\n
+> o desafio.
+
+@ SlateportCity_BattleTentLobby_Text_ReturnPersonalMons
+< We'll return your personal POKéMON.
+> Vamos devolver seus POKéMON.
+
+@ SlateportCity_BattleTentLobby_Text_ReceivedPrize
+< {PLAYER} received the prize\n
+< {STR_VAR_1}.
+> {PLAYER} recebeu o prêmio:\n
+> {STR_VAR_1}.
+
+@ SlateportCity_BattleTentLobby_Text_RulesAreListed
+< The Battle Swap rules are listed.
+> Aqui estão as regras das Batalhas com\n
+> Troca.
+
+@ SlateportCity_BattleTentLobby_Text_ReadWhichHeading
+< Which heading do you want to read?
+> Qual tópico deseja ler?
+
+@ SlateportCity_BattleTentLobby_Text_ExplainBasicRules
+< In a Battle Swap event, you may use\n
+< only three POKéMON.\p
+< Whether you are renting or swapping,\n
+< your team may not have two or more\l
+< of the same POKéMON.
+> Nas Batalhas com Troca, você só pode\n
+> usar três POKéMON.\p
+> Tanto no aluguel quanto nas trocas, a\n
+> equipe deve ter apenas um POKéMON de\l
+> cada espécie.
+
+@ SlateportCity_BattleTentLobby_Text_ExplainSwapPartnerRules
+< You may swap POKéMON only with\n
+< the TRAINER you have just defeated.\p
+< You may swap for only those POKéMON\n
+< used by the beaten TRAINER.
+> Você só pode trocar POKéMON com o\n
+> TREINADOR que acabou de derrotar.\p
+> Só é possível escolher entre os\n
+> POKéMON que ele usou na batalha.
+
+@ SlateportCity_BattleTentLobby_Text_ExplainSwapNumberRules
+< After every battle you win, you may\n
+< swap for one of your defeated\l
+< opponent's POKéMON.\p
+< You will not be able to swap POKéMON\n
+< with the third TRAINER in the event.
+> Após cada vitória, você pode fazer uma\n
+> troca por um dos POKéMON do adversário\l
+> que derrotou.\p
+> Não é possível trocar POKéMON com o\n
+> terceiro TREINADOR do evento.
+
+@ SlateportCity_BattleTentLobby_Text_ExplainSwapNotes
+< There are two key points to be aware\n
+< of when swapping POKéMON.\p
+< First, when swapping, you can't check\n
+< the stats of the POKéMON you are\l
+< about to receive.\p
+< Second, the POKéMON on your team\n
+< are lined up in sequence, depending on\l
+< the order in which you rented them.\p
+< This sequence remains unchanged\n
+< even when swaps are made.
+> Há dois detalhes importantes sobre a\n
+> troca de POKéMON.\p
+> Primeiro, na hora da troca, você não\n
+> pode consultar os atributos do POKéMON\l
+> que vai receber.\p
+> Segundo, os POKéMON da sua equipe\n
+> ficam alinhados na ordem em que você os\l
+> alugou.\p
+> Essa ordem não muda mesmo após as\n
+> trocas.
+
+@ SlateportCity_BattleTentLobby_Text_ExplainMonRules
+< The POKéMON of the SLATEPORT\n
+< BATTLE TENT are all rentals.\p
+< All rental POKéMON are kept at\n
+< Level 30.
+> Todos os POKéMON da TENDA DE BATALHA\n
+> DE SLATEPORT são de aluguel.\p
+> Todos os POKéMON alugados permanecem\n
+> no nível 30.
+
+@ SlateportCity_PokemonFanClub_Text_InterviewRequestHasName
+< Wow!\p
+< It's plain to see that you lavish your\n
+< love on your {STR_VAR_1}.\p
+< Okay, it's named {STR_VAR_2}.\p
+< Can I ask you a favor?\p
+< I'm a TV reporter, and I'm running\n
+< a survey on POKéMON.\p
+< Would you be willing to answer a few\n
+< simple questions for me?
+> Uau!\p
+> Dá pra ver que você dá muito carinho ao\n
+> seu {STR_VAR_1}.\p
+> Então o nome dele é {STR_VAR_2}.\p
+> Posso pedir um favor?\p
+> Trabalho na TV e estou fazendo uma\n
+> pesquisa sobre POKéMON.\p
+> Você poderia responder a algumas\n
+> perguntas simples?
+
+@ SlateportCity_PokemonFanClub_Text_HereGoesQuickAnswers
+< Great! Thank you!\p
+< Okay, here goes.\n
+< I just need quick answers, okay?
+> Ótimo! Agradeço muito!\p
+> Vamos lá. Só preciso de respostas\n
+> rápidas, tá?
+
+@ SlateportCity_PokemonFanClub_Text_DescribeFeelingsFirstMetMon
+< When you first met {STR_VAR_1},\n
+< what did you feel?\p
+< How would you describe your feelings\n
+< at the time?
+> O que sentiu quando conheceu\n
+> {STR_VAR_1}?\p
+> Como descreveria o que sentiu naquele\n
+> momento?
+
+@ SlateportCity_PokemonFanClub_Text_LikenMonToSomethingYouLike
+< Your {STR_VAR_1} is cared for lovingly.\p
+< If you were to liken it to something\n
+< that you like, what would it be?
+> Você cuida de {STR_VAR_1} com muito\n
+> carinho.\p
+> Se fosse comparar esse POKéMON a algo\n
+> de que gosta, o que seria?
+
+@ SlateportCity_PokemonFanClub_Text_WhatAttractedYouAboutMon
+< This question also relates to your\n
+< beloved {STR_VAR_1}.\p
+< What was it about {STR_VAR_1} that\n
+< attracted you?
+> Esta pergunta também é sobre seu\n
+> querido {STR_VAR_1}.\p
+> O que chamou sua atenção em\n
+> {STR_VAR_1}?
+
+@ SlateportCity_PokemonFanClub_Text_WhatDoPokemonMeanToYou
+< Okay, that makes sense.\p
+< The next question might be a little\n
+< on the tough side.\p
+< Here goes…\p
+< What do POKéMON mean to you?
+> Certo, faz sentido.\p
+> A próxima pergunta talvez seja um\n
+> pouco difícil.\p
+> Lá vai…\p
+> O que os POKéMON significam para você?
+
+@ SlateportCity_PokemonFanClub_Text_ThatsAllForInterview
+< I see!\p
+< Hmhm…\p
+< Okay!\n
+< Thanks for helping me out.\p
+< It was fun and enlightening\n
+< chatting with you.\p
+< It's possible that our interview will\n
+< end up on TV. Tune in and check!\p
+< Okay, that's all.\n
+< Bye-bye!
+> Entendi!\p
+> Hum, hum…\p
+> Muito bem! Agradeço pela ajuda.\p
+> Foi divertido conversar com você.\n
+> Aprendi muita coisa.\p
+> É possível que nossa entrevista passe\n
+> na TV. Fique de olho!\p
+> Por hoje é só. Tchau, tchau!
+
+@ SlateportCity_PokemonFanClub_Text_HereIfYouGetUrgeToTellMe
+< Oh, okay…\p
+< Well, if you get the urge to tell me\n
+< about POKéMON, I'll be here!
+> Ah, tudo bem…\p
+> Se der vontade de falar sobre POKéMON,\n
+> estarei por aqui!
+
+@ SlateportCity_PokemonFanClub_Text_EnjoyDoingInterviews
+< I enjoy this job--you get to learn\n
+< about POKéMON by doing interviews.
+> Gosto deste trabalho. Aprendo muito\n
+> sobre POKéMON nas entrevistas.
+
+@ SlateportCity_PokemonFanClub_Text_InterviewRequest
+< Hi, you seem to be very close to your\n
+< {STR_VAR_1}.\p
+< Do you know what?\n
+< I'm a TV reporter.\p
+< I travel around interviewing people\n
+< about POKéMON.\p
+< I'm wondering if you'd be willing to tell\n
+< me a little about your {STR_VAR_1}?
+> Oi! Parece que você e {STR_VAR_1} são\n
+> inseparáveis.\p
+> Sabe o que é? Trabalho como repórter de\n
+> TV.\p
+> Viajo por aí entrevistando as pessoas\n
+> sobre POKéMON.\p
+> Será que você poderia me contar um\n
+> pouquinho sobre {STR_VAR_1}?
+
+@ SlateportCity_PokemonFanClub_Text_TellMeAnythingAboutYourMon
+< Wow, thank you!\p
+< Okay, then, please tell me anything\n
+< you'd like about your {STR_VAR_1}.
+> Nossa, agradeço muito!\p
+> Então me conte o que quiser sobre\n
+> {STR_VAR_1}.
+
+@ SlateportCity_PokemonFanClub_Text_ThatsAllForInterview2
+< Wow…\n
+< That's an interesting account.\p
+< You really are tight with {STR_VAR_1},\n
+< aren't you?\p
+< I get the feeling that your account\n
+< will make a great TV story.\p
+< I promise that I'll turn this into\n
+< an entertaining show.\l
+< Keep your eyes out for it.\p
+< Okay, that's all.\n
+< Bye-bye!
+> Uau… Que história interessante!\p
+> Dá pra ver que você e {STR_VAR_1} são\n
+> muito próximos, né?\p
+> Acho que sua história vai render uma\n
+> ótima matéria na TV.\p
+> Prometo fazer um programa bem\n
+> divertido. Fique de olho!\p
+> Por hoje é só. Tchau, tchau!
+
+@ SlateportCity_OceanicMuseum_1F_Text_InterviewRequest
+< Oh?\n
+< Do you perhaps like POKéMON?\p
+< I'm on assignment with the TV network.\p
+< I'm gathering stories on POKéMON and\n
+< TRAINERS that occurred recently.\p
+< If you don't mind, could you tell me\n
+< something about yourself?
+> Ah! Por acaso você gosta de POKéMON?\p
+> Estou fazendo uma reportagem para a\n
+> TV.\p
+> Procuro histórias recentes sobre\n
+> POKéMON e TREINADORES.\p
+> Se não se importar, pode me contar um\n
+> pouco sobre você?
+
+@ SlateportCity_OceanicMuseum_1F_Text_InterviewRequestShort
+< I'm gathering stories on POKéMON and\n
+< TRAINERS that occurred recently.\p
+< If you don't mind, could you tell me\n
+< something about yourself?
+> Procuro histórias recentes sobre\n
+> POKéMON e TREINADORES.\p
+> Se não se importar, pode me contar um\n
+> pouco sobre você?
+
+@ SlateportCity_OceanicMuseum_1F_Text_TellMeExperienceInvolvingPokemon
+< Oh, you will?\n
+< Thank you!\p
+< Then, please, tell me anything of\n
+< interest that you experienced recently\l
+< involving POKéMON.
+> Ah, pode? Agradeço muito!\p
+> Então me conte algo interessante que\n
+> aconteceu com você e os POKéMON nos\l
+> últimos tempos.
+
+@ SlateportCity_OceanicMuseum_1F_Text_LetMeKnowIfYouHaveStory
+< Oh, I see…\p
+< Well, if you do have an interesting\n
+< story to tell, please let me know.
+> Ah, entendo…\p
+> Bom, se tiver uma história interessante\n
+> para contar, me avise.
+
+@ SlateportCity_OceanicMuseum_1F_Text_ThatsAllForInterview
+< Oh, what an uplifting story!\p
+< I'll be sure to get your story told\n
+< on television.\p
+< It should be aired sometime, I think,\n
+< so please look forward to it.
+> Ah, que história animadora!\p
+> Vou fazer questão de contar sua\n
+> história na TV.\p
+> Acho que vai ao ar em breve. Não perca!
+
+@ SlateportCity_OceanicMuseum_1F_Text_BetterWriteUpStory
+< Hmmm…\n
+< I've got a good story for a TV program.\p
+< I'd better write it up in a hurry!
+> Hum… Já tenho uma boa história para um\n
+> programa de TV.\p
+> Preciso pôr tudo no papel depressa!

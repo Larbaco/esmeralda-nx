@@ -1,0 +1,263 @@
+@ Route118_Text_StevenQuestions
+< STEVEN: Hi, {PLAYER}{KUN}!\p
+< It's me, STEVEN!\n
+< We met in the cave near DEWFORD.\p
+< Have you met many kinds of POKéMON\n
+< since I last saw you?\p
+< There are many, many kinds of POKéMON\n
+< in this wide world of ours.\p
+< If you wanted to raise only your\n
+< favorites, that's fine.\p
+< Perhaps you find it more fun to raise\n
+< all sorts of POKéMON.\p
+< As a TRAINER of POKéMON,\n
+< what do you think?\p
+< Of course, it's not any of my business.\p
+< It would be nice if we were to meet\n
+< again somewhere.
+> STEVEN: Oi, {PLAYER}{KUN}!\p
+> Sou eu, STEVEN! Nós nos conhecemos na\n
+> caverna perto de DEWFORD.\p
+> Conheceu muitos tipos de POKéMON\n
+> desde a última vez que nos vimos?\p
+> Neste nosso mundo imenso, há uma\n
+> variedade enorme de POKéMON.\p
+> Não tem problema se você quiser criar\n
+> só os seus favoritos.\p
+> Ou talvez ache mais divertido criar\n
+> POKéMON de todo tipo.\p
+> E você, que treina POKéMON, o que acha\n
+> disso?\p
+> Claro, não tenho nada com isso.\p
+> Seria bom se a gente se encontrasse de\n
+> novo por aí.
+
+@ Route118_Text_YouAgreeGoodRodIsGood
+< Hmm!\n
+< A GOOD ROD is really good!\p
+< Wouldn't you agree?
+> Hum! A VARA BOA é boa mesmo!\p
+> Não acha?
+
+@ Route118_Text_IdenticalMindsTakeThis
+< Hmm!\n
+< We're of identical minds!\p
+< Hmm!\n
+< Take this GOOD ROD!
+> Hum! Pensamos igualzinho!\p
+> Hum! Fique com esta VARA BOA!
+
+@ Route118_Text_TryYourLuckFishing
+< Wherever there's water, try your luck\n
+< at fishing.
+> Onde houver água, tente a sorte na\n
+> pescaria.
+
+@ Route118_Text_DontYouLikeToFish
+< Don't you like to fish?
+> Você não gosta de pescar?
+
+@ Route118_Text_TryCatchingMonWithGoodRod
+< Try catching all sorts of POKéMON\n
+< with your GOOD ROD.
+> Tente pegar POKéMON de todo tipo com\n
+> sua VARA BOA.
+
+@ Route118_Text_CanCrossRiversWithSurf
+< Even if there isn't a boat, you can\n
+< cross rivers and the sea if you have\l
+< a POKéMON that knows SURF.\p
+< POKéMON can be counted on to do so\n
+< much!
+> Mesmo sem barco, dá pra atravessar rios\n
+> e mares com um POKéMON que saiba\l
+> SURFAR.\p
+> A gente pode contar com os POKéMON pra\n
+> tanta coisa!
+
+@ Route118_Text_RouteSignMauville
+< ROUTE 118\n
+< {LEFT_ARROW} MAUVILLE CITY
+> ROTA 118\n
+> {LEFT_ARROW} CIDADE MAUVILLE
+
+@ Route118_Text_RouteSign119
+< ROUTE 118\n
+< {UP_ARROW} ROUTE 119
+> ROTA 118\n
+> {UP_ARROW} ROTA 119
+
+@ Route118_Text_RoseIntro
+< The aroma of flowers has a magical\n
+< power. It cleanses us body and soul.
+> O perfume das flores tem um poder\n
+> mágico. Purifica o corpo e a alma.
+
+@ Route118_Text_RoseDefeat
+< Oh, dear me.\n
+< I seem to have lost.
+> Ah, meu Deus. Acho que perdi.
+
+@ Route118_Text_RosePostBattle
+< Flowers, POKéMON…\n
+< I love whatever smells nice.\p
+< Stinky things…\n
+< I'll pass.
+> Flores, POKéMON… Adoro tudo que cheira\n
+> bem.\p
+> Coisas fedidas… Dispenso.
+
+@ Route118_Text_RoseRegister
+< Sniff… That odor--it's a POKéNAV!\n
+< We must register each other!
+> Snif… Esse cheiro… É de POKéNAV! Temos\n
+> que trocar registros!
+
+@ Route118_Text_RoseRematchIntro
+< Were you drawn here by the sweet\n
+< aroma?
+> Foi o aroma doce que trouxe você até\n
+> aqui?
+
+@ Route118_Text_RoseRematchDefeat
+< The power of aroma…\n
+< It didn't seem to do much.
+> O poder do aroma… Não adiantou muito.
+
+@ Route118_Text_RosePostRematch
+< If you use a sweet aroma properly,\n
+< POKéMON will be attracted by it.
+> Se souber usar o AROMA DOCE, você pode\n
+> atrair POKéMON.
+
+@ Route118_Text_PerryIntro
+< BIRD POKéMON that FLY elegantly in\n
+< the sky… They're the best!
+> Os POKéMON AVE que cortam o céu com\n
+> tanta elegância… São os melhores!
+
+@ Route118_Text_PerryDefeat
+< Urgh…\n
+< I crashed…
+> Argh… Que queda…
+
+@ Route118_Text_PerryPostBattle
+< You've got great POKéMON.\n
+< I'll have to train mine better.
+> Seus POKéMON são ótimos. Preciso\n
+> treinar melhor os meus.
+
+@ Route118_Text_ChesterIntro
+< Take flight!\n
+< My BIRD POKéMON!
+> Levantem voo, meus POKéMON AVE!
+
+@ Route118_Text_ChesterDefeat
+< They did take flight…
+> E não é que eles voaram?
+
+@ Route118_Text_ChesterPostBattle
+< If they'd get stronger, they'd be able\n
+< to fly more freely…
+> Se ficassem mais fortes, poderiam voar\n
+> com mais liberdade…
+
+@ Route118_Text_BarnyIntro
+< I'm a FISHERMAN, but also a TRAINER.\n
+< I'm raising the POKéMON I caught.
+> Sou PESCADOR, mas também sou\n
+> TREINADOR. Estou criando os POKéMON\l
+> que pesquei.
+
+@ Route118_Text_BarnyDefeat
+< I thought I was doing okay in my\n
+< training…
+> Achei que estava indo bem no treino…
+
+@ Route118_Text_BarnyPostBattle
+< I couldn't win by training POKéMON\n
+< while I fished…\p
+< Was I doing things in half measures?
+> Treinar meus POKéMON enquanto pescava\n
+> não deu certo…\p
+> Será que não me dediquei de verdade a\n
+> nenhuma das duas coisas?
+
+@ Route118_Text_WadeIntro
+< For FISHERMEN, equipment is the key.\p
+< But for TRAINERS, the key ingredients\n
+< are POKéMON and heart, of course!
+> Pra um PESCADOR, o segredo é o\n
+> equipamento.\p
+> Já pra um TREINADOR, o segredo está nos\n
+> POKéMON e no coração, claro!
+
+@ Route118_Text_WadeDefeat
+< I was beaten in heart?
+> Perdi no quesito coração?
+
+@ Route118_Text_WadePostBattle
+< Come to think of it, fishing is a battle\n
+< between a FISHERMAN and a POKéMON.
+> Pensando bem, pescar é uma batalha\n
+> entre um PESCADOR e um POKéMON.
+
+@ Route118_Text_DaltonIntro
+< Let my melody rock your soul!
+> Deixe a minha melodia sacudir a sua\n
+> alma!
+
+@ Route118_Text_DaltonDefeat
+< La-lalala…
+> Lá, lalalá…
+
+@ Route118_Text_DaltonPostBattle
+< An electric guitar doesn't always\n
+< have to be noisy…\p
+< It can be strummed to squeeze out\n
+< this heart-stirring melody…
+> Guitarra elétrica não precisa fazer\n
+> barulho o tempo todo…\p
+> É só dedilhar as cordas que sai uma\n
+> melodia de tocar o coração…
+
+@ Route118_Text_DaltonRegister
+< When I compose better melodies,\n
+< you have to come listen, okay?
+> Quando eu compuser melodias melhores,\n
+> venha ouvir, combinado?
+
+@ Route118_Text_DaltonRematchIntro
+< A melody from my POKéMON and me…\n
+< Let us deliver it to your soul.
+> Uma melodia minha e dos meus POKéMON…\n
+> Deixe a gente tocar sua alma.
+
+@ Route118_Text_DaltonRematchDefeat
+< La-lalala…
+> Lá, lalalá…
+
+@ Route118_Text_DaltonPostRematch
+< When I play, my emotions should reach\n
+< you through my electric guitar…
+> Quando eu toco, é pela guitarra que\n
+> minhas emoções chegam até você…
+
+@ Route118_Text_DeandreIntro
+< Go, go, go!\n
+< POKéMON 1, 2, and 3!
+> Vamos, vamos, vamos! POKéMON 1, 2 e 3!
+
+@ Route118_Text_DeandreDefeat
+< Come in, POKéMON! Are you okay?\n
+< POKéMON 1, 2, and 3?!
+> POKéMON, na escuta? Tudo bem? POKéMON\n
+> 1, 2 e 3?!
+
+@ Route118_Text_DeandrePostBattle
+< Isn't it cool that I have a POKéMON\n
+< battle team?\p
+< You can copy me--I don't mind!
+> Não é legal eu ter um esquadrão de\n
+> batalha POKéMON?\p
+> Pode copiar a ideia, eu não ligo!
