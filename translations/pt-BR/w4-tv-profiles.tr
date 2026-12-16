@@ -1,0 +1,714 @@
+@ LilycoveCity_PokemonTrainerFanClub_Text_WhatsYourOpinionOfTrainer
+< Hi, there!\p
+< I'm a big fan of {STR_VAR_1}.\n
+< What's your opinion of {STR_VAR_1}?
+> Oi, tudo bem?\p
+> Sou muito fã de {STR_VAR_1}. O que\n
+> você acha de {STR_VAR_1}?
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_ThatsWhatYouThink
+< I see, I see. That's what you think\n
+< about the TRAINER.
+> Sei, sei. Então é isso que você acha\n
+> desse TREINADOR.
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer
+< Have you completely forgotten\n
+< about {STR_VAR_1}?
+> Já se esqueceu de vez de\n
+> {STR_VAR_1}?
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_WhatsYourOpinionOfTrainer2
+< I'm a big fan of {STR_VAR_1}.\n
+< What's your opinion of {STR_VAR_1}?
+> Sou muito fã de {STR_VAR_1}. O que\n
+> você acha de {STR_VAR_1}?
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_HowStrongRateTrainer
+< How strong would you rate {STR_VAR_1}\n
+< on a scale of one hundred?
+> De zero a cem, que nota você daria para\n
+> a força de {STR_VAR_1}?
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_HaveYouForgottenTrainer2
+< Have you completely forgotten\n
+< about {STR_VAR_1}?
+> Já se esqueceu de vez de\n
+> {STR_VAR_1}?
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_YouShouldMeetTrainer
+< Oh, I see!\n
+< You should meet {STR_VAR_1} sometime.\l
+< I'm sure you'll become a fan, too!
+> Ah, entendi! Você devia conhecer\n
+> {STR_VAR_1} um dia. Aposto que vai\l
+> virar fã também!
+
+@ LilycoveCity_PokemonTrainerFanClub_Text_ThankYouIllShareThisInfo
+< I see, I see.\p
+< Thank you!\n
+< That's very useful to know.\p
+< I'll share this information with other\n
+< {STR_VAR_1} fans and discuss it.
+> Sei, sei.\p
+> Valeu! É muito bom saber disso.\p
+> Vou levar essa informação para os\n
+> outros fãs de {STR_VAR_1} e\l
+> conversar com eles.
+
+@ LilycoveCity_PokemonTrainerFanClub_HopeYouCatchTVSpecial
+< There's going to be a TV special on\n
+< {STR_VAR_1} very soon.\p
+< I hope you catch it!
+> Logo vai passar um especial sobre\n
+> {STR_VAR_1} na TV.\p
+> Não perca!
+
+@ gTVTrainerFanClubSpecialText00
+< TRAINER FAN CLUB\n
+< {STR_VAR_1} SPECIAL!\p
+< This is a special presentation for\n
+< the fans of {STR_VAR_1} all over HOENN!\p
+< Today, we ask the question, “What do\n
+< people think of {STR_VAR_1}?”\p
+< We posed the question to {STR_VAR_2}\n
+< as the TRAINER representative.\p
+< We asked, “In one word, how would\n
+< you describe {STR_VAR_1}?”\p
+< The reply: “{STR_VAR_3}.”\p
+< Kudos to {STR_VAR_2}!\n
+< What a perceptive opinion!\p
+< “{STR_VAR_3} {STR_VAR_1}.”\n
+< It has such a nice ring to it!\p
+< {STR_VAR_2} also scored {STR_VAR_1}'s\n
+< strength from 0 to 100.
+> FÃ-CLUBE DE TREINADORES\n
+> ESPECIAL DE {STR_VAR_1}!\p
+> Este programa é dedicado aos fãs de\n
+> {STR_VAR_1} em toda HOENN!\p
+> A pergunta de hoje é: “O que as pessoas\n
+> acham de {STR_VAR_1}?”\p
+> Quem respondeu em nome dos\n
+> TREINADORES foi {STR_VAR_2}.\p
+> Perguntamos: “Como você descreveria\n
+> {STR_VAR_1} em uma palavra?”\p
+> A resposta foi “{STR_VAR_3}”.\p
+> Parabéns, {STR_VAR_2}! Que\n
+> observação perspicaz!\p
+> “{STR_VAR_3} {STR_VAR_1}.” Até\n
+> que soa bem!\p
+> {STR_VAR_2} também deu uma nota de\n
+> 0 a 100 para a força de {STR_VAR_1}.
+
+@ gTVTrainerFanClubSpecialText01
+< The score was {STR_VAR_3} points!\n
+< That is a very high score indeed!\p
+< {STR_VAR_2} must obviously hold\n
+< {STR_VAR_1} in very high esteem.
+> A nota foi {STR_VAR_3}! Altíssima,\n
+> por sinal!\p
+> Pelo visto, {STR_VAR_2} tem\n
+> {STR_VAR_1} em alta conta.
+
+@ gTVTrainerFanClubSpecialText02
+< The score was {STR_VAR_3} points!\n
+< That is quite a good score.\p
+< {STR_VAR_2} must consider\n
+< {STR_VAR_1} to be a rival.
+> A nota foi {STR_VAR_3}! Uma nota e\n
+> tanto.\p
+> Para {STR_VAR_2}, {STR_VAR_1}\n
+> deve ser um rival à altura.
+
+@ gTVTrainerFanClubSpecialText03
+< The score was {STR_VAR_3} points!\n
+< That's a rather weak score.\p
+< {STR_VAR_2} must consider\n
+< {STR_VAR_1} to be a mere sidekick.
+> A nota foi {STR_VAR_3}! Uma nota\n
+> bem fraquinha.\p
+> Para {STR_VAR_2}, {STR_VAR_1}\n
+> deve ser só um coadjuvante.
+
+@ gTVTrainerFanClubSpecialText04
+< The score was {STR_VAR_3} point(s)!\n
+< That's a terrible score.\p
+< {STR_VAR_2} must consider\n
+< {STR_VAR_1} to be an underling.
+> A nota foi {STR_VAR_3}! Que nota\n
+> péssima!\p
+> Pelo visto, {STR_VAR_2} acha que\n
+> {STR_VAR_1} ainda tem muito chão\l
+> pela frente.
+
+@ gTVTrainerFanClubSpecialText05
+< There you have it, folks!\p
+< I think we all learned something\n
+< new about {STR_VAR_1}.\p
+< In closing, I'll leave you with\n
+< {STR_VAR_2}'s words.\p
+< {STR_VAR_3} {STR_VAR_1}!
+> É isso aí, pessoal!\p
+> Acho que todos aprendemos algo novo\n
+> sobre {STR_VAR_1}.\p
+> Para encerrar, deixo vocês com as\n
+> palavras de {STR_VAR_2}.\p
+> {STR_VAR_3} {STR_VAR_1}!
+
+@ gTVNameRaterText00
+< And now, it's time for…\n
+< THE NAME RATER SHOW.\p
+< I tell your POKéMON's fortune from\n
+< the nickname you've bestowed.\p
+< Advice is what I have to give, and it is\n
+< helpful advice that I offer.\p
+< Today, I shall do a reading of\n
+< the nickname {STR_VAR_3} of {STR_VAR_1}'s\l
+< POKéMON {STR_VAR_2}.\p
+< Hmhm…\p
+< Hmm…\n
+< This nickname is…
+> E agora, é hora do… SHOW DO AVALIADOR\n
+> DE NOMES!\p
+> Leio o futuro do seu POKéMON pelo\n
+> apelido que você deu a ele.\p
+> Vim dar conselhos, e pode apostar que\n
+> serão úteis.\p
+> Hoje vou analisar o apelido {STR_VAR_3},\n
+> do {STR_VAR_2} de {STR_VAR_1}.\p
+> Hum, hum…\p
+> Vejamos… Esse apelido é…
+
+@ gTVNameRaterText01
+< A nickname that hints at talent in many\n
+< different ways.\p
+< I urge this TRAINER to take courage\n
+< and take on many challenges.
+> Um apelido que indica talento em muitas\n
+> áreas.\p
+> Meu conselho ao TREINADOR é que crie\n
+> coragem e enfrente muitos desafios.
+
+@ gTVNameRaterText02
+< A nickname that perfectly complements\n
+< {STR_VAR_1}, the TRAINER's name.\p
+< It suggests that you will forge a fine\n
+< partnership with precise timing.
+> Um apelido que combina perfeitamente\n
+> com o nome do TREINADOR, {STR_VAR_1}.\p
+> Tudo indica que vocês vão formar uma\n
+> dupla e tanto, em perfeita sintonia.
+
+@ gTVNameRaterText03
+< A nickname fit for a unique individual\n
+< of a POKéMON!\p
+< If raised properly, this POKéMON's\n
+< uniqueness will bloom excessively!
+> Um apelido à altura de um POKéMON único!\p
+> Com os cuidados certos, toda a\n
+> originalidade desse POKéMON vai\l
+> florescer!
+
+@ gTVNameRaterText04
+< A nickname that will nurture the caring\n
+< and compassionate side of POKéMON.\p
+< If raised properly, this POKéMON will\n
+< come to exhibit real warmth!
+> Um apelido que vai cultivar o lado\n
+> carinhoso e gentil do POKéMON.\p
+> Com os cuidados certos, esse POKéMON\n
+> vai se tornar um doce!
+
+@ gTVNameRaterText05
+< A very fine nickname that hints at\n
+< greatness to come.\p
+< I am intrigued about what the future\n
+< holds in store for this POKéMON.
+> Um belo apelido, que promete grandes\n
+> feitos.\p
+> Fico curioso para saber o que o futuro\n
+> reserva a esse POKéMON.
+
+@ gTVNameRaterText06
+< A good nickname that should make the\n
+< POKéMON hale and hearty!\p
+< That POKéMON should remain fit and\n
+< robust for a long, long time.
+> Um bom apelido, que vai encher o\n
+> POKéMON de saúde e disposição!\p
+> Esse POKéMON deve continuar forte e\n
+> saudável por muito, muito tempo.
+
+@ gTVNameRaterText07
+< A good nickname that should make the\n
+< POKéMON very active!\p
+< I should think that this POKéMON will be\n
+< a strong performer in battles.
+> Um bom apelido, que vai deixar o POKéMON\n
+> cheio de energia!\p
+> Prevejo um ótimo desempenho desse\n
+> POKéMON em batalhas.
+
+@ gTVNameRaterText08
+< An appealing nickname that should make\n
+< the POKéMON very charming!\p
+< I don't doubt that this POKéMON will be\n
+< quite the charmer in POKéMON CONTESTS.
+> Um apelido cativante, que vai deixar o\n
+> POKéMON um encanto!\p
+> Não tenho dúvida de que esse POKéMON\n
+> vai arrasar nos CONCURSOS POKéMON.
+
+@ gTVNameRaterText09
+< The nickname {STR_VAR_1} is rooted by\n
+< the letter “{STR_VAR_3}.”\p
+< That letter is supported by the first\n
+< letter “{STR_VAR_2},” which gives it a solid sense\l
+< of presence as a nickname.
+> A letra “{STR_VAR_3}” é a base do\n
+> apelido {STR_VAR_1}.\p
+> Com o apoio da inicial “{STR_VAR_2}”, ela\n
+> dá ao apelido uma presença marcante.
+
+@ gTVNameRaterText10
+< The nickname {STR_VAR_1} is very\n
+< shapely in a pleasing manner.\p
+< The presence of the letters “{STR_VAR_2}” and\n
+< “{STR_VAR_3}”--now that is remarkably good!
+> O apelido {STR_VAR_1} tem uma forma\n
+> muito agradável.\p
+> E a presença das letras “{STR_VAR_2}” e\n
+> “{STR_VAR_3}” é um toque de mestre!
+
+@ gTVNameRaterText11
+% var STR_VAR_2=12
+% var STR_VAR_3=12
+< The nickname {STR_VAR_1}--it has a\n
+< sublime, flowing feel to it.\p
+< The flow from the initial letter “{STR_VAR_2}” to\n
+< “{STR_VAR_3}” is especially wonderful.
+> O apelido {STR_VAR_1} flui de um jeito\n
+> sublime.\p
+> Da inicial “{STR_VAR_2}” até a final\n
+> “{STR_VAR_3}”, a sonoridade é uma delícia.
+
+@ gTVNameRaterText12
+< Let's examine other examples of fine\n
+< nicknames, shall we?
+> Vamos examinar outros exemplos de bons\n
+> apelidos?
+
+@ gTVNameRaterText13
+< Try this example. Take a part of the\n
+< TRAINER name of {STR_VAR_1}, and end\l
+< up with the fine nickname {STR_VAR_2}{STR_VAR_3}.
+> Veja só. Se usarmos parte do nome do\n
+> TREINADOR, {STR_VAR_1}, teremos o belo\l
+> apelido {STR_VAR_2}{STR_VAR_3}.
+
+@ gTVNameRaterText14
+% var STR_VAR_2=30
+% var STR_VAR_3=30
+< The nickname {STR_VAR_2}{STR_VAR_3} would also work\n
+< quite well.
+> Que tal o apelido {STR_VAR_2}{STR_VAR_3}?\n
+> Também funcionaria muito bem.
+
+@ gTVNameRaterText15
+< The POKéMON's species name of\n
+< {STR_VAR_2} could be used as the basis\l
+< for making the nickname {STR_VAR_1}{STR_VAR_3}.
+> O nome da espécie, {STR_VAR_2}, pode\n
+> servir de base para criar o apelido\l
+> {STR_VAR_1}{STR_VAR_3}.
+
+@ gTVNameRaterText16
+% var STR_VAR_1=30
+% var STR_VAR_3=30
+< {STR_VAR_1}{STR_VAR_3} would also be an effective\n
+< nickname.
+> Outra boa opção de apelido\n
+> seria {STR_VAR_1}{STR_VAR_3}.
+
+@ gTVNameRaterText17
+% var STR_VAR_1=30
+% var STR_VAR_3=30
+< What should always be avoided is using\n
+< another POKéMON species name.\p
+< For instance, avoid taking the name of\n
+< {STR_VAR_2} to make the nickname {STR_VAR_1}{STR_VAR_3}.\l
+< That is unacceptable.
+> O que se deve evitar a todo custo é\n
+> usar o nome de outra espécie de\l
+> POKéMON.\p
+> Por exemplo, pegar o nome {STR_VAR_2} e\n
+> criar o apelido {STR_VAR_1}{STR_VAR_3}.\l
+> Isso é inadmissível.
+
+@ gTVNameRaterText18
+< I must say that {STR_VAR_1} is quite\n
+< a good nickname.\p
+< I hope that the TRAINER will continue\n
+< to treat {STR_VAR_1} with love.\p
+< That's it for today's show.\n
+< May we meet again.
+> Devo dizer que {STR_VAR_1} é um ótimo\n
+> apelido.\p
+> Que o TREINADOR continue tratando\n
+> {STR_VAR_1} com muito carinho.\p
+> Por hoje é só. Até nosso próximo\n
+> encontro.
+
+@ gTVPokemonAnglerText00
+< {STR_VAR_2} ANGLER\p
+< ANNOUNCER: Hello! Today, we'll get tips\n
+< on fishing for {STR_VAR_2}.\p
+< GURU, what advice can you give for\n
+< catching {STR_VAR_2}?\p
+< GURU: Hm? Catching {STR_VAR_2}?\n
+< Well, let me tell you, be patient and\l
+< wait. That's the bottom line.\p
+< Do you see {STR_VAR_1} over there?\n
+< That TRAINER makes a good example.\p
+< That TRAINER's already had\n
+< {STR_VAR_3} POKéMON get away.\p
+< But there {STR_VAR_1} waits. No giving up.\n
+< That's the law for catching {STR_VAR_2}.\p
+< ANNOUNCER: I see…\p
+< Oh! {STR_VAR_1} has finally landed an\n
+< elusive {STR_VAR_2}!\p
+< The TRAINER appears close to tears\n
+< out of sheer joy!\p
+< Seeing that elated look, I'm getting\n
+< the itch to go fishing, too!\p
+< Viewers, why not take this as a cue to\n
+< try some {STR_VAR_2} fishing?\p
+< Until our next broadcast, farewell and\n
+< good fishing to you all!
+> NA PESCA DE {STR_VAR_2}\p
+> LOCUTOR: Olá! Hoje vamos aprender\n
+> alguns truques para pescar\l
+> {STR_VAR_2}.\p
+> GURU, que dica você dá para fisgar\n
+> {STR_VAR_2}?\p
+> GURU: Hã? Fisgar {STR_VAR_2}? Olhe,\n
+> o segredo é ter paciência e esperar. É\l
+> só isso.\p
+> Está vendo {STR_VAR_1} ali? Eis um\n
+> bom exemplo.\p
+> Já escaparam nada menos que\n
+> {STR_VAR_3} POKéMON.\p
+> Mas lá está {STR_VAR_1}, esperando\n
+> sem desistir. É a regra de ouro pra\l
+> pescar {STR_VAR_2}.\p
+> LOCUTOR: Entendi…\p
+> Opa! {STR_VAR_1} enfim fisgou um\n
+> daqueles {STR_VAR_2} tão difíceis\l
+> de pegar!\p
+> Nosso TREINADOR está quase chorando\n
+> de alegria!\p
+> Vendo tanta felicidade, até eu fiquei\n
+> com vontade de pescar!\p
+> E você aí de casa, que tal aproveitar a\n
+> deixa e tentar pescar {STR_VAR_2}?\p
+> Até a próxima e boa pescaria a todos!
+
+@ gTVPokemonAnglerText01
+< {STR_VAR_2} ANGLER\p
+< ANNOUNCER: Hello! Today, we'll get tips\n
+< on fishing for {STR_VAR_2}.\p
+< GURU, what advice can you give for\n
+< catching {STR_VAR_2}?\p
+< GURU: Hm? Catching {STR_VAR_2}?\n
+< Well, let me tell you, use your fishing\l
+< ROD with vigor!\p
+< Do you see {STR_VAR_1} over there?\n
+< See how the ROD is handled?\p
+< That TRAINER's already caught\n
+< {STR_VAR_3} in a row.\p
+< ANNOUNCER: It's incredible!\n
+< It looks like a storm…\p
+< Seeing technique of that caliber, I'm\n
+< getting the itch to go fishing, too.\p
+< Viewers, why not take this as a cue to\n
+< try some {STR_VAR_2} fishing?\p
+< Until our next broadcast, farewell and\n
+< good fishing to you all!
+> NA PESCA DE {STR_VAR_2}\p
+> LOCUTOR: Olá! Hoje vamos aprender\n
+> alguns truques para pescar\l
+> {STR_VAR_2}.\p
+> GURU, que dica você dá para fisgar\n
+> {STR_VAR_2}?\p
+> GURU: Hã? Fisgar {STR_VAR_2}? Olhe,\n
+> tem que manejar a VARA com energia!\p
+> Está vendo {STR_VAR_1} ali? Repare\n
+> no jeito de usar a VARA.\p
+> Já foram {STR_VAR_3} capturas\n
+> seguidas.\p
+> LOCUTOR: Incrível! Parece um furacão…\p
+> Vendo uma técnica dessas, até eu fiquei\n
+> com vontade de pescar.\p
+> E você aí de casa, que tal aproveitar a\n
+> deixa e tentar pescar {STR_VAR_2}?\p
+> Até a próxima e boa pescaria a todos!
+
+@ gTVPokemonTodayFailedText00
+< Hello!\p
+< It's time for POKéMON TODAY!\p
+< BIG SIS: Hi! Is everyone peachy and\n
+< perky today?\p
+< Today, we're going to look at {STR_VAR_1}'s\n
+< POKéMON {STR_VAR_2}!\p
+< BIG BRO: Yeah! That's what we're going\n
+< to do!
+> Olá!\p
+> É hora de POKéMON HOJE!\p
+> MANA: Oi! Todo mundo de bem com a vida\n
+> hoje?\p
+> Hoje vamos conhecer o {STR_VAR_2}\n
+> de {STR_VAR_1}!\p
+> MANO: Isso aí! É o que vamos fazer!
+
+@ gTVPokemonTodayFailedText01
+< Oh!\n
+< Speaking of {STR_VAR_1}…\p
+< BIG SIS, I saw the TRAINER with my very\n
+< own eyes!\p
+< BIG SIS: Oh, what did you see?\p
+< BIG BRO: Well, I had to go on a trip to\n
+< {STR_VAR_2}.\p
+< That's when I happened to come across\n
+< {STR_VAR_1}, who was trying to catch the\l
+< POKéMON {STR_VAR_3}, but…
+> Ah! Por falar em {STR_VAR_1}…\p
+> MANA, eu vi esse TREINADOR com meus\n
+> próprios olhos!\p
+> MANA: Ah, é? E o que você viu?\p
+> MANO: Bom, tive que fazer uma viagem até\n
+> {STR_VAR_2}.\p
+> Foi aí que esbarrei em {STR_VAR_1},\n
+> que tentava pegar um {STR_VAR_3},\l
+> mas…
+
+@ gTVPokemonTodayFailedText02
+< The POKéMON managed to get away!\p
+< It ended up wasting this many\n
+< POKé BALLS: {STR_VAR_2}!\p
+< You should have seen the expression\n
+< of frustration on {STR_VAR_1}'s face when\l
+< the POKéMON took off!
+> O POKéMON conseguiu escapar!\p
+> Olha quantas POKé BOLAS foram pro lixo:\n
+> {STR_VAR_2}!\p
+> Você precisava ver a cara de\n
+> frustração de {STR_VAR_1} quando o\l
+> POKéMON fugiu!
+
+@ gTVPokemonTodayFailedText03
+< But {STR_VAR_1} goofed and made the\n
+< POKéMON faint!\p
+< It ended up wasting this many\n
+< POKé BALLS: {STR_VAR_2}!\p
+< You should have seen the expression\n
+< of stunned dismay on {STR_VAR_1}'s face\l
+< when the POKéMON fainted!
+> Mas {STR_VAR_1} se atrapalhou e\n
+> fez o POKéMON desmaiar!\p
+> Olha quantas POKé BOLAS foram pro lixo:\n
+> {STR_VAR_2}!\p
+> Você precisava ver a cara de espanto e\n
+> desânimo de {STR_VAR_1} quando o\l
+> POKéMON desmaiou!
+
+@ gTVPokemonTodayFailedText04
+< BIG SIS: Hey, there!\n
+< That's not nice!\p
+< You shouldn't be laughing at other\n
+< people's misfortune!\p
+< Oh, poor {STR_VAR_1}.\n
+< What a shame!\p
+< BIG BRO: That's true!\n
+< Sorry for laughing.
+> MANA: Ei, peraí! Isso não se faz!\p
+> Não se deve rir da desgraça alheia!\p
+> Ah, {STR_VAR_1}… Que pena!\p
+> MANO: Tem razão! Desculpe a risada.
+
+@ gTVPokemonTodayFailedText05
+< BIG SIS: Bufufu…\p
+< BIG BRO: Hey!\n
+< You just laughed, too!\p
+< BIG SIS: Huh?!\p
+< I didn't laugh!\n
+< Honestly, I didn't!\p
+< Oh, poor {STR_VAR_1}.\n
+< What a shame!\p
+< BIG BRO: …
+> MANA: Pufufu…\p
+> MANO: Ei! Você também riu!\p
+> MANA: Hã?!\p
+> Eu não ri! Juro que não!\p
+> Ah, {STR_VAR_1}… Que pena!\p
+> MANO: …
+
+@ gTVPokemonTodayFailedText06
+< BIG SIS: That's enough silliness!\n
+< Let's look at today's POKéMON…\p
+< Huh?\n
+< We're out of time already?\p
+< Aww!\n
+< We couldn't profile a POKéMON today!\p
+< BIG BRO: See you again next time!\p
+< BIG SIS: Hey, don't end the show\n
+< without me!
+> MANA: Chega de bobagem! Vamos ver o\n
+> POKéMON de hoje…\p
+> Hã? Já acabou o tempo?\p
+> Ah, não! Hoje nem deu pra apresentar um\n
+> POKéMON!\p
+> MANO: Até a próxima!\p
+> MANA: Ei, não encerre o programa sem\n
+> mim!
+
+@ gTVPokemonTodaySuccessfulText00
+< Hello!\p
+< It's time for POKéMON TODAY!\p
+< BIG SIS: Hi! Is everyone peachy and\n
+< perky today?\p
+< Today, we're going to look at {STR_VAR_1}'s\n
+< POKéMON {STR_VAR_2}!\p
+< BIG BRO: Yeah! That's what we're going\n
+< to do!
+> Olá!\p
+> É hora de POKéMON HOJE!\p
+> MANA: Oi! Todo mundo de bem com a vida\n
+> hoje?\p
+> Hoje vamos conhecer o {STR_VAR_2}\n
+> de {STR_VAR_1}!\p
+> MANO: Isso aí! É o que vamos fazer!
+
+@ gTVPokemonTodaySuccessfulText01
+< BIG SIS: {STR_VAR_1} gave the nickname\n
+< {STR_VAR_3} to the {STR_VAR_2}!\p
+< It sounds like {STR_VAR_3} is getting\n
+< good, loving care!
+> MANA: {STR_VAR_1} deu o apelido de\n
+> {STR_VAR_3} ao {STR_VAR_2}!\p
+> Parece que {STR_VAR_3} recebe\n
+> muito amor e carinho!
+
+@ gTVPokemonTodaySuccessfulText02
+< BIG BRO: The TRAINER had to throw this\n
+< many POKé BALLS to catch it: {STR_VAR_3}!\p
+< It finally took a single {STR_VAR_2}\n
+< to catch it!
+> MANO: Olha quantas POKé BOLAS o\n
+> TREINADOR teve que jogar:\l
+> {STR_VAR_3}!\p
+> No fim, bastou uma única\n
+> {STR_VAR_2} pra conseguir a\l
+> captura!
+
+@ gTVPokemonTodaySuccessfulText03
+< BIG SIS: If it was that easy to catch,\n
+< it must have been destiny that brought\l
+< {STR_VAR_1} and the {STR_VAR_2} together!
+> MANA: Se foi tão fácil capturar, só pode\n
+> ter sido o destino que uniu\l
+> {STR_VAR_1} e {STR_VAR_2}!
+
+@ gTVPokemonTodaySuccessfulText04
+< BIG SIS: Wow! That's so neat!\p
+< But you know what they say, a POKéMON\n
+< that takes a lot of effort to catch\l
+< earns the love of its TRAINER!
+> MANA: Uau! Que legal!\p
+> Mas sabe o que dizem? Quanto mais\n
+> trabalho dá pra capturar um POKéMON,\l
+> mais o TREINADOR se apega a ele!
+
+@ gTVPokemonTodaySuccessfulText05
+< BIG SIS: {STR_VAR_1}'s {STR_VAR_2} is a\n
+< memorable POKéMON because it took an\l
+< invaluable MASTER BALL to catch!\p
+< BIG BRO: Wow! That's mega-awesome!\p
+< BIG SIS: {STR_VAR_1} must have really\n
+< wanted that {STR_VAR_2}, for sure!
+> MANA: O {STR_VAR_2} de\n
+> {STR_VAR_1} é inesquecível! Pra\l
+> capturar esse POKéMON, foi preciso usar\l
+> uma valiosíssima BOLA MESTRA!\p
+> MANO: Nossa! Que coisa mais incrível!\p
+> MANA: {STR_VAR_1} devia querer\n
+> muito aquele {STR_VAR_2}!
+
+@ gTVPokemonTodaySuccessfulText06
+< BIG BRO: Then to give the nickname\n
+< {STR_VAR_3} to that {STR_VAR_2}…\p
+< You really get a good idea about\n
+< {STR_VAR_1}'s TRAINER sense.\p
+< BIG SIS: I second that notion!
+> MANO: E dar o apelido de {STR_VAR_3}\n
+> a esse {STR_VAR_2}…\p
+> Isso diz muito sobre o talento de\n
+> {STR_VAR_1} como TREINADOR.\p
+> MANA: Concordo em gênero, número e\n
+> grau!
+
+@ gTVPokemonTodaySuccessfulText07
+< If it were me, I'd give that nickname\n
+< to something like this {STR_VAR_3}!\p
+< BIG BRO: Whoa! That could be the start\n
+< of something new!
+> Eu daria esse apelido a um POKéMON como\n
+> este {STR_VAR_3}!\p
+> MANO: Opa! Será que vai virar moda?
+
+@ gTVPokemonTodaySuccessfulText08
+< {STR_VAR_2} the {STR_VAR_1}?\n
+< Doesn't that sound perfect?\p
+< The letters and everything--they\n
+< sound just right for the POKéMON\l
+< {STR_VAR_1}!\p
+< BIG BRO: Yeah, true, that!
+> {STR_VAR_2}, o {STR_VAR_1}?\n
+> Não soa perfeito?\p
+> Até as letras combinam direitinho com\n
+> um {STR_VAR_1}!\p
+> MANO: É verdade!
+
+@ gTVPokemonTodaySuccessfulText09
+< As far as I know, no TRAINER has ever\n
+< given the nickname {STR_VAR_2} to their\l
+< {STR_VAR_1}!\p
+< BIG BRO: That just goes to show what\n
+< great taste the TRAINER has in picking\l
+< nicknames!
+> Que eu saiba, nenhum TREINADOR deu o\n
+> apelido de {STR_VAR_2} ao seu\l
+> {STR_VAR_1} até hoje!\p
+> MANO: Isso mostra o bom gosto desse\n
+> TREINADOR pra escolher apelidos!
+
+@ gTVPokemonTodaySuccessfulText10
+< The next time I catch a POKéMON,\n
+< I should give it the name {STR_VAR_2}.\p
+< BIG BRO: Huh? Me, too!\n
+< I'll use the nickname {STR_VAR_2}, too!
+> Da próxima vez que eu pegar um POKéMON,\n
+> vou chamar de {STR_VAR_2}.\p
+> MANO: Hã? Eu também! Também vou usar o\n
+> apelido {STR_VAR_2}!
+
+@ gTVPokemonTodaySuccessfulText11
+< BIG SIS: Oh, no!\n
+< Look at the time!\p
+< Well, gang, this is it for today.\n
+< See you again next time!\p
+< BIG BRO: Remember, it could be your\n
+< POKéMON in the spotlight next time!
+> MANA: Ah, não! Olha a hora!\p
+> Bom, turma, por hoje é só. Até a próxima!\p
+> MANO: Lembre-se de que o próximo\n
+> destaque pode ser o seu POKéMON!

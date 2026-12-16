@@ -1,0 +1,839 @@
+@ LilycoveCity_ContestLobby_Text_InterviewRequest
+< Oh, hello! You were in a POKéMON\n
+< CONTEST, weren't you?\l
+< It's easy to tell from your POKéMON.\p
+< I'm a reporter. I'm working on a story\n
+< on POKéMON CONTESTS.\p
+< If I may, would you be willing to answer\n
+< a few questions?
+> Ah, olá! Você participou de um CONCURSO\n
+> POKéMON, né? É só olhar pro seu POKéMON\l
+> pra saber.\p
+> Sou repórter e estou fazendo uma\n
+> matéria sobre os CONCURSOS POKéMON.\p
+> Você poderia responder a umas\n
+> perguntas?
+
+@ LilycoveCity_ContestLobby_Text_DescribeContest
+< Oh, you will?\n
+< Thank you.\p
+< Briefly, how would you describe the\n
+< CONTEST you just entered?
+> Pode? Agradeço muito!\p
+> Em poucas palavras, como foi o CONCURSO\n
+> de que acabou de participar?
+
+@ LilycoveCity_ContestLobby_Text_WhatImageWhenYouHearX
+< Ah, I see.\n
+< That's a very edifying comment.\p
+< You get a good feel for what\n
+< the CONTEST was like.\p
+< I've got one last question.\p
+< When you hear the word “{STR_VAR_2},”\n
+< what image do you get?
+> Ah, entendi. Seu comentário foi bem\n
+> esclarecedor.\p
+> Já dá pra ter uma boa ideia de como foi o\n
+> CONCURSO.\p
+> Só mais uma pergunta.\p
+> Que imagem vem à sua cabeça quando\n
+> ouve a palavra “{STR_VAR_2}”?
+
+@ LilycoveCity_ContestLobby_Text_ThatsAllForInterview
+< I see!\p
+< So that's how you imagine the concept\n
+< of “{STR_VAR_2}” to be.\p
+< Thank you!\n
+< You've given me some good ideas.\p
+< I think I can write a good story on\n
+< POKéMON CONTESTS now.\p
+< Maybe, just maybe, this story will even\n
+< make it to television.\l
+< I hope you'll look forward to it!
+> Entendi!\p
+> Então é assim que você imagina o\n
+> conceito de “{STR_VAR_2}”.\p
+> Agradeço pela ajuda! Você me deu ótimas\n
+> ideias.\p
+> Agora acho que vai sair uma boa matéria\n
+> sobre os CONCURSOS POKéMON.\p
+> E quem sabe a matéria vai até parar na\n
+> TV? Fique de olho!
+
+@ LilycoveCity_ContestLobby_Text_PleaseDoShareStoryWithMe
+< Oh, too bad…\p
+< Well, if you come across a good story,\n
+< please do share it with me.
+> Ah, que pena…\p
+> Bom, se souber de alguma boa história,\n
+> conte pra mim.
+
+@ LilycoveCity_ContestLobby_Text_LookingForwardToNextContest
+< I'll be looking forward to your next\n
+< POKéMON CONTEST.
+> Mal posso esperar pelo seu próximo\n
+> CONCURSO POKéMON.
+
+@ gTVBravoTrainerText00
+< Yeah!\n
+< It's BRAVO TRAINER time!\p
+< Today, we're going to profile a POKéMON\n
+< belonging to {STR_VAR_1}.\p
+< Now, this POKéMON boasts a {STR_VAR_3}\n
+< Rank in the {STR_VAR_2} Category.
+> Aê! É hora de BRAVO, TREINADOR!\p
+> Hoje vamos conhecer um dos POKéMON de\n
+> {STR_VAR_1}.\p
+> Esse POKéMON já chegou ao nível\n
+> {STR_VAR_3} na categoria\l
+> {STR_VAR_2}.
+
+@ gTVBravoTrainerText01
+< Introducing {STR_VAR_2} the\n
+< {STR_VAR_1}!\p
+< The nickname {STR_VAR_2}…\p
+< Even the nickname exudes an air that\n
+< proclaims “{STR_VAR_3}”!
+> Com vocês, {STR_VAR_2}, o\n
+> {STR_VAR_1}!\p
+> Esse apelido, {STR_VAR_2}…\p
+> Até o apelido é a cara de\n
+> “{STR_VAR_3}”!
+
+@ gTVBravoTrainerText02
+< Anyway, when the TRAINER {STR_VAR_1}\n
+< entered the POKéMON in a CONTEST,\l
+< we managed to get a few impassioned\l
+< quotes about the trusty partner.
+> Quando {STR_VAR_1} inscreveu esse\n
+> POKéMON num CONCURSO, conseguimos\l
+> arrancar algumas declarações\l
+> apaixonadas sobre seu fiel parceiro.
+
+@ gTVBravoTrainerText03
+< Asked about the CONTEST afterwards,\n
+< {STR_VAR_1} happily replied with a huge\l
+< grin, “{STR_VAR_2}!”\p
+< Well, sure, {STR_VAR_1}'s POKéMON came in\n
+< number {STR_VAR_3} in the CONTEST.\p
+< That line perfectly suits {STR_VAR_1}\n
+< right now, I'd say!
+> Depois do CONCURSO, perguntamos o que\n
+> achou. Com um sorriso de orelha a\l
+> orelha, {STR_VAR_1} disse:\l
+> “{STR_VAR_2}!”\p
+> Claro! O POKéMON de {STR_VAR_1}\n
+> ficou em {STR_VAR_3}º lugar no\l
+> CONCURSO.\p
+> Eu diria que essa frase combina\n
+> direitinho com o momento de\l
+> {STR_VAR_1}!
+
+@ gTVBravoTrainerText04
+< Asked about the CONTEST afterwards,\n
+< {STR_VAR_1} replied with a tinge of\l
+< bitterness, “{STR_VAR_2}.”\p
+< Well, sure, {STR_VAR_1}'s POKéMON came in\n
+< number {STR_VAR_3} in the CONTEST.\p
+< {STR_VAR_1}'s disappointment comes across\n
+< loud and clear, I'd say!
+> Depois do CONCURSO, perguntamos o que\n
+> achou. Com certa amargura,\l
+> {STR_VAR_1} disse:\l
+> “{STR_VAR_2}.”\p
+> Também, o POKéMON de {STR_VAR_1}\n
+> ficou em {STR_VAR_3}º lugar no\l
+> CONCURSO.\p
+> Dá pra sentir daqui a decepção de\n
+> {STR_VAR_1}!
+
+@ gTVBravoTrainerText05
+< Wouldn't you also like to know what\n
+< {STR_VAR_1} imagines {STR_VAR_2} to be?\p
+< You bet we did!\n
+< So we asked, of course!\p
+< The answer is all perfectly condensed:\n
+< “{STR_VAR_3}!”\p
+< That's what the concept of {STR_VAR_2}\n
+< represents to {STR_VAR_1}!
+> Também quer saber o que\n
+> {STR_VAR_1} entende por\l
+> {STR_VAR_2}?\p
+> A gente queria, e muito! É claro que\n
+> perguntamos!\p
+> A resposta resumiu tudo:\n
+> “{STR_VAR_3}!”\p
+> É isso que {STR_VAR_2} representa\n
+> pra {STR_VAR_1}!
+
+@ gTVBravoTrainerText06
+< The last move {STR_VAR_2} used by\n
+< the {STR_VAR_1} is entirely about\l
+< “{STR_VAR_3}”!
+> O último golpe de {STR_VAR_1},\n
+> {STR_VAR_2}, tem tudo a ver com\l
+> “{STR_VAR_3}”!
+
+@ gTVBravoTrainerText07
+< Bravo, {STR_VAR_1}!\n
+< Bravo, {STR_VAR_2}!\p
+< I hope we can count on seeing\n
+< {STR_VAR_1} scale even greater heights!\p
+< That's all the time we have!\n
+< Until next time, see you!
+> Bravo, {STR_VAR_1}! Bravo,\n
+> {STR_VAR_2}!\p
+> Esperamos ver {STR_VAR_1} ir ainda\n
+> mais longe!\p
+> Nosso tempo acabou! Até a próxima!
+
+@ gTVBravoTrainerText08
+< Introducing the TRAINER's {STR_VAR_1}!
+> Com vocês, o {STR_VAR_1} do nosso\n
+> TREINADOR!
+
+@ BattleFrontier_BattleTowerLobby_Text_InterviewRequest
+< Hello! You're the TRAINER who just had\n
+< a battle, right?\p
+< I'm gathering interviews with TRAINERS\n
+< all over the place.\p
+< May I get a few words from you about\n
+< your impressions on battling?
+> Oi! Você acabou de batalhar, não foi?\p
+> Estou entrevistando TREINADORES por\n
+> toda parte.\p
+> Pode contar um pouco do que achou da\n
+> batalha?
+
+@ BattleFrontier_BattleTowerLobby_Text_HowDidBattleTowerTurnOut
+< You will? Really?\n
+< Thank you!\l
+< Then, uh…\p
+< How did things turn out in\n
+< the BATTLE TOWER today?\p
+< Were you satisfied with the battle?\n
+< Or are you unhappy?
+> Pode? É mesmo? Valeu! Então, vamos lá…\p
+> Como foi hoje na TORRE DE BATALHA?\p
+> Você gostou do resultado da batalha ou\n
+> ficou a desejar?
+
+@ BattleFrontier_BattleTowerLobby_Text_SorryWeDisturbedYou
+< Oh…\n
+< Sorry we disturbed you.\p
+< Please give us an interview the next\n
+< time you visit the BATTLE TOWER.
+> Ah… Desculpe o incômodo.\p
+> Quem sabe você nos dá uma entrevista\n
+> na próxima visita à TORRE DE BATALHA?
+
+@ BattleFrontier_BattleTowerLobby_Text_ObviousYouHadGreatBattle
+< Well, of course!\p
+< That unmistakable look of satisfaction\n
+< on your face…\p
+< It's obvious that you've had a great\n
+< battle.
+> Claro!\p
+> Essa cara de satisfação não engana\n
+> ninguém…\p
+> Dá pra ver que foi uma ótima batalha.
+
+@ BattleFrontier_BattleTowerLobby_Text_DifficultToMakeBattleTurnOutAsPlanned
+< Oh, I see…\p
+< Well, it certainly is difficult to make a\n
+< battle turn out exactly as planned.
+> Ah, entendo…\p
+> É difícil mesmo fazer tudo sair como\n
+> planejado numa batalha.
+
+@ BattleFrontier_BattleTowerLobby_Text_DescribeYourBattle
+< Oh, oh, may I ask one more question?\p
+< If you were to describe your\n
+< impressions about this battle with\l
+< one saying, what would it be?
+> Ah, posso fazer só mais uma pergunta?\p
+> Se fosse resumir sua impressão da\n
+> batalha em uma frase, qual seria?
+
+@ BattleFrontier_BattleTowerLobby_Text_ThatsGreatLine
+< Oh, that is stunningly cool!\p
+< That's a great line!\n
+< I hope you'll do great next time, too.\p
+< I hope to see you again!
+> Nossa, que demais!\p
+> Bela frase! Espero que você se saia bem\n
+> na próxima vez também.\p
+> Até a próxima!
+
+@ BattleFrontier_BattleTowerLobby_Text_SilentType
+< Oh, I see…\p
+< Still, being the silent type is also\n
+< cool, isn't it?\p
+< I hope you'll give me the opportunity\n
+< to share your thoughts again!
+> Ah, entendi…\p
+> Mas esse jeito de falar pouco também\n
+> tem seu charme, né?\p
+> Espero ter outra chance de ouvir o que\n
+> você tem a dizer!
+
+@ BattleFrontier_BattleTowerLobby_Text_LookingForwardToNextBattle
+< I'll be looking forward to your\n
+< next battle!
+> Mal posso esperar pela sua próxima\n
+> batalha!
+
+@ BravoTrainerBattleTower_Text_Intro
+< Yeah!\n
+< It's BRAVO TRAINER time!\p
+< Today, we're going to profile {STR_VAR_1},\n
+< who took the BATTLE TOWER challenge!\p
+< For the challenge, {STR_VAR_1} entered\n
+< one wicked {STR_VAR_2}.
+> Aê! É hora de BRAVO, TREINADOR!\p
+> Hoje vamos conhecer {STR_VAR_1},\n
+> que encarou o desafio da TORRE DE\l
+> BATALHA!\p
+> Para o desafio, {STR_VAR_1}\n
+> inscreveu um {STR_VAR_2} de\l
+> arrepiar.
+
+@ BravoTrainerBattleTower_Text_NewRecord
+< The pair set a new record of {STR_VAR_2} wins\n
+< in a row in {STR_VAR_1} competition!\l
+< Bravo, TRAINER!
+> A dupla bateu o recorde com\n
+> {STR_VAR_2} vitórias seguidas na\l
+> disputa de {STR_VAR_1}! Bravo,\l
+> TREINADOR!
+
+@ BravoTrainerBattleTower_Text_Lost
+< The twosome finally succumbed to\n
+< {STR_VAR_1} in match number {STR_VAR_2}.\l
+< Nice try, TRAINER!\p
+< But, hey, it's just bad luck to run into\n
+< {STR_VAR_1} so early in the challenge.\p
+< We asked the TRAINER for impressions\n
+< on the match with {STR_VAR_1}.
+> A dupla acabou perdendo para\n
+> {STR_VAR_1} na batalha de número\l
+> {STR_VAR_2}. Valeu a tentativa!\p
+> Mas que azar dar de cara com\n
+> {STR_VAR_1} logo no início do\l
+> desafio!\p
+> Perguntamos o que nosso TREINADOR\n
+> achou da batalha contra\l
+> {STR_VAR_1}.
+
+@ BravoTrainerBattleTower_Text_Won
+< The twosome won it all by defeating\n
+< {STR_VAR_1}'s {STR_VAR_2} thoroughly.\l
+< Bravo, TRAINER!\p
+< Knocking off even {STR_VAR_1}…\n
+< It defies belief! Simply astounding!\p
+< We asked the TRAINER for impressions\n
+< on the moment of glory.
+> A dupla levou o título com uma vitória\n
+> arrasadora sobre o {STR_VAR_2} de\l
+> {STR_VAR_1}. Bravo, TREINADOR!\p
+> Derrubar até {STR_VAR_1}… É de não\n
+> acreditar! Que espetáculo!\p
+> Perguntamos ao nosso TREINADOR como\n
+> foi esse momento de glória.
+
+@ BravoTrainerBattleTower_Text_LostFinal
+< After a string of wins, the pair finally\n
+< succumbed to {STR_VAR_1}'s {STR_VAR_2},\l
+< their final hurdle.\p
+< Nice try, TRAINER!\p
+< Still, you have to give credit.\n
+< You don't see many famous combinations\l
+< like {STR_VAR_1} and {STR_VAR_2}.\p
+< We asked the TRAINER for impressions\n
+< on battling the celebrity pair.
+> Depois de várias vitórias, a dupla\n
+> tropeçou no último obstáculo: o\l
+> {STR_VAR_2} de {STR_VAR_1}.\p
+> Valeu a tentativa!\p
+> Convenhamos, não é todo dia que se vê\n
+> uma dupla tão famosa quanto\l
+> {STR_VAR_1} e {STR_VAR_2}.\p
+> Perguntamos ao nosso TREINADOR como\n
+> foi enfrentar essa dupla de\l
+> celebridades.
+
+@ BravoTrainerBattleTower_Text_Satisfied
+< This is what the TRAINER had to say:\n
+< “I'm satisfied!”\p
+< Now isn't that a refreshing reply?\n
+< Bravo, TRAINER!\p
+< Isn't it out-and-out awesome to be\n
+< able to battle to full satisfaction?\p
+< I found out exactly how satisfied\n
+< when I heard the TRAINER say this:
+> E a resposta foi: “Fiquei feliz com o\n
+> resultado!”\p
+> Que bom ouvir isso! Bravo, TREINADOR!\p
+> Não é incrível poder batalhar e sair de\n
+> lá com essa satisfação toda?\p
+> Agora, só entendi o tamanho dessa\n
+> alegria quando ouvi o seguinte:
+
+@ BravoTrainerBattleTower_Text_Unsatisfied
+< This is what the TRAINER had to say:\n
+< “I'm not satisfied…”\p
+< Our TRAINER was obviously a little down\n
+< when that was uttered.\p
+< Still, it's not easy to be able to battle\n
+< with complete satisfaction, am I right?\p
+< Anyway, I found out how dissatisfied\n
+< our TRAINER was when I heard this:
+> E a resposta foi: “Não gostei do\n
+> resultado…”\p
+> Dava pra ver o desânimo na hora de\n
+> responder.\p
+> Também não é fácil sair de uma batalha\n
+> com a sensação de que deu tudo certo,\l
+> né?\p
+> Mas só entendi o tamanho da decepção\n
+> quando ouvi o seguinte:
+
+@ BravoTrainerBattleTower_Text_None1
+< None
+> Nenhum
+
+@ BravoTrainerBattleTower_Text_None2
+< None
+> Nenhum
+
+@ BravoTrainerBattleTower_Text_None3
+< None
+> Nenhum
+
+@ BravoTrainerBattleTower_Text_None4
+< None
+> Nenhum
+
+@ BravoTrainerBattleTower_Text_ResponseSatisfied
+< “{STR_VAR_1}.”\n
+< Now isn't that great?\p
+< It really expresses {STR_VAR_2}'s joy,\n
+< I'd say.\p
+< That battle with {STR_VAR_3} at the\n
+< end… It really was what you'd call\l
+< “{STR_VAR_1}”!
+> “{STR_VAR_1}.” Que beleza, hein?\p
+> Acho que isso expressa bem a alegria de\n
+> {STR_VAR_2}.\p
+> Aquela batalha no fim, contra\n
+> {STR_VAR_3}… Foi mesmo o que se\l
+> pode chamar de “{STR_VAR_1}”!
+
+@ BravoTrainerBattleTower_Text_ResponseUnsatisfied
+< “{STR_VAR_1}.”\n
+< Now isn't that fitting?\p
+< That battle with {STR_VAR_3} at the\n
+< end… You can't describe it as anything\l
+< else but “{STR_VAR_1}”!\p
+< {STR_VAR_2}'s disappointment comes across\n
+< loud and clear, I'd say!
+> “{STR_VAR_1}.” Caiu como uma luva,\n
+> né?\p
+> Aquela batalha no fim, contra\n
+> {STR_VAR_3}… Só tem um jeito de\l
+> descrever: “{STR_VAR_1}”!\p
+> Dá pra sentir daqui a decepção de\n
+> {STR_VAR_2}!
+
+@ BravoTrainerBattleTower_Text_Outro
+< Bravo, {STR_VAR_1}!\n
+< Bravo, {STR_VAR_2}!\p
+< I hope we can count on seeing\n
+< {STR_VAR_1} scale even greater heights!\p
+< That's all the time we have!\n
+< Until next time, see you!
+> Bravo, {STR_VAR_1}! Bravo,\n
+> {STR_VAR_2}!\p
+> Esperamos ver {STR_VAR_1} ir ainda\n
+> mais longe!\p
+> Nosso tempo acabou! Até a próxima!
+
+@ gTVFanClubOpinionsText00
+< WE ARE THE POKéMON FAN CLUB!\p
+< We're on the air!\p
+< On this program, we get your opinions,\n
+< and I shout them out on your behalf!\l
+< Isn't it a fantastic program concept?\p
+< Today, we bring you this report from\n
+< our reporter, who we sent out to the\l
+< POKéMON FAN CLUB.\p
+< So, just who is today's featured\n
+< POKéMON fan?\p
+< … … … … … … … …\p
+< {STR_VAR_1}!\p
+< So, let's hear what {STR_VAR_1} has to\n
+< say about {STR_VAR_3} the {STR_VAR_2}.\p
+< And, I will shout those words of love\n
+< out loud on TV!\p
+< Hoo-hah!\p
+< Let's shout!
+> SOMOS O FÃ-CLUBE POKéMON!\p
+> Estamos no ar!\p
+> Aqui você dá sua opinião e eu grito por\n
+> você! Não é uma ideia genial pra um\l
+> programa?\p
+> Hoje trazemos uma matéria da nossa\n
+> equipe, que foi até o FÃ-CLUBE POKéMON.\p
+> E quem é o fã de POKéMON em destaque\n
+> hoje?\p
+> … … … … … … … …\p
+> {STR_VAR_1}!\p
+> Vamos ouvir o que {STR_VAR_1} tem a\n
+> dizer sobre {STR_VAR_3}, o\l
+> {STR_VAR_2}.\p
+> E eu vou gritar essas declarações de\n
+> amor em alto e bom som na TV!\p
+> U-há!\p
+> Vamos gritar!
+
+@ gTVFanClubOpinionsText01
+< We asked {STR_VAR_1}, “When you first\n
+< laid eyes on your {STR_VAR_2}, what was\l
+< your initial thought?”\p
+< “{STR_VAR_3}!”\p
+< Yeahah! That's a mighty fine shout!\p
+< Doesn't it bring back memories of those\n
+< days long gone by?
+> Perguntamos a {STR_VAR_1}: “O que\n
+> você pensou quando viu seu\l
+> {STR_VAR_2} pela primeira vez?”\p
+> “{STR_VAR_3}!”\p
+> Aê! Que grito bonito!\p
+> Não dá saudade daqueles tempos que já\n
+> vão longe?
+
+@ gTVFanClubOpinionsText02
+< We asked {STR_VAR_1}, “If you were to\n
+< liken your {STR_VAR_2} to something,\l
+< it would be…”\p
+< … … … … … … … …\p
+< “{STR_VAR_3}!”\p
+< Whoah-oh, now that's an original idea!\p
+< You sure can sense the intensity of\n
+< feeling the TRAINER has for\l
+< {STR_VAR_2}.
+> Perguntamos a {STR_VAR_1}: “Se\n
+> fosse comparar seu {STR_VAR_2} com\l
+> alguma coisa, seria…”\p
+> … … … … … … … …\p
+> “{STR_VAR_3}!”\p
+> Opa! Que ideia original!\p
+> Dá pra sentir a força desse carinho\n
+> todo por {STR_VAR_2}.
+
+@ gTVFanClubOpinionsText03
+< And let's see…\n
+< What was it about that {STR_VAR_2}\l
+< that so attracted {STR_VAR_1}?\p
+< … … … … … … … …\p
+< “{STR_VAR_3}!”\p
+< Whoa! Such a spectacular declaration!\p
+< The TRAINER's love for the {STR_VAR_2}\n
+< comes across loud and clear!
+> E vamos ver… O que será que esse\n
+> {STR_VAR_2} tem que encantou\l
+> tanto {STR_VAR_1}?\p
+> … … … … … … … …\p
+> “{STR_VAR_3}!”\p
+> Uau! Que declaração espetacular!\p
+> Deu pra ouvir em alto e bom som o amor\n
+> desse TREINADOR por {STR_VAR_2}!
+
+@ gTVFanClubOpinionsText04
+< Hm? Oh, there's still more.\n
+< Let's check it out!\p
+< Let me see, now…\p
+< We asked {STR_VAR_1}, “What do POKéMON\n
+< mean to you?”\p
+< … … … … … …\p
+< “{STR_VAR_3}!”\p
+< Bravo!\p
+< That's the best shout I've had all day!\p
+< “{STR_VAR_3}!”\p
+< It makes you want to shout it out loud\n
+< again and again!\p
+< Now that we've had a great shout, it's\n
+< time to say good-bye until next time!\p
+< So, let's all have one last shout!\n
+< All together now…\p
+< “{STR_VAR_3}!”
+> Hã? Ah, ainda tem mais. Vamos conferir!\p
+> Deixa eu ver…\p
+> Perguntamos a {STR_VAR_1}: “O que\n
+> os POKéMON significam pra você?”\p
+> … … … … … …\p
+> “{STR_VAR_3}!”\p
+> Bravo!\p
+> Foi o melhor grito do dia!\p
+> “{STR_VAR_3}!”\p
+> Dá vontade de gritar de novo, sem parar!\p
+> Depois desse belo grito, chegou a hora\n
+> de dizer até a próxima!\p
+> Vamos dar um último grito! Todo mundo\n
+> junto…\p
+> “{STR_VAR_3}!”
+
+@ gTVFanClubText00
+< WE ARE THE POKéMON FAN CLUB!\p
+< We're on the air!\p
+< Today, we'll get rolling with the\n
+< POKéMON SURVEY CORNER.\p
+< Out of all the tales woven by POKéMON\n
+< and TRAINERS, what startling new drama\l
+< will grab our attention today?\p
+< Let me see…\p
+< This one!\p
+< We'll start with this letter!\p
+< It's a letter from {STR_VAR_1} about a\n
+< beloved {STR_VAR_2}.\p
+< Let's see how passionately our writer\n
+< can express love for the {STR_VAR_2}!\l
+< Hmhm…
+> SOMOS O FÃ-CLUBE POKéMON!\p
+> Estamos no ar!\p
+> Hoje vamos começar com a ENQUETE\n
+> POKéMON.\p
+> De tantas histórias que POKéMON e\n
+> TREINADORES vivem juntos, que novidade\l
+> de tirar o fôlego vai chamar nossa\l
+> atenção hoje?\p
+> Deixa eu ver…\p
+> Esta aqui!\p
+> Vamos começar por esta carta!\p
+> É uma carta de {STR_VAR_1} sobre\n
+> seu querido {STR_VAR_2}.\p
+> Vamos ver com que paixão essa carta\n
+> expressa o amor por {STR_VAR_2}!\l
+> Hum…
+
+@ gTVFanClubText01
+< Whoah!\n
+< What an amazing letter!
+> Uau! Que carta incrível!
+
+@ gTVFanClubText02
+< I loved it, so here it is again!
+> Gostei tanto que vou ler de novo!
+
+@ gTVFanClubText03
+< A great letter bears reading over\n
+< and over!
+> Uma carta dessas merece ser lida várias\n
+> vezes!
+
+@ gTVFanClubText04
+< The bit “{STR_VAR_3},” that really\n
+< accentuates emotional impact!\p
+< It's a great letter that has real\n
+< heartfelt depth!
+> O trecho “{STR_VAR_3}” dá ainda\n
+> mais emoção à carta!\p
+> Que carta linda! Dá pra ver que veio do\n
+> fundo do coração!
+
+@ gTVFanClubText05
+< Especially that “{STR_VAR_3}” bit!\p
+< I love how “{STR_VAR_3}” is used!
+> Principalmente a parte do\n
+> “{STR_VAR_3}”!\p
+> Adorei o uso de “{STR_VAR_3}”!
+
+@ gTVFanClubText06
+< By the way, and it's not important,\n
+< but “{STR_VAR_3}” is a great saying.\p
+< I've been using “{STR_VAR_3}” a lot\n
+< in conversations lately.
+> Aliás, pode até parecer bobagem, mas\n
+> “{STR_VAR_3}” é uma ótima\l
+> expressão.\p
+> Ando usando muito “{STR_VAR_3}”\n
+> nas conversas.
+
+@ gTVFanClubText07
+< If I had to score this letter,\n
+< I'd give it {STR_VAR_3} points.\p
+< Next time, I'll be expecting an even\n
+< better letter, {STR_VAR_1}!\p
+< A-whoops, will you look at the time?\n
+< Time to say good-bye until next time!
+> Se fosse dar uma nota pra essa carta,\n
+> eu daria {STR_VAR_3} pontos.\p
+> Da próxima vez, espero uma carta ainda\n
+> melhor, {STR_VAR_1}!\p
+> Opa, já viu que horas são? É hora de\n
+> dizer até a próxima!
+
+@ gTVRecentHappeningsText00
+< Hello, it's time for RECENT HAPPENINGS.\p
+< For POKéMON TRAINERS, every day\n
+< is a storybook tale.\p
+< What we want to do is to introduce you\n
+< to some of these POKéMON tales.\p
+< Today, we bring you the story\n
+< of the TRAINER {STR_VAR_1}.\p
+< What did {STR_VAR_1} experience recently?\n
+< Let's find out.\p
+< Let's see…
+> Olá! É hora de ÚLTIMAS NOVIDADES.\p
+> Para quem treina POKéMON, todo dia é\n
+> uma história digna de um livro.\p
+> E queremos contar algumas dessas\n
+> histórias com POKéMON pra vocês.\p
+> Hoje vamos conhecer a história de\n
+> {STR_VAR_1}.\p
+> O que será que aconteceu com\n
+> {STR_VAR_1} nos últimos dias?\l
+> Vamos descobrir.\p
+> Vejamos…
+
+@ gTVRecentHappeningsText01
+< Wasn't that enlightening?\p
+< The story gives you a clear idea of what\n
+< {STR_VAR_1} has experienced recently.\l
+< It's as if we were there as witnesses!
+> Deu pra entender bem, né?\p
+> A história dá uma ideia clara do que\n
+> {STR_VAR_1} viveu nos últimos dias.\l
+> É como se a gente estivesse lá!
+
+@ gTVRecentHappeningsText02
+< “{STR_VAR_3}.” That\n
+< accents the tale and gives it depth.
+> “{STR_VAR_3}.” Isso dá destaque e\n
+> profundidade à história.
+
+@ gTVRecentHappeningsText03
+< “{STR_VAR_3}.”\n
+< That gives the tale a sense of place.\l
+< It lets us envision the tale's setting.
+> “{STR_VAR_3}.” Isso nos situa na\n
+> história. Dá até pra imaginar o cenário.
+
+@ gTVRecentHappeningsText04
+< The “{STR_VAR_3}”\n
+< section of the tale is very expressive.
+> O trecho “{STR_VAR_3}” é muito\n
+> expressivo.
+
+@ gTVRecentHappeningsText05
+< {STR_VAR_1} has recounted a wonderful\n
+< tale involving POKéMON.\p
+< And now {STR_VAR_1}'s tale is indelibly\n
+< etched into your soul, too.\p
+< That's it for today.\n
+< Please tune in next time.
+> {STR_VAR_1} nos contou uma bela\n
+> história envolvendo POKéMON.\p
+> E agora a história de {STR_VAR_1}\n
+> ficou gravada para sempre no seu\l
+> coração também.\p
+> Por hoje é só. Até a próxima!
+
+@ gTVMassOutbreakText00
+< Greetings!\n
+< It's time for POKéMON NEWS.\p
+< We've just received word of a very\n
+< rare occurrence.\p
+< There have been reports of a mass\n
+< outbreak of {STR_VAR_2} in the vicinity\l
+< of {STR_VAR_1}.\p
+< {STR_VAR_2}, as you're probably aware,\n
+< is known as a POKéMON that's rare\l
+< and hard to find.\p
+< It sounds like a rare opportunity to\n
+< see the mystifying outbreak of\l
+< {STR_VAR_2} in the wild.\p
+< That's the news on POKéMON NEWS.
+> Olá! Está no ar o NOTÍCIAS POKéMON.\p
+> Acabamos de receber a notícia de um\n
+> acontecimento raríssimo.\p
+> Há relatos de uma grande concentração\n
+> de {STR_VAR_2} nas imediações de\l
+> {STR_VAR_1}.\p
+> Como você deve saber, {STR_VAR_2}\n
+> é um POKéMON raro e difícil de\l
+> encontrar.\p
+> Parece uma oportunidade única de ver\n
+> essa misteriosa reunião de\l
+> {STR_VAR_2} na natureza.\p
+> Por hoje é só no NOTÍCIAS POKéMON.
+
+@ gTV3CheersForPokeblocksText00
+< MC: We hope you're in good cheer,\n
+< “3 CHEERS FOR {POKEBLOCK}S” is here!\p
+< Today, we examine the {POKEBLOCK} blended\n
+< by {STR_VAR_1} and associates.\p
+< Without any delay, let me feed it\n
+< to my gourmet POKéMON GULPIN.\p
+< … … … … … …\n
+< … … … … … …
+> APRESENTADOR: Pode comemorar, “VIVA OS\n
+> {POKEBLOCK}S” está no ar!\p
+> Hoje vamos provar o {POKEBLOCK} preparado\n
+> por {STR_VAR_1} e companhia.\p
+> Sem mais demora, vou servir a iguaria ao\n
+> meu POKéMON especialista em sabores,\l
+> GULPIN.\p
+> … … … … … …\n
+> … … … … … …
+
+@ gTV3CheersForPokeblocksText01
+< GULPIN: Gubi! Gubii!\p
+< MC: And the verdict is very {STR_VAR_1}!\n
+< GULPIN says it tastes “{STR_VAR_2}!”\p
+< Thank you so much, {STR_VAR_3}!
+> GULPIN: Gubi! Gubii!\p
+> APRESENTADOR: O veredito é “muito\n
+> {STR_VAR_1}”! GULPIN diz que o\l
+> gosto é “{STR_VAR_2}”!\p
+> Agradecemos muito, {STR_VAR_3}!
+
+@ gTV3CheersForPokeblocksText02
+< {STR_VAR_1}'s blending performance\n
+< left something to be desired.\p
+< If this TRAINER could blend better,\n
+< the {POKEBLOCK} would be much tastier.
+> O desempenho de {STR_VAR_1} na\n
+> mistura deixou a desejar.\p
+> Com um pouco mais de prática, o {POKEBLOCK}\n
+> ficaria bem mais gostoso.
+
+@ gTV3CheersForPokeblocksText03
+< GULPIN: Gubi! Gubii!\p
+< MC: Hmm… It's too {STR_VAR_1}.\n
+< GULPIN says it tastes “{STR_VAR_2}!”\p
+< It looks like {STR_VAR_3}'s errors\n
+< hurt the blending quality…
+> GULPIN: Gubi! Gubii!\p
+> APRESENTADOR: Hum… Ficou\n
+> {STR_VAR_1} demais. GULPIN diz que\l
+> o gosto é “{STR_VAR_2}”!\p
+> Parece que os erros de {STR_VAR_3}\n
+> prejudicaram a mistura…
+
+@ gTV3CheersForPokeblocksText04
+< It's too bad that {STR_VAR_1}'s\n
+< leading effort went to waste.\p
+< Let's hope {STR_VAR_2} can turn in\n
+< a better showing next time!
+> Que pena ver todo o esforço de\n
+> {STR_VAR_1}, que ficou em primeiro\l
+> lugar, ir por água abaixo.\p
+> Vamos torcer pra que {STR_VAR_2}\n
+> se saia melhor da próxima vez!
+
+@ gTV3CheersForPokeblocksText05
+< Tune in next time!\n
+< Our slogan is “3 CHEERS FOR {POKEBLOCK}S!”
+> Até a próxima! Nosso lema é “VIVA OS\n
+> {POKEBLOCK}S”!

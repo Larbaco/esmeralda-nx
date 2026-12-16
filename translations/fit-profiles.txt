@@ -736,3 +736,70 @@ use blend_result key src/berry_blender.c:sText_Ranking
 use blend_tail key src/berry_blender.c:sText_HasNoBerriesToPut
 use blend_tail key src/berry_blender.c:sText_ApostropheSPokeblockCaseIsFull
 use field file src/berry_blender.c
+
+# --- Wave 4: TV shows and interviews (data/text/tv.inc), the apprentices (data/text/apprentice.inc) ---
+# src/tv.c prints every show with ShowFieldMessage and the interviews are field messages: the field box.
+# The TV shows of data/text/tv.inc (tvA) and the Contest Lady's show: every text is printed by
+# src/tv.c with ShowFieldMessage, the field message box (208 dots, two lines, \l scrolls).
+use field key gTVSecretBaseVisitText*
+use field key gTVPokemonLotteryWinnerFlashReportText*
+use field key gTVThePokemonBattleSeminarText*
+use field key gTVTrainerFanClubText*
+use field key TVSpotTheCuties_Text_*
+use field key gTVPokemonNewsBattleFrontierText*
+use field key gTVWhatsNo1InHoennTodayText*
+use field key gTVSafariFanClubText*
+use field key gTVPokemonBattleUpdateText*
+use field key gTVInSearchOfTrainersText*
+use field key ContestLadyShow_Text_*
+
+# Widths of what the code puts in the STR_VARs (player names, nicknames and species 60 dots by default).
+# Secret base visit: STR_VAR_2 and 3 are decoration names (16 letters, the widest English one is 87 dots).
+var key gTVSecretBaseVisitText0[1-7] STR_VAR_2=96 STR_VAR_3=96
+# ... and for the visitor's mon: species in 2, a move name (12 letters, 72 dots) in 3.
+var key gTVSecretBaseVisitText09 STR_VAR_3=72
+var key gTVSecretBaseVisitText1[0-2] STR_VAR_3=72
+# Lottery: 2 is gText_Jackpot/First/Second/Third (the catalog's "de terceiro lugar" is 89 dots), 3 an item name (75).
+var key gTVPokemonLotteryWinnerFlashReportText00 STR_VAR_2=90 STR_VAR_3=78
+# Battle seminar: species and move names; the lists of moves put three in 1, 2 and 3.
+var key gTVThePokemonBattleSeminarText0[1-6] STR_VAR_1=72 STR_VAR_2=72 STR_VAR_3=72
+# Fan club slogan: two Easy Chat words, 12 letters each.
+var key gTVTrainerFanClubText11 STR_VAR_2=80 STR_VAR_3=80
+# Spot the cuties: STR_VAR_3 is a ribbon count of two digits.
+var key TVSpotTheCuties_Text_Ribbons* STR_VAR_3=24
+# Battle Frontier news: STR_VAR_2 a streak or room count, species names in 1, 2 and 3 of the last texts.
+var key gTVPokemonNewsBattleFrontierText0[1-9] STR_VAR_2=48
+var key gTVPokemonNewsBattleFrontierText1[0-3] STR_VAR_2=48
+# What's no. 1: STR_VAR_2 is a count (up to five digits).
+var key gTVWhatsNo1InHoennTodayText0[1-7] STR_VAR_2=48
+# Safari fan club: STR_VAR_2 is a count of two or three digits.
+var key gTVSafariFanClubText0* STR_VAR_2=30
+# Battle update: STR_VAR_3 is SINGLE or DOUBLE (catalog: SIMPLES, DUPLA), a species or a move.
+var key gTVPokemonBattleUpdateText01 STR_VAR_3=48
+var key gTVPokemonBattleUpdateText02 STR_VAR_3=72
+var key gTVPokemonBattleUpdateText06 STR_VAR_3=72
+# In search of trainers: 1 is a map name (the widest is 99 dots), then species, a move, an Easy Chat word.
+var key gTVInSearchOfTrainersText00 STR_VAR_1=100
+var key gTVInSearchOfTrainersText03 STR_VAR_1=60 STR_VAR_2=72 STR_VAR_3=60
+var key gTVInSearchOfTrainersText08 STR_VAR_1=80
+var key ContestLadyShow_Text_Intro STR_VAR_1=120
+# Secret Base Secrets, Contest Live Updates (tv.inc) and Gabby and Ty's lines: src/tv.c prints the
+# shows with ShowFieldMessage and data/scripts/gabby_and_ty.inc uses msgbox/trainerbattle, all in the
+# field message box (208 dots, two lines, \l scrolls).
+use field key TVSecretBaseSecrets_Text_*
+use field key ContestLiveUpdates_Text_*
+use field key GabbyAndTy_Text_*
+
+# Secret Base Secrets: STR_VAR_3 of TookXSteps is the step counter (a u16, five digits at most);
+# STR_VAR_2 of UsedBag is an item name (14 letters, 96 dots as tvA sizes it).
+var key TVSecretBaseSecrets_Text_TookXStepsBeforeLeaving STR_VAR_3=40
+var key TVSecretBaseSecrets_Text_UsedBag STR_VAR_2=96
+# Contest Live Updates: STR_VAR_1 of the intro is a contest name (the catalog's longest, CONCURSO DE ESPERTEZA, ~130 dots).
+var key ContestLiveUpdates_Text_Intro STR_VAR_1=134
+# ... STR_VAR_3 of MoveWonderful is a move name (12 letters, 72 dots as tvA sizes it).
+var key ContestLiveUpdates_Text_MoveWonderful STR_VAR_3=72
+# Gabby and Ty: STR_VAR_1 is one Easy Chat word (12 letters at most).
+var key GabbyAndTy_Text_QuoteFromLastInterview STR_VAR_1=80
+# Name Rater and the other shows of the earlier pass: no more specific rule above applies.
+use field file data/text/tv.inc
+

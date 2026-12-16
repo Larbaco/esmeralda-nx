@@ -1,0 +1,1618 @@
+@ gTVSecretBaseVisitText00
+< Hello, folks!\n
+< It's time again for\l
+< a SECRET BASE VISIT.\p
+< Today, we visit the SECRET BASE\n
+< of {STR_VAR_1}.\p
+< How has {STR_VAR_1} personalized\n
+< the SECRET BASE?\p
+< Let's find out!\n
+< … … … … … …
+> Olá, pessoal!\n
+> É hora de mais uma\l
+> VISITA À BASE SECRETA.\p
+> Hoje, vamos até a BASE SECRETA\n
+> de {STR_VAR_1}.\p
+> Como {STR_VAR_1} personalizou\n
+> a BASE SECRETA?\p
+> Vamos descobrir!\n
+> … … … … … …
+
+@ gTVSecretBaseVisitText01
+< Oh!\n
+< How marvelous!\p
+< This {STR_VAR_2}…\n
+< It's not what one would expect to\l
+< find here!
+> Oh!\n
+> Que maravilha!\p
+> {STR_VAR_2}…\n
+> Não é o que se esperaria encontrar\l
+> aqui!
+
+@ gTVSecretBaseVisitText02
+< Oh!\n
+< How remarkable!\p
+< There isn't a single piece\n
+< of furniture or interior goods!\p
+< Mere mortals couldn't hope to\n
+< imitate this bold statement!\p
+< It's simple, but it bursts, yes,\n
+< bursts with wildness!\p
+< My hat's off to you, {STR_VAR_1}.\n
+< It had to be you!
+> Oh!\n
+> Que notável!\p
+> Não há um único móvel nem item\n
+> de decoração!\p
+> Meros mortais jamais conseguiriam\n
+> imitar essa declaração ousada!\p
+> É simples, mas transborda, sim,\n
+> transborda selvageria!\p
+> Tiro o chapéu para você, {STR_VAR_1}.\n
+> Só podia ser você!
+
+@ gTVSecretBaseVisitText03
+< Oh! I see!\n
+< With perfect clarity, I see it!\p
+< This {STR_VAR_2} being here…\n
+< It sends an effective message!
+> Oh! Entendi!\n
+> Com perfeita clareza, eu entendi!\p
+> {STR_VAR_2} aqui, nesse lugar…\n
+> Isso transmite uma mensagem e tanto!
+
+@ gTVSecretBaseVisitText04
+< Oh! I see!\n
+< With perfect clarity, I see it!\p
+< This space is kept deliberately\n
+< clear of interior items!\p
+< It sends an effective message!
+> Oh! Entendi!\n
+> Com perfeita clareza, eu entendi!\p
+> Este espaço foi deixado vazio de\n
+> propósito, sem itens de decoração!\p
+> Isso transmite uma mensagem e tanto!
+
+@ gTVSecretBaseVisitText05
+< Wheeew!\p
+< The pairing of the {STR_VAR_2}\n
+< with the {STR_VAR_3}!\p
+< It's a dream combination if there\n
+< ever was one!
+> Uau!\p
+> A combinação de {STR_VAR_2}\n
+> com {STR_VAR_3}!\p
+> Se existe uma combinação dos sonhos,\n
+> é essa!
+
+@ gTVSecretBaseVisitText06
+< Wheeew!\p
+< The placement of this {STR_VAR_2}\n
+< right here…\p
+< It has a presence that fills\n
+< the entire SECRET BASE!
+> Uau!\p
+> A posição de {STR_VAR_2}\n
+> bem aqui…\p
+> Tem uma presença que preenche\n
+> toda a BASE SECRETA!
+
+@ gTVSecretBaseVisitText07
+< Wheeew!\p
+< There's nothing in place here.\p
+< This empty space has an effect on\n
+< the entire SECRET BASE.
+> Uau!\p
+> Aqui não há nada no lugar.\p
+> Esse espaço vazio tem um efeito sobre\n
+> toda a BASE SECRETA.
+
+@ gTVSecretBaseVisitText08
+< Oh!\n
+< Here comes {STR_VAR_1}!\l
+< Let's challenge the TRAINER!\p
+< … … … … … …\n
+< … … … … … …
+> Oh!\n
+> Lá vem {STR_VAR_1}!\l
+> Vamos desafiar o TREINADOR!\p
+> … … … … … …\n
+> … … … … … …
+
+@ gTVSecretBaseVisitText09
+< Sigh…\n
+< I've got to hand it to {STR_VAR_1}.\p
+< The TRAINER's POKéMON were truly\n
+< worthy of the CHAMPION's title.\p
+< They gave ample proof of {STR_VAR_1}'s\n
+< toughness as a TRAINER.\p
+< That the {STR_VAR_2} knew the move\n
+< {STR_VAR_3}…\p
+< It shows you what sort of a TRAINER\n
+< {STR_VAR_1} is.\p
+< Certainly, it was quite a lesson!
+> Ai, ai…\n
+> Tiro o chapéu para {STR_VAR_1}.\p
+> Os POKéMON do TREINADOR eram dignos\n
+> do título de CAMPEÃO.\p
+> Deram provas de sobra da força de\n
+> {STR_VAR_1} como TREINADOR.\p
+> O fato de {STR_VAR_2} conhecer\n
+> o golpe {STR_VAR_3}…\p
+> Isso mostra que tipo de TREINADOR\n
+> {STR_VAR_1} é.\p
+> Sem dúvida, foi uma lição e tanto!
+
+@ gTVSecretBaseVisitText10
+< Aiyeeh!\n
+< I've got to hand it to {STR_VAR_1}.\p
+< The TRAINER's POKéMON were\n
+< monstrously tough!\p
+< They gave ample proof of {STR_VAR_1}'s\n
+< tenacity as a TRAINER.\p
+< That the {STR_VAR_2} knew the move\n
+< {STR_VAR_3}…\p
+< It shows you what sort of a TRAINER\n
+< {STR_VAR_1} is.\p
+< Certainly, it was quite a lesson!
+> Aiaiai!\n
+> Tiro o chapéu para {STR_VAR_1}.\p
+> Os POKéMON do TREINADOR eram\n
+> monstruosamente fortes!\p
+> Deram provas de sobra da tenacidade\n
+> de {STR_VAR_1} como TREINADOR.\p
+> O fato de {STR_VAR_2} conhecer\n
+> o golpe {STR_VAR_3}…\p
+> Isso mostra que tipo de TREINADOR\n
+> {STR_VAR_1} é.\p
+> Sem dúvida, foi uma lição e tanto!
+
+@ gTVSecretBaseVisitText11
+< Wheeew!\n
+< I've got to hand it to {STR_VAR_1}.\p
+< The TRAINER's POKéMON were clearly\n
+< raised in a well-balanced manner.\p
+< They gave ample proof of {STR_VAR_1}'s\n
+< thoughtfulness as a TRAINER.\p
+< That the {STR_VAR_2} knew the move\n
+< {STR_VAR_3}…\p
+< It shows you what sort of a TRAINER\n
+< {STR_VAR_1} is.\p
+< Certainly, it was quite a lesson!
+> Uau!\n
+> Tiro o chapéu para {STR_VAR_1}.\p
+> Os POKéMON do TREINADOR foram\n
+> claramente criados com equilíbrio.\p
+> Deram provas de sobra do cuidado de\n
+> {STR_VAR_1} como TREINADOR.\p
+> O fato de {STR_VAR_2} conhecer\n
+> o golpe {STR_VAR_3}…\p
+> Isso mostra que tipo de TREINADOR\n
+> {STR_VAR_1} é.\p
+> Sem dúvida, foi uma lição e tanto!
+
+@ gTVSecretBaseVisitText12
+< Well, well!\n
+< I've got to hand it to {STR_VAR_1}.\p
+< The TRAINER's POKéMON showed\n
+< great promise for future growth.\p
+< They represented {STR_VAR_1}'s\n
+< hopes and dreams.\p
+< That the {STR_VAR_2} knew the move\n
+< {STR_VAR_3}…\p
+< It shows you what sort of a TRAINER\n
+< {STR_VAR_1} is.\p
+< Certainly, it was quite a lesson!
+> Muito bem, muito bem!\n
+> Tiro o chapéu para {STR_VAR_1}.\p
+> Os POKéMON do TREINADOR mostraram\n
+> grande potencial de crescimento.\p
+> Eles representam as esperanças e os\n
+> sonhos de {STR_VAR_1}.\p
+> O fato de {STR_VAR_2} conhecer\n
+> o golpe {STR_VAR_3}…\p
+> Isso mostra que tipo de TREINADOR\n
+> {STR_VAR_1} é.\p
+> Sem dúvida, foi uma lição e tanto!
+
+@ gTVSecretBaseVisitText13
+< I must say, what a superb SECRET BASE\n
+< it was!\p
+< Viewers, if you have the chance,\n
+< do visit {STR_VAR_1}'s SECRET BASE.\p
+< Until next time, I bid you adieu!
+> Preciso dizer: que BASE SECRETA\n
+> magnífica!\p
+> Telespectadores, se tiverem a chance,\n
+> visitem a BASE SECRETA de {STR_VAR_1}.\p
+> Até a próxima! Adeus!
+
+@ gTVPokemonLotteryWinnerFlashReportText00
+< It's exciting!\n
+< It's dramatic!\p
+< It's the POKéMON LOTTERY\n
+< WINNER FLASH REPORT!\p
+< Hello! We're coming at you live from\n
+< the POKéMON LOTTERY CORNER on\l
+< the ground floor of the LILYCOVE\l
+< DEPARTMENT STORE!\p
+< Like it always happens, another\n
+< lucky TRAINER appeared today!\p
+< That TRAINER's name…\n
+< {STR_VAR_1}!\p
+< {STR_VAR_1} won the {STR_VAR_2} prize\n
+< and took home the {STR_VAR_3}!\p
+< {STR_VAR_1}!\n
+< Congratulations!\p
+< Viewers, don't just watch,\n
+< get in on the action!\p
+< All of us at the LILYCOVE DEPARTMENT\n
+< STORE look forward to your next visit!\p
+< This has been a live broadcast from\n
+< the LILYCOVE DEPARTMENT STORE,\l
+< offering you the greatest selection\l
+< in all HOENN!
+> É emocionante!\n
+> É dramático!\p
+> É o FLASH DA LOTERIA POKéMON!\p
+> Olá! Estamos ao vivo da LOTERIA\n
+> POKéMON, no térreo da LOJA DE\l
+> DEPARTAMENTOS DE LILYCOVE!\p
+> Como sempre, mais um TREINADOR de\n
+> sorte apareceu hoje!\p
+> O nome desse TREINADOR…\n
+> {STR_VAR_1}!\p
+> {STR_VAR_1} ganhou o prêmio\n
+> {STR_VAR_2} e levou para casa\l
+> {STR_VAR_3}!\p
+> {STR_VAR_1}!\n
+> Parabéns!\p
+> Telespectadores, não fiquem só\n
+> olhando: entrem na jogada!\p
+> Todos na LOJA DE DEPARTAMENTOS DE\n
+> LILYCOVE esperam a sua próxima visita!\p
+> Esta foi uma transmissão ao vivo da\n
+> LOJA DE DEPARTAMENTOS DE LILYCOVE,\l
+> com a maior variedade de toda HOENN!
+
+@ gTVThePokemonBattleSeminarText00
+< THE POKéMON BATTLE SEMINAR!\p
+< We examine battles to see what\n
+< lessons we may learn from others.\p
+< Today's case study is on {STR_VAR_1}'s\n
+< battle.\p
+< {STR_VAR_1}'s {STR_VAR_2} was\n
+< battling one {STR_VAR_3}…
+> O SEMINÁRIO DE BATALHA POKéMON!\p
+> Analisamos batalhas para ver que\n
+> lições podemos tirar delas.\p
+> O estudo de caso de hoje é a batalha\n
+> de {STR_VAR_1}.\p
+> {STR_VAR_2}, de {STR_VAR_1}, estava\n
+> batalhando contra {STR_VAR_3}…
+
+@ gTVThePokemonBattleSeminarText01
+< And it used the move {STR_VAR_3}\n
+< on the {STR_VAR_2}…\p
+< Hmm… {STR_VAR_1}!\n
+< That's the wrong thing to do!
+> E usou o golpe {STR_VAR_3}\n
+> contra {STR_VAR_2}…\p
+> Hum… {STR_VAR_1}!\n
+> Isso foi um erro!
+
+@ gTVThePokemonBattleSeminarText02
+< In addition to the doomed move,\n
+< the TRAINER's {STR_VAR_1} also knew
+> Além do golpe fatídico, {STR_VAR_1}\n
+> do TREINADOR também conhecia
+
+@ gTVThePokemonBattleSeminarText03
+< the moves {STR_VAR_1}, {STR_VAR_2},\n
+< and {STR_VAR_3}.
+> os golpes {STR_VAR_1}, {STR_VAR_2}\n
+> e {STR_VAR_3}.
+
+@ gTVThePokemonBattleSeminarText04
+< the moves {STR_VAR_1} and\n
+< {STR_VAR_2}.
+> os golpes {STR_VAR_1} e\n
+> {STR_VAR_2}.
+
+@ gTVThePokemonBattleSeminarText05
+< the move {STR_VAR_2}.
+> o golpe {STR_VAR_2}.
+
+@ gTVThePokemonBattleSeminarText06
+< So, in this situation, what should\n
+< the TRAINER have used?\p
+< … … … … … …\n
+< The move {STR_VAR_1}!\p
+< The move {STR_VAR_1} would have been\n
+< absolutely better than {STR_VAR_2}.\p
+< Viewers, I urge you to learn from this\n
+< case and battle with intelligence!\p
+< Until next time, farewell!
+> Então, nessa situação, o que o\n
+> TREINADOR deveria ter usado?\p
+> … … … … … …\n
+> O golpe {STR_VAR_1}!\p
+> O golpe {STR_VAR_1} teria sido\n
+> bem melhor que {STR_VAR_2}.\p
+> Telespectadores, aprendam com esse\n
+> caso e batalhem com inteligência!\p
+> Até a próxima! Adeus!
+
+@ gTVTrainerFanClubText00
+< All together now!\n
+< TRAINER FAN CLUB!\p
+< MC: How's everyone groovin'?\n
+< Today, we've rounded up the fans of\l
+< the hyper-popular TRAINER {STR_VAR_1}!\p
+< FANS: Wrooooooaaaaah!\p
+< FANS: {STR_VAR_1}!\p
+< MC: Everyone!\n
+< How do you like {STR_VAR_1}?!\p
+< FANS: We love {STR_VAR_1}!\p
+< MC: What do you love about\n
+< {STR_VAR_1}?!
+> Todos juntos agora!\n
+> FÃ-CLUBE DE TREINADORES!\p
+> APRESENTADOR: Como vai a galera?\n
+> Hoje, reunimos os fãs do super\l
+> popular TREINADOR {STR_VAR_1}!\p
+> FÃS: Uooooooaaaaah!\p
+> FÃS: {STR_VAR_1}!\p
+> APRESENTADOR: Pessoal!\n
+> Gostam de {STR_VAR_1}?!\p
+> FÃS: Nós amamos {STR_VAR_1}!\p
+> APRESENTADOR: O que vocês amam em\n
+> {STR_VAR_1}?!
+
+@ gTVTrainerFanClubText01
+< FANS: Their cool way of throwing\n
+< POKé BALLS!
+> FÃS: O estilo descolado de lançar\n
+> POKé BOLAS!
+
+@ gTVTrainerFanClubText02
+< FANS: Their adorable way of running!
+> FÃS: O jeitinho fofo de correr!
+
+@ gTVTrainerFanClubText03
+< FANS: How the TRAINER turns tough\n
+< when the going gets tough!
+> FÃS: Como o TREINADOR fica durão\n
+> quando a coisa aperta!
+
+@ gTVTrainerFanClubText04
+< FANS: The TRAINER's knowledge of\n
+< POKéMON!
+> FÃS: O conhecimento do TREINADOR\n
+> sobre POKéMON!
+
+@ gTVTrainerFanClubText05
+< FANS: The TRAINER's kindness toward\n
+< all POKéMON!
+> FÃS: A bondade do TREINADOR com\n
+> todos os POKéMON!
+
+@ gTVTrainerFanClubText06
+< FANS: The TRAINER's amazing\n
+< BIKE-riding techniques!
+> FÃS: As técnicas incríveis do\n
+> TREINADOR de andar de BIKE!
+
+@ gTVTrainerFanClubText07
+< FANS: The TRAINER's impressive\n
+< item-buying style!
+> FÃS: O estilo impressionante do\n
+> TREINADOR de comprar itens!
+
+@ gTVTrainerFanClubText08
+< FANS: The TRAINER's charming way\n
+< of nicknaming POKéMON!
+> FÃS: O jeito encantador do TREINADOR\n
+> de dar apelidos aos POKéMON!
+
+@ gTVTrainerFanClubText09
+< FANS: The TRAINER's nifty style of\n
+< decorating a SECRET BASE!
+> FÃS: O estilo bacana do TREINADOR de\n
+> decorar a BASE SECRETA!
+
+@ gTVTrainerFanClubText10
+< FANS: The TRAINER's bold ways of\n
+< using TMs!
+> FÃS: O jeito ousado do TREINADOR de\n
+> usar MTs!
+
+@ gTVTrainerFanClubText11
+< MC: As you've just seen, {STR_VAR_1}\n
+< is hot! Like, too hot to touch, yow!\p
+< Among {STR_VAR_1}'s FANS\n
+< there's a special slogan!\p
+< MC: When I say {STR_VAR_1},\n
+< you say…\p
+< FANS: {STR_VAR_2}!\p
+< FANS: {STR_VAR_3}!\p
+< FANS: {STR_VAR_2}!\p
+< FANS: {STR_VAR_3}!\p
+< MC: That's right, when someone says,\n
+< “{STR_VAR_1}”…\p
+< Come back with, “{STR_VAR_2}\n
+< {STR_VAR_3}!”\p
+< That has such a unique ring to it!\n
+< I can see why people become FANS\l
+< of {STR_VAR_1}!\p
+< Okay, you, in front of the TV, join us!\n
+< All together now!\p
+< MC: When I say {STR_VAR_1},\n
+< you say…\p
+< FANS: {STR_VAR_2}!\p
+< FANS: {STR_VAR_3}!\p
+< FANS: {STR_VAR_2}!\p
+< FANS: {STR_VAR_3}!\p
+< MC: Thanks for joining us, all you\n
+< wild FANS of {STR_VAR_1}!\l
+< That's the show! See you again!\p
+< MC: When I say {STR_VAR_1},\n
+< you say…\p
+< FANS: {STR_VAR_2}!\p
+< FANS: {STR_VAR_3}!
+> APRESENTADOR: Como vocês viram,\n
+> {STR_VAR_1} está pegando fogo! Quente\l
+> demais pra encostar, ai!\p
+> Os FÃS de {STR_VAR_1}\n
+> têm um grito de guerra especial!\p
+> APRESENTADOR: Quando eu disser\n
+> {STR_VAR_1}, vocês dizem…\p
+> FÃS: {STR_VAR_2}!\p
+> FÃS: {STR_VAR_3}!\p
+> FÃS: {STR_VAR_2}!\p
+> FÃS: {STR_VAR_3}!\p
+> APRESENTADOR: Isso mesmo! Quando\n
+> alguém disser “{STR_VAR_1}”…\p
+> Responda: “{STR_VAR_2}\n
+> {STR_VAR_3}!”\p
+> Tem um som tão único!\n
+> Dá pra entender por que tanta gente\l
+> vira FÃ de {STR_VAR_1}!\p
+> Agora, você aí na frente da TV, venha\n
+> com a gente! Todos juntos!\p
+> APRESENTADOR: Quando eu disser\n
+> {STR_VAR_1}, vocês dizem…\p
+> FÃS: {STR_VAR_2}!\p
+> FÃS: {STR_VAR_3}!\p
+> FÃS: {STR_VAR_2}!\p
+> FÃS: {STR_VAR_3}!\p
+> APRESENTADOR: Valeu por participarem,\n
+> FÃS enlouquecidos de {STR_VAR_1}!\l
+> Por hoje é só! Até a próxima!\p
+> APRESENTADOR: Quando eu disser\n
+> {STR_VAR_1}, vocês dizem…\p
+> FÃS: {STR_VAR_2}!\p
+> FÃS: {STR_VAR_3}!
+
+@ TVSpotTheCuties_Text_Intro
+< SPOT THE CUTIES!\n
+< POKéMON IN RIBBONS!\p
+< Hello, my sweet viewers!\p
+< I just know you'll agree, but a POKéMON\n
+< wearing RIBBONS is simply divine!\p
+< Today, I want to share with you\n
+< a lovely POKéMON I spotted while\l
+< out on a stroll in town.\p
+< Today's featured pretty POKéMON\n
+< is {STR_VAR_1}'s {STR_VAR_2}.
+> FLAGRA DOS FOFINHOS!\n
+> POKéMON DE FITA!\p
+> Olá, minha gente querida!\p
+> Tenho certeza de que vocês concordam:\n
+> um POKéMON com FITAS é simplesmente\l
+> divino!\p
+> Hoje, quero mostrar um POKéMON\n
+> encantador que flagrei num passeio\l
+> pela cidade.\p
+> O POKéMON lindinho de hoje é\n
+> {STR_VAR_2}, de {STR_VAR_1}.
+
+@ TVSpotTheCuties_Text_RibbonsLow
+< The number of RIBBONS that\n
+< {STR_VAR_2} wears is {STR_VAR_3}.\p
+< It says a lot about how much\n
+< {STR_VAR_1} adores the POKéMON.
+> O número de FITAS que\n
+> {STR_VAR_2} usa é {STR_VAR_3}.\p
+> Isso diz muito sobre o quanto\n
+> {STR_VAR_1} adora o POKéMON.
+
+@ TVSpotTheCuties_Text_RibbonsMid
+< {STR_VAR_2} wears an amazing\n
+< {STR_VAR_3} RIBBONS!\p
+< It speaks volumes about {STR_VAR_1}'s\n
+< commitment to the POKéMON!
+> {STR_VAR_2} usa nada menos que\n
+> {STR_VAR_3} FITAS!\p
+> Isso diz muito sobre a dedicação de\n
+> {STR_VAR_1} ao POKéMON!
+
+@ TVSpotTheCuties_Text_RibbonsHigh
+< {STR_VAR_2} wears an incredible\n
+< {STR_VAR_3} RIBBONS!\p
+< It shows you {STR_VAR_1}'s total\n
+< dedication as a collector!
+> {STR_VAR_2} usa incríveis\n
+> {STR_VAR_3} FITAS!\p
+> Isso mostra a dedicação total de\n
+> {STR_VAR_1} à sua coleção!
+
+@ TVSpotTheCuties_Text_RibbonIntro
+< Let us take a closer look at the many\n
+< RIBBONS worn by {STR_VAR_2}.
+> Vamos olhar mais de perto as muitas\n
+> FITAS que {STR_VAR_2} usa.
+
+@ TVSpotTheCuties_Text_RibbonChampion
+< The CHAMPION RIBBON is especially\n
+< fetching.\p
+< {STR_VAR_2} received it upon entering\n
+< the HALL OF FAME.\p
+< It verily draws out the bravery\n
+< of {STR_VAR_2}.\p
+< {STR_VAR_2} and the CHAMP RIBBON!\n
+< The combination is super effective!
+> A FITA DE CAMPEÃO é especialmente\n
+> charmosa.\p
+> {STR_VAR_2} a recebeu ao entrar\n
+> no SALÃO DA FAMA.\p
+> Ela realça de verdade a bravura\n
+> de {STR_VAR_2}.\p
+> {STR_VAR_2} e a FITA DE CAMPEÃO!\n
+> A combinação é super eficaz!
+
+@ TVSpotTheCuties_Text_RibbonCool
+< The COOL RIBBON is especially\n
+< fetching.\p
+< {STR_VAR_2} received it for winning\n
+< a COOL CONTEST.\p
+< It verily draws out the coolness\n
+< of {STR_VAR_2}.\p
+< {STR_VAR_2} and the COOL RIBBON!\n
+< The combination is super effective!
+> A FITA DE ESTILO é especialmente\n
+> charmosa.\p
+> {STR_VAR_2} a recebeu por vencer\n
+> um CONCURSO DE ESTILO.\p
+> Ela realça de verdade o estilo\n
+> de {STR_VAR_2}.\p
+> {STR_VAR_2} e a FITA DE ESTILO!\n
+> A combinação é super eficaz!
+
+@ TVSpotTheCuties_Text_RibbonBeauty
+< The BEAUTY RIBBON is especially\n
+< fetching.\p
+< {STR_VAR_2} received it for winning\n
+< a BEAUTY CONTEST.\p
+< It verily draws out the beauty\n
+< of {STR_VAR_2}.\p
+< {STR_VAR_2} and the BEAUTY RIBBON!\n
+< The combination is super effective!
+> A FITA DE BELEZA é especialmente\n
+> charmosa.\p
+> {STR_VAR_2} a recebeu por vencer\n
+> um CONCURSO DE BELEZA.\p
+> Ela realça de verdade a beleza\n
+> de {STR_VAR_2}.\p
+> {STR_VAR_2} e a FITA DE BELEZA!\n
+> A combinação é super eficaz!
+
+@ TVSpotTheCuties_Text_RibbonCute
+< The CUTE RIBBON is especially\n
+< fetching.\p
+< {STR_VAR_2} received it for winning\n
+< a CUTE CONTEST.\p
+< It verily draws out the cuteness\n
+< of {STR_VAR_2}.\p
+< {STR_VAR_2} and the CUTE RIBBON!\n
+< The combination is super effective!
+> A FITA DE FOFURA é especialmente\n
+> charmosa.\p
+> {STR_VAR_2} a recebeu por vencer\n
+> um CONCURSO DE FOFURA.\p
+> Ela realça de verdade a fofura\n
+> de {STR_VAR_2}.\p
+> {STR_VAR_2} e a FITA DE FOFURA!\n
+> A combinação é super eficaz!
+
+@ TVSpotTheCuties_Text_RibbonSmart
+< The SMART RIBBON is especially\n
+< fetching.\p
+< {STR_VAR_2} received it for winning\n
+< a SMART CONTEST.\p
+< It verily draws out the smartness\n
+< of {STR_VAR_2}.\p
+< {STR_VAR_2} and the SMART RIBBON!\n
+< The combination is super effective!
+> A FITA DE ESPERTEZA é especialmente\n
+> charmosa.\p
+> {STR_VAR_2} a recebeu por vencer\n
+> um CONCURSO DE ESPERTEZA.\p
+> Ela realça de verdade a esperteza\n
+> de {STR_VAR_2}.\p
+> {STR_VAR_2} e a FITA DE ESPERTEZA!\n
+> A combinação é super eficaz!
+
+@ TVSpotTheCuties_Text_RibbonTough
+< The TOUGH RIBBON is especially\n
+< fetching.\p
+< {STR_VAR_2} received it for winning\n
+< a TOUGH CONTEST.\p
+< It verily draws out the toughness\n
+< of {STR_VAR_2}.\p
+< {STR_VAR_2} and the TOUGH RIBBON!\n
+< The combination is super effective!
+> A FITA DE DUREZA é especialmente\n
+> charmosa.\p
+> {STR_VAR_2} a recebeu por vencer\n
+> um CONCURSO DE DUREZA.\p
+> Ela realça de verdade a robustez\n
+> de {STR_VAR_2}.\p
+> {STR_VAR_2} e a FITA DE DUREZA!\n
+> A combinação é super eficaz!
+
+@ TVSpotTheCuties_Text_RibbonWinning
+< The WINNING RIBBON is especially\n
+< fetching.\p
+< {STR_VAR_2} received it for its feats\n
+< at the BATTLE TOWER.\p
+< It verily draws out the mightiness\n
+< of {STR_VAR_2}.\p
+< {STR_VAR_2} and the WINNING RIBBON!\n
+< The combination is super effective!
+> A FITA VENCEDORA é especialmente\n
+> charmosa.\p
+> {STR_VAR_2} a recebeu por seus feitos\n
+> na TORRE DE BATALHA.\p
+> Ela realça de verdade o poder\n
+> de {STR_VAR_2}.\p
+> {STR_VAR_2} e a FITA VENCEDORA!\n
+> A combinação é super eficaz!
+
+@ TVSpotTheCuties_Text_RibbonVictory
+< The VICTORY RIBBON is especially\n
+< fetching.\p
+< {STR_VAR_2} received it for its feats\n
+< at the BATTLE TOWER.\p
+< It verily draws out the incredible\n
+< mightiness of {STR_VAR_2}.\p
+< {STR_VAR_2} and the VICTORY RIBBON!\n
+< The combination is super effective!
+> A FITA DA VITÓRIA é especialmente\n
+> charmosa.\p
+> {STR_VAR_2} a recebeu por seus feitos\n
+> na TORRE DE BATALHA.\p
+> Ela realça de verdade o poder\n
+> incrível de {STR_VAR_2}.\p
+> {STR_VAR_2} e a FITA DA VITÓRIA!\n
+> A combinação é super eficaz!
+
+@ TVSpotTheCuties_Text_RibbonArtist
+< The ARTIST RIBBON is especially\n
+< fetching.\p
+< {STR_VAR_2} received it for being\n
+< the model for an artist.\p
+< It verily draws out the pop-star charm\n
+< of {STR_VAR_2}.\p
+< {STR_VAR_2} and the ARTIST RIBBON!\n
+< The combination is super effective!
+> A FITA DE ARTISTA é especialmente\n
+> charmosa.\p
+> {STR_VAR_2} a recebeu por ser\n
+> modelo de um artista.\p
+> Ela realça de verdade o charme de\n
+> pop star de {STR_VAR_2}.\p
+> {STR_VAR_2} e a FITA DE ARTISTA!\n
+> A combinação é super eficaz!
+
+@ TVSpotTheCuties_Text_RibbonEffort
+< The Hard Worker RIBBON is\n
+< especially fetching.\p
+< {STR_VAR_2} received it for being\n
+< an especially dedicated worker.\p
+< It verily draws out the determination\n
+< of {STR_VAR_2}.\p
+< {STR_VAR_2} and the Hard Worker RIBBON!\n
+< The combination is super effective!
+> A FITA DO ESFORÇO é especialmente\n
+> charmosa.\p
+> {STR_VAR_2} a recebeu por se dedicar\n
+> demais ao trabalho.\p
+> Ela realça de verdade a determinação\n
+> de {STR_VAR_2}.\p
+> {STR_VAR_2} e a FITA DO ESFORÇO!\n
+> A combinação é super eficaz!
+
+@ TVSpotTheCuties_Text_Outro
+< …Sigh…\p
+< RIBBONS and POKéMON…\n
+< They go so wonderfully together!\p
+< Before I swoon,\n
+< I bid you all farewell!
+> …Ahh…\p
+> FITAS e POKéMON…\n
+> Combinam tão maravilhosamente!\p
+> Antes que eu desmaie de emoção,\n
+> me despeço de vocês!
+
+@ gTVPokemonNewsBattleFrontierText00
+< Greetings!\n
+< It's time for POKéMON NEWS.\p
+< We've got some uplifting news from\n
+< the BATTLE FRONTIER.
+> Olá!\n
+> Hora das NOTÍCIAS POKéMON.\p
+> Temos boas notícias da\n
+> FRONTEIRA DE BATALHA.
+
+@ gTVPokemonNewsBattleFrontierText01
+< The TRAINER {STR_VAR_1} set a new\n
+< {STR_VAR_2}-win-streak record while on\l
+< the BATTLE TOWER's SINGLE BATTLE\l
+< ROOM challenge.\p
+< Here's to {STR_VAR_1}!
+> O TREINADOR {STR_VAR_1} bateu o\n
+> recorde de {STR_VAR_2} vitórias seguidas\l
+> no desafio da SALA DE BATALHA SIMPLES\l
+> da TORRE DE BATALHA.\p
+> Um brinde a {STR_VAR_1}!
+
+@ gTVPokemonNewsBattleFrontierText02
+< The TRAINER {STR_VAR_1} set a new\n
+< {STR_VAR_2}-win-streak record while on\l
+< the BATTLE TOWER's DOUBLE BATTLE\l
+< ROOM challenge.\p
+< Here's to {STR_VAR_1}!
+> O TREINADOR {STR_VAR_1} bateu o\n
+> recorde de {STR_VAR_2} vitórias seguidas\l
+> no desafio da SALA DE BATALHA DUPLA\l
+> da TORRE DE BATALHA.\p
+> Um brinde a {STR_VAR_1}!
+
+@ gTVPokemonNewsBattleFrontierText03
+< The TRAINER {STR_VAR_1} set a new\n
+< {STR_VAR_2}-win-streak record while on\l
+< the BATTLE TOWER's MULTI BATTLE\l
+< ROOM challenge.\p
+< Here's to {STR_VAR_1}!
+> O TREINADOR {STR_VAR_1} bateu o\n
+> recorde de {STR_VAR_2} vitórias seguidas\l
+> no desafio da SALA DE BATALHA MÚLTIPLA\l
+> da TORRE DE BATALHA.\p
+> Um brinde a {STR_VAR_1}!
+
+@ gTVPokemonNewsBattleFrontierText04
+< The TRAINER {STR_VAR_1} set a new\n
+< {STR_VAR_2}-win-streak record while on\l
+< the BATTLE TOWER's LINK MULTI BATTLE\l
+< ROOM challenge.\p
+< Here's to {STR_VAR_1}!
+> O TREINADOR {STR_VAR_1} bateu o\n
+> recorde de {STR_VAR_2} vitórias seguidas\l
+> no desafio da SALA DE BATALHA MÚLTIPLA\l
+> LINK da TORRE DE BATALHA.\p
+> Um brinde a {STR_VAR_1}!
+
+@ gTVPokemonNewsBattleFrontierText05
+< The TRAINER {STR_VAR_1} set a new\n
+< {STR_VAR_2}-championship-streak record\l
+< competing in the BATTLE DOME's\l
+< SINGLE BATTLE Tournaments.\p
+< Here's to {STR_VAR_1}!
+> O TREINADOR {STR_VAR_1} bateu o\n
+> recorde de {STR_VAR_2} títulos seguidos\l
+> nos Torneios de BATALHA SIMPLES\l
+> da CÚPULA DE BATALHA.\p
+> Um brinde a {STR_VAR_1}!
+
+@ gTVPokemonNewsBattleFrontierText06
+< The TRAINER {STR_VAR_1} set a new\n
+< {STR_VAR_2}-championship-streak record\l
+< competing in the BATTLE DOME's\l
+< DOUBLE BATTLE Tournaments.\p
+< Here's to {STR_VAR_1}!
+> O TREINADOR {STR_VAR_1} bateu o\n
+> recorde de {STR_VAR_2} títulos seguidos\l
+> nos Torneios de BATALHA DUPLA\l
+> da CÚPULA DE BATALHA.\p
+> Um brinde a {STR_VAR_1}!
+
+@ gTVPokemonNewsBattleFrontierText07
+< The TRAINER {STR_VAR_1} set a new\n
+< {STR_VAR_2}-win-streak record while on\l
+< the BATTLE FACTORY's Battle\l
+< Swap Single challenge.\p
+< Here's to {STR_VAR_1}!
+> O TREINADOR {STR_VAR_1} bateu o\n
+> recorde de {STR_VAR_2} vitórias seguidas\l
+> no desafio de Troca de Batalha Simples\l
+> da FÁBRICA DE BATALHA.\p
+> Um brinde a {STR_VAR_1}!
+
+@ gTVPokemonNewsBattleFrontierText08
+< The TRAINER {STR_VAR_1} set a new\n
+< {STR_VAR_2}-win-streak record while on\l
+< the BATTLE FACTORY's Battle\l
+< Swap Double challenge.\p
+< Here's to {STR_VAR_1}!
+> O TREINADOR {STR_VAR_1} bateu o\n
+> recorde de {STR_VAR_2} vitórias seguidas\l
+> no desafio de Troca de Batalha Dupla\l
+> da FÁBRICA DE BATALHA.\p
+> Um brinde a {STR_VAR_1}!
+
+@ gTVPokemonNewsBattleFrontierText09
+< The TRAINER {STR_VAR_1} set a new\n
+< record of clearing {STR_VAR_2} rooms\l
+< while on the BATTLE PIKE's Battle\l
+< Choice challenge.\p
+< Here's to {STR_VAR_1}!
+> O TREINADOR {STR_VAR_1} bateu o\n
+> recorde de {STR_VAR_2} salas superadas\l
+> no desafio de Escolha de Batalha\l
+> do PIQUE DE BATALHA.\p
+> Um brinde a {STR_VAR_1}!
+
+@ gTVPokemonNewsBattleFrontierText10
+< The TRAINER {STR_VAR_1} set a new\n
+< {STR_VAR_2}-win-streak record while\l
+< competing in the BATTLE ARENA's\l
+< Set KO Tournaments.\p
+< Here's to {STR_VAR_1}!
+> O TREINADOR {STR_VAR_1} bateu o\n
+> recorde de {STR_VAR_2} vitórias seguidas\l
+> nos Torneios de KO\l
+> da ARENA DE BATALHA.\p
+> Um brinde a {STR_VAR_1}!
+
+@ gTVPokemonNewsBattleFrontierText11
+< The TRAINER {STR_VAR_1} set a new\n
+< {STR_VAR_2}-win-streak record while on\l
+< the BATTLE PALACE's SINGLE BATTLE\l
+< HALL challenge.\p
+< Here's to {STR_VAR_1}!
+> O TREINADOR {STR_VAR_1} bateu o\n
+> recorde de {STR_VAR_2} vitórias seguidas\l
+> no desafio do SALÃO DE BATALHA SIMPLES\l
+> do PALÁCIO DE BATALHA.\p
+> Um brinde a {STR_VAR_1}!
+
+@ gTVPokemonNewsBattleFrontierText12
+< The TRAINER {STR_VAR_1} set a new\n
+< {STR_VAR_2}-win-streak record while on\l
+< the BATTLE PALACE's DOUBLE BATTLE\l
+< HALL challenge.\p
+< Here's to {STR_VAR_1}!
+> O TREINADOR {STR_VAR_1} bateu o\n
+> recorde de {STR_VAR_2} vitórias seguidas\l
+> no desafio do SALÃO DE BATALHA DUPLA\l
+> do PALÁCIO DE BATALHA.\p
+> Um brinde a {STR_VAR_1}!
+
+@ gTVPokemonNewsBattleFrontierText13
+< The TRAINER {STR_VAR_1} set a new\n
+< record of clearing {STR_VAR_2} floors\l
+< while on the BATTLE PYRAMID's\l
+< Battle Quest challenge.\p
+< Here's to {STR_VAR_1}!
+> O TREINADOR {STR_VAR_1} bateu o\n
+> recorde de {STR_VAR_2} andares superados\l
+> no desafio de Missão de Batalha\l
+> da PIRÂMIDE DE BATALHA.\p
+> Um brinde a {STR_VAR_1}!
+
+@ gTVPokemonNewsBattleFrontierText14
+< And to the three POKéMON, {STR_VAR_1},\n
+< {STR_VAR_2}, and {STR_VAR_3}!\p
+< Congratulations for your\n
+< record-breaking performance!
+> E aos três POKéMON, {STR_VAR_1},\n
+> {STR_VAR_2} e {STR_VAR_3}!\p
+> Parabéns pela atuação\n
+> que quebrou recordes!
+
+@ gTVPokemonNewsBattleFrontierText15
+< And to the two POKéMON, {STR_VAR_1}\n
+< and {STR_VAR_2}!\p
+< Congratulations for your\n
+< record-breaking performance!
+> E aos dois POKéMON, {STR_VAR_1}\n
+> e {STR_VAR_2}!\p
+> Parabéns pela atuação\n
+> que quebrou recordes!
+
+@ gTVPokemonNewsBattleFrontierText16
+< And to the four POKéMON: {STR_VAR_1}!\p
+< {STR_VAR_2}!\p
+< {STR_VAR_3}!
+> E aos quatro POKéMON: {STR_VAR_1}!\p
+> {STR_VAR_2}!\p
+> {STR_VAR_3}!
+
+@ gTVPokemonNewsBattleFrontierText17
+< And {STR_VAR_1}!\p
+< Congratulations for your\n
+< record-breaking performance!
+> E {STR_VAR_1}!\p
+> Parabéns pela atuação\n
+> que quebrou recordes!
+
+@ gTVPokemonNewsBattleFrontierText18
+< Let's hope for more record-setting\n
+< feats from {STR_VAR_1} and the loyal\l
+< POKéMON!\p
+< That's the news on POKéMON NEWS!
+> Esperamos mais feitos recordes de\n
+> {STR_VAR_1} e dos fiéis\l
+> POKéMON!\p
+> Essas foram as NOTÍCIAS POKéMON!
+
+@ gTVWhatsNo1InHoennTodayText00
+< WHAT'S NO. 1 IN HOENN TODAY?\n
+< Yes, it's that time again!\p
+< Hello, viewers! Are you giving your\n
+< best at whatever you do?\p
+< Let's have a look at the TRAINER\n
+< who did the very best today!\p
+< Today's no. 1 TRAINER is none other\n
+< than {STR_VAR_1}!
+> QUEM É O Nº 1 DE HOENN HOJE?\n
+> Sim, é hora de descobrir de novo!\p
+> Olá, telespectadores! Vocês estão\n
+> dando o melhor em tudo que fazem?\p
+> Vamos conhecer o TREINADOR que\n
+> mandou melhor hoje!\p
+> O TREINADOR nº 1 de hoje não é\n
+> outro senão {STR_VAR_1}!
+
+@ gTVWhatsNo1InHoennTodayText01
+< In one day, {STR_VAR_1} spun the SLOTS\n
+< at the GAME CORNER {STR_VAR_2} times.\p
+< While playing, {STR_VAR_1} was heard\n
+< murmuring, “For me, the reels don't\l
+< even move…”\l
+< Isn't that interesting?
+> Em um só dia, {STR_VAR_1} girou o\n
+> CAÇA-NÍQUEIS do SALÃO DE JOGOS\l
+> {STR_VAR_2} vezes.\p
+> Durante o jogo, ouviram {STR_VAR_1}\n
+> murmurar: “Pra mim, os rolos nem\l
+> se mexem…”\l
+> Não é curioso?
+
+@ gTVWhatsNo1InHoennTodayText02
+< In one day, {STR_VAR_1} played\n
+< the ROULETTE game at the GAME\l
+< CORNER {STR_VAR_2} times.\p
+< While playing, {STR_VAR_1} shouted,\n
+< “Let the balls decide!”\p
+< The TRAINER's eyes were focused and\n
+< the face showed concentration.
+> Em um só dia, {STR_VAR_1} jogou\n
+> ROLETA no SALÃO DE JOGOS\l
+> {STR_VAR_2} vezes.\p
+> Durante o jogo, {STR_VAR_1} gritou:\n
+> “Que as bolas decidam!”\p
+> O olhar do TREINADOR estava fixo e o\n
+> rosto, concentrado.
+
+@ gTVWhatsNo1InHoennTodayText03
+< In one day, {STR_VAR_1} battled\n
+< wild POKéMON {STR_VAR_2} times!\p
+< Apparently, {STR_VAR_1}'s POKéMON\n
+< have grown incomparably stronger.\p
+< They appear eager to battle anywhere,\n
+< anytime, and anyhow!
+> Em um só dia, {STR_VAR_1} enfrentou\n
+> POKéMON selvagens {STR_VAR_2} vezes!\p
+> Pelo visto, os POKéMON de {STR_VAR_1}\n
+> ficaram incomparavelmente mais fortes.\p
+> Parecem ansiosos para batalhar em\n
+> qualquer lugar, a qualquer hora e de\l
+> qualquer jeito!
+
+@ gTVWhatsNo1InHoennTodayText04
+< In just one day, {STR_VAR_1} spun\n
+< the BERRY BLENDER {STR_VAR_2} times!\p
+< Toward the end, even {STR_VAR_1}\n
+< seemed to get dizzy.\p
+< The TRAINER appeared to totter\n
+< around like a SPINDA!
+> Em apenas um dia, {STR_VAR_1} girou o\n
+> PROCESSADOR DE FRUTAS\l
+> {STR_VAR_2} vezes!\p
+> No fim, até {STR_VAR_1}\n
+> sentiu a cabeça girar.\p
+> O TREINADOR cambaleava por aí\n
+> como um SPINDA!
+
+@ gTVWhatsNo1InHoennTodayText05
+< In just one day, {STR_VAR_1} planted\n
+< {STR_VAR_2} BERRIES!\p
+< As a result, {STR_VAR_1}'s clothes\n
+< became filthy with dirt.\p
+< Where the TRAINER planted, countless\n
+< flowers have burst into bloom.\p
+< The flowers are said to soothe\n
+< the emotions of people.
+> Em apenas um dia, {STR_VAR_1} plantou\n
+> {STR_VAR_2} FRUTAS!\p
+> Como resultado, a roupa de {STR_VAR_1}\n
+> ficou toda suja de terra.\p
+> Onde o TREINADOR plantou, inúmeras\n
+> flores desabrocharam.\p
+> Dizem que as flores acalmam\n
+> as emoções das pessoas.
+
+@ gTVWhatsNo1InHoennTodayText06
+< In just one day, {STR_VAR_1} picked\n
+< {STR_VAR_2} BERRIES!\p
+< {STR_VAR_1}'s BAG became so filled\n
+< with BERRIES, the TRAINER had trouble\l
+< walking afterward!
+> Em apenas um dia, {STR_VAR_1} colheu\n
+> {STR_VAR_2} FRUTAS!\p
+> A MOCHILA de {STR_VAR_1} ficou tão\n
+> cheia de FRUTAS que o TREINADOR teve\l
+> dificuldade para andar depois!
+
+@ gTVWhatsNo1InHoennTodayText07
+< In just one day, {STR_VAR_1} obtained\n
+< {STR_VAR_2} Battle Points!\p
+< {STR_VAR_1} was later seen wrestling\n
+< with the choice of exchanging\l
+< the Battle Points for a cool item or\l
+< a nifty interior decoration.\p
+< The TRAINER reportedly was grinning\n
+< while mulling options.
+> Em apenas um dia, {STR_VAR_1} obteve\n
+> {STR_VAR_2} Pontos de Batalha!\p
+> Depois, viram {STR_VAR_1} em dúvida:\n
+> trocar os Pontos de Batalha por um\l
+> item bacana ou por uma decoração\l
+> legal?\p
+> Dizem que o TREINADOR sorria\n
+> enquanto pensava nas opções.
+
+@ gTVWhatsNo1InHoennTodayText08
+< Well, isn't that something!\p
+< {STR_VAR_1}!\n
+< You're today's no. 1 TRAINER!\p
+< Viewers, take heart from {STR_VAR_1}!\n
+< You, too, can be no. 1 every day!
+> Que coisa, hein!\p
+> {STR_VAR_1}!\n
+> Você é o TREINADOR nº 1 de hoje!\p
+> Telespectadores, inspirem-se em\n
+> {STR_VAR_1}! Vocês também podem ser\l
+> o nº 1 todos os dias!
+
+@ gTVSafariFanClubText00
+< SAFARI FAN CLUB!\p
+< REPORTER: All right, mates!\n
+< Tossing them SAFARI BALLS, are you?\p
+< You can bet I am here in the SAFARI\n
+< ZONE chock-full of amazing POKéMON!\p
+< Let's get with it and have a chat with\n
+< this good fellow of a SAFARI GUIDE!\p
+< All right, mate, how are the visiting\n
+< TRAINERS looking?
+> FÃ-CLUBE DA ZONA SAFÁRI!\p
+> REPÓRTER: Fala, galera!\n
+> Jogando BOLAS SAFÁRI por aí?\p
+> Pode apostar que estou aqui na ZONA\n
+> SAFÁRI, repleta de POKéMON incríveis!\p
+> Vamos bater um papo com este GUIA\n
+> da ZONA SAFÁRI, gente boa demais!\p
+> E aí, como estão os TREINADORES\n
+> que vieram nos visitar?
+
+@ gTVSafariFanClubText01
+< GUIDE: Everyone seems to be going\n
+< hard at it.\p
+< {STR_VAR_1} is doing especially well.\p
+< Why, before, {STR_VAR_1} caught\n
+< {STR_VAR_2} POKéMON.
+> GUIA: Todo mundo parece estar se\n
+> esforçando bastante.\p
+> {STR_VAR_1} está se destacando.\p
+> Olha, agora há pouco, {STR_VAR_1}\n
+> capturou {STR_VAR_2} POKéMON.
+
+@ gTVSafariFanClubText02
+< The TRAINER is clever with {POKEBLOCK}S.\n
+< Used {STR_VAR_2} that time, I think.
+> O TREINADOR sabe usar {POKEBLOCK}S.\n
+> Acho que usou {STR_VAR_2} dessa vez.
+
+@ gTVSafariFanClubText03
+< The TRAINER didn't use a single\n
+< {POKEBLOCK}! Not a one!\p
+< There's an expert for you.
+> O TREINADOR não usou nem um\n
+> {POKEBLOCK}! Nenhum!\p
+> Isso é que é ser craque.
+
+@ gTVSafariFanClubText04
+< REPORTER: Is that right, then?\p
+< Sounds like our mate {STR_VAR_1}\n
+< is a stout SAFARI master!\p
+< GUIDE: I hope the TRAINER comes back\n
+< and shows us that great technique.
+> REPÓRTER: É mesmo?\p
+> Parece que {STR_VAR_1}\n
+> é um grande mestre do SAFÁRI!\p
+> GUIA: Espero que o TREINADOR volte e\n
+> mostre essa técnica incrível.
+
+@ gTVSafariFanClubText05
+< GUIDE: No one seems to be doing\n
+< very well.\p
+< {STR_VAR_1} had it especially bad.\p
+< Why, before, the TRAINER only\n
+< managed to catch {STR_VAR_2} POKéMON.
+> GUIA: Parece que ninguém está indo\n
+> muito bem.\p
+> {STR_VAR_1} se deu especialmente mal.\p
+> Olha, agora há pouco, o TREINADOR\n
+> só conseguiu capturar {STR_VAR_2} POKéMON.
+
+@ gTVSafariFanClubText06
+< GUIDE: No one seems to be doing\n
+< very well.\p
+< {STR_VAR_1} had it especially bad.\p
+< Why, before, the TRAINER didn't\n
+< catch one POKéMON. Not a one!
+> GUIA: Parece que ninguém está indo\n
+> muito bem.\p
+> {STR_VAR_1} se deu especialmente mal.\p
+> Olha, agora há pouco, o TREINADOR\n
+> não capturou nem um POKéMON. Nenhum!
+
+@ gTVSafariFanClubText07
+< The TRAINER does use {POKEBLOCK}S.\n
+< Used {STR_VAR_2} that time, I think.\p
+< But, boy, I wish the TRAINER would\n
+< get a bit better at this.
+> O TREINADOR até usa {POKEBLOCK}S.\n
+> Acho que usou {STR_VAR_2} dessa vez.\p
+> Mas, nossa, queria que o TREINADOR\n
+> melhorasse um pouco nisso.
+
+@ gTVSafariFanClubText08
+< I think the TRAINER would have better\n
+< luck using {POKEBLOCK}S, which weren't\l
+< used at all that time.
+> Acho que o TREINADOR teria mais\n
+> sorte usando {POKEBLOCK}S, que não\l
+> foram usados dessa vez.
+
+@ gTVSafariFanClubText09
+< REPORTER: Is that right, then?\p
+< Sounds like our mate {STR_VAR_1}\n
+< needs more SAFARI seasoning.\p
+< GUIDE: I hope the TRAINER visits\n
+< over and over to get the hang of it.
+> REPÓRTER: É mesmo?\p
+> Parece que {STR_VAR_1}\n
+> precisa de mais experiência no SAFÁRI.\p
+> GUIA: Espero que o TREINADOR volte\n
+> várias vezes para pegar o jeito.
+
+@ gTVSafariFanClubText10
+< REPORTER: Quite right, it is!\n
+< Facing up to challenges is important!\p
+< Viewers, come on down to the SAFARI\n
+< and make the challenge yourself!\p
+< Until next time, cheerio!
+> REPÓRTER: Isso mesmo!\n
+> Encarar desafios é importante!\p
+> Telespectadores, venham até o SAFÁRI\n
+> e aceitem o desafio!\p
+> Até a próxima, tchau, tchau!
+
+@ gTVPokemonBattleUpdateText00
+< “POKéMON BATTLE UPDATE!”\p
+< Bringing you the results of POKéMON\n
+< battles as they come in!
+> “BOLETIM DE BATALHA POKéMON!”\p
+> Trazendo os resultados das batalhas\n
+> POKéMON assim que chegam!
+
+@ gTVPokemonBattleUpdateText01
+< The TRAINERS {STR_VAR_1} and\n
+< {STR_VAR_2} faced each other in\l
+< a {STR_VAR_3} BATTLE.\p
+< This match ended in victory for\n
+< {STR_VAR_1}!
+> Os TREINADORES {STR_VAR_1} e\n
+> {STR_VAR_2} se enfrentaram numa\l
+> BATALHA {STR_VAR_3}.\p
+> O confronto terminou com a vitória\n
+> de {STR_VAR_1}!
+
+@ gTVPokemonBattleUpdateText02
+< In the battle, {STR_VAR_1}'s\n
+< {STR_VAR_2} was a formidable force\l
+< using {STR_VAR_3}!
+> Na batalha, {STR_VAR_2}, de\n
+> {STR_VAR_1}, foi uma força formidável\l
+> com o golpe {STR_VAR_3}!
+
+@ gTVPokemonBattleUpdateText03
+< {STR_VAR_1}'s {STR_VAR_2} had a weak\n
+< showing that really hurt.
+> O fraco desempenho de {STR_VAR_2},\n
+> de {STR_VAR_1}, pesou muito.
+
+@ gTVPokemonBattleUpdateText04
+< Congratulations on your victory,\n
+< {STR_VAR_1}!\p
+< And for the defeated {STR_VAR_2},\n
+< we hope for a better result next time!\p
+< This concludes this episode of\n
+< “POKéMON BATTLE UPDATE!”
+> Parabéns pela vitória,\n
+> {STR_VAR_1}!\p
+> E para {STR_VAR_2}, que perdeu,\n
+> esperamos um resultado melhor na\l
+> próxima vez!\p
+> Encerramos aqui mais um episódio do\n
+> “BOLETIM DE BATALHA POKéMON!”
+
+@ gTVPokemonBattleUpdateText05
+< The teams of TRAINERS {STR_VAR_1} and\n
+< {STR_VAR_2} met in a MULTI BATTLE.\p
+< This match ended in victory for\n
+< {STR_VAR_1}'s team.
+> As equipes dos TREINADORES {STR_VAR_1}\n
+> e {STR_VAR_2} se encontraram numa\l
+> BATALHA MÚLTIPLA.\p
+> O confronto terminou com a vitória da\n
+> equipe de {STR_VAR_1}.
+
+@ gTVPokemonBattleUpdateText06
+< In the battle, the {STR_VAR_2} on\n
+< {STR_VAR_1}'s team was a formidable\l
+< force using {STR_VAR_3}.
+> Na batalha, {STR_VAR_2}, da equipe\n
+> de {STR_VAR_1}, foi uma força\l
+> formidável com o golpe {STR_VAR_3}.
+
+@ gTVPokemonBattleUpdateText07
+< The weak showing by the {STR_VAR_3}\n
+< on {STR_VAR_2}'s team really hurt.\p
+< Congratulations on your team's\n
+< victory, {STR_VAR_1}!\p
+< As for the defeated {STR_VAR_2}'s team,\n
+< we hope for a better result next time!\p
+< This concludes this episode of\n
+< “POKéMON BATTLE UPDATE!”
+> O fraco desempenho de {STR_VAR_3},\n
+> da equipe de {STR_VAR_2}, pesou muito.\p
+> Parabéns pela vitória da sua equipe,\n
+> {STR_VAR_1}!\p
+> Para a equipe derrotada de {STR_VAR_2},\n
+> esperamos um resultado melhor na\l
+> próxima vez!\p
+> Encerramos aqui mais um episódio do\n
+> “BOLETIM DE BATALHA POKéMON!”
+
+@ gTVInSearchOfTrainersText00
+< IN SEARCH OF TRAINERS…\p
+< GABBY: Hi! Today I'm visiting an area\n
+< near {STR_VAR_1}.\p
+< We're trying to spot some up-and-\n
+< coming new talent in the field.\p
+< Today, we turned our lens on the\n
+< TRAINER {PLAYER}.\p
+< There's something about this TRAINER\n
+< that piqued our interest.
+> EM BUSCA DE TREINADORES…\p
+> GABBY: Oi! Hoje estou numa região\n
+> perto de {STR_VAR_1}.\p
+> Estamos atrás de novos talentos\n
+> promissores por aí.\p
+> Hoje, nossa lente focou no\n
+> TREINADOR {PLAYER}.\p
+> Há algo nesse TREINADOR que\n
+> despertou o nosso interesse.
+
+@ gTVInSearchOfTrainersText01
+< We've battled {PLAYER} before, but we\n
+< can attest that the TRAINER has most\l
+< definitely improved from before.\p
+< I knew we were onto someone special\n
+< when we spotted this TRAINER!
+> Já batalhamos com {PLAYER} antes,\n
+> e podemos garantir que o TREINADOR\l
+> melhorou muito desde então.\p
+> Eu sabia que tínhamos achado alguém\n
+> especial quando avistamos esse\l
+> TREINADOR!
+
+@ gTVInSearchOfTrainersText02
+< The best way to determine how strong\n
+< a TRAINER is…\p
+< Well, the fastest way is to battle.\n
+< And so we began our investigation!\p
+< … …\p
+< That's how we ended up in battle\n
+< with {PLAYER}.\p
+< In a dominating performance, we were\n
+< flattened, rolled up, and tossed aside!\p
+< {PLAYER} is ruthlessly strong…\p
+< Here's our impressions after having\n
+< battled our featured TRAINER.
+> A melhor forma de saber a força\n
+> de um TREINADOR…\p
+> Bem, a mais rápida é batalhar.\n
+> E assim começou a nossa investigação!\p
+> … …\p
+> Foi assim que acabamos numa batalha\n
+> com {PLAYER}.\p
+> Numa atuação dominante, fomos\n
+> achatados, enrolados e jogados de lado!\p
+> {PLAYER} é implacavelmente forte…\p
+> Eis as nossas impressões depois de\n
+> batalhar com o nosso TREINADOR\l
+> em destaque.
+
+@ gTVInSearchOfTrainersText03
+< The combination of {STR_VAR_1} and\n
+< {STR_VAR_3} was divine!\p
+< The sight of them--{STR_VAR_1} and\n
+< {STR_VAR_3}--selflessly supporting\l
+< each other in the thick of battle…\p
+< It was a marvelous sight to behold!\p
+< {STR_VAR_2} was the move the TRAINER\n
+< used last in our battle.\p
+< The move {STR_VAR_2} is {STR_VAR_1}\n
+< and {STR_VAR_3}'s sign of friendship!
+> A combinação de {STR_VAR_1} e\n
+> {STR_VAR_3} era divina!\p
+> Ver {STR_VAR_1} e {STR_VAR_3} se\n
+> apoiando sem reservas no auge\l
+> da batalha…\p
+> Foi uma cena maravilhosa!\p
+> {STR_VAR_2} foi o último golpe que o\n
+> TREINADOR usou na nossa batalha.\p
+> O golpe {STR_VAR_2} é o sinal de\n
+> amizade de {STR_VAR_1} e {STR_VAR_3}!
+
+@ gTVInSearchOfTrainersText04
+< …I lost confidence in myself as\n
+< a result of our encounter.\p
+< We were beaten before we could launch\n
+< a single attack.\l
+< Ohhh… Snivel…\p
+< In spite of that, {PLAYER}'s battles\n
+< are worth seeing.\p
+< I recommend confident TRAINERS to\n
+< challenge {PLAYER}.
+> …Perdi a confiança em mim mesma\n
+> depois desse encontro.\p
+> Fomos derrotados antes de lançar um\n
+> único ataque.\l
+> Buááá… Snif…\p
+> Mesmo assim, as batalhas de {PLAYER}\n
+> valem a pena ser vistas.\p
+> Recomendo que TREINADORES confiantes\n
+> desafiem {PLAYER}.
+
+@ gTVInSearchOfTrainersText05
+< There's only one thing to be said.\n
+< Don't you dare throw a POKé BALL during\l
+< a TRAINER battle!\p
+< {PLAYER} is certainly strong, but has\n
+< no clue about the basic rules.\p
+< To our TV audience, I have a request.\p
+< If you see {PLAYER}, please caution\n
+< the TRAINER!
+> Só há uma coisa a dizer.\n
+> Não ouse jogar uma POKé BOLA durante\l
+> uma batalha de TREINADORES!\p
+> {PLAYER} é forte, sem dúvida, mas\n
+> não faz ideia das regras básicas.\p
+> Tenho um pedido para o nosso público.\p
+> Se virem {PLAYER}, por favor,\n
+> avisem esse TREINADOR!
+
+@ gTVInSearchOfTrainersText06
+< {PLAYER} is adept at reading the\n
+< opponent's actions.\p
+< The timing of item usage was remarkably\n
+< effective!
+> {PLAYER} sabe ler muito bem as\n
+> ações do adversário.\p
+> O momento de usar os itens foi\n
+> incrivelmente eficaz!
+
+@ gTVInSearchOfTrainersText07
+< Honestly speaking, I thought that\n
+< I might even be pretty good.\p
+< While we did end up losing, we did have\n
+< a hotly contested battle.\p
+< But if you're struggling against me,\n
+< you have a ways to go, {PLAYER}!
+> Para ser sincera, achei que eu até\n
+> fosse bem boa.\p
+> Apesar da derrota, tivemos uma\n
+> batalha bem disputada.\p
+> Mas se você está sofrendo contra mim,\n
+> ainda tem muito chão pela frente,\l
+> {PLAYER}!
+
+@ gTVInSearchOfTrainersText08
+< After our battle, we asked {PLAYER} for\n
+< a succinct summary.\p
+< The TRAINER replied, “{STR_VAR_1}.”\p
+< {PLAYER}'s POKéMON {STR_VAR_2} and\n
+< {STR_VAR_3}…\l
+< And “{STR_VAR_1}”…\p
+< Mmm! That's deep! There's deep\n
+< significance behind that quote!\p
+< It's no surprise--a good TRAINER has\n
+< good things to say.\p
+< That's all for today!\n
+< See you again on our next broadcast!
+> Depois da batalha, pedimos a {PLAYER}\n
+> um breve resumo.\p
+> O TREINADOR respondeu:\n
+> “{STR_VAR_1}.”\p
+> Os POKéMON de {PLAYER}, {STR_VAR_2} e\n
+> {STR_VAR_3}…\l
+> E “{STR_VAR_1}”…\p
+> Hum! Que profundo! Há um significado\n
+> enorme por trás dessa frase!\p
+> Não é de se admirar: um bom TREINADOR\n
+> tem boas palavras.\p
+> Por hoje é só!\n
+> Até o nosso próximo programa!
+
+@ ContestLadyShow_Text_Intro
+< “POKéMON CONTEST LIVE UPDATES!”\p
+< MC: Sorry to interrupt the regular\n
+< programming, and thanks for joining us!\p
+< We bring you this live from\n
+< the scene of a just-completed\l
+< {STR_VAR_1}!\p
+< Spectators: ?!!!!\p
+< MC: Oh! It looks like the CONTEST\n
+< participants are headed this way!\p
+< I'll try to get an impromptu interview\n
+< for you folks at home!\p
+< Spectators: ?!!!!\n
+< ?!!!!
+> “CONCURSO POKéMON AO VIVO!”\p
+> APRESENTADOR: Desculpem interromper a\n
+> programação normal, e agradecemos por\l
+> nos acompanharem!\p
+> Estamos ao vivo do local onde acabou\n
+> de terminar o {STR_VAR_1}!\p
+> Espectadores: ?!!!!\p
+> APRESENTADOR: Oh! Parece que os\n
+> participantes do CONCURSO estão\l
+> vindo para cá!\p
+> Vou tentar uma entrevista de\n
+> improviso para vocês, em casa!\p
+> Espectadores: ?!!!!\n
+> ?!!!!
+
+@ ContestLadyShow_Text_Won
+< MC: Excuse me!\n
+< Thanks for joining us on live TV!\p
+< May I congratulate you on your win?\p
+< What was the key factor in today's\n
+< stunning victory?\p
+< BEAUTY: We gave it our best effort\n
+< today, my {STR_VAR_2} and I!\p
+< But I'm sure we wouldn't have made it\n
+< if it weren't for all the help we\l
+< received leading up to the CONTEST!\p
+< MC: Do you have a special someone\n
+< with whom you'd like to share your joy?\l
+< Let's hear it live!\p
+< BEAUTY: Hey, out there!\p
+< {STR_VAR_3}! Are you watching?\n
+< We did it!\l
+< Thank you!
+> APRESENTADOR: Com licença!\n
+> Que bom ter você na TV ao vivo!\p
+> Posso parabenizar você pela vitória?\p
+> Qual foi o fator decisivo da\n
+> vitória espetacular de hoje?\p
+> MODELO: Demos o nosso melhor hoje,\n
+> {STR_VAR_2} e eu!\p
+> Mas tenho certeza de que não teríamos\n
+> conseguido sem toda a ajuda que\l
+> recebemos antes do CONCURSO!\p
+> APRESENTADOR: Tem alguém especial com\n
+> quem queira dividir essa alegria?\l
+> Diga ao vivo!\p
+> MODELO: Ei, você aí do outro lado!\p
+> {STR_VAR_3}! Está assistindo?\n
+> Conseguimos!\l
+> Obrigada!
+
+@ ContestLadyShow_Text_Lost
+< MC: Excuse me!\n
+< Thanks for joining us on live TV!\p
+< You must be disappointed by that turn\n
+< of events. Do you have any comments?\p
+< BEAUTY: It's heartbreaking…\n
+< My {STR_VAR_2} and I, we did our best…\p
+< But I feel like I've let down everyone\n
+< who has supported us through this.\p
+< MC: I hate to say it, but the POKéMON's\n
+< coloration is a little wanting.\p
+< BEAUTY: {STR_VAR_3}, I'm so sorry…\n
+< I'll do better next time, I swear…\l
+< …Sniff… Waaaaah!\p
+< Spectators: See that?\n
+< The poor girl!\p
+< MC: Uh… Uh-oh…\p
+< Uh… That's all the time we have today!\n
+< Thanks for tuning in!
+> APRESENTADOR: Com licença!\n
+> Que bom ter você na TV ao vivo!\p
+> Você deve estar decepcionada com esse\n
+> resultado. Algum comentário?\p
+> MODELO: É de partir o coração…\n
+> {STR_VAR_2} e eu fizemos o possível…\p
+> Mas sinto que decepcionei todos que\n
+> nos apoiaram até aqui.\p
+> APRESENTADOR: Detesto dizer, mas a\n
+> coloração do POKéMON deixa a desejar.\p
+> MODELO: {STR_VAR_3}, sinto muito…\n
+> Vou me sair melhor da próxima vez,\l
+> prometo… …Snif… Buááá!\p
+> Espectadores: Viu só?\n
+> Coitada!\p
+> APRESENTADOR: Ih… Ai, ai…\p
+> Bem… Nosso tempo acabou por hoje!\n
+> Valeu por sintonizarem!
+
+@ ContestLadyShow_Text_LostBadly
+< MC: Excuse me!\n
+< Thanks for joining us on live TV!\p
+< How did your CONTEST appearance go?\p
+< BEAUTY: Nothing went right…\n
+< For some reason, my {STR_VAR_2}\l
+< couldn't attract any popularity.\p
+< MC: I hate to say it, but the POKéMON's\n
+< coloration is a little wanting.\p
+< BEAUTY: … … … … … …\n
+< …Sniff… Waaaaah!\p
+< Spectators: See that?\n
+< The poor girl!\p
+< MC: Uh… Uh-oh…\p
+< Uh… That's all the time we have today!\n
+< Thanks for tuning in!
+> APRESENTADOR: Com licença!\n
+> Que bom ter você na TV ao vivo!\p
+> Como foi sua participação no\n
+> CONCURSO?\p
+> MODELO: Nada deu certo…\n
+> Por algum motivo, {STR_VAR_2}\l
+> não conseguiu atrair popularidade.\p
+> APRESENTADOR: Detesto dizer, mas a\n
+> coloração do POKéMON deixa a desejar.\p
+> MODELO: … … … … … …\n
+> …Snif… Buááá!\p
+> Espectadores: Viu só?\n
+> Coitada!\p
+> APRESENTADOR: Ih… Ai, ai…\p
+> Bem… Nosso tempo acabou por hoje!\n
+> Valeu por sintonizarem!
