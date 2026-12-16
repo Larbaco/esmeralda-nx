@@ -849,6 +849,18 @@ use misc_decor_name key gDecorations*.name
 use misc_decor_desc key DecorDesc_*
 use misc_credit key src/data/credits.h:sCreditsText_*
 
+# --- Wave 4: Easy Chat words ---
+# Easy Chat word (all gEasyChatWord_*): printed in the word picker at x=24 / x=128 (13-tile
+# columns, so at most ~100 dots) and in the phrase windows (24 tiles = 192 dots; two words share a
+# row with 17 dots between them; a single-word 12-tile window leaves 96-17 dots). pret's longest
+# word is 72 dots (UNBELIEVABLE, 12 letters); the cell for a Portuguese word is 76.
+profile ec_word font=normal width=76 lines=1
+# The keyboard's first row ("A B C D E F others") is printed at x=10 in the 28-tile window
+# and the rectangle cursor sits on "others" at x=158: the English row is 158 dots wide.
+profile ec_keyboard font=normal width=158 lines=1
+use ec_word key gEasyChatWord_*
+use ec_keyboard key gText_EasyChatKeyboard_ABCDEFothers
+
 # --- Wave 4: the Battle Frontier (Dome tourney cards, Frontier Brains) ---
 # BATTLE DOME tourney info card (src/battle_dome.c, sInfoCardWindowTemplates): the flavor-text window WIN_TRAINER_FLAVOR_TEXT is
 # 26 tiles wide; the potential (y=4), the battle style (y=20) and the stat emphasis (y=36) are each one line, printed from x=0.

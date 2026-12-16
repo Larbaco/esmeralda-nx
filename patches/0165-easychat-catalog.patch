@@ -1,0 +1,211 @@
+Subject: [PATCH] Include translated Easy Chat words
+
+diff --git a/src/data/easy_chat/easy_chat_group_actions.h b/src/data/easy_chat/easy_chat_group_actions.h
+--- a/src/data/easy_chat/easy_chat_group_actions.h
++++ b/src/data/easy_chat/easy_chat_group_actions.h
+@@ -547,3 +547,7 @@
+         .enabled = TRUE,
+     },
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_easy_chat_easy_chat_group_actions_h.inc"
++#endif
+diff --git a/src/data/easy_chat/easy_chat_group_adjectives.h b/src/data/easy_chat/easy_chat_group_adjectives.h
+--- a/src/data/easy_chat/easy_chat_group_adjectives.h
++++ b/src/data/easy_chat/easy_chat_group_adjectives.h
+@@ -253,3 +253,7 @@
+         .enabled = TRUE,
+     },
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_easy_chat_easy_chat_group_adjectives_h.inc"
++#endif
+diff --git a/src/data/easy_chat/easy_chat_group_battle.h b/src/data/easy_chat/easy_chat_group_battle.h
+--- a/src/data/easy_chat/easy_chat_group_battle.h
++++ b/src/data/easy_chat/easy_chat_group_battle.h
+@@ -442,3 +442,7 @@
+         .enabled = TRUE,
+     },
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_easy_chat_easy_chat_group_battle_h.inc"
++#endif
+diff --git a/src/data/easy_chat/easy_chat_group_conditions.h b/src/data/easy_chat/easy_chat_group_conditions.h
+--- a/src/data/easy_chat/easy_chat_group_conditions.h
++++ b/src/data/easy_chat/easy_chat_group_conditions.h
+@@ -484,3 +484,7 @@
+         .enabled = TRUE,
+     },
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_easy_chat_easy_chat_group_conditions_h.inc"
++#endif
+diff --git a/src/data/easy_chat/easy_chat_group_endings.h b/src/data/easy_chat/easy_chat_group_endings.h
+--- a/src/data/easy_chat/easy_chat_group_endings.h
++++ b/src/data/easy_chat/easy_chat_group_endings.h
+@@ -484,3 +484,7 @@
+         .enabled = TRUE,
+     },
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_easy_chat_easy_chat_group_endings_h.inc"
++#endif
+diff --git a/src/data/easy_chat/easy_chat_group_events.h b/src/data/easy_chat/easy_chat_group_events.h
+--- a/src/data/easy_chat/easy_chat_group_events.h
++++ b/src/data/easy_chat/easy_chat_group_events.h
+@@ -204,3 +204,7 @@
+         .enabled = TRUE,
+     },
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_easy_chat_easy_chat_group_events_h.inc"
++#endif
+diff --git a/src/data/easy_chat/easy_chat_group_feelings.h b/src/data/easy_chat/easy_chat_group_feelings.h
+--- a/src/data/easy_chat/easy_chat_group_feelings.h
++++ b/src/data/easy_chat/easy_chat_group_feelings.h
+@@ -484,3 +484,7 @@
+         .enabled = TRUE,
+     },
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_easy_chat_easy_chat_group_feelings_h.inc"
++#endif
+diff --git a/src/data/easy_chat/easy_chat_group_greetings.h b/src/data/easy_chat/easy_chat_group_greetings.h
+--- a/src/data/easy_chat/easy_chat_group_greetings.h
++++ b/src/data/easy_chat/easy_chat_group_greetings.h
+@@ -295,3 +295,7 @@
+         .enabled = TRUE,
+     },
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_easy_chat_easy_chat_group_greetings_h.inc"
++#endif
+diff --git a/src/data/easy_chat/easy_chat_group_hobbies.h b/src/data/easy_chat/easy_chat_group_hobbies.h
+--- a/src/data/easy_chat/easy_chat_group_hobbies.h
++++ b/src/data/easy_chat/easy_chat_group_hobbies.h
+@@ -379,3 +379,7 @@
+         .enabled = TRUE,
+     },
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_easy_chat_easy_chat_group_hobbies_h.inc"
++#endif
+diff --git a/src/data/easy_chat/easy_chat_group_lifestyle.h b/src/data/easy_chat/easy_chat_group_lifestyle.h
+--- a/src/data/easy_chat/easy_chat_group_lifestyle.h
++++ b/src/data/easy_chat/easy_chat_group_lifestyle.h
+@@ -316,3 +316,7 @@
+         .enabled = TRUE,
+     },
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_easy_chat_easy_chat_group_lifestyle_h.inc"
++#endif
+diff --git a/src/data/easy_chat/easy_chat_group_misc.h b/src/data/easy_chat/easy_chat_group_misc.h
+--- a/src/data/easy_chat/easy_chat_group_misc.h
++++ b/src/data/easy_chat/easy_chat_group_misc.h
+@@ -295,3 +295,7 @@
+         .enabled = TRUE,
+     },
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_easy_chat_easy_chat_group_misc_h.inc"
++#endif
+diff --git a/src/data/easy_chat/easy_chat_group_people.h b/src/data/easy_chat/easy_chat_group_people.h
+--- a/src/data/easy_chat/easy_chat_group_people.h
++++ b/src/data/easy_chat/easy_chat_group_people.h
+@@ -526,3 +526,7 @@
+         .enabled = TRUE,
+     },
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_easy_chat_easy_chat_group_people_h.inc"
++#endif
+diff --git a/src/data/easy_chat/easy_chat_group_speech.h b/src/data/easy_chat/easy_chat_group_speech.h
+--- a/src/data/easy_chat/easy_chat_group_speech.h
++++ b/src/data/easy_chat/easy_chat_group_speech.h
+@@ -421,3 +421,7 @@
+         .enabled = TRUE,
+     },
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_easy_chat_easy_chat_group_speech_h.inc"
++#endif
+diff --git a/src/data/easy_chat/easy_chat_group_status.h b/src/data/easy_chat/easy_chat_group_status.h
+--- a/src/data/easy_chat/easy_chat_group_status.h
++++ b/src/data/easy_chat/easy_chat_group_status.h
+@@ -764,3 +764,7 @@
+         .enabled = TRUE,
+     },
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_easy_chat_easy_chat_group_status_h.inc"
++#endif
+diff --git a/src/data/easy_chat/easy_chat_group_time.h b/src/data/easy_chat/easy_chat_group_time.h
+--- a/src/data/easy_chat/easy_chat_group_time.h
++++ b/src/data/easy_chat/easy_chat_group_time.h
+@@ -316,3 +316,7 @@
+         .enabled = TRUE,
+     },
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_easy_chat_easy_chat_group_time_h.inc"
++#endif
+diff --git a/src/data/easy_chat/easy_chat_group_trainer.h b/src/data/easy_chat/easy_chat_group_trainer.h
+--- a/src/data/easy_chat/easy_chat_group_trainer.h
++++ b/src/data/easy_chat/easy_chat_group_trainer.h
+@@ -190,3 +190,7 @@
+         .enabled = TRUE,
+     },
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_easy_chat_easy_chat_group_trainer_h.inc"
++#endif
+diff --git a/src/data/easy_chat/easy_chat_group_trendy_saying.h b/src/data/easy_chat/easy_chat_group_trendy_saying.h
+--- a/src/data/easy_chat/easy_chat_group_trendy_saying.h
++++ b/src/data/easy_chat/easy_chat_group_trendy_saying.h
+@@ -232,3 +232,7 @@
+         .enabled = TRUE,
+     },
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_easy_chat_easy_chat_group_trendy_saying_h.inc"
++#endif
+diff --git a/src/data/easy_chat/easy_chat_group_voices.h b/src/data/easy_chat/easy_chat_group_voices.h
+--- a/src/data/easy_chat/easy_chat_group_voices.h
++++ b/src/data/easy_chat/easy_chat_group_voices.h
+@@ -442,3 +442,7 @@
+         .enabled = TRUE,
+     },
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_easy_chat_easy_chat_group_voices_h.inc"
++#endif
+diff --git a/src/text_input_strings.c b/src/text_input_strings.c
+--- a/src/text_input_strings.c
++++ b/src/text_input_strings.c
+@@ -62,3 +62,7 @@
+ const u8 gText_UnionRoomChatKeyboard_Emoji8[] = _("{EMOJI_CIRCLE}{EMOJI_TRIANGLE}{EMOJI_SQUARE}{EMOJI_HEART}{EMOJI_MOON}");
+ const u8 gText_UnionRoomChatKeyboard_Emoji9[] = _("{EMOJI_NOTE}{EMOJI_PLUS}{EMOJI_MINUS}{EMOJI_EQUALS}{EMOJI_PIPE}");
+ const u8 gText_UnionRoomChatKeyboard_Emoji10[] = _("{EMOJI_HIGHBAR}{EMOJI_UNDERSCORE};: ");
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_text_input_strings_c.inc"
++#endif
