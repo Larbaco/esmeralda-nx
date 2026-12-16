@@ -1,0 +1,299 @@
+@ gPokeNewsTextSlateport_Upcoming
+< Greetings!\n
+< It's time for POKéMON NEWS.\p
+< SLATEPORT's most popular kind of guy,\n
+< the ENERGY GURU, is in the news again!\p
+< He promises to, “Stupendously go for\n
+< it in just this many days: {STR_VAR_1}!”\p
+< While he refused to elaborate on what\n
+< he will stupendously go for, the\l
+< ENERGY GURU advised, “Save up your\l
+< money. That'll be good…”\p
+< It sounds like a trip to SLATEPORT\n
+< would be well worth your while that day.\p
+< That's the news on POKéMON NEWS.
+> Olá!\n
+> Hora das NOTÍCIAS POKéMON.\p
+> O homem mais popular de SLATEPORT,
+> o GURU DA ENERGIA, volta às notícias!\p
+> Ele promete “partir com tudo daqui
+> a tantos dias: {STR_VAR_1}!”\p
+> Ele não explicou no que vai partir
+> com tudo, mas aconselhou:\l
+> “É bom juntar dinheiro…”\p
+> Parece que vale a pena visitar
+> SLATEPORT nesse dia.\p
+> Essas foram as NOTÍCIAS POKéMON.
+
+@ gPokeNewsTextSlateport_Ongoing
+< Greetings!\n
+< It's time for POKéMON NEWS.\p
+< This is the news you've all been\n
+< waiting for!\p
+< SLATEPORT'S ENERGY GURU is going\n
+< for it stupendously in the MARKET!\p
+< He promises unbeatable bargain\n
+< prices on CALCIUM and PROTEIN!\p
+< A trip to SLATEPORT CITY sounds\n
+< worthwhile. Why not visit and shop\l
+< to your heart's content?\p
+< That's the news on POKéMON NEWS.
+> Olá!\n
+> Hora das NOTÍCIAS POKéMON.\p
+> Esta é a notícia que todos esperavam!\p
+> O GURU DA ENERGIA de SLATEPORT
+> está arrasando no MERCADO!\p
+> Ele promete preços imbatíveis
+> em CÁLCIO e PROTEÍNA!\p
+> Vale a pena visitar a CIDADE DE
+> SLATEPORT. Venha fazer compras\l
+> à vontade!\p
+> Essas foram as NOTÍCIAS POKéMON.
+
+@ gPokeNewsTextSlateport_Ending
+< Greetings!\n
+< It's time for POKéMON NEWS.\p
+< This is the news you've all been\n
+< waiting for!\p
+< SLATEPORT'S ENERGY GURU is going\n
+< for it stupendously in the MARKET!\p
+< He promises unbeatable bargain\n
+< prices on CALCIUM and PROTEIN!\p
+< According to the ENERGY GURU, he\n
+< still has ample merchandise left.\p
+< Why not visit SLATEPORT CITY for\n
+< a most enjoyable shopping trip?\p
+< That's the news on POKéMON NEWS.
+> Olá!\n
+> Hora das NOTÍCIAS POKéMON.\p
+> Esta é a notícia que todos esperavam!\p
+> O GURU DA ENERGIA de SLATEPORT
+> está arrasando no MERCADO!\p
+> Ele promete preços imbatíveis
+> em CÁLCIO e PROTEÍNA!\p
+> Segundo ele, ainda há bastante
+> mercadoria disponível.\p
+> Que tal visitar a CIDADE DE SLATEPORT
+> para fazer ótimas compras?\p
+> Essas foram as NOTÍCIAS POKéMON.
+
+@ gPokeNewsTextGameCorner_Upcoming
+< Greetings!\n
+< It's time for POKéMON NEWS.\p
+< It's approaching!\n
+< It's finally coming!\p
+< The GAME CORNER's service day will be\n
+< here in just this many days: {STR_VAR_1}!\p
+< Even those who are usually unlucky\n
+< may be lucky on this particular day!\p
+< That's the news on POKéMON NEWS.
+> Olá!\n
+> Hora das NOTÍCIAS POKéMON.\p
+> Está chegando!
+> Finalmente vai acontecer!\p
+> O dia especial do SALÃO DE JOGOS
+> será daqui a {STR_VAR_1} dias!\p
+> Até quem costuma não ter sorte
+> pode se dar bem nesse dia!\p
+> Essas foram as NOTÍCIAS POKéMON.
+
+@ gPokeNewsTextGameCorner_Ongoing
+< Greetings!\n
+< It's time for POKéMON NEWS.\p
+< It's here!\n
+< It's finally arrived!\p
+< GAME CORNER's service day has finally\n
+< arrived!\p
+< Could you be lucky at the SLOTS \n
+< and ROULETTE?\p
+< The location is MAUVILLE CITY.\n
+< This is the place!\p
+< That's the news on POKéMON NEWS.
+> Olá!\n
+> Hora das NOTÍCIAS POKéMON.\p
+> Chegou!
+> Finalmente chegou!\p
+> O dia especial do SALÃO DE JOGOS
+> finalmente chegou!\p
+> Será que você terá sorte nos
+> CAÇA-NÍQUEIS e na ROLETA?\p
+> O lugar é a CIDADE DE MAUVILLE.
+> É lá mesmo!\p
+> Essas foram as NOTÍCIAS POKéMON.
+
+@ gPokeNewsTextGameCorner_Ending
+< Greetings!\n
+< It's time for POKéMON NEWS.\p
+< It's here!\n
+< It's finally arrived!\p
+< GAME CORNER's service day has finally\n
+< arrived!\p
+< Could you be lucky at the SLOTS\n
+< and ROULETTE?\p
+< Time is limited and has almost run out.\n
+< The location is MAUVILLE CITY.\p
+< That's the news on POKéMON NEWS.
+> Olá!\n
+> Hora das NOTÍCIAS POKéMON.\p
+> Chegou!
+> Finalmente chegou!\p
+> O dia especial do SALÃO DE JOGOS
+> finalmente chegou!\p
+> Será que você terá sorte nos
+> CAÇA-NÍQUEIS e na ROLETA?\p
+> O tempo está quase acabando!
+> O lugar é a CIDADE DE MAUVILLE.\p
+> Essas foram as NOTÍCIAS POKéMON.
+
+@ gPokeNewsTextLilycove_Upcoming
+< Greetings!\n
+< It's time for POKéMON NEWS.\p
+< We've just received wonderful news\n
+< from LILYCOVE DEPARTMENT STORE.\p
+< The DEPARTMENT STORE's clear-out sale\n
+< will be in just this many days: {STR_VAR_1}!\p
+< That thingamajig or that doodad that\n
+< you've always wanted could be yours!\p
+< That's the news on POKéMON NEWS.
+> Olá!\n
+> Hora das NOTÍCIAS POKéMON.\p
+> Acabamos de receber ótimas notícias
+> da LOJA DE DEPARTAMENTOS DE LILYCOVE.\p
+> A liquidação da LOJA DE DEPARTAMENTOS
+> começa daqui a {STR_VAR_1} dias!\p
+> Aquele objeto que você sempre quis
+> pode ser seu!\p
+> Essas foram as NOTÍCIAS POKéMON.
+
+@ gPokeNewsTextLilycove_Ongoing
+< Greetings!\n
+< It's time for POKéMON NEWS.\p
+< This is the news you've all been\n
+< waiting for!\p
+< LILYCOVE DEPARTMENT STORE's clear-out\n
+< sale has finally arrived!\p
+< All the thingamajigs and doodads that\n
+< you've always dreamt about…\p
+< You may be in for fateful encounters\n
+< with them all!\p
+< That's the news on POKéMON NEWS.
+> Olá!\n
+> Hora das NOTÍCIAS POKéMON.\p
+> Esta é a notícia que todos esperavam!\p
+> A liquidação da LOJA DE DEPARTAMENTOS
+> DE LILYCOVE finalmente começou!\p
+> Todos aqueles objetos com que você
+> sempre sonhou…\p
+> Talvez hoje você encontre cada um
+> deles por acaso!\p
+> Essas foram as NOTÍCIAS POKéMON.
+
+@ gPokeNewsTextLilycove_Ending
+< Greetings!\n
+< It's time for POKéMON NEWS.\p
+< This is the news you've all been\n
+< waiting for!\p
+< LILYCOVE DEPARTMENT STORE's clear-out\n
+< sale has finally arrived!\p
+< All the thingamajigs and doodads that\n
+< you've always dreamt about…\p
+< You may be in for fateful encounters\n
+< with them all!\p
+< That's the news on POKéMON NEWS.
+> Olá!\n
+> Hora das NOTÍCIAS POKéMON.\p
+> Esta é a notícia que todos esperavam!\p
+> A liquidação da LOJA DE DEPARTAMENTOS
+> DE LILYCOVE finalmente começou!\p
+> Todos aqueles objetos com que você
+> sempre sonhou…\p
+> Talvez hoje você encontre cada um
+> deles por acaso!\p
+> Essas foram as NOTÍCIAS POKéMON.
+
+@ gPokeNewsTextBlendMaster_Upcoming
+< Greetings!\n
+< It's time for POKéMON NEWS.\p
+< We have big news for everyone\n
+< involved in the making of {POKEBLOCK}S.\p
+< The legendary BLEND MASTER will be\n
+< appearing in LILYCOVE CITY with just\l
+< a mere {STR_VAR_1}-day wait to go!\p
+< The BLEND MASTER is said to be\n
+< the best in all HOENN when it comes to\l
+< spinning a BERRY BLENDER.\p
+< Those people who want to make great\n
+< {POKEBLOCK}S or see the MASTER in action\l
+< are urged to save their BERRIES.\p
+< That's the news on POKéMON NEWS.
+> Olá!\n
+> Hora das NOTÍCIAS POKéMON.\p
+> Temos grandes novidades para quem
+> faz {POKEBLOCK}S.\p
+> O lendário MESTRE DA MISTURA estará
+> na CIDADE DE LILYCOVE daqui a\l
+> apenas {STR_VAR_1} dias!\p
+> Dizem que ele é o melhor de HOENN
+> quando o assunto é girar o\l
+> PROCESSADOR DE FRUTAS.\p
+> Quem quer fazer ótimos {POKEBLOCK}S
+> ou ver o MESTRE em ação deve\l
+> guardar suas FRUTAS!\p
+> Essas foram as NOTÍCIAS POKéMON.
+
+@ gPokeNewsTextBlendMaster_Ongoing
+< Greetings!\n
+< It's time for POKéMON NEWS.\p
+< We have big news for everyone\n
+< involved in the making of {POKEBLOCK}S.\p
+< The legendary BLEND MASTER has\n
+< finally appeared!\p
+< The BLEND MASTER is spinning\n
+< the BERRY BLENDER at the LILYCOVE\l
+< CONTEST HALL.\p
+< Those people who want to make great\n
+< {POKEBLOCK}S or see the MASTER in action\l
+< should hurry to LILYCOVE.\p
+< That's the news on POKéMON NEWS.
+> Olá!\n
+> Hora das NOTÍCIAS POKéMON.\p
+> Temos grandes novidades para quem
+> faz {POKEBLOCK}S.\p
+> O lendário MESTRE DA MISTURA
+> finalmente apareceu!\p
+> Ele está girando o PROCESSADOR
+> DE FRUTAS no SALÃO DE CONCURSOS\l
+> POKéMON DE LILYCOVE.\p
+> Quem quer fazer ótimos {POKEBLOCK}S
+> ou ver o MESTRE em ação\l
+> deve correr para LILYCOVE.\p
+> Essas foram as NOTÍCIAS POKéMON.
+
+@ gPokeNewsTextBlendMaster_Ending
+< Greetings!\n
+< It's time for POKéMON NEWS.\p
+< It's incredible!\n
+< Too incredible, even!\p
+< The BERRY BLENDER is spinning at\n
+< a dizzying pace!\p
+< The BLEND MASTER has lived up to\n
+< his reputation!\p
+< The BLEND MASTER will soon be\n
+< leaving LILYCOVE.\p
+< If you haven't seen the MASTER in\n
+< action, don't waste this chance!\l
+< Head to LILYCOVE right now!\p
+< That's the news on POKéMON NEWS.
+> Olá!\n
+> Hora das NOTÍCIAS POKéMON.\p
+> É incrível!
+> Incrível até demais!\p
+> O PROCESSADOR DE FRUTAS gira
+> numa velocidade alucinante!\p
+> O MESTRE DA MISTURA fez jus
+> à fama!\p
+> Em breve, ele vai deixar LILYCOVE.\p
+> Se ainda não viu o MESTRE em ação,
+> não perca essa chance!\l
+> Vá agora mesmo para LILYCOVE!\p
+> Essas foram as NOTÍCIAS POKéMON.

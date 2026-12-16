@@ -5,8 +5,8 @@ L or R, then select LANGUAGE and press LEFT or RIGHT. The page redraws
 immediately. In Portuguese the row is IDIOMA. Both choices always read
 ENGLISH and PORTUGUÊS. The default is English.
 
-Waves 1–3 and the first part of wave 4 cover 122,977 of 170,504 source
-words (72.1%). Of 13,167 covered strings, 10,921 have a catalog entry.
+Waves 1–3 and the first part of wave 4 cover 123,651 of 170,504 source
+words (72.5%). Of 13,179 covered strings, 10,934 have a catalog entry.
 The other 2,246 intentionally keep their original text. Coverage includes
 kept names and labels. The catalog also contains a separator between
 two placeholders (`gText_Var1DotVar2`) outside the word inventory.
@@ -235,7 +235,7 @@ catalog has (a string kept as pret has it, like a species name, counts as done i
 | 1. Intro, menus, battle UI (`strings.c`, `battle_message.c`, the intro, save, nurse, mart, PC, SURF) | 2,246 | 7,391 | 303 str, 1,081 words (15%) / **100%** | 2,184 / 7,285 |
 | 2. Littleroot to Rustboro scripts, common scripts, place names, trainers of Routes 102-104 and 116, the PROFILE MAN | 984 | 14,979 | 241 str, 3,234 words (22%) / **100%** | 984 / 14,979 |
 | 3. Items, moves, abilities, natures, Pokédex, trainer classes, berries, ribbons | 3,821 | 20,962 | 1,253 str, 1,307 words (6%) / **100%** | 2,581 / 19,672 |
-| 4. Everything else: later maps, trainer speech, TV, Match Call, apprentices, contests, Frontier, Easy Chat, credits | 10,019 | 127,172 | 0 / **62.6%** | 5,172 / 78,683 |
+| 4. Everything else: later maps, trainer speech, TV, Match Call, apprentices, contests, Frontier, Easy Chat, credits | 10,019 | 127,172 | 0 / **63.2%** | 5,184 / 79,357 |
 
 The 12 strings of the PROFILE MAN moved from wave 4 to wave 2 (`waves.txt`): `tests/route/menus.replay`
 prints them, so a first-hour player reads them. The record of how wave 3 was written: moves, abilities and
@@ -363,7 +363,8 @@ Choices that cost something and are worth a look:
 | PokéNav landmarks | 42 | 91 |
 | Trade menu, Mystery Event and gift messages | 27 | 128 |
 | Berry Blender and Berry Program | 39 | 207 |
-| **Wave 4 so far** | **5,172** | **78,683** |
+| Dynamic Pokémon News bulletins | 12 | 674 |
+| **Wave 4 so far** | **5,184** | **79,357** |
 
 These counts include rematches and the trainers in `data/text/trainers.inc`.
 Dewford's expressions use two Easy Chat words. The field profiles reserve
@@ -384,9 +385,10 @@ The wave also keeps 944 strings (962 words) as written, outside the translated
 totals above. These are opponent and trade names, species in Mechadoll
 answers and keyboard letters.
 
-Wave 4 has 47,527 words in 3,903 strings left. Next up are
-TV and the Union Room. Other open areas include
-apprentices, the Frontier, Easy Chat, decorations and credits.
+Wave 4 has 46,853 words in 3,891 strings left. The dynamic Pokémon News
+bulletins are translated; remaining television shows and the Union Room are
+next. Other open areas include apprentices, the Frontier, Easy Chat,
+decorations and credits.
 Native-speaker review is still pending.
 
 Work that is not text:
