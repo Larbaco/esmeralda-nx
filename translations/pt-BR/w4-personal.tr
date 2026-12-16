@@ -1,0 +1,1354 @@
+@ MatchCall_PersonalizedText1
+< It's me, the mountain-loving\n
+< {STR_VAR_1}!\p
+< Well, since we met, have you grown\n
+< to appreciate the mountains more?\p
+< I rarely see you in the mountains…\p
+< Next time, we'll meet somewhere\n
+< around {STR_VAR_2}.
+> Sou eu, {STR_VAR_1}, fã das\n
+> montanhas!\p
+> E aí, desde que nos conhecemos,\n
+> você aprendeu a gostar mais das\l
+> montanhas?\p
+> Quase nunca vejo você por aqui…\p
+> Da próxima vez, vamos nos\n
+> encontrar perto de\l
+> {STR_VAR_2}.
+
+@ MatchCall_PersonalizedText2
+< This is {STR_VAR_1}.\n
+< Hello.\p
+< I was just telling a new TRAINER\n
+< about you.\p
+< I told her about a strong TRAINER\n
+< who raises POKéMON with care.\p
+< I hope you'll become a TRAINER\n
+< that everyone will admire.\p
+< I hope we meet again!
+> Aqui é {STR_VAR_1}. Olá.\p
+> Acabei de falar de você pra uma\n
+> TREINADORA iniciante.\p
+> Falei de alguém que tem muita força\n
+> e cria os POKéMON com carinho.\p
+> Espero que um dia todo mundo\n
+> admire o jeito como você treina.\p
+> Espero que a gente se encontre de\n
+> novo!
+
+@ MatchCall_PersonalizedText3
+< Hello! It's {STR_VAR_1}.\p
+< I love where I am now.\n
+< It's pleasant with sweet aromas!\p
+< I think someone planted BERRIES,\n
+< and they burst into bloom.\p
+< See you again sometime!
+> Olá! Aqui é {STR_VAR_1}.\p
+> Adoro este lugar. Tem um cheirinho\n
+> doce tão gostoso!\p
+> Acho que alguém plantou FRUTAS por\n
+> aqui e agora está tudo florido.\p
+> Até qualquer dia!
+
+@ MatchCall_PersonalizedText4
+< Hello! Thirty years of exploration,\n
+< {STR_VAR_1} at your service!\p
+< It seems that you're energetically\n
+< traveling here and there.\p
+< Have you discovered any new ruins?\n
+< Please tell if you have!\p
+< Now, if you'll excuse me,\n
+< I have ruins to explore.
+> Olá! Com trinta anos de exploração,\n
+> {STR_VAR_1} a seu dispor!\p
+> Parece que você anda viajando pra\n
+> todo lado a todo vapor.\p
+> Descobriu alguma ruína nova? Se\n
+> descobriu, me conte!\p
+> Agora, com licença, tenho ruínas\n
+> pra explorar.
+
+@ MatchCall_PersonalizedText5
+< It's {STR_VAR_1}!\p
+< Know what I'm doing today?\n
+< Looking at waves from the beach!\p
+< Sigh… The waves are all sparkly.\n
+< The sea is the prettiest from here.\l
+< I'm getting hungry, so bye-bye!
+> Aqui é {STR_VAR_1}!\p
+> Sabe o que eu tô fazendo hoje?\n
+> Vendo as ondas da praia!\p
+> Ai, ai… As ondas brilham tanto. É\n
+> daqui que o mar fica mais bonito.\l
+> Bateu uma fome, então tchauzinho!
+
+@ MatchCall_PersonalizedText6
+< Munch-chew…\n
+< Oh, hi, it's {STR_VAR_1}.\l
+< I love eating on the beach.\p
+< My POKéMON and I have been doing\n
+< great. We're fully fueled!\l
+< I'm going for a swim. Bye!
+> Nhac, nhac… Ah, oi, aqui é\n
+> {STR_VAR_1}. Adoro comer na praia.\p
+> Meus POKéMON e eu estamos ótimos.\n
+> De barriga cheia e com toda a\l
+> energia! Vou nadar. Tchau!
+
+@ MatchCall_PersonalizedText7
+< Hello, this is {STR_VAR_1}…\p
+< I've grown a little jaded with this\n
+< whole COOLTRAINER thing…\p
+< Everyone thinks I'm a perfect\n
+< TRAINER, and that makes me try to\l
+< live up to that expectation.\p
+< But I guess that goes with being\n
+< a COOLTRAINER.\p
+< I'll just have to buckle down…\n
+< and grin and bear it.\p
+< You're the only person that I could\n
+< confide in like this.\p
+< But when I see you next,\n
+< don't worry, I won't whine!
+> Olá, aqui é {STR_VAR_1}…\p
+> Já cansei um pouco dessa história\n
+> de ser TREINADOR ÁS…\p
+> Todos acham que sou a perfeição em\n
+> pessoa, e eu me esforço pra não\l
+> decepcionar ninguém.\p
+> Mas acho que faz parte de ser\n
+> TREINADOR ÁS.\p
+> O jeito é respirar fundo… e\n
+> aguentar com um sorriso no rosto.\p
+> Só com você consigo desabafar\n
+> assim.\p
+> Mas não se preocupe. Quando a\n
+> gente se vir de novo, não vou\l
+> reclamar!
+
+@ MatchCall_PersonalizedText8
+< Yahoo, it's {STR_VAR_1}!\n
+< How do you do?\p
+< I've been raising my POKéMON with\n
+< you as the target.\p
+< I don't intend to lose when we\n
+< battle again.\p
+< Isn't it great to have TRAINER\n
+< friends? Let's meet again!
+> Oba, aqui é {STR_VAR_1}! Como vai?\p
+> Tenho treinado meus POKéMON\n
+> pensando em vencer você.\p
+> Na próxima batalha, não pretendo\n
+> perder.\p
+> Não é ótimo ter amigos\n
+> TREINADORES? Vamos nos encontrar\l
+> de novo!
+
+@ MatchCall_PersonalizedText9
+< It's {STR_VAR_1}…\n
+< Right now, behind you…\l
+< Wasn't there something…?\p
+< The power of the POKéMON that\n
+< sleep here at MT. PYRE…\p
+< It's telling me about you…\p
+< You should walk away quickly and\n
+< never once look back…\p
+< Giggle…\n
+< Farewell…
+> Aqui é {STR_VAR_1}… Agora mesmo,\n
+> atrás de você… Não tinha alguma\l
+> coisa ali…?\p
+> O poder dos POKéMON que dormem\n
+> aqui no MONTE PYRE…\p
+> Está me contando coisas sobre\n
+> você…\p
+> É melhor sair daí depressa, sem\n
+> olhar pra trás nem uma vez…\p
+> Hihihi… Adeus…
+
+@ MatchCall_PersonalizedText10
+< This is {STR_VAR_1}.\n
+< How do you do?\p
+< Isn't it convenient that we can\n
+< chat like this at a distance?\p
+< Before, if I wanted to speak with\n
+< anyone, I had to have my father\l
+< drive me…\p
+< I should be going now.\n
+< I'm glad we had this chat.
+> Aqui é {STR_VAR_1}. Como vai?\p
+> Não é prático poder conversar\n
+> assim de longe?\p
+> Antes, sempre que queria falar com\n
+> alguém, tinha que pedir pro meu pai\l
+> me levar de carro…\p
+> Preciso ir. Gostei de conversar com\n
+> você.
+
+@ MatchCall_PersonalizedText11
+< It's {STR_VAR_1}!\n
+< Will you listen to this?\p
+< I like the SAFARI ZONE a lot,\n
+< but whenever I go, I get lost!\p
+< All that tall grass!\n
+< And it's much too spread out!\p
+< I feel better getting that off\n
+< my chest!\p
+< I'm off to the SAFARI ZONE again!\n
+< Catch you!
+> Aqui é {STR_VAR_1}! Escuta só!\p
+> Eu adoro a ZONA SAFÁRI, mas toda\n
+> vez que vou lá, me perco!\p
+> É tanta grama alta! E é tudo tão\n
+> espalhado!\p
+> Ufa! Que alívio desabafar!\p
+> Já vou pra ZONA SAFÁRI de novo!\n
+> Até mais!
+
+@ MatchCall_PersonalizedText12
+< Hello, {STR_VAR_1} here.\n
+< Yes, correct, I am rich, yes.\p
+< I should tell you, my wealth has\n
+< grown since we last met.\p
+< What's more, my POKéMON have also\n
+< grown stronger.\p
+< I can't shake the feeling that\n
+< this world exists for me!\p
+< Oh, no need to say a word!\n
+< Everyone knows it's true!\p
+< Oh, you must excuse me, I have this\n
+< formal dinner to attend.
+> Olá, aqui é {STR_VAR_1}. Sim, isso\n
+> mesmo, sou rico, sim.\p
+> Devo dizer que minha fortuna\n
+> cresceu desde a última vez que nos\l
+> vimos.\p
+> E tem mais, meus POKéMON também\n
+> ficaram mais fortes.\p
+> Não consigo evitar a sensação de\n
+> que este mundo existe só pra mim!\p
+> Ah, nem precisa dizer nada! Todo\n
+> mundo sabe que é verdade!\p
+> Agora, com licença, tenho um jantar\n
+> de gala.
+
+@ MatchCall_PersonalizedText13
+< Ufufufufu…\n
+< It's me, {STR_VAR_1}…\p
+< Can you guess what I'm seeing?\n
+< A pair of {STR_VAR_2} in a battle.\p
+< Maybe I'll try catching the winner…\n
+< Ufufufufufu…\p
+< I… I'm kind of busy now.\n
+< I have to go.
+> Ufufufu… Sou eu, {STR_VAR_1}…\p
+> Adivinha o que estou vendo? Dois\n
+> {STR_VAR_2} numa batalha.\p
+> Talvez eu tente pegar o vencedor…\n
+> Ufufufufu…\p
+> Eu… Estou meio sem tempo agora.\n
+> Preciso ir.
+
+@ MatchCall_PersonalizedText14
+< Oh, it's {STR_VAR_1}!\p
+< I was just thinking I'm getting\n
+< bored of the ABANDONED SHIP.\p
+< But since I'm already here,\n
+< and I want to beat you once,\l
+< I'll be sticking around a bit more.\p
+< If you feel compelled, why don't\n
+< you come see me?\p
+< I think today will be the day that\n
+< I finally challenge the man next\l
+< door to a match.\p
+< Be seeing you!
+> Ah, aqui é {STR_VAR_1}!\p
+> Eu tava pensando que já enjoei do\n
+> NAVIO ABANDONADO.\p
+> Mas já que estou aqui e ainda quero\n
+> te vencer pelo menos uma vez, vou\l
+> ficar mais um pouco.\p
+> Se der vontade, por que não vem me\n
+> ver?\p
+> Acho que hoje é o dia em que\n
+> finalmente vou desafiar o cara\l
+> aqui do lado.\p
+> Até mais!
+
+@ MatchCall_PersonalizedText15
+< I'm {STR_VAR_1}!\n
+< The man of the sea!\p
+< You know what I think?\p
+< The TRAINERS out at sea are\n
+< the toughest of the tough!\p
+< You should learn from me and train\n
+< in the sea…\p
+< Whoops, giant surf rising!\p
+< It's a great training opportunity!\n
+< Sorry, but I have to go!
+> Sou {STR_VAR_1}! O homem do mar!\p
+> Sabe o que eu acho?\p
+> Os TREINADORES em alto-mar são os\n
+> mais fortes entre os fortes!\p
+> Siga meu exemplo e treine no mar…\p
+> Opa, vem vindo uma onda gigante!\p
+> É uma ótima chance de treinar!\n
+> Desculpe, tenho que ir!
+
+@ MatchCall_PersonalizedText16
+< It's {STR_VAR_1}! Listen, I've been\n
+< teaching karate to my POKéMON.\p
+< But now they're better than me!\n
+< I've done nothing but lose to them!\p
+< But even though I may lose to\n
+< POKéMON, I won't lose to another\l
+< TRAINER, no sir!\p
+< We have to battle again!\n
+< Ugwaah!
+> Aqui é {STR_VAR_1}! Olha, andei\n
+> ensinando caratê aos meus\l
+> POKéMON.\p
+> Mas agora eles são melhores que eu!\n
+> Só perco pra eles!\p
+> Posso até perder pros POKéMON, mas\n
+> pra outro TREINADOR, de jeito\l
+> nenhum!\p
+> Temos que batalhar de novo!\n
+> Uguááá!
+
+@ MatchCall_PersonalizedText17
+< It's me, {STR_VAR_1}.\n
+< How're your travels unwinding?\p
+< …Whoa, is that right?\n
+< Sounds awfully stimulating!\p
+< I think I could write a song about\n
+< one of your episodes.\p
+< …Oh, hey, I'm feeling it.\n
+< I hear the riffs in my head.\p
+< I'd better get this tune properly\n
+< written, so I've got to fly! Later!
+> Sou eu, {STR_VAR_1}. Como vão suas\n
+> viagens?\p
+> …Uau, é mesmo? Que emocionante!\p
+> Acho que dá pra compor uma música\n
+> sobre uma dessas suas aventuras.\p
+> …Opa, bateu a inspiração. Já tô\n
+> ouvindo a guitarra na minha cabeça.\p
+> Preciso anotar a melodia\n
+> direitinho. Fui! Até mais!
+
+@ MatchCall_PersonalizedText18
+< This is {STR_VAR_1}…\n
+< Hear my new song.\p
+< Lalala, {STR_VAR_2}, {STR_VAR_2}!\n
+< Why are you that {STR_VAR_2}?\l
+< Why can't I be you, {STR_VAR_2}?\l
+< Lala, {STR_VAR_2} and {STR_VAR_1},\l
+< {STR_VAR_1} and {STR_VAR_2}…\p
+< Repeat chorus, fade…
+> Aqui é {STR_VAR_1}… Ouça minha\n
+> nova canção.\p
+> Lalalá, {STR_VAR_2}, {STR_VAR_2}!\n
+> Por que você é {STR_VAR_2}?\l
+> Por que não sou você, {STR_VAR_2}?\l
+> Lalá, {STR_VAR_2} e {STR_VAR_1},\l
+> {STR_VAR_1} e {STR_VAR_2}…\p
+> Repete o refrão, baixando o\n
+> volume…
+
+@ MatchCall_PersonalizedText19
+< I'm {STR_VAR_1}, you know,\n
+< the camping expert!\p
+< When we battled, I couldn't help\n
+< but lose to you.\p
+< After all, my expertise is in\n
+< camping.\p
+< But win or lose, I like to battle\n
+< when I'm camping.\p
+< Battle with us again, okay?\n
+< Oh, and let's go camping, too!
+> Aqui é {STR_VAR_1}, sabe,\n
+> especialista em acampar!\p
+> Quando a gente batalhou, não deu\n
+> outra, perdi pra você.\p
+> Afinal, minha especialidade é\n
+> acampar.\p
+> Mas, ganhando ou perdendo, adoro\n
+> batalhar quando vou acampar.\p
+> Vamos batalhar de novo, tá? Ah, e\n
+> vamos acampar também!
+
+@ MatchCall_PersonalizedText20
+< It's me, me, {STR_VAR_1}!\p
+< I'd like to climb other mountains\n
+< than this one, to be honest.\p
+< But I'm not sure if there'd be any\n
+< ladies like on MT. CHIMNEY.\p
+< If you know any other mountain\n
+< with ladies around, let me know!\p
+< Ehehehe, see you around!
+> Sou eu, eu mesmo, {STR_VAR_1}!\p
+> Pra falar a verdade, queria escalar\n
+> outras montanhas além desta.\p
+> Mas não sei se vou encontrar moças\n
+> como as do MONTE CHIMNEY.\p
+> Se souber de outra montanha cheia\n
+> de moças, me avise!\p
+> Ehehehe, até por aí!
+
+@ MatchCall_PersonalizedText21
+< … … … … … …\n
+< … … … … … …\l
+< It's {STR_VAR_1}…\p
+< … … … … … …\n
+< … … … … … …\l
+< That's all today…
+> … … … … … …\n
+> … … … … … …\l
+> Aqui é {STR_VAR_1}…\p
+> … … … … … …\n
+> … … … … … …\l
+> Por hoje é só…
+
+@ MatchCall_PersonalizedText22
+< This is {STR_VAR_1}. Today, I had\n
+< this feeling I would chat with you.\p
+< My desire to defeat you builds\n
+< by day and by night.\p
+< You have a rival like that, yes?\n
+< I wish it were me…\p
+< I'm glad you heard me out.\n
+< See you!
+> Aqui é {STR_VAR_1}. Hoje tive a\n
+> sensação de que ia falar com você.\p
+> Dia e noite, cresce minha vontade\n
+> de te vencer.\p
+> Você tem um rival assim, não tem?\n
+> Queria que fosse eu…\p
+> Foi bom poder falar disso com você.\n
+> Até mais!
+
+@ MatchCall_PersonalizedText23
+< It's {STR_VAR_1}.\p
+< When there's a strong TRAINER\n
+< nearby, I can sometimes sense that\l
+< somehow.\p
+< Did you pass close by, {PLAYER}{KUN}?\n
+< Maybe it was you.\p
+< I'll be waiting for your visit.\n
+< Bye!
+> Aqui é {STR_VAR_1}.\p
+> Às vezes, quando tem um TREINADOR\n
+> forte por perto, de algum jeito eu\l
+> sinto.\p
+> Você passou por aqui, {PLAYER}{KUN}?\n
+> Talvez tenha sido você.\p
+> Vou esperar sua visita. Tchau!
+
+@ MatchCall_PersonalizedText24
+< Hello, this is {STR_VAR_1}.\n
+< You sound well, {PLAYER}{KUN}.\p
+< I've traveled around the world,\n
+< but I must say I've taken a great\l
+< shine to this region.\p
+< I plan to stay here a while.\n
+< Perhaps we can meet again?\p
+< I've not forgotten your dazzling\n
+< techniques.\p
+< I do hope for a rematch.
+> Olá, aqui é {STR_VAR_1}. Pela voz,\n
+> parece que você vai bem, {PLAYER}{KUN}.\p
+> Já rodei o mundo, mas confesso que\n
+> me encantei por esta região.\p
+> Pretendo ficar por aqui um tempo.\n
+> Quem sabe nos encontramos de\l
+> novo?\p
+> Ainda me lembro das suas técnicas\n
+> brilhantes.\p
+> Espero mesmo ter uma revanche.
+
+@ MatchCall_PersonalizedText25
+< Snivel… It's… {STR_VAR_1}…\n
+< …Sob…\p
+< ROXANNE chewed me out in class\n
+< today.\p
+< But I don't dislike her or anything.\p
+< ROXANNE tells me exactly what\n
+< I did wrong so I can learn from it.\p
+< You bet I'll be going to\n
+< the TRAINER'S SCHOOL tomorrow!\p
+< See you later!
+> Snif… Aqui é… {STR_VAR_1}… Snif…\p
+> A ROXANNE me deu uma bronca na\n
+> aula hoje.\p
+> Mas nem por isso deixei de gostar\n
+> dela.\p
+> A ROXANNE mostra onde eu errei pra\n
+> eu poder aprender.\p
+> Pode apostar que amanhã vou à\n
+> ESCOLA DE TREINADORES!\p
+> Até mais!
+
+@ MatchCall_PersonalizedText26
+< It's {STR_VAR_1}!\p
+< ROXANNE let me battle with her\n
+< yesterday.\p
+< The results…\n
+< Terrible, like you needed to ask.\p
+< But I was delighted that ROXANNE\n
+< would even let me challenge her!\p
+< You wouldn't believe how much\n
+< more I admire her!\p
+< I'm going to really focus and work!\n
+< I'd better go!
+> Aqui é {STR_VAR_1}!\p
+> Ontem a ROXANNE me deixou batalhar\n
+> com ela.\p
+> O resultado… Foi horrível, nem\n
+> precisa perguntar.\p
+> Mas só de a ROXANNE ter aceitado\n
+> meu desafio eu já fiquei feliz!\p
+> Você nem imagina como passei a\n
+> admirar ainda mais a ROXANNE!\p
+> Agora vou me dedicar pra valer! É\n
+> melhor eu ir!
+
+@ MatchCall_PersonalizedText27
+< Hi, it's ANNA! I'm with my junior\n
+< partner MEG again today.\p
+< I really love caring for MEG and\n
+< POKéMON. They're so cute!\p
+< I wish I could look after them\n
+< as if they were my siblings!\p
+< Oh, hi, MEG!\n
+< Did you get the buns?\p
+< Huh? No, no, I'm not treating you\n
+< like my personal slave!\p
+< You lost the match, so you have\n
+< to go buy the bread as punishment!\p
+< I wouldn't treat you like a slave,\n
+< MEG! You're too special to me!\p
+< I have to go now.\n
+< It's time for our snack!
+> Oi, é a ANNA! Hoje tô de novo com a\n
+> minha parceira mais nova, a MEG.\p
+> Adoro cuidar da MEG e dos POKéMON.\n
+> São tão fofos!\p
+> Queria cuidar deles como se fossem\n
+> meus irmãos!\p
+> Ah, oi, MEG! Trouxe os pãezinhos?\p
+> Hã? Não, não tô te tratando como\n
+> minha escrava!\p
+> Você perdeu a batalha e teve que ir\n
+> comprar pão de castigo!\p
+> Eu nunca te trataria como escrava,\n
+> MEG! Você é especial demais pra\l
+> mim!\p
+> Preciso ir. Tá na hora do nosso\n
+> lanche!
+
+@ MatchCall_PersonalizedText28
+< I love POKéMON!\n
+< It's {STR_VAR_1} from the FAN CLUB!\p
+< You have to hear this!\n
+< My sweet POKéMON…\p
+< Snort! Wahaha!\n
+< I can't say any more! It's a secret!\l
+< It's just too cute for words!\p
+< Oh, my sweet {STR_VAR_2} is begging\n
+< for a {POKEBLOCK}!\p
+< It's the picture of cuteness!\p
+< Sorry, but I can't talk now!\n
+< You'll have to hear this next time!
+> Eu amo POKéMON! Aqui é {STR_VAR_1},\n
+> do FÃ-CLUBE!\p
+> Você precisa ouvir essa! Meu\n
+> POKéMON tão querido…\p
+> Pfff! Uahaha! Não posso contar\n
+> mais! É segredo! É tanta fofura que\l
+> nem dá pra descrever!\p
+> Ah, meu querido {STR_VAR_2} tá\n
+> pedindo um {POKEBLOCK}!\p
+> É a fofura em pessoa!\p
+> Desculpe, não posso falar agora!\n
+> Conto o resto na próxima!
+
+@ MatchCall_PersonalizedText29
+< Ohoho!\p
+< This is {STR_VAR_1}! I can't wait to\n
+< tell you about my darling POKéMON!\p
+< Please, you must listen to this.\n
+< It's about my darling {STR_VAR_2}.\p
+< Whenever anyone picks it up,\n
+< it leaps straight into my arms!\p
+< Oh… Oh… Could there be anything\n
+< more blissful?\p
+< Oh, it feels so heavenly!\p
+< I'm so glad I could share some of\n
+< my happiness with you.\p
+< Well, I must be going.\n
+< Bye, now!
+> Ohoho!\p
+> Aqui é {STR_VAR_1}! Mal posso\n
+> esperar pra falar do meu POKéMON\l
+> querido!\p
+> Por favor, escute só. É sobre o meu\n
+> lindo {STR_VAR_2}.\p
+> Sempre que alguém pega ele no colo,\n
+> ele pula direto pros meus braços!\p
+> Ah… Ah… Existe felicidade maior?\p
+> É como estar no céu!\p
+> Que bom poder dividir um pouco\n
+> dessa felicidade com você.\p
+> Bom, preciso ir. Tchau!
+
+@ MatchCall_PersonalizedText30
+< I am… {STR_VAR_1}.\n
+< People call me an EXPERT.\p
+< But there is one thing I know.\n
+< I could not be an EXPERT on my own\l
+< power.\p
+< Only with the help of POKéMON can\n
+< a TRAINER become an EXPERT.\p
+< Humph! I believe I may have said\n
+< something deep and profound!\p
+< I shall leave you in good spirits!
+> Eu sou… {STR_VAR_1}. Chamam-me de\n
+> ESPECIALISTA.\p
+> Mas de uma coisa eu sei. Só com\n
+> minha própria força, jamais seria\l
+> ESPECIALISTA.\p
+> Só com a ajuda dos POKéMON um\n
+> TREINADOR pode se tornar\l
+> ESPECIALISTA.\p
+> Hum! Acho que acabei de dizer algo\n
+> muito profundo!\p
+> Fique bem e até a próxima!
+
+@ MatchCall_PersonalizedText31
+< It's {STR_VAR_1}.\n
+< I'm glad to chat with you!\p
+< I am feeling alive and refreshed\n
+< soaking in this hot-spring tub.\p
+< I've been battling young TRAINERS\n
+< since we met, but you're still\l
+< the best of the lot.\p
+< I imagine you'll become an EXPERT\n
+< in your old age! Ohohoho…
+> Aqui é {STR_VAR_1}. Que bom falar\n
+> com você!\p
+> Este banho nas águas termais está\n
+> me dando uma vida nova.\p
+> Desde que nos vimos, batalhei com\n
+> vários jovens TREINADORES. Nenhum\l
+> se compara a você.\p
+> Aposto que na velhice você vai ser\n
+> ESPECIALISTA! Ohohoho…
+
+@ MatchCall_PersonalizedText32
+< Yay! This is {STR_VAR_1}!\n
+< What's up?\p
+< I might be imagining this, but when\n
+< I win battles, my shorts seem to\l
+< feel, like, better. Materially.\p
+< What do I mean by that?\n
+< It's kind of hard to explain, but…\l
+< How would I say this now…\l
+< My shorts feel silkier!\p
+< And when I battled you, {PLAYER}{KUN},\n
+< my shorts felt icky and coarse.\p
+< … … … … … …\n
+< You didn't really believe that?\l
+< Ehehehe, that's all! Bye now!
+> Oba! Aqui é {STR_VAR_1}! E aí?\p
+> Pode ser impressão minha, mas\n
+> quando eu ganho uma batalha, meu\l
+> short fica… melhor. O tecido, sabe?\p
+> Como assim? É meio difícil explicar,\n
+> mas… Como é que eu digo… Meu short\l
+> fica mais sedoso!\p
+> E quando batalhei com você,\n
+> {PLAYER}{KUN}, meu short ficou áspero e\l
+> pinicando.\p
+> … … … … … …\n
+> Não me diga que acreditou!\l
+> Ehehehe, era só isso! Tchau!
+
+@ MatchCall_PersonalizedText33
+< Ahoy!\n
+< {STR_VAR_1} here!\p
+< As always, I'm fishing with wild\n
+< abandon!\p
+< Are there other places I can fish\n
+< than the sea and rivers?\p
+< I get these powerful urges to\n
+< fish just about anywhere!\p
+< Oh, gosh, darn it!\n
+< My line's tangled up!\p
+< Gotta go!\n
+< Find me some new fishing spots!
+> Olá a bordo! Aqui é {STR_VAR_1}!\p
+> Como sempre, tô pescando feito\n
+> louco!\p
+> Além do mar e dos rios, tem mais\n
+> algum lugar onde eu possa pescar?\p
+> Dá uma vontade danada de pescar\n
+> em tudo quanto é canto!\p
+> Ah, mas que droga! Minha linha\n
+> embolou!\p
+> Tenho que ir! Ache uns lugares\n
+> novos pra eu pescar!
+
+@ MatchCall_PersonalizedText34
+< Hey, there! It's {STR_VAR_1}.\n
+< Are you taking it casually?\p
+< Ever since I was a kid, you know,\n
+< I've always been placid, huh?\p
+< I never was much for getting all\n
+< stressed or rushing things.\p
+< But wouldn't you know it,\n
+< I'm now a TRIATHLETE.\p
+< You just can't tell where life will\n
+< take you, if you get my drift.\p
+< You're a TRAINER now, but who\n
+< knows what the future holds, huh?\p
+< Imagine yourself as a teacher,\n
+< or maybe an artist. Cool, huh?\p
+< But, hey, be cool. Take it casual.\n
+< See you around.
+> E aí! Aqui é {STR_VAR_1}. Tudo na\n
+> tranquilidade?\p
+> Sabe, desde criança eu sempre fui\n
+> de levar tudo numa boa.\p
+> Nunca gostei muito de me estressar\n
+> nem de fazer as coisas com pressa.\p
+> E quem diria, hoje sou TRIATLETA.\p
+> Nunca dá pra saber aonde a vida vai\n
+> levar a gente, entende?\p
+> Hoje você treina POKéMON, mas vai\n
+> saber o que o futuro reserva, né?\p
+> Já se imaginou dando aula ou\n
+> vivendo de arte? Legal, né?\p
+> Mas, ei, relaxa. Vai com calma. Até\n
+> por aí.
+
+@ MatchCall_PersonalizedText35
+< This is {STR_VAR_1}!\n
+< I'm cycling right now.\p
+< I love swimming and running,\n
+< but cycling is my first love!\p
+< It makes my whole body feel as if\n
+< I'm one with the wind.\p
+< It exhilarates me as if I were\n
+< flying!\p
+< Okay! Today, I'm going to set a new\n
+< CYCLING ROAD record!\p
+< You should make the challenge, too!\n
+< See you!
+> Aqui é {STR_VAR_1}! Estou\n
+> pedalando agora.\p
+> Adoro nadar e correr, mas minha\n
+> primeira paixão é a bicicleta!\p
+> Sinto que meu corpo inteiro se\n
+> mistura com o vento.\p
+> É uma emoção tão grande que parece\n
+> que estou voando!\p
+> É isso! Hoje vou bater o recorde da\n
+> CICLOVIA!\p
+> Tente você também! Até mais!
+
+@ MatchCall_PersonalizedText36
+< Yo, this is {STR_VAR_1}! I'm smack\n
+< in the middle of a triathlon!\p
+< But, hey, I've always got time to\n
+< shoot the breeze!\p
+< Working out with POKéMON feels\n
+< mighty good!\p
+< Without exchanging words, we synch\n
+< as if we shared a heart.\p
+< It's inspiring!\p
+< Gasp… Chatting while running…\n
+< I'm getting run down…\l
+< Gasp… Have…to…go…
+> E aí, aqui é {STR_VAR_1}! Tô bem no\n
+> meio de um triatlo!\p
+> Mas, olha, sempre arranjo tempo pra\n
+> jogar conversa fora!\p
+> É bom demais treinar com os\n
+> POKéMON!\p
+> Sem dizer uma palavra, a gente\n
+> entra no ritmo como se tivesse um\l
+> coração só.\p
+> É inspirador!\p
+> Ufa… Conversar correndo… Tá me\n
+> deixando sem fôlego… Arf… Tenho…\l
+> que… ir…
+
+@ MatchCall_PersonalizedText37
+< Hi, it's {STR_VAR_1}.\n
+< If you want to improve endurance,\l
+< high-altitude training is it!\p
+< Try running on a mountaintop.\n
+< You'll be gasping in no time!\p
+< I'm getting oxygen starved, too!\n
+< See you!
+> Oi, aqui é {STR_VAR_1}. Pra ganhar\n
+> resistência, nada melhor que\l
+> treinar nas alturas!\p
+> Tente correr no alto de uma\n
+> montanha. Você logo fica sem\l
+> fôlego!\p
+> Já tá me faltando ar também! Até\n
+> mais!
+
+@ MatchCall_PersonalizedText38
+< Oh, it's {STR_VAR_1}, hello.\p
+< I've been swimming a lot but I still\n
+< can't seem to reach EVERGRANDE.\p
+< Maybe I'm just going in circles.\p
+< No, no, that can't be possible.\n
+< Wahahaha.\l
+< Take care!
+> Ah, aqui é {STR_VAR_1}, olá.\p
+> Já nadei tanto, mas parece que\n
+> nunca chego a EVER GRANDE.\p
+> Será que tô nadando em círculos?\p
+> Não, não, impossível. Uahahaha. Se\n
+> cuida!
+
+@ MatchCall_PersonalizedText39
+< Hey, it's {STR_VAR_1}…\n
+< Whoops!\p
+< Splash!\p
+< Blug-blug-blug-blug…\p
+< Sploosh!\p
+< Whiff-whiff! Whiff-whiff!\p
+< Hey! Sorry about that!\n
+< I just put on some suntan oil.\p
+< So my POKéNAV went whoopsy\n
+< out of my hand into the water!\p
+< But, boy, DEVON's POKéNAV is built\n
+< tough. It survived that dunking!\p
+< Anyways, I'm busy sunbathing,\n
+< so let's chat another time.
+> Ei, aqui é {STR_VAR_1}… Opa!\p
+> Tchibum!\p
+> Glu, glu, glu, glu…\p
+> Chuá!\p
+> Fuu, fuu! Fuu, fuu!\p
+> Ei! Desculpe! Acabei de passar óleo\n
+> bronzeador.\p
+> Aí, pluft! O POKéNAV escorregou da\n
+> minha mão e caiu na água!\p
+> Mas esse POKéNAV da DEVON é\n
+> resistente, hein? Sobreviveu ao\l
+> mergulho!\p
+> Bom, tô no meio do meu banho de sol.\n
+> A gente conversa outra hora.
+
+@ MatchCall_PersonalizedText40
+< Hello, this is {STR_VAR_1}.\p
+< Out of the three triathlon events,\n
+< I like swimming best.\p
+< But if I stay in the sea too long,\n
+< won't I get all prune-like?\p
+< Ooh, triathlon is such a grueling\n
+< test of human endurance! Bye!
+> Olá, aqui é {STR_VAR_1}.\p
+> Das três provas do triatlo, a que\n
+> mais gosto é a natação.\p
+> Mas se ficar muito tempo no mar,\n
+> não vou virar uma uva-passa?\p
+> Ai, o triatlo é mesmo uma prova\n
+> terrível de resistência humana!\l
+> Tchau!
+
+@ MatchCall_PersonalizedText41
+< Hello, {PLAYER}{KUN}.\n
+< {STR_VAR_1} here.\p
+< How are your POKéMON doing?\p
+< My DRAGON POKéMON appear to be\n
+< in peak form. Bye for now.
+> Olá, {PLAYER}{KUN}. Aqui é {STR_VAR_1}.\p
+> Como estão seus POKéMON?\p
+> Meus POKéMON DRAGÃO parecem estar\n
+> em plena forma. Até mais.
+
+@ MatchCall_PersonalizedText42
+< {STR_VAR_1} here.\p
+< My {STR_VAR_2} has grown even more\n
+< tough than that last time.\p
+< I'm not going to lose again to you.\n
+< You wait till next time!\p
+< See you around!
+> Aqui é {STR_VAR_1}.\p
+> Meu {STR_VAR_2} ficou ainda mais\n
+> forte desde a última vez.\p
+> Não vou perder pra você de novo.\n
+> Espere só até a próxima!\p
+> Até por aí!
+
+@ MatchCall_PersonalizedText43
+< It is {STR_VAR_1} here.\p
+< I have continued with my studies\n
+< in the art of concealment.\p
+< But I have been too successful.\n
+< No one has been able to find me.\l
+< My success makes me lonely…\p
+< Like smoke I disappear!\n
+< Farewell!
+> Aqui é {STR_VAR_1}.\p
+> Prossegui com meus estudos na\n
+> arte de me esconder.\p
+> Mas tive sucesso demais. Ninguém\n
+> conseguiu me achar. O sucesso traz\l
+> solidão…\p
+> Como fumaça, desapareço! Adeus!
+
+@ MatchCall_PersonalizedText44
+< This is {STR_VAR_1}.\n
+< I kept up my training since we met.\p
+< My {STR_VAR_2} is getting pretty\n
+< tough.\p
+< Training on a beach is effective,\n
+< just as I thought. Bye now!
+> Aqui é {STR_VAR_1}. Continuei\n
+> treinando desde que nos vimos.\p
+> Meu {STR_VAR_2} está ficando bem\n
+> forte.\p
+> Treinar na praia funciona mesmo,\n
+> como eu pensei. Tchau!
+
+@ MatchCall_PersonalizedText45
+< How do you do?\n
+< This is {STR_VAR_1}.\p
+< I wonder when this yucky volcanic\n
+< ash will stop falling?\p
+< If it gets too deep, it will cover\n
+< up the pattern on my parasol…\p
+< Let's promise to meet again!
+> Como vai? Aqui é {STR_VAR_1}.\p
+> Quando será que essa cinza\n
+> vulcânica nojenta vai parar de\l
+> cair?\p
+> Se acumular muito, vai cobrir a\n
+> estampa da minha sombrinha…\p
+> Vamos prometer que vamos nos ver\n
+> de novo!
+
+@ MatchCall_PersonalizedText46
+< Hi, {STR_VAR_1} here.\p
+< Did you know that it's easier to\n
+< float in the sea than a pool?\p
+< Just by lying still, your body will\n
+< float on its own.\p
+< But if you float for too long,\n
+< watch that you don't get carried\l
+< off too far out.\p
+< …Where am I, anyway?\n
+< I'd better go!
+> Oi, aqui é {STR_VAR_1}.\p
+> Sabia que é mais fácil boiar no mar\n
+> do que na piscina?\p
+> É só deitar sem se mexer que o\n
+> corpo boia sozinho.\p
+> Mas, se boiar muito tempo, cuidado\n
+> pra correnteza não levar você pra\l
+> longe demais.\p
+> …Aliás, onde é que eu tô? É melhor\n
+> eu ir!
+
+@ MatchCall_PersonalizedText47
+< Oh, {PLAYER}{KUN}, hello!\n
+< This is {STR_VAR_1}.\l
+< I'm up in the mountains now.\p
+< But the ground is too bumpy.\n
+< I can't pitch my tent here…\p
+< Oh, I had a brilliant idea!\p
+< Maybe I can get my POKéMON to tamp\n
+< the ground flat here!\p
+< I'm going to try that!\n
+< Bye-bye!
+> Ah, olá, {PLAYER}{KUN}! Aqui é\n
+> {STR_VAR_1}. Estou nas montanhas\l
+> agora.\p
+> Mas o chão é irregular demais. Não\n
+> dá pra armar a barraca aqui…\p
+> Ah, tive uma ideia brilhante!\p
+> Quem sabe meus POKéMON podem\n
+> bater no chão até ele ficar plano?\p
+> Vou tentar! Tchauzinho!
+
+@ MatchCall_PersonalizedText48
+< Oh, hi, hi, this is {STR_VAR_1}!\p
+< I'm raising POKéMON with LIV!\n
+< We're trying very hard!\p
+< If we try harder, can we become\n
+< number one? Bye-bye!
+> Ah, oi, oi, aqui é {STR_VAR_1}!\p
+> Tô criando POKéMON com a LIV! A\n
+> gente tá se esforçando muito!\p
+> Será que, se a gente se esforçar\n
+> mais, dá pra chegar ao primeiro\l
+> lugar? Tchauzinho!
+
+@ MatchCall_PersonalizedText49
+< {STR_VAR_1} here!\p
+< I'm a SAILOR, but I'm not on a boat\n
+< now.\p
+< It makes me wonder--what should\n
+< a SAILOR on land be called?\p
+< That's what I've been thinking\n
+< while staring out across the waves.\p
+< All right, next time!
+> Aqui é {STR_VAR_1}!\p
+> Sou MARINHEIRO, mas agora não\n
+> estou num barco.\p
+> Aí fico pensando… Como se chama um\n
+> MARINHEIRO em terra firme?\p
+> É nisso que ando pensando\n
+> enquanto olho as ondas.\p
+> Bom, até a próxima!
+
+@ MatchCall_PersonalizedText50
+< It's {STR_VAR_1}.\n
+< So? Get any more POKéMON?\p
+< If you catch a new POKéMON,\n
+< you have to come show me.\p
+< I won't whine for it, honest.\n
+< I'll be waiting. See you.
+> Aqui é {STR_VAR_1}. E aí, pegou mais\n
+> algum POKéMON?\p
+> Se pegar um POKéMON novo, tem que\n
+> vir me mostrar.\p
+> Prometo que não vou ficar\n
+> implorando pra me dar. Vou te\l
+> esperar. Até mais.
+
+@ MatchCall_PersonalizedText51
+< This is {STR_VAR_1}.\p
+< Are you raising your POKéMON\n
+< in the optimal way?\p
+< The air is clean where I am.\n
+< It's the perfect environment for\l
+< raising POKéMON.\p
+< If you're going to focus on raising\n
+< POKéMON, you should come out to\l
+< {STR_VAR_2}. Take care now.
+> Aqui é {STR_VAR_1}.\p
+> Está criando seus POKéMON da\n
+> melhor forma possível?\p
+> O ar aqui é puro. É o ambiente\n
+> perfeito pra criar POKéMON.\p
+> Se quiser se dedicar à criação de\n
+> POKéMON, venha até\l
+> {STR_VAR_2}. Se cuida.
+
+@ MatchCall_PersonalizedText52
+< Hi, this is {STR_VAR_1}.\p
+< I gave a {POKEBLOCK} to my {STR_VAR_2}.\n
+< It seemed to enjoy it very much.\p
+< It looks like POKéMON have their\n
+< likes and dislikes with {POKEBLOCK}S.\p
+< I find that quite fascinating.\n
+< Please do take care.
+> Oi, aqui é {STR_VAR_1}.\p
+> Dei um {POKEBLOCK} ao meu {STR_VAR_2}.\n
+> Parece que ele adorou.\p
+> Pelo visto, cada POKéMON tem suas\n
+> preferências em matéria de\l
+> {POKEBLOCK}S.\p
+> Acho isso fascinante. Cuide-se\n
+> bem.
+
+@ MatchCall_PersonalizedText53
+< {STR_VAR_1} here.\p
+< If you cooperate with POKéMON,\n
+< one can be comfortable in the wild.\p
+< Everyone should realize that and\n
+< cooperate with POKéMON more.\p
+< That would be ideal.\n
+< I really think so.\p
+< I think you're on the right track!\n
+< Catch you later!
+> Aqui é {STR_VAR_1}.\p
+> Com a ajuda dos POKéMON, dá pra\n
+> viver com conforto em plena\l
+> natureza.\p
+> Todo mundo devia perceber isso e\n
+> colaborar mais com os POKéMON.\p
+> Seria o ideal. Acredito mesmo nisso.\p
+> Acho que você está no caminho\n
+> certo! Até mais!
+
+@ MatchCall_PersonalizedText54
+< Hi, it's {STR_VAR_1}. You know,\n
+< the TRAINER who's always prepared!\p
+< {PLAYER}{KUN}, do you have enough items?\n
+< Are your POKéMON fit for action?\p
+< Keeping everything perfect around\n
+< you all the time is the secret to\l
+< keeping your journey going.\p
+< I'd better go check my own\n
+< supplies! Be vigilant!
+> Oi, aqui é {STR_VAR_1}. Sabe, quem\n
+> sempre se prepara pra tudo!\p
+> {PLAYER}{KUN}, tem itens suficientes?\n
+> Seus POKéMON estão em forma?\p
+> O segredo pra seguir viagem é\n
+> manter tudo sempre em ordem à sua\l
+> volta.\p
+> Vou conferir meus suprimentos!\n
+> Fique de olho!
+
+@ MatchCall_PersonalizedText55
+< It's {STR_VAR_1}!\n
+< It's {STR_VAR_1}!\p
+< {STR_VAR_2} is a very busy\n
+< thoroughfare, so I get challenged\l
+< by all kinds of TRAINERS every day.\p
+< Today, I won five battles and lost\n
+< only three!\p
+< How did you do today?\n
+< Tell me about it next time, okay?
+> Aqui é {STR_VAR_1}! Aqui é\n
+> {STR_VAR_1}!\p
+> Tem tanta gente em\n
+> {STR_VAR_2} que todo\l
+> dia recebo desafios de todo tipo\l
+> de TREINADOR.\p
+> Hoje ganhei cinco batalhas e só\n
+> perdi três!\p
+> E você, como se saiu hoje? Me conte\n
+> da próxima vez, tá?
+
+@ MatchCall_PersonalizedText56
+< It's me, {STR_VAR_1}.\p
+< I'm popular because I have lots\n
+< of BUG POKéMON, right?\p
+< Well, I took a bunch of my fave\n
+< bugs to school today.\p
+< This girl I like started crying!\n
+< Go ahead and laugh if you want.\p
+< I have to try teaching her what\n
+< makes BUG POKéMON so appealing.\p
+< Snivel…\n
+< See you!
+> Sou eu, {STR_VAR_1}.\p
+> Faço sucesso porque tenho um\n
+> monte de POKéMON INSETO, né?\p
+> Pois hoje levei um monte dos meus\n
+> insetos favoritos pra escola.\p
+> A menina de quem eu gosto começou\n
+> a chorar! Pode rir se quiser.\p
+> Preciso mostrar pra ela o que os\n
+> POKéMON INSETO têm de tão\l
+> especial.\p
+> Snif… Até mais!
+
+@ MatchCall_PersonalizedText57
+< Hah! Hah! Hah! Hah!\p
+< Hi! It's {STR_VAR_1}! Hah! Hah!\p
+< Trying to chat…\n
+< While climbing…\l
+< Is harsh exercise… Hah! Hah!\p
+< Urgh! Oof…\n
+< It's steeper now…\l
+< We'll chat…another time…\l
+< Hah! Hah! Hah!
+> Arf! Arf! Arf! Arf!\p
+> Oi! Aqui é {STR_VAR_1}! Arf! Arf!\p
+> Tentar conversar… Enquanto se\n
+> escala… É um exercício puxado…\l
+> Arf! Arf!\p
+> Urgh! Ufa… Agora tá mais íngreme…\n
+> A gente conversa… outra hora… Arf!\l
+> Arf! Arf!
+
+@ MatchCall_PersonalizedText58
+< Oh, hi!\p
+< I'm still searching for treasures\n
+< with KIRA!\p
+< Maybe there isn't any treasure\n
+< here at all…\p
+< But the important thing is for me\n
+< to search alongside KIRA.\p
+< Oh, hey, KIRA!\n
+< Wh-why are you angry?\p
+< I'm not ignoring you, honey!\n
+< You're my one and only!\p
+< …{PLAYER}, I have to go, bye!
+> Ah, oi!\p
+> Ainda tô procurando tesouros com a\n
+> KIRA!\p
+> Talvez não tenha tesouro nenhum\n
+> aqui…\p
+> Mas o importante pra mim é procurar\n
+> ao lado da KIRA.\p
+> Ah, oi, KIRA! P-por que tá brava?\p
+> Não tô te ignorando, meu amor! Só\n
+> tenho olhos pra você!\p
+> …{PLAYER}, tenho que ir, tchau!
+
+@ MatchCall_PersonalizedText59
+< This is {STR_VAR_1}!\p
+< I went to DEWFORD's GYM again\n
+< for training.\p
+< BRAWLY, the GYM LEADER, seems\n
+< to be tougher now.\p
+< Something about being toughened\n
+< by the wild waves…\p
+< But he's still as cool as ever.\n
+< The ladies adore him!\l
+< It makes me envious, frankly.\p
+< I wonder… Is his friend BRUNO\n
+< the same way as BRAWLY?\p
+< You know, all sweaty or smelly,\n
+< and prone to calling people\l
+< “big wave,” that sort of thing.\p
+< But, hey, this jealousy thing isn't\n
+< very seemly, is it?\p
+< Forget this chat ever happened,\n
+< how about it? So long!
+> Aqui é {STR_VAR_1}!\p
+> Fui treinar de novo no GINÁSIO de\n
+> DEWFORD.\p
+> O BRAWLY, LÍDER do GINÁSIO, parece\n
+> mais forte agora.\p
+> Algo a ver com ganhar força\n
+> enfrentando as ondas bravas…\p
+> Mas ele continua tão legal quanto\n
+> antes. As moças adoram o cara! Pra\l
+> falar a verdade, dá inveja.\p
+> Será que o amigo dele, o BRUNO, é\n
+> igual ao BRAWLY?\p
+> Sabe, todo suado ou fedido, com a\n
+> mania de chamar os outros de\l
+> “ondão”, essas coisas.\p
+> Mas, ei, esse papo de inveja não\n
+> pega muito bem, né?\p
+> Que tal esquecer que a gente teve\n
+> essa conversa? Até mais!
+
+@ MatchCall_PersonalizedText60
+< It's a pleasure to chat with\n
+< a young TRAINER like you.\p
+< I imagine that you will continue to\n
+< enjoy POKéMON whatever your age.\p
+< Wouldn't it be good if you had\n
+< a partnership like ours?\p
+< Of course, {PLAYER}{KUN}, you already\n
+< enjoy the trust and companionship\l
+< of your POKéMON now.\p
+< You have the makings of long and\n
+< enduring relationships already!\p
+< Hahaha!\n
+< Never be discouraged!
+> É um prazer conversar com alguém\n
+> tão jovem que treina POKéMON.\p
+> Imagino que você vá continuar\n
+> gostando dos POKéMON em qualquer\l
+> idade.\p
+> Não seria bom ter uma parceria como\n
+> a nossa?\p
+> Claro que você já conta com a\n
+> confiança e a companhia dos seus\l
+> POKéMON, {PLAYER}{KUN}.\p
+> Você já tem tudo pra cultivar\n
+> amizades que duram a vida inteira!\p
+> Hahaha! Nunca desanime!
+
+@ MatchCall_PersonalizedText61
+< Hi, this is {STR_VAR_1}!\n
+< We just won a battle!\p
+< We don't win often, but it was this\n
+< cool SWIMMER guy.\p
+< My sister was steamed!\p
+< She wanted to pretend that she\n
+< was weak to make an impression!\p
+< She always chews me out whether\n
+< we win or lose!\p
+< {PLAYER}{KUN}, can you say something\n
+< to her next time?\p
+< Okay, see you!
+> Oi, aqui é {STR_VAR_1}! Acabamos de\n
+> ganhar uma batalha!\p
+> É raro a gente ganhar, mas hoje\n
+> vencemos um NADADOR todo\l
+> charmoso.\p
+> Minha irmã ficou furiosa!\p
+> Ela queria se fazer de fraca pra\n
+> chamar a atenção dele!\p
+> Ganhando ou perdendo, ela sempre\n
+> me dá bronca!\p
+> {PLAYER}{KUN}, da próxima vez você pode\n
+> falar com ela?\p
+> Tá bom, até mais!
+
+@ MatchCall_PersonalizedText62
+< {STR_VAR_1} here, yes.\n
+< I headed out to sea yesterday.\p
+< I had been hoping to find a new\n
+< ruin to explore.\p
+< But the tides somehow seemed to\n
+< carry me back where I started.\p
+< I'm still weak at battling, too…\n
+< Feel free to mock me…\l
+< But I won't give up.\p
+< My day will come when I discover\n
+< a new ruin!\p
+< That's all I have to say!\n
+< Farewell for now!
+> Aqui é {STR_VAR_1}, sim. Ontem saí\n
+> pro mar.\p
+> Esperava encontrar uma ruína nova\n
+> pra explorar.\p
+> Mas, por algum motivo, a maré\n
+> parecia sempre me levar de volta ao\l
+> ponto de partida.\p
+> Também continuo fraco nas\n
+> batalhas… Pode rir de mim… Mas não\l
+> vou desistir.\p
+> Meu dia vai chegar quando eu\n
+> descobrir uma ruína nova!\p
+> Era isso que eu tinha pra dizer! Até\n
+> mais!
+
+@ MatchCall_PersonalizedText63
+< Ahoy there!\n
+< It's me, {STR_VAR_1}!\l
+< I'm out on ROUTE 108 now!\l
+< In other words, where I always am!\p
+< Today, a gorgeous SWIMMER \n
+< swam by me!\p
+< So I startled her with a shout!\p
+< And she gave me a nasty glare!\p
+< That's all from ROUTE 108!\n
+< Brought to you by {STR_VAR_1}!
+> Olá a bordo! Sou eu, {STR_VAR_1}!\n
+> Estou na ROTA 108 agora! Ou seja,\l
+> onde sempre estou!\p
+> Hoje, uma NADADORA linda passou\n
+> nadando por mim!\p
+> Aí dei um grito pra assustá-la!\p
+> E ela me fuzilou com o olhar!\p
+> Por hoje é só na ROTA 108! Quem\n
+> falou foi {STR_VAR_1}!
+
+@ MatchCall_PersonalizedText64
+< It's {STR_VAR_1}!\p
+< I'm kind of busy, but I figured\n
+< I should let you know that I've\l
+< beaten five TRAINERS again today.\p
+< If I keep this pace up, I can\n
+< probably beat you next time.\p
+< I think we'll be good rivals,\n
+< you and I. Good-bye for now!
+> Aqui é {STR_VAR_1}!\p
+> Tô meio sem tempo, mas achei que\n
+> você ia querer saber que hoje venci\l
+> cinco TREINADORES de novo.\p
+> Se continuar nesse ritmo, acho que\n
+> consigo te vencer na próxima.\p
+> Acho que vamos ser bons rivais, eu\n
+> e você. Até mais!
