@@ -7,6 +7,7 @@
 #include "settings.h"
 #include "platform/language.h"
 #include "constants/characters.h"
+#include "constants/global.h"
 #include "pokemon_size_record.h"
 
 struct TranslationTable {
@@ -53,6 +54,28 @@ static void check_size_records(void)
     fprintf(stderr, "catalog: SEEDOT and LOTAD 19.6 in -> 50,0 cm -> 19.6 in\n");
 }
 
+extern void FormatBlenderBerryName(unsigned char *dest, const unsigned char *name, unsigned char language);
+
+static void check_blender_results(void)
+{
+    static const unsigned char berry[] = {CHAR_C, CHAR_H, CHAR_E, CHAR_R, CHAR_I, EOS};
+    static const unsigned char en[] = {
+        CHAR_C, CHAR_H, CHAR_E, CHAR_R, CHAR_I, CHAR_SPACE,
+        CHAR_B, CHAR_E, CHAR_R, CHAR_R, CHAR_Y, EOS
+    };
+    static const unsigned char pt[] = {
+        CHAR_F, CHAR_R, CHAR_U, CHAR_T, CHAR_A, CHAR_SPACE,
+        CHAR_C, CHAR_H, CHAR_E, CHAR_R, CHAR_I, EOS
+    };
+    unsigned char result[100];
+    for (int i = 0; i < 3; i++) {
+        settings_override(PORT_SETTING_LANGUAGE, i == 1 ? PORT_LANGUAGE_PT_BR : PORT_LANGUAGE_EN);
+        FormatBlenderBerryName(result, berry, LANGUAGE_ENGLISH);
+        assert(!memcmp(result, i == 1 ? pt : en, sizeof en));
+    }
+    fprintf(stderr, "catalog: CHERI BERRY -> FRUTA CHERI -> CHERI BERRY\n");
+}
+
 int __wrap_main(void)
 {
     static unsigned char rom[16 << 20];
@@ -61,6 +84,7 @@ int __wrap_main(void)
     int loaded = rom_assets_fill(rom, sizeof rom, &copied);
     assert(loaded >= 0);
     check_size_records();
+    check_blender_results();
     for (size_t i = 0; i < sizeof tables / sizeof *tables; i++) {
         for (size_t j = 0; j < tables[i].count; j++) {
             const struct PortTranslation *r = tables[i].rows + j;

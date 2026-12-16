@@ -1,0 +1,68 @@
+Subject: [PATCH] Localize Berry Blender results and the berry update program
+
+diff --git a/src/berry_blender.c b/src/berry_blender.c
+--- a/src/berry_blender.c
++++ b/src/berry_blender.c
+@@ -40,6 +40,7 @@
+ #include "constants/songs.h"
+ #ifdef PLATFORM_NATIVE
+ #include "platform/port_settings.h"
++#include "platform/language.h"
+ #endif
+
+ enum {
+@@ -3472,6 +3473,23 @@
+         gSaveBlock1Ptr->berryBlenderRecords[sBerryBlender->numPlayers - 2] = sBerryBlender->maxRPM;
+ }
+
++// Convert just the transmitted name. The translated prefix stays Latin.
++void FormatBlenderBerryName(u8 *dest, const u8 *name, u8 language)
++{
++#ifdef PLATFORM_NATIVE
++    if (PortLanguageIsPtBr())
++    {
++        dest = StringCopy(dest, sText_SpaceBerry);
++        StringCopy(dest, name);
++        ConvertInternationalString(dest, language);
++        return;
++    }
++#endif
++    StringCopy(dest, name);
++    ConvertInternationalString(dest, language);
++    StringAppend(dest, sText_SpaceBerry);
++}
++
+ static bool8 PrintBlendingResults(void)
+ {
+     u16 i;
+@@ -3529,9 +3547,8 @@
+                 StringAppend(sBerryBlender->stringVar, gLinkPlayers[place].name);
+                 Blender_AddTextPrinter(WIN_RESULTS, sBerryBlender->stringVar, 8, yPos, TEXT_SKIP_DRAW, 3);
+
+-                StringCopy(sBerryBlender->stringVar, sBerryBlender->blendedBerries[place].name);
+-                ConvertInternationalString(sBerryBlender->stringVar, gLinkPlayers[place].language);
+-                StringAppend(sBerryBlender->stringVar, sText_SpaceBerry);
++                FormatBlenderBerryName(sBerryBlender->stringVar, sBerryBlender->blendedBerries[place].name,
++                                       gLinkPlayers[place].language);
+                 Blender_AddTextPrinter(WIN_RESULTS, sBerryBlender->stringVar, 0x54, yPos, TEXT_SKIP_DRAW, 3);
+             }
+
+@@ -3922,3 +3939,7 @@
+
+     return FALSE;
+ }
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_berry_blender_c.inc"
++#endif
+diff --git a/src/berry_fix_program.c b/src/berry_fix_program.c
+--- a/src/berry_fix_program.c
++++ b/src/berry_fix_program.c
+@@ -380,3 +380,7 @@
+     HideBg(0);
+     HideBg(1);
+ }
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_berry_fix_program_c.inc"
++#endif

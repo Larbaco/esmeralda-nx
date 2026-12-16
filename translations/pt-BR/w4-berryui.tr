@@ -1,0 +1,193 @@
+@ src/berry_blender.c:sUnusedText_YesNo
+< YES\n
+< NO
+> SIM\n
+> NÃO
+
+@ src/berry_blender.c:sUnusedText_Terminating
+< Terminating.
+> Encerrando.
+
+@ src/berry_blender.c:sUnusedText_LinkPartnerNotFound
+< Link partner(s) not found.\n
+< Please try again.\p
+> Não foi possível encontrar os outros\n
+> jogadores. Tente de novo.\p
+
+@ src/berry_blender.c:sText_BerryBlenderStart
+< Starting up the BERRY BLENDER.\p
+< Please select a BERRY from your BAG\n
+< to put in the BERRY BLENDER.\p
+> Ligando o PROCESSADOR DE FRUTAS.\p
+> Escolha na MOCHILA uma FRUTA para pôr\n
+> no PROCESSADOR DE FRUTAS.\p
+
+@ src/berry_blender.c:sText_WasMade
+<  was made!
+>  ficou pronto!
+
+@ src/berry_blender.c:sText_Mister
+< MISTER
+> SENHOR
+
+@ src/berry_blender.c:sText_Laddie
+< LADDIE
+> GAROTO
+
+@ src/berry_blender.c:sText_Lassie
+< LASSIE
+> GAROTA
+
+@ src/berry_blender.c:sText_Master
+< MASTER
+> MESTRE
+
+@ src/berry_blender.c:sText_Dude
+< DUDE
+> CARA
+
+@ src/berry_blender.c:sText_Miss
+< MISS
+> MOÇA
+
+@ src/berry_blender.c:sText_PressAToStart
+< Press the A Button to start.
+> Aperte o Botão A para começar.
+
+@ src/berry_blender.c:sText_PleaseWaitAWhile
+< Please wait a while.
+> Aguarde um pouco.
+
+@ src/berry_blender.c:sText_CommunicationStandby
+< Communication standby…
+> Aguardando conexão…
+
+@ src/berry_blender.c:sText_WouldLikeToBlendAnotherBerry
+< Would you like to blend another BERRY?
+> Quer bater outra FRUTA?
+
+@ src/berry_blender.c:sText_RunOutOfBerriesForBlending
+< You've run out of BERRIES for\n
+< blending in the BERRY BLENDER.\p
+> Acabaram suas FRUTAS para usar no\n
+> PROCESSADOR DE FRUTAS.\p
+
+@ src/berry_blender.c:sText_YourPokeblockCaseIsFull
+< Your {POKEBLOCK} CASE is full.\p
+> Seu PORTA-{POKEBLOCK} está cheio.\p
+
+@ src/berry_blender.c:sText_HasNoBerriesToPut
+<  has no BERRIES to put in\n
+< the BERRY BLENDER.
+>  não tem FRUTAS para pôr no\n
+> PROCESSADOR DE FRUTAS.
+
+@ src/berry_blender.c:sText_ApostropheSPokeblockCaseIsFull
+< 's {POKEBLOCK} CASE is full.\p
+>  está com o PORTA-{POKEBLOCK}\n
+> cheio.\p
+
+@ src/berry_blender.c:sText_BlendingResults
+< RESULTS OF BLENDING
+> RESULTADO DA MISTURA
+
+@ src/berry_blender.c:sText_BerryUsed
+< BERRY USED
+> FRUTA USADA
+
+@ src/berry_blender.c:sText_SpaceBerry
+<  BERRY
+> FRUTA 
+
+@ src/berry_blender.c:sText_Time
+< Time:
+> Tempo:
+
+@ src/berry_blender.c:sText_Min
+<  min. 
+>  min 
+
+@ src/berry_blender.c:sText_Sec
+<  sec.
+>  s
+
+@ src/berry_blender.c:sText_MaximumSpeed
+< MAXIMUM SPEED
+> VELOCIDADE MÁX.
+
+@ src/berry_blender.c:sText_RPM
+<  RPM
+>  RPM
+
+@ src/berry_blender.c:sText_Ranking
+< RANKING
+> CLASSIFICAÇÃO
+
+@ src/berry_blender.c:sText_TheLevelIs
+< The level is 
+> Nível: 
+
+@ src/berry_blender.c:sText_TheFeelIs
+< , and the feel is 
+> . Textura: 
+
+@ src/berry_fix_program.c:sText_BerryProgramUpdate
+< Berry Program Update
+> Atualização do Programa de Frutas
+
+@ src/berry_fix_program.c:sText_RubySapphire
+< Ruby/Sapphire
+> Ruby/Sapphire
+
+@ src/berry_fix_program.c:sText_Emerald
+< Emerald
+> Emerald
+
+@ src/berry_fix_program.c:sText_BerryProgramWillBeUpdatedPressA
+< The Berry Program on your POKéMON\n
+< Ruby/Sapphire Game Pak will be updated.\n
+< {COLOR RED}{SHADOW LIGHT_RED}Press the A Button.
+> O Programa de Frutas do seu cartucho de\n
+> POKéMON Ruby/Sapphire será atualizado.\n
+> {COLOR RED}{SHADOW LIGHT_RED}Aperte o Botão A.
+
+@ src/berry_fix_program.c:sText_EnsureGBAConnectionMatches
+< Please ensure the connection of your\n
+< Game Boy Advance system matches this.\n
+< {COLOR RED}{SHADOW LIGHT_RED}YES: Press the A Button.\n
+< NO: Turn off the power and try again.
+> Confira se a conexão do Game Boy Advance\n
+> está como na figura.\n
+> {COLOR RED}{SHADOW LIGHT_RED}SIM: Aperte o Botão A.\n
+> NÃO: Desligue e tente de novo.
+
+@ src/berry_fix_program.c:sText_TurnOffPowerHoldingStartSelect
+< Please turn on the power of POKéMON\n
+< Ruby/Sapphire while holding START and\n
+< SELECT simultaneously. Then, ensure\n
+< the picture above appears.
+> Ligue o POKéMON Ruby/Sapphire com os\n
+> botões START e SELECT pressionados ao\n
+> mesmo tempo. Confira se a imagem acima\n
+> aparece.
+
+@ src/berry_fix_program.c:sText_TransmittingPleaseWait
+< Transmitting. Please wait.\n
+< {COLOR RED}{SHADOW LIGHT_RED}Please do not turn off the power or\n
+< unplug the Game Boy Advance Game\n
+< Link Cable.
+> Transmitindo. Aguarde.\n
+> {COLOR RED}{SHADOW LIGHT_RED}Não desligue o aparelho nem desconecte o\n
+> cabo Game Link do Game Boy Advance.
+
+@ src/berry_fix_program.c:sText_PleaseFollowInstructionsOnScreen
+< Please follow the instructions on your\n
+< POKéMON Ruby/Sapphire screen.
+> Siga as instruções na tela do seu POKéMON\n
+> Ruby/Sapphire.
+
+@ src/berry_fix_program.c:sText_TransmissionFailureTryAgain
+< Transmission failure.\n
+< {COLOR RED}{SHADOW LIGHT_RED}Please try again.
+> Falha na transmissão.\n
+> {COLOR RED}{SHADOW LIGHT_RED}Tente de novo.
