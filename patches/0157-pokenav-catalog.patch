@@ -1,0 +1,24 @@
+Subject: [PATCH] Include translated Match Call profiles and map landmarks
+
+diff --git a/src/data/text/match_call_messages.h b/src/data/text/match_call_messages.h
+--- a/src/data/text/match_call_messages.h
++++ b/src/data/text/match_call_messages.h
+@@ -469,3 +469,7 @@
+     [REMATCH_DRAKE] = MCFLAVOR(EliteFour_Drake),
+     [REMATCH_WALLACE] = MCFLAVOR(Champion_Wallace),
+ };
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_data_text_match_call_messages_h.inc"
++#endif
+diff --git a/src/landmark.c b/src/landmark.c
+--- a/src/landmark.c
++++ b/src/landmark.c
+@@ -444,3 +444,7 @@
+
+     return NULL;
+ }
++
++#ifdef PLATFORM_NATIVE
++#include "platform/ptbr_src_landmark_c.inc"
++#endif

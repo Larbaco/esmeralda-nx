@@ -1,0 +1,167 @@
+@ src/landmark.c:LandmarkName_FlowerShop
+< FLOWER SHOP
+> FLORICULTURA
+
+@ src/landmark.c:LandmarkName_PetalburgWoods
+< PETALBURG WOODS
+> BOSQUE PETALBURG
+
+@ src/landmark.c:LandmarkName_MrBrineysCottage
+< MR. BRINEY'S COTTAGE
+> CASA DO SR. BRINEY
+
+@ src/landmark.c:LandmarkName_AbandonedShip
+< ABANDONED SHIP
+> NAVIO ABANDONADO
+
+@ src/landmark.c:LandmarkName_SeashoreHouse
+< SEASHORE HOUSE
+> CASA DA PRAIA
+
+@ src/landmark.c:LandmarkName_SlateportBeach
+< SLATEPORT BEACH
+> PRAIA DE SLATEPORT
+
+@ src/landmark.c:LandmarkName_CyclingRoad
+< CYCLING ROAD
+> CICLOVIA
+
+@ src/landmark.c:LandmarkName_NewMauville
+< NEW MAUVILLE
+> NOVA MAUVILLE
+
+@ src/landmark.c:LandmarkName_TrickHouse
+< TRICK HOUSE
+> CASA DOS TRUQUES
+
+@ src/landmark.c:LandmarkName_OldLadysRestShop
+< OLD LADY'S REST STOP
+> POUSO DA SENHORA
+
+@ src/landmark.c:LandmarkName_Desert
+< DESERT
+> DESERTO
+
+@ src/landmark.c:LandmarkName_WinstrateFamily
+< THE WINSTRATE FAMILY
+> FAMÍLIA WINSTRATE
+
+@ src/landmark.c:LandmarkName_CableCar
+< CABLE CAR
+> TELEFÉRICO
+
+@ src/landmark.c:LandmarkName_GlassWorkshop
+< GLASS WORKSHOP
+> OFICINA DE VIDRO
+
+@ src/landmark.c:LandmarkName_WeatherInstitute
+< WEATHER INSTITUTE
+> INSTITUTO DO CLIMA
+
+@ src/landmark.c:LandmarkName_MeteorFalls
+< METEOR FALLS
+> QUEDAS METEORO
+
+@ src/landmark.c:LandmarkName_TunnelersRestHouse
+< TUNNELER'S RESTHOUSE
+> CASA DO ESCAVADOR
+
+@ src/landmark.c:LandmarkName_RusturfTunnel
+< RUSTURF TUNNEL
+> TÚNEL RUSTURF
+
+@ src/landmark.c:LandmarkName_PokemonDayCare
+< POKéMON DAY CARE
+> CRECHE POKéMON
+
+@ src/landmark.c:LandmarkName_SafariZoneEntrance
+< SAFARI ZONE ENTRANCE
+> ENTRADA DO SAFÁRI
+
+@ src/landmark.c:LandmarkName_MtPyre
+< MT. PYRE
+> MONTE PYRE
+
+@ src/landmark.c:LandmarkName_ShoalCave
+< SHOAL CAVE
+> CAVERNA SHOAL
+
+@ src/landmark.c:LandmarkName_SeafloorCavern
+< SEAFLOOR CAVERN
+> CAVERNA SEAFLOOR
+
+@ src/landmark.c:LandmarkName_GraniteCave
+< GRANITE CAVE
+> CAVERNA GRANITE
+
+@ src/landmark.c:LandmarkName_OceanCurrent
+< OCEAN CURRENT
+> CORRENTE MARÍTIMA
+
+@ src/landmark.c:LandmarkName_LanettesHouse
+< LANETTE'S HOUSE
+> CASA DA LANETTE
+
+@ src/landmark.c:LandmarkName_FieryPath
+< FIERY PATH
+> TRILHA ARDENTE
+
+@ src/landmark.c:LandmarkName_JaggedPass
+< JAGGED PASS
+> PASSAGEM ÍNGREME
+
+@ src/landmark.c:LandmarkName_SkyPillar
+< SKY PILLAR
+> PILAR DO CÉU
+
+@ src/landmark.c:LandmarkName_BerryMastersHouse
+< BERRY MASTER'S HOUSE
+> MESTRE DAS FRUTAS
+
+@ src/landmark.c:LandmarkName_IslandCave
+< ISLAND CAVE
+> CAVERNA DA ILHA
+
+@ src/landmark.c:LandmarkName_DesertRuins
+< DESERT RUINS
+> RUÍNAS DO DESERTO
+
+@ src/landmark.c:LandmarkName_ScorchedSlab
+< SCORCHED SLAB
+> LAJE CHAMUSCADA
+
+@ src/landmark.c:LandmarkName_AncientTomb
+< ANCIENT TOMB
+> TÚMULO ANTIGO
+
+@ src/landmark.c:LandmarkName_SealedChamber
+< SEALED CHAMBER
+> CÂMARA SELADA
+
+@ src/landmark.c:LandmarkName_FossilManiacsHouse
+< FOSSIL MANIAC'S HOUSE
+> MANÍACO POR FÓSSEIS
+
+@ src/landmark.c:LandmarkName_HuntersHouse
+< HUNTER'S HOUSE
+> CASA DO CAÇADOR
+
+@ src/landmark.c:LandmarkName_MagmaHideout
+< MAGMA HIDEOUT
+> COVIL MAGMA
+
+@ src/landmark.c:LandmarkName_MirageTower
+< MIRAGE TOWER
+> TORRE MIRAGE
+
+@ src/landmark.c:LandmarkName_AlteringCave
+< ALTERING CAVE
+> CAVERNA ALTERING
+
+@ src/landmark.c:LandmarkName_DesertUnderpass
+< DESERT UNDERPASS
+> TÚNEL DO DESERTO
+
+@ src/landmark.c:LandmarkName_TrainerHill
+< TRAINER HILL
+> COLINA TREINADOR
