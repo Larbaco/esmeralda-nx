@@ -1,0 +1,54 @@
+# INSTANT TEXT and the berry fanfare (tests/qol-fanfare/run.sh), from a
+# fixture of the menus replay's save: on Route 104 an ORAN tree with 3
+# berries and beside it a CHERI tree with 2. The tree's script waits for
+# MUS_OBTAIN_BERRY before its button press (data/scripts/berry_tree.inc).
+# With the toggle the player answers the message while the fanfare plays,
+# picks the second tree during the first fanfare (which restarts the one
+# fanfare), and the map music resumes after it; without it the player waits
+# the fanfare out at each tree.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field & !fade max 600
+walk-to 0 13
+hold LEFT until map=MAP_ROUTE104 max 300
+wait-until field & !fade max 600
+expect bag:ITEM_ORAN_BERRY=2 & bag:ITEM_CHERI_BERRY=0 & !bgm_paused
+walk-to 22 42
+face UP
+press A until task:script_menu.c:Task_HandleYesNoInput max 600
+press A until bag:ITEM_ORAN_BERRY=5 max 120
+expect task:sound.c:Task_Fanfare
+wait-until u8:field_message_box.c:sFieldMessageBoxMode=0 max 600
+log picked
+screenshot picked
+press A until field & !locked max 3000
+log free
+goto on if setting:PORT_SETTING_QOL_INSTANT_TEXT=PORT_QOL_ON
+expect !task:sound.c:Task_Fanfare & !bgm_paused
+walk-to 23 42
+face UP
+press A until task:script_menu.c:Task_HandleYesNoInput max 600
+press A until bag:ITEM_CHERI_BERRY=2 max 120
+expect task:sound.c:Task_Fanfare
+press A until field & !locked max 3000
+expect !task:sound.c:Task_Fanfare & !bgm_paused
+goto done
+
+label on
+expect task:sound.c:Task_Fanfare & bgm_paused & se2_playing
+walk-to 23 42
+face UP
+expect task:sound.c:Task_Fanfare
+press A until task:script_menu.c:Task_HandleYesNoInput max 600
+press A until bag:ITEM_CHERI_BERRY=2 max 120
+expect u16:sound.c:sFanfareCounter>=110 & task:sound.c:Task_Fanfare & bgm_paused
+log picked again
+press A until field & !locked max 3000
+expect task:sound.c:Task_Fanfare & bgm_paused
+wait-until !task:sound.c:Task_Fanfare max 3000
+log music back
+label done
+wait 2
+expect !bgm_paused & u16:sound.c:sFanfareCounter=0
+wait-until !se2_playing max 600

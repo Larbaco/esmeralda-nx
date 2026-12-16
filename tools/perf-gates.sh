@@ -22,6 +22,9 @@
 #           without trading, forget HMs), each off and on
 #   qol-w3b tests/qol-w3b/run.sh: QoL W3 items 9-16, each off and on
 #   qol-w3a tests/qol-w3a/run.sh: QoL W3 items 1 to 8, each off and on
+#   qol-fanfare
+#           tests/qol-fanfare/run.sh: INSTANT TEXT and the fanfare waits,
+#           off and on, at 1x and 8x
 # usage: tools/perf-gates.sh [BUILD_DIR]     (needs ESMERALDA_ROM)
 # Each gate's output is in $WORK/<gate>.log.
 set -uo pipefail
@@ -71,8 +74,9 @@ qol() { "$ROOT/tests/qol/run.sh" "$BUILD" "$WORK/qol"; }
 qol-w3b() { "$ROOT/tests/qol-w3b/run.sh" "$BUILD" "$WORK/qol-w3b"; }
 qol-w2() { "$ROOT/tests/qol-w2/run.sh" "$BUILD" "$WORK/qol-w2"; }
 qol-w3a() { "$ROOT/tests/qol-w3a/run.sh" "$BUILD" "$WORK/qol-w3a"; }
+qol-fanfare() { "$ROOT/tests/qol-fanfare/run.sh" "$BUILD" "$WORK/qol-fanfare"; }
 
-gates=(ppu menus check-route check-menus saves settings qol-ui qol qol-w2 qol-w3b qol-w3a)
+gates=(ppu menus check-route check-menus saves settings qol-ui qol qol-w2 qol-w3b qol-w3a qol-fanfare)
 for gate in "${gates[@]}"; do
   ( $gate > "$WORK/$gate.log" 2>&1; echo $? > "$WORK/$gate.status" ) &
 done

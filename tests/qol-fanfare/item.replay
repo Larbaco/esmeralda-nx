@@ -1,0 +1,36 @@
+# INSTANT TEXT and the item fanfare (tests/qol-fanfare/run.sh), from a
+# fixture of the menus replay's save that continues beside Route 104's
+# POKe BALL, its flag cleared. Std_FindItem plays MUS_OBTAIN_ITEM, shows
+# "found one", waits for the fanfare and then replaces the text with "put
+# away" (data/scripts/obtain_item.inc). With the toggle A after "found one"
+# shows "put away" while the fanfare plays; without it A waits for the
+# fanfare's end.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field & !fade max 600
+expect map=MAP_ROUTE104 & x=30 & y=53 & !flag:FLAG_ITEM_ROUTE_104_POKE_BALL & !bgm_paused
+face LEFT
+press A until task:sound.c:Task_Fanfare max 120
+wait-until u8:field_message_box.c:sFieldMessageBoxMode!=0 max 60
+wait-until u8:field_message_box.c:sFieldMessageBoxMode=0 max 600
+log found
+screenshot found
+press A
+wait 8
+screenshot put-away
+log after a
+press A until field & !locked max 3000
+log free
+expect flag:FLAG_ITEM_ROUTE_104_POKE_BALL
+goto on if setting:PORT_SETTING_QOL_INSTANT_TEXT=PORT_QOL_ON
+expect !task:sound.c:Task_Fanfare & !bgm_paused
+goto done
+label on
+expect task:sound.c:Task_Fanfare & bgm_paused & se2_playing
+wait-until !task:sound.c:Task_Fanfare max 3000
+log music back
+label done
+wait 2
+expect !bgm_paused & u16:sound.c:sFanfareCounter=0
+wait-until !se2_playing max 600
