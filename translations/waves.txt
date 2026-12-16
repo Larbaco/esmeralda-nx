@@ -91,6 +91,45 @@ keep 3 file src/data/trainers.h
 2 file data/event_scripts.s
 2 file src/data/region_map/*
 
+# --- Wave 4: fixed names and alphabets --------------------------------------
+# These identify opponents, their Pokémon and their original trainers.
+keep 4 key gApprentices*.name*
+keep 4 key gBattleFrontierTrainers*.trainerName
+keep 4 key g*BattleTentTrainers*.trainerName
+keep 4 key src/data/battle_frontier/trainer_hill.h:sFloors_*.name
+keep 4 key src/data/battle_frontier/trainer_hill.h:sFloors_*.nickname
+keep 4 key gDefaultContestWinners*.trainerName
+keep 4 key gDefaultContestWinners*.monName
+keep 4 key gContestOpponents*.trainerName
+keep 4 key gContestOpponents*.nickname
+keep 4 key src/data/trade.h:sIngameTrades*.otName
+keep 4 key src/data/trade.h:sIngameTrades*.nickname
+# The first Easy Chat row has a word after the letters and needs a translation.
+keep 4 key gText_EasyChatKeyboard_GHIJKL
+keep 4 key gText_EasyChatKeyboard_MNOPQRS
+keep 4 key gText_EasyChatKeyboard_TUVWXYZ
+keep 4 key gText_UnionRoomChatKeyboard_*
+keep 4 key src/dodrio_berry_picking.c:sText_Letters
+# The other Mechadoll answers are translated. These are species names.
+keep 4 key gTrickHouse_Mechadoll_Oddish
+keep 4 key gTrickHouse_Mechadoll_Poochyena
+keep 4 key gTrickHouse_Mechadoll_Taillow
+keep 4 key gTrickHouse_Mechadoll_Azurill
+keep 4 key gTrickHouse_Mechadoll_Lotad
+keep 4 key gTrickHouse_Mechadoll_Wingull
+keep 4 key gTrickHouse_Mechadoll_Dustox
+keep 4 key gTrickHouse_Mechadoll_Zubat
+keep 4 key gTrickHouse_Mechadoll_Nincada
+keep 4 key gTrickHouse_Mechadoll_Ralts
+keep 4 key gTrickHouse_Mechadoll_Zigzagoon
+keep 4 key gTrickHouse_Mechadoll_Slakoth
+keep 4 key gTrickHouse_Mechadoll_Poochyena2
+keep 4 key gTrickHouse_Mechadoll_Shroomish
+keep 4 key gTrickHouse_Mechadoll_Zigzagoon2
+keep 4 key gTrickHouse_Mechadoll_Poochyena3
+keep 4 key gTrickHouse_Mechadoll_Zubat2
+keep 4 key gTrickHouse_Mechadoll_Carvanha
+
 # --- The playable slice (docs/TRANSLATION.md, "First playable slice") ---------
 slice file data/maps/InsideOfTruck/scripts.inc
 slice file data/maps/LittlerootTown/scripts.inc
