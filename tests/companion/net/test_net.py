@@ -108,6 +108,16 @@ class Server:
             time.sleep(0.02)
         return None
 
+    def seen(self, pattern, n=1, timeout=5.0, since=0):
+        """The log's hits for a pattern once there are at least n of them (the reader thread can lag behind a
+        loaded machine), else what there is after the timeout."""
+        end = time.monotonic() + timeout
+        while True:
+            hits = self.find(pattern, since)
+            if len(hits) >= n or time.monotonic() >= end:
+                return hits
+            time.sleep(0.02)
+
     def mark(self):
         return len(self.lines)
 
@@ -442,7 +452,7 @@ def sc_methods(ctx):
     except OSError as e:
         r.check("POST with a 4 MB body still gets its 405 (the leftovers are drained, no reset)", False, e)
     r.check("lower-case method -> 400", fetch(port, "/", method="get").status == 400)
-    r.check("the log names the reason", srv.find(r"reject 127\.0\.0\.1 reason=method") != [])
+    r.check("the log names the reason", srv.seen(r"reject 127\.0\.0\.1 reason=method") != [])
     finish(r, srv)
     return r.rows
 
@@ -514,7 +524,7 @@ def sc_garbage(ctx):
         got = raw_exchange(port, data.replace(b"{h}", f"127.0.0.1:{port}".encode()))
         r.check(f"{name} -> 400", got.status == 400 and got.seconds < 1.5, f"{got.status} {got.raw[:50]} {got.seconds:.2f}s")
     r.check("still serving", fetch(port, "/api/health").status == 200)
-    r.check("the log has bad-request reasons", len(srv.find(r"reject 127\.0\.0\.1 reason=bad-request")) >= 1)
+    r.check("the log has bad-request reasons", len(srv.seen(r"reject 127\.0\.0\.1 reason=bad-request")) >= 1)
     finish(r, srv)
     return r.rows
 
@@ -536,7 +546,7 @@ def sc_host(ctx):
         got = fetch(port, "/api/health", host=host)
         r.check(f"Host {host!r} -> {want}", got.status == want, got.raw[:50])
     r.check("403 on a bad Host with a body that names nothing", b"192.0.2" not in fetch(port, "/api/health", host="evil.example").body)
-    r.check("the log says reason=host", srv.find(r"reject 127\.0\.0\.1 reason=host") != [])
+    r.check("the log says reason=host", srv.seen(r"reject 127\.0\.0\.1 reason=host") != [])
     finish(r, srv)
     return r.rows
 
@@ -549,8 +559,8 @@ def sc_subnet(ctx):
     got = fetch(port, "/api/health", source="127.0.0.2")
     r.check("192.0.2.10/24: peer 127.0.0.2 -> 403", got.status == 403, got.raw[:60])
     r.check("192.0.2.10/24: 127.0.0.1 -> 200", fetch(port, "/api/health").status == 200)
-    r.check("the log says reject 127.0.0.2 reason=subnet", srv.find(r"reject 127\.0\.0\.2 reason=subnet") != [])
-    r.check("the 403 comes before any request is read", srv.find(r"reject 127\.0\.0\.2") != [])
+    r.check("the log says reject 127.0.0.2 reason=subnet", srv.seen(r"reject 127\.0\.0\.2 reason=subnet") != [])
+    r.check("the 403 comes before any request is read", srv.seen(r"reject 127\.0\.0\.2") != [])
 
     here = {"addr": ADDR, "port": port}
 
@@ -956,7 +966,7 @@ def sc_addr(ctx):
     a.pump(1.0)
     b.pump(0.2)
     r.check("both streams were closed by the server", a.closed and b.closed)
-    r.check("... each with a `client closed reason=server` line", len(srv.find(r"client closed reason=server", m)) == 2, srv.find(r"client closed", m))
+    r.check("... each with a `client closed reason=server` line", len(srv.seen(r"client closed reason=server", 2, since=m)) == 2, srv.find(r"client closed", m))
     port2 = srv.port(m)
     st = srv.status()
     r.check("status: LISTENING, rebuilds 1, the new address", st["state"] == 3 and st["rebuilds"] == 1 and st["ip"] == "192.0.2.77", st)
@@ -1045,7 +1055,7 @@ def sc_ports(ctx):
     srv = Server(ctx, "ports", ["--port", str(base), "--tries", "3"])
     port = srv.port()
     r.check("two ports taken: it binds the third", port == base + 2, port)
-    r.check("... and says so", srv.find(rf"listening 0\.0\.0\.0:{base + 2}\b") != [])
+    r.check("... and says so", srv.seen(rf"listening 0\.0\.0\.0:{base + 2}\b") != [])
     r.check("status holds the bound port", srv.status()["port"] == base + 2)
     r.check("it serves there", fetch(port, "/api/health").status == 200)
     finish(r, srv)
@@ -1112,7 +1122,7 @@ def sc_lifecycle(ctx):
     st = srv.status()
     r.check("status after stop: STOPPED, no clients, no port, no address; the counters stay", st["state"] == 0 and st["clients"] == 0
             and st["port"] == 0 and st["ip"] == "0.0.0.0" and st["requests"] >= 3, st)
-    r.check("both streams were closed by the server", len(srv.find(r"client closed reason=server")) == 2, srv.find(r"client closed"))
+    r.check("both streams were closed by the server", len(srv.seen(r"client closed reason=server", 2)) == 2, srv.find(r"client closed"))
     last = srv.lines[-1][1] if srv.lines else ""
     r.check("the last line is `stopped: S served, E errors, R rebuilds`", re.fullmatch(r"companion: stopped: \d+ served, \d+ errors, \d+ rebuilds", last) is not None, last)
     for s in attached:
