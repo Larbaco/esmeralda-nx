@@ -37,7 +37,7 @@
 # ---- Second session, 2026-12-18, on the shipped code ----
 # The same G2 segment in Ryujinx (handheld, 1x, 7,500 frames), three interleaved rounds (tools/nx-g2-ab.sh --rounds 3) of
 #   base    the NRO of 4b5b990 (before the feature; PT-BR text since then changes no frame work)
-#   off     the NRO of this session (sha1 c1c6e3b4357704c364d7aa125dec3203a9f9da84, built at 0f545d0), COMPANION OFF
+#   off     the NRO of this session (sha1 c1c6e3b4357704c364d7aa125dec3203a9f9da84, built at 0f545d0; the shipped NRO, 3852175986c9..., differs from it in 48 bytes, the revision string), COMPANION OFF
 #   onidle  the same NRO, COMPANION ON, no client
 #   on      the same NRO, COMPANION ON, tools/companion/load-client.py: one event stream and /api/state ten times a second
 # The host was a desktop in use (load 7, 27-36% CPU busy, never 5 s at >= 95%, memory pressure under 4%). Raw lines, unedited:

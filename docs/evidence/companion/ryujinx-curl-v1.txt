@@ -1,4 +1,4 @@
-# The real curl binary against the NRO in Ryujinx (tests/companion/e2e-nx.py, at the replay's first hold), through loopback and the LAN address Ryujinx reports. Addresses redacted to 192.0.2.7; long bodies cut.
+# The real curl binary against the shipped NRO (sha1 3852175986c9008dc3c90d7e975f53c5db9a1298) in Ryujinx (tests/companion/e2e-nx.py, at the replay's first hold), through loopback and the LAN address Ryujinx reports. Addresses redacted to 192.0.2.7; long bodies cut.
 $ curl -i /api/state  (exit 0)
   HTTP/1.1 200 OK
   Content-Type: application/json
