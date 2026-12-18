@@ -33,3 +33,28 @@
 [A3 NRO-b] base-handheld-2        trace: same | 59.727 fps | p99 16.751 | work mean 0.637 p50 0.483 | game 0.128 lines 0.041 ppu 0.041 vblank 0.100 m4a 0.049 mix 0.239 draw 0.011 workers 3.067 render 1.841 | cpu/frame 5.545 | host 25% busy, 0.0 s at >=95%, mem pressure 1.0%, 0 pauses | PASS
 [A3 NRO-b] onidle-handheld-2      trace: same | 59.727 fps | p99 16.872 | work mean 0.645 p50 0.492 | game 0.128 lines 0.042 ppu 0.040 vblank 0.111 m4a 0.059 mix 0.236 draw 0.010 workers 3.090 render 1.856 | cpu/frame 5.591 | host 24% busy, 0.0 s at >=95%, mem pressure 2.9%, 0 pauses | PASS
 [A3 NRO-b] on-handheld-2          trace: same | 59.727 fps | p99 17.032 | work mean 0.671 p50 0.513 | game 0.130 lines 0.043 ppu 0.042 vblank 0.111 m4a 0.060 mix 0.238 draw 0.010 workers 3.122 render 1.871 | cpu/frame 5.663 | companion_ms n 1250 p50 0.104 p99 0.200 max 3.105 | host 24% busy, 0.0 s at >=95%, mem pressure 0.4%, 0 pauses | PASS
+
+# ---- Second session, 2026-12-18, on the shipped code ----
+# The same G2 segment in Ryujinx (handheld, 1x, 7,500 frames), three interleaved rounds (tools/nx-g2-ab.sh --rounds 3) of
+#   base    the NRO of 4b5b990 (before the feature; PT-BR text since then changes no frame work)
+#   off     the NRO of this session (sha1 c1c6e3b4357704c364d7aa125dec3203a9f9da84, built at 0f545d0), COMPANION OFF
+#   onidle  the same NRO, COMPANION ON, no client
+#   on      the same NRO, COMPANION ON, tools/companion/load-client.py: one event stream and /api/state ten times a second
+# The host was a desktop in use (load 7, 27-36% CPU busy, never 5 s at >= 95%, memory pressure under 4%). Raw lines, unedited:
+base-handheld-1        trace: same | 57.109 fps | p99 17.427 | work mean 1.481 p50 0.503 | game 0.344 lines 0.049 ppu 0.166 vblank 0.106 m4a 0.053 mix 0.250 draw 0.454 workers 3.278 render 2.588 | cpu/frame 7.347 | host 29% busy, 0.0 s at >=95%, mem pressure 0.9%, 28 pauses | FAIL
+off-handheld-1         trace: same | 59.727 fps | p99 16.944 | work mean 0.748 p50 0.533 | game 0.142 lines 0.048 ppu 0.055 vblank 0.120 m4a 0.064 mix 0.261 draw 0.035 workers 3.445 render 2.074 | cpu/frame 6.267 | host 36% busy, 0.0 s at >=95%, mem pressure 1.5%, 0 pauses | PASS
+onidle-handheld-1      trace: same | 59.727 fps | p99 16.990 | work mean 0.682 p50 0.514 | game 0.135 lines 0.045 ppu 0.048 vblank 0.116 m4a 0.062 mix 0.245 draw 0.008 workers 3.197 render 1.952 | cpu/frame 5.831 | host 29% busy, 0.0 s at >=95%, mem pressure 0.2%, 0 pauses | PASS
+on-handheld-1          trace: same | 59.689 fps | p99 17.146 | work mean 0.763 p50 0.539 | game 0.159 lines 0.046 ppu 0.053 vblank 0.118 m4a 0.062 mix 0.249 draw 0.032 workers 3.269 render 2.056 | cpu/frame 6.088 | companion_ms n 1250 p50 0.106 p99 0.230 max 3.112 | host 30% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+base-handheld-2        trace: same | 59.727 fps | p99 16.755 | work mean 0.678 p50 0.499 | game 0.133 lines 0.043 ppu 0.047 vblank 0.106 m4a 0.052 mix 0.244 draw 0.021 workers 3.181 render 1.954 | cpu/frame 5.814 | host 29% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+off-handheld-2         trace: same | 59.727 fps | p99 16.761 | work mean 0.666 p50 0.503 | game 0.131 lines 0.045 ppu 0.043 vblank 0.112 m4a 0.060 mix 0.244 draw 0.011 workers 3.190 render 1.887 | cpu/frame 5.742 | host 29% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+onidle-handheld-2      trace: same | 59.727 fps | p99 16.946 | work mean 0.678 p50 0.505 | game 0.138 lines 0.044 ppu 0.043 vblank 0.112 m4a 0.060 mix 0.247 draw 0.012 workers 3.198 render 1.910 | cpu/frame 5.786 | host 30% busy, 0.0 s at >=95%, mem pressure 0.3%, 0 pauses | PASS
+on-handheld-2          trace: same | 59.727 fps | p99 16.941 | work mean 0.680 p50 0.519 | game 0.129 lines 0.045 ppu 0.042 vblank 0.111 m4a 0.060 mix 0.242 draw 0.011 workers 3.165 render 1.905 | cpu/frame 5.751 | companion_ms n 1250 p50 0.104 p99 0.220 max 3.406 | host 31% busy, 0.0 s at >=95%, mem pressure 0.4%, 0 pauses | PASS
+base-handheld-3        trace: same | 59.727 fps | p99 16.748 | work mean 0.657 p50 0.483 | game 0.133 lines 0.042 ppu 0.046 vblank 0.100 m4a 0.049 mix 0.238 draw 0.019 workers 3.133 render 1.892 | cpu/frame 5.682 | host 28% busy, 0.0 s at >=95%, mem pressure 2.4%, 0 pauses | PASS
+off-handheld-3         trace: same | 59.666 fps | p99 16.755 | work mean 0.716 p50 0.500 | game 0.154 lines 0.043 ppu 0.046 vblank 0.113 m4a 0.059 mix 0.241 draw 0.034 workers 3.148 render 1.917 | cpu/frame 5.781 | host 28% busy, 0.0 s at >=95%, mem pressure 3.8%, 1 pauses | PASS
+onidle-handheld-3      trace: same | 59.727 fps | p99 17.069 | work mean 0.669 p50 0.497 | game 0.132 lines 0.044 ppu 0.045 vblank 0.114 m4a 0.062 mix 0.242 draw 0.011 workers 3.178 render 1.907 | cpu/frame 5.753 | host 27% busy, 0.0 s at >=95%, mem pressure 1.2%, 0 pauses | PASS
+on-handheld-3          trace: same | 59.727 fps | p99 16.911 | work mean 0.677 p50 0.519 | game 0.130 lines 0.045 ppu 0.044 vblank 0.111 m4a 0.059 mix 0.244 draw 0.008 workers 3.191 render 1.866 | cpu/frame 5.735 | companion_ms n 1250 p50 0.103 p99 0.216 max 2.943 | host 27% busy, 0.0 s at >=95%, mem pressure 0.0%, 0 pauses | PASS
+# the medians tools/nx-g2-ab.sh prints (clean runs: a host under 5 s at >= 95% and no frame over 100 ms):
+base handheld: 2 clean of 3 runs, median work mean 0.667 ms, p50 0.491 ms, 59.7 fps, cpu/frame 5.748 ms
+off handheld: 2 clean of 3 runs, median work mean 0.707 ms, p50 0.518 ms, 59.7 fps, cpu/frame 6.005 ms
+onidle handheld: 3 clean of 3 runs, median work mean 0.678 ms, p50 0.505 ms, 59.7 fps, cpu/frame 5.786 ms
+on handheld: 3 clean of 3 runs, median work mean 0.680 ms, p50 0.519 ms, 59.7 fps, cpu/frame 5.751 ms

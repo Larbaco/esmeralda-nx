@@ -1,16 +1,19 @@
 Evidence for docs/COMPANION.md. Addresses are redacted (192.0.2.7).
 
 v1, phase 2 (2026-12-16):
-phone-LANG-field-{party,where,trainer,bag}.png, phone-LANG-battle-{battle,party}.png
+phone-LANG-field-{party,where,trainer,bag}-day.png, phone-LANG-battle-{battle,party}-day.png
 tablet-... same names           390x844 and 820x1180 screenshots of the page served by the host build with the
                                 game held in the field (Route 102) and in a wild battle, English (en) and
-                                Portuguese (ptbr); phone-en-field-party-dark.png and phone-en-battle-battle-dark.png
-                                are the dark theme. Regenerate: tools/evidence/companion.sh [BUILD] [OUT]
+                                Portuguese (ptbr). The themes: -day is the page's Day theme; -night and -sun
+                                are its other two (phone-en-field-party, battle-battle, phone-ptbr-... and
+                                tablet-en-... carry them); no suffix is Auto (the browser reported a light
+                                system). Regenerate: tools/evidence/companion.sh [BUILD] [OUT]
 server-LANG-STATE.log           the game's companion: lines in those runs
 state-*.json                    real snapshots (docs/COMPANION.md 4.1) from tests/companion/state.sh,
                                 COMPANION_FIXTURES=docs/evidence/companion tests/companion/state.sh BUILD
 ryujinx-nx.txt                  tests/companion/run-nx.sh: the NRO under Ryujinx served the same snapshots as the
                                 host build (byte for byte after seq), the guest's companion: lines, a clean exit
+ryujinx-curl-v1.txt             the real curl binary against that NRO (loopback and the LAN address), at the first hold
 frames-ab.txt                   the frame-cost A/B on the G2 segment in Ryujinx (docs/COMPANION.md 7)
 
 Phase 1, the probe (its scripts were removed with the probe; see `git show 0fd2efa`):
