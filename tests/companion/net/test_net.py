@@ -1257,9 +1257,12 @@ def sc_fuzz(ctx):
     def burst(i):
         try:
             barrier.wait(10)
-            s = connect(port, timeout=8)
+            # 200 SYNs arrive faster than any one thread can accept: the listen queue (8) drops the overflow and the
+            # client's own retransmits (1, 3, 7, 15 s) bring it back, so on a machine with other jobs a client may
+            # wait longer than a few seconds for its turn. The property is that each is answered, not how soon.
+            s = connect(port, timeout=25)
             s.sendall(request("GET", "/api/health", port=port))
-            data, _, _ = read_all(s, 8)
+            data, _, _ = read_all(s, 25)
             s.close()
             results[i] = Resp(data).status
         except Exception:
@@ -1269,7 +1272,7 @@ def sc_fuzz(ctx):
     for t in threads:
         t.start()
     for t in threads:
-        t.join(30)
+        t.join(60)
     ok = sum(1 for x in results if x == 200)
     refused = sum(1 for x in results if x == 503)
     r.check("200 simultaneous connects: each is answered (200 or 503)", ok + refused == 200 and ok >= 4, f"200={ok} 503={refused} none={200 - ok - refused}")
