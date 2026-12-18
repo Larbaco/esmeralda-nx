@@ -89,6 +89,49 @@ def body_of(text):
     return text[text.index('"seq":'):].split(",", 1)[1]
 
 
+def curl_checks(doc):
+    """The real curl binary against the guest, through loopback and through the LAN address Ryujinx reports, as a
+    person debugging from a laptop would. The transcript is kept in OUT/curl.txt, addresses redacted."""
+    lan = re.search(r"companion: address (\d+\.\d+\.\d+\.\d+)/", boot())
+    lines = []
+
+    def curl(label, *a, expect_rc=(0,)):
+        r = subprocess.run(["curl", "-sS", "--max-time", "4", *a], capture_output=True, timeout=30)
+        text = r.stdout.decode("utf-8", "replace")
+        lines.append(f"$ curl {label}  (exit {r.returncode})")
+        lines.extend("  " + ln for ln in (text if len(text) < 1500 else text[:1500] + " ...").splitlines()[:30])
+        if r.stderr:
+            lines.append("  [stderr] " + r.stderr.decode("utf-8", "replace").strip())
+        return r.returncode in expect_rc, text
+
+    base = f"http://127.0.0.1:{port}"
+    ok, text = curl("-i /api/state", "-i", f"{base}/api/state")
+    check("1 curl -i /api/state: 200, application/json, no-store, the v1 snapshot",
+          ok and text.startswith("HTTP/1.1 200 OK") and "application/json" in text and "no-store" in text.lower() and '"v":1' in text)
+    ok, text = curl("-N /api/events (2 s)", "-N", "--max-time", "2", f"{base}/api/events", expect_rc=(0, 28))
+    check("1 curl -N /api/events: retry, a snapshot with an id, then it keeps going until curl stops it",
+          ok and "retry: 2000" in text and "\nid: " in text and "data: {" in text)
+    ok, text = curl("-I /api/state", "-I", f"{base}/api/state")
+    check("1 curl -I /api/state: 405 (read-only: GET only)", ok and text.startswith("HTTP/1.1 405"))
+    ok, text = curl("-i -H 'Host: evil.example' /api/state", "-i", "-H", "Host: evil.example", f"{base}/api/state")
+    check("1 curl with a foreign Host: 403", ok and text.startswith("HTTP/1.1 403"))
+    ok, text = curl("-X POST /api/state", "-i", "-X", "POST", f"{base}/api/state")
+    check("1 curl -X POST: 405, there is no input from the phone", ok and text.startswith("HTTP/1.1 405"))
+    ok, text = curl("-i /../etc/passwd", "-i", "--path-as-is", f"{base}/../etc/passwd")
+    check("1 curl --path-as-is /../etc/passwd: 404", ok and text.startswith("HTTP/1.1 404"))
+    ok, text = curl(f"-s -o /dev/null -w '%{{http_code}} %{{size_download}}' /api/icon/{doc['party'][0]['icon']}", "-o", "/dev/null",
+                    "-w", "%{http_code} %{size_download}", f"{base}/api/icon/{doc['party'][0]['icon']}")
+    check("1 curl an icon: 200 and 1056 bytes", ok and text == "200 1056", text)
+    if lan:
+        via = f"http://{lan.group(1)}:{port}"
+        ok, text = curl("-i http://LAN:PORT/api/state", "-i", f"{via}/api/state")
+        check("1 curl through the LAN address Ryujinx reports: 200 and the same scene", ok and text.startswith("HTTP/1.1 200 OK")
+              and f'"scene":"{doc["scene"]}"' in text)
+    else:
+        check("1 the guest log shows a LAN address", False)
+    (OUT / "curl.txt").write_text(re.sub(r"\d+\.\d+\.\d+\.\d+", "192.0.2.7", "\n".join(lines)) + "\n")
+
+
 # The guest's run: pauses of 8 s, the fixture save, the setting on.
 shutil.rmtree(OUT, ignore_errors=True)
 OUT.mkdir(parents=True)
@@ -174,6 +217,8 @@ for n, scene in ((1, "field"), (2, "field"), (3, "battle")):
         check("1 a foreign Host is refused with 403", st == 403, str(st))
         st, hd, body = request(port, "/api/health")
         check("1 /api/health", st == 200 and json.loads(body)["v"] == 1)
+        if shutil.which("curl"):
+            curl_checks(doc)
 seqs = [e[0] for e in stream.events]
 check("the stream delivered snapshots in order across the run", len(seqs) > 3 and seqs == sorted(set(seqs)), str(seqs[:10]))
 stream.ended = True
