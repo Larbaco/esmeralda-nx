@@ -221,7 +221,8 @@ body.bg * { animation-play-state: paused !important; }
 details.mon > summary { list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 details.mon > summary::-webkit-details-marker { display: none; }
 .main { flex: 1; min-width: 0; display: grid; gap: 6px; }
-.l1 { display: flex; align-items: center; gap: 8px; min-width: 0; }
+/* wraps, so a long name keeps its letters and the level drops to the next line (a tablet's foe plate, Nv. 3 in Portuguese) */
+.l1 { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-width: 0; }
 .nick { font: 600 24px/28px var(--font-pixel); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .lv { margin-left: auto; font: 600 16px/1 var(--font-pixel); white-space: nowrap; }
 .sp { margin-top: -4px; font-size: 14px; line-height: 16px; font-weight: 700; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

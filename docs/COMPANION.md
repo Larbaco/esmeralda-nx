@@ -644,7 +644,7 @@ holds it for 500 ms).
 
 Later (not v1): the roadmap in section 8. **Input from the phone** would be
 virtual buttons through an authenticated `POST` into a ring that `input.c`
-reads at the frame boundary (v2, needs the token of 5.6).
+reads at the frame boundary (v2, which will exist; needs the PIN of 5.6).
 
 ### 5.2 Never reveal what the game does not show
 
@@ -730,9 +730,11 @@ LAN only, read-only, no PIN in v1:
   by a bug in path handling;
 - limits: 4 clients, 1 KiB request line, 2 s header deadline, fixed buffers,
   no allocation after start;
-- when input from the phone arrives (v2) a per-session token becomes
-  mandatory (random at enable time, carried by the QR code and the URL's
-  fragment, sent as a header), and writes are `POST` with that header only.
+- when input from the phone arrives (v2, which the owner decided on 2026-12-18
+  will exist) a PIN becomes mandatory: the player sets it, the page asks for it
+  once and sends a per-session token it gets in exchange (random at enable time,
+  sent as a header), and writes are `POST` with that header only. The read-only
+  pages stay open to the subnet as in v1.
 
 ### 5.7 Logging
 
@@ -949,8 +951,11 @@ test (section 9).
 Roadmap, in the order the research note gave (none of it is built):
 
 - **v1.1:** the game's front sprites, 24 px item icons and the trainer picture
-  from RAM at runtime (same `no-store` pattern as the party icons); the game's
-  window frame skin as a runtime-built image (needs `img-src 'self' blob:`);
+  from RAM at runtime (same `no-store` pattern as the party icons); **the game's
+  own window frame, decided by the owner on 2026-12-18**: read from the owner's
+  ROM at runtime and built into an image in the page (needs `img-src 'self'
+  blob:`), so no Nintendo art is in the repo, the web bundle or the page's
+  source, only in the owner's RAM and the owner's browser;
   the stat hexagon with IVs and EVs (gated by `qol_summary_ivs`) and the contest
   condition hexagon; an Area strip under Where (this map's species, seen and
   caught); a client-side trail of recent places; a QR code of the address drawn
@@ -958,9 +963,12 @@ Roadmap, in the order the research note gave (none of it is built):
   stat stages once the snapshot carries them; the trainer card's tier color.
 - **v2:** the Hoenn map with the player's dot (the region map tiles decoded in
   JS); a Pokedex browser (seen species) and the Match Call and rematch list;
-  input from the phone, which is the owner's decision (a tap-to-act battle menu
-  or a virtual pad: a token becomes mandatory, 5.6, and it conflicts with "the
-  gates stay the original" unless token-gated).
+  **input from the phone: decided by the owner on 2026-12-18, v2 WILL have phone
+  control of the game** (a tap-to-act battle menu or a virtual pad). **A PIN
+  becomes mandatory the moment control exists** (5.6): no input route answers
+  without it, the read-only pages stay as in v1, and the original game's gates
+  stay byte for byte at the defaults because input is OFF unless the owner turns
+  it on and sets the PIN. Not built in v1 or v1.1.
 - **Not planned:** Amie/Refresh petting and friendship meters (hidden by the
   game), chatter in the style of the Rotom Dex, Roto Loto, Poke Finder, the PSS
   and the GTS.
@@ -1001,8 +1009,9 @@ anyone on that Wi-Fi can open the page.
 The owner may correct any of these; each is one place:
 
 1. **No PIN in v1** (read-only, subnet-filtered, OFF by default, warning in the
-   header). `peer_trusted` and `host_allowed` in `platform/companion_net.c`; a
-   token becomes mandatory with input from the phone (v2).
+   header). `peer_trusted` and `host_allowed` in `platform/companion_net.c`. The
+   owner decided on 2026-12-18 that v2 will have phone control and that **a PIN
+   becomes mandatory when control exists** (see 11).
 2. **The toggle is on the PORT page**, before `PORT_BIND_A` in the enum.
    `PORT_SETTING_COMPANION` (patch 0270), the rows (patch 0271), the `companion`
    row of `platform/settings.c`.
@@ -1020,4 +1029,21 @@ The owner may correct any of these; each is one place:
    `companion_state.c`.
 8. **Battery telemetry**: one `stats 60s` line a minute while the server runs
    (`companion_os_battery`, `stats_step`).
-9. **No input from the phone** in v1 (v2, the owner decides).
+9. **No input from the phone** in v1. Decided on 2026-12-18: v2 will have it
+   (see 11).
+
+Owner decisions of 2026-12-18 (roadmap only, nothing here is built in v1):
+
+11. **v2 will have phone control of the game, and a PIN becomes mandatory when
+    control exists.** The read-only v1 stays as it is (no PIN, subnet filter);
+    only the input routes need the PIN. Where it will land: `peer_trusted` and
+    `host_allowed` in `platform/companion_net.c` (the new routes check the PIN
+    before anything else), the PIN's setting on the PORT page next to COMPANION
+    and `settings.txt`, and the game thread consuming the input at the same host
+    frame hook as the snapshot (no pret code runs off the game thread).
+12. **v1.1 will use the game's own window frame**, read from the owner's ROM at
+    runtime and drawn in the page: no Nintendo art in the repo, the web bundle or
+    the page's source (the same rule as the party icons, `no-store`, 5.3). Where
+    it will land: the icon route's decoder (`companion_state_icon`) for the
+    frame's tiles, the canvas builder in `web/companion/app.js`, and the CSP's
+    `img-src 'self' blob:` (5.6).

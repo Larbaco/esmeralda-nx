@@ -1,32 +1,32 @@
 companion: enabled port=0 via=option
 companion: net up (host sockets)
-companion: publish seq=1 bytes=261 build_us=5
 companion: address 192.0.2.7/24
-companion: listening 192.0.2.7:41971
-companion: publish seq=2 bytes=2433 build_us=95
-companion: publish seq=3 bytes=2433 build_us=34
-companion: publish seq=4 bytes=2433 build_us=28
-companion: publish seq=5 bytes=2433 build_us=34
-companion: publish seq=6 bytes=2432 build_us=36
-companion: publish seq=7 bytes=2432 build_us=26
-companion: publish seq=8 bytes=2432 build_us=27
-companion: publish seq=9 bytes=2432 build_us=28
-companion: publish seq=10 bytes=2433 build_us=30
-companion: publish seq=11 bytes=2429 build_us=36
-companion: publish seq=12 bytes=2429 build_us=33
-companion: publish seq=13 bytes=2429 build_us=29
-companion: publish seq=14 bytes=2429 build_us=30
-companion: publish seq=15 bytes=2429 build_us=33
-companion: publish seq=16 bytes=2429 build_us=30
-companion: publish seq=17 bytes=2429 build_us=29
-companion: publish seq=18 bytes=2474 build_us=39
-companion: publish seq=19 bytes=2474 build_us=30
-companion: publish seq=20 bytes=2474 build_us=29
+companion: listening 192.0.2.7:44991
+companion: publish seq=1 bytes=261 build_us=7
+companion: publish seq=2 bytes=2433 build_us=79
+companion: publish seq=3 bytes=2433 build_us=16
+companion: publish seq=4 bytes=2433 build_us=14
+companion: publish seq=5 bytes=2433 build_us=14
+companion: publish seq=6 bytes=2432 build_us=16
+companion: publish seq=7 bytes=2432 build_us=15
+companion: publish seq=8 bytes=2432 build_us=15
+companion: publish seq=9 bytes=2432 build_us=15
+companion: publish seq=10 bytes=2433 build_us=14
+companion: publish seq=11 bytes=2429 build_us=18
+companion: publish seq=12 bytes=2429 build_us=18
+companion: publish seq=13 bytes=2429 build_us=14
+companion: publish seq=14 bytes=2429 build_us=14
+companion: publish seq=15 bytes=2429 build_us=14
+companion: publish seq=16 bytes=2429 build_us=14
+companion: publish seq=17 bytes=2429 build_us=16
+companion: publish seq=18 bytes=2474 build_us=21
+companion: publish seq=19 bytes=2474 build_us=15
+companion: publish seq=20 bytes=2474 build_us=15
 companion: client 192.0.2.7 connect path=/ clients=2/4
-companion: client 192.0.2.7 connect path=/app.css clients=2/4
+companion: client 192.0.2.7 connect path=/app.css clients=1/4
 companion: client 192.0.2.7 connect path=/app.js clients=1/4
 companion: client 192.0.2.7 connect path=/api/state clients=1/4
-companion: client 192.0.2.7 connect path=/fonts/pixelify.woff2 clients=3/4
+companion: client 192.0.2.7 connect path=/fonts/pixelify.woff2 clients=2/4
 companion: client 192.0.2.7 connect path=/api/events clients=2/4
 companion: client 192.0.2.7 connect path=/fonts/nunito.woff2 clients=3/4
 companion: client 192.0.2.7 connect path=/fonts/silkscreen.woff2 clients=3/4
@@ -42,7 +42,7 @@ companion: client closed reason=eof served=1 bytes=3002
 companion: client 192.0.2.7 connect path=/app.css clients=2/4
 companion: client 192.0.2.7 connect path=/app.js clients=1/4
 companion: client 192.0.2.7 connect path=/api/state clients=1/4
-companion: client 192.0.2.7 connect path=/fonts/pixelify.woff2 clients=2/4
+companion: client 192.0.2.7 connect path=/fonts/pixelify.woff2 clients=3/4
 companion: client 192.0.2.7 connect path=/api/events clients=2/4
 companion: client 192.0.2.7 connect path=/fonts/nunito.woff2 clients=3/4
 companion: client closed reason=eof served=1 bytes=3002
