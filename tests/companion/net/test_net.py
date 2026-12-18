@@ -840,8 +840,10 @@ def sc_peers_leave(ctx):
     a = Sse(port)
     a.wait(lambda: len(a.events()) >= 2, 3)
     a.close()
-    hit = srv.wait_log(r"client closed reason=eof served=\d+ bytes=\d+", 3)
-    r.check("a closing stream is logged as reason=eof", hit is not None, srv.find(r"client closed"))
+    # a FIN is read as eof; when the server's next event write beats that read, the closed peer answers it with an RST
+    # and the same close is logged as reason=error (a loaded machine shows both)
+    hit = srv.wait_log(r"client closed reason=(eof|error) served=\d+ bytes=\d+", 3)
+    r.check("a closing stream is logged as reason=eof (or error when the next write met the RST first)", hit is not None, srv.find(r"client closed.*"))
     b = Sse(port)
     b.wait(lambda: len(b.events()) >= 2, 3)
     m = srv.mark()
