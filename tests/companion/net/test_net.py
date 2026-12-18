@@ -1024,10 +1024,22 @@ def sc_addr(ctx):
 def sc_ports(ctx):
     """port, port+1, ...: the busy-port fallback, and retrying when every port is busy."""
     r = Results(ctx["label"], "ports")
-    base, held = free_ports(4)
-    for s in held[:2]:
-        s.close()
-    blockers = [listen_on(base), listen_on(base + 1)]
+    # free_ports probes in the ephemeral range, so with the other gates running another process can take a probed
+    # port between the probe and the bind: try again with another run of ports
+    for _ in range(20):
+        base, held = free_ports(4)
+        for s in held[:2]:
+            s.close()
+        blockers = []
+        try:
+            blockers = [listen_on(base), listen_on(base + 1)]
+        except OSError:
+            for s in blockers + held[2:]:
+                s.close()
+            continue
+        break
+    else:
+        raise RuntimeError("no run of free ports that stayed free")
     for s in held[2:]:
         s.close()
     srv = Server(ctx, "ports", ["--port", str(base), "--tries", "3"])
