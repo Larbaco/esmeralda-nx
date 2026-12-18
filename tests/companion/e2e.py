@@ -143,7 +143,8 @@ class Game:
                 "--trace", str(self.dir / "trace.txt"), *extra_args]
         self.out = open(self.dir / "stdout.log", "w")
         self.err = open(self.dir / "stderr.log", "w")
-        self.proc = subprocess.Popen(args, stdout=self.out, stderr=self.err, env={**os.environ, **(env or {})})
+        # stdin is /dev/null: a game that inherits a socket for stdin (a harness, ssh) would count it as its own
+        self.proc = subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=self.out, stderr=self.err, env={**os.environ, **(env or {})})
 
     def text(self, which):
         return (self.dir / f"{which}.log").read_text(errors="replace")
