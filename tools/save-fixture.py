@@ -80,7 +80,7 @@ def constants(*headers):
 
 C = constants("include/constants/flags.h", "include/constants/vars.h", "include/constants/items.h",
               "include/constants/moves.h", "include/constants/species.h", "include/constants/pokemon.h",
-              "include/constants/abilities.h")
+              "include/constants/abilities.h", "include/constants/opponents.h")
 
 
 def entries(path, field_re):

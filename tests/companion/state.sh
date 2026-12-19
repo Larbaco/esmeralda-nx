@@ -116,6 +116,8 @@ fixture maxed party:0 \
 fixture2 maxfull maxed nick:0:ABCDEFGHIJ nick:1:KLMNOPQRST nick:2:UVWXYZabcd nick:3:efghijklmn nick:4:opqrstuvwx \
   nick:5:yz0123456 ivs:0:31/30/31/30/30/30 evs:0:255/255/255/255/255/255 bag-full
 fixture2 framed field frame:9
+python3 -I "$ROOT/tools/save-fixture.py" "$OUT/field.sav" "$OUT/nav0.sav" flag:FLAG_SYS_POKENAV_GET
+fixture2 nav nav0 cond:0:255/128/64/32/0/255 cond:2:7/9/200/31/32/100
 ON='qol_summary_ivs=on\nqol_move_effectiveness=on\n'
 PT='language=pt-BR\n'
 PTON='language=pt-BR\nqol_summary_ivs=on\nqol_move_effectiveness=on\n'
@@ -151,6 +153,14 @@ docs = [json.loads(l) for l in open(sys.argv[1])]
 ok = docs and all(d["frame"] == 9 for d in docs if d["scene"] != "title") and all(d["frame"] is None for d in docs if d["scene"] == "title")
 sys.exit(0 if ok and any(d["scene"] != "title" for d in docs) else 1)' "$(log field-frame)"
 check "frame: valid" snaps --lang en --ivs off --effect off "$(log field-frame)"
+check "cond: the field replay on a save with the PokeNav and contest conditions passes" run field-nav "$HERE/field.replay" "$OUT/nav.sav" ""
+check "cond: valid" snaps --lang en --ivs off --effect off "$(log field-nav)"
+check "cond: the five conditions in the 32 steps of the PokeNav's graph, then the sparkles (mon 0: 255/128/64/32/0 and sheen 255, mon 2: 7/9/200/31/32 and sheen 100)" \
+  has field-nav 'd["party"] and d["party"][0]["cond"] == [31, 16, 8, 4, 0, 9] and d["party"][2]["cond"] == [0, 1, 25, 3, 4, 3]'
+check "cond: an Egg has none, and the other Pokemon have their own (sheen 0: no sparkle)" has field-nav \
+  'd["party"] and "cond" not in d["party"][4] and d["party"][1]["cond"] == [0, 0, 0, 0, 0, 0]'
+fixture_out state-field-nav.json field-nav 'd["scene"] == "field" and d["party"] and len(d["party"]) == 6'
+check "cond: without the PokeNav no snapshot has cond" not has field-en-off 'any("cond" in p for p in (d["party"] or []))'
 check "field: the places walked through are the places named, in order" cross field-en-off "$OUT/field-en-off/stdout.log" --maps
 check "field: with the title, continue screen and field in order" test "$(scenes field-en-off)" = "title field"
 check "field: an Egg is only slot, icon and egg" has field-en-off \

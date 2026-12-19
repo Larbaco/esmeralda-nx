@@ -31,6 +31,7 @@
 #include "event_data.h"
 #include "item.h"
 #include "item_icon.h"
+#include "menu_specialized.h"
 #include "main.h"
 #include "money.h"
 #include "overworld.h"
@@ -77,6 +78,7 @@
 /* The settings that change what a snapshot may say, read once per build. */
 struct view {
     bool ptbr;
+    bool nav;        /* the PokeNav is the player's: its Condition screen is the contest hexagon's source */
     bool ivs;        /* qol_summary_ivs: IVs, EVs and Hidden Power's real type */
     bool effect;     /* qol_move_effectiveness: the foe's types and each move's eff */
 };
@@ -229,6 +231,27 @@ static void put_pal(struct jw *w, struct Pokemon *mon)
         jw_kint(w, "pal", 1);
 }
 
+/*
+ * The PokeNav's Condition screen draws a Pokemon's five contest conditions as a graph whose corners are 4 to 35
+ * pixels from the centre (32 steps for the 256 values) and its sheen as 0 to 9 sparkles
+ * (pokenav_conditions.c, menu_specialized.c). The snapshot says what the graph can say, no more: each condition
+ * in those 32 steps (the value divided by 8), then the sparkles, in the game's order: Cool, Beauty, Cute, Smart,
+ * Tough, sparkles. Only once the PokeNav is the player's (FLAG_SYS_POKENAV_GET), as the Condition screen is.
+ */
+static void put_cond(struct jw *w, struct Pokemon *mon)
+{
+    static const u8 fields[] = {MON_DATA_COOL, MON_DATA_BEAUTY, MON_DATA_CUTE, MON_DATA_SMART, MON_DATA_TOUGH};
+    u8 sheen = GetMonData(mon, MON_DATA_SHEEN);
+    unsigned sparkles = GET_NUM_CONDITION_SPARKLES(sheen);
+
+    jw_key(w, "cond");
+    jw_arr_begin(w);
+    for (unsigned i = 0; i < sizeof fields; i++)
+        jw_int(w, GetMonData(mon, fields[i]) >> 3);
+    jw_int(w, sparkles);
+    jw_arr_end(w);
+}
+
 static void put_party_mon(struct jw *w, const struct view *v, u8 slot, struct Pokemon *mon)
 {
     u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
@@ -289,6 +312,8 @@ static void put_party_mon(struct jw *w, const struct view *v, u8 slot, struct Po
     jw_kint(w, "spd", GetMonData(mon, MON_DATA_SPDEF));
     jw_kint(w, "spe", GetMonData(mon, MON_DATA_SPEED));
     jw_obj_end(w);
+    if (v->nav)
+        put_cond(w, mon);
     jw_key(w, "moves");
     jw_arr_begin(w);
     for (u8 i = 0; i < MAX_MON_MOVES; i++) {
@@ -821,10 +846,14 @@ size_t companion_state_build(char *out, size_t cap, uint32_t seq)
         .ptbr = PlatformSettingGet(PORT_SETTING_LANGUAGE) == PORT_LANGUAGE_PT_BR,
         .ivs = PlatformSettingGet(PORT_SETTING_QOL_SUMMARY_IVS) == PORT_QOL_ON,
         .effect = PlatformSettingGet(PORT_SETTING_QOL_MOVE_EFFECT) == PORT_QOL_ON,
+        .nav = false,
     };
     enum scene scene = current_scene();
     struct jw w;
     struct jw_mark before_bag;
+
+    if (scene != SCENE_TITLE)
+        view.nav = FlagGet(FLAG_SYS_POKENAV_GET);
 
     jw_init(&w, out, cap > COMPANION_JSON_MAX + 1 ? COMPANION_JSON_MAX + 1 : cap);
     if (scene != SCENE_BATTLE)

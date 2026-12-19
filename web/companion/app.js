@@ -38,6 +38,11 @@
       status: { SLP: 'Asleep', PSN: 'Poisoned', PAR: 'Paralyzed', BRN: 'Burned', FRZ: 'Frozen' },
       stShort: { SLP: 'SLP', PSN: 'PSN', PAR: 'PAR', BRN: 'BRN', FRZ: 'FRZ' },
       ability: 'Ability', nature: 'Nature', moves: 'Moves', pp: 'PP', stats: 'Stats', ivs: 'IVs', evs: 'EVs',
+      radar: { ivs: 'IVs, 0 to 31', evs: 'EVs, 0 to 255', title: 'IVs and EVs' },
+      cond: {
+        title: 'Contest condition', cool: 'Cool', beauty: 'Beauty', cute: 'Cute', smart: 'Smart', tough: 'Tough',
+        sheen: 'Sheen', of: '{n} of 31', sparkles: '{n} of 9 sparkles'
+      },
       stat: { atk: 'Attack', def: 'Defense', spa: 'Sp. Atk', spd: 'Sp. Def', spe: 'Speed' },
       statShort: { hp: 'HP', atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' },
       party: { empty: 'No Pokémon in the party yet.', none: 'No party data yet.', pick: 'Pick a Pokémon' },
@@ -81,6 +86,11 @@
       status: { SLP: 'Dormindo', PSN: 'Envenenado', PAR: 'Paralisado', BRN: 'Queimado', FRZ: 'Congelado' },
       stShort: { SLP: 'DRM', PSN: 'ENV', PAR: 'PAR', BRN: 'QMD', FRZ: 'CGL' },
       ability: 'Habilidade', nature: 'Natureza', moves: 'Golpes', pp: 'PP', stats: 'Atributos', ivs: 'IVs', evs: 'EVs',
+      radar: { ivs: 'IVs, de 0 a 31', evs: 'EVs, de 0 a 255', title: 'IVs e EVs' },
+      cond: {
+        title: 'Condição de concurso', cool: 'Estilo', beauty: 'Beleza', cute: 'Fofura', smart: 'Esperteza', tough: 'Dureza',
+        sheen: 'Brilho', of: '{n} de 31', sparkles: '{n} de 9 brilhos'
+      },
       stat: { atk: 'Ataque', def: 'Defesa', spa: 'At. Esp.', spd: 'Def. Esp.', spe: 'Velocid.' },
       statShort: { hp: 'HP', atk: 'Atq', def: 'Def', spa: 'AtE', spd: 'DfE', spe: 'Vel' },
       party: { empty: 'Nenhum Pokémon na equipe ainda.', none: 'Sem dados da equipe ainda.', pick: 'Escolha um Pokémon' },
@@ -479,17 +489,79 @@
     ];
   }
 
+  /* ---- radar charts, drawn here from the snapshot's numbers: the stat hexagon (IVs and EVs, only when the game shows
+     them) and the contest condition of the PokéNav (five corners and its sparkles) ---- */
+  const svgEl = (tag, attrs) => {
+    const el = document.createElementNS(SVG_NS, tag);
+    Object.keys(attrs || {}).forEach((k) => el.setAttribute(k, attrs[k]));
+    return el;
+  };
+  const RADAR = { cx: 110, cy: 100, r: 62, lr: 74 };
+  const polar = (i, n, r) => {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / n;
+    return [RADAR.cx + r * Math.cos(a), RADAR.cy + r * Math.sin(a)];
+  };
+  const pts = (n, rs) => rs.map((r, i) => polar(i, n, r).map((v) => v.toFixed(1)).join(',')).join(' ');
+  // labels: [{ text, cls }]; layers: [{ cls, vals: 0..1 per corner }]
+  function radar(labels, layers, aria) {
+    const n = labels.length, svg = svgEl('svg', { viewBox: '0 0 220 200', class: 'radar' });
+    if (aria) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', aria); } else svg.setAttribute('aria-hidden', 'true');
+    [1 / 3, 2 / 3, 1].forEach((k) => svg.appendChild(svgEl('polygon', { class: 'ring', points: pts(n, labels.map(() => RADAR.r * k)) })));
+    labels.forEach((l, i) => {
+      const e = polar(i, n, RADAR.r);
+      svg.appendChild(svgEl('line', { class: 'spoke', x1: RADAR.cx, y1: RADAR.cy, x2: e[0].toFixed(1), y2: e[1].toFixed(1) }));
+    });
+    layers.forEach((l) => svg.appendChild(svgEl('polygon', { class: l.cls, points: pts(n, l.vals.map((v) => RADAR.r * Math.max(0, Math.min(1, v)))) })));
+    labels.forEach((l, i) => {
+      const p = polar(i, n, RADAR.lr), t = svgEl('text', {
+        x: p[0].toFixed(1), y: (p[1] + 4).toFixed(1), class: 'axl' + (l.cls ? ' ' + l.cls : ''),
+        'text-anchor': p[0] < RADAR.cx - 6 ? 'end' : p[0] > RADAR.cx + 6 ? 'start' : 'middle'
+      });
+      t.textContent = l.text;
+      svg.appendChild(t);
+    });
+    return svg;
+  }
+  // the PokéNav's graph is concave: a small value already reaches out (4 to 35 pixels from the centre for 0 to 255)
+  const condRadius = (q) => 0.11 + 0.89 * Math.pow(Math.max(0, Math.min(31, q)) / 31, 0.45);
+  const HEX_ORDER = ['hp', 'atk', 'def', 'spe', 'spd', 'spa'];
+  const COND_KEYS = ['cool', 'beauty', 'cute', 'smart', 'tough'];
+
+  function statHexagon(m, L) {
+    if (!isObj(m.ivs) || !isObj(m.evs)) return null;
+    const svg = radar(HEX_ORDER.map((k) => ({ text: L.statShort[k] })), [
+      { cls: 'evs', vals: HEX_ORDER.map((k) => int(m.evs[k], 0) / 255) },
+      { cls: 'ivs', vals: HEX_ORDER.map((k) => int(m.ivs[k], 0) / 31) }
+    ]);
+    return h('figure', 'radfig', [svg, h('figcaption', 'legend', [
+      h('span', 'key ivs', L.radar.ivs), h('span', 'key evs', L.radar.evs)])]);
+  }
+  function condGraph(m, L) {
+    const c = list(m.cond);
+    if (c.length !== 6) return null;
+    const q = c.slice(0, 5).map((v) => Math.max(0, Math.min(31, int(v, 0))));
+    const sparks = Math.max(0, Math.min(9, int(c[5], 0)));
+    const aria = L.cond.title + ': ' + COND_KEYS.map((k, i) => L.cond[k] + ' ' + L.cond.of.replace('{n}', q[i])).join(', ') + '. '
+      + L.cond.sheen + ': ' + L.cond.sparkles.replace('{n}', sparks);
+    const svg = radar(COND_KEYS.map((k) => ({ text: L.cond[k], cls: 'c-' + k })), [{ cls: 'cond', vals: q.map(condRadius) }], aria);
+    const dots = [];
+    for (let i = 0; i < 9; i++) dots.push(h('i', i < sparks ? 'spk on' : 'spk'));
+    return h('figure', 'radfig', [h('h4', '', L.cond.title), svg, h('div', 'sparks', [h('span', '', L.cond.sheen), h('span', 'dots', dots)])]);
+  }
+
   /* ---- party ---- */
   function ivEvTable(m, L) {
     const rows = [['ivs', L.ivs], ['evs', L.evs]].filter((r) => isObj(m[r[0]]));
     if (!rows.length) return null;
     const head = h('tr', '', [h('th', '', '')].concat(IVEV_KEYS.map((k) => h('th', '', L.statShort[k]))));
     const body = rows.map((r) => h('tr', '', [h('td', '', r[1])].concat(IVEV_KEYS.map((k) => h('td', '', int(m[r[0]][k], '–'))))));
-    return h('table', 'ive', [h('thead', '', head), h('tbody', '', body)]);
+    const table = h('table', 'ive', [h('thead', '', head), h('tbody', '', body)]);
+    const hex = statHexagon(m, L);
+    return hex ? h('div', 'ivev', [table, hex]) : table;
   }
 
   // nature, ability, stats, moves, and IVs and EVs when the snapshot has them: in the card, or in the right pane
-  function detailBody(m, types, L) {
+  function detailBody(m, types, L, noPortrait) {
     const stats = isObj(m.stats) ? h('div', '', [h('h4', '', L.stats), h('div', 'stats', STAT_KEYS.map((k) => {
       const d = h('div', '', [h('b', '', L.statShort[k]), h('span', '', String(int(m.stats[k], '–')))]);
       d.title = L.stat[k];
@@ -499,7 +571,7 @@
     const facts = h('dl', 'facts', [
       h('dt', '', L.ability), h('dd', '', text(m.ability) || '–'), h('dt', '', L.nature), h('dd', '', text(m.nature) || '–')
     ]);
-    return [h('div', 'dtop', [portrait(m), facts]), stats, moves, ivEvTable(m, L)];
+    return [noPortrait ? facts : h('div', 'dtop', [portrait(m), facts]), stats, moves, ivEvTable(m, L), condGraph(m, L)];
   }
 
   function chipRow(m, types, L, down) {
@@ -567,8 +639,8 @@
       if (!mon) { d.appendChild(h('p', 'empty', L.party.pick)); return; }
       const down = int(mon.max, 0) > 0 && int(mon.hp, 0) <= 0;
       d.appendChild(h('div', 'frame plate' + (down ? ' fainted' : ''), [
-        h('div', 'row', [icon(mon.icon), h('div', 'main', [nameLines(mon, L), chipRow(mon, types, L, down)])]),
-        h('div', 'detail', detailBody(mon, types, L))
+        h('div', 'row', [portrait(mon), h('div', 'main', [nameLines(mon, L), chipRow(mon, types, L, down)])]),
+        h('div', 'detail', detailBody(mon, types, L, true))
       ]));
     });
   }

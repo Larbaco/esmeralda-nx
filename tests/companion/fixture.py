@@ -14,6 +14,8 @@ EDIT is one of (SLOT is a party slot 0-5; the Pokemon must exist):
   ppup:SLOT:A/B/C/D         PP Ups (0-3) on each move
   ability:SLOT:N            the ability bit
   bag:ITEM_X:N              N more of the item in its pocket (save-fixture's item: cannot name a TM)
+  cond:SLOT:COOL/BEAUTY/CUTE/SMART/TOUGH/SHEEN
+                            the Pokemon's contest conditions (0-255 each)
   shiny:SLOT                the Pokemon's OT ID is made to match its personality, so the game draws it with its rare palette
   frame:N                   the player's FRAME TYPE option (0-19; SaveBlock2 +0x14, bits 3-7)
   bag-full                  every bag pocket full: its first items in pret's order, 99 of each
@@ -170,6 +172,11 @@ def edit_slot(image, slot, edits):
                 struct.pack_into("<I", secure, m + 4, word)
             else:
                 secure[e:e + 6] = bytes((hp, atk, defense, spe, spa, spd))
+        elif kind == "cond":
+            values = [int(x) for x in args[1].split("/")]
+            if len(values) != 6:
+                raise SystemExit(f"{args[1]}: six numbers COOL/BEAUTY/CUTE/SMART/TOUGH/SHEEN")
+            secure[e + 6:e + 12] = bytes(values)  # SubstructEVsAndConditions: six EVs, then cool .. sheen
         elif kind == "ppup":
             secure[g + 8] = sum(int(v) << 2 * i for i, v in enumerate(args[1].split("/")))
         elif kind == "ability":

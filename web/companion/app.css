@@ -33,7 +33,7 @@
   --r-light: #ff8a70; --r-body: #d9442c; --low: #a81c1c;
 
   --r-panel: 14px; --r-btn: 12px; --r-bar: 2px;
-  --gutter: 16px; --px: 2px; --step: 3px; --step-big: 4px;
+  --gutter: 16px; --px: 2px; --pp: 2px; --step: 3px; --step-big: 4px;
   --rule: 2px; --chip-ring: 1px; --frame: 3px;
   --t-tick: 120ms; --t-page: 140ms; --t-fade: 270ms; --t-flash: 300ms; --t-hp: 600ms; --t-bob: 535ms; --t-gem: 4s;
 }
@@ -207,18 +207,44 @@ body.bg * { animation-play-state: paused !important; }
 
 /* ---- the game's other pictures (app.js pic): front pictures and the trainer's 64 x 64, item icons 24 x 24 ---- */
 .pic { display: block; image-rendering: pixelated; }
-.pic.front, .pic.trainer { width: calc(64 * var(--px)); height: calc(64 * var(--px)); }
-.pic.item { width: calc(24 * var(--px)); height: calc(24 * var(--px)); }
+/* 2 CSS pixels to one game pixel at every width: a 128 px picture; the 3 px of a tablet would be 192 px */
+.pic.front, .pic.trainer { width: calc(64 * var(--pp)); height: calc(64 * var(--pp)); }
+.pic.item { width: calc(24 * var(--pp)); height: calc(24 * var(--pp)); }
 .pic.broken { opacity: .25; }
 .pic.ph { background: radial-gradient(circle at 50% 54%, var(--ink-3) 0 28%, transparent 29%); opacity: .35; }
 .pic.item.ph { background: radial-gradient(circle at 50% 50%, var(--ink-3) 0 36%, transparent 37%); }
-.ico.big { width: calc(64 * var(--px) + 12px); height: calc(64 * var(--px) + 12px); }
-.ico.big .win { width: calc(64 * var(--px)); height: calc(64 * var(--px)); }
+.ico.big { width: calc(64 * var(--pp) + 12px); height: calc(64 * var(--pp) + 12px); }
+.ico.big .win { width: calc(64 * var(--pp)); height: calc(64 * var(--pp)); }
 .fainted .pic.front { filter: grayscale(1); }
 .chip.item .pic.item { width: 24px; height: 24px; margin: 0 -2px 0 -6px; }
 .chip.item.haspic::before { display: none; }
-.dtop { display: flex; align-items: center; gap: 14px; }
-.dtop .facts { flex: 1; min-width: 0; }
+/* ---- the radar charts: the stat hexagon (IVs, EVs) and the contest condition graph ---- */
+.ivev { display: grid; gap: 10px; justify-items: center; }
+.ivev .ive { width: 100%; }
+.radfig { margin: 0; display: grid; justify-items: center; gap: 6px; }
+.radfig h4 { justify-self: start; }
+.radar { width: min(100%, 300px); height: auto; overflow: visible; }
+.radar .ring { fill: none; stroke: var(--rule-line); stroke-width: 1; }
+.radar .spoke { stroke: var(--rule-line); stroke-width: 1; }
+.radar .ivs { fill: var(--brand); fill-opacity: .38; stroke: var(--brand); stroke-width: 2.5; stroke-linejoin: round; }
+.radar .evs { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 5 3; stroke-linejoin: round; }
+.radar .cond { fill: var(--c-trainer); fill-opacity: .5; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.radar .axl { font: 400 12px var(--font-micro); fill: var(--ink-2); text-transform: uppercase; }
+.radar .c-cool { fill: #c8362c; } .radar .c-beauty { fill: #2a6fc4; } .radar .c-cute { fill: #c2306e; } .radar .c-smart { fill: #2a8a4a; } .radar .c-tough { fill: #98700a; }
+:root[data-scheme="night"] .radar .c-cool { fill: #ff8070; } :root[data-scheme="night"] .radar .c-beauty { fill: #78b4ff; }
+:root[data-scheme="night"] .radar .c-cute { fill: #ff8cc0; } :root[data-scheme="night"] .radar .c-smart { fill: #6fe39a; }
+:root[data-scheme="night"] .radar .c-tough { fill: #f4c54a; }
+:root[data-scheme="sun"] .radar .axl { fill: #000; } :root[data-scheme="sun"] .radar .cond { fill: #000; fill-opacity: .25; }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.legend .key::before { content: ""; display: inline-block; width: 22px; height: 0; margin-right: 6px; vertical-align: middle; border-top: 4px solid var(--brand); }
+.legend .key.evs::before { border-top: 3px dashed var(--ink); }
+.sparks { display: flex; align-items: center; gap: 10px; font: 400 16px/1 var(--font-micro); text-transform: uppercase; color: var(--ink-2); }
+.sparks .dots { display: inline-flex; gap: 4px; }
+.spk { display: block; width: 12px; height: 12px; border: 2px solid var(--hp-outline); background: var(--surface-2); transform: rotate(45deg); }
+.spk.on { background: var(--badge-on); }
+:root[data-scheme="sun"] .spk.on { background: #000; }
+.dtop { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.dtop .facts { flex: 1 1 160px; min-width: 0; }
 
 /* ---- the HP bar: 48 hard steps, a dark outline, a light row over a darker body ---- */
 .hp { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -352,6 +378,8 @@ h4 { margin: 0 0 6px; font: 400 16px/1 var(--font-micro); text-transform: upperc
 .who .name { font: 600 24px/28px var(--font-pixel); overflow-wrap: anywhere; }
 .who .tid { margin-left: auto; font: 600 16px/1 var(--font-pixel); color: var(--ink-2); }
 .kv { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tcard .kv { grid-template-columns: auto auto; gap: 8px 18px; justify-content: start; }
+.tcard .v { font-size: 22px; }
 .k { font-size: 14px; font-weight: 800; color: var(--ink-2); }
 .v { font: 600 24px/28px var(--font-pixel); }
 .dex { display: grid; gap: 4px; }

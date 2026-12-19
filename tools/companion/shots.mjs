@@ -5,7 +5,7 @@
 //
 //   node tools/companion/shots.mjs PORT OUT_DIR PREFIX JOB...
 //   JOB = SIZE:TAB[:THEME[:SYSTEM[:MOTION]]]
-//         SIZE    phone (390x844), tablet (820x1180) or land (844x390, a phone on its side)
+//         SIZE    phone (390x844), tablet (820x1180), land (844x390, a phone on its side) or tall (820x2400, to see a whole pane)
 //         TAB     party, battle, where, trainer or bag
 //         THEME   day, night, sun or auto (the page's own switch; light and dark mean day and night);
 //                 none given: no ?theme= in the URL, the page's Auto
@@ -23,7 +23,7 @@ if (!portArg || !out || !prefix || jobs.length === 0) {
   console.error('usage: shots.mjs PORT OUT_DIR PREFIX SIZE:TAB[:THEME[:SYSTEM[:MOTION]]]...');
   process.exit(2);
 }
-const SIZES = { phone: { w: 390, h: 844 }, tablet: { w: 820, h: 1180 }, land: { w: 844, h: 390 } };
+const SIZES = { phone: { w: 390, h: 844 }, tablet: { w: 820, h: 1180 }, land: { w: 844, h: 390 }, tall: { w: 820, h: 2400 } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 mkdirSync(out, { recursive: true });
 
