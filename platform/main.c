@@ -361,6 +361,8 @@ static int parse_options(int argc, char **argv)
             options.companion.pin = value;
         else if (strcmp(arg, "--companion-pace-us") == 0)
             ok = parse_u32(value, &options.companion.pace_us);
+        else if (strcmp(arg, "--companion-stall-ms") == 0)
+            ok = parse_u32(value, &options.companion.stall_ms);
         else if (strcmp(arg, "--companion-cap") == 0)
             ok = parse_u32(value, &options.companion.json_cap) && options.companion.json_cap >= 512u;
         else if (strcmp(arg, "--shot") == 0)

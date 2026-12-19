@@ -29,7 +29,7 @@ P="$ROOT/platform"
 T="$ROOT/tests/companion/net"
 WARN=(-std=gnu17 -Wall -Wextra -Wshadow -pthread "-I$P")
 SAN=(-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined)
-LIB=("$T/assets.c" "$P/companion_os_host.c" "$P/companion_mailbox.c")
+LIB=("$T/assets.c" "$T/control_stub.c" "$P/companion_os_host.c" "$P/companion_mailbox.c" "$P/companion_auth.c")
 
 build() { # build NAME COMMAND...: the compiler's output goes to OUT/NAME.build.log
   "${@:2}" > "$OUT/$1.build.log" 2>&1

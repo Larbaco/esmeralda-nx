@@ -17,7 +17,7 @@ used by one agent at a time.
 | Track | Order |
 |---|---|
 | **A. Distribution** (critical path) | D0+D1 (binary assets) and D2 (530 songs) were completed on 2026-12-14. D3 (English text and Latin fonts) was completed on 2026-12-15. It removed 1,013,189 ROM-matching bytes, including all 824,417 bytes of text, and the NRO lost 856,064 bytes. D4 (data tables) was completed on 2026-12-15 under the owner's option C, hybrid: the 112,992 bytes the NRO still held equal to the ROM now load from it (4,067 ranges, 171,145 bytes), and the decompiled structs with native pointers stay code. 192 bytes remain, all budgeted GCC literal pools and newlib's month table (`docs/DISTRIBUTION.md`, D4). D5 was completed on 2026-12-15: the history was audited and rewritten (the Gmail address, the Switch user ID, the LAN address and the machine paths are gone; SHAs from before then map through `docs/evidence/d5/commit-map.txt`), the old Actions runs and artifacts were deleted, the repository is public, and `v0.1.0-preview.1` is released: https://github.com/Larbaco/esmeralda-nx/releases/tag/v0.1.0-preview.1 (`docs/DISTRIBUTION.md`, D5). **Next:** releases from `main` as features land (`docs/RELEASES.md`); keep the leak check at 0 unbudgeted bytes at each pret bump. |
-| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15; double, Safari, Battle Frontier, partner multi battles, contests and every move background tested and fixed on 2026-12-15, "Wide battles 2" below; untested: link battles, which need a link). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (done 2026-12-15, "Music at every speed" below). 5. QoL W2 (done 2026-12-15, below): reusable TMs, trade evolutions without trading, forget HMs. 6. QoL W3 (items 1 to 16 done 2026-12-15, below); INSTANT TEXT no longer waits for fanfares (fixed 2026-12-15, "INSTANT TEXT and the fanfares" below). 7. The map zoom-out. 8. A web companion app on the LAN, in the style of the 3DS's second screen (owner, 2026-12-15): v1 built 2026-12-16 and shipped to `p1-build` and `main` on 2026-12-18, v1.1 on 2026-12-19 ("The companion app" below); the OLED test is the owner's. |
+| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15; double, Safari, Battle Frontier, partner multi battles, contests and every move background tested and fixed on 2026-12-15, "Wide battles 2" below; untested: link battles, which need a link). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (done 2026-12-15, "Music at every speed" below). 5. QoL W2 (done 2026-12-15, below): reusable TMs, trade evolutions without trading, forget HMs. 6. QoL W3 (items 1 to 16 done 2026-12-15, below); INSTANT TEXT no longer waits for fanfares (fixed 2026-12-15, "INSTANT TEXT and the fanfares" below). 7. A web companion app on the LAN, in the style of the 3DS's second screen (owner, 2026-12-15): v1 built 2026-12-16 and shipped to `p1-build` and `main` on 2026-12-18, v1.1 on 2026-12-19 ("The companion app" below); the OLED test is the owner's. **The queue from 2026-12-19, in this order: (1) the companion layout (a web-only agent, running now), (2) companion v2, the Hoenn map and phone control of the battle menus, the next feature (designed and proved 2026-12-19, `docs/COMPANION.md` section 11; phases P0 to P6 there), (3) the map zoom-out.** The local area map of v2 (ORAS's AreaNav) comes after (3), as v2.2. |
 | **C. Translation** | Waves 1 to 3 of `docs/TRANSLATION.md` are done (2026-12-14, branch `w11-ptbr-waves`): 43,300 words, 25% of the text, and patches 0111 to 0118 for natural Portuguese behind `PortLanguageIsPtBr()`. Patches 0150–0153 add the runtime LANGUAGE setting and the catalog overlay. Wave 4 started on 2026-12-15 and was completed on 2026-12-16: the story from Dewford to the Hall of Fame, contests, Secret Bases, the S.S. Tidal, Trainer Hill, Match Call, the Union Room, the TV shows, the apprentices, every Battle Frontier facility, decorations, the credits and the Easy Chat words (170,504 of 170,504 source words, 100% coverage; 14,709 catalog records, 2,362 strings kept on purpose; patches 0164 and 0165; see "PT-BR wave 4 complete" below). The Easy Chat picker orders and groups its words by the Portuguese text (2026-12-16, patch 0262, gate `easychat-sort`; see "The Easy Chat picker's order" in `docs/TRANSLATION.md`). Native-speaker review and artwork with English words remain open. D3 verified all 5,750 catalog pairs against both host builds. |
 | **Owner** | Test on the OLED: profiles, the forwarder, and the `boot.log` `profile:` lines read over FTP. D4 decided 2026-12-15 (option C). D5 keeps the box-art icon. Left from D5: turn on "Keep my email address private" and "Block command line pushes that expose my email" (GitHub → Settings → Emails; the `gh` token lacks the `user` scope), and optionally ask GitHub Support to purge the pre-rewrite commits, which GitHub still serves by SHA. |
 
@@ -1066,6 +1066,34 @@ pret code runs off the game thread.
   (58 checks: the NRO serves the host build's bytes for every picture; a real Chrome loads the page).
   Test harness fixes found on the way: the Ryujinx run read the previous run's log folder when started right after
   another; the hold-3 comparison tripped on a one-second difference of the play clock.
+- **v2 designed (2026-12-19, branch `companion-v2`, `docs/COMPANION.md` section 11; nothing of it is built on `main`).**
+  The owner asked for the 3DS's second screen on the phone ("use the attacks straight from the companion") and for a map.
+  What the design settles and the prototype proved by running it on the host build:
+  - **Input path: the phone's command becomes synthetic A, B and D-pad presses through the port's input layer** (a new
+    `input_synthetic()`, added after the button remap, masked to A, B and the D-pad), pressed by the game thread at the
+    host frame hook, one tap at a time, closed loop on pret's own cursor variables, only while pret's controller stands at
+    `HandleInputChooseAction`, `HandleInputChooseMove` or `HandleInputChooseTarget` and the command named that question (`q`,
+    once: `n`, within 1.5 s). No pret patch, no pret rule re-implemented (the other option, calling the controller directly, needs both).
+    Proof: a wild battle and a double battle (target choice, B at the target and at the partner's menu) won from HTTP;
+    the HTTP run's key log replayed as plain button presses gives the same keys, snapshots, trace and outcome frame for
+    frame (the GBA's RNG advances every frame, so a phone's timing changes the luck exactly as a thumb's does).
+  - **PIN, mandatory for any input route, a separate toggle (PHONE CONTROL, OFF by default):** 6 digits made by the console,
+    shown only on the PORT page, stored in `settings.txt` (never the save); one `POST /api/pair` gives a 128-bit token for a
+    header; five wrong PINs lock an address for 30 s (doubling), ten from anyone in 10 minutes stop pairing for 15, thirty turn
+    control off; tokens live 2 h idle, 12 h, RAM only. Read-only stays as v1.1, no PIN. With control OFF the route table, the
+    snapshot and the original game's gates are the old ones.
+  - **Scope v2.0:** FIGHT, RUN (asks twice), the move menu (type, PP, effectiveness icon when that QoL is on), the target
+    choice in doubles; BAG and POKEMON only open the console's menu; text that waits for A, the item and party lists and the
+    Safari, Wally, link and recorded battles stay on the console. **The Hoenn map** on the phone from the game's own tables
+    (read from the owner's ROM at runtime: no Nintendo art in the repo), the player's icon, the towns and landmarks the game marks,
+    pan and zoom; rendered through the server and looked at. **The local area map is v2.2**, with a fog of war (it would
+    show the whole map, which the player has not seen), after the zoom-out.
+  - **Phases:** P0 scaffolding, P1 the settings and the PIN's rows (patches 0273, 0274), P2 auth and POST, P3 the executor, P5
+    the map (platform, any time after P0), P4 the phone UI, P5b the map page (P4 and P5b after the layout merge), P6 the
+    console (Ryujinx under the lock, the frame A/B, the owner's OLED script); each ends in a gate (`docs/COMPANION.md` 11.12).
+  - **Open for the owner (11.13, each with a recommendation):** plain PIN over HTTP or signed requests; the PIN in plain text
+    in `settings.txt`; BAG and POKEMON as open-on-the-console buttons; no A button on the phone in v2.0; names of every
+    place on the map in v2.1; the local map in v2.2.
 - **Left for the owner:** the OLED test again with the fixed NRO (`docs/COMPANION.md` 9, with the v1.1 steps 2b: HOME, sleep,
   Wi-Fi off and on are unverified on a console; every transition is a
   `companion:` line in `boot.log`). Then v2 (phone control behind a
@@ -1139,8 +1167,11 @@ evidence unchanged.
 ## Later (only after everything above, or when the owner asks)
 
 - **Map zoom-out in the PokeDaisy style:** a wider view of the overworld.
-  The reference still needs to be studied when this starts.
+  The reference still needs to be studied when this starts. **Queued (owner, 2026-12-19) after the companion layout and
+  companion v2.** The companion's local area map (v2.2, `docs/COMPANION.md` 11.8.5) waits for it: its fog of war follows
+  the camera.
 - **The companion app on the LAN** (owner, 2026-12-15): built 2026-12-16 and shipped
   2026-12-18, v1 ("The companion app" above). Left: the owner's OLED test, then the
   v1.1 and v2 items there (the owner decided on 2026-12-18 that v2 will have phone
-  control behind a mandatory PIN and v1.1 the game's own window frame).
+  control behind a mandatory PIN and v1.1 the game's own window frame). v2 (the map and
+  phone control) was designed and proved on 2026-12-19: next after the layout, `docs/COMPANION.md` 11.

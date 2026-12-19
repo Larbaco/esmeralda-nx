@@ -1,0 +1,6 @@
+# The cost of the snapshot in the field (docs/COMPANION.md v2, frame cost): the game stands on Route 104 and samples.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+wait 12000

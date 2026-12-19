@@ -383,7 +383,7 @@ static enum parse http_parse(const char *buf, size_t len, struct request *r)
 
 /* ---- routes and refusals -------------------------------------------------- */
 
-enum target_kind { T_ASSET, T_STATE, T_EVENTS, T_ICON, T_ART, T_HEALTH };
+enum target_kind { T_ASSET, T_STATE, T_EVENTS, T_ICON, T_ART, T_HEALTH, T_REGION };
 
 struct target {
     enum target_kind kind;
@@ -454,6 +454,11 @@ static bool resolve(const char *p, size_t n, struct target *t)
     if (path_is(p, n, "/api/events")) {
         t->kind = T_EVENTS;
         t->name = "/api/events";
+        return true;
+    }
+    if (path_is(p, n, "/api/region")) {
+        t->kind = T_REGION;
+        t->name = "/api/region";
         return true;
     }
     if (path_is(p, n, "/api/health")) {
@@ -825,6 +830,23 @@ static void answer_asset(struct client *c, const struct companion_asset *a, uint
     begin_send(c, now);
 }
 
+/* The Hoenn map (v2): a buffer the callback keeps for ever, sent as the body, so a 16 KB answer needs no copy. */
+static void answer_region(struct client *c, uint64_t now)
+{
+    const uint8_t *data = NULL;
+    size_t n = s.cfg->region != NULL ? s.cfg->region(&data) : 0;
+
+    if (n == 0 || data == NULL) {
+        reject(c, 404, "path", 0, now);
+        return;
+    }
+    queue_reset(c);
+    c->out_len = head_format((char *)c->out, HEAD_MAX, 200, "application/octet-stream", n, 0);
+    c->body = data;
+    c->body_len = n;
+    begin_send(c, now);
+}
+
 /* A request that passed the checks: log it, then answer it or hold it. */
 static void serve(struct client *c, const struct target *t, uint64_t now)
 {
@@ -843,6 +865,7 @@ static void serve(struct client *c, const struct target *t, uint64_t now)
     case T_HEALTH: answer_health(c, now); break;
     case T_ICON: answer_icon(c, t->icon, now); break;
     case T_ART: answer_art(c, t, now); break;
+    case T_REGION: answer_region(c, now); break;
     case T_STATE:
     case T_EVENTS:
         companion_mailbox_note_demand(now);
@@ -1077,6 +1100,7 @@ static void post_do(struct client *c, const char *body, size_t n, uint64_t now)
     cmd.n = (uint32_t)kn->num;
     cmd.q = (uint16_t)kq->num;
     cmd.slot = (uint8_t)slot;
+    cmd.born_ms = (uint32_t)now;
     cmd.act = act;
     cmd.arg = act == ACT_MOVE ? (uint8_t)km->num : act == ACT_TARGET ? (uint8_t)kt->num : 0;
     if (!companion_ctl_submit(&cmd)) {

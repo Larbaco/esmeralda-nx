@@ -39,4 +39,9 @@ size_t companion_state_icon(unsigned id, uint8_t *out, size_t cap);
  * change after start-up. */
 size_t companion_state_art(unsigned kind, unsigned id, unsigned shiny, uint8_t *out, size_t cap);
 
+/* Any thread (the server's /api/region, v2): the Hoenn region map's picture and its sections, decoded from the game's
+ * own tables on the first call and kept (companion_state.c has the layout). The pointer stays valid; 0 when the tables
+ * are not filled (no ROM). Reads only data that never changes after start-up. */
+size_t companion_state_region(const uint8_t **out);
+
 #endif /* COMPANION_STATE_H */

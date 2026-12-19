@@ -1,4 +1,4 @@
-# Companion app on the LAN (v1 built 2026-12-16, shipped 2026-12-18; v1.1 built 2026-12-19)
+# Companion app on the LAN (v1 built 2026-12-16, shipped 2026-12-18; v1.1 built 2026-12-19; v2 designed 2026-12-19)
 
 Owner's request (2026-12-15, `docs/NEXT.md` "Later"): a web page, served by
 the running game to a phone or tablet on the same Wi-Fi, in the style of the
@@ -9,6 +9,9 @@ with its measurements (7), its tests and evidence (6) and the owner's test on
 the OLED (9). The phase 1 listener (`platform/companion_probe.c`) and its scripts
 are gone; its measurements stay in section 3 as history (the scripts are in
 `git show 0fd2efa`).
+
+v2 (section 11, designed 2026-12-19 with a running prototype on the branch `companion-v2`, not built on `main`) adds the Hoenn map
+and phone control of the battle menus (the moves, the target in doubles, the action menu) behind a mandatory PIN.
 
 v1.1 (section 1.2) added the game's own window frame, the front pictures, item icons and
 trainer picture, the stat hexagon and the contest condition graph, the Area strip, stat stages,
@@ -891,7 +894,7 @@ LAN only, read-only, no PIN in v1:
 - limits: 4 clients, 1 KiB request line, 2 s header deadline, fixed buffers,
   no allocation after start;
 - when input from the phone arrives (v2, which the owner decided on 2026-12-18
-  will exist) a PIN becomes mandatory: the player sets it, the page asks for it
+  will exist; designed in 11.6) a PIN becomes mandatory: the player sets it, the page asks for it
   once and sends a per-session token it gets in exchange (random at enable time,
   sent as a header), and writes are `POST` with that header only. The read-only
   pages stay open to the subnet as in v1.
@@ -1238,14 +1241,16 @@ Roadmap, in the order the research note gave (v1.1 was built on 2026-12-19, sect
   caught); a client-side trail of recent places; a QR code of the address drawn
   by the host overlay that draws the speed digits, with the theme in its URL;
   stat stages once the snapshot carries them; the trainer card's tier color.
-- **v2:** the Hoenn map with the player's dot (the region map tiles decoded in
-  JS); a Pokedex browser (seen species) and the Match Call and rematch list;
-  **input from the phone: decided by the owner on 2026-12-18, v2 WILL have phone
-  control of the game** (a tap-to-act battle menu or a virtual pad). **A PIN
-  becomes mandatory the moment control exists** (5.6): no input route answers
-  without it, the read-only pages stay as in v1, and the original game's gates
-  stay byte for byte at the defaults because input is OFF unless the owner turns
-  it on and sets the PIN. Not built in v1 or v1.1.
+- **v2 (designed and proved 2026-12-19, section 11; not built):** the Hoenn map from the game's own tables (the picture,
+  the player's icon, the towns and landmarks the game marks, pan and zoom; read from the owner's ROM at runtime, no art in the
+  repo) and **phone control of the battle menus** (the move menu with type, PP and the effectiveness icon, the target choice
+  in doubles, FIGHT and RUN; BAG and POKEMON only open the console's own menus; text, items and the party stay on the console),
+  as synthetic A, B and D-pad presses through the input layer, behind a separate PHONE CONTROL toggle (OFF by default) and a
+  mandatory PIN of 6 digits made and shown by the console (decided by the owner on 2026-12-18; 11.6): no input route answers
+  without it, the read-only pages stay as in v1.1, and the original game's gates stay byte for byte with control OFF.
+  Phases P0 to P6, each ending in a gate: 11.12. **v2.1:** the party menu from the phone (switching), the prompts that wait for A, names of
+  every place on the map. **v2.2:** the local area map (ORAS's AreaNav) with a fog of war, after the map zoom-out (11.8.5).
+  Later still: a Pokedex browser (seen species) and the Match Call and rematch list.
 - **Not planned:** Amie/Refresh petting and friendship meters (hidden by the
   game), chatter in the style of the Rotom Dex, Roto Loto, Poke Finder, the PSS
   and the GTS.
@@ -1352,3 +1357,723 @@ Decisions taken building v1.1 (2026-12-19; each is one place):
     PORT page's cursor is on COMPANION: `companion_qr.c`, patch 0272.
 19. **The committed evidence is taken with `?art=off`** and the real art only goes to the owner's private
     folder: `SHOTS_QUERY` in `tools/companion/shots.mjs`, `tools/evidence/companion.sh`.
+
+Decisions taken designing v2 (2026-12-19; the whole design is section 11, each of these is one place):
+
+20. **Phone control is synthetic presses through the input layer, not a call into the battle controller**: `input_synthetic` in
+    `platform/input.c`, `platform/companion_control.c` (the executor), pret's controller states found by symbol name, no patch (11.2).
+21. **The phone presses A, B and the D-pad and nothing else, as actions after the button remap**: the mask in `input_synthetic` (11.2.1).
+22. **A command applies only at the question it names, once, within 1.5 s**: `q`, `n`, `LATE_MS` in `companion_control.c` (11.5.1).
+23. **The PIN is 6 digits made by the console, in plain text in `settings.txt`, with the limits of `companion_auth.h`**; the
+    toggle is a separate PHONE CONTROL row, OFF by default (11.6, 11.7).
+24. **The map is read-only, part of COMPANION, from the game's tables by symbol name; the local area map waits for a fog of war**:
+    `companion_state_region`, `put_region`, `/api/region` (11.8).
+
+## 11. v2: the Hoenn map and phone control (designed 2026-12-19, prototype on branch `companion-v2`)
+
+Owner's requests of 2026-12-19, after v1.1 worked on the OLED: "I want to use the attacks straight from the
+companion, like the 3DS's second screen" (the owner decided on 2026-12-18 that v2 has phone control and that a PIN is
+mandatory the moment control exists), and "the companion has no map, I want that".
+
+This section is a design another agent can implement without deciding anything again, and the record of what was run
+to prove its risky parts. Citations: `platform/...` is this repo at `13d607f` (v1.1) unless a line says "prototype":
+the prototype is the branch `companion-v2` (`f1d853d` and after), throwaway code that stays in the history as the
+reference and is rewritten, not merged (11.14). "Measured" is a run on this host's build in this session, "inferred"
+is read from code, "UNVERIFIED" was not checked.
+
+### 11.1 Verdict
+
+| Question | Answer | Evidence |
+|---|---|---|
+| How does a tap reach the game? | **(a)** The phone's command is a mailbox message; the game thread, at the host frame hook, turns it into synthetic **A, B and D-pad presses** through a new `input_synthetic()` in the port's input layer, one tap at a time, closed loop on pret's own cursor variables. Not (b), a direct call into the battle controller. | 11.2; prototype wins a wild and a double battle from HTTP, and the recorded key stream replayed as plain buttons gives the same game frame for frame |
+| Is any pret patch needed for control? | **No.** The three controller states are told apart by the address of pret's own static `HandleInputChooseAction`, `HandleInputChooseMove` and `HandleInputChooseTarget`, found in the build's symbol table, exactly as `platform/replay_game.c` has done for the test player since D1. (b) needs a patch for each of them or a copy of their 90 lines. | 11.2 |
+| Can a stale, duplicate or badly timed tap do harm? | No: a command applies only at the question it names (`q`), at most once (`n`), at most 1.5 s after it was sent, and the keys are down only while pret's controller is at one of the three menus. | 11.5; prototype: 26 refusals in one battle, every key of the phone at kind 1 to 3 |
+| PIN | 6 digits made by the console, shown only on the console; one `POST` of the PIN gives a 128-bit token; five wrong PINs lock an address for 30 s (doubling), ten from anyone in ten minutes lock pairing for 15 minutes, thirty in all turn control off and void the PIN. | 11.6; `tests/companion/auth_test.c` against a fake clock |
+| Is a map possible, from the ROM, with no Nintendo art in the repo? | Yes. The region map's picture is in the game's own tables (filled from the owner's ROM at start-up); one 16,400-byte answer holds it; the page draws it. | 11.8; rendered through the server and looked at (private image) |
+| Local area map (ORAS's AreaNav) in v2.0? | **No, v2.2**, with a fog of war: it would show the whole current map, which the player has not seen. | 11.8.5 |
+
+What stays on the console, and why (11.1.1), is in the next table; the owner's open decisions are in 11.13.
+
+#### 11.1.1 Scope of v2.0
+
+| Part | v2.0 | Why |
+|---|---|---|
+| Battle action menu: FIGHT, RUN | **phone** (RUN asks for a second tap on the page) | one cursor, one A; the game does the rest |
+| Battle move menu: 4 moves with type colour, PP, the effectiveness icon (only with the QoL toggle ON) | **phone** | the same data the console's move menu shows (11.5.3) |
+| Target choice in a double battle, and B at the target choice, at the move menu and at the partner's action menu | **phone** | `HandleInputChooseTarget` has one cursor that RIGHT and LEFT cycle through the reachable battlers: the executor presses RIGHT until it stands on the battler asked, then A |
+| BAG and POKéMON in the action menu | **opened on the console, from the phone**: the phone presses the cursor to the item and A; the item lists, the party list and everything in them stay on the console | they leave the battle controller for `CB2_BagMenu` and `CB2_PartyMenu`: their own tasks, lists, sub-menus, confirmations, TM/HM and move-slot prompts; a safe executor for each is a project of its own (v2.1: the party menu first, switching is the most useful) |
+| Text that waits for A (level-up box, "learn move?", "use next POKéMON?", evolutions) | **console** | not menus the controller owns; found by the prototype: a won battle stalls at the level-up window until someone presses A (11.2.4). The page says "continue on the console" while `ctl.k` is null in a battle |
+| Safari Zone, Wally's tutorial, link and recorded battles | none (no `ctl`) | other controllers (`SafariHandleChooseAction`, the Wally and recorded controllers) or a link where an extra key can desync |
+| Field control (walking, menus), any button but A, B and the D-pad | never | the phone can press A, B and the D-pad and nothing else: `input_synthetic` masks the rest (START, SELECT, L, R and the port's X, Y, ZL, ZR shortcuts, speed and last-ball keys) |
+| The Hoenn map: picture, the player's icon, the towns and landmarks the game marks, the current place's name, pan and zoom | **phone** (read-only, no PIN, no toggle: part of COMPANION) | 11.8 |
+| Local area map | **v2.2** | 11.8.5 |
+| Pokedex browser, Match Call list | later (roadmap, section 8) | not asked |
+
+### 11.2 The input path
+
+#### 11.2.1 The two options
+
+**(a) Synthetic button presses through the input layer.** `host_frame` in `platform/main.c` writes the next frame's
+KEYINPUT with `input_write_keyinput(keys)`. A new `input_synthetic(actions)` ORs GBA actions into that write, after
+the button remap and before KEYINPUT. The battle controller's `JOY_NEW(...)` reads them like a thumb's.
+
+**(b) The game thread applies the choice at the controller's states.** It would set `gMoveSelectionCursor`, call
+`BtlController_EmitTwoReturnValues(B_COMM_TO_ENGINE, B_ACTION_EXEC_SCRIPT, cursor | target << 8)` and finish with
+`PlayerBufferExecCompleted()` itself.
+
+| | (a) presses | (b) direct |
+|---|---|---|
+| pret patches | none (symbol table, as `replay_game.c`) | `PlayerBufferExecCompleted` is `static`; the choice code needs an exported entry point (a patch) or a copy |
+| Rules it must re-implement | none: the game's own `HandleInputChooseMove` decides whether the target is asked (`canSelectTarget`, 25 lines with `MOVE_TARGET_*`, `CountAliveMonsInBattle`, `GetDefaultMoveTarget`), draws the cursors and bounces, plays the sounds, shifts to `HandleInputChooseTarget`, ends bounce effects | all of it, and every pret bump or QoL patch to those functions (`QolDrawMoveEffects`, `QolActionCursorToRun`, LAST BALL on R) must be mirrored |
+| What the frame log, a replay and the remap see | the keys, at their frame: a run is reproducible from its key log (11.2.3) | nothing: the choice does not exist as input |
+| Visible on the console | the cursor moves and the menu closes as if by hand: the owner sees what the phone does | the menu vanishes |
+| Cost | a few presses: 2 to 4 frames each, taps | one frame |
+| Risk | a press can land on the wrong menu if the state changes under it: closed loop (11.5) | a call into pret at the wrong state corrupts the controller |
+
+**Chosen: (a).** The deciding facts, each run in the prototype: it needs no pret code, no duplicated rules, and the
+equivalence with button presses is exact (11.2.3). The one thing (b) does better, speed, does not matter: a menu tap
+takes at most four frames (A for FIGHT, DOWN, A for the third move).
+
+The remap: the synthetic presses are **actions, added after the remap**. The phone says "FIGHT", not "the button that
+is A today"; a player who swapped A and B on the controller must not find the phone's FIGHT turned into RUN. They are
+visible to everything downstream of KEYINPUT (replays, `ESM_KEYLOG`, the game), and the game's own BUTTON MODE (L=A)
+sees only the keys, as always.
+
+#### 11.2.2 The executor (game thread, every frame, at the hook)
+
+`companion_control_frame(frame)` is called first in `companion_frame` (so before the keys of the frame are written),
+every frame at every speed step, returns at its first line while control is OFF (one relaxed atomic load), and
+otherwise does four things in order:
+
+1. **Release.** If the last frame set keys, set none: a tap is one frame down, one frame up (`JOY_NEW` needs the edge).
+2. **Observe.** The *question* is the first player-side battler `b` (battler 0, then 2) with `b < gBattlersCount`,
+   side player, whose `gBattlerControllerFuncs[b]` is exactly `HandleInputChooseAction` (kind ACTION),
+   `HandleInputChooseMove` (MOVE) or `HandleInputChooseTarget` (TARGET), while `gMain.inBattle`, the battle is not link,
+   Safari, Wally's tutorial or recorded, and `gBattleMainFunc` is `HandleTurnActionSelectionState` (the engine is
+   waiting for the player; the second condition guards against stale controller pointers). `q`, a 16-bit counter, goes
+   up by one at each entry into a question (a different kind or battler than the frame before) and never resets.
+   The cursor is `gActionSelectionCursor[b]`, `gMoveSelectionCursor[b]` or `gMultiUsePlayerCursor`.
+3. **Drain** the command ring (11.3) and judge each command (11.5.1).
+4. **Press**, if a command is running: re-check that the question is the one it was accepted at (else it ends
+   `abort-state`), that fewer than 120 frames have passed (else `abort-timeout`), then choose the key:
+   `toward(cursor, target)` on the 2x2 grid (0 1 / 2 3: the key that moves one step toward the target, A on it), as
+   `replay_game.c` has it; ACTION targets are FIGHT 0, BAG 1, POKéMON 2, RUN 3; MOVE targets are the slot; for TARGET,
+   RIGHT until `gMultiUsePlayerCursor` equals the battler asked (the cursor cycles through the reachable ones; at most
+   5 presses), then A; BACK is B. When the key that is pressed is the A or B that decides, the command is "final": the
+   next frame in which the question is gone ends it `done`.
+
+The reachable targets (`ctl.tg`) are the game's own rule, read: every battler `t < gBattlersCount` not in
+`gAbsentBattlerFlags` that is an opponent, or a partner (`t != b`), or the user only when the move's target flags
+include `MOVE_TARGET_USER_OR_SELECTED` (the loops of `HandleInputChooseTarget`).
+
+#### 11.2.3 Proof 1: the phone's taps and button presses are the same game
+
+`tests/companion/ctl_proto.py` (prototype; the product's test is its descendant, 11.10). On the host build, from a
+fixture save (MUDKIP L5 with MUD-SLAP, GROWL, WATER GUN and TACKLE against a wild LOTAD on Route 102):
+
+```
+PASS 1 the baseline replay passes (a wild battle won with button presses)
+   baseline: WON; party MUDKIP L5 hp 15/21, RALTS L8 hp 24/24; moves by turn [2, 0, 1, 3, 3, 3, 3, 3]
+PASS 2 the battle was won from HTTP: the replay saw the battle close
+PASS 2 every command that was answered was ok
+   http: WON; party MUDKIP L5 hp 19/21, RALTS L8 hp 24/24; 5 turns in 3.37 s of wall time
+   single: the key log of the HTTP run (3710 frames of change) is a replay of 61 lines
+PASS 5 single: the replay of the HTTP run's keys, as plain buttons with no phone and no control, passes
+PASS 5 single: no listener, no pairing, no ctl line in that run
+PASS 5 single: the game was given the same keys at every frame
+PASS 5 single: the same snapshots, one for one, from the first frame to the last
+PASS 5 single: the same trace of callbacks, maps and positions
+PASS 5 single: the same battle outcome and party
+```
+
+How to read it. The baseline wins by button presses: three turns by hand (FIGHT, WATER GUN = A, DOWN, A; MUD-SLAP = A,
+UP, A; GROWL = A, RIGHT, A), then the automatic player. The HTTP run is the same game up to the first menu; from there
+the console's side only advances messages (`messages until !in_battle`, a new replay verb: `rg_auto` without the
+battle menus) and the script plays the three same turns and then TACKLE over HTTP: `{"a":"fight"}` then `{"a":"move","m":2}`
+and so on. It wins too. **It is not the same battle as the baseline, and cannot be**: the GBA's random number
+advances every frame (waiting one more frame at the first menu gave final HP 15, 14 and 10 in three runs of the
+baseline itself), so a tap that arrives a frame later is a different game, exactly as a person's timing is. What can
+be proved, and was, is the stronger statement: **the game cannot tell the phone's taps from buttons**. `ESM_KEYLOG`
+writes the keys the game was given at every frame; the HTTP run's log is turned into a replay of plain button presses
+and played with no phone, no control and no socket; it reproduces the run exactly: the same keys at all frames, the
+same snapshots one for one (but the keys `ctl` and `b` that only control adds), the same trace, the same outcome. The same
+holds for the double battle (below). The whole script, with its refusals, is 64 checks; the last run passed all of them
+(`ctl_proto.py BUILD BASE_SAVE OUT all`, about two minutes).
+
+**Doubles** (COMBUSKEN and MARSHTOMP against the twins GINA & MIA on Route 104; `tests/wide-battles2/double.replay`'s
+battle):
+
+```
+PASS 3 double: the partner's action menu offers back (B cancels to the first battler's menu)
+PASS 2 double: WON
+   double: WON; party COMBUSKEN L20 hp 60/60, MARSHTOMP L20 hp 64/64; 13 commands in 5.00 s (2.2 s of it the late-command test's wait), targets offered [[1, 2, 3], [1, 2, 3], [1, 2, 3]], chosen [3, 3, 3]
+   double: questions in order [('action', 0), ('move', 0), ('target', 0), ('move', 0), ('target', 0), ('action', 2), ('action', 0), ('move', 0), ('target', 0), ('action', 2), ('move', 2), ('target', 2)]
+PASS 3 double: B at a target choice went back to the move menu and B at the partner's menu back to the first battler's
+PASS 3 double: the target choice offered the foes and the partner, never the user
+PASS 5 double: the same keys, snapshots, trace and outcome as the replay of its key log as plain buttons
+```
+
+The phone asked for battler 0's action, move and target (the right-hand foe, battler 3: RIGHT, RIGHT, A), pressed B
+at the target choice (back to the move menu), chose again, then at battler 2's action menu pressed back (B: the
+game's `B_ACTION_CANCEL_PARTNER`, back to battler 0's menu), and went on to the end.
+
+#### 11.2.4 What the prototype found that the design now says
+
+- **The RNG runs every frame.** A phone session is not reproducible from its commands, only from its key log. The
+  product keeps `ctl key` lines with frames in `boot.log` (11.5.4) and the host test keeps `ESM_KEYLOG`.
+- **A battle needs A on the console between menus.** The first full run stalled at the level-up window for the
+  150-second limit. The phone cannot and does not press A for text in v2.0; the page shows "continue on the console"
+  whenever a battle is on and no question is waiting. The tests give the console a player of its own: the replay verb
+  `messages until COND` (`platform/replay.c`, `rg_messages`), which presses A through text and prompts and leaves the
+  action, move and target menus of both battlers alone.
+- **Both battlers.** In a double battle the question moves between battler 0 and 2; a controller that looks only at
+  battler 0 (as `rg_auto` does) never sees the partner's menu.
+- **B at the first action menu is not a choice.** With QoL B TO RUN on, B only moves the cursor to RUN; the game
+  accepts B at an action menu only for the partner's menu in a double battle (`B_ACTION_CANCEL_PARTNER`). `ctl.back`
+  says where B is a choice, and the prototype refuses `back` elsewhere (`bad`).
+- **The symbol lookup costs 0.56 ms the first time** (a scan of the symbol table): do it in `companion_init` and at
+  the toggle, not in the first frame of a battle.
+
+### 11.3 Threads and the mailbox
+
+Two threads touch phone control; nothing else is shared (the v1 rule, unchanged: **no pret code runs on the server
+thread**).
+
+```
+ server thread (companion_net.c)                      game thread (host_frame hook)
+ ───────────────────────────────                      ─────────────────────────────
+ POST /api/do ─► auth_token, rate limit, parse
+              ─► companion_ctl_submit ─────ring A────► companion_control_frame: drain, judge, press
+ holds the connection (PH_CMD, ≤ 500 ms) ◄──ring B──── result code of that ticket
+ reply {"r":...}                                        snapshot ctl, where.cell, where.marks ─► mailbox (v1)
+```
+
+| Object | Owner | Shape |
+|---|---|---|
+| Ring A, commands | producer: server thread; consumer: game thread | wait-free SPSC, 8 slots of `struct companion_cmd {ticket, n, q, slot, born_ms, act, arg}`; full ⇒ the server answers 503 `busy` |
+| Ring B, results | producer: game thread; consumer: server thread | wait-free SPSC, 8 slots of `{ticket, code}` |
+| Snapshot mailbox | unchanged (11.4) | the triple buffer of v1 |
+| Tokens, PIN, lockouts, rate limits | server thread only (`companion_auth.c`: pure, given `now`) | no lock; revoked when control goes off (the server notices the flag flip) |
+| `last_n[slot]`, `q`, the running command | game thread only | the sequence memory is the game thread's, so the decision "is this a duplicate" and "is this the question" is made in one place, in the order commands were sent |
+| `enabled` (control on) | `settings.c` apply callback sets, both threads read | one `atomic_bool` |
+
+Rules: the server never waits for the game (a held request is a state of the connection, polled every 3 ms while one
+is held; at 500 ms it answers `timeout` and the phone may resend the same `n`, which the game answers `dup` if it did
+apply it); the game never waits for the network (a frame costs one atomic load when OFF, one load, a controller scan
+and a ring poll when ON). A token issued at pairing sends a `forget(slot)` message through ring A so that the game
+thread restarts that slot's sequence memory in order. A result that does not fit ring B is dropped and the phone
+learns by timeout. At `companion_shutdown` / control off the executor releases any key it holds the next frame.
+
+### 11.4 Wire formats
+
+#### 11.4.1 Routes added
+
+Present only while COMPANION CONTROL is ON, except `/api/region` (read-only, with COMPANION). With control OFF
+`POST` to any path is 405 `Allow: GET` and every path is as in v1.1: the route table is byte for byte the old one.
+
+| Route | Auth | Body (JSON, `Content-Type: application/json`, at most 160 bytes) | Answers |
+|---|---|---|---|
+| `GET /api/region` | none | | 200 `application/octet-stream`, `no-store`, 16,400 bytes (11.8.2); 404 when the ROM tables are not filled |
+| `POST /api/pair` | none (the PIN is the credential) | `{"pin":"482916"}` | 200 `{"v":2,"tok":"<26 chars A-Z2-7>","ttl":43200}`; 401 `{"v":2,"e":"pin","left":N}`; 429 `{"v":2,"e":"locked","wait":S}` + `Retry-After: S`; 403 `{"v":2,"e":"off"}` (killed: control is off); 503 `{"v":2,"e":"random"}`; 400 `{"v":2,"e":"json"}` |
+| `POST /api/do` | header `X-Companion-Token: <tok>` | `{"n":7,"q":412,"a":"move","m":2}` | 200 `{"v":2,"n":7,"r":R}`, `R` below; 401 `{"e":"token"}`; 429 `{"e":"rate"}`; 503 `{"e":"busy"}`; 400 `{"e":"json"}` |
+| `POST /api/unpair` (phase P2, optional) | token | `{}` | 200 `{"v":2}`; the token's slot is revoked |
+
+Every other 4xx of a POST: 403 `origin` (an `Origin` header that is not `http://` + the `Host` header), 411 (no
+`Content-Length`), 413 (over 160 bytes, or over what the request buffer holds), 415 (not `application/json`), 408 (the
+body did not finish in 2 s), 400. The JSON parser is flat and strict: an object of at most 6 keys of 1 to 3 lower-case
+letters, values whole numbers of at most 9 digits or strings of letters and digits (at most 18), no escapes, no
+nesting, no duplicate key, no unknown key: anything else is 400 (so the protocol cannot grow silently). Fuzzed in
+`net` (11.10).
+
+`/api/do` fields: `n` the token's sequence number (a whole number from 1, strictly increasing per token; the page
+counts from 1 after each pairing), `q` the question number the page saw (0 to 65535), `a` one of `fight`, `bag`, `mon`,
+`run` (a question of kind `action`), `move` (kind `move`, with `m` 0 to 3, a slot the menu offers), `target` (kind
+`target`, with `t` 0 to 3, a battler in `ctl.tg`), `back` (where `ctl.back` is true). `m` only with `move`, `t` only with
+`target`.
+
+`R`, what the game thread decided (the prototype's `enum companion_ctl_result`):
+
+| `r` | Meaning | The phone should |
+|---|---|---|
+| `ok` | accepted: the presses follow in the next frames; whether the game then took it is in the next snapshot (`ctl.q` moves on; `ctl.last` = `{n, r}` of the end: `done`, `abort-state`, `abort-timeout`, `abort-stuck`) | wait for the snapshot; disable the buttons until `ctl.q` changes or `ctl.last.n` is its `n` |
+| `dup` | this `n` was seen (a lost reply, a double tap): nothing was done again; the first answer stands | treat as `ok` |
+| `stale` | no question, another question, or the command waited more than 1.5 s | refresh from the snapshot; ask again with a new `n` if the question is still open |
+| `busy` | an earlier command is still being pressed | wait for `ctl.last` |
+| `bad` | the action does not belong to the question, or its argument is not one of its choices | a bug of the page: log it |
+| `timeout` | the game did not answer in 500 ms (paused, HOME) | resend the same `n` after the snapshot is live again |
+
+Idempotency, exactly: the game thread keeps, per token slot, the highest `n` it has judged. A command with `n` at or
+below it is `dup`, whatever else it says. Every command that reaches the game thread with a higher `n` uses its `n` up,
+whatever the verdict (`ok`, `stale`, `bad`, `busy`), except a command dropped as late (1.5 s), which uses nothing up.
+So "ask again" always means a new `n`.
+
+#### 11.4.2 Snapshot additions (all additive: `v` stays 1; `docs/companion.schema.json` and `check-schema.py` take them)
+
+```json
+"where":{"map":"ROUTE 104","mapsec":19,
+         "cell":[1,9],
+         "marks":[{"s":0,"n":"LITTLEROOT TOWN","f":1},{"s":3,"n":"LAVARIDGE TOWN","f":0}, ...]},
+"battle":{"kind":"wild","double":false,
+          "you":[{"b":0,"slot":0, ...}], "foe":[{"b":1, ...}]},
+"ctl":{"q":14,"k":"move","b":0,"cur":2,"mv":4,"back":true,"last":{"n":58,"r":"done"}}
+```
+
+- `where.cell` (when `FLAG_SYS_POKENAV_GET` is set, as the port's own X map shortcut asks): `[x, y]` the tile of the
+  region map picture where the PokeNav puts the player's icon (the game's own answer: the picture is 32 x 20 tiles, 8
+  px each; `region_cell` calls `ShowRegionMapForPokedexAreaScreen` on a scratch struct and puts the static
+  `sRegionMap` back, see 11.8.3). Absent before the PokeNav and while the data is half-loaded.
+- `where.marks`: the sixteen towns and cities and the two landmarks the game marks: `s` the section id, `n` the name in
+  the language of `lang` (`GetMapName`, the Portuguese overlay applies: `VILA LITTLEROOT`), `f` 1 when the Fly map
+  lets the player land there (the game's own `GetMapsecType`: the town's `FLAG_VISITED_*`; the Battle Frontier once
+  `FLAG_LANDMARK_BATTLE_FRONTIER` is set). **A section the game does not mark is not listed:** the Battle Frontier and
+  the Southern Island appear only with their landmark flags (`MAPSECTYPE_NONE` otherwise: the game's Fly map draws
+  nothing for them). 16 marks add 626 bytes (measured: a field snapshot 1,461 to 2,087 bytes).
+- `battle.you[i].b`, `battle.foe[i].b`: the battler id (0 to 3), only while control is ON, so `ctl.tg` can name targets.
+- `ctl` (only while control is ON; absent otherwise, so the OFF snapshot is v1.1's): `q` the question number; `k`
+  `"action"`, `"move"`, `"target"` or null; with a question: `b` the battler asking (`you[]` entry with that `b`),
+  `cur` the menu's own cursor (the action cursor, the move slot, the battler under the target cursor), `mv` how many moves
+  the move menu offers (kind move), `tg` the battler ids the target cursor reaches (kind target), `back` whether B is a
+  choice; `last` the end of the last command `{n, r}` (11.4.1), kept until the next one. `ctl` exists in every scene
+  (`k` null outside a battle).
+
+The snapshot limit stays 12 KiB (`ctl` is 60 to 120 bytes, `marks` 626). A change of `cur`, `q` or `last` is a new
+snapshot like any other.
+
+### 11.5 Safety
+
+#### 11.5.1 The judgement of a command (game thread, in this order)
+
+1. slot out of range ⇒ `bad`; **born more than 1,500 ms ago ⇒ `stale` and nothing remembered** (the server stamps
+   `born_ms` when it reads the request; a pause of the whole console, HOME or sleep, ages what was queued before it);
+2. `n` at or below the slot's last ⇒ `dup`; otherwise remember `n`;
+3. a command is running ⇒ `busy`;
+4. no question waits, or `q` is not the current one ⇒ `stale`;
+5. the action does not belong to the kind, or its argument is not a choice there (a move slot at or above
+   `gNumberOfMovesToChoose`; a target outside `reachable_targets`; `back` where B is not a choice) ⇒ `bad`;
+6. else accepted; the executor of 11.2.2 runs it.
+
+#### 11.5.2 What each rule is for, and the run that shows it (prototype, `ctl_proto.py`)
+
+| Rule | Shown by |
+|---|---|
+| a command outside a battle does nothing | `PASS a command outside a battle is stale (nothing pressed)` |
+| a command with the wrong `q` does nothing | `at a action/move/target question every action that does not belong to it, and a stale q, is bad or stale` |
+| a duplicate does nothing twice | `the same n sent again is dup (nothing pressed twice)` |
+| keys are down only at a question | `every key the phone pressed was pressed while a question (action, move, target) waited: kind 1-3, never 0` and `the key log and the ctl key lines are the same frames` |
+| only A, B and the D-pad | `the game saw only A, B and the D-pad from the phone (never START, SELECT, L, R)` (the mask is in `input_synthetic`, not in the caller) |
+| a late command is dropped | `the one command the game held for two seconds ... was dropped as stale, not pressed late` (`--companion-stall-ms`) |
+| never in the middle of an animation | the question exists only while the controller stands at a `HandleInput*` function, which `PlayerHandleChoose*` enters after its window is drawn (`HandleChooseActionAfterDma3`); between turns, in the animations, in text, `k` is null and every command is `stale`. A command the executor is pressing is ended `abort-state` the frame the question is gone before its deciding key |
+| a flood is cut | 40 commands in a burst: the 21st on are 429 (`AUTH_CMD_BURST` 20, then 10 a second) |
+| every command ends | `every command ended 'done'`; the 120-frame timeout is the backstop |
+
+#### 11.5.3 Hidden information
+
+The touch UI shows only what the console's own menus show: the four moves' names, types and PP (the move menu's
+type and PP window), the effectiveness icon only with `qol_move_effectiveness` ON (`moves[].eff`, section 5.2), Hidden
+Power's real type only with `qol_summary_ivs` ON, the foe's name, level, gender, status and 48-pixel bar. `ctl` carries
+no data of the game beyond the cursor and the choices. A move with no PP, a disabled or taunted one, a choice-locked
+one: the console does not grey them either, and the engine answers a refused choice with its own message and a new
+move question (`q` moves on, `last.r` is `done`: the keys were delivered, the game said no); the page shows what the
+game shows and nothing the game checks later.
+
+#### 11.5.4 Logging (the frame log of the phone's presses)
+
+In `boot.log` / stderr, prefix `companion:`; the evidence scripts redact addresses as in 5.7. The PIN and the token
+are never in a line: pairing lines carry the token's slot (`#2`), not its text.
+
+```
+companion: pair ok peer=A.B.C.D token=#1 live=2                 companion: pair wrong peer=A.B.C.D total=3 left=2
+companion: pair peer-lock peer=A.B.C.D wait=30s total=5          companion: pair global-lock peer=A.B.C.D wait=900s total=10
+companion: pair killed peer=A.B.C.D total=30; phone control is off until the owner turns it on again
+companion: control off: every token revoked
+companion: ctl accept n=58 q=14 act=move arg=3 at kind=2 q=14 -> ok
+companion: ctl drop n=59 q=14 act=fight arg=0 at kind=2 q=14 -> bad|stale|dup|busy   (first 20, then one a minute)
+companion: ctl key A frame=7010 kind=2 q=14                      companion: ctl end n=58 act=move r=done frames=1
+companion: ctl cost: 5927 frames with no question mean 148 ns, 1480 with one mean 515 ns, max N ns   (at shutdown)
+```
+
+`ctl key` lines are the frame log of the phone: the frame of every key it pressed, with the question it pressed at.
+`frames.csv` keeps its columns. The host's `ESM_KEYLOG=PATH` (prototype; keep it, as a host-only environment
+variable read once) writes `frame keys phone-keys` for every frame the keys changed: the whole input of a run.
+
+### 11.6 The PIN
+
+#### 11.6.1 Setting, showing, storing
+
+- **Settings.** `PORT_SETTING_COMPANION_CONTROL` (key `companion_control`, `off` default, `on`), placed after
+  `PORT_SETTING_COMPANION` and before `PORT_BIND_A` (section 5.4); its `apply` callback calls
+  `companion_control_set_enabled`. With COMPANION OFF, control is off whatever this says.
+- **The PIN is made by the console, never typed on it.** Six digits from `companion_os_random` (`getrandom` on the
+  host; libnx's `randomGet` on the console: a ChaCha generator seeded from the kernel's entropy behind a mutex, usable
+  from any thread, no service to open): a 32-bit random value, drawn again when it is 4,294,000,000 or more (so that the
+  remainder is uniform), printed as `value % 1,000,000` with leading zeros. It is made when CONTROL is turned ON and the
+  settings file has none, or when the player chooses **NEW PIN**.
+- **Where it shows.** Three rows on the PORT page after ADDRESS: `PHONE CONTROL OFF/ON` (PT-BR `CONTROLE CELULAR`),
+  `PIN` (display only: `PIN 482916` only while the cursor is on PHONE CONTROL or on PIN and control is ON; `PIN ******`
+  otherwise, and nothing while OFF), and `NEW PIN` (`NOVO PIN`; A makes one, shows it, revokes every token, clears every
+  lockout and counter). The labels are measured with `tools/translation/textlib.py` (92 dots at most, as the QOL rows);
+  the English text is in `option_menu.c`'s own list (`OWN` in `tools/dist/romtext.py`), never a pret `_()` literal.
+  With the cursor on PHONE CONTROL the header warns `ANYONE WITH THE PIN CAN PLAY` (`QUEM TEM O PIN PODE JOGAR`) in the
+  place the COMPANION row's warning takes. The page has 12 rows in a window of seven (scroll, as now); the first seven
+  lines at scroll 0 and the QOL page stay pixel-identical (the 0271 gate).
+- **No QR code carries the PIN**, and none of the console's screenshots, logs or the address row show it.
+- **Where it is stored: `settings.txt`, never the save.** One line, `companion_pin=482916`, written by the same
+  `host_file_replace` as every setting (a temporary, remove, rename: a crash leaves a whole file); not in the
+  `kSettings` enum table (it is not a number from a list) but a string kept by `settings.c` with its own accessors
+  (`PlatformCompanionPinGet/Set`), parsed only when it is exactly 6 digits. **Plaintext**, like a router's Wi-Fi
+  password: it must be shown again, and a hash of 10^6 values protects nothing from whoever holds the SD card, who
+  holds the save too. Two places must redact it, found by reading `settings.c`: the `settings: PATH: key=value ...`
+  line `settings_load` writes at start (prints `companion_pin=******`), and any future "dump settings" tool; the
+  `scene: KEY=VALUE` line of `PlatformSettingSet` is not used for it. A test greps `boot.log` and the stderr of a run
+  with control ON for the PIN's six digits. The README says the file holds it and not to share it.
+- Tokens are RAM only: a restart, control OFF, COMPANION OFF or NEW PIN revokes all; they are never in a file.
+
+#### 11.6.2 Pairing and the session token
+
+```
+ phone page                                                  console
+ ──────────                                                  ───────
+ GET / ... GET /api/events           (snapshot has "ctl": the page offers "Play from the phone")
+ owner reads the PIN on the PORT page, types it
+ POST /api/pair {"pin":"482916"} ───────────────────────────► auth_pair: peer lock? global lock? PIN compare (constant time)
+                                 ◄─ 200 {"tok":"…26 chars…","ttl":43200}     token slot ← 16 random bytes (base32)
+ keeps tok in localStorage "companion.tok" (try/catch: sessionStorage, then memory)
+ POST /api/do  X-Companion-Token: tok  {"n":1,"q":…,"a":"fight"} ──► token lookup (all slots compared, constant time),
+                                                                   command budget, ring A
+ 401 {"e":"token"} on any request ⇒ the page forgets the token and shows the PIN box again
+```
+
+- **Token**: 16 random bytes as 26 base32 characters, in an HTTP header (never a URL or a cookie: a cookie would be
+  sent by a foreign page's form, and a URL ends up in logs and history). Four live tokens at most (one a phone, as four
+  clients); a fifth pairing takes the one used longest ago.
+- **Lifetime**: 2 hours without use, 12 hours in all (`ttl` 43200), whichever comes first; the page pairs again.
+- **The page**: the PIN box (digits, `inputmode="numeric"`, `autocomplete="one-time-code"`) shows what the answer says:
+  `401`: "wrong PIN, N tries left"; `429`: "locked, try in S s"; `403`: "control was turned off after too many wrong PINs: turn it
+  on again on the console". After a successful pairing the box goes away. A **Forget this phone** button calls
+  `/api/unpair`.
+- **The read-only pages need no PIN**, exactly as v1.1: the snapshot, the stream, the pictures and the map are open to
+  the subnet.
+
+#### 11.6.3 Limits (all in `companion_auth.h`; `auth_test.c` checks each against a fake clock)
+
+| Limit | Value | Effect |
+|---|---|---|
+| wrong PINs from one address | 5 in a row | locked out 30 s; each further lockout of that address doubles, up to 15 minutes; a right PIN resets the count, not the doubling |
+| wrong PINs from anybody | 10 in 10 minutes | pairing refused for everyone for 15 minutes (a griefing risk the owner can clear with NEW PIN) |
+| wrong PINs since the PIN was made | 30 | **control turns itself off**, tokens are revoked, the PIN is void: the PORT page's PIN row says `NEW PIN NEEDED` and the owner must act on the console |
+| commands per token | burst 20, then 10 a second | 429 `rate` |
+| body | 160 bytes; 6 keys | 413 / 400 |
+| held command | 500 ms | `timeout` |
+| late command | 1,500 ms | `stale` |
+| tokens | 4 live; 2 h idle; 12 h | the oldest is replaced |
+
+Why 6 digits: the attacker's best case is 30 guesses before the PIN is void (30 in 10^6, 0.003%), and the
+10-in-10-minutes limit means they cannot get those 30 quickly or quietly (each is a log line and the page's lockout).
+
+#### 11.6.4 Threat model
+
+What is protected: **acting in the game** (v2.0: choosing battle menus, nothing else). Not protected, as in v1.1: what
+the page shows (party, bag, battle, the map) to anyone on the console's subnet.
+
+| Actor | Can | Cannot | By |
+|---|---|---|---|
+| someone else on the Wi-Fi who opens the page | read everything v1.1 shows; try the PIN | act | the PIN, its limits, the toggle OFF by default |
+| a web page in the owner's phone browser (CSRF) | send a cross-site POST | pair or act | `Origin` must equal `http://Host` or be absent; `application/json` and a custom header both force a CORS preflight that the server never answers with CORS headers; the token is in `localStorage` of the console's origin |
+| DNS rebinding | make the console's name resolve to the console | | the `Host` check of v1 (address, `localhost`, `127.0.0.1`) |
+| a replay of a captured command | | act twice or late | `n`, `q` and the 1.5 s age |
+| a flood or a slow client | fill the sockets, the rings, the log | stall the game thread | 4 clients, ring of 8, `drop` lines rate-limited, held commands bounded, the game never waits |
+| **someone who can read the Wi-Fi's traffic** (WPA2 with a shared key: any member that captured the handshake) | read the PIN and the token in clear | | **not protected**: plain HTTP on a LAN. The blast radius is "plays your battle menus". A later phase can sign each request with an HMAC of a key derived from the PIN (a JS SHA-256, since `crypto.subtle` is unavailable on plain HTTP): about a day, owner decision 1 in 11.13 |
+| someone with the SD card | everything | | out of scope: they have the save |
+| the owner's own typing of the wrong PIN | lock their own phone | | 30 s first, and NEW PIN clears it |
+
+### 11.7 Settings and gates with control OFF
+
+OFF is the v1.1 game and the v1.1 companion, byte for byte, with these exceptions, each tested:
+
+- no new route (`POST` is 405 as before; `/api/region` is read-only and exists with COMPANION);
+- the snapshot has no `ctl` and no `b` (the map's `where.cell` and `where.marks` exist with COMPANION on, when the
+  PokeNav is the player's: the page and the committed evidence change by that);
+- `input_synthetic` is never called with a non-zero value and `companion_control_frame` returns at its first line
+  (one atomic load);
+- the pret change is the PORT page's three rows (patches 0273 and 0274, next free numbers): lines 0 to 5, the header
+  and the QOL page pixel-identical (`docs/evidence/settings/` is regenerated and compared as for 0271), and the
+  `settings:` start line prints `companion_control=off` and `companion_pin=******` or nothing.
+
+**Measured against the prototype, control OFF** (`tests/companion/net.sh`, v1.1's whole network suite: the 405 of every
+method, the route table, the parser fuzz of 150,000 inputs with every prefix, hostile bytes, 200 simultaneous connects,
+the allocation counter, the stats line, plain and under ASan and UBSan): **671 checks, 0 failures**, with the changed
+`companion_net.c` and only a stub of the control ring added to its harness (`tests/companion/net/control_stub.c`, which
+answers "control is off"; `COMPANION_FAKE_CONTROL=1` turns the routes on for the P2 tests). The game-level form of the same
+statement is v1.1's `tests/companion/e2e.py` (the real server, the real snapshots, a real Chrome loading the page, and "the
+server ON and OFF give the same pictures, run log and trace"): **102 checks, 0 failures** on the prototype's build, with
+the new per-frame call in the hook and the new routes compiled in.
+
+### 11.8 The map
+
+#### 11.8.1 What the PokeNav's map is (read from pret)
+
+`src/region_map.c`: the picture is `sRegionMapBg_GfxLZ` (233 tiles of 8 bits, LZ77), `sRegionMapBg_TilemapLZ` (a 64 x 64
+affine map of tile numbers, of which the top left 32 x 20 holds the picture), `sRegionMapBg_Pal` (32 colours, loaded
+by the game at colour 112); `sRegionMap_MapSectionLayout[15][28]` is the grid of section ids under the cursor
+(`MAPCURSOR_X_MIN` 1, `MAPCURSOR_Y_MIN` 2 are the grid's offset in the picture); `gRegionMapEntries[id]` has each section's
+`x, y, width, height` in grid cells and its name; `GetMapsecType(id)` is the Fly map's rule (CITY_CANFLY with the
+town's `FLAG_VISITED_*`, CITY_CANTFLY without, ROUTE, NONE for an unseen Battle Frontier or Southern Island);
+`InitMapBasedOnPlayerLocation` places the player's icon inside the current section by the player's tile (indoors by
+the escape warp, caves by their entrance, the S.S. Tidal by its position at sea, Routes 114, 121 and 126 by
+hand-written bands). The picture itself already has the towns' and cities' squares (red and blue gems) drawn in it:
+visited or not is not in the picture; the game's Fly map adds it with sprites.
+
+What the game shows: every town and route name when the cursor is on it (the Fly map's name window prints for any type
+above NONE), the player's icon, fly icons on the visited. What it hides: the Battle Frontier and the Southern Island
+until their landmark flags. The page shows the same and no more.
+
+#### 11.8.2 The data path: from the owner's ROM, at runtime, nothing in the repo
+
+Same rule as v1.1's window frame (5.3, decision 12): the arrays are INCBIN arrays that the D1 loader fills from the
+owner's ROM at start-up; the server thread reads them (they never change), decodes the LZ77 with the pure
+`companion_lz77`, and the page draws. No Nintendo art is in the repo, the bundle, the page's source or a committed
+screenshot. The route is `GET /api/region` and it is `no-store`; the page keeps it in memory only.
+
+One answer (`companion_state_region`, decoded on the first request into a static buffer and kept; layout, little
+endian):
+
+```
+0   "HRM1"    4 tiles_w=32 tiles_h=20 ox=1 oy=2     8 cols=28 rows=15 first_color=112 colors=32
+12  u16 ntiles=233, u16 nsec=87
+16  palette: 32 x u16 BGR555;  tiles: 233 x 64 bytes, 8 bits a pixel, the value is a palette index (112 + colour);
+    map: 32 x 20 tile numbers;  grid: 28 x 15 section ids;  sections: nsec x (x, y, w, h) in grid cells (add ox, oy)
+```
+
+16,400 bytes (measured), served as the body of the answer (`c->body`, no copy). It is read by symbol name through
+`replay_symbol_find("region_map.c:sRegionMapBg_GfxLZ")` and the like (the arrays are `static`; no pret patch). Cost:
+two LZ77 decodes (13.7 us for the biggest tile set on this host, `companion_lz77`: a few tens of microseconds on the
+console's A57, inferred), once per run, on the server thread.
+
+#### 11.8.3 The snapshot's part and the proof
+
+`where.cell` and `where.marks` (11.4.2) are built on the game thread by `put_region` in `companion_state.c`:
+`region_cell` calls the game's own `ShowRegionMapForPokedexAreaScreen(&scratch)`, which runs
+`InitMapBasedOnPlayerLocation` and leaves the icon's tile in `cursorPosX/Y`, with the static `sRegionMap` pointer
+saved and put back (a Fly map or Pokedex region screen that is open keeps its own); the marks are the game's
+`GetMapsecType` (found by symbol), names by `GetMapName`. Both stay on the game thread, none runs on the server's.
+Measured on the host: the sample (the whole snapshot) 11 to 15 us median with the map's part.
+
+**Proof, rendered from the ROM through the server and looked at** (host build, the fixture save `map.sav`: the
+PokeNav, six visited places, standing on Route 104; `tools/companion/map-proto/`):
+
+```
+$ python3 tools/companion/map-proto/render_region.py PORT map.png
+scene field | place: ROUTE 104 | mapsec 19 | cell [1, 9]
+  mark {'s': 0, 'n': 'LITTLEROOT TOWN', 'f': 1} ... {'s': 15, 'n': 'EVER GRANDE CITY', 'f': 0}     (16 marks: no Frontier, no Southern Island)
+wrote map.png (1024, 640) payload 16400 bytes sections 87 cache-control no-store
+```
+
+The image (`map-hoenn-from-rom-route104.png`) is in the owner's private evidence folder, never committed: the whole of Hoenn,
+the player's dot below Rustboro on Route 104, red rings on the six visited places and grey on the others. The JavaScript
+decoder and the pan-and-zoom canvas of `tools/companion/map-proto/map.js` rendered the same bytes in headless Chrome at
+390 x 844 CSS pixels (device pixel ratio 2): fitted, and zoomed to 5 CSS pixels a game pixel on the player. The gestures
+were driven with real input events through the DevTools protocol (`tools/companion/map-proto/gesture-test.mjs`: touch
+emulation, `Input.dispatchTouchEvent` and `dispatchMouseEvent`), and all ten checks pass: the picture starts fitted; the wheel
+zooms about the pointer (the game pixel under it stays put); a two-finger pinch out zooms about the middle of the fingers;
+one finger pans by the finger's move (within one move event: Chrome's touch slop swallows the first); a long drag stops at the
+picture's edge; a pinch in cannot go below the fit zoom; a double click doubles the zoom; Me centres the player.
+(Two of its first failures were the test's own, and one was the page's: the first move of a drag was ignored; fixed.) In Portuguese
+the marks read `VILA LITTLEROOT`, `VILA OLDALE`, ... (measured).
+
+#### 11.8.4 The page
+
+A **Map** tab (the sixth), shown when the snapshot has `where.cell`; the Where tab keeps the place name and the Area
+strip and gets a "Map" link. One canvas, `touch-action: none`, drawn at a whole number of device pixels to a game
+pixel with `image-rendering: pixelated` (fitted: `floor(min(viewport / 256, viewport / 160))`, at least 1; at most 12 CSS pixels):
+
+- pan: one finger or the mouse; pinch: two fingers about their middle; the wheel and double-click on a desktop; the
+  picture cannot leave the view (smaller than the view it is centred); buttons **+**, **-**, **Fit** and **Me**
+  (zoom 4 on the player);
+- the player: a dot with a ring and a pulse (`prefers-reduced-motion` stops it) on `where.cell`; the marks: a ring around
+  each marked section's rectangle (red when `f`, grey when not, with a text label, not colour alone); the page's own
+  art, never the game's sprites;
+- a tap on a mark opens a chip with its name and "can fly here" / "not visited"; the current place's name is always
+  in the header; **no always-on labels at high zoom** (the prototype's labels overlap there: they are shown for the
+  tapped mark only);
+- the legend: player, visited, not visited; `lang`-aware text; the four themes (the map's own colours do not change);
+- the bundle grows by `map.js` (about 5 KB). `?art=off` draws a plain grid and the marks with no picture, and is what the
+  committed screenshots use.
+
+#### 11.8.5 The local area map (ORAS's AreaNav): assessed, not built
+
+*Feasible.* The current map's layout is `gMapHeader.mapLayout` (`width`, `height`, `map` the grid of u16 metatile ids,
+`primaryTileset`, `secondaryTileset`); each tileset has its LZ77 tiles (up to 512 x 32 bytes), its metatile table (8
+tile references a metatile, up to 8 KB) and its palettes. All are tables the server may read. The page composes the metatiles
+(an atlas of the up to 1,024 a map can use, two layers each, drawn once) and blits the grid. Measured from pret's data: 441 layouts; the grid
+is 432 bytes at the median, 1.5 KB on average, 12.8 KB at most (an 80 x 80 underwater route); a tile set's tiles are up to 16 KB
+raw, 8.9 KB compressed (the biggest, `General`); a metatile table up to 8 KB; so about 20 to 40 KB for a new
+secondary tile set plus the grid when the map changes, nothing when only the player moves (the primary set is shared
+by most outdoor maps; the page caches by tile set id). Cost: **no game-thread work at all for the picture**; LZ77 of two
+tile sets 14 us each on this host (inferred 50 to 80 us on the console), once per map change, on the server thread.
+The player's position is the only live part: x, y and facing, a few bytes, but it changes every step, which is why v1
+left coordinates out of the snapshot (a new event at 10 Hz while walking). The design: a separate small mailbox slot
+(a seqlock of `{mapGroup, mapNum, x, y, dir}`, written by the game thread at the same hook only while a client has the
+local map open) sent as a named SSE event `pos`, so the 3 to 12 KB snapshot is not re-sent for a step.
+
+*It reveals what the game hides.* The page would draw the whole current map: caves' other rooms, the far side of a
+cliff, the shape of a route not yet walked, puzzle floors (Sky Pillar, ice, Abandoned Ship) and the places secret bases
+can be. The 15 x 10 tile window the player sees is what the game shows; the layout is not the objects (no hidden items,
+no trainers), but terrain is information. So it needs a **fog of war**: the game thread marks, at each sample, the tiles
+inside the camera rectangle plus a margin into a per-map bit grid kept in RAM (not saved; at most 2 KB a map; the last
+8 maps kept) and the page draws only marked tiles. With the planned map zoom-out (a wider camera, NEXT.md) the visible
+rectangle changes, so the fog must be built after it.
+
+**Recommendation: v2.2**, after v2.0 (map and battle control) and the zoom-out. It needs the position channel, the
+tile-set route, the metatile compositor, the fog and its tests: four phases of its own and a new surface of hidden-info
+rules. It is not a blocker of anything else.
+
+### 11.9 The UI
+
+Both are the page of `web/companion/`. **A layout agent is editing it in parallel (2026-12-19): P4 and P5's page parts
+start after that work is merged**; the platform phases do not touch `web/`.
+
+**Battle tab, controls off** (no `ctl` in the snapshot): unchanged.
+
+**Battle tab, controls on, not paired**: the plates as now, and under them a panel "Play from the phone" with the PIN box
+(11.6.2). Nothing else changes.
+
+**Battle tab, paired**: the plates keep their place; the **touch menu** takes the lower part on a phone, the right pane
+on a tablet or a phone in landscape (the layout's two-pane rule, section 5.9). It follows `ctl.k`:
+
+| `ctl.k` | The menu | Buttons |
+|---|---|---|
+| `action` | "What will NAME do?" with the asking battler's plate highlighted (`ctl.b` matches `you[].b`) | 2 x 2: **FIGHT**, **BAG**, **POKéMON**, **RUN**; each at least 56 x 56 CSS px; FIGHT is the largest and primary; BAG and POKéMON say "(on the console)"; RUN asks a second tap within 3 s ("tap again to run"); **Back** shown when `ctl.back` (the partner's menu) |
+| `move` | the four moves of the asking battler | 2 x 2 buttons in the game's order, each: the name, a type chip (colour and the type's word), PP `cur/max`, the effectiveness icon when `moves[].eff` exists (one icon per foe in a double battle, in the order of `foe`); a move with 0 PP is dimmed but not disabled (the game decides); a slot beyond `ctl.mv` is not drawn; **Back** |
+| `target` | "Which one?" | one button per `ctl.tg` entry, drawn as the plates are (`foe[]`'s and the partner's name, level, bar), in the game's cursor order; **Back** |
+| null, in a battle | "The battle is going: continue on the console" with a spinner (reduced-motion: static) | none |
+| null, outside | the touch menu is not drawn | |
+
+Behaviour: a tap sends `{"n","q","a"...}`, then **all buttons go to "sent" (disabled)** until `ctl.q` changes or `ctl.last.n`
+equals the `n` (so a double tap cannot send twice, and `dup` covers the rest); `stale` refreshes silently; `bad`
+flashes the button and logs to the console; `timeout` shows "no answer from the console" and retries the same `n` once
+the snapshot is live; `401` shows the PIN box. `navigator.vibrate(10)` on send where it exists. Keyboard: the buttons are
+buttons, in order, with `aria-label`s that say the move and the type; focus moves to the first button of a new question;
+`aria-live="polite"` announces "Your turn: FIGHT, BAG, POKéMON, RUN". WCAG 2.5.8 target size, the four themes and the
+contrast tool (`tools/companion/contrast.py`) cover the new colours. Portuguese labels: `LUTAR`, `BOLSA`, `POKéMON`,
+`FUGIR` (the battle menu's own words, `translations/pt-BR/glossary.md`; the page's tables hold UI strings of its own,
+ASCII and UTF-8, never a ROM text, 2.6) and `Voltar`, `(no console)`.
+
+**Map tab**: 11.8.4. On a tablet the map takes the right pane with the place's card and the trail on the left.
+
+### 11.10 Tests
+
+All new tests are a group of `tools/perf-gates.sh` (`companion`, extended) and a few that are not host gates.
+
+| Test | Where | What it asserts |
+|---|---|---|
+| `auth_test.c` | `tests/companion/`, in `net.sh` under ASan and UBSan | every limit of 11.6.3 against a fake clock and a fake random: token size and alphabet, wrong PIN counts, peer lockout 30 s doubling, the 15-minute cap, global 10-in-10-minutes, the kill at 30, four token slots with eviction, idle and absolute expiry, command bucket, no randomness, no PIN (**passes today**) |
+| POST parser fuzz | `net.sh` | the flat JSON parser and `begin_post`: every prefix and 150,000 random bodies of `/api/pair` and `/api/do`, the 411/413/415/403/408 paths, a body split across reads, `Content-Length` lies, request smuggling shapes; no crash, no leak, the server goes on |
+| route table with control OFF | `net.sh`, `e2e.py` | `POST` to every path is 405 `Allow: GET`; `/api/pair` and `/api/do` are 405; the route table and `/api/health` are v1.1's |
+| **host e2e: a battle from HTTP** | `tests/companion/ctl.sh` (the prototype's `ctl_proto.py`, `ctl*.replay`, `ctl-base.replay`) | 11.2.3 and 11.5.2 in full, single and double; the key-stream equivalence; every refusal; the log checks; at the end the **PIN and the token are in no log line** and the PIN's digits are in no file of the run but `settings.txt` |
+| executor unit tests under gdb | `tests/companion/ctl-state.sh` | at each of the three controller states, the observed `kind`, `battler`, `cursor` and `tg` equal what pret's own functions would act on; at Safari, Wally, link and recorded battles `kind` stays none; `reachable_targets` equals the set `HandleInputChooseTarget`'s cursor visits (cycled in the game) for every move target kind |
+| late command | `ctl.sh` | `--companion-stall-ms 2000`: the held command is `stale`, nothing is pressed |
+| schema | `state.sh`, `check-schema.py` | `ctl`, `b`, `cell`, `marks` shapes; marks never include the Battle Frontier or the Southern Island without their flags (`expect_region.py` reads the save's flags and `GetMapsecType`'s table); `cell` against a gdb call of the game's own function over 30 positions (towns, routes, caves, indoors, the S.S. Tidal, Marine Cave); OFF snapshot equals v1.1's |
+| region payload | `art.py`-like `region.py` | `/api/region` header, sizes, the 233 tiles, the 32-colour palette, the 28 x 15 grid and the section table equal what pret's own `gbagfx` makes of `map.png`/`map.bin` and `region_map_sections.json` |
+| page | `tools/companion/page-test.mjs`; the map's pointer test grows from `tools/companion/map-proto/gesture-test.mjs` (touch emulation, wheel, pinch, drag, double click, Me: 10 checks, **pass today**) | the pairing box and its four error texts; the touch menu per `ctl.k` against `fixtures/` with `ctl` (the mock server learns `/api/pair` and `/api/do`); one send per question; the Map tab: decode, fit, pinch about a point, pan clamps, **+/-/Fit/Me**, the tap on a mark, `?art=off` |
+| OFF is the original game | `settings`, `companion` | the PORT page's first lines and the QOL page unchanged; with control OFF the `ctl` key is absent and a `POST` is 405 |
+| leak check | `tools/dist/leak-check.py` | the new text is in `OWN`; the page's strings are not ROM text; no art in the bundle |
+
+**The Ryujinx check** (`tests/companion/run-nx.sh`, under `flock /tmp/esmeralda-ryujinx.lock`, one agent at a time),
+new steps, with `companion_control=on` and `companion_pin=482916` in the run's `settings.txt` and `--companion-port` in
+`args.txt`:
+
+1. the NRO pairs (`randomGet` works: a 26-character token; `boot.log` has `pair ok`) and a wrong PIN is 401, five lock;
+2. **the host build's recorded key stream (`keys.replay`, made by `ctl.sh`) is played in the NRO as plain buttons and its
+   `/api/state` at the battle's end equals the host build's byte for byte after `seq`** (the game is deterministic across
+   the two builds; this is the cross-build form of 11.2.3);
+3. **a live battle from the host's client** (`ctl_proto.py`'s HTTP part, the same script) against the NRO at its own
+   pace: no `--companion-pace-us` (the NRO runs at 59.73 fps), answers `ok`, the battle won, every `ctl key` line at kind 1
+   to 3, and `frames.csv` still 59.727 fps;
+4. control OFF: `POST /api/pair` is 405, `/api/state` has no `ctl`;
+5. `args.txt` and the thread, socket and heap lines as for v1.1 (`0 borrowed`).
+
+**The owner's OLED test** (add to section 9): turn PHONE CONTROL ON, read the PIN, pair a phone, win one battle from the
+phone with BAG left alone, see the cursor move on the console, read `boot.log` over FTP (read only) for the `pair` and
+`ctl` lines, press HOME in a menu with a command in flight and see it dropped, turn it OFF and see the page lose it.
+
+### 11.11 The frame-cost budget
+
+Measured on the host build (x86, this session); the console's A57 is inferred at 4 to 6 times slower per instruction,
+and Ryujinx has its own translation costs (section 7), so the gate is the console's `frames.csv`.
+
+| Item | Measured (host) | Budget on the console |
+|---|---|---|
+| control OFF, every frame | one relaxed atomic load | not measurable |
+| control ON, every frame, no question | mean 148 to 224 ns (5,900 frames) | at most 2 us mean, 20 us max |
+| control ON, a question waiting (controller scan, ring poll, one `toward`) | mean 342 to 647 ns (1,100 to 1,500 frames) | at most 5 us mean |
+| the first control frame (symbol lookup) | 0.56 ms | **0** in a frame: move it to the toggle and `companion_init` |
+| a snapshot sample with the map (16 marks, the cell), field | median 15 us against 11 us without (+4 us); 2,087 bytes against 1,461 | `companion_ms` p50 at most 0.15 ms and p99 at most 0.45 ms in Ryujinx (v1.1: 0.12 and 0.30), max under 15 ms |
+| `/api/region` | one answer 16,400 bytes, 2 LZ77 decodes once per run | server thread; not a frame |
+| a command | the server's parse and one ring push (< 100 us), the game's judge and 2 to 4 taps | none to measure |
+| memory | rings 8 x (24 + 8) bytes; the executor's state 120 bytes; `region` buffer 16.4 KB; `auth` 0.7 KB; the 12 KiB snapshot buffers as now | the 4 client buffers need `PH_BODY` room in `req` (3 KB, unchanged) |
+
+Gates: `tools/nx-g2-ab.sh` with variants **v2off** (COMPANION ON, control OFF), **v2ctl** (control ON, a phone paired,
+idle), **v2play** (a phone sends commands in a battle), **v2map** (a client polling `/api/region` once and the snapshot with
+marks): G2's p99 at most 17.5 ms in every clean run, 59.727 fps, p99 within 0.1 ms of v1.1's `v11on`, `work mean`
+within the noise of `off`'s own spread (section 7).
+
+### 11.12 Phases, each ending in a gate
+
+Platform work (P1 to P3) touches no file of `web/`; P4 and P5's page parts wait for the layout merge. P5 does not depend
+on P1 to P4 and can run beside them (two agents on disjoint files; `companion_state.c` and `companion_net.c` take small
+additions from both: merge in the order below).
+
+| Phase | Work | Gate |
+|---|---|---|
+| **P0** | schema fields, `expect_region.py`, the fixtures, `tests/companion/ctl.sh` promoted from the prototype, a `messages` replay verb merged | the existing gates unchanged |
+| **P1** settings | patches 0273 (`PORT_SETTING_COMPANION_CONTROL`, `settings.c` row, the PIN's accessors and its redaction) and 0274 (the three PORT rows, the header warning, EN/PT-BR); `companion_os_random` (host and NX) | `settings` group: the PORT page's old lines and the QOL page pixel-identical, the new rows' screenshots; `boot.log` has no PIN; leak check; the PIN file test |
+| **P2** auth and POST | `companion_auth.c`, the POST body phase and `/api/pair`, `/api/unpair`, `/api/do` answering `stale` to everything (no game input yet), the origin, content-type and size rules | `auth_test.c`, POST fuzz, the OFF route table, `run-nx.sh` steps 1 and 4 |
+| **P3** control | `companion_control.c`, `input_synthetic`, the `ctl` snapshot, `b`, the rings, the `ctl` log lines, `ESM_KEYLOG`, the late-command rule | `tests/companion/ctl.sh` single, double, safety, key-stream equivalence; the gdb state tests; `state.sh` schema; frame cost (host) |
+| **P5** map (any time after P0) | `companion_state_region`, `/api/region`, `where.cell` and `where.marks`, the `region.py` test | schema and `region.py`; payload against pret's own tools; the OFF snapshot unchanged but for the map |
+| **P4** phone UI | pairing panel, touch menus, the two-pane layout, accessibility; mock server | `page-test.mjs`, the new evidence screenshots (`?art=off`), the contrast tool, `tests/companion/e2e.py` browser step |
+| **P5b** map page | `map.js`, the Map tab, pan and zoom, marks | `page-test.mjs map`, screenshots, a pointer-event test of pinch about a point |
+| **P6** console | `run-nx.sh` steps 1 to 5, the A/B of 11.11, the owner's test script, the docs and NEXT.md | all of `docs/NEXT.md`'s gates (perf-gates, translation, dist, leak check, route, saves, g7), Ryujinx under the lock, then merge |
+
+An intermediate release after P5b (the map alone) is fine.
+
+### 11.13 Open decisions for the owner, with the recommendation
+
+1. **Plain PIN over HTTP, or HMAC-signed requests?** Plain protects against guests and web pages, not against a
+   member of the Wi-Fi reading its traffic. *Recommend plain for v2.0*; the blast radius is the battle menus and
+   control is OFF by default; sign later (P7, a day) only if the owner plays on a shared Wi-Fi.
+2. **PIN made by the console (6 digits), or typed by the owner?** *Recommend made by the console*, with NEW PIN: no
+   typing screen to build, no weak PINs.
+3. **PIN in `settings.txt` in plain text?** *Recommend yes* (11.6.1): it must be shown again, and the SD holds the
+   save. The README warns not to share the file.
+4. **BAG and POKéMON as buttons that only open the console's menu?** *Recommend yes*: otherwise the action menu has two
+   holes. The page says "(on the console)".
+5. **An A button on the phone to advance text?** Not in v2.0 (a generic A would press whatever the game shows).
+   *Recommend v2.1 for the prompts the game's script commands name* (level-up, learn move, next POKéMON), each as its own
+   safe state.
+6. **RUN asks twice on the phone?** *Recommend yes* (client-side only; the game's own rules apply after).
+7. **The local area map: v2.2 with a fog of war, after the zoom-out.** *Recommend as written.*
+8. **Names of every section on the map** (routes included)? v2.0 names the marks and the current place; the full list
+   (about 90 names, 1.4 KB) would go in the snapshot only while the Map tab is open. *Recommend v2.1.*
+9. **Does the Map tab need the PokeNav?** *Recommend yes* (the port's own X map shortcut asks the same).
+10. **Labels** `PHONE CONTROL` / `CONTROLE CELULAR` and `NEW PIN` / `NOVO PIN`: working names, measured at P1.
+11. **A griefing lock**: ten wrong PINs from anyone lock pairing for 15 minutes; thirty turn control off. *Recommend
+    keeping both*; NEW PIN clears them.
+
+### 11.14 What the prototype is, and is not
+
+Branch `companion-v2`. Kept as the reference (rewritten with tests, not merged): `platform/companion_control.{c,h}` (the
+rings, the observation and the executor), `platform/companion_auth.{c,h}` and `tests/companion/auth_test.c`, the `input_synthetic`
+mask in `platform/input.c`, the POST code of `companion_net.c` (`begin_post`, `post_pair`, `post_do`, `flat_parse`,
+`reap_results`), `region_cell`, `put_region` and `companion_state_region` in `companion_state.c`, the replay verb
+`messages` (`rg_messages`), `tests/companion/ctl_proto.py`, `ctl*.replay`, `map.replay` and `tools/companion/map-proto/`.
+Throwaway: `--companion-control` and `--companion-pin` (the product reads the settings), `--companion-pace-us` and
+`--companion-stall-ms` (host test knobs: keep, documented, behind `--help`), `ESM_KEYLOG` (keep as a host-only
+variable), the prototype's page (`tools/companion/map-proto/make_page.py` makes a page with the game's art in it: private).
+
+Known gaps of the prototype, each a task above: `docs/companion.schema.json` is not updated (the brief allowed two docs) and
+`check-schema.py` rejects the new keys as it should (`$.where: unexpected key cell`, `... marks`, `$: unexpected key ctl`):
+P0 adds them; `look_up` runs in the first control frame; `post_do` finds the token with
+`strlen`; no `/api/unpair` and no `Retry-After` header; `GET /api/region` has no test against pret's tools; the NX file
+`switch/companion_os_nx.c` (`randomGet`) was written and **not compiled** (no devkitPro in this session); the OPTION rows,
+the settings and the PIN's persistence are not built; Ryujinx was not run (the brief: only if needed; the design asks for
+it in 11.10 and P6).

@@ -573,6 +573,80 @@ static void put_area(struct jw *w, u8 mapsec)
     jw_arr_end(w);
 }
 
+/*
+ * The Hoenn map (v2): where the PokeNav's region map puts the player's icon, and the places it marks. All of it is the
+ * game's own answer, asked of the game's own code: the icon's tile is what ShowRegionMapForPokedexAreaScreen computes
+ * (the Pokedex's AREA screen puts the same icon in the same place) on a scratch struct, with the static pointer the
+ * region map keeps put back as it was; the marks are GetMapsecType (the Fly map's own rule) for the sixteen towns and
+ * cities and the two landmarks that appear only with their flag. Not until the PokeNav is the player's (the port's own
+ * map shortcut asks the same, start_menu.c).
+ */
+static struct RegionMap sScratchRegionMap;
+
+static bool region_cell(u8 mapsec, u16 *x, u16 *y)
+{
+    static struct RegionMap **slot;
+    static bool looked_up;
+    struct RegionMap *kept;
+
+    if (!looked_up) {
+        slot = (struct RegionMap **)replay_symbol_find("region_map.c:sRegionMap");
+        looked_up = true;
+    }
+    if (slot == NULL || mapsec >= MAPSEC_NONE)
+        return false;
+    kept = *slot;
+    memset(&sScratchRegionMap, 0, sizeof sScratchRegionMap);
+    ShowRegionMapForPokedexAreaScreen(&sScratchRegionMap);
+    *slot = kept;
+    *x = sScratchRegionMap.cursorPosX;
+    *y = sScratchRegionMap.cursorPosY;
+    return true;
+}
+
+static void put_region(struct jw *w, u8 mapsec)
+{
+    static const u8 marked[] = {MAPSEC_LITTLEROOT_TOWN, MAPSEC_OLDALE_TOWN, MAPSEC_DEWFORD_TOWN, MAPSEC_LAVARIDGE_TOWN,
+                                MAPSEC_FALLARBOR_TOWN, MAPSEC_VERDANTURF_TOWN, MAPSEC_PACIFIDLOG_TOWN, MAPSEC_PETALBURG_CITY,
+                                MAPSEC_SLATEPORT_CITY, MAPSEC_MAUVILLE_CITY, MAPSEC_RUSTBORO_CITY, MAPSEC_FORTREE_CITY,
+                                MAPSEC_LILYCOVE_CITY, MAPSEC_MOSSDEEP_CITY, MAPSEC_SOOTOPOLIS_CITY, MAPSEC_EVER_GRANDE_CITY,
+                                MAPSEC_BATTLE_FRONTIER, MAPSEC_SOUTHERN_ISLAND};
+    static u8 (*type_of)(mapsec_u16_t);
+    static bool looked_up;
+    u16 x, y;
+
+    if (!looked_up) {
+        type_of = (u8 (*)(mapsec_u16_t))replay_symbol_find("region_map.c:GetMapsecType");
+        looked_up = true;
+    }
+    if (type_of == NULL)
+        return;
+    if (region_cell(mapsec, &x, &y)) {
+        jw_key(w, "cell");
+        jw_arr_begin(w);
+        jw_int(w, x);
+        jw_int(w, y);
+        jw_arr_end(w);
+    }
+    jw_key(w, "marks");
+    jw_arr_begin(w);
+    for (unsigned i = 0; i < sizeof marked; i++) {
+        u8 type = type_of(marked[i]), name[48];
+        char text[NAME_UTF8_SIZE];
+
+        if (type == MAPSECTYPE_NONE)
+            continue; /* the game shows neither the Frontier nor the Southern Island before its flag */
+        GetMapName(name, marked[i], 0);
+        game_text(name, sizeof name, text, sizeof text);
+        jw_obj_begin(w);
+        jw_kint(w, "s", marked[i]);
+        jw_kstr(w, "n", text);
+        jw_kint(w, "f", type == MAPSECTYPE_CITY_CANFLY || type == MAPSECTYPE_BATTLE_FRONTIER);
+        jw_obj_end(w);
+    }
+    jw_arr_end(w);
+}
+
 static void put_where(struct jw *w)
 {
     const struct where *where = read_where();
@@ -586,6 +660,8 @@ static void put_where(struct jw *w)
     jw_kint(w, "mapsec", where->mapsec);
     if (FlagGet(FLAG_SYS_POKEDEX_GET))
         put_area(w, where->mapsec);
+    if (FlagGet(FLAG_SYS_POKENAV_GET))
+        put_region(w, where->mapsec);
     jw_obj_end(w);
 }
 
@@ -1126,6 +1202,90 @@ size_t companion_state_icon(unsigned id, uint8_t *out, size_t cap)
     memcpy(out, gMonIconPalettes[palette], ICON_PALETTE_BYTES);
     memcpy(out + ICON_PALETTE_BYTES, gMonIconTable[id], ICON_TILE_BYTES);
     return ICON_PALETTE_BYTES + ICON_TILE_BYTES;
+}
+
+/* --- the Hoenn map's picture (any thread, built once) ------------------------------ */
+
+/*
+ * What the region map's background is, read from the game's own tables (filled from the owner's ROM at start-up): the
+ * 233 tiles of 8 bits, their LZ77 stream, a 64x32 map of tile numbers of which the top left 32x20 is the picture, the
+ * palette (32 colours, loaded by the game at colour 112), the 28x15 grid of section ids the cursor reads, and the
+ * rectangle of every section. One answer of about 16 KB, decoded on the first request and kept: the tables never
+ * change. Layout (little endian):
+ *   0  "HRM1"   4 tiles_w=32 tiles_h=20 ox=1 oy=2   8 cols=28 rows=15 first_color=112 colors=32
+ *   12 u16 ntiles, u16 nsec; 16 palette (colors u16 BGR555), tiles (ntiles*64), map (tiles_w*tiles_h), grid (cols*rows),
+ *   sections (nsec*4: x y w h, in grid cells; add ox, oy for the picture's tiles)
+ */
+#define REGION_TILES_W 32
+#define REGION_TILES_H 20
+#define REGION_COLS 28
+#define REGION_ROWS 15
+#define REGION_COLORS 32
+#define REGION_FIRST_COLOR 112
+#define REGION_NTILES 233
+#define REGION_NSEC MAPSEC_DYNAMIC /* the sections the region grid can hold: Hoenn's, before the dynamic ones and Kanto's */
+#define REGION_HEADER 16
+#define REGION_MAX (REGION_HEADER + REGION_COLORS * 2 + REGION_NTILES * 64 + REGION_TILES_W * REGION_TILES_H \
+                    + REGION_COLS * REGION_ROWS + 4 * REGION_NSEC)
+
+size_t companion_state_region(const uint8_t **out)
+{
+    static uint8_t buf[REGION_MAX];
+    static size_t size;
+    static bool built;
+
+    if (!built) {
+        static uint8_t tiles[REGION_NTILES * 64 + 64], tilemap[4096 + 64];
+        const void *pal = replay_symbol_find("region_map.c:sRegionMapBg_Pal");
+        const void *gfx = replay_symbol_find("region_map.c:sRegionMapBg_GfxLZ");
+        const void *map = replay_symbol_find("region_map.c:sRegionMapBg_TilemapLZ");
+        const u8 (*grid)[REGION_COLS] = replay_symbol_find("region_map.c:sRegionMap_MapSectionLayout");
+        size_t n_tiles, n_map, at;
+        unsigned nsec = REGION_NSEC;
+
+        built = true;
+        if (pal == NULL || gfx == NULL || map == NULL || grid == NULL)
+            return 0;
+        n_tiles = companion_lz77(gfx, tiles, sizeof tiles);
+        n_map = companion_lz77(map, tilemap, sizeof tilemap);
+        if (n_tiles != REGION_NTILES * 64 || n_map != 4096)
+            return 0; /* the arrays are not filled (no ROM): no map */
+        memcpy(buf, "HRM1", 4);
+        buf[4] = REGION_TILES_W;
+        buf[5] = REGION_TILES_H;
+        buf[6] = 1;
+        buf[7] = 2;
+        buf[8] = REGION_COLS;
+        buf[9] = REGION_ROWS;
+        buf[10] = REGION_FIRST_COLOR;
+        buf[11] = REGION_COLORS;
+        buf[12] = REGION_NTILES & 255;
+        buf[13] = REGION_NTILES >> 8;
+        buf[14] = (uint8_t)nsec;
+        buf[15] = (uint8_t)(nsec >> 8);
+        at = REGION_HEADER;
+        memcpy(buf + at, pal, REGION_COLORS * 2);
+        at += REGION_COLORS * 2;
+        memcpy(buf + at, tiles, REGION_NTILES * 64);
+        at += REGION_NTILES * 64;
+        for (unsigned y = 0; y < REGION_TILES_H; y++) {
+            memcpy(buf + at, tilemap + y * 64, REGION_TILES_W);
+            at += REGION_TILES_W;
+        }
+        for (unsigned y = 0; y < REGION_ROWS; y++) {
+            memcpy(buf + at, grid[y], REGION_COLS);
+            at += REGION_COLS;
+        }
+        for (unsigned i = 0; i < nsec; i++) {
+            buf[at++] = gRegionMapEntries[i].x;
+            buf[at++] = gRegionMapEntries[i].y;
+            buf[at++] = gRegionMapEntries[i].width;
+            buf[at++] = gRegionMapEntries[i].height;
+        }
+        size = at;
+    }
+    *out = buf;
+    return size;
 }
 
 /* --- the other pictures (any thread) ------------------------------------------------ */

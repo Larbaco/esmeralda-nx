@@ -45,7 +45,8 @@ static struct ring_cmd to_game;
 static struct ring_res to_server;
 static atomic_bool enabled;
 static void (*log_fn)(const char *line);
-static unsigned pace_us;
+static unsigned pace_us, stall_ms;
+#define LATE_MS 1500u /* a command that waited this long in the ring was sent before a pause (HOME, sleep, a long frame): dropped */
 static struct { uint64_t frames, total_ns, max_ns, idle_frames, idle_ns; } cost; /* game thread */
 
 /* Game thread only below. */
@@ -89,6 +90,11 @@ void companion_control_set_log(void (*fn)(const char *line))
 void companion_control_set_pace_us(unsigned us)
 {
     pace_us = us;
+}
+
+void companion_control_set_stall_ms(unsigned ms)
+{
+    stall_ms = ms;
 }
 
 /* ---- the rings: wait-free, one producer and one consumer each ----------------------------------------------- */
@@ -265,10 +271,13 @@ static bool fits(uint8_t act, uint8_t arg)
     return false;
 }
 
-static uint8_t judge(const struct companion_cmd *c)
+static uint8_t judge(const struct companion_cmd *c, uint32_t now_ms)
 {
     if (c->slot >= SLOTS)
         return RES_BAD;
+    if (now_ms - c->born_ms > LATE_MS) { /* the phone is told "stale" and nothing is remembered: its n is still free */
+        return RES_STALE;
+    }
     if (g.have_n[c->slot] && c->n <= g.last_n[c->slot])
         return RES_DUP;
     g.have_n[c->slot] = 1;
@@ -320,12 +329,18 @@ static void drain(uint32_t frame)
     while (cmd_pop(&c)) {
         uint8_t r;
 
+        if (c.act != ACT_NONE && stall_ms != 0) { /* tests: a pause between the server's read and the game's drain, once */
+            struct timespec ts = {(time_t)(stall_ms / 1000u), (long)(stall_ms % 1000u) * 1000000L};
+
+            stall_ms = 0;
+            nanosleep(&ts, NULL);
+        }
         if (c.act == ACT_NONE) { /* a token was issued: its sequence starts again */
             if (c.slot < SLOTS)
                 g.have_n[c.slot] = 0;
             continue;
         }
-        r = judge(&c);
+        r = judge(&c, (uint32_t)(companion_os_now_ns() / 1000000u));
         if (r == RES_OK)
             g.ex.start = frame;
         say("ctl %s n=%u q=%u act=%s arg=%u at kind=%u q=%u -> %s", r == RES_OK ? "accept" : "drop", c.n, c.q,

@@ -70,6 +70,8 @@ struct companion_net_cfg {
      * out and returns its size, or 0 for an unknown id. Reads only data that
      * never changes after start-up. */
     size_t (*art)(unsigned kind, unsigned id, unsigned shiny, uint8_t *out, size_t cap);
+    /* Server thread (v2, /api/region): the Hoenn map's picture and sections, a buffer that never changes, or 0. */
+    size_t (*region)(const uint8_t **out);
 };
 
 enum companion_art_kind {

@@ -75,11 +75,12 @@ void companion_os_thread_join(void)
     nx_host_log("companion: thread joined (rc=0x%x) and closed (rc=0x%x)", (unsigned)waited, (unsigned)closed);
 }
 
-static bool csrng_ready;
-
+/* libnx's randomGet is a ChaCha generator seeded from the kernel's 256 bits of process entropy (nx/source/kernel/random.c),
+ * behind a mutex, so any thread may call it and no service is needed (the csrng service would be one more session). */
 int companion_os_random(void *buf, size_t n)
 {
-    return csrng_ready && R_SUCCEEDED(csrngGetRandomBytes(buf, n)) ? 0 : -1;
+    randomGet(buf, n);
+    return 0;
 }
 
 int companion_os_net_up(void (*log)(const char *line))
@@ -111,7 +112,6 @@ int companion_os_net_up(void (*log)(const char *line))
     }
     nifm_ready = true;
     psm_ready = R_SUCCEEDED(psmInitialize()); /* the battery line only: not needed to serve */
-    csrng_ready = R_SUCCEEDED(csrngInitialize()); /* the PIN's tokens (phone control); without it no token is made */
     log("net up (socket init ok, nifm ok)");
     snprintf(line, sizeof line, "sockets: buffers for %u (the listener, %u clients, %u lingering, one being accepted)",
              (unsigned)COMPANION_SOCKET_BUDGET, (unsigned)COMPANION_MAX_CLIENTS, (unsigned)COMPANION_LINGER_SLOTS);
@@ -121,15 +121,13 @@ int companion_os_net_up(void (*log)(const char *line))
 
 void companion_os_net_down(void)
 {
-    if (csrng_ready)
-        csrngExit();
     if (psm_ready)
         psmExit();
     if (nifm_ready)
         nifmExit();
     if (socket_ready)
         socketExit();
-    psm_ready = nifm_ready = socket_ready = csrng_ready = false;
+    psm_ready = nifm_ready = socket_ready = false;
 }
 
 /* Both come back in network order, as the probe printed them. */

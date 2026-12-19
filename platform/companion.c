@@ -10,6 +10,7 @@
 
 #include <stdarg.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "companion_control.h"
@@ -45,6 +46,8 @@ static struct {
     unsigned build_errors;
     uint64_t next_publish_log_ms;
     char last_body[COMPANION_JSON_MAX + 1];
+    uint64_t cost_n, cost_total_ns, cost_max_ns; /* every sample taken, for the "snapshot cost" line */
+    uint64_t cost_ns[2048];                      /* the first 2048 of them, for the median */
 } c;
 
 static void companion_log(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
@@ -83,6 +86,7 @@ static void start_server(const char *via)
         .log = net_log,
         .icon = companion_state_icon,
         .art = companion_state_art,
+        .region = companion_state_region,
         .pin = c.options.pin,
     };
     companion_mailbox_reset(); /* no thread runs: a restart serves no stale snapshot */
@@ -118,6 +122,7 @@ void companion_init(const struct companion_options *options)
     companion_qr_set_theme(options->theme);
     companion_control_set_log(net_log);
     companion_control_set_pace_us(options->pace_us);
+    companion_control_set_stall_ms(options->stall_ms);
     companion_control_set_enabled(options->control && options->pin != NULL && strlen(options->pin) == 6);
     companion_mailbox_reset();
     if (c.options.log_path != NULL) {
@@ -207,6 +212,12 @@ void companion_frame(uint32_t frame)
     companion_mailbox_note_sample(now_ms);
     t1 = companion_os_now_ns();
     c.frame_ns = t1 - t0;
+    if (c.cost_n < sizeof c.cost_ns / sizeof c.cost_ns[0])
+        c.cost_ns[c.cost_n] = c.frame_ns;
+    c.cost_n++;
+    c.cost_total_ns += c.frame_ns;
+    if (c.frame_ns > c.cost_max_ns)
+        c.cost_max_ns = c.frame_ns;
     companion_mailbox_note_build((uint32_t)(c.frame_ns / 1000u));
 }
 
@@ -224,9 +235,25 @@ void companion_hold(void)
         companion_os_sleep_ms(50);
 }
 
+static int cmp_u64(const void *a, const void *b)
+{
+    uint64_t x = *(const uint64_t *)a, y = *(const uint64_t *)b;
+
+    return x < y ? -1 : x > y;
+}
+
 void companion_shutdown(void)
 {
     companion_control_report();
+    if (c.cost_n > 0) {
+        size_t n = c.cost_n < sizeof c.cost_ns / sizeof c.cost_ns[0] ? c.cost_n : sizeof c.cost_ns / sizeof c.cost_ns[0];
+
+        qsort(c.cost_ns, n, sizeof c.cost_ns[0], cmp_u64);
+        companion_log("snapshot cost: %llu samples, mean %llu us, median %llu us, p99 %llu us, max %llu us",
+                      (unsigned long long)c.cost_n, (unsigned long long)(c.cost_total_ns / c.cost_n / 1000u),
+                      (unsigned long long)(c.cost_ns[n / 2] / 1000u), (unsigned long long)(c.cost_ns[n * 99 / 100] / 1000u),
+                      (unsigned long long)(c.cost_max_ns / 1000u));
+    }
     stop_server();
     if (c.log != NULL)
         fclose(c.log);

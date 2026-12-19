@@ -194,10 +194,13 @@ class Phone:
             self.tok = body["tok"]
         return st, body
 
-    def send(self, act, q, **arg):
-        self.n += 1
-        st, body = post(self.port, "/api/do", {"n": self.n, "q": q, "a": act, **arg}, headers={"X-Companion-Token": self.tok})
-        return self.n, st, body
+    def send(self, act, q, n=None, **arg):
+        """n=None: a new sequence number; n=K: the same one again (a retry after a timeout)."""
+        if n is None:
+            self.n += 1
+            n = self.n
+        st, body = post(self.port, "/api/do", {"n": n, "q": q, "a": act, **arg}, headers={"X-Companion-Token": self.tok})
+        return n, st, body
 
 
 def auth_and_protocol_checks(port, phone):
@@ -249,7 +252,7 @@ def wrong_state_matrix(phone, ctl, kind_label):
 
 def play(phone, policy, label):
     """The phone's loop: read the snapshot, answer each new question by the policy. Returns the answers and the wall time."""
-    last_q, results, t0, seen_battle = None, [], time.monotonic(), False
+    last_q, results, t0, seen_battle, tries = None, [], time.monotonic(), False, {}
     deadline = time.monotonic() + 150
     while time.monotonic() < deadline:
         d = state(phone.port)
@@ -268,6 +271,13 @@ def play(phone, policy, label):
             continue
         n, st, body = phone.send(act, ctl["q"], **arg)
         results.append((ctl["k"], act, body.get("r")))
+        tries[ctl["q"]] = tries.get(ctl["q"], 0) + 1
+        if body.get("r") == "timeout" and tries[ctl["q"]] < 4:
+            time.sleep(2.2)  # the console did not answer in 500 ms (here: held for 2 s): when it is back, the same n again
+            n, st, body = phone.send(act, ctl["q"], n=n, **arg)
+            results.append((ctl["k"], act, body.get("r")))
+        if body.get("r") == "stale" and tries[ctl["q"]] < 4:
+            continue  # the question may still be open: ask the game again, with a new n
         last_q = ctl["q"]
         if body.get("r") != "ok":
             print(f"   {label}: answer {body} for {act} {arg}")
@@ -394,7 +404,7 @@ def double():
     check("1 double: the baseline replay (button presses) passes and wins", rc == 0 and base_over is not None and base_over.group(1).startswith("WON"), f"rc={rc}")
     print(f"   double baseline: {base_over.group(1) if base_over else None}")
     game = Game("double-http", save, HERE / "ctl-double.replay", ["--companion-port", "0", "--companion-control", "--companion-pin", PIN,
-                                                               "--companion-pace-us", "1000", "--companion-hold", "3"])
+                                                               "--companion-pace-us", "1000", "--companion-hold", "3", "--companion-stall-ms", "2000"])
     m = game.wait_line("stderr", r"companion: listening 0\.0\.0\.0:(\d+)")
     if m is None:
         game.proc.kill()
@@ -436,7 +446,14 @@ def double():
     check("2 double: the battle was won from HTTP", game.wait_line("stdout", r"# CTL-BATTLE-CLOSED", timeout=120) is not None)
     over = re.search(r"battle over: (.*)", game.text("stdout"))
     check("2 double: WON", over is not None and over.group(1).startswith("WON"), over and over.group(1))
-    check("2 double: every command that was answered was ok", all(r[2] == "ok" for r in results), str([r for r in results if r[2] != "ok"]))
+    stale = [r for r in results if r[2] != "ok"]
+    err = game.text("stderr")
+    check("3 double: the command the game held for two seconds (a HOME or a sleep in miniature) was answered 'timeout' to the phone ...",
+          results[0][2] == "timeout", str(results[:3]))
+    check("3 double: ... the game dropped it as stale and pressed nothing for it (its log line comes before the accepted n=1)",
+          bool(re.search(r"ctl drop n=1 q=\d+ act=fight arg=0 at kind=1 q=\d+ -> stale", err)) and err.index("ctl drop n=1 ") < err.index("ctl accept n=1 "))
+    check("3 double: ... a late command uses its n up for nothing: the same n sent again was accepted, and everything else was ok",
+          results[1][2] == "ok" and all(r[2] == "ok" for r in results[1:]), str(results[:4]))
     print(f"   double: {over.group(1) if over else None}; {len(results)} commands in {wall:.2f} s, targets offered {seen['targets'][:3]}, chosen {seen['chosen'][:4]}")
     print(f"   double: questions in order {seen['kinds'][:14]}")
     check("3 double: both battlers were asked (battler ids 0 and 2)", {b for k, b in seen["kinds"]} >= {0, 2})

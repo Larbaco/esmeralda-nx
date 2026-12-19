@@ -40,9 +40,9 @@ int companion_os_address(uint32_t *ip_be, uint32_t *mask_be);
  * the operation mode changed (the Switch only; no-op on the host). */
 void companion_os_watch(void (*log)(const char *line));
 
-/* Server thread: n bytes from the operating system's cryptographic source (the host: getrandom; the Switch: the
- * csrng service, started at net up). 0, or -1 when there is none, in which case no token is ever made. The PIN
- * and the session tokens of phone control (companion_auth.h) are the only users. */
+/* Any thread: n bytes from the operating system's cryptographic source (the host: getrandom; the Switch: libnx's
+ * randomGet, a ChaCha generator seeded by the kernel's entropy). 0, or -1 when there is none, in which case neither a
+ * PIN nor a token is ever made. The PIN and the session tokens of phone control (companion_auth.h) are the only users. */
 int companion_os_random(void *buf, size_t n);
 
 /* Server thread: battery percent (0-100) and whether it is charging, or -1

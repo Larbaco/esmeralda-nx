@@ -49,6 +49,7 @@ struct companion_cmd {
     uint32_t n;      /* the token's sequence number */
     uint16_t q;      /* the question the phone saw */
     uint8_t slot;    /* the token's slot, 0-3 */
+    uint32_t born_ms; /* when the server read it (companion_os_now_ns / 1e6, low 32 bits): the game drops a command that waited too long */
     uint8_t act, arg;
 };
 
@@ -77,6 +78,8 @@ void companion_control_frame(uint32_t frame);
 /* The log (any thread; one line, no newline) and, for headless tests only, a sleep per frame while a question waits. */
 void companion_control_set_log(void (*fn)(const char *line));
 void companion_control_set_pace_us(unsigned us);
+/* Host tests: the game thread sleeps this long, once, before it first drains a command (a HOME or sleep in miniature). */
+void companion_control_set_stall_ms(unsigned ms);
 
 /* Game thread: the part of the snapshot ("ctl") and the battler ids. */
 struct companion_ctl_view {

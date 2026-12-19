@@ -28,6 +28,7 @@ struct companion_options {
     bool control;          /* --companion-control (prototype): phone control on, with --companion-pin */
     const char *pin;       /* --companion-pin DDDDDD (prototype; the product's PIN is made and shown by the console) */
     unsigned pace_us;      /* --companion-pace-us N (host, tests): sleep N us a frame while a battle menu waits */
+    unsigned stall_ms;     /* --companion-stall-ms N (host, tests): the game thread sleeps N ms before it first drains a command */
 };
 
 /* After settings_load and load_rom_assets (the icons come from RAM tables the
