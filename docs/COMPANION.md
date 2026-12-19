@@ -107,6 +107,13 @@ of the address appears at the right of the picture.
 | The page | `web/companion/app.js` (frame, pictures, radar charts, stage chips, area, trail, `?art=off`), `app.css` |
 | Tests | `tests/companion/art.py` (pictures against pret's gbagfx), `lz_test.c`, `qr_test.c`, `qr_check.py`, `qr_overlay_test.c`, `expect_area.py`, `stages.replay` and its gdb test in `state.sh`, `tools/companion/page-test.mjs art trail` |
 
+Dropped: nothing of the five steps of the plan. Left out on purpose, each because the game
+does not show it: the exact contest values (only the graph's 32 steps), any IV or EV of the foe (there
+is none in the snapshot to draw), the species of a place the Pokedex has not seen (not even their
+number), a stat stage before the game has said it. Not built: a theme setting on the console (the QR's
+theme is `auto`), HTTP keep-alive (a page load is several short connections, now within the socket budget
+of section 3.4).
+
 What differs from the plan of the roadmap, and why:
 
 - **The contest "hexagon" has five corners**: the PokeNav's Condition screen draws a pentagon (Cool,
@@ -1052,7 +1059,7 @@ placeholders, so the repo holds no screenshot of the game's art (v1's held the p
 are replaced); everything else in them is real, from the real game and its real server. With
 `COMPANION_PRIVATE_OUT=DIR` the script takes the same screenshots with the game's art (frame,
 pictures, icons) into DIR, which must be outside the repo (the owner's:
-`/mnt/cabal/tmp/esmeralda-companion-evidence-private/`); `server-*.log` (the game's `companion:` lines, addresses redacted);
+a private folder of the owner's outside the repo); `server-*.log` (the game's `companion:` lines, addresses redacted);
 `state-*.json` (snapshots, validated by the state group); `ryujinx-nx.txt`,
 `ryujinx-curl-v1.txt` and `frames-ab.txt` (section 7). The probe's evidence of phase 1 stays beside them
 (`README.txt`).
@@ -1153,6 +1160,43 @@ What the numbers say, and what they do not:
   figures on hardware are UNVERIFIED, and `companion_ms` and `late_ms` in the
   OLED's `frames.csv` are how to see them.
 
+Third session, 2026-12-19, v1.1 (`frames-ab.txt`, the third part): the same G2 segment in Ryujinx, handheld, 1x,
+interleaved rounds of `tools/nx-g2-ab.sh` on a quiet desktop (24-31% of the CPU busy, never 5 s at 95%, no
+frame over 100 ms in any of the 36 runs). Variants: **v1off**, **v1on** the NRO of v1 with the socket-budget fix
+(af36df0f, `on` with `load-client.py`: one event stream and `/api/state` ten times a second), **v11off**,
+**v11onidle**, **v11on** the NRO of v1.1 (the last two with `--companion-port 18765`), and **v11boff**, **v11bon**
+the final NRO (the symbol lookup moved to the first sample: no change in these numbers). A first batch with
+`--companion-port 8765` is kept in the file for what it shows: another process of this host held that port
+(`error op=bind errno=112`, retried for ever), so its `on` runs never served, and only its `off` runs count.
+
+| Variant (clean runs) | fps | p99 of dt | work mean | cpu a frame, all threads | companion_ms (n 1,250 each) |
+|---|---|---|---|---|---|
+| v1off, 5 | 59.727 x5 | 16.747-16.760 | 0.645-0.680 ms | 5.53-5.85 ms | none |
+| v1on, 2 | 59.727 x2 | 17.000, 17.013 | 0.673, 0.684 ms | 5.67, 5.70 ms | p50 0.103, 0.103; p99 0.236, 0.234; max 3.2, 3.9 |
+| v11off, 5 | 59.727 x5 | 16.748-16.754 | 0.638-0.670 ms | 5.51-5.77 ms | none |
+| v11onidle, 2 | 59.727 x2 | 16.937, 16.915 | 0.660, 0.653 ms | 5.63, 5.57 ms | none (nothing asks) |
+| v11on, 2 | 59.727 x2 | 17.085, 16.959 | 0.687, 0.682 ms | 5.71, 5.69 ms | p50 0.119, 0.118; p99 0.257, 0.270; max 12.0, 11.7 |
+| v11boff, 3 | 59.727 x3 | 16.750-16.757 | 0.639-0.684 ms | 5.51-5.81 ms | none |
+| **v11bon, 3** | **59.727 x3** | **16.988, 17.035, 17.120** | **0.691, 0.713, 0.705 ms** | 5.72, 5.91, 5.72 ms | p50 0.120, 0.120, 0.122; p99 0.299, 0.252, 0.378; max 11.9, 11.4, 11.8 |
+
+What the numbers say:
+
+- **The frame rate did not move** (59.727 in all 36 runs) and **G2's limit (p99 <= 17.5 ms) holds with the
+  feature ON**: 16.96-17.12 against 16.75 with it off, +0.2-0.4 ms, the same jitter v1 showed (17.00-17.01).
+- **A sample costs more than in v1**: p50 0.119-0.122 ms against 0.103 (+0.017 ms), p99 0.25-0.38 against 0.23. That
+  is the snapshot's growth: a typical field snapshot is 2.7 KB (2.4 KB in v1), 3.2 KB with IVs, 3.7 KB in a wild
+  battle, and 10.4 KB with six full Pokemon and a full bag (v1: over its 8 KiB, so the bag was dropped); each
+  sample builds it again, at 10 Hz. On the frames that sample (one in six) +0.017 ms is 0.003 ms a frame.
+- **The max, 11-12 ms against v1's 3-4, is a first-time cost, not a steady one.** The guest's own `publish` lines
+  show it: `build_us` is 19 ms for the first sample (title, v1 the same), 29.7 ms for the first field one (v1: 8.6),
+  12.0 ms at the first battle sample (v1: 3.1) and 11.9 ms at the next new battle state (v1: 0.27), then 90-160 us
+  for every other. `segment.csv` puts the big ones at G2 frames 2033, 2213 and 2453, the first battle, once each, and
+  every later battle's at most 2 ms. Ryujinx translates guest code the first time it runs, and v1.1's
+  sample runs more new code (the Area strip, the stages, the contest graph); the console runs native code, so this is
+  expected not to appear there: UNVERIFIED, `companion_ms` and `late_ms` in the OLED's `frames.csv` are how to see it.
+  (Moving the battle symbol's lookup to the first sample was tried first and changed nothing here.)
+- **OFF is the original game** (the gates of section 6): v11off against v1off is 0.638-0.670 against 0.645-0.680 ms of work.
+
 Other costs:
 
 - Per frame (always): one branch and, when sampling is due, one clock read. At
@@ -1180,7 +1224,7 @@ polling fallback (`net`, `e2e`, `page`), the visual pass (5.9), the NRO under
 Ryujinx (`run-nx.sh`) and the frame cost (section 7). Left: the owner's OLED
 test (section 9).
 
-Roadmap, in the order the research note gave (none of it is built):
+Roadmap, in the order the research note gave (v1.1 was built on 2026-12-19, section 1.2; v2 is not):
 
 - **v1.1 (built 2026-12-19, section 1.2; the text below is the plan it was built from):**
   the game's front sprites, 24 px item icons and the trainer picture
@@ -1223,6 +1267,16 @@ clients. Then:
    and `/api/state` or `/api/events`, and the minute's `stats` line `accepts=` and `peak_sockets=`.) Walk to another map (the place name changes), enter a battle
    (the Battle tab opens by itself, the foe's bar follows its HP), change
    LANGUAGE in OPTION (the page's names change), open the bag.
+2b. (v1.1) With the cursor on COMPANION in OPTION a QR code of the address shows at the right of the
+   game's picture (6 px modules at 720p): point the phone's camera at it, it opens
+   `http://A.B.C.D:8765/?theme=auto`. It goes when the cursor moves to another row or the page closes.
+   `boot.log` has `companion: qr shown 29x29 modules` and `qr hidden`. On the page: the panels wear the
+   game's window frame (the FRAME TYPE of OPTION), the party and battle show front pictures, the bag and
+   held items their icons, the trainer card its picture; an open card has the contest graph (with the
+   PokeNav) and, with SUMMARY IV/EV on, the IVs/EVs hexagon; Where has the trail and the Area strip
+   (only species the Pokedex has seen); after Growl or a stat move the plates show the stage chips at the
+   game's next question. If a picture is missing the page shows a grey placeholder and `boot.log` has
+   the `connect path=/api/front/N` (or `item`, `frame`, `trainer`) line: say which.
 3. Press HOME, wait 30 s, return to the game. Does the page recover by itself
    ("Reconnecting", then live)? If not, reload it and note that.
 4. Put the console to sleep for 2 minutes, wake it. Same question.
@@ -1259,7 +1313,7 @@ The owner may correct any of these; each is one place:
    **foe types and move effectiveness** only with `qol_move_effectiveness` ON;
    the foe's HP only as the 48-pixel bar: `struct view` in
    `platform/companion_state.c`.
-6. **QR code**: v1.1.
+6. **QR code**: v1.1 (built, 5.4).
 7. **Eggs** show as "Egg" (their slot and icon only): `put_party` in
    `companion_state.c`.
 8. **Battery telemetry**: one `stats 60s` line a minute while the server runs
@@ -1267,7 +1321,7 @@ The owner may correct any of these; each is one place:
 9. **No input from the phone** in v1. Decided on 2026-12-18: v2 will have it
    (see 11).
 
-Owner decisions of 2026-12-18 (roadmap only, nothing here is built in v1):
+Owner decisions of 2026-12-18 (11 is the roadmap, 12 was built in v1.1):
 
 11. **v2 will have phone control of the game, and a PIN becomes mandatory when
     control exists.** The read-only v1 stays as it is (no PIN, subnet filter);
@@ -1276,7 +1330,7 @@ Owner decisions of 2026-12-18 (roadmap only, nothing here is built in v1):
     before anything else), the PIN's setting on the PORT page next to COMPANION
     and `settings.txt`, and the game thread consuming the input at the same host
     frame hook as the snapshot (no pret code runs off the game thread).
-12. **v1.1 will use the game's own window frame**, read from the owner's ROM at
+12. **v1.1 uses the game's own window frame** (built 2026-12-19), read from the owner's ROM at
     runtime and drawn in the page: no Nintendo art in the repo, the web bundle or
     the page's source (the same rule as the party icons, `no-store`, 5.3). Where
     it will land: the icon route's decoder (`companion_state_icon`) for the

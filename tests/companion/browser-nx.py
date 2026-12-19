@@ -43,13 +43,17 @@ replay = re.sub(r"^pause-ms 4000$", "pause-ms 0", replay, flags=re.M)
 shutil.copy(SAVE, SD / "companion-field.sav")
 (SD / "companion-on.txt").write_text("companion=on\n")
 args = f"--headless --save {GUEST}/companion-field.sav --settings {GUEST}/companion-on.txt --replay {GUEST}/companion-hold.replay"
+# the newest run's folder before this one starts (see run_dir)
+LATEST_BEFORE = (SD / "logs/latest.txt").read_text() if (SD / "logs/latest.txt").exists() else None
 ryu = subprocess.Popen([str(ROOT / "tools/ryu-run.sh"), "--nro", str(NRO), "--out", str(OUT / "ryu"), "--args", args,
                         "companion-browser", "400", ""], stdout=open(OUT / "ryu-run.out", "w"), stderr=subprocess.STDOUT)
 
 
 def run_dir():
+    # logs/latest.txt names the newest run: until it changes it is the PREVIOUS run's, which may still be shutting
+    # down and writing its log (back-to-back runs read its port and found nobody listening)
     latest = SD / "logs/latest.txt"
-    if not latest.exists():
+    if not latest.exists() or latest.read_text() == LATEST_BEFORE:
         return None
     d = SD / "logs" / latest.read_text().strip().rsplit("/", 1)[-1]
     return d if d.is_dir() else None

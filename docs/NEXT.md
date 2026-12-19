@@ -17,7 +17,7 @@ used by one agent at a time.
 | Track | Order |
 |---|---|
 | **A. Distribution** (critical path) | D0+D1 (binary assets) and D2 (530 songs) were completed on 2026-12-14. D3 (English text and Latin fonts) was completed on 2026-12-15. It removed 1,013,189 ROM-matching bytes, including all 824,417 bytes of text, and the NRO lost 856,064 bytes. D4 (data tables) was completed on 2026-12-15 under the owner's option C, hybrid: the 112,992 bytes the NRO still held equal to the ROM now load from it (4,067 ranges, 171,145 bytes), and the decompiled structs with native pointers stay code. 192 bytes remain, all budgeted GCC literal pools and newlib's month table (`docs/DISTRIBUTION.md`, D4). D5 was completed on 2026-12-15: the history was audited and rewritten (the Gmail address, the Switch user ID, the LAN address and the machine paths are gone; SHAs from before then map through `docs/evidence/d5/commit-map.txt`), the old Actions runs and artifacts were deleted, the repository is public, and `v0.1.0-preview.1` is released: https://github.com/Larbaco/esmeralda-nx/releases/tag/v0.1.0-preview.1 (`docs/DISTRIBUTION.md`, D5). **Next:** releases from `main` as features land (`docs/RELEASES.md`); keep the leak check at 0 unbudgeted bytes at each pret bump. |
-| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15; double, Safari, Battle Frontier, partner multi battles, contests and every move background tested and fixed on 2026-12-15, "Wide battles 2" below; untested: link battles, which need a link). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (done 2026-12-15, "Music at every speed" below). 5. QoL W2 (done 2026-12-15, below): reusable TMs, trade evolutions without trading, forget HMs. 6. QoL W3 (items 1 to 16 done 2026-12-15, below); INSTANT TEXT no longer waits for fanfares (fixed 2026-12-15, "INSTANT TEXT and the fanfares" below). 7. The map zoom-out. 8. A web companion app on the LAN, in the style of the 3DS's second screen (owner, 2026-12-15): v1 built 2026-12-16 and shipped to `p1-build` and `main` on 2026-12-18 ("The companion app" below); the OLED test is the owner's. |
+| **B. Features** | 1. Widescreen battles (done 2026-12-14; the level-up box and banner tested and fixed on 2026-12-15; double, Safari, Battle Frontier, partner multi battles, contests and every move background tested and fixed on 2026-12-15, "Wide battles 2" below; untested: link battles, which need a link). 2. Controls (done 2026-12-14, see below). 3. QoL W1 (done 2026-12-15, below): the UI part (the QOL page, L/R bag pockets, the move effectiveness icon) and the field, text and battle part (eight more toggles; the page scrolls). 4. Music at normal speed whatever the game speed (done 2026-12-15, "Music at every speed" below). 5. QoL W2 (done 2026-12-15, below): reusable TMs, trade evolutions without trading, forget HMs. 6. QoL W3 (items 1 to 16 done 2026-12-15, below); INSTANT TEXT no longer waits for fanfares (fixed 2026-12-15, "INSTANT TEXT and the fanfares" below). 7. The map zoom-out. 8. A web companion app on the LAN, in the style of the 3DS's second screen (owner, 2026-12-15): v1 built 2026-12-16 and shipped to `p1-build` and `main` on 2026-12-18, v1.1 on 2026-12-19 ("The companion app" below); the OLED test is the owner's. |
 | **C. Translation** | Waves 1 to 3 of `docs/TRANSLATION.md` are done (2026-12-14, branch `w11-ptbr-waves`): 43,300 words, 25% of the text, and patches 0111 to 0118 for natural Portuguese behind `PortLanguageIsPtBr()`. Patches 0150–0153 add the runtime LANGUAGE setting and the catalog overlay. Wave 4 started on 2026-12-15 and was completed on 2026-12-16: the story from Dewford to the Hall of Fame, contests, Secret Bases, the S.S. Tidal, Trainer Hill, Match Call, the Union Room, the TV shows, the apprentices, every Battle Frontier facility, decorations, the credits and the Easy Chat words (170,504 of 170,504 source words, 100% coverage; 14,709 catalog records, 2,362 strings kept on purpose; patches 0164 and 0165; see "PT-BR wave 4 complete" below). The Easy Chat picker orders and groups its words by the Portuguese text (2026-12-16, patch 0262, gate `easychat-sort`; see "The Easy Chat picker's order" in `docs/TRANSLATION.md`). Native-speaker review and artwork with English words remain open. D3 verified all 5,750 catalog pairs against both host builds. |
 | **Owner** | Test on the OLED: profiles, the forwarder, and the `boot.log` `profile:` lines read over FTP. D4 decided 2026-12-15 (option C). D5 keeps the box-art icon. Left from D5: turn on "Keep my email address private" and "Block command line pushes that expose my email" (GitHub → Settings → Emails; the `gh` token lacks the `user` scope), and optionally ask GitHub Support to purge the pre-rewrite commits, which GitHub still serves by SHA. |
 
@@ -987,7 +987,7 @@ passed, 0 failed; `tools/evidence/g7.sh` passed every check (menus 21,021
 frames, first-gym 21,664), its evidence unchanged; the evidence script
 regenerated `docs/evidence/wide-battles2/` byte for byte after the merge.
 
-## The companion app (built 2026-12-16, shipped 2026-12-18)
+## The companion app (built 2026-12-16, shipped 2026-12-18; v1.1 shipped 2026-12-19)
 
 The owner's goal: a page on a phone or tablet on the same Wi-Fi, like the 3DS's
 lower screen, served by the running game. Built to `docs/COMPANION.md`'s shape B:
@@ -1045,10 +1045,30 @@ pret code runs off the game thread.
   server keeps under that number (2 lingering connections, not 16), a test that fails without it,
   real-browser tests on the host build and in Ryujinx, and `accepts=`/`peak_sockets=` in the
   minute's `stats` line. Not verified on a console: the owner's next test is the proof.
-- **Left for the owner:** the OLED test (`docs/COMPANION.md` 9: HOME, sleep,
+- **v1.1, shipped 2026-12-19** (`docs/COMPANION.md` 1.2, 8 and 10 items 13 to 19). The page wears the
+  game's own window frame (read from the owner's ROM at runtime, a blob image in the page: no Nintendo art in the
+  repo, the bundle or the page's source), front pictures (party, battle), 24 px item icons and the trainer's
+  picture, all from RAM with `no-store`; the IVs/EVs hexagon (only with SUMMARY IV/EV on, never the foe's) and
+  the PokeNav's contest condition graph (a pentagon in the game: five corners and the sparkles); the Area strip
+  under Where (only species the Pokedex has seen); stat stages in battle (held until the game's next question);
+  a client-side trail of the last six places; the trainer card's tier colour and stars; and a QR code of the
+  address in the host overlay (the PORT page's cursor on COMPANION; patch 0272, Nayuki's generator, MIT).
+  Nothing of the plan was dropped. The snapshot limit is 12 KiB. A sample costs p50 0.12 ms (v1: 0.10); the
+  frame rate did not move and G2's p99 holds (17.0-17.1 ms with the server on). Gates on the merged tree: see below.
+  Evidence: the committed screenshots are taken with `?art=off` (placeholders and the page's own bevel, so the
+  repo holds none of the game's art); the same ones with the art are in the owner's private folder
+  a private folder of the owner's outside the repo. One fault found by the real game and fixed: seven
+  species keep a two-frame still picture (the first frame is decoded now).
+  Gates (2026-12-19, merged tree, NRO 876e2e9b): `tools/perf-gates.sh` 15 of 15 on `build/dev` and `build/dev-rom`
+  (the `companion` group 897 checks), `tests/translation/run.sh` on both, `tests/dist` (catalog 14,709 rows,
+  fonts 5, songs 530, tables 4,067 ranges), the leak check 0 bytes, `tests/route/run-nx.sh` (390 lines, 12
+  screenshots), `tools/check-saves.sh --nro` 0 failed, `tools/evidence/g7.sh`, and `tests/companion/run-nx.sh`
+  (58 checks: the NRO serves the host build's bytes for every picture; a real Chrome loads the page).
+  Test harness fixes found on the way: the Ryujinx run read the previous run's log folder when started right after
+  another; the hold-3 comparison tripped on a one-second difference of the play clock.
+- **Left for the owner:** the OLED test again with the fixed NRO (`docs/COMPANION.md` 9, with the v1.1 steps 2b: HOME, sleep,
   Wi-Fi off and on are unverified on a console; every transition is a
-  `companion:` line in `boot.log`). Then v1.1 (the window frame above, a QR code of
-  the address, front sprites, the foe's type chart) and v2 (phone control behind a
+  `companion:` line in `boot.log`). Then v2 (phone control behind a
   PIN, the Hoenn map, the Pokedex).
 
 ## PT-BR wave 4 complete (2026-12-16)

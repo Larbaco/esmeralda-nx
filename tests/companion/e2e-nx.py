@@ -85,8 +85,10 @@ class Stream(threading.Thread):
 
 
 def body_of(text):
-    """The snapshot text after its seq field."""
-    return text[text.index('"seq":'):].split(",", 1)[1]
+    """The snapshot text after its seq field, without the play time: the last sample before a hold is taken at an
+    arbitrary frame (the demand starts when a client asks), so two runs of the same replay can sit either side of a
+    second boundary of the play clock."""
+    return re.sub(r'"play":\[\d+,\d+,\d+\]', '"play":[]', text[text.index('"seq":'):].split(",", 1)[1])
 
 
 def curl_checks(doc):
@@ -142,13 +144,17 @@ shutil.copy(SAVE, SD / "companion-field.sav")
 (SD / "companion-on.txt").write_text("companion=on\n")
 args = (f"--headless --save {GUEST}/companion-field.sav --settings {GUEST}/companion-on.txt "
         f"--replay {GUEST}/companion-hold.replay")
+# the newest run's folder before this one starts (see run_dir)
+LATEST_BEFORE = (SD / "logs/latest.txt").read_text() if (SD / "logs/latest.txt").exists() else None
 ryu = subprocess.Popen([str(ROOT / "tools/ryu-run.sh"), "--nro", str(NRO), "--out", str(OUT / "ryu"), "--args", args,
                         "companion-nx", "600", ""], stdout=open(OUT / "ryu-run.out", "w"), stderr=subprocess.STDOUT)
 
 
 def run_dir():
+    # logs/latest.txt names the newest run: until it changes it is the PREVIOUS run's, which may still be shutting
+    # down and writing its log (back-to-back runs read its port and found nobody listening)
     latest = SD / "logs/latest.txt"
-    if not latest.exists():
+    if not latest.exists() or latest.read_text() == LATEST_BEFORE:
         return None
     name = latest.read_text().strip().rsplit("/", 1)[-1]
     d = SD / "logs" / name
@@ -194,7 +200,7 @@ for n, scene in ((1, "field"), (2, "field"), (3, "battle")):
         break
     time.sleep(1.0)
     st, hd, body = request(port, "/api/state")
-    check(f"{n} /api/state is 200 JSON", st == 200 and hd.get("content-type", "").startswith("application/json"), str(st))
+    check(f"{n} /api/state is 200 JSON", st == 200 and hd.get("content-type", "").startswith("application/json"), f"{st} {body!r}"[:200])
     if st != 200:
         continue
     text = body.decode("utf-8")
@@ -203,7 +209,13 @@ for n, scene in ((1, "field"), (2, "field"), (3, "battle")):
     check(f"{n} the scene is {scene}", doc["scene"] == scene, doc["scene"])
     ref_path = HOST / f"state-hold{n}.json"
     ref = ref_path.read_text(encoding="utf-8").strip() if ref_path.exists() else None
-    check(f"{n} /api/state equals the host build's at the same hold, byte for byte after seq", ref is not None and body_of(ref) == body_of(text),
+    same = ref is not None and body_of(ref) == body_of(text)
+    if not same and ref is not None:  # keep both, and say where they part
+        (OUT / f"state-hold{n}.nx.json").write_text(text + "\n", encoding="utf-8")
+        a, b = body_of(ref), body_of(text)
+        k = next((i for i in range(min(len(a), len(b))) if a[i] != b[i]), min(len(a), len(b)))
+        print(f"  hold {n}: host {a[max(0, k - 60):k + 80]!r}\n  hold {n}: nro  {b[max(0, k - 60):k + 80]!r}", flush=True)
+    check(f"{n} /api/state equals the host build's at the same hold, byte for byte after seq", same,
           "no host reference" if ref is None else "differs")
     check(f"{n} the stream's last event is that seq", bool(stream.events) and stream.events[-1][0] == doc["seq"],
           str(stream.events[-1][0] if stream.events else None))

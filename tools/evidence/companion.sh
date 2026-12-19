@@ -16,8 +16,7 @@
 # icons, the window frame, the front pictures, the item icons and the trainer's picture come from the
 # game's RAM at runtime (no-store). So the COMMITTED screenshots are taken with ?art=off (the page asks
 # for none of them and draws placeholders and its own bevel), and the screenshots that show the game's art
-# are taken only when COMPANION_PRIVATE_OUT names a folder, which must be outside the repository (the
-# owner's: /mnt/cabal/tmp/esmeralda-companion-evidence-private/). The game's data (names, levels, hexagons,
+# are taken only when COMPANION_PRIVATE_OUT names a folder, which must be outside the repository. The game's data (names, levels, hexagons,
 # the Area strip, stat stages) is real in both. The save is a fixture with the PokeNav, contest conditions,
 # a few Pokedex entries and a shiny lead (tests/companion/fixture.py), with QoL SUMMARY IVS on so the
 # hexagon shows.
