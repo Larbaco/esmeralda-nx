@@ -477,6 +477,16 @@ def sc_methods(ctx):
         r.check("POST with a 4 MB body still gets its 405 (the leftovers are drained, no reset)", False, e)
     r.check("lower-case method -> 400", fetch(port, "/", method="get").status == 400)
     r.check("the log names the reason", srv.seen(r"reject 127\.0\.0\.1 reason=method") != [])
+    # a 404 names the path asked for (the owner's first v1.1 console test had three of them and the log could not say what they
+    # were): printable ASCII only, a quote or a control byte becomes "?", at most 40 characters
+    fetch(port, "/favicon.ico")
+    fetch(port, '/a"b')
+    fetch(port, "/" + "x" * 300)
+    raw_exchange(port, b"GET /c\x01d HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n")
+    r.check("a 404 names the path asked for in the log", srv.wait_log(r"reject 127\.0\.0\.1 reason=path path=/favicon\.ico\s*$", 3) is not None, srv.find(r"reason=path"))
+    r.check("... a quote becomes a ?", srv.wait_log(r"reason=path path=/a\?b\s*$", 3) is not None, srv.find(r"reason=path"))
+    r.check("... a control byte becomes a ?", srv.wait_log(r"reason=path path=/c\?d\s*$", 3) is not None, srv.find(r"reason=path"))
+    r.check("... and a long path is cut at 40 characters", srv.wait_log(r"reason=path path=/x{39}\s*$", 3) is not None, srv.find(r"reason=path"))
     finish(r, srv)
     return r.rows
 
