@@ -49,7 +49,20 @@
       "required": ["map", "mapsec"],
       "properties": {
         "map": {"type": "string"},
-        "mapsec": {"type": "integer", "minimum": 0, "maximum": 255}
+        "mapsec": {"type": "integer", "minimum": 0, "maximum": 255},
+        "area": {
+          "type": "array", "maxItems": 24,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["s", "n", "c"],
+            "properties": {
+              "s": {"type": "integer", "minimum": 1, "maximum": 411},
+              "n": {"type": "string"},
+              "c": {"type": "integer", "minimum": 0, "maximum": 1}
+            }
+          }
+        }
       }
     },
     "party": {

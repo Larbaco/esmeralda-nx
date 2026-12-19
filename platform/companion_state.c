@@ -44,6 +44,7 @@
 #include "graphics.h"
 #include "sprite.h"
 #include "string_util.h"
+#include "wild_encounter.h"
 #include "constants/abilities.h"
 #include "constants/battle.h"
 #include "constants/battle_move_effects.h"
@@ -55,11 +56,13 @@
 #include "constants/item.h"
 #include "constants/items.h"
 #include "constants/map_groups.h"
+#include "constants/maps.h"
 #include "constants/moves.h"
 #include "constants/pokemon.h"
 #include "constants/region_map_sections.h"
 #include "constants/species.h"
 #include "constants/trainers.h"
+#include "constants/vars.h"
 #include "platform/language.h"
 #include "platform/port_settings.h"
 
@@ -493,6 +496,82 @@ static const struct where *read_where(void)
     return &last;
 }
 
+/*
+ * The Area strip: the species the Pokedex's AREA screen would mark for this place, and no others: the wild
+ * Pokemon of the maps that share this map's region map section (pokedex_area_screen.c FindMapsWithMon,
+ * the other way round: land, water, fishing and rock smash tables), only the ones the player has SEEN, each with
+ * whether it is caught. A species not seen is not named, counted or hinted at. Not until the Pokedex is the
+ * player's. Wynaut is hidden as the Area screen hides it (Mirage Island), and of the nine Altering Cave tables
+ * only the current one counts, as there.
+ */
+#define AREA_MAX 24
+
+struct area {
+    unsigned count;
+    u16 species[AREA_MAX];
+    bool caught[AREA_MAX];
+};
+
+static void area_add(struct area *a, const struct WildPokemonInfo *info, unsigned size)
+{
+    if (info == NULL || info->wildPokemon == NULL)
+        return;
+    for (unsigned i = 0; i < size && a->count < AREA_MAX; i++) {
+        u16 species = info->wildPokemon[i].species, national;
+        bool duplicate = false;
+
+        if (species == SPECIES_NONE || species >= SPECIES_EGG || species == SPECIES_WYNAUT)
+            continue;
+        for (unsigned k = 0; k < a->count; k++)
+            duplicate |= a->species[k] == species;
+        national = SpeciesToNationalPokedexNum(species);
+        if (duplicate || !dex_bit(national, false))
+            continue;
+        a->species[a->count] = species;
+        a->caught[a->count++] = dex_bit(national, true);
+    }
+}
+
+static void read_area(u8 mapsec, struct area *a)
+{
+    unsigned altering_cave = 0, altering_wanted = VarGet(VAR_ALTERING_CAVE_WILD_SET);
+
+    a->count = 0;
+    if (altering_wanted >= NUM_ALTERING_CAVE_TABLES)
+        altering_wanted = 0;
+    for (unsigned i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++) {
+        const struct WildPokemonHeader *header = &gWildMonHeaders[i];
+        const struct MapHeader *map = Overworld_GetMapHeaderByGroupAndId(header->mapGroup, header->mapNum);
+
+        if (map == NULL || map->regionMapSectionId != mapsec)
+            continue;
+        if (mapsec == MAPSEC_ALTERING_CAVE && ++altering_cave != altering_wanted + 1)
+            continue;
+        area_add(a, header->landMonsInfo, LAND_WILD_COUNT);
+        area_add(a, header->waterMonsInfo, WATER_WILD_COUNT);
+        area_add(a, header->rockSmashMonsInfo, ROCK_WILD_COUNT);
+        area_add(a, header->fishingMonsInfo, FISH_WILD_COUNT);
+    }
+}
+
+static void put_area(struct jw *w, u8 mapsec)
+{
+    struct area a;
+
+    read_area(mapsec, &a);
+    jw_key(w, "area");
+    jw_arr_begin(w);
+    for (unsigned i = 0; i < a.count; i++) {
+        jw_obj_begin(w);
+        jw_kint(w, "s", a.species[i]);
+        jw_key(w, "n");
+        PUT_ROW(w, gSpeciesNames[a.species[i]]);
+        jw_kint(w, "c", a.caught[i] ? 1 : 0);
+        jw_obj_end(w);
+    }
+    jw_arr_end(w);
+}
+
 static void put_where(struct jw *w)
 {
     const struct where *where = read_where();
@@ -504,6 +583,8 @@ static void put_where(struct jw *w)
     jw_obj_begin(w);
     jw_kstr(w, "map", where->map);
     jw_kint(w, "mapsec", where->mapsec);
+    if (FlagGet(FLAG_SYS_POKEDEX_GET))
+        put_area(w, where->mapsec);
     jw_obj_end(w);
 }
 

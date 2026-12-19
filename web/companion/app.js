@@ -51,7 +51,10 @@
         foeWait: 'Waiting for the foe to appear…', none: 'Not in a battle.', strip: 'Party', stripOf: '{a} able, {f} fainted'
       },
       eff: { 0: 'Neutral', 1: 'Super effective', 2: 'Not very effective', 3: 'No effect', 4: 'Status move' },
-      where: { here: 'You are in', unknown: 'Unknown place' },
+      where: {
+        here: 'You are in', unknown: 'Unknown place', area: 'Seen here', caught: 'Caught', seenOnly: 'Seen',
+        none: 'No Pokémon seen here yet.', hint: 'Only what the Pokédex already knows about this place.'
+      },
       trainer: {
         none: 'No trainer data yet.', id: 'ID', money: 'Money', play: 'Play time', dex: 'Pokédex', seen: 'Seen', owned: 'Owned',
         badges: 'Badges', badge: 'Badge', earned: 'earned', notEarned: 'not earned', stars: '{n} of 4 stars on the card'
@@ -99,7 +102,10 @@
         foeWait: 'Aguardando o oponente aparecer…', none: 'Fora de batalha.', strip: 'Equipe', stripOf: '{a} em pé, {f} desmaiados'
       },
       eff: { 0: 'Neutro', 1: 'Super eficaz', 2: 'Pouco eficaz', 3: 'Sem efeito', 4: 'Golpe de status' },
-      where: { here: 'Você está em', unknown: 'Local desconhecido' },
+      where: {
+        here: 'Você está em', unknown: 'Local desconhecido', area: 'Vistos aqui', caught: 'Capturado', seenOnly: 'Visto',
+        none: 'Nenhum Pokémon visto aqui ainda.', hint: 'Só o que a Pokédex já sabe sobre este lugar.'
+      },
       trainer: {
         none: 'Sem dados do treinador ainda.', id: 'ID', money: 'Dinheiro', play: 'Tempo de jogo', dex: 'Pokédex', seen: 'Vistos',
         owned: 'Capturados', badges: 'Insígnias', badge: 'Insígnia', earned: 'conquistada', notEarned: 'não conquistada', stars: '{n} de 4 estrelas no cartão'
@@ -716,9 +722,30 @@
     try { return n.toLocaleString(ui.lang === 'pt-BR' ? 'pt-BR' : 'en-US'); } catch (e) { return String(n); }
   }
 
+  // The Area strip: the species the Pokédex already knows live here, seen or caught. The game sends nothing else.
+  function areaStrip(where, L) {
+    if (!isObj(where) || !Array.isArray(where.area)) return null;
+    const mons = where.area.filter(isObj);
+    const cells = mons.map((a) => {
+      const got = int(a.c, 0) === 1;
+      const li = h('li', 'amon' + (got ? ' got' : ''), [
+        icon(a.s), h('span', 'an', text(a.n)), h('span', 'bal', null), h('span', 'vh', ' ' + (got ? L.where.caught : L.where.seenOnly))
+      ]);
+      return li;
+    });
+    return h('section', 'area', [
+      h('h4', '', L.where.area),
+      cells.length ? h('ul', 'amons', cells) : h('p', 'empty small', L.where.none),
+      h('p', 'note', L.where.hint)
+    ]);
+  }
+
   function paintWhere(s, L) {
-    const map = isObj(s.where) ? text(s.where.map) : '';
-    sync('where', map, (p) => p.appendChild(h('div', 'frame where', [h('div', 'lab', L.where.here), h('div', 'map', map || L.where.unknown)])));
+    const where = isObj(s.where) ? s.where : null, map = where ? text(where.map) : '';
+    sync('where', [map, where ? where.area : null], (p) => {
+      p.appendChild(h('div', 'frame where', [h('div', 'lab', L.where.here), h('div', 'map', map || L.where.unknown)]));
+      p.appendChild(areaStrip(where, L));
+    });
   }
 
   function paintTrainer(s, L) {

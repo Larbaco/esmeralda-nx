@@ -218,9 +218,9 @@ def main():
         for key, expected_value in (("money", 3200), ("gender", "M"), ("badges", [0] * 8), ("name", want["name"]), ("pic", 71), ("stars", 0)):
             if first["trainer"][key] != expected_value:
                 errors.append(f"trainer.{key}: {first['trainer'][key]!r}, want {expected_value!r}")
-        if first["where"] != {"map": want["maps"]["town"], "mapsec": want["mapsec"]["town"]}:
+        if {k: first["where"][k] for k in ("map", "mapsec")} != {"map": want["maps"]["town"], "mapsec": want["mapsec"]["town"]}:
             errors.append(f"where of the first snapshot: {first['where']}")
-    if last["where"] != {"map": want["maps"]["route"], "mapsec": want["mapsec"]["route"]}:
+    if {k: last["where"][k] for k in ("map", "mapsec")} != {"map": want["maps"]["route"], "mapsec": want["mapsec"]["route"]}:
         errors.append(f"where of the last snapshot: {last['where']}")
     for e in errors:
         print(e)

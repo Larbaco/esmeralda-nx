@@ -118,6 +118,8 @@ fixture2 maxfull maxed nick:0:ABCDEFGHIJ nick:1:KLMNOPQRST nick:2:UVWXYZabcd nic
 fixture2 framed field frame:9
 python3 -I "$ROOT/tools/save-fixture.py" "$OUT/field.sav" "$OUT/nav0.sav" flag:FLAG_SYS_POKENAV_GET
 fixture2 nav nav0 cond:0:255/128/64/32/0/255 cond:2:7/9/200/31/32/100
+fixture2 area field dex:SPECIES_WURMPLE:seen dex:SPECIES_ZIGZAGOON:owned dex:SPECIES_MARILL:seen dex:SPECIES_MAGIKARP:owned \
+  dex:SPECIES_KECLEON:seen dex:SPECIES_RALTS:seen
 ON='qol_summary_ivs=on\nqol_move_effectiveness=on\n'
 PT='language=pt-BR\n'
 PTON='language=pt-BR\nqol_summary_ivs=on\nqol_move_effectiveness=on\n'
@@ -161,6 +163,15 @@ check "cond: an Egg has none, and the other Pokemon have their own (sheen 0: no 
   'd["party"] and "cond" not in d["party"][4] and d["party"][1]["cond"] == [0, 0, 0, 0, 0, 0]'
 fixture_out state-field-nav.json field-nav 'd["scene"] == "field" and d["party"] and len(d["party"]) == 6'
 check "cond: without the PokeNav no snapshot has cond" not has field-en-off 'any("cond" in p for p in (d["party"] or []))'
+for lang in en pt; do
+  settings=""; [[ $lang == pt ]] && settings="$PT"
+  check "area $lang: the field replay on a save with five species seen (two caught) passes" run "area-$lang" "$HERE/field.replay" "$OUT/area.sav" "$settings"
+  check "area $lang: valid" snaps --lang "$([[ $lang == pt ]] && echo pt-BR || echo en)" --ivs off --effect off "$(log "area-$lang")"
+  check "area $lang: the strip is what pret's tables say for the place, seen species only, caught marked, never an unseen one" \
+    python3 -I "$HERE/expect_area.py" "$(log "area-$lang")" "$OUT/area.sav" "$PRET" --lang "$([[ $lang == pt ]] && echo pt-BR || echo en)" \
+    --seen WURMPLE,MARILL,KECLEON,RALTS --owned ZIGZAGOON,MAGIKARP
+done
+fixture_out state-field-area.json area-en 'd["scene"] == "field" and d["where"] and d["where"].get("area")'
 check "field: the places walked through are the places named, in order" cross field-en-off "$OUT/field-en-off/stdout.log" --maps
 check "field: with the title, continue screen and field in order" test "$(scenes field-en-off)" = "title field"
 check "field: an Egg is only slot, icon and egg" has field-en-off \

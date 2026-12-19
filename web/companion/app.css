@@ -361,6 +361,18 @@ h4 { margin: 0 0 6px; font: 400 16px/1 var(--font-micro); text-transform: upperc
 .where { padding: 18px 16px 20px; text-align: center; }
 .where .lab { font-family: var(--font-ui); font-weight: 800; font-size: 14px; }
 .where .map { margin-top: 8px; font: 600 32px/40px var(--font-pixel); overflow-wrap: anywhere; }
+.area { max-width: 720px; margin: 16px auto 0; }
+.amons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.amon { position: relative; display: grid; justify-items: center; gap: 4px; padding: 8px 4px 6px; border-radius: var(--r-btn); background: var(--surface); border: var(--rule) solid var(--rule-line); min-width: 0; }
+.amon .ico { width: calc(32 * var(--px) + 4px); height: calc(32 * var(--px) + 4px); border: 0; background: transparent; }
+.amon .an { font: 600 14px/16px var(--font-pixel); text-align: center; overflow-wrap: anywhere; max-width: 100%; }
+/* caught: a filled ball; only seen: a ring */
+.amon .bal { position: absolute; top: 6px; right: 6px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--hp-outline); background: var(--surface-2); }
+.amon.got .bal { background: linear-gradient(#d42a1f 0 45%, var(--hp-outline) 45% 55%, #fff 55%); }
+:root[data-scheme="sun"] .amon.got .bal { background: linear-gradient(#000 0 45%, #fff 45% 55%, #fff 55%); }
+.empty.small { padding: 12px; font-size: 15px; }
+.area h4 { margin-bottom: 8px; }
+.area .note { margin-top: 10px; }
 .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 720px; margin: 0 auto; }
 /* the trainer card: the picture the game keeps for it, the card's tier (its stars) as a band and in stars */
 .tcard {

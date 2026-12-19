@@ -16,6 +16,8 @@ EDIT is one of (SLOT is a party slot 0-5; the Pokemon must exist):
   bag:ITEM_X:N              N more of the item in its pocket (save-fixture's item: cannot name a TM)
   cond:SLOT:COOL/BEAUTY/CUTE/SMART/TOUGH/SHEEN
                             the Pokemon's contest conditions (0-255 each)
+  dex:SPECIES_X:seen|owned  the Pokedex's bit for the species, in all the copies the game compares (a bit counts
+                            only when SaveBlock2's and both of SaveBlock1's agree)
   shiny:SLOT                the Pokemon's OT ID is made to match its personality, so the game draws it with its rare palette
   frame:N                   the player's FRAME TYPE option (0-19; SaveBlock2 +0x14, bits 3-7)
   bag-full                  every bag pocket full: its first items in pret's order, 99 of each
@@ -68,6 +70,14 @@ def item_numbers():
             pockets[POCKET_IDS[pocket.group(1)]].append(numbers[item.group(1)])
             where[item.group(1)] = (numbers[item.group(1)], POCKET_IDS[pocket.group(1)])
     return pockets, where
+
+
+def national_number(species_const):
+    """The National Pokedex number of a species, as pret's sSpeciesToNationalPokedexNum has it."""
+    species = runpy.run_path(str(ROOT / "tools/save-fixture.py"))["C"](species_const)
+    order = {n: i for i, n in enumerate(dict.fromkeys(re.findall(r"^\s*NATIONAL_DEX_(\w+),", (PRET / "include/constants/pokedex.h").read_text(), re.M)))}
+    table = re.search(r"sSpeciesToNationalPokedexNum\[NUM_SPECIES - 1\] =\s*\{(.*?)\};", (PRET / "src/pokemon.c").read_text(), re.S).group(1)
+    return order[re.findall(r"SPECIES_TO_NATIONAL\((\w+)\)", table)[species - 1]]
 
 
 def edit_slot(image, slot, edits):
@@ -125,6 +135,17 @@ def edit_slot(image, slot, edits):
                     item = items[i] if i < len(items) else 0
                     quantity = (1 if pocket == 5 else 99) if item else 0
                     put(base + 4 * i, struct.pack("<HH", item, quantity ^ (key32 & 0xFFFF) if item else 0))
+            continue
+        if kind == "dex":
+            n, mask = national_number(args[0]), 0
+            mask = 1 << ((n - 1) % 8)
+            offset = (n - 1) // 8
+            sb2 = starts[0] + 0x18  # SaveBlock2.pokedex: owned at +0x10, seen at +0x44
+            for where in ([sb2 + 0x44 + offset] + ([sb2 + 0x10 + offset] if args[1] == "owned" else [])):
+                image[where] |= mask
+            for base in (0x988, 0x3B24):  # SaveBlock1.seen1 and seen2
+                put(base + offset, [get(base + offset, 1)[0] | mask])
+            touched.add(0)
             continue
         if kind == "frame":
             word = struct.unpack_from("<H", image, starts[0] + 0x14)[0]
