@@ -478,14 +478,15 @@ def sc_methods(ctx):
     r.check("lower-case method -> 400", fetch(port, "/", method="get").status == 400)
     r.check("the log names the reason", srv.seen(r"reject 127\.0\.0\.1 reason=method") != [])
     # a 404 names the path asked for (the owner's first v1.1 console test had three of them and the log could not say what they
-    # were): printable ASCII only, a quote or a control byte becomes "?", at most 40 characters
+    # were): printable ASCII only, a quote or a byte that is not ASCII becomes "?", at most 40 characters (a control byte never gets
+    # that far: the parser refuses the request line, reason=bad-request)
     fetch(port, "/favicon.ico")
     fetch(port, '/a"b')
     fetch(port, "/" + "x" * 300)
-    raw_exchange(port, b"GET /c\x01d HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n")
+    raw_exchange(port, "GET /caf\u00e9 HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n".encode("utf-8"))
     r.check("a 404 names the path asked for in the log", srv.wait_log(r"reject 127\.0\.0\.1 reason=path path=/favicon\.ico\s*$", 3) is not None, srv.find(r"reason=path"))
     r.check("... a quote becomes a ?", srv.wait_log(r"reason=path path=/a\?b\s*$", 3) is not None, srv.find(r"reason=path"))
-    r.check("... a control byte becomes a ?", srv.wait_log(r"reason=path path=/c\?d\s*$", 3) is not None, srv.find(r"reason=path"))
+    r.check("... each byte that is not ASCII becomes a ?", srv.wait_log(r"reason=path path=/caf\?\?\s*$", 3) is not None, srv.find(r"reason=path"))
     r.check("... and a long path is cut at 40 characters", srv.wait_log(r"reason=path path=/x{39}\s*$", 3) is not None, srv.find(r"reason=path"))
     finish(r, srv)
     return r.rows
