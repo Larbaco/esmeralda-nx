@@ -23,6 +23,7 @@ struct companion_options {
     unsigned port;
     const char *log_path;  /* --companion-log PATH (host): sample all the time, append each published snapshot as a line */
     unsigned hold_seconds; /* --companion-hold S (host): keep serving S seconds when the run ends */
+    const char *theme;     /* --companion-theme day|night|sun|auto: the theme in the QR code's URL (default auto) */
     unsigned json_cap;     /* --companion-cap N (host, tests): a snapshot of at most N bytes, to reach the truncation path */
 };
 
@@ -57,5 +58,9 @@ void companion_shutdown(void);
  * holds "A.B.C.D:PORT" (ASCII, NUL-terminated, empty otherwise). Any thread
  * that is not the server's. */
 int PlatformCompanionStatus(char *address, int size);
+
+/* The PORT page, game thread, once a frame while its cursor is on COMPANION (patch 0272): the host overlay shows the
+ * address as a QR code (companion_qr.h) while the page keeps asking and the server listens. */
+void PlatformCompanionQrWanted(int wanted);
 
 #endif /* COMPANION_H */

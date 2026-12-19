@@ -27,6 +27,7 @@
 #include <string.h>
 
 #include <SDL.h>
+#include "../qr_overlay.h"
 #include "../speed_overlay.h"
 #include <switch.h>
 
@@ -232,6 +233,7 @@ static void draw_frame(int buffer, int w, int h, int speed) {
         SDL_RenderCopy(s_ren, s_tex, NULL, &dst);
     }
     draw_speed(s_ren, speed, oh >= 1080 ? 5 : 3);
+    draw_qr(s_ren, oh >= 1080 ? 8 : 6, dst);
     SDL_RenderPresent(s_ren);
 }
 

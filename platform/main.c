@@ -170,6 +170,7 @@ static void usage(FILE *out)
                   "                      host: sample the companion snapshot all the time and append each\n"
                   "                      published one to PATH as a line (tests/companion)\n"
                   "  --companion-hold S  host: keep serving the companion app S more seconds when the run ends\n"
+                  "  --companion-theme T the theme in the QR code's address: auto (default), day, night or sun\n"
                   "  --companion-cap N   host: cut the companion snapshot at N bytes (the truncation path of\n"
                   "                      docs/COMPANION.md 4.1, for tests)\n",
                   DEFAULT_HOLD);
@@ -350,6 +351,8 @@ static int parse_options(int argc, char **argv)
             options.companion.log_path = value;
         else if (strcmp(arg, "--companion-hold") == 0)
             ok = parse_u32(value, &options.companion.hold_seconds);
+        else if (strcmp(arg, "--companion-theme") == 0)
+            options.companion.theme = value;
         else if (strcmp(arg, "--companion-cap") == 0)
             ok = parse_u32(value, &options.companion.json_cap) && options.companion.json_cap >= 512u;
         else if (strcmp(arg, "--shot") == 0)

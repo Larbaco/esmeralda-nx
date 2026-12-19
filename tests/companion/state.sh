@@ -4,7 +4,7 @@
 # replay runs with --companion-log, which writes every published snapshot as a
 # line, and the lines are checked.
 #   1  the pieces with no game in them: the charmap table over every name the
-#      game has in both languages, the JSON writer, the LZ77 decoder; and (after the runs) the
+#      game has in both languages, the JSON writer, the LZ77 decoder, the QR code and its overlay; and (after the runs) the
 #      checker's own faults: 30 faults put into real snapshots, all rejected
 #   2  the title, the Continue screen and the new-game speech: "title" with
 #      everything else null, although a save is in RAM; the first game's
@@ -95,6 +95,27 @@ if cc -Wall -Wextra -O1 -fsanitize=address,undefined -I "$ROOT/platform" "$HERE/
   check "lz: the GBA's LZ77 against an encoder of its own (round trips, hand-made streams, refusals), under ASan and UBSan" "$UNIT/lz_test"
 else
   echo "FAIL lz: lz_test.c does not build"; failed=1
+fi
+if cc -Wall -Wextra -O1 -fsanitize=address,undefined -pthread -I "$ROOT/platform" "$HERE/qr_test.c" "$ROOT/platform/companion_qr.c" \
+  "$ROOT/platform/qrcodegen.c" "$ROOT/platform/companion_os_host.c" -o "$UNIT/qr_test"; then
+  check "qr: the address's URL, a version 3 code with its finder and timing patterns, the refusals, the wanted/shown cycle, under ASan and UBSan" "$UNIT/qr_test"
+  check "qr: four addresses decode to themselves (OpenCV, when it is installed; else the matrices only)" python3 -I "$HERE/qr_check.py" "$UNIT/qr_test"
+else
+  echo "FAIL qr: qr_test.c does not build"; failed=1
+fi
+# The overlay on a software renderer needs SDL2, which the plain host build does not have: SDL2_PREFIX, or the owner's cache.
+SDL2_PREFIX="${SDL2_PREFIX:-$HOME/.cache/emeraldrecomp/sdl2-2.32.10}"
+if [[ -f "$SDL2_PREFIX/include/SDL2/SDL.h" ]]; then
+  mkdir -p "$UNIT/overlay"
+  if cc -Wall -Wextra -O1 -pthread -I "$ROOT/platform" -I "$SDL2_PREFIX/include/SDL2" "$HERE/qr_overlay_test.c" "$ROOT/platform/companion_qr.c" \
+    "$ROOT/platform/qrcodegen.c" "$ROOT/platform/companion_os_host.c" -L"$SDL2_PREFIX/lib" -Wl,-rpath,"$SDL2_PREFIX/lib" -lSDL2 -o "$UNIT/qr_overlay_test"; then
+    check "qr: the overlay draws the code on a 1280x720 frame (6 px modules) and on the host's 284x160 target, and nothing when not wanted" \
+      bash -c 'SDL_VIDEODRIVER=dummy "$1" "$2" && python3 -I "$3" "$2"' _ "$UNIT/qr_overlay_test" "$UNIT/overlay" "$HERE/qr_overlay_check.py"
+  else
+    echo "FAIL qr: qr_overlay_test.c does not build"; failed=1
+  fi
+else
+  echo "SKIP qr overlay: no SDL2 (set SDL2_PREFIX)"
 fi
 if ls "$ROOT"/docs/evidence/companion/state-*.json > /dev/null 2>&1; then
   check "the fixtures in docs/evidence/companion pass the schema" snaps "$ROOT"/docs/evidence/companion/state-*.json

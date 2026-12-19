@@ -15,6 +15,7 @@
 #include "companion_mailbox.h"
 #include "companion_net.h"
 #include "companion_os.h"
+#include "companion_qr.h"
 #include "companion_state.h"
 #include "input.h"
 #include "settings.h"
@@ -112,6 +113,7 @@ static void stop_server(void)
 void companion_init(const struct companion_options *options)
 {
     c.options = *options;
+    companion_qr_set_theme(options->theme);
     companion_mailbox_reset();
     if (c.options.log_path != NULL) {
 #ifdef __SWITCH__
@@ -249,4 +251,22 @@ int PlatformCompanionStatus(char *address, int size)
     default:
         return PORT_COMPANION_STARTING;
     }
+}
+
+/* The PORT page asks once a frame while its cursor is on COMPANION (patch 0272); the host overlay draws the code. */
+void PlatformCompanionQrWanted(int wanted)
+{
+    struct companion_net_status st;
+    int event;
+
+    if (!wanted || !c.running || c.failed) {
+        event = companion_qr_wanted(false, 0, 0);
+    } else {
+        companion_net_status(&st);
+        event = companion_qr_wanted(st.state == COMPANION_NET_LISTENING, st.ip_be, st.port);
+    }
+    if (event > 0)
+        companion_log("qr shown %dx%d modules", companion_qr_side(), companion_qr_side());
+    else if (event < 0)
+        companion_log("qr hidden");
 }

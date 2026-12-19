@@ -1,0 +1,42 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 00:54:03 -0300
+Subject: [PATCH] native: the PORT page asks for the companion's QR code
+
+While the cursor is on COMPANION the page calls PlatformCompanionQrWanted(1) once a
+frame, and PlatformCompanionQrWanted(0) otherwise. The host overlay that draws the
+speed digits draws the address as a QR code for as long as the page keeps asking and
+the server listens (docs/COMPANION.md 5.4). The call draws nothing into the GBA
+screen and does nothing with COMPANION OFF: the page's pixels do not change.
+---
+ include/platform/port_settings.h | 4 ++++
+ src/option_menu.c                | 1 +
+ 2 files changed, 5 insertions(+)
+
+diff --git a/include/platform/port_settings.h b/include/platform/port_settings.h
+index 200715ada..68ecc6ca4 100644
+--- a/include/platform/port_settings.h
++++ b/include/platform/port_settings.h
+@@ -125,6 +125,10 @@ enum
+     PORT_COMPANION_LISTENING,
+ };
+ int PlatformCompanionStatus(char *address, int size);
++// The PORT page calls this once a frame, with 1 while its cursor is on COMPANION
++// and 0 otherwise: the host overlay draws the address as a QR code while the page
++// keeps asking (platform/companion_qr.h). It draws nothing into the GBA screen.
++void PlatformCompanionQrWanted(int wanted);
+ 
+ // boot.log lines for the QoL features.
+ void PlatformQolBagPocket(int key, int fromPocket);
+diff --git a/src/option_menu.c b/src/option_menu.c
+index 959ea248d..5deb95ff0 100644
+--- a/src/option_menu.c
++++ b/src/option_menu.c
+@@ -1163,6 +1163,7 @@ static void PortOption_ProcessInput(u8 taskId)
+     s16 *scroll = &gTasks[taskId].tPortScroll;
+ 
+     RefreshCompanionRow(taskId);
++    PlatformCompanionQrWanted(*selection == PORT_ROW_COMPANION);
+     if (JOY_NEW(A_BUTTON))
+     {
+         if (*selection == PORT_ROW_REMAP)

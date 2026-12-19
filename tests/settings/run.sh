@@ -291,11 +291,14 @@ else
   check "11 address.replay on 192.0.2.7 passes" play_net "$OUT/addr.txt" address companion-address \
     --settings "$OUT/address-on.txt" --companion-port 18765
   check "11 the server listens on that port" grep -q '^companion: listening 0.0.0.0:18765$' "$OUT/address/stderr.log"
+  check "11 the QR code is asked for while the cursor is on COMPANION and the server listens (shown twice) and withdrawn once the cursor leaves (once)" \
+    bash -c 'test "$(grep -c "^companion: qr shown 29x29 modules$" "$1")" = 2 && test "$(grep -c "^companion: qr hidden$" "$1")" = 1' _ "$OUT/address/stderr.log"
   check "11 the address is drawn with no key pressed" same_picture "$OUT/address/address.png" "$EVIDENCE/host-port-address.png"
   check "11 and in Portuguese" same_picture "$OUT/address/address-pt.png" "$EVIDENCE/host-port-address-pt.png"
   printf 'companion=on\n' > "$OUT/address-on.txt"
   check "11 address.replay with no network passes" play_net "$OUT/no-network.txt" no-network companion-address \
     --settings "$OUT/address-on.txt" --companion-port 18765
+  check "11 with no network there is no QR code to show" test "$(grep -c '^companion: qr ' "$OUT/no-network/stderr.log")" = 0
   check "11 NO NETWORK is drawn" same_picture "$OUT/no-network/address.png" "$EVIDENCE/host-port-no-network.png"
   check "11 and SEM REDE" same_picture "$OUT/no-network/address-pt.png" "$EVIDENCE/host-port-no-network-pt.png"
   # The toggle: the server comes and goes with the setting, and the row follows by itself.

@@ -10,6 +10,7 @@
 #include "gba_timing.h"
 #include "input.h"
 #include "video.h"
+#include "qr_overlay.h"
 #include "speed_overlay.h"
 
 #define HEIGHT 160
@@ -115,6 +116,7 @@ bool video_present(const uint16_t *pixels, unsigned width, uint16_t *held)
     (void)SDL_RenderClear(video.renderer);
     (void)SDL_RenderCopy(video.renderer, video.texture, NULL, NULL);
     draw_speed(video.renderer, input_speed(), 1);
+    draw_qr(video.renderer, 1, (SDL_Rect){0, 0, video.width, HEIGHT});
     SDL_RenderPresent(video.renderer);
     *held = keyboard_keys();
     return true;

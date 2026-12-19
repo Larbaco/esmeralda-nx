@@ -48,6 +48,14 @@ and their save folder) is adapted from dw3-switch's
 `platforms/switch/source/user_switch.c` and `port/saves/user_saves.c`; its
 header says what changed. License: `third_party/licenses/dw3-switch.LICENSE`.
 
+## QR Code generator library (Project Nayuki), MIT
+
+Source: https://github.com/nayuki/QR-Code-generator, `c/qrcodegen.c` and
+`c/qrcodegen.h` (sha256 `6a2b9cc6...c70c` and `9eb73b8b...0da3`), copied
+unchanged to `platform/`. License: `third_party/licenses/qrcodegen.LICENSE`
+(each file keeps its header). `platform/companion_qr.c` uses it to draw the
+companion app's address as a QR code in the host overlay (docs/COMPANION.md).
+
 ## pret/pokeemerald
 
 `third_party/pokeemerald` is the decompilation, pinned and unmodified; the
