@@ -994,6 +994,10 @@ size_t companion_state_build(char *out, size_t cap, uint32_t seq)
         view.nav = FlagGet(FLAG_SYS_POKENAV_GET);
 
     jw_init(&w, out, cap > COMPANION_JSON_MAX + 1 ? COMPANION_JSON_MAX + 1 : cap);
+    /* The symbol table is searched by name, a scan of tens of thousands of rows, once: the first sample does it (on the
+     * title screen), not the first battle's. (The 8-12 ms samples the A/B shows in Ryujinx at the first sample of each
+     * new state are not this: they are the emulator translating code run for the first time; docs/COMPANION.md 7.) */
+    (void)waiting_for_the_player();
     if (scene != SCENE_BATTLE) {
         memset(sShownStatus1, 0, sizeof sShownStatus1);
         memset(sShownStages, 0, sizeof sShownStages);

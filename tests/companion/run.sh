@@ -12,6 +12,12 @@
 #           silent clients, the server OFF (no socket, no thread, the same
 #           pictures, run log and trace), the setting starting it at boot
 #   page    the page's own fixtures (tests/companion/fixtures) pass the schema
+# v1.1 added to these: state checks the window frame, the contest conditions, the Area strip, the stat stages
+# (stages.replay and a gdb run), the pictures against pret's gbagfx (art.py), the LZ77 decoder and the QR code
+# (lz_test.c, qr_test.c, qr_overlay_test.c); net checks the picture routes and the socket budget (the server
+# never has more sockets open than the console's driver has buffers for, docs/COMPANION.md 3.4); e2e serves every
+# picture and loads the page in a real Chrome (browser_lib.py). tests/companion/browser-nx.py is the same browser
+# against the NRO in Ryujinx (run-nx.sh).
 # usage: tests/companion/run.sh [BUILD_DIR] [OUT_DIR]   (needs ESMERALDA_ROM)
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
