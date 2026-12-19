@@ -62,7 +62,7 @@
 #define REQ_CAP 3072u
 #define HEAD_MAX 512u
 #define OUT_CAP (COMPANION_JSON_MAX + 768u)
-#define LINGER_SLOTS 16u
+#define LINGER_SLOTS COMPANION_LINGER_SLOTS /* see companion_net.h: the console's socket budget */
 #define ACCEPT_BURST 32u
 #define LISTEN_BACKLOG 8 /* a page opens three or four connections at once; the loop empties the queue each pass */
 #define NONE_SEQ UINT32_MAX /* a stream that has sent nothing */
@@ -117,7 +117,8 @@ static struct {
     const char *note_op;
     int note_errno;
     uint64_t started_ms, next_addr_ms, next_open_ms, next_stats_ms;
-    uint64_t stats_requests, stats_events;
+    uint64_t stats_requests, stats_events, stats_accepts;
+    unsigned stats_peak; /* the most sockets open in this server at once since the last stats line */
     uint64_t sampled_ms; /* the game's last sample, read before the view so the view is at least that new */
     struct view view;
     struct log_gate plain, stream, reject, fault, bind;
@@ -1143,6 +1144,26 @@ static void publish_status(void)
     atomic_store_explicit(&pub.state, st, memory_order_relaxed);
 }
 
+/* Sockets this server has open now: the listener, its clients, the finished connections that linger. */
+static unsigned open_sockets(void)
+{
+    unsigned n = s.listen_fd >= 0 ? 1u : 0u;
+
+    for (unsigned i = 0; i < COMPANION_MAX_CLIENTS; i++)
+        n += s.client[i].phase != PH_FREE;
+    for (unsigned i = 0; i < LINGER_SLOTS; i++)
+        n += s.lingering[i].fd >= 0;
+    return n;
+}
+
+static void note_peak(void)
+{
+    unsigned n = open_sockets();
+
+    if (n > s.stats_peak)
+        s.stats_peak = n;
+}
+
 static void stats_step(uint64_t now)
 {
     uint64_t requests, events;
@@ -1155,15 +1176,19 @@ static void stats_step(uint64_t now)
     requests = LOAD(requests);
     events = LOAD(events);
     if (companion_os_battery(&percent, &charging) == 0)
-        say("stats 60s: requests=%llu events=%llu clients=%u build_us_max=%u battery=%d%% charging=%d",
+        say("stats 60s: requests=%llu events=%llu accepts=%llu clients=%u peak_sockets=%u/%u build_us_max=%u battery=%d%% charging=%d",
             (unsigned long long)(requests - s.stats_requests), (unsigned long long)(events - s.stats_events),
-            client_count(), (unsigned)companion_mailbox_take_build_max(), percent, charging ? 1 : 0);
+            (unsigned long long)s.stats_accepts, client_count(), s.stats_peak, COMPANION_SOCKET_BUDGET,
+            (unsigned)companion_mailbox_take_build_max(), percent, charging ? 1 : 0);
     else
-        say("stats 60s: requests=%llu events=%llu clients=%u build_us_max=%u battery=n/a charging=n/a",
+        say("stats 60s: requests=%llu events=%llu accepts=%llu clients=%u peak_sockets=%u/%u build_us_max=%u battery=n/a charging=n/a",
             (unsigned long long)(requests - s.stats_requests), (unsigned long long)(events - s.stats_events),
-            client_count(), (unsigned)companion_mailbox_take_build_max());
+            (unsigned long long)s.stats_accepts, client_count(), s.stats_peak, COMPANION_SOCKET_BUDGET,
+            (unsigned)companion_mailbox_take_build_max());
     s.stats_requests = requests;
     s.stats_events = events;
+    s.stats_accepts = 0;
+    s.stats_peak = open_sockets();
 }
 
 /* One pass: wait for events (at most the shortest wait anything needs), then
@@ -1241,7 +1266,9 @@ static void serve_once(void)
                 fail_listener("accept", errno, now);
                 return;
             }
+            s.stats_accepts++;
             intake(fd, peer.sin_addr.s_addr, now);
+            note_peak();
         }
     }
     for (unsigned i = 1; r > 0 && i < n; i++) {

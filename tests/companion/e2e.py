@@ -42,6 +42,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 BUILD = pathlib.Path(sys.argv[1]).resolve()
 SAVE = pathlib.Path(sys.argv[2]).resolve()
 OUT = pathlib.Path(sys.argv[3]).resolve()
+HERE = pathlib.Path(__file__).resolve().parent
 CHECK = ROOT / "tools/companion/check-schema.py"
 REPLAY = ROOT / "tests/companion/hold.replay"
 WEB = ROOT / "web/companion"
@@ -391,4 +392,40 @@ if m:
 rc = boot.finish()
 check("3 the run ends", rc == 0, f"rc={rc}")
 check("3 stopped and joined", re.search(r"companion: stopped", boot.text("stderr")) is not None)
+
+# --- 4. a real browser ---------------------------------------------------------------------------------
+# What a phone does and a curl does not: it loads the document, then opens several connections at once for the stylesheet,
+# the script, the fonts and the data. Held in the field (pause-ms), headless Chrome with a phone's size and user agent must get
+# a styled, live page, and the game must have logged every request.
+sys.path.insert(0, str(HERE))
+import browser_lib  # noqa: E402
+
+if browser_lib.available():
+    count = [0]
+
+    def first_pause(m):
+        count[0] += 1
+        return "pause-ms 40000" if count[0] == 1 else "wait 0"
+
+    held = OUT / "hold-browser.replay"
+    held.write_text(re.sub(r"^pause-ms \d+$", first_pause, REPLAY.read_text(), flags=re.M))
+    bg = Game("browser", held, ["--companion-port", "0", "--companion-log", str(OUT / "browser" / "snap.log")])
+    m = bg.wait_line("stderr", r"companion: listening 0\.0\.0\.0:(\d+)")
+    check("4 the server listens", m is not None)
+    if m:
+        bport = int(m.group(1))
+        prime = Stream(bport)  # the game samples only while a client asks
+        prime.start()
+        check("4 the replay reached the hold", bg.wait_line("stdout", r"# HOLD 1\b", timeout=180) is not None)
+        time.sleep(1.0)
+        prime.stop()
+        rep = browser_lib.browse("host", f"http://127.0.0.1:{bport}/", OUT / "browser")
+        browser_lib.judge(check, "4 the page in a real browser", rep)
+        seen = re.findall(r"client \S+ connect path=(\S+)", bg.text("stderr"))
+        check("4 the game logged the browser's requests: the page, the stylesheet, the script and the data", all(
+            p in seen for p in ("/", "/app.css", "/app.js")) and any(p.startswith("/api/") for p in seen), str(seen))
+    bg.proc.kill()
+    bg.finish(10)
+else:
+    print("SKIP 4 a real browser: node and google-chrome are needed")
 sys.exit(failed)

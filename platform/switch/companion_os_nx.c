@@ -11,6 +11,7 @@
 #include <stdio.h>
 #include <switch.h>
 
+#include "../companion_net.h"
 #include "nx_host.h"
 
 #define SERVER_STACK 0x10000
@@ -80,11 +81,12 @@ int companion_os_net_up(void (*log)(const char *line))
     char line[80];
     Result rc;
 
-    /* One session (the server thread makes every call), fixed 16 KiB TCP buffers:
-     * a snapshot is a few KiB, and the defaults reserve far more. */
+    /* One session (the server thread makes every call), fixed 16 KiB TCP buffers (a snapshot is a few KiB), and
+     * buffers for every socket the server may have open at once (companion_net.h): with sb_efficiency 1, v1 on the
+     * console served a page's first connection and never the browser's next ones. */
     config.tcp_tx_buf_size = config.tcp_rx_buf_size = 0x4000;
     config.tcp_tx_buf_max_size = config.tcp_rx_buf_max_size = 0;
-    config.sb_efficiency = 1;
+    config.sb_efficiency = COMPANION_SOCKET_BUDGET;
     config.num_bsd_sessions = 1;
     rc = socketInitialize(&config);
     if (R_FAILED(rc)) {
@@ -103,6 +105,9 @@ int companion_os_net_up(void (*log)(const char *line))
     nifm_ready = true;
     psm_ready = R_SUCCEEDED(psmInitialize()); /* the battery line only: not needed to serve */
     log("net up (socket init ok, nifm ok)");
+    snprintf(line, sizeof line, "sockets: buffers for %u (the listener, %u clients, %u lingering, one being accepted)",
+             (unsigned)COMPANION_SOCKET_BUDGET, (unsigned)COMPANION_MAX_CLIENTS, (unsigned)COMPANION_LINGER_SLOTS);
+    log(line);
     return 0;
 }
 

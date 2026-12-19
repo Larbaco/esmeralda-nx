@@ -1202,9 +1202,66 @@ def sc_stats(ctx):
     hit = srv.wait_log(r"stats 60s: .*", 70)
     r.check("a stats line arrives after about a minute", hit is not None and 55 <= hit[0] - srv.lines[0][0] <= 66, hit)
     if hit:
-        m = re.fullmatch(r"stats 60s: requests=(\d+) events=(\d+) clients=(\d+) build_us_max=(\d+) battery=n/a charging=n/a", hit[1])
-        r.check("its fields: requests, events, clients, build_us_max, battery, charging", m is not None, hit[1])
+        m = re.fullmatch(r"stats 60s: requests=(\d+) events=(\d+) accepts=(\d+) clients=(\d+) peak_sockets=(\d+)/(\d+) build_us_max=(\d+) battery=n/a charging=n/a", hit[1])
+        r.check("its fields: requests, events, accepts, clients, peak_sockets (of the budget), build_us_max, battery, charging", m is not None, hit[1])
+        r.check("it counts the connections accepted and the most sockets open, never over the budget", m is not None and int(m.group(3)) >= 6
+                and 1 <= int(m.group(5)) <= int(m.group(6)), hit[1])
         r.check("it counts the minute's requests and events", m is not None and int(m.group(1)) == 6 and int(m.group(2)) >= 1, hit[1])
+    finish(r, srv)
+    return r.rows
+
+
+def sc_budget(ctx):
+    """The server never has more sockets open than the console's socket budget (companion_net.h). On the Switch the
+    bsd service gives buffers to that many sockets and no more: a connection past it is never answered, with no RST
+    and no log line, and a browser's follow-up connections (its stylesheet and script) hang: the first real console
+    test of v1 showed exactly that. The driver counts the sockets the server thread opens and closes."""
+    r = Results(ctx["label"], "budget")
+    if not ctx["alloc"]:
+        r.check("budget: needs the plain driver (it wraps socket, accept and close): skipped under the sanitizers", True)
+        return r.rows
+    srv = Server(ctx, "budget", ["--port", "0", "--sample-ms", "50"])
+    port = srv.port()
+
+    def sockets():
+        line = srv.cmd("sockets")
+        m = re.fullmatch(r"sockets open=(\d+) peak=(\d+) budget=(\d+)", line)
+        return (int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
+
+    paths = ["/", "/app.css", "/app.js", "/api/state", "/fonts/a.woff2", "/fonts/b.woff2", "/api/icon/1", "/api/health"]
+    # a browser's page load: a document, then six parallel connections, ten times over
+    for _ in range(10):
+        socks = []
+        for p in paths[:7]:
+            c = socket.create_connection(("127.0.0.1", port), timeout=5)
+            c.sendall(f"GET {p} HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: keep-alive\r\n\r\n".encode())
+            socks.append(c)
+        for c in socks:
+            c.settimeout(5)
+            try:
+                while c.recv(65536):
+                    pass
+            except OSError:
+                pass
+            c.close()
+    # two hundred connections at once that say nothing, and two hundred that ask for the page and leave at once
+    idle = [socket.create_connection(("127.0.0.1", port), timeout=5) for _ in range(200)]
+    time.sleep(0.5)
+    for c in idle:
+        c.close()
+    for _ in range(200):
+        c = socket.create_connection(("127.0.0.1", port), timeout=5)
+        c.sendall(b"GET / HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n")
+        c.close()
+    time.sleep(1.5)
+    got = sockets()
+    r.check("budget: the driver counts the server's sockets", got is not None, str(got))
+    if got:
+        opened, peak, budget = got
+        r.check(f"budget: through page loads, a burst of 200 idle connections and 200 that leave at once, the server had at most {budget} sockets open "
+                f"(it had {peak}): the console's socket driver has buffers for that many", peak <= budget, f"peak {peak} budget {budget}")
+        r.check("budget: and at least a listener, four clients and one lingering were in use at the peak (the test did load it)", peak >= 5, f"peak {peak}")
+        r.check("budget: afterwards only the listener is open", opened == 1, f"open {opened}")
     finish(r, srv)
     return r.rows
 
@@ -1351,7 +1408,7 @@ def sc_fuzz(ctx):
     return r.rows
 
 
-SCENARIOS = [sc_basic, sc_methods, sc_limits, sc_garbage, sc_host, sc_subnet, sc_full, sc_timeout, sc_silent_peers, sc_sse, sc_skip,
+SCENARIOS = [sc_basic, sc_budget, sc_methods, sc_limits, sc_garbage, sc_host, sc_subnet, sc_full, sc_timeout, sc_silent_peers, sc_sse, sc_skip,
              sc_chop, sc_stalled, sc_peers_leave, sc_pipeline, sc_fresh, sc_addr, sc_ports, sc_no_network, sc_lifecycle, sc_log_gates,
              sc_curl, sc_fuzz, sc_stats]
 

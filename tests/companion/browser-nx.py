@@ -83,34 +83,34 @@ if not m or not lan:
     ryu.kill()
     sys.exit(1)
 port = int(m.group(1))
+import http.client  # noqa: E402
+import threading  # noqa: E402
+
+sys.path.insert(0, str(ROOT / "tests/companion"))
+import browser_lib  # noqa: E402
+
+
+def keep_asking():
+    """The game samples only while a client asks (and pauses inside pause-ms): ask until the browser does."""
+    while not stop_asking.is_set():
+        try:
+            c = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+            c.request("GET", "/api/state")
+            c.getresponse().read()
+            c.close()
+        except OSError:
+            pass
+        time.sleep(0.4)
+
+
+stop_asking = threading.Event()
+threading.Thread(target=keep_asking, daemon=True).start()
 check("the guest reached the first hold", wait_for(lambda: re.search(r"# HOLD 1\b", stdout()), 300) is not None)
 time.sleep(1.5)
-
-
-def browse(name, url, extra=()):
-    r = subprocess.run(["node", str(ROOT / "tools/companion/browser-check.mjs"), url, "--seconds", "9", "--shot", str(OUT / f"browser-{name}.png"), *extra],
-                       capture_output=True, text=True, timeout=120)
-    try:
-        report = json.loads(r.stdout)
-    except ValueError:
-        check(f"{name}: the browser ran", False, (r.stdout + r.stderr)[:300])
-        return None
-    (OUT / f"browser-{name}.json").write_text(json.dumps(report, indent=1))
-    return report
-
-
-def judge(name, rep):
-    if rep is None:
-        return
-    by = {q["url"].split("?")[0]: q for q in rep["requests"]}
-    check(f"{name}: / arrived whole", by.get("/", {}).get("status") == 200 and by.get("/", {}).get("finished") and not by.get("/", {}).get("failed"), str(by.get("/")))
-    for path, kind in (("/app.css", "the stylesheet"), ("/app.js", "the script")):
-        q = by.get(path, {})
-        check(f"{name}: {kind} was asked for, answered 200 and finished", q.get("status") == 200 and q.get("finished") and not q.get("failed"), str(q))
-    check(f"{name}: /api/state or /api/events was asked for and answered", any(q["url"].startswith(("/api/state", "/api/events")) and q.get("status") == 200 for q in rep["requests"]))
-    pg = rep["page"]
-    check(f"{name}: the script ran and the page shows the game (a style, a place, a live link)", pg.get("scriptRan") and pg.get("sheets", 0) >= 1 and bool(pg.get("place")) and pg.get("link") == "Live", json.dumps(pg)[:300])
-    check(f"{name}: no request failed and the console has no error", all(not q.get("failed") for q in rep["requests"]) and not rep["consoleErrors"], json.dumps([q for q in rep["requests"] if q.get("failed")] + rep["consoleErrors"])[:400])
+stop_asking.set()
+time.sleep(0.5)
+judge = lambda name, rep: browser_lib.judge(check, name, rep)  # noqa: E731
+browse = lambda name, url: browser_lib.browse(name, url, OUT)  # noqa: E731
 
 
 judge("lan", browse("lan", f"http://{lan.group(1)}:{port}/"))
