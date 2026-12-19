@@ -54,6 +54,9 @@ void input_suppress_held(void)
     suppressed |= held;
 }
 
+#ifndef __SWITCH__
+/* Host tests: ESM_KEYLOG=PATH writes "frame keys phone-keys" (hex) for every frame the keys of KEYINPUT changed, the phone's
+ * presses included (docs/COMPANION.md 11.5.4): the whole input of a run, which a replay of plain buttons reproduces. Read once. */
 static FILE *keylog;
 static int keylog_state; /* 0 not asked, 1 open, -1 off */
 
@@ -78,6 +81,7 @@ static void keylog_write(uint16_t keys, uint16_t synth)
     fprintf(keylog, "%u %03x %03x\n", (unsigned)frame_count(), keys, synth);
     fflush(keylog);
 }
+#endif
 
 #define SYNTHETIC_MASK (INPUT_A | INPUT_B | INPUT_RIGHT | INPUT_LEFT | INPUT_UP | INPUT_DOWN)
 
@@ -100,8 +104,10 @@ void input_write_keyinput(uint16_t physical)
         }
     }
     keys |= synthetic;
-    if (keylog_requested()) /* prototype and tests: ESM_KEYLOG=PATH writes "frame actions synthetic" for every frame with a key down */
+#ifndef __SWITCH__
+    if (keylog_requested())
         keylog_write(keys, synthetic);
+#endif
     held = physical;
     shortcut = PORT_SHORTCUT_NONE;
     if (pressed & INPUT_X) {

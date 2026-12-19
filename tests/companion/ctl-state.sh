@@ -24,4 +24,19 @@ timeout 600 gdb -batch -x "$HERE/ctl-state.gdb" --args "$BUILD/esmeralda" --head
 check "ctl-state: the double battle's menus, the battle types and the target cycles under gdb ran" grep -q '^C slot=' "$OUT/gdb.out"
 check "ctl-state: the view of the executor is pret's own controller state, battler and cursor at every hook; no question in a Safari, Wally, link or recorded battle; the targets are the game's own cycle" \
   python3 -I "$HERE/ctl_state.py" check "$OUT/gdb.out"
+
+# The server thread says "killed" (thirty wrong PINs); the game thread, at its next frame, turns the setting off, drops the PIN
+# from settings.txt and says so on the PORT page (PORT_PIN_VOID).
+python3 -I "$ROOT/tools/save-fixture.py" "$OUT/base/base.sav" "$OUT/kill.sav" flag:FLAG_SYS_POKENAV_GET
+printf '# a comment\nfuture_key=7\ncompanion_pin=482916\ncompanion_control=on\n' > "$OUT/kill.txt"
+timeout 300 gdb -batch -x "$HERE/ctl-kill.gdb" --args "$BUILD/esmeralda" --headless --mute --save "$OUT/kill.sav" --settings "$OUT/kill.txt" \
+  --replay "$HERE/map.replay" --replay-out "$OUT/kill" --companion-port 0 > "$OUT/kill.out" 2> "$OUT/kill.err"
+check "ctl-kill: control was on, the server's kill turned it off for every thread at once" bash -c \
+  'grep -q "^BEFORE control=1 enabled=1" "$1" && grep -q "^AFTER-KILL-CALL enabled=0" "$1"' _ "$OUT/kill.out"
+check "ctl-kill: the game thread's next frames turned the setting off and voided the PIN (the PORT page says NEW PIN NEEDED)" \
+  grep -q '^AFTER pin=2 control=0 enabled=0' "$OUT/kill.out"
+check "ctl-kill: settings.txt says companion_control=off, has no PIN and keeps the other lines" bash -c \
+  'grep -qx companion_control=off "$1" && ! grep -q companion_pin "$1" && grep -qx "# a comment" "$1" && grep -qx future_key=7 "$1"' _ "$OUT/kill.txt"
+check "ctl-kill: the log says the control was killed, and holds neither PIN" bash -c \
+  'grep -q "^companion: control killed" "$1" && ! grep -q 482916 "$1"' _ "$OUT/kill.err"
 exit "$failed"
