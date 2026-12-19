@@ -12,6 +12,10 @@
 #           silent clients, the server OFF (no socket, no thread, the same
 #           pictures, run log and trace), the setting starting it at boot
 #   page    the page's own fixtures (tests/companion/fixtures) pass the schema
+# v2 added: net also tests phone control's routes against a fake game thread (the PIN, the tokens, the lockouts, every
+# refusal of a POST, the body parser fuzzed); state the Hoenn map (the marks and the cell against pret, GET /api/region against
+# gbagfx) and the control's part of the snapshot; ctl.sh a battle won from HTTP commands, single and double, with the proof
+# that the game cannot tell them from buttons; ctl-state.sh the executor's view of the controller against pret's own variables.
 # v1.1 added to these: state checks the window frame, the contest conditions, the Area strip, the stat stages
 # (stages.replay and a gdb run), the pictures against pret's gbagfx (art.py), the LZ77 decoder and the QR code
 # (lz_test.c, qr_test.c, qr_overlay_test.c); net checks the picture routes and the socket budget (the server
@@ -47,6 +51,16 @@ else
   echo "FAIL e2e: state.sh did not leave the fixture save"
   failed=1
 fi
+
+# Phone control (v2): the battle played from HTTP, and the executor under gdb. Each runs the game headless a few times.
+"$HERE/ctl.sh" "$BUILD" "$OUT/ctl" > "$OUT/ctl.log" 2>&1
+ctl_status=$?
+cat "$OUT/ctl.log"
+if [[ $ctl_status -ne 0 ]]; then echo "FAIL ctl (exit $ctl_status)"; failed=1; else echo "PASS ctl"; fi
+"$HERE/ctl-state.sh" "$BUILD" "$OUT/ctl-state" > "$OUT/ctl-state.log" 2>&1
+ctl_state_status=$?
+cat "$OUT/ctl-state.log"
+if [[ $ctl_state_status -ne 0 ]]; then echo "FAIL ctl-state (exit $ctl_state_status)"; failed=1; else echo "PASS ctl-state"; fi
 
 # The page's fixtures: English and Portuguese, with the QoL gates their names say.
 for f in "$HERE"/fixtures/*.json; do

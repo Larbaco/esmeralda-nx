@@ -1,6 +1,6 @@
-# Phone control, the baseline (tests/companion/ctl_proto.py): the same wild battle as ctl.replay, played with
+# Phone control, the baseline (tests/companion/ctl.py): the same wild battle as ctl.replay, played with
 # button presses (three turns by hand, then the automatic player) instead of the phone's taps. Route 102's grass
-# from tests/companion/ctl_proto.py's fixture save.
+# from tests/companion/ctl.py's fixture save.
 press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
 press START until task:main_menu.c:Task_HandleMainMenuInput max 600
 press A until cb2=CB2_Overworld max 2000

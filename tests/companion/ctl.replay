@@ -1,4 +1,4 @@
-# Phone control (tests/companion/ctl_proto.py): the same wild battle as ctl-base.replay, but from the first menu the
+# Phone control (tests/companion/ctl.py): the same wild battle as ctl-base.replay, but from the first menu the
 # replay presses nothing: the phone's taps, sent over HTTP, are the player. Route 102's grass from the fixture save.
 press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
 press START until task:main_menu.c:Task_HandleMainMenuInput max 600

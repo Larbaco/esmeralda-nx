@@ -21,6 +21,8 @@
 #   7  the icons of companion_state_icon and the other pictures of companion_state_art
 #      (gdb on the host build; the pictures against pret's own gbagfx)
 #   8  stat stages: held until the game asks the player again (gdb on the host build)
+#   9  v2: the Hoenn map (where.cell and where.marks against pret's data and the save's flags, 30 places, GET /api/region
+#      against gbagfx) and phone control's part of the snapshot (ctl and the PIN's masking)
 # Every line of every log passes docs/companion.schema.json and the rules of
 # tools/companion/check-schema.py. COMPANION_FIXTURES=DIR also writes the
 # fixtures of docs/evidence/companion/ (state-*.json) there.
@@ -402,6 +404,57 @@ EOF_GDB
 else
   echo "SKIP stages: gdb is not installed"
 fi
+
+# --- 9. v2: the Hoenn map, and phone control's part of the snapshot ------------------------------------------------
+# where.cell and where.marks (docs/COMPANION.md 11.4.2, 11.8) exist only with the PokeNav; the marks are the towns the save
+# has visited and the two landmarks its flags allow, the cell is where the game's own function puts the icon.
+VISITED=(flag:FLAG_VISITED_LITTLEROOT_TOWN flag:FLAG_VISITED_OLDALE_TOWN flag:FLAG_VISITED_PETALBURG_CITY
+         flag:FLAG_VISITED_RUSTBORO_CITY flag:FLAG_VISITED_SLATEPORT_CITY flag:FLAG_VISITED_DEWFORD_TOWN)
+fixture map flag:FLAG_SYS_POKENAV_GET "${VISITED[@]}" warp:MAP_ROUTE104:25:16
+fixture mapfront flag:FLAG_SYS_POKENAV_GET "${VISITED[@]}" flag:FLAG_LANDMARK_BATTLE_FRONTIER flag:FLAG_LANDMARK_SOUTHERN_ISLAND warp:MAP_ROUTE104:25:16
+fixture nomap "${VISITED[@]}" warp:MAP_ROUTE104:25:16
+CONTROL='companion_control=on\ncompanion_pin=482916\n'
+check "map: the replay on a save with the PokeNav and six visited places passes" run map "$HERE/map.replay" "$OUT/map.sav" ""
+check "map: valid, and no ctl and no battler ids with phone control off" snaps --lang en --control off "$(log map)"
+check "map: the marks are the sixteen towns and cities with the save's visited flags, no Frontier and no Southern Island, the cell a tile of the picture"   python3 -I "$HERE/expect_region.py" marks "$(log map)" "$OUT/map.sav" "$PRET"
+check "map: the cell of Route 104 is the game's own answer, [1, 9] (the top of the route's column, under Rustboro)" has map \
+  'd["where"] and d["where"]["map"] == "ROUTE 104" and d["where"]["cell"] == [1, 9]'
+check "map: the visited places have f 1 and the others f 0" has map \
+  'd["where"] and [m["f"] for m in d["where"]["marks"]][:3] == [1, 1, 1] and [m["f"] for m in d["where"]["marks"]].count(1) == 6'
+check "map pt: the same on a Portuguese run, with the game's Portuguese names (VILA LITTLEROOT)" run map-pt "$HERE/map.replay" "$OUT/map.sav" "$PT"
+check "map pt: valid, and the first mark is named in Portuguese" bash -c 'python3 -I "$1" --lang pt-BR --control off "$2" && python3 -I -c "
+import json, sys
+docs = [json.loads(l) for l in open(sys.argv[1])]
+sys.exit(0 if any(d[\"where\"] and d[\"where\"].get(\"marks\") and d[\"where\"][\"marks\"][0][\"n\"].startswith(\"VILA\") for d in docs) else 1)" "$2"' _ "$CHECK" "$(log map-pt)"
+check "frontier: the replay on a save with both landmark flags passes" run mapfront "$HERE/map.replay" "$OUT/mapfront.sav" ""
+check "frontier: with their flags the Battle Frontier (f 1) and the Southern Island (f 0) are marked, 18 marks; without, 16" \
+  bash -c 'python3 -I "$1" marks "$2" "$3" "$4" && python3 -I -c "
+import json, sys
+d = [json.loads(l) for l in open(sys.argv[1])][-1][\"where\"][\"marks\"]
+sys.exit(0 if [m[\"s\"] for m in d][-2:] == [85, 86] and d[-2][\"f\"] == 1 and d[-1][\"f\"] == 0 and len(d) == 18 else 1)" "$2"' _ \
+  "$HERE/expect_region.py" "$(log mapfront)" "$OUT/mapfront.sav" "$PRET"
+check "nomap: the same save without the PokeNav passes" run nomap "$HERE/map.replay" "$OUT/nomap.sav" ""
+check "nomap: valid, and no snapshot has a cell or marks (the v1.1 snapshot)" bash -c 'python3 -I "$1" --lang en --control off "$2" && python3 -I "$3" marks "$2" "$4" "$5"' _ \
+  "$CHECK" "$(log nomap)" "$HERE/expect_region.py" "$OUT/nomap.sav" "$PRET"
+check "nomap: ... and none has the word cell or marks at all" not grep -qE '"(cell|marks)"' "$(log nomap)"
+check "positions: thirty places (towns, routes, caves, indoors, the sea, the S.S. Tidal): the icon is where pret's rules put it" \
+  python3 -I "$HERE/expect_region.py" positions "$BUILD" "$OUT/positions" "$OUT/base.sav" "$PRET"
+if command -v gdb > /dev/null; then
+  mkdir -p "$OUT/region"
+  python3 -I "$HERE/region.py" gdb "$OUT/region" > "$OUT/region/region.gdb"
+  printf '' > "$OUT/region/settings.txt"
+  timeout 120 gdb -batch -x "$OUT/region/region.gdb" --args "$BUILD/esmeralda" --headless --mute --frames 30 --settings "$OUT/region/settings.txt" \
+    --companion-log "$OUT/region/region.log" > "$OUT/region/region.out" 2>&1 || true
+  check "region: GET /api/region's answer is pret's own tiles, palette, map, grid and section rectangles (gbagfx, map.bin, the layout)" \
+    python3 -I "$HERE/region.py" check "$OUT/region" "$PRET"
+else
+  echo "SKIP region: gdb is not installed"
+fi
+check "control on: the field replay with PHONE CONTROL on and its PIN in settings.txt passes" run ctl-on "$HERE/map.replay" "$OUT/map.sav" "$CONTROL" --companion-port 0
+check "control on: every snapshot has ctl, k null in the field, and passes" snaps --lang en --control on "$(log ctl-on)"
+check "control on: the first line of the settings log masks the PIN, and no file of the run but settings.txt holds it" bash -c \
+  'grep -q "companion_pin=\*\*\*\*\*\*" "$1/stderr.log" && [[ -z "$(grep -rl 482916 "$1" | grep -v settings.txt)" ]]' _ "$OUT/ctl-on"
+check "control off: the same run with PHONE CONTROL off: no ctl, no battler ids" bash -c 'grep -q "\"ctl\"" "$1" && exit 1; exit 0' _ "$(log map)"
 
 if ((failed)); then echo "== companion state: FAILED (logs in $OUT)"; exit 1; fi
 echo "== companion state: all passed"

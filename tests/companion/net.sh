@@ -39,6 +39,10 @@ check "1 the server builds clean (-Wall -Wextra -Wshadow)" build plain \
   -o "$OUT/driver" "$T/driver.c" "$P/companion_net.c" "${LIB[@]}"
 check "1 the same under ASan and UBSan" build asan \
   "$CC" "${WARN[@]}" "${SAN[@]}" -Wl,--wrap=send -o "$OUT/driver-asan" "$T/driver.c" "$P/companion_net.c" "${LIB[@]}"
+# The thirty-wrong-PINs kill cannot be reached in real time (ten wrong PINs lock pairing for 15 minutes), so one extra
+# driver is built with the two lockouts out of the way; nothing else differs (docs/COMPANION.md 11.10).
+check "1 the driver for the kill test builds (AUTH_PEER_FAILS and AUTH_GLOBAL_FAILS out of the way)" build kill \
+  "$CC" "${WARN[@]}" -O2 -g -DAUTH_PEER_FAILS=1000 -DAUTH_GLOBAL_FAILS=1000 -Wl,--wrap=send -o "$OUT/driver-kill" "$T/driver.c" "$P/companion_net.c" "${LIB[@]}"
 check "1 the parser's fuzz harness builds" build fuzz \
   "$CC" "${WARN[@]}" "${SAN[@]}" -o "$OUT/fuzz-parse" "$T/fuzz_parse.c" "${LIB[@]}"
 if [[ "$failed" != 0 ]]; then
@@ -57,9 +61,9 @@ FUZZ_INPUTS="${COMPANION_NET_FUZZ_INPUTS:-150000}"
 fuzz_pid=$!
 
 mkdir -p "$OUT/plain" "$OUT/asan"
-python3 -I "$T/test_net.py" "$OUT/driver" "$OUT/plain" --label plain --alloc > "$OUT/plain.txt" 2>&1 &
+python3 -I "$T/test_net.py" "$OUT/driver" "$OUT/plain" --label plain --alloc --kill-driver "$OUT/driver-kill" > "$OUT/plain.txt" 2>&1 &
 plain_pid=$!
-python3 -I "$T/test_net.py" "$OUT/driver-asan" "$OUT/asan" --label asan --quick > "$OUT/asan.txt" 2>&1 &
+python3 -I "$T/test_net.py" "$OUT/driver-asan" "$OUT/asan" --label asan --quick --kill-driver "$OUT/driver-kill" > "$OUT/asan.txt" 2>&1 &
 asan_pid=$!
 wait "$asan_pid" || failed=1
 wait "$plain_pid" || failed=1

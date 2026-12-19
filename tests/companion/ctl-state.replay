@@ -1,0 +1,19 @@
+# The executor's view of the battle controller (tests/companion/ctl-state.sh, under gdb): COMBUSKEN and MARSHTOMP on Route 104's
+# bridge against the twins, as ctl-double.replay has them. The replay walks the three menus of the first battler by hand
+# (FIGHT, the first move, then it stays at the target choice) so that the executor sees each state for a while.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+walk-to 26 16
+hold RIGHT until !field max 120
+press B until choosing max 3000
+wait 40
+log STATE-ACTION
+press A
+wait 40
+log STATE-MOVE
+press A
+wait 40
+log STATE-TARGET
+wait 400

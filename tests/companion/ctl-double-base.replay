@@ -1,4 +1,4 @@
-# Phone control in a double battle, the baseline (tests/companion/ctl_proto.py double): the same battle as ctl-double.replay
+# Phone control in a double battle, the baseline (tests/companion/ctl.py double): the same battle as ctl-double.replay
 # by BUTTON PRESSES, the automatic player's.
 press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
 press START until task:main_menu.c:Task_HandleMainMenuInput max 600

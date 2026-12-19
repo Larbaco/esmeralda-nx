@@ -21,18 +21,30 @@
 #define AUTH_TOKEN_CHARS 26u /* 16 bytes, base32, no padding */
 #define AUTH_TOKEN_SLOTS 4u
 
-/* The limits (milliseconds), in one place so the doc and the tests quote them. */
+/* The limits (milliseconds), in one place so the doc and the tests quote them. The counts can be set at the compiler's
+ * command line (-DAUTH_PEER_FAILS=1000) for a test that cannot wait half an hour to reach the kill; the shipped build
+ * never does (tests/companion/net.sh builds one extra driver that does, and says so). */
 #define AUTH_TOKEN_IDLE_MS (2u * 3600u * 1000u)      /* a token unused this long dies */
 #define AUTH_TOKEN_LIFE_MS (12u * 3600u * 1000u)     /* and none lives longer than this, used or not */
+#ifndef AUTH_PEER_FAILS
 #define AUTH_PEER_FAILS 5u                           /* wrong PINs in a row from one address before it is locked out */
+#endif
 #define AUTH_PEER_LOCK_MS 30000u                     /* the first lockout; doubles at each further one, up to: */
 #define AUTH_PEER_LOCK_MAX_MS (15u * 60u * 1000u)
+#ifndef AUTH_GLOBAL_FAILS
 #define AUTH_GLOBAL_FAILS 10u                        /* wrong PINs from anyone within the window: pairing stops for all */
+#endif
 #define AUTH_GLOBAL_WINDOW_MS (10u * 60u * 1000u)
 #define AUTH_GLOBAL_LOCK_MS (15u * 60u * 1000u)
+#ifndef AUTH_KILL_FAILS
 #define AUTH_KILL_FAILS 30u                          /* wrong PINs since the PIN was set: control turns itself off */
+#endif
+#ifndef AUTH_CMD_BURST
 #define AUTH_CMD_BURST 20u                           /* commands a token may send at once ... */
+#endif
+#ifndef AUTH_CMD_PER_SEC
 #define AUTH_CMD_PER_SEC 10u                         /* ... and per second after that */
+#endif
 
 /* The server thread's start (and the tests'): everything forgotten. pin: AUTH_PIN_DIGITS ASCII digits (copied), or NULL
  * for none until auth_sync adopts the published one. random: the OS's cryptographic source (companion_os_random). */

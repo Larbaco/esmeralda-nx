@@ -19,6 +19,7 @@
 #include "battle_main.h"
 #include "main.h"
 #include "battle_anim.h"
+#include "pokemon.h"
 #include "util.h"
 #include "constants/battle.h"
 #include "constants/moves.h"
@@ -212,11 +213,13 @@ static bool battle_is_ours(void)
 }
 
 /* The targets HandleInputChooseTarget's cursor can reach (the loops in pret: opponents that are present, the
- * partner, the user only for a move that may select it). A mask of battler ids. */
+ * partner, the user only for a move that may select it). A mask of battler ids. The move is read as pret reads it
+ * there, from the party Pokemon's own move at the menu's cursor (not gBattleMons, which a Mimic or a Transform
+ * changes), so that this set and the cursor's cycle cannot part. */
 static uint8_t reachable_targets(u8 battler)
 {
     uint8_t mask = 0;
-    u16 move = gBattleMons[battler].moves[gMoveSelectionCursor[battler] & 3];
+    u16 move = GetMonData(&gPlayerParty[gBattlerPartyIndexes[battler]], MON_DATA_MOVE1 + (gMoveSelectionCursor[battler] & 3));
 
     for (u8 t = 0; t < gBattlersCount && t < MAX_BATTLERS_COUNT; t++) {
         if (gAbsentBattlerFlags & gBitTable[t])

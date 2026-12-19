@@ -1,4 +1,4 @@
-# Phone control in a double battle (tests/companion/ctl_proto.py double): COMBUSKEN and MARSHTOMP on Route 104's
+# Phone control in a double battle (tests/companion/ctl.py double): COMBUSKEN and MARSHTOMP on Route 104's
 # bridge beside the twins GINA & MIA, as tests/wide-battles2/double.replay has them; the replay presses nothing in the
 # menus, the phone's taps choose each battler's action, move and target. The console's side advances the messages.
 press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000

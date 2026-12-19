@@ -68,15 +68,15 @@ class Results:
 
 
 class Server:
-    def __init__(self, ctx, name, args=(), addr=ADDR):
+    def __init__(self, ctx, name, args=(), addr=ADDR, env=None, driver=None):
         self.ctx = ctx
         self.addr_file = os.path.join(ctx["out"], f"{name}.addr")
         if addr is not None:
             self.set_addr(addr)
         env = dict(os.environ, COMPANION_FAKE_ADDR_FILE=self.addr_file,
                    ASAN_OPTIONS="detect_leaks=1:abort_on_error=0",
-                   UBSAN_OPTIONS="halt_on_error=1:print_stacktrace=1")
-        self.proc = subprocess.Popen([ctx["driver"], *args], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                   UBSAN_OPTIONS="halt_on_error=1:print_stacktrace=1", **(env or {}))
+        self.proc = subprocess.Popen([driver or ctx["driver"], *args], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                      stderr=subprocess.PIPE, env=env)
         self.lines = []  # (monotonic seconds, text)
         self.replies = queue.Queue()
@@ -1408,9 +1408,313 @@ def sc_fuzz(ctx):
     return r.rows
 
 
+# ---- phone control (docs/COMPANION.md 11.3 to 11.6): the routes, the PIN, the tokens, the refusals ---------------------
+
+PIN = "482916"
+CTL_ENV = {"COMPANION_FAKE_CONTROL": "1", "COMPANION_FAKE_PIN": PIN}
+TOKEN_RE = re.compile(r"^[A-Z2-7]{26}$")
+
+
+def post(port, path, body, extra=(), source=None, ctype="application/json", length=None, host="auto", limit_s=8.0):
+    """A POST with a JSON body (a dict, or bytes as they are), and the answer with its JSON in .json (or None)."""
+    data = body if isinstance(body, bytes) else json.dumps(body, separators=(",", ":")).encode()
+    head = [f"Content-Length: {len(data) if length is None else length}"] if length != "none" else []
+    if ctype is not None:
+        head.append(f"Content-Type: {ctype}")
+    got = fetch(port, path, method="POST", host=host, extra=[*head, *extra], body=data, source=source, limit_s=limit_s)
+    try:
+        got.json = json.loads(got.body)
+    except ValueError:
+        got.json = None
+    return got
+
+
+def pair(port, pin=PIN, **kw):
+    return post(port, "/api/pair", {"pin": pin}, **kw)
+
+
+def do(port, token, **fields):
+    return post(port, "/api/do", fields, extra=[f"X-Companion-Token: {token}"] if token else [])
+
+
+def sc_ctl_off(ctx):
+    """Control OFF (the default) is v1.1's route table: a POST to any path is 405, none of v2's routes exists."""
+    r = Results(ctx["label"], "ctl-off")
+    srv = Server(ctx, "ctl-off", ["--port", "0"])
+    port = srv.port()
+    for path in ["/api/pair", "/api/do", "/api/unpair", "/api/region", "/api/state", "/api/events", "/api/health", "/", "/nothing"]:
+        got = post(port, path, {"pin": PIN})
+        r.check(f"POST {path} is 405 with Allow: GET", got.status == 405 and got.headers.get("allow") == "GET", got.raw[:80])
+    for path in ["/api/pair", "/api/do", "/api/unpair"]:
+        got = fetch(port, path)
+        r.check(f"GET {path} is 404 (no such route)", got.status == 404, got.raw[:60])
+    got = fetch(port, "/api/state")
+    r.check("the snapshot has no ctl while control is off", b'"ctl"' not in got.body, got.body[:100])
+    r.check("no log line mentions a pair or a ctl", srv.find(r"companion: (pair|ctl|pin)") == [])
+    finish(r, srv)
+    return r.rows
+
+
+def sc_ctl_pair(ctx):
+    """POST /api/pair: the PIN, the token, every refusal of the headers and the body, the lockouts."""
+    r = Results(ctx["label"], "ctl-pair")
+    srv = Server(ctx, "ctl-pair", ["--port", "0"], env=CTL_ENV, addr="127.0.0.9/8")  # every 127.x address is on the console's subnet
+    port = srv.port()
+    srv.cmd("ctlmode stale")
+    got = pair(port, "000000")
+    r.check("a wrong PIN is 401 with the tries left", got.status == 401 and got.json == {"v": 2, "e": "pin", "left": 4}, got.raw[:120])
+    got = pair(port, "12345")
+    r.check("five digits are a wrong PIN too", got.status == 401 and got.json.get("left") == 3, got.raw[:120])
+    got = pair(port, "48291a")
+    r.check("six characters that are not all digits are a wrong PIN too", got.status == 401 and got.json.get("left") == 2, got.raw[:120])
+    got = pair(port)
+    tok = got.json.get("tok") if got.json else None
+    r.check("the right PIN pairs: 200, a token of 26 base32 characters, a lifetime of 12 hours",
+            got.status == 200 and tok and TOKEN_RE.match(tok) and got.json.get("ttl") == 43200 and got.json.get("v") == 2, got.raw[:200])
+    r.check("the answer is JSON and no-store", got.headers.get("content-type") == "application/json" and got.headers.get("cache-control") == "no-store")
+    got = pair(port, "000000")
+    r.check("a right PIN resets the count of wrong ones (4 left again)", got.json.get("left") == 4, got.raw[:120])
+    tok2 = pair(port).json["tok"]
+    r.check("a second pairing gives another token", tok2 != tok and TOKEN_RE.match(tok2))
+    r.check("the game thread was told to restart each token's sequence", srv.cmd("ctl").count("forgets=2") == 1, srv.cmd("ctl"))
+
+    # the refusals of the request
+    for name, kw, status in [
+        ("a foreign Origin", dict(extra=["Origin: http://evil.example"]), 403),
+        ("an Origin of this host on another scheme", dict(extra=[f"Origin: https://127.0.0.1:{port}"]), 403),
+        ("Origin: null (a sandboxed page)", dict(extra=["Origin: null"]), 403),
+        ("a page of another port of the same host", dict(extra=[f"Origin: http://127.0.0.1:{port + 1}"]), 403),
+        ("no Content-Type", dict(ctype=None), 415),
+        ("Content-Type: text/plain", dict(ctype="text/plain"), 415),
+        ("Content-Type: application/jsonx", dict(ctype="application/jsonx"), 415),
+        ("Content-Type: application/x-www-form-urlencoded (a plain HTML form)", dict(ctype="application/x-www-form-urlencoded"), 415),
+        ("no Content-Length", dict(length="none"), 411),
+        ("a Content-Length that is not a number", dict(length="abc"), 411),
+        ("a negative Content-Length", dict(length="-5"), 411),
+        ("a Content-Length of 161", dict(length=161), 413),
+        ("a Content-Length of 4 MB", dict(length=4000000), 413),
+    ]:
+        got = pair(port, **kw)
+        r.check(f"/api/pair with {name} is {status}", got.status == status, got.raw[:100])
+    got = pair(port, extra=[f"Origin: http://127.0.0.1:{port}"])
+    r.check("an Origin that is this host's own is accepted", got.status == 200, got.raw[:100])
+    got = pair(port, ctype="application/json; charset=utf-8")
+    r.check("Content-Type: application/json; charset=utf-8 is accepted", got.status == 200, got.raw[:100])
+    got = pair(port, host="evil.example")
+    r.check("a Host that is not this console's is 403 (DNS rebinding)", got.status == 403, got.raw[:100])
+    for name, body in [("not JSON", b"hello"), ("an array", b'["482916"]'), ("a number", b'{"pin":482916}'), ("no pin", b"{}"),
+                       ("an extra key", b'{"pin":"482916","x":1}'), ("a nested object", b'{"pin":{"a":"b"}}'), ("an escape", b'{"pin":"48\\u0032916"}'),
+                       ("a duplicate key", b'{"pin":"482916","pin":"482916"}'), ("an empty body", b""), ("a NUL", b'{"pin":"48\x002916"}'),
+                       ("a trailing comma", b'{"pin":"482916",}'), ("a pin of 30 letters", b'{"pin":"' + b"a" * 30 + b'"}')]:
+        got = post(port, "/api/pair", body)
+        r.check(f"/api/pair with {name} is 400 (and does not count as a wrong PIN)", got.status == 400, got.raw[:100])
+    got = pair(port, "000000")
+    r.check("none of those counted: the same count as before", got.json.get("left") == 4, got.raw[:100])
+
+    # a body split across reads, and one that never ends
+    s = connect(port)
+    body = b'{"pin":"482916"}'
+    s.sendall(f"POST /api/pair HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Type: application/json\r\nContent-Length: {len(body)}\r\n\r\n".encode() + body[:5])
+    time.sleep(0.3)
+    s.sendall(body[5:])
+    raw, _, _ = read_all(s)
+    s.close()
+    got = Resp(raw)
+    r.check("a body that arrives in two pieces pairs", got.status == 200, raw[:100])
+    s = connect(port)
+    s.sendall(f"POST /api/pair HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Type: application/json\r\nContent-Length: 16\r\n\r\n".encode() + b'{"pin":')
+    raw, seconds, _ = read_all(s, 6.0)
+    s.close()
+    r.check("a body that never finishes is 408 after about two seconds", Resp(raw).status == 408 and 1.5 <= seconds <= 3.5, (raw[:60], seconds))
+    got = raw_exchange(port, f"POST /api/pair HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Type: application/json\r\nContent-Length: 16\r\n\r\n".encode() + b'{"pin":"482916"}EXTRA-BYTES')
+    r.check("bytes after the body are ignored", got.status == 200, got.raw[:80])
+    got = raw_exchange(port, f"POST /api/pair HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\n\r\n10\r\n".encode() + b'{"pin":"482916"}\r\n0\r\n\r\n')
+    r.check("a chunked body (no Content-Length) is 411", got.status == 411, got.raw[:80])
+
+    log = "\n".join(line for _, line in srv.lines)
+    r.check("the log says pair ok and pair wrong, with the token's slot and never its text",
+            all(w in log for w in ("pair ok peer=127.0.0.1 token=#0", "pair wrong peer=127.0.0.1")) and tok not in log and tok2 not in log)
+    r.check("the PIN is in no line of the log", PIN not in log)
+    finish(r, srv)
+    return r.rows
+
+
+def sc_ctl_lock(ctx):
+    """The lockouts: five wrong PINs from one address lock it, ten from anybody lock pairing for everybody."""
+    r = Results(ctx["label"], "ctl-lock")
+    srv = Server(ctx, "ctl-lock", ["--port", "0"], env=CTL_ENV, addr="127.0.0.9/8")
+    port = srv.port()
+    # lockouts: five wrong from one address, then it is locked; another address is not; ten from anybody lock all
+    for i in range(4):
+        pair(port, f"00000{i + 1}", source="127.0.0.2")
+    got = pair(port, "000009", source="127.0.0.2")
+    wait = got.json.get("wait", 0) if got.json else 0
+    r.check("the fifth wrong PIN from an address locks it: 429, the wait, Retry-After", got.status == 429 and got.json.get("e") == "locked"
+            and 1 <= wait <= 30 and got.headers.get("retry-after") == str(wait), got.raw[:200])
+    got = pair(port, source="127.0.0.2")
+    r.check("a locked-out address is refused even with the right PIN", got.status == 429, got.raw[:100])
+    got = pair(port, source="127.0.0.3")
+    r.check("another address is not locked", got.status == 200, got.raw[:100])
+    for i in range(4):
+        pair(port, f"1{i:05d}", source="127.0.0.4")
+    pair(port, "100005", source="127.0.0.5")
+    got = pair(port, source="127.0.0.6")
+    r.check("ten wrong PINs from anybody lock pairing for everybody (429, a long Retry-After)",
+            got.status == 429 and int(got.headers.get("retry-after", 0)) > 800, got.raw[:200])
+    log = "\n".join(line for _, line in srv.lines)
+    r.check("the log says peer-lock and global-lock, with the address and the count", all(w in log for w in ("pair peer-lock peer=127.0.0.2", "pair global-lock")))
+    r.check("the PIN is in no line of the log", PIN not in log)
+    finish(r, srv)
+    return r.rows
+
+
+def sc_ctl_do(ctx):
+    """POST /api/do and /api/unpair: the token, the body, what the game thread answers, the rate, a new PIN, control off."""
+    r = Results(ctx["label"], "ctl-do")
+    srv = Server(ctx, "ctl-do", ["--port", "0"], env=CTL_ENV)
+    port = srv.port()
+    tok = pair(port).json["tok"]
+    tok_b = pair(port).json["tok"]
+    n = [0]
+
+    def send(act, tk=None, q=7, m=None, t=None, n_=None):
+        n[0] += 1
+        fields = {"n": n[0] if n_ is None else n_, "q": q, "a": act}
+        if m is not None:
+            fields["m"] = m
+        if t is not None:
+            fields["t"] = t
+        return do(port, tok if tk is None else tk, **fields)
+
+    r.check("no token is 401", do(port, None, n=1, q=0, a="fight").status == 401)
+    r.check("a made-up token is 401", do(port, "A" * 26, n=1, q=0, a="fight").status == 401)
+    r.check("a token of 25 characters is 401", do(port, tok[:25], n=1, q=0, a="fight").status == 401)
+    r.check("a token that differs in its last character is 401", do(port, tok[:25] + ("A" if tok[25] != "A" else "B"), n=1, q=0, a="fight").status == 401)
+    r.check("a 401 does not tell which half was wrong", do(port, "A" * 26, n=1, q=0, a="fight").json == {"v": 2, "e": "token"})
+    for mode in ["stale", "ok", "dup", "busy", "bad"]:
+        srv.cmd(f"ctlmode {mode}")
+        got = send("fight")
+        r.check(f"the game thread's answer {mode} reaches the phone with its n", got.status == 200 and got.json == {"v": 2, "n": n[0], "r": mode}, got.raw[-120:])
+    srv.cmd("ctlmode ok")
+    for act, kw, expect in [("fight", {}, "1,7,0,1,0"), ("bag", {}, "1,7,0,2,0"), ("mon", {}, "1,7,0,3,0"), ("run", {}, "1,7,0,4,0"),
+                            ("move", {"m": 2}, "1,7,0,5,2"), ("target", {"t": 3}, "1,7,0,6,3"), ("back", {}, "1,7,0,7,0")]:
+        got = send(act, **kw)
+        rep = srv.cmd("ctl")
+        last = rep.split("last=")[1].split(",")
+        r.check(f"{act} {kw or ''} reaches the game as act {expect.split(',')[3]} arg {expect.split(',')[4]}, slot 0, q 7",
+                got.json.get("r") == "ok" and last[1:] == expect.split(",")[1:] and int(last[0]) == n[0], (got.raw[-80:], rep))
+    time.sleep(1.6)
+    for name, body in [("not JSON", b"hello"), ("an array", b"[1]"), ("a nested object", b'{"n":1,"q":0,"a":{"x":1}}'), ("n of zero", b'{"n":0,"q":0,"a":"fight"}'),
+                       ("n of ten digits", b'{"n":1000000000,"q":0,"a":"fight"}'), ("a negative n", b'{"n":-1,"q":0,"a":"fight"}'),
+                       ("a fractional n", b'{"n":1.5,"q":0,"a":"fight"}'), ("n as a string", b'{"n":"1","q":0,"a":"fight"}'),
+                       ("q of 65536", b'{"n":9,"q":65536,"a":"fight"}'), ("no q", b'{"n":9,"a":"fight"}'), ("no a", b'{"n":9,"q":0}'),
+                       ("an unknown action", b'{"n":9,"q":0,"a":"flee"}'), ("an upper-case action", b'{"n":9,"q":0,"a":"FIGHT"}'),
+                       ("move without m", b'{"n":9,"q":0,"a":"move"}'), ("m of 4", b'{"n":9,"q":0,"a":"move","m":4}'),
+                       ("m with fight", b'{"n":9,"q":0,"a":"fight","m":0}'), ("target without t", b'{"n":9,"q":0,"a":"target"}'),
+                       ("t of 4", b'{"n":9,"q":0,"a":"target","t":4}'), ("t with move", b'{"n":9,"q":0,"a":"move","m":0,"t":1}'),
+                       ("an unknown key", b'{"n":9,"q":0,"a":"fight","z":1}'), ("a duplicate key", b'{"n":9,"n":9,"q":0,"a":"fight"}'),
+                       ("seven keys", b'{"n":9,"q":0,"a":"fight","m":1,"t":1,"x":1,"y":1}'), ("an escape in a string", b'{"n":9,"q":0,"a":"fi\\u0067ht"}'),
+                       ("a key of four letters", b'{"n":9,"q":0,"a":"fight","abcd":1}'), ("a key in capitals", b'{"N":9,"q":0,"a":"fight"}')]:
+        if body == b'{"n":9,"q":65536,"a":"fight"}':
+            time.sleep(1.6)  # a command costs one of the token's 20, refilled 10 a second, even when its body is refused
+        before = srv.cmd("ctl")
+        got = post(port, "/api/do", body, extra=[f"X-Companion-Token: {tok}"])
+        r.check(f"/api/do with {name} is 400 and reaches no game", got.status == 400 and srv.cmd("ctl") == before, (got.raw[-100:], before))
+    time.sleep(1.2)
+    got = post(port, "/api/do", b'{ "n" : 77 , "q" : 3 , "a" : "fight" }\r\n', extra=[f"X-Companion-Token: {tok}"])
+    r.check("white space between the tokens of the body is fine", got.status == 200 and got.json["n"] == 77, got.raw[-100:])
+    got = post(port, "/api/do", {"n": 78, "q": 3, "a": "fight"}, extra=[f"X-Companion-Token: {tok}", "Origin: http://evil.example"])
+    r.check("a foreign Origin is 403 (a page of another site cannot play)", got.status == 403, got.raw[:100])
+    got = post(port, "/api/do", {"n": 78, "q": 3, "a": "fight"}, extra=[f"X-Companion-Token: {tok}"], ctype="text/plain")
+    r.check("a command that is not application/json is 415", got.status == 415, got.raw[:100])
+
+    # the other token is independent, and unpair revokes only the one that asks
+    r.check("the second token works", send("fight", tk=tok_b).status == 200)
+    got = post(port, "/api/unpair", {}, extra=[f"X-Companion-Token: {tok_b}"])
+    r.check("unpair: 200", got.status == 200 and got.json == {"v": 2}, got.raw[-80:])
+    r.check("unpair: that token is gone (401) and the other is not", send("fight", tk=tok_b).status == 401 and send("fight").status == 200)
+    r.check("unpair needs a token", post(port, "/api/unpair", {}).status == 401)
+    r.check("unpair takes an empty object only", post(port, "/api/unpair", {"x": 1}, extra=[f"X-Companion-Token: {tok}"]).status == 400)
+    r.check("a GET of /api/do or /api/unpair is 404", fetch(port, "/api/do").status == 404 and fetch(port, "/api/unpair").status == 404)
+
+    # a command the game thread does not answer: the phone is told "timeout" after 500 ms; the ring of 8 fills; busy
+    srv.cmd("ctlmode hold")
+    time.sleep(1.6)
+    t0 = time.monotonic()
+    got = send("fight")
+    waited = time.monotonic() - t0
+    r.check("a command the game never answers is answered 'timeout' after about 500 ms", got.json.get("r") == "timeout" and 0.4 <= waited <= 1.3, (got.raw[-60:], waited))
+    seen = [got.json.get("r")]
+    for _ in range(12):
+        seen.append(send("fight").json.get("r") or "?")
+    time.sleep(0.01)
+    codes = [send("fight").status]
+    r.check("with the ring of eight full the server answers 503 busy and does not wait", 503 in codes and "timeout" in seen, (seen, codes))
+    srv.cmd("ctlmode ok")
+    time.sleep(0.2)
+
+    # the token's rate: a burst of 20, then 10 a second
+    time.sleep(2.2)  # the budget refills first
+    results = [send("fight").status for _ in range(40)]
+    r.check("40 commands at once: the burst of 20 passes and the rest is 429", results[:19] == [200] * 19 and results.count(429) >= 15, results)
+    got = send("fight")
+    r.check("a 429 for a rate is {\"e\":\"rate\"}", got.status == 429 and got.json == {"v": 2, "e": "rate"}, got.raw[-80:])
+    time.sleep(1.2)
+    r.check("the budget comes back", send("fight").status == 200)
+
+    # a new PIN: every token dies, the old PIN is wrong, the new one pairs
+    mark = srv.mark()
+    srv.cmd("pin 135790")
+    time.sleep(0.2)
+    r.check("a new PIN: the old token is 401", send("fight").status == 401)
+    r.check("a new PIN: the old PIN is wrong and the new one pairs", pair(port, PIN).status == 401 and pair(port, "135790").status == 200)
+    r.check("the log says a new PIN is in force", srv.seen(r"companion: pin: a new PIN is in force", since=mark) != [])
+    tok = pair(port, "135790").json["tok"]
+    r.check("the new token plays", send("fight").status == 200)
+
+    # control off: every token goes, every POST is 405; on again: the old token is still dead
+    mark = srv.mark()
+    srv.cmd("control off")
+    got = post(port, "/api/do", {"n": 999, "q": 0, "a": "fight"}, extra=[f"X-Companion-Token: {tok}"])
+    r.check("control off: POST /api/do is 405 Allow: GET", got.status == 405 and got.headers.get("allow") == "GET", got.raw[:80])
+    r.check("control off: POST /api/pair is 405", pair(port, "135790").status == 405)
+    r.check("control off: the log says every token was revoked", srv.seen(r"companion: control off: every token revoked", since=mark) != [])
+    srv.cmd("control on")
+    r.check("control on again: the token from before is dead (401)", send("fight").status == 401)
+    r.check("control on again: pairing works with the PIN", pair(port, "135790").status == 200)
+    log = "\n".join(line for _, line in srv.lines)
+    r.check("no token and no PIN is in any line of the server's log", tok not in log and "482916" not in log and "135790" not in log)
+    finish(r, srv)
+    return r.rows
+
+
+def sc_ctl_kill(ctx):
+    """Thirty wrong PINs turn control off for good (a driver built with the lockouts out of the way, which would need half an hour)."""
+    r = Results(ctx["label"], "ctl-kill")
+    if not ctx.get("kill_driver"):
+        r.check("the extra driver exists", False, "net.sh did not build driver-kill")
+        return r.rows
+    srv = Server(ctx, "ctl-kill", ["--port", "0"], env=CTL_ENV, driver=ctx["kill_driver"])
+    port = srv.port()
+    answers = [pair(port, f"{i:06d}") for i in range(29)]
+    r.check("29 wrong PINs are all 401 (the lockouts are out of the way in this driver)", all(a.status == 401 for a in answers), [a.status for a in answers])
+    got = pair(port, "999999")
+    r.check("the thirtieth is 403 {\"e\":\"off\"}: control is off", got.status == 403 and got.json == {"v": 2, "e": "off"}, got.raw[:120])
+    r.check("the server told the game thread to turn control off", "kills=1" in srv.cmd("ctl") and "on=0" in srv.cmd("ctl"), srv.cmd("ctl"))
+    r.check("the log says killed", srv.seen(r"companion: pair killed peer=127\.0\.0\.1 total=30") != [])
+    r.check("every POST is 405 now", pair(port).status == 405)
+    srv.cmd("pin 246810")
+    srv.cmd("control on")
+    time.sleep(0.2)
+    got = pair(port, "246810")
+    r.check("a new PIN and control on again: pairing works", got.status == 200, got.raw[:100])
+    finish(r, srv)
+    return r.rows
+
+
 SCENARIOS = [sc_basic, sc_budget, sc_methods, sc_limits, sc_garbage, sc_host, sc_subnet, sc_full, sc_timeout, sc_silent_peers, sc_sse, sc_skip,
              sc_chop, sc_stalled, sc_peers_leave, sc_pipeline, sc_fresh, sc_addr, sc_ports, sc_no_network, sc_lifecycle, sc_log_gates,
-             sc_curl, sc_fuzz, sc_stats]
+             sc_curl, sc_fuzz, sc_stats, sc_ctl_off, sc_ctl_pair, sc_ctl_lock, sc_ctl_do, sc_ctl_kill]
 
 
 def main():
@@ -1419,6 +1723,8 @@ def main():
         print(__doc__)
         return 2
     ctx = {"driver": os.path.abspath(args[0]), "out": os.path.abspath(args[1]), "label": "", "alloc": "--alloc" in args, "all": []}
+    if "--kill-driver" in args:
+        ctx["kill_driver"] = os.path.abspath(args[args.index("--kill-driver") + 1])
     if "--label" in args:
         ctx["label"] = args[args.index("--label") + 1]
     os.makedirs(ctx["out"], exist_ok=True)

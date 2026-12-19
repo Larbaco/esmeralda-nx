@@ -1,10 +1,8 @@
-# The Hoenn map (tools/companion/map-proto): the fixture save (the PokeNav, five visited towns) continues on Route 104;
-# the field is held for the client outside the game to look at.
+# The Hoenn map (docs/COMPANION.md 11.8): a fixture save with the PokeNav continues in the field; the snapshots it
+# publishes there have where.cell and where.marks (tests/companion/expect_region.py reads them).
 press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
 press START until task:main_menu.c:Task_HandleMainMenuInput max 600
 press A until cb2=CB2_Overworld max 2000
 wait-until field max 600
-wait 60
+wait 90
 log MAP-READY
-pause-ms 25000
-wait 30

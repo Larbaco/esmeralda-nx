@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""PROTOTYPE of phone control (docs/COMPANION.md, v2): wild and double battles won from HTTP on the host build, and the
-proof that the game cannot tell the phone's taps from button presses.
+"""Phone control (docs/COMPANION.md 11.2, 11.5): wild and double battles won from HTTP on the host build, and the proof
+that the game cannot tell the phone's taps from button presses.
 
-usage: ctl_proto.py BUILD_DIR BASE_SAVE OUT_DIR [single|double|all]
+usage: ctl.py BUILD_DIR BASE_SAVE OUT_DIR [single|double|all]     (tests/companion/ctl.sh runs it)
        BASE_SAVE is tests/companion/make-field-save.sh's base.sav; this script makes its own fixtures from it.
+       PHONE CONTROL and its PIN are lines of each run's settings.txt, as the console keeps them.
 
 single: a MUDKIP L5 with four moves against a wild LOTAD on Route 102.
   1. BASELINE: tests/companion/ctl-base.replay wins it with BUTTON PRESSES (three turns by hand, then the automatic player).
@@ -16,6 +17,8 @@ single: a MUDKIP L5 with four moves against a wild LOTAD on Route 102.
      taps a frame later give another battle, as a person's timing does, so the equivalence is frame for frame.)
   4. SAFETY in the same run: a command outside a battle, with no token, a wrong one, a foreign Origin, a duplicate, a
      stale question, a wrong-state action, a flood, wrong PINs to the lockout; every one is a line in the game's log.
+     At the end, the PIN and the token are in no line of any log, and the PIN's digits are in no file of the run but
+     settings.txt; every snapshot of the run passes the schema with phone control on.
 double: COMBUSKEN and MARSHTOMP against the twins GINA & MIA (tests/wide-battles2/double.replay's battle): the action,
   move and target menus of both battlers, B at a target choice and at the partner's menu, then the same proof 3.
 """
@@ -128,7 +131,7 @@ def keys_to_replay(key_log, last_frame, path):
         t, state = f, k
     if last_frame + 1 - t > 0:
         segs.append((state, last_frame + 1 - t))
-    out = ["# every frame's keys of a run, as taps and holds (made by tests/companion/ctl_proto.py from ESM_KEYLOG)"]
+    out = ["# every frame's keys of a run, as taps and holds (made by tests/companion/ctl.py from ESM_KEYLOG)"]
     i = 0
     while i < len(segs):
         k, n = segs[i]
@@ -324,6 +327,12 @@ def logs_checks(game, label):
         print(f"   {label}: cost of companion_control_frame: no question mean {cost.group(2)} ns over {cost.group(1)} frames; with a question "
               f"{cost.group(4)} ns over {cost.group(3)}; max {cost.group(5)} ns (the first frame, with the symbol lookup)")
     check(f"4 {label}: the PIN is never logged", PIN not in err)
+    snaps = subprocess.run([sys.executable, "-I", str(ROOT / "tools/companion/check-schema.py"), "--control", "on", "--lang", "en", str(game.dir / "snap.log")],
+                           capture_output=True, text=True)
+    check(f"4 {label}: every snapshot of the run (ctl in every scene, the battler ids in the battle) passes the schema with phone control on",
+          snaps.returncode == 0, snaps.stdout[-300:])
+    leaks = [str(p.relative_to(game.dir)) for p in game.dir.rglob("*") if p.is_file() and p.name != "settings.txt" and PIN.encode() in p.read_bytes()]
+    check(f"4 {label}: the PIN's digits are in no file of the run but settings.txt", not leaks, str(leaks))
 
 
 # ======================================================================================================================
