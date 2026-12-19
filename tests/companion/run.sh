@@ -12,6 +12,9 @@
 #           silent clients, the server OFF (no socket, no thread, the same
 #           pictures, run log and trace), the setting starting it at boot
 #   page    the page's own fixtures (tests/companion/fixtures) pass the schema
+#   layout  tests/companion/layout.sh: the page at 28 screen shapes (the Galaxy S23 Ultra, other phones, a foldable,
+#           tablets, a desktop), every tab, field and battle, English and Portuguese, in headless Chrome; and the same check
+#           on the page of v1.1, which it must fail (docs/COMPANION.md 6.1)
 # v1.1 added to these: state checks the window frame, the contest conditions, the Area strip, the stat stages
 # (stages.replay and a gdb run), the pictures against pret's gbagfx (art.py), the LZ77 decoder and the QR code
 # (lz_test.c, qr_test.c, qr_overlay_test.c); net checks the picture routes and the socket budget (the server
@@ -61,4 +64,7 @@ for f in "$HERE"/fixtures/*.json; do
     echo "FAIL page: $name"; cat "$OUT/page-$name.out"; failed=1
   fi
 done
+
+# The page's layout at every screen shape, and the check's own negative control (tests/companion/layout.sh).
+"$HERE/layout.sh" "$OUT/layout" || failed=1
 exit $failed

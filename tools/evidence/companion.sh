@@ -12,6 +12,10 @@
 #   phone-en-battle-battle[-night|-sun].png, tablet-en-battle-battle-night.png
 #   server-LANG-STATE.log   the game's companion: lines, addresses redacted
 #   {phone,tablet}-en-stages-battle-day.png               the same battle after GROWL: stat stage chips (v1.1)
+#   {s23,s23l}-LANG-field-{party-open,where,trainer,bag}-day.png, {s23,s23l}-LANG-battle-{battle,party}-day.png
+#                                                         the Galaxy S23 Ultra's Chrome, portrait (384 x 744 at 2.8125, toolbar
+#                                                         shown) and on its side (824 x 304, a 32 px cut-out): docs/COMPANION.md 6.1
+#                                                         (the before and after of the layout work: tools/evidence/companion-layout.sh)
 # The game's own pictures are the game's art; they are not in the page: the bundle has none and the
 # icons, the window frame, the front pictures, the item icons and the trainer's picture come from the
 # game's RAM at runtime (no-store). So the COMMITTED screenshots are taken with ?art=off (the page asks
@@ -96,6 +100,7 @@ for lang in en ptbr; do
   play "$lang" field
   jobs=()
   for size in phone tablet; do for tab in party where trainer bag; do jobs+=("$size:$tab:day"); done; done
+  for size in s23 s23l; do for tab in party-open where trainer bag; do jobs+=("$size:$tab:day"); done; done
   jobs+=(tall:party:day)
   if [[ $lang == en ]]; then
     jobs+=($(themes_en party))   # Auto, Night and Sun: 390 px and one tablet shot each
@@ -108,6 +113,7 @@ for lang in en ptbr; do
   play "$lang" battle
   jobs=()
   for size in phone tablet; do for tab in battle party; do jobs+=("$size:$tab:day"); done; done
+  jobs+=(s23:battle:day s23:party:day s23l:battle:day s23l:party:day)
   if [[ $lang == en ]]; then
     jobs+=(phone:battle phone:battle:night phone:battle:sun tablet:battle:night)
   else
