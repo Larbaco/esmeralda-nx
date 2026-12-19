@@ -1,6 +1,6 @@
 /*
- * companion_control.c: the game thread's half of phone control (companion_control.h). PROTOTYPE of the v2 design in
- * docs/COMPANION.md: built to prove the input path and its safety rules by running them.
+ * companion_control.c: the game thread's half of phone control (companion_control.h), docs/COMPANION.md 11.2, 11.3
+ * and 11.5.
  *
  * Reads pret's own battle globals through its headers, as replay_game.c does (that file's automatic player is the
  * model: it too tells the controller's states apart by the address of pret's static HandleInput* functions, found
@@ -43,9 +43,15 @@ struct ring_res {
 
 static struct ring_cmd to_game;
 static struct ring_res to_server;
-static atomic_bool enabled;
+/* One word both threads read: control is on (the game thread sets it, from the setting), and the server killed it (it
+ * turned itself off after too many wrong PINs: the game thread then turns the setting off and voids the PIN). */
+#define STATE_ENABLED 1u
+#define STATE_KILLED 2u
+static atomic_uint state;
 static void (*log_fn)(const char *line);
+static void (*kill_fn)(void);
 static unsigned pace_us, stall_ms;
+static uint64_t stalled_ns; /* the test knob's sleep, taken out of the frame's cost */
 #define LATE_MS 1500u /* a command that waited this long in the ring was sent before a pause (HOME, sleep, a long frame): dropped */
 static struct { uint64_t frames, total_ns, max_ns, idle_frames, idle_ns; } cost; /* game thread */
 
@@ -148,12 +154,30 @@ bool companion_ctl_reap(struct companion_res *out)
 
 bool companion_control_enabled(void)
 {
-    return atomic_load_explicit(&enabled, memory_order_relaxed);
+    return atomic_load_explicit(&state, memory_order_relaxed) & STATE_ENABLED;
 }
+
+static void look_up(void);
 
 void companion_control_set_enabled(bool on)
 {
-    atomic_store_explicit(&enabled, on, memory_order_relaxed);
+    if (on) {
+        look_up(); /* the symbol table is scanned here, at the toggle, and never in a frame of a battle (0.56 ms) */
+        atomic_fetch_or_explicit(&state, STATE_ENABLED, memory_order_relaxed);
+    } else {
+        atomic_fetch_and_explicit(&state, ~STATE_ENABLED, memory_order_relaxed);
+    }
+}
+
+void companion_control_kill(void)
+{
+    atomic_fetch_or_explicit(&state, STATE_KILLED, memory_order_relaxed);
+    atomic_fetch_and_explicit(&state, ~STATE_ENABLED, memory_order_relaxed);
+}
+
+void companion_control_set_kill_handler(void (*fn)(void))
+{
+    kill_fn = fn;
 }
 
 /* A fresh token starts its sequence again: a message through the same ring (act NONE, ticket 0). */
@@ -333,6 +357,7 @@ static void drain(uint32_t frame)
             struct timespec ts = {(time_t)(stall_ms / 1000u), (long)(stall_ms % 1000u) * 1000000L};
 
             stall_ms = 0;
+            stalled_ns = (uint64_t)ts.tv_sec * 1000000000u + (uint64_t)ts.tv_nsec;
             nanosleep(&ts, NULL);
         }
         if (c.act == ACT_NONE) { /* a token was issued: its sequence starts again */
@@ -420,9 +445,8 @@ static void frame_body(uint32_t frame, bool release_frame)
         input_synthetic(0);
         g.released = false;
     }
-    if (!atomic_load_explicit(&enabled, memory_order_relaxed))
+    if (!companion_control_enabled())
         return;
-    look_up();
     observe();
     drain(frame);
     run(frame, release_frame);
@@ -432,12 +456,19 @@ void companion_control_frame(uint32_t frame)
 {
     bool release_frame = g.released;
     uint64_t t0;
+    unsigned now = atomic_load_explicit(&state, memory_order_relaxed);
 
-    if (!release_frame && !atomic_load_explicit(&enabled, memory_order_relaxed))
+    if (now == 0 && !release_frame)
         return; /* control off: this line is all a frame costs */
+    if (now & STATE_KILLED) { /* the server turned control off: the game thread, which owns the settings, says so */
+        atomic_fetch_and_explicit(&state, ~STATE_KILLED, memory_order_relaxed);
+        if (kill_fn != NULL)
+            kill_fn();
+    }
     t0 = companion_os_now_ns();
     frame_body(frame, release_frame);
-    t0 = companion_os_now_ns() - t0;
+    t0 = companion_os_now_ns() - t0 - stalled_ns;
+    stalled_ns = 0;
     if (g.kind == CTL_NONE) {
         cost.idle_frames++;
         cost.idle_ns += t0;

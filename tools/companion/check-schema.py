@@ -2,7 +2,7 @@
 """Checks companion snapshots (docs/COMPANION.md section 4.1).
 
     check-schema.py [--schema FILE] [--lang en|pt-BR] [--ivs on|off]
-                    [--effect on|off] FILE...
+                    [--effect on|off] [--control on|off] FILE...
 
 Each FILE is a log of snapshots, one JSON text per line (the host build's
 --companion-log), or a single JSON text. Every text must pass the schema
@@ -24,6 +24,16 @@ which a schema cannot say:
   - --ivs on: every Pokemon of the party has ivs and evs; off: none has;
   - --effect on: every foe has types and every move of "you" has one eff code
     per foe; off: none has either;
+  - --control on: every snapshot has "ctl" (phone control, section 11.4.2) and
+    every battler and foe has its battler id "b"; off: none has either. A
+    question's fields agree with its kind (an action menu has a cursor 0-3 and
+    no moves or targets; a move menu has "mv" moves and a cursor below it; a
+    target choice names the battlers it reaches and the cursor is one of them;
+    "ctl.b" is the battler of a "you" entry), and nothing outside a battle asks;
+  - the map (section 11.8): "cell" and "marks" need the PokeNav, so they only
+    ever appear in a "field" or "battle" snapshot; a mark's section id is not
+    repeated and has a name (which marks the save's flags allow, and where the
+    icon is, tests/companion/expect_region.py checks against the game);
   - --lang: the "lang" field;
   - within a file the seq rises and each line's text after seq differs from the
     line before it.
@@ -40,7 +50,7 @@ MAX_BYTES = 12288
 HIDDEN_KEYS = {"friendship", "personality", "tid", "sid", "otid", "ot", "shiny", "shininess", "exp", "experience",
                "clock", "time", "rtc", "save", "pid"}
 # What the game's health box shows of a foe and nothing else.
-FOE_KEYS = {"icon", "pal", "name", "lv", "bar", "status", "gender", "st", "types"}
+FOE_KEYS = {"b", "icon", "pal", "name", "lv", "bar", "status", "gender", "st", "types"}
 
 
 # --- a validator of the schema subset ------------------------------------------
@@ -175,6 +185,8 @@ def check_rules(doc, text, opts, errors):
             errors.append(f"party slot {p['slot']}: no ivs with qol_summary_ivs on")
         if opts.ivs == "off" and ("ivs" in p or "evs" in p):
             errors.append(f"party slot {p['slot']}: ivs with qol_summary_ivs off")
+    check_control(doc, opts, errors)
+    check_map(doc, errors)
     battle = doc["battle"]
     if battle:
         for b in battle["you"]:
@@ -203,6 +215,78 @@ def check_rules(doc, text, opts, errors):
                     errors.append(f"move {m['n']}: eff with qol_move_effectiveness off")
 
 
+
+def check_control(doc, opts, errors):
+    """Phone control's part of the snapshot (docs/COMPANION.md 11.4.2): the "ctl" object and the battler ids."""
+    battle = doc.get("battle")
+    ctl = doc.get("ctl")
+    ids = [e.get("b") for side in ("you", "foe") for e in (battle or {}).get(side, [])]
+    if opts.control == "off":
+        if ctl is not None:
+            errors.append("ctl with phone control off")
+        if any(i is not None for i in ids):
+            errors.append("a battler id b with phone control off")
+    if opts.control == "on":
+        if ctl is None:
+            errors.append("no ctl with phone control on")
+        if battle and any(i is None for i in ids):
+            errors.append("a battler without b with phone control on")
+    if ctl is None:
+        return
+    kind = ctl["k"]
+    extra = {"b", "cur", "mv", "tg", "back"} & set(ctl)
+    if kind is None:
+        if extra:
+            errors.append(f"ctl: no question but {sorted(extra)}")
+        return
+    if doc["scene"] != "battle":
+        errors.append(f"ctl: a {kind} question outside a battle")
+        return
+    for key in ("b", "cur", "back"):
+        if key not in ctl:
+            errors.append(f"ctl: a {kind} question without {key}")
+            return
+    yours = [e["b"] for e in battle["you"] if "b" in e]
+    if ctl["b"] not in yours:
+        errors.append(f"ctl: battler {ctl['b']} is not one of yours {yours}")
+    if kind == "action":
+        if {"mv", "tg"} & set(ctl):
+            errors.append("ctl: an action menu with mv or tg")
+        if ctl["cur"] > 3:
+            errors.append(f"ctl: action cursor {ctl['cur']}")
+    elif kind == "move":
+        if "mv" not in ctl or "tg" in ctl:
+            errors.append("ctl: a move menu has mv and no tg")
+        elif ctl["cur"] >= ctl["mv"]:
+            errors.append(f"ctl: move cursor {ctl['cur']} past the {ctl['mv']} moves")
+        if not ctl["back"]:
+            errors.append("ctl: B is always a choice in a move menu")
+    elif kind == "target":
+        if "tg" not in ctl or "mv" in ctl:
+            errors.append("ctl: a target choice has tg and no mv")
+        elif ctl["cur"] not in ctl["tg"]:
+            errors.append(f"ctl: target cursor {ctl['cur']} is not one of {ctl['tg']}")
+        elif ctl["b"] in ctl["tg"] and not battle["double"]:
+            errors.append("ctl: a single battle offers the user as a target")
+        if not ctl["back"]:
+            errors.append("ctl: B is always a choice at a target choice")
+
+
+def check_map(doc, errors):
+    where = doc.get("where")
+    if where is None:
+        return
+    if ("cell" in where or "marks" in where) and doc["scene"] == "title":
+        errors.append("a map in the title scene")
+    seen = set()
+    for m in where.get("marks", []):
+        if m["s"] in seen:
+            errors.append(f"mark {m['s']} twice")
+        seen.add(m["s"])
+        if not m["n"]:
+            errors.append(f"mark {m['s']} has no name")
+
+
 def read_texts(path):
     data = Path(path).read_text(encoding="utf-8")
     lines = [l for l in data.splitlines() if l.strip()]
@@ -218,6 +302,7 @@ def main():
     parser.add_argument("--lang", choices=["en", "pt-BR"])
     parser.add_argument("--ivs", choices=["on", "off"])
     parser.add_argument("--effect", choices=["on", "off"])
+    parser.add_argument("--control", choices=["on", "off"])
     parser.add_argument("files", nargs="+")
     opts = parser.parse_args()
     schema = json.loads(Path(opts.schema).read_text(encoding="utf-8"))

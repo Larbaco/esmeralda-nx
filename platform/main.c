@@ -172,7 +172,15 @@ static void usage(FILE *out)
                   "  --companion-hold S  host: keep serving the companion app S more seconds when the run ends\n"
                   "  --companion-theme T the theme in the QR code's address: auto (default), day, night or sun\n"
                   "  --companion-cap N   host: cut the companion snapshot at N bytes (the truncation path of\n"
-                  "                      docs/COMPANION.md 4.1, for tests)\n",
+                  "                      docs/COMPANION.md 4.1, for tests)\n"
+                  "  --companion-pace-us N\n"
+                  "                      host, tests: sleep N microseconds a frame while a battle menu waits\n"
+                  "                      for the phone (a headless game would spin through its menus)\n"
+                  "  --companion-stall-ms N\n"
+                  "                      host, tests: the game thread sleeps N ms once before it first reads a\n"
+                  "                      phone command (a HOME or a sleep in miniature: the command is late)\n"
+                  "  ESM_KEYLOG=PATH     host, tests: write \"frame keys phone-keys\" for every frame the game's\n"
+                  "                      keys changed, the phone's included (docs/COMPANION.md 11.5.4)\n",
                   DEFAULT_HOLD);
 }
 
@@ -301,10 +309,6 @@ static int parse_options(int argc, char **argv)
             options.wide_check = true;
             continue;
         }
-        if (strcmp(arg, "--companion-control") == 0) { /* prototype of v2: phone control, with --companion-pin */
-            options.companion.control = true;
-            continue;
-        }
         if (strcmp(arg, "--help") == 0) {
             usage(stdout);
             exit(0);
@@ -357,8 +361,6 @@ static int parse_options(int argc, char **argv)
             ok = parse_u32(value, &options.companion.hold_seconds);
         else if (strcmp(arg, "--companion-theme") == 0)
             options.companion.theme = value;
-        else if (strcmp(arg, "--companion-pin") == 0)
-            options.companion.pin = value;
         else if (strcmp(arg, "--companion-pace-us") == 0)
             ok = parse_u32(value, &options.companion.pace_us);
         else if (strcmp(arg, "--companion-stall-ms") == 0)

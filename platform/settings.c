@@ -15,6 +15,8 @@
 #include "video.h"
 
 #define TEXT_MAX (16u * 1024u)
+#define PIN_KEY "companion_pin"
+#define PIN_SIZE 7 /* six digits and the end */
 #define NEW_FILE_HEADER "# esmeralda-nx settings: the OPTION menu, pages 2 and 3 (L or R). The save is not here.\n"
 
 /* A setting: its key in the file, its values' names (value 0, the default,
@@ -41,6 +43,11 @@ static void apply_filter(int value)
 static void apply_companion(int value)
 {
     companion_set_enabled(value == PORT_QOL_ON);
+}
+
+static void apply_companion_control(int value)
+{
+    companion_control_apply(value == PORT_QOL_ON);
 }
 
 static const char *const kScreenNames[PORT_SCREEN_COUNT] = {"wide", "gba"};
@@ -98,6 +105,7 @@ static const struct setting kSettings[PORT_SETTING_COUNT] = {
     QOL(B_TO_RUN, "b_to_run"),
     QOL(LAST_BALL, "last_ball"),
     [PORT_SETTING_COMPANION] = {"companion", kQolNames, PORT_QOL_COUNT, true, apply_companion},
+    [PORT_SETTING_COMPANION_CONTROL] = {"companion_control", kQolNames, PORT_QOL_COUNT, true, apply_companion_control},
     BIND(A, "a"),
     BIND(B, "b"),
     BIND(SELECT, "select"),
@@ -122,6 +130,10 @@ static struct {
     size_t text_size;
     int stored[PORT_SETTING_COUNT]; /* what the file holds, or will once written */
     int value[PORT_SETTING_COUNT];  /* in effect: stored, or a command-line value */
+    /* The phone control's PIN (docs/COMPANION.md 11.6.1): a string line of the file, companion_pin=DDDDDD, kept in
+     * plain text like a router's Wi-Fi password (the SD holds the save too). Not a setting: it is not a value from a
+     * list, so it has its own accessors, and no log line ever prints it. */
+    char pin[PIN_SIZE];
     bool dirty;
 } settings;
 
@@ -178,6 +190,36 @@ static int parse_line(const char *line, size_t size, int *value)
         }
     }
     return -1;
+}
+
+/* A companion_pin=DDDDDD line: true when line is one (a key by that name, whatever its value), and *pin gets the
+ * six digits when the value is exactly six ASCII digits, else "". */
+static bool pin_line(const char *line, size_t size, char pin[PIN_SIZE])
+{
+    const char *equals = memchr(line, '=', size);
+    size_t key_size, value_size;
+    const char *key, *value;
+
+    pin[0] = '\0';
+    if (equals == NULL)
+        return false;
+    key_size = (size_t)(equals - line);
+    key = trim(line, &key_size);
+    if (key_size != sizeof PIN_KEY - 1 || strncasecmp(key, PIN_KEY, key_size) != 0)
+        return false;
+    value_size = size - (size_t)(equals + 1 - line);
+    value = trim(equals + 1, &value_size);
+    if (value_size == PIN_SIZE - 1) {
+        size_t i = 0;
+
+        while (i < value_size && value[i] >= '0' && value[i] <= '9')
+            i++;
+        if (i == value_size) {
+            memcpy(pin, value, value_size);
+            pin[value_size] = '\0';
+        }
+    }
+    return true;
 }
 
 /* Text is what a person can have typed: no NUL or other control bytes but
@@ -267,8 +309,13 @@ int settings_load(const char *path)
             int s, v;
 
             end = eol != NULL ? (size_t)(eol - settings.text) : settings.text_size;
+            char pin[PIN_SIZE];
+
             s = parse_line(settings.text + start, end - start, &v);
-            if (s >= 0 && v < 0)
+            if (s < 0 && pin_line(settings.text + start, end - start, pin)) {
+                if (settings.pin[0] == '\0') /* the first line that holds a PIN */
+                    memcpy(settings.pin, pin, sizeof settings.pin);
+            } else if (s >= 0 && v < 0)
                 (void)fprintf(stderr, "settings: %.*s: no such value; %s=%s\n", (int)(end - start),
                               settings.text + start, kSettings[s].key, kSettings[s].names[settings.stored[s]]);
             else if (s >= 0)
@@ -291,6 +338,8 @@ int settings_load(const char *path)
     (void)fprintf(stderr, "settings: %s:", path);
     for (int s = 0; s < PORT_SETTING_COUNT; s++)
         (void)fprintf(stderr, " %s=%s", kSettings[s].key, kSettings[s].names[settings.value[s]]);
+    if (settings.pin[0] != '\0') /* the PIN is shown on the console's PORT page and nowhere else */
+        (void)fprintf(stderr, " " PIN_KEY "=******");
     (void)fprintf(stderr, "\n");
     return 0;
 }
@@ -319,12 +368,19 @@ static bool append_setting(char *out, size_t capacity, size_t *used, int s)
         && append(out, capacity, used, name, strlen(name)) && append(out, capacity, used, "\n", 1);
 }
 
+static bool append_pin(char *out, size_t capacity, size_t *used)
+{
+    return append(out, capacity, used, PIN_KEY "=", sizeof(PIN_KEY "=") - 1) && append(out, capacity, used, settings.pin, PIN_SIZE - 1)
+        && append(out, capacity, used, "\n", 1);
+}
+
 /* The file's new text: its lines as they were, but each setting's first
  * line with the stored value (later ones dropped), then the settings it
  * did not have. A new file starts with a comment saying what it is. */
 static bool compose(char *out, size_t capacity, size_t *used)
 {
     bool written[PORT_SETTING_COUNT] = {false};
+    bool pin_written = false;
     bool ok = true;
 
     *used = 0;
@@ -332,11 +388,16 @@ static bool compose(char *out, size_t capacity, size_t *used)
         ok = append(out, capacity, used, NEW_FILE_HEADER, sizeof NEW_FILE_HEADER - 1);
     for (size_t start = 0, end; ok && start < settings.text_size; start = end + 1) {
         const char *eol = memchr(settings.text + start, '\n', settings.text_size - start);
+        char scratch[PIN_SIZE];
         int v, s;
 
         end = eol != NULL ? (size_t)(eol - settings.text) : settings.text_size;
         s = parse_line(settings.text + start, end - start, &v);
-        if (s < 0)
+        if (s < 0 && pin_line(settings.text + start, end - start, scratch)) {
+            if (!pin_written && settings.pin[0] != '\0') /* the PIN's line in its place; a second one is dropped */
+                ok = append_pin(out, capacity, used);
+            pin_written = true;
+        } else if (s < 0)
             ok = append(out, capacity, used, settings.text + start, end - start) && append(out, capacity, used, "\n", 1);
         else if (!written[s])
             ok = append_setting(out, capacity, used, s);
@@ -347,6 +408,8 @@ static bool compose(char *out, size_t capacity, size_t *used)
         if (!written[s])
             ok = append_setting(out, capacity, used, s);
     }
+    if (ok && !pin_written && settings.pin[0] != '\0')
+        ok = append_pin(out, capacity, used);
     return ok;
 }
 
@@ -392,6 +455,29 @@ void PlatformSettingSet(int setting, int value)
         if (kSettings[setting].apply != NULL)
             kSettings[setting].apply(value);
     }
+}
+
+const char *settings_pin(void)
+{
+    return settings.pin[0] != '\0' ? settings.pin : NULL;
+}
+
+void settings_pin_set(const char *pin)
+{
+    char next[PIN_SIZE] = "";
+
+    if (pin != NULL && strlen(pin) == PIN_SIZE - 1) {
+        size_t i = 0;
+
+        while (i < PIN_SIZE - 1 && pin[i] >= '0' && pin[i] <= '9')
+            i++;
+        if (i == PIN_SIZE - 1)
+            memcpy(next, pin, sizeof next);
+    }
+    if (memcmp(next, settings.pin, sizeof next) == 0)
+        return;
+    memcpy(settings.pin, next, sizeof next);
+    settings.dirty = true;
 }
 
 int PlatformSettingValueCount(int setting)

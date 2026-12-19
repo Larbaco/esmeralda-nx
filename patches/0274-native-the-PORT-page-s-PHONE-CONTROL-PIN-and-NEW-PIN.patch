@@ -1,0 +1,284 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 17:49:07 -0300
+Subject: [PATCH] native: the PORT page's PHONE CONTROL, PIN and NEW PIN rows
+
+Three rows under ADDRESS (docs/COMPANION.md 11.6.1). PHONE CONTROL is OFF or ON like the QoL toggles
+(CONTROLE REMOTO in Portuguese, 87 dots, measured with tools/translation/textlib.py: the 92 of the QOL
+rows is the limit); LEFT and RIGHT set it at once through PlatformSettingSet. With the cursor on it the
+header warns ANYONE WITH THE PIN CAN PLAY (QUEM TEM O PIN PODE JOGAR) in the place the COMPANION row's
+warning takes, and the PIN row is kept in view. PIN only shows: the six digits while the cursor is on
+PHONE CONTROL or on NEW PIN, bullets otherwise, NEW PIN NEEDED after too many wrong PINs turned control
+off, nothing while control is OFF; the cursor skips it, as it skips ADDRESS. NEW PIN is for A: it makes
+another PIN, shows it, ends every pairing and lifts every lockout; it is faded and skipped while control
+is OFF. While the page is open the PIN row is polled four times a second with the ADDRESS row, because
+the server can turn control off by itself.
+
+The first seven lines of the page at scroll 0, its header and the QOL page draw the same pixels. All new
+text is in this file.
+
+PHONE CONTROL OFF is the original game: the only change is the page's length.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ src/option_menu.c | 146 ++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 134 insertions(+), 12 deletions(-)
+
+diff --git a/src/option_menu.c b/src/option_menu.c
+index 5deb95f..355aa47 100644
+--- a/src/option_menu.c
++++ b/src/option_menu.c
+@@ -773,6 +773,17 @@ static const u8 sText_CompanionNoNetworkPt[] = _("SEM REDE");
+ // the title and the page hint.
+ static const u8 sText_CompanionWarning[] = _("ANYONE ON THE WI-FI CAN WATCH");
+ static const u8 sText_CompanionWarningPt[] = _("QUEM ESTÁ NO WI-FI PODE VER");
++// PHONE CONTROL (docs/COMPANION.md 11.6): the phone plays the battle menus after it sends the PIN that the console made.
++// Its warning also takes the header's place while the cursor is on the row.
++static const u8 sText_CompanionControl[] = _("PHONE CONTROL");
++static const u8 sText_CompanionControlPt[] = _("CONTROLE REMOTO");
++static const u8 sText_ControlWarning[] = _("ANYONE WITH THE PIN CAN PLAY");
++static const u8 sText_ControlWarningPt[] = _("QUEM TEM O PIN PODE JOGAR");
++static const u8 sText_Pin[] = _("PIN");
++static const u8 sText_NewPin[] = _("NEW PIN");
++static const u8 sText_NewPinPt[] = _("NOVO PIN");
++static const u8 sText_PinVoid[] = _("NEW PIN NEEDED");
++static const u8 sText_PinVoidPt[] = _("NOVO PIN NECESSÁRIO");
+ static const u8 sText_ScrollUp[] = _("{UP_ARROW}");
+ static const u8 sText_ScrollDown[] = _("{DOWN_ARROW}");
+ static const u8 sText_Swap[] = _("SWAP");
+@@ -816,9 +827,11 @@ static const struct PortOptionRow sPortOptionRows[] =
+                             sText_LanguagePt, {sText_LanguageEnglish, sText_LanguagePortuguese}},
+ };
+ 
+-// COMPANION sits after the buttons' rows, so it is not in the table above.
++// COMPANION and PHONE CONTROL sit after the buttons' rows, so they are not in the table above.
+ static const struct PortOptionRow sCompanionRow =
+     {PORT_SETTING_COMPANION, sText_Companion, QOL_OFF_ON, sText_CompanionPt, QOL_OFF_ON};
++static const struct PortOptionRow sCompanionControlRow =
++    {PORT_SETTING_COMPANION_CONTROL, sText_CompanionControl, QOL_OFF_ON, sText_CompanionControlPt, QOL_OFF_ON};
+ 
+ // More rows than the window holds (OPTION_VISIBLE_ROWS): the page scrolls.
+ enum
+@@ -828,17 +841,23 @@ enum
+     PORT_ROW_RESET,
+     PORT_ROW_COMPANION,
+     PORT_ROW_ADDRESS, // display only: where the phone goes
++    PORT_ROW_CONTROL,
++    PORT_ROW_PIN,     // display only: the PIN the phone sends once
++    PORT_ROW_NEW_PIN, // A makes another and ends every pairing
+     PORT_ROW_CANCEL,
+ };
+ 
+ // A setting this host has no use for is drawn faded, and the cursor skips it.
+-// So is the ADDRESS row, which is only shown.
++// So are the ADDRESS and PIN rows, which are only shown, and NEW PIN while
++// PHONE CONTROL is OFF.
+ static const u8 sPortOptionFadedColors[] = {TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GREEN, TEXT_COLOR_WHITE};
+ 
+ static bool8 PortRowAvailable(u8 row)
+ {
+-    if (row == PORT_ROW_ADDRESS)
++    if (row == PORT_ROW_ADDRESS || row == PORT_ROW_PIN)
+         return FALSE;
++    if (row == PORT_ROW_NEW_PIN)
++        return PlatformSettingGet(PORT_SETTING_COMPANION_CONTROL) == PORT_QOL_ON;
+     return row >= PORT_ROW_SPEED || PlatformSettingAvailable(sPortOptionRows[row].setting);
+ }
+ 
+@@ -984,7 +1003,59 @@ static void RefreshCompanionRow(u8 taskId)
+     CopyWindowToVram(WIN_OPTIONS, COPYWIN_GFX);
+ }
+ 
+-// The header names the page; while the cursor is on COMPANION it warns instead.
++#define PIN_DIGITS 6
++
++// The PIN row's text: the six digits where the cursor shows them (on PHONE
++// CONTROL and on NEW PIN), dots elsewhere, NEW PIN NEEDED when too many wrong
++// PINs turned control off, nothing while control is OFF. TRUE for digits.
++static bool8 BuildPinText(u8 *dst, bool8 reveal)
++{
++    char digits[PIN_DIGITS + 2];
++    int state = PlatformCompanionPin(digits, sizeof(digits));
++    u8 i;
++
++    dst[0] = EOS;
++    if (state == PORT_PIN_VOID)
++        StringCopy(dst, PortLanguageIsPtBr() ? sText_PinVoidPt : sText_PinVoid);
++    if (state != PORT_PIN_SET)
++        return FALSE;
++    for (i = 0; i < PIN_DIGITS && digits[i] >= '0' && digits[i] <= '9'; i++)
++        dst[i] = reveal ? CHAR_0 + (digits[i] - '0') : CHAR_BULLET;
++    dst[i] = EOS;
++    return reveal;
++}
++
++// What the PIN row shows now, so the page can tell when it has to change: the PIN's state and PHONE CONTROL, which
++// the server may turn off by itself (too many wrong PINs).
++static EWRAM_DATA u8 sPinShown = 0;
++static EWRAM_DATA u8 sPinRevealed = 0; // and whether the digits were shown
++
++static u8 PinSignature(void)
++{
++    char digits[PIN_DIGITS + 2];
++
++    return PlatformCompanionPin(digits, sizeof(digits)) * 2 + PlatformSettingGet(PORT_SETTING_COMPANION_CONTROL);
++}
++
++static bool8 PinRevealed(u8 taskId)
++{
++    return gTasks[taskId].tPortSelection == PORT_ROW_CONTROL || gTasks[taskId].tPortSelection == PORT_ROW_NEW_PIN;
++}
++
++// The value part of the PIN row, right aligned and red when it shows the digits, as the ADDRESS row does.
++static void DrawPinValue(u8 taskId, u8 line)
++{
++    static const u8 inactive[] = {TEXT_COLOR_WHITE, TEXT_COLOR_GREEN, TEXT_COLOR_LIGHT_GREEN};
++    static const u8 active[] = {TEXT_COLOR_WHITE, TEXT_COLOR_RED, TEXT_COLOR_LIGHT_RED};
++    u8 text[PIN_DIGITS + 24];
++    bool8 digits = BuildPinText(text, PinRevealed(taskId));
++
++    FillWindowPixelRect(WIN_OPTIONS, PIXEL_FILL(1), 64, line * 16, 136, 16);
++    AddTextPrinterParameterized3(WIN_OPTIONS, FONT_NORMAL, GetStringRightAlignXOffset(FONT_NORMAL, text, 198),
++                                 line * 16 + 1, digits ? active : inactive, TEXT_SKIP_DRAW, text);
++}
++
++// The header names the page; while the cursor is on COMPANION or PHONE CONTROL it warns instead.
+ static void DrawPortHeader(u8 taskId)
+ {
+     const int pt = PortLanguageIsPtBr();
+@@ -997,6 +1068,11 @@ static void DrawPortHeader(u8 taskId)
+         AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, pt ? sText_CompanionWarningPt : sText_CompanionWarning,
+                                     8, 1, TEXT_SKIP_DRAW, NULL);
+     }
++    else if (gTasks[taskId].tPortSelection == PORT_ROW_CONTROL)
++    {
++        AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, pt ? sText_ControlWarningPt : sText_ControlWarning,
++                                    8, 1, TEXT_SKIP_DRAW, NULL);
++    }
+     else
+     {
+         AddTextPrinterParameterized(WIN_HEADER, FONT_NORMAL, title, 8, 1, TEXT_SKIP_DRAW, NULL);
+@@ -1006,7 +1082,7 @@ static void DrawPortHeader(u8 taskId)
+     CopyWindowToVram(WIN_HEADER, COPYWIN_FULL);
+ }
+ 
+-static void DrawPortOptionRow(u8 row, u8 line)
++static void DrawPortOptionRow(u8 taskId, u8 row, u8 line)
+ {
+     const int pt = PortLanguageIsPtBr();
+ 
+@@ -1036,6 +1112,22 @@ static void DrawPortOptionRow(u8 row, u8 line)
+                                      TEXT_SKIP_DRAW, pt ? sText_AddressPt : sText_Address);
+         DrawCompanionAddress(line);
+         break;
++    case PORT_ROW_CONTROL:
++        PortLabel(pt ? sText_CompanionControlPt : sText_CompanionControl, 8, line);
++        DrawOptionRowValues(&sCompanionControlRow, line);
++        break;
++    case PORT_ROW_PIN:
++        AddTextPrinterParameterized3(WIN_OPTIONS, FONT_NORMAL, 8, line * 16 + 1, sPortOptionFadedColors,
++                                     TEXT_SKIP_DRAW, sText_Pin);
++        DrawPinValue(taskId, line);
++        break;
++    case PORT_ROW_NEW_PIN:
++        if (PortRowAvailable(row))
++            PortLabel(pt ? sText_NewPinPt : sText_NewPin, 8, line);
++        else
++            AddTextPrinterParameterized3(WIN_OPTIONS, FONT_NORMAL, 8, line * 16 + 1, sPortOptionFadedColors,
++                                         TEXT_SKIP_DRAW, pt ? sText_NewPinPt : sText_NewPin);
++        break;
+     case PORT_ROW_CANCEL:
+         PortLabel(gText_OptionMenuCancel, 8, line);
+         break;
+@@ -1060,10 +1152,12 @@ static void DrawPortOptionPage(u8 taskId)
+     u8 scroll = gTasks[taskId].tPortScroll;
+     u8 line;
+ 
++    sPinShown = PinSignature();
++    sPinRevealed = PinRevealed(taskId);
+     DrawPortHeader(taskId);
+     FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
+     for (line = 0; line < OPTION_VISIBLE_ROWS && scroll + line <= PORT_ROW_CANCEL; line++)
+-        DrawPortOptionRow(scroll + line, line);
++        DrawPortOptionRow(taskId, scroll + line, line);
+     DrawOptionScrollArrows(scroll, PORT_ROW_CANCEL);
+     CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
+     HighlightOptionMenuItem(gTasks[taskId].tPortSelection - scroll);
+@@ -1153,6 +1247,20 @@ static void Task_SwapButtons(u8 taskId)
+     DrawSwapPage(taskId);
+ }
+ 
++// PHONE CONTROL can turn itself off while the page is open (too many wrong PINs), and the PIN row follows: it is
++// drawn again, with the cursor moved off NEW PIN, which is then unavailable.
++static void RefreshPinRow(u8 taskId)
++{
++    s16 *selection = &gTasks[taskId].tPortSelection;
++
++    if (PinSignature() == sPinShown)
++        return;
++    if (!PortRowAvailable(*selection))
++        *selection = PORT_ROW_CONTROL;
++    ScrollOptionList(*selection, PORT_ROW_PIN, &gTasks[taskId].tPortScroll);
++    DrawPortOptionPage(taskId);
++}
++
+ // The port page's keys: A on CANCEL or B leaves, as on the game's page, and
+ // L or R turns back to it. LEFT and RIGHT change a setting at once
+ // (PlatformSettingSet also writes it to settings.txt). The list scrolls with
+@@ -1163,10 +1271,18 @@ static void PortOption_ProcessInput(u8 taskId)
+     s16 *scroll = &gTasks[taskId].tPortScroll;
+ 
+     RefreshCompanionRow(taskId);
++    if (gTasks[taskId].tPortPoll == 0)
++        RefreshPinRow(taskId);
+     PlatformCompanionQrWanted(*selection == PORT_ROW_COMPANION);
+     if (JOY_NEW(A_BUTTON))
+     {
+-        if (*selection == PORT_ROW_REMAP)
++        if (*selection == PORT_ROW_NEW_PIN)
++        {
++            PlatformCompanionNewPin();
++            PlaySE(SE_SELECT);
++            DrawPortOptionPage(taskId);
++        }
++        else if (*selection == PORT_ROW_REMAP)
+         {
+             PlatformControlEvent("remap buttons");
+             gTasks[taskId].tSwapRow = 0;
+@@ -1198,8 +1314,11 @@ static void PortOption_ProcessInput(u8 taskId)
+         do
+             *selection = (*selection + step) % (PORT_ROW_CANCEL + 1);
+         while (!PortRowAvailable(*selection));
+-        // COMPANION keeps the ADDRESS row under it in view.
+-        if (ScrollOptionList(*selection, *selection == PORT_ROW_COMPANION ? PORT_ROW_ADDRESS : *selection, scroll))
++        // COMPANION keeps the ADDRESS row under it in view, PHONE CONTROL the PIN row, and NEW PIN keeps it above.
++        if (ScrollOptionList(*selection == PORT_ROW_NEW_PIN ? PORT_ROW_PIN : *selection,
++                             *selection == PORT_ROW_COMPANION ? PORT_ROW_ADDRESS
++                             : *selection == PORT_ROW_CONTROL ? PORT_ROW_PIN : *selection, scroll)
++            || PinRevealed(taskId) != sPinRevealed)
+         {
+             DrawPortOptionPage(taskId);
+         }
+@@ -1209,16 +1328,19 @@ static void PortOption_ProcessInput(u8 taskId)
+             HighlightOptionMenuItem(*selection - *scroll);
+         }
+     }
+-    else if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT) && (*selection <= PORT_ROW_SPEED || *selection == PORT_ROW_COMPANION))
++    else if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT)
++             && (*selection <= PORT_ROW_SPEED || *selection == PORT_ROW_COMPANION || *selection == PORT_ROW_CONTROL))
+     {
+         u8 setting = *selection == PORT_ROW_SPEED ? PORT_SETTING_SPEED_STEP
+                    : *selection == PORT_ROW_COMPANION ? PORT_SETTING_COMPANION
++                   : *selection == PORT_ROW_CONTROL ? PORT_SETTING_COMPANION_CONTROL
+                    : sPortOptionRows[*selection].setting;
+         int count = PlatformSettingValueCount(setting);
+ 
+         PlatformSettingSet(setting, (PlatformSettingGet(setting) + (JOY_NEW(DPAD_RIGHT) ? 1 : count - 1)) % count);
+-        // The ADDRESS row changes with COMPANION.
+-        if (setting == PORT_SETTING_LANGUAGE || setting == PORT_SETTING_SPEED_STEP || setting == PORT_SETTING_COMPANION)
++        // The ADDRESS row changes with COMPANION, and the PIN and NEW PIN rows with PHONE CONTROL.
++        if (setting == PORT_SETTING_LANGUAGE || setting == PORT_SETTING_SPEED_STEP || setting == PORT_SETTING_COMPANION
++            || setting == PORT_SETTING_COMPANION_CONTROL)
+         {
+             DrawPortOptionPage(taskId);
+             return;

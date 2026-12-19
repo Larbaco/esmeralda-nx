@@ -25,8 +25,6 @@ struct companion_options {
     unsigned hold_seconds; /* --companion-hold S (host): keep serving S seconds when the run ends */
     const char *theme;     /* --companion-theme day|night|sun|auto: the theme in the QR code's URL (default auto) */
     unsigned json_cap;     /* --companion-cap N (host, tests): a snapshot of at most N bytes, to reach the truncation path */
-    bool control;          /* --companion-control (prototype): phone control on, with --companion-pin */
-    const char *pin;       /* --companion-pin DDDDDD (prototype; the product's PIN is made and shown by the console) */
     unsigned pace_us;      /* --companion-pace-us N (host, tests): sleep N us a frame while a battle menu waits */
     unsigned stall_ms;     /* --companion-stall-ms N (host, tests): the game thread sleeps N ms before it first drains a command */
 };
@@ -57,11 +55,20 @@ void companion_set_enabled(bool on);
 void companion_hold(void);
 void companion_shutdown(void);
 
+/* The setting's apply callback (settings.c) for PORT_SETTING_COMPANION_CONTROL (docs/COMPANION.md 11.6): turning it on
+ * makes the PIN when there is none, then phone control follows the setting, the PIN and the server. */
+void companion_control_apply(bool on);
+
 /* The OPTION row (include/platform/port_settings.h, patch 0270). Returns
  * 0 off, 1 starting, 2 no network, 3 listening; in the last case address
  * holds "A.B.C.D:PORT" (ASCII, NUL-terminated, empty otherwise). Any thread
  * that is not the server's. */
 int PlatformCompanionStatus(char *address, int size);
+
+/* The PORT page's PIN and NEW PIN rows (patch 0274, include/platform/port_settings.h): the PIN and its state, and a new
+ * one. Game thread. */
+int PlatformCompanionPin(char *digits, int size);
+void PlatformCompanionNewPin(void);
 
 /* The PORT page, game thread, once a frame while its cursor is on COMPANION (patch 0272): the host overlay shows the
  * address as a QR code (companion_qr.h) while the page keeps asking and the server listens. */

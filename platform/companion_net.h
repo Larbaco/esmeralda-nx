@@ -57,7 +57,6 @@ _Static_assert(COMPANION_SOCKET_BUDGET <= 8u, "libnx documents sb_efficiency up 
 struct companion_net_cfg {
     unsigned port;        /* first port to try; 0: let the OS pick (tests) */
     unsigned port_tries;  /* ports tried upward from port (10: 8765 to 8774) */
-    const char *pin;      /* v2 phone control: the 6 digits of the PIN, or NULL (companion_auth.h); with control off, unused */
     /* Any thread. One line, no newline; the callee adds "companion: ". */
     void (*log)(const char *line);
     /* Server thread. Writes the icon for id (32 bytes of palette, then 1024 of

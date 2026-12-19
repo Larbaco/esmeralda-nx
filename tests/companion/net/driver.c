@@ -13,6 +13,9 @@
  * --no-sample (the game thread never samples).
  * Commands: status | pause | resume | set KEY VALUE | kill-listener |
  * mallocs | halt | restart | stop. (set chop N makes the server's writes short.)
+ * Phone control (v2, control_stub.c): pin DDDDDD|none (the game thread publishes the PIN) | control on|off |
+ * ctlmode ok|dup|stale|busy|bad|hold | ctl (what the server handed over). COMPANION_FAKE_CONTROL=1 and
+ * COMPANION_FAKE_PIN=DDDDDD in the environment start with control on and that PIN.
  */
 #define _GNU_SOURCE
 #include <errno.h>
@@ -27,9 +30,11 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
+#include "companion_auth.h"
 #include "companion_mailbox.h"
 #include "companion_net.h"
 #include "companion_os.h"
+#include "control_stub.h"
 
 static struct {
     unsigned port, tries, sample_ms, demand_ms, tick_ms, pad;
@@ -294,6 +299,19 @@ static bool command(char *line)
         else if (strcmp(key, "chop") == 0)
             atomic_store(&chop, value);
         puts("ok");
+    } else if (strncmp(line, "pin ", 4) == 0) {
+        auth_publish_pin(strcmp(line + 4, "none") == 0 ? NULL : line + 4);
+        puts("ok");
+    } else if (strncmp(line, "control ", 8) == 0) {
+        fake_control_enable(strcmp(line + 8, "on") == 0);
+        puts("ok");
+    } else if (strncmp(line, "ctlmode ", 8) == 0)
+        puts(fake_control_mode(line + 8) == 0 ? "ok" : "unknown mode");
+    else if (strcmp(line, "ctl") == 0) {
+        char report[160];
+
+        fake_control_report(report, sizeof report);
+        puts(report);
     } else if (strcmp(line, "kill-listener") == 0)
         kill_listener();
     else if (strcmp(line, "mallocs") == 0)
@@ -344,6 +362,8 @@ int main(int argc, char **argv)
         }
     }
     g.start_ms = now_ms();
+    if (getenv("COMPANION_FAKE_PIN") != NULL)
+        auth_publish_pin(getenv("COMPANION_FAKE_PIN"));
     start_server();
     for (;;) {
         struct pollfd in = {.fd = 0, .events = POLLIN};

@@ -53,10 +53,11 @@ def fixture(name, *args):
 
 
 class Game:
-    def __init__(self, name, save, replay, extra, env=None):
+    def __init__(self, name, save, replay, extra, env=None, control=False):
         self.dir = OUT / name
         self.dir.mkdir(parents=True, exist_ok=True)
-        (self.dir / "settings.txt").write_text("")
+        # PHONE CONTROL and its PIN are lines of settings.txt (docs/COMPANION.md 11.6.1); a plain-button run has neither
+        (self.dir / "settings.txt").write_text(f"companion_control=on\ncompanion_pin={PIN}\n" if control else "")
         self.save = save
         args = [str(BUILD / "esmeralda"), "--headless", "--mute", "--save", str(save), "--settings", str(self.dir / "settings.txt"),
                 "--replay", str(replay), "--replay-out", str(self.dir), "--companion-log", str(self.dir / "snap.log"),
@@ -338,8 +339,8 @@ def single():
     check("1 the baseline won in more than three turns", base_over is not None and base_over.group(1).startswith("WON") and len(hand) > 3, str(hand))
     plan = hand[:3] + [3] * 40  # slots 2, 0, 1 as by hand, then TACKLE (slot 3) as the automatic player chose
 
-    game = Game("single-http", save, HERE / "ctl.replay", ["--companion-port", "0", "--companion-control", "--companion-pin", PIN,
-                                                        "--companion-pace-us", "1000", "--companion-hold", "6"])
+    game = Game("single-http", save, HERE / "ctl.replay", ["--companion-port", "0", "--companion-pace-us", "1000", "--companion-hold", "6"],
+                control=True)
     m = game.wait_line("stderr", r"companion: listening 0\.0\.0\.0:(\d+)")
     check("2 the server listens with control on", m is not None)
     if m is None:
@@ -403,8 +404,8 @@ def double():
     base_over = re.search(r"battle over: (.*)", base.text("stdout"))
     check("1 double: the baseline replay (button presses) passes and wins", rc == 0 and base_over is not None and base_over.group(1).startswith("WON"), f"rc={rc}")
     print(f"   double baseline: {base_over.group(1) if base_over else None}")
-    game = Game("double-http", save, HERE / "ctl-double.replay", ["--companion-port", "0", "--companion-control", "--companion-pin", PIN,
-                                                               "--companion-pace-us", "1000", "--companion-hold", "3", "--companion-stall-ms", "2000"])
+    game = Game("double-http", save, HERE / "ctl-double.replay", ["--companion-port", "0", "--companion-pace-us", "1000", "--companion-hold", "3",
+                                                               "--companion-stall-ms", "2000"], control=True)
     m = game.wait_line("stderr", r"companion: listening 0\.0\.0\.0:(\d+)")
     if m is None:
         game.proc.kill()

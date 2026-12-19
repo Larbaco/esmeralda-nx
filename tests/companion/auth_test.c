@@ -23,6 +23,29 @@ static int fake_random(void *buf, size_t n)
     return 0;
 }
 
+static unsigned rng_values[16];
+static unsigned rng_next;
+
+static int scripted_random(void *buf, size_t n) /* the next of rng_values, as a 32-bit draw */
+{
+    unsigned v = rng_values[rng_next++ % 16u];
+
+    if (n != sizeof v)
+        return -1;
+    memcpy(buf, &v, sizeof v);
+    return 0;
+}
+
+static int fixed_random(void *buf, size_t n)
+{
+    unsigned v = 123456u;
+
+    if (n != sizeof v)
+        return -1;
+    memcpy(buf, &v, sizeof v);
+    return 0;
+}
+
 static int no_random(void *buf, size_t n)
 {
     (void)buf; (void)n;
@@ -182,10 +205,85 @@ int main(void)
     CHECK(pair(1, PIN, t, &o2) == AUTH_PAIR_NORNG && o2.token[0] == '\0');
     /* no PIN, no pairing */
     auth_init(NULL, fake_random);
-    CHECK(pair(1, PIN, t, &o2) == AUTH_PAIR_KILLED);
+    CHECK(pair(1, PIN, t, &o2) == AUTH_PAIR_NOPIN);
     /* a PIN that is not 6 characters is refused at init */
     auth_init("12345", fake_random);
-    CHECK(pair(1, "12345", t, &o2) == AUTH_PAIR_KILLED);
+    CHECK(pair(1, "12345", t, &o2) == AUTH_PAIR_NOPIN);
+
+    /* the PIN is made from the random source: six digits, no bias at the top of the range, never from nothing */
+    {
+        char pin[AUTH_PIN_DIGITS + 1];
+
+        CHECK(auth_pin_make(fixed_random, pin) == 0 && strcmp(pin, "123456") == 0);
+        CHECK(auth_pin_make(no_random, pin) == -1);
+        CHECK(auth_pin_make(NULL, pin) == -1);
+        rng_values[0] = 4294000000u;     /* the first draw is in the biased tail: drawn again */
+        rng_values[1] = 4294967295u;
+        rng_values[2] = 41u;             /* 41 -> "000041": leading zeros stay */
+        rng_next = 0;
+        CHECK(auth_pin_make(scripted_random, pin) == 0 && strcmp(pin, "000041") == 0 && rng_next == 3);
+        rng_values[0] = 4293999999u;     /* the last draw that is used: 4,293,999,999 mod 10^6 = 999,999 */
+        rng_next = 0;
+        CHECK(auth_pin_make(scripted_random, pin) == 0 && strcmp(pin, "999999") == 0 && rng_next == 1);
+        for (int i = 0; i < 16; i++)
+            rng_values[i] = 4294000000u + (unsigned)i;
+        rng_next = 0;
+        CHECK(auth_pin_make(scripted_random, pin) == -1);                               /* 16 tail draws in a row: give up */
+        /* the first digit is as likely as any other: 99,000 draws strided over the 32-bit range below the rejected tail */
+        {
+            unsigned count[10] = {0};
+
+            for (unsigned i = 0; i < 99000u; i++) {
+                rng_values[0] = i * 42949u + 7u; /* a stride over the whole 32-bit range */
+                rng_next = 0;
+                CHECK(auth_pin_make(scripted_random, pin) == 0 && strspn(pin, "0123456789") == AUTH_PIN_DIGITS);
+                count[pin[0] - '0']++;
+            }
+            for (int d = 0; d < 10; d++)
+                CHECK(count[d] > 9000 && count[d] < 11000);
+        }
+    }
+
+    /* a new PIN, published by the game thread and adopted by the server's: every token, lockout and counter goes */
+    auth_publish_pin(PIN);
+    auth_init(NULL, fake_random);
+    CHECK(auth_sync());                                                       /* the first pass adopts what was published */
+    CHECK(!auth_sync());                                                      /* and then there is nothing new */
+    CHECK(pair(1, PIN, t, &o) == AUTH_PAIR_OK);
+    memcpy(&o2, &o, sizeof o2);
+    CHECK(auth_token(o2.token, AUTH_TOKEN_CHARS, S(t)) >= 0);
+    for (int i = 0; i < 4; i++)
+        CHECK(pair(1, "000000", t, &o) == AUTH_PAIR_WRONG);
+    CHECK(pair(1, "000000", t, &o) == AUTH_PAIR_LOCKED);                       /* this address is locked */
+    CHECK(auth_wrong_total() == 5);
+    auth_publish_pin("135790");
+    CHECK(auth_sync());
+    CHECK(auth_token(o2.token, AUTH_TOKEN_CHARS, S(t)) == -1 && auth_live_tokens() == 0);   /* the old token is dead */
+    CHECK(auth_wrong_total() == 0);
+    CHECK(pair(1, PIN, t, &o) == AUTH_PAIR_WRONG);                             /* the old PIN is wrong ... */
+    CHECK(pair(1, "135790", t + 100, &o) == AUTH_PAIR_OK);                     /* ... the new one pairs, and the lock is lifted */
+    auth_publish_pin(NULL);                                                   /* a voided PIN: nothing pairs */
+    CHECK(auth_sync());
+    CHECK(pair(1, "135790", t + 200, &o) == AUTH_PAIR_NOPIN);
+    CHECK(auth_live_tokens() == 0);
+    auth_publish_pin("12345");                                                /* only six digits make a PIN */
+    CHECK(auth_sync());
+    CHECK(pair(1, "12345", t, &o) == AUTH_PAIR_NOPIN);
+    /* the kill: thirty wrong PINs void it; a new one brings it back */
+    auth_publish_pin(PIN);
+    CHECK(auth_sync());
+    {
+        enum auth_pair last = AUTH_PAIR_WRONG;
+        uint64_t now = t + 1000;
+
+        for (int i = 0; i < 200 && last != AUTH_PAIR_KILLED; i++) {
+            last = pair((uint32_t)(300 + i), "000000", now, &o);
+            now += 700;
+        }
+        CHECK(last == AUTH_PAIR_KILLED && pair(7, PIN, now + 99999, &o) == AUTH_PAIR_KILLED);
+        auth_publish_pin("246810");
+        CHECK(auth_sync() && pair(7, "246810", now + 99999, &o) == AUTH_PAIR_OK);
+    }
 
     printf(failed ? "FAIL auth_test\n" : "PASS auth_test: the PIN, the tokens and the limits\n");
     return failed;

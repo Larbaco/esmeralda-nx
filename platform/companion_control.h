@@ -1,6 +1,6 @@
 /*
- * companion_control.h: the companion app's PROTOTYPE of phone control (docs/COMPANION.md, v2): the battle's action,
- * move and target menus, answered from the phone as synthetic button presses.
+ * companion_control.h: the companion app's phone control (docs/COMPANION.md 11): the battle's action, move and target
+ * menus, answered from the phone as synthetic button presses.
  *
  * Two threads meet here and nowhere else (besides the mailbox of the snapshot):
  *
@@ -63,12 +63,18 @@ bool companion_ctl_submit(const struct companion_cmd *cmd);
 /* Server thread. One finished answer, or false. */
 bool companion_ctl_reap(struct companion_res *out);
 
-/* Any thread: is phone control on (--companion-control in the prototype; the COMPANION CONTROL row in the product)? */
+/* Any thread: is phone control on (the PHONE CONTROL row, with COMPANION on and a PIN)? */
 bool companion_control_enabled(void);
+/* Game thread: turns control on or off. Turning it on looks up pret's controller functions in the symbol table (once;
+ * 0.56 ms), so that no frame of a battle ever does. Off, the executor releases a key it holds the next frame. */
 void companion_control_set_enabled(bool on);
+/* Server thread: too many wrong PINs. Control goes off at once for every thread; the game thread's next frame runs
+ * the handler below, which turns the setting off and voids the PIN. */
+void companion_control_kill(void);
+void companion_control_set_kill_handler(void (*fn)(void));
 
-/* A token slot was issued or revoked: its sequence memory restarts. Game thread (called through the ring in the
- * product; the prototype calls it from the server thread only while no command is in flight, see the doc). */
+/* A token slot was issued: its sequence memory restarts. Server thread; a message through the command ring, so the game
+ * thread restarts that slot's sequence in the order commands were sent. */
 void companion_control_forget(unsigned slot);
 
 /* Game thread, EVERY frame at the host hook, before the frame's keys are written: drains the ring, watches the

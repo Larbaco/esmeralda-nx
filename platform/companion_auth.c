@@ -3,6 +3,8 @@
  */
 #include "companion_auth.h"
 
+#include <stdatomic.h>
+#include <stdio.h>
 #include <string.h>
 
 struct token {
@@ -32,7 +34,13 @@ static struct {
     unsigned wrong_next, wrong_total;
     uint64_t global_until_ms;
     bool killed;
+    uint32_t synced; /* the generation of auth_publish_pin this state was built from */
 } a;
+
+/* What the game thread published: the generation in the high word, bit 20 "there is a PIN", the PIN's value below. */
+static _Atomic uint64_t published;
+#define PUBLISHED_HAS (UINT64_C(1) << 20)
+#define PUBLISHED_VALUE (PUBLISHED_HAS - 1u)
 
 static bool same(const char *x, const char *y, size_t n) /* constant time */
 {
@@ -50,12 +58,66 @@ void auth_init(const char *pin, int (*random)(void *, size_t))
     if (pin != NULL && strlen(pin) == AUTH_PIN_DIGITS) {
         memcpy(a.pin, pin, AUTH_PIN_DIGITS);
         a.have_pin = true;
+        a.synced = (uint32_t)(atomic_load_explicit(&published, memory_order_acquire) >> 32); /* this PIN stands */
     }
+}
+
+int auth_pin_make(int (*random)(void *, size_t), char out[AUTH_PIN_DIGITS + 1])
+{
+    for (unsigned tries = 0; tries < 16u && random != NULL; tries++) {
+        uint32_t v;
+
+        if (random(&v, sizeof v) != 0)
+            return -1;
+        if (v >= 4294000000u)
+            continue; /* the top of the range would make the low values likelier */
+        snprintf(out, AUTH_PIN_DIGITS + 1, "%06u", (unsigned)(v % 1000000u));
+        return 0;
+    }
+    return -1;
+}
+
+void auth_publish_pin(const char *pin)
+{
+    uint64_t old = atomic_load_explicit(&published, memory_order_relaxed);
+    uint64_t cell = ((old >> 32) + 1) << 32;
+
+    if (pin != NULL && strlen(pin) == AUTH_PIN_DIGITS) {
+        unsigned value = 0;
+
+        for (unsigned i = 0; i < AUTH_PIN_DIGITS; i++)
+            value = value * 10u + (unsigned)(pin[i] - '0');
+        cell |= PUBLISHED_HAS | value;
+    }
+    atomic_store_explicit(&published, cell, memory_order_release);
+}
+
+bool auth_sync(void)
+{
+    uint64_t cell = atomic_load_explicit(&published, memory_order_acquire);
+    int (*random)(void *, size_t) = a.random;
+
+    if ((uint32_t)(cell >> 32) == a.synced)
+        return false;
+    memset(&a, 0, sizeof a);
+    a.random = random;
+    a.synced = (uint32_t)(cell >> 32);
+    if (cell & PUBLISHED_HAS) {
+        snprintf(a.pin, sizeof a.pin, "%06u", (unsigned)(cell & PUBLISHED_VALUE) % 1000000u);
+        a.have_pin = true;
+    }
+    return true;
 }
 
 void auth_revoke_all(void)
 {
     memset(a.token, 0, sizeof a.token);
+}
+
+void auth_revoke(unsigned slot)
+{
+    if (slot < AUTH_TOKEN_SLOTS)
+        memset(&a.token[slot], 0, sizeof a.token[slot]);
 }
 
 unsigned auth_live_tokens(void)
@@ -129,7 +191,9 @@ enum auth_pair auth_pair(uint32_t peer_addr, const char *pin, size_t n, uint64_t
     bool digits = n == AUTH_PIN_DIGITS;
 
     memset(out, 0, sizeof *out);
-    if (a.killed || !a.have_pin)
+    if (!a.have_pin)
+        return AUTH_PAIR_NOPIN;
+    if (a.killed)
         return AUTH_PAIR_KILLED;
     if (now < a.global_until_ms) {
         out->wait_s = secs_left(a.global_until_ms, now);

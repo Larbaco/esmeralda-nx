@@ -1,0 +1,51 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 17:49:07 -0300
+Subject: [PATCH] native: the companion app's PHONE CONTROL setting and its PIN
+
+A setting, PORT_SETTING_COMPANION_CONTROL, after COMPANION and before the buttons' bindings
+(docs/COMPANION.md 11.6): OFF or ON, OFF by default, which keeps the original game and the v1
+companion byte for byte. Phone control needs a PIN. The console makes it (six digits from the
+operating system's random source, never typed on the console); PlatformCompanionPin gives the
+OPTION page its text and the state, and PlatformCompanionNewPin makes another one.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ include/platform/port_settings.h | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/include/platform/port_settings.h b/include/platform/port_settings.h
+index 68ecc6c..635942d 100644
+--- a/include/platform/port_settings.h
++++ b/include/platform/port_settings.h
+@@ -43,6 +43,7 @@ enum
+     PORT_SETTING_QOL_BAG_TO_PC,
+     PORT_SETTING_QOL_PARTY_RELEARN,
+     PORT_SETTING_COMPANION,
++    PORT_SETTING_COMPANION_CONTROL,
+     PORT_BIND_A,
+     PORT_BIND_B,
+     PORT_BIND_SELECT,
+@@ -130,6 +131,22 @@ int PlatformCompanionStatus(char *address, int size);
+ // keeps asking (platform/companion_qr.h). It draws nothing into the GBA screen.
+ void PlatformCompanionQrWanted(int wanted);
+ 
++// PORT_SETTING_COMPANION_CONTROL: the phone plays the battle menus (docs/COMPANION.md 11), OFF or ON (PORT_QOL_OFF,
++// PORT_QOL_ON). It needs a PIN, six digits that the console makes (never typed on it) and keeps in settings.txt;
++// the phone sends it once to get a token. Turning control ON makes one when there is none. PlatformCompanionPin
++// copies the digits (ASCII, with the end) into digits, which must hold 7 bytes, and returns PORT_PIN_SET;
++// PORT_PIN_NONE when control is OFF; PORT_PIN_VOID when control was turned off because too many wrong PINs were
++// sent, and a new PIN is needed. PlatformCompanionNewPin makes a new PIN, ends every phone's pairing and lifts every
++// lockout. With COMPANION OFF control is off whatever this setting says.
++enum
++{
++    PORT_PIN_NONE,
++    PORT_PIN_SET,
++    PORT_PIN_VOID,
++};
++int PlatformCompanionPin(char *digits, int size);
++void PlatformCompanionNewPin(void);
++
+ // boot.log lines for the QoL features.
+ void PlatformQolBagPocket(int key, int fromPocket);
+ void PlatformQolMoveEffect(int move, int type1, int type2, int effect);

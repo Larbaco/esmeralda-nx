@@ -13,6 +13,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "companion_auth.h"
 #include "companion_control.h"
 #include "companion_mailbox.h"
 #include "companion_net.h"
@@ -48,6 +49,7 @@ static struct {
     char last_body[COMPANION_JSON_MAX + 1];
     uint64_t cost_n, cost_total_ns, cost_max_ns; /* every sample taken, for the "snapshot cost" line */
     uint64_t cost_ns[2048];                      /* the first 2048 of them, for the median */
+    bool pin_void;     /* too many wrong PINs turned control off and voided the PIN: the PORT page says so */
 } c;
 
 static void companion_log(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
@@ -87,7 +89,6 @@ static void start_server(const char *via)
         .icon = companion_state_icon,
         .art = companion_state_art,
         .region = companion_state_region,
-        .pin = c.options.pin,
     };
     companion_mailbox_reset(); /* no thread runs: a restart serves no stale snapshot */
     c.seq = 0;
@@ -116,6 +117,70 @@ static void stop_server(void)
     c.sampling = c.log != NULL;
 }
 
+/* Phone control runs when the PHONE CONTROL setting is ON, the server runs and the console has a PIN. */
+static void refresh_control(void)
+{
+    companion_control_set_enabled(PlatformSettingGet(PORT_SETTING_COMPANION_CONTROL) == PORT_QOL_ON && c.running
+                                  && settings_pin() != NULL);
+}
+
+/* A PIN from the console's own random source; the server adopts it at its next pass, which ends every token and every
+ * lockout and counter. The log says that a PIN was made, never which. */
+static bool make_pin(const char *why)
+{
+    char pin[AUTH_PIN_DIGITS + 1];
+
+    if (auth_pin_make(companion_os_random, pin) != 0) {
+        companion_log("error op=random; no PIN made (%s)", why);
+        return false;
+    }
+    settings_pin_set(pin);
+    auth_publish_pin(pin);
+    c.pin_void = false;
+    companion_log("pin made (%s); every phone must pair again", why);
+    return true;
+}
+
+void companion_control_apply(bool on)
+{
+    if (on && settings_pin() == NULL)
+        (void)make_pin("control on");
+    if (on)
+        c.pin_void = false;
+    refresh_control();
+}
+
+/* The server turned control off by itself after too many wrong PINs; the game thread owns the settings, so it says so
+ * in them, and the PIN is void: turning control on again makes a new one. */
+static void control_killed(void)
+{
+    companion_log("control killed: too many wrong PINs; the setting is off and the PIN is void");
+    settings_pin_set(NULL);
+    auth_publish_pin(NULL);
+    c.pin_void = true;
+    PlatformSettingSet(PORT_SETTING_COMPANION_CONTROL, PORT_QOL_OFF);
+}
+
+int PlatformCompanionPin(char *digits, int size)
+{
+    const char *pin = settings_pin();
+
+    if (size > 0)
+        digits[0] = '\0';
+    if (PlatformSettingGet(PORT_SETTING_COMPANION_CONTROL) != PORT_QOL_ON)
+        return c.pin_void ? PORT_PIN_VOID : PORT_PIN_NONE;
+    if (pin == NULL || size < (int)AUTH_PIN_DIGITS + 1)
+        return PORT_PIN_NONE;
+    memcpy(digits, pin, AUTH_PIN_DIGITS + 1);
+    return PORT_PIN_SET;
+}
+
+void PlatformCompanionNewPin(void)
+{
+    if (PlatformSettingGet(PORT_SETTING_COMPANION_CONTROL) == PORT_QOL_ON)
+        (void)make_pin("new PIN");
+}
+
 void companion_init(const struct companion_options *options)
 {
     c.options = *options;
@@ -123,7 +188,7 @@ void companion_init(const struct companion_options *options)
     companion_control_set_log(net_log);
     companion_control_set_pace_us(options->pace_us);
     companion_control_set_stall_ms(options->stall_ms);
-    companion_control_set_enabled(options->control && options->pin != NULL && strlen(options->pin) == 6);
+    companion_control_set_kill_handler(control_killed);
     companion_mailbox_reset();
     if (c.options.log_path != NULL) {
 #ifdef __SWITCH__
@@ -140,6 +205,14 @@ void companion_init(const struct companion_options *options)
         start_server("option");
     else if (PlatformSettingGet(PORT_SETTING_COMPANION) == PORT_QOL_ON)
         start_server("boot");
+    if (PlatformSettingGet(PORT_SETTING_COMPANION_CONTROL) == PORT_QOL_ON) {
+        if (settings_pin() == NULL)
+            (void)make_pin("boot"); /* a file with PHONE CONTROL on and no PIN, by hand */
+        else
+            auth_publish_pin(settings_pin());
+        companion_log("control on at boot");
+    }
+    refresh_control();
 }
 
 void companion_set_enabled(bool on)
@@ -152,6 +225,7 @@ void companion_set_enabled(bool on)
         companion_log("disabled");
         stop_server();
     }
+    refresh_control();
 }
 
 static void log_publish(uint32_t seq, size_t bytes, unsigned us, uint64_t now_ms)

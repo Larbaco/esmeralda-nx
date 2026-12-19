@@ -519,6 +519,7 @@ static bool peer_trusted(uint32_t peer_be)
 #define F_CSP 1u
 #define F_ALLOW_GET 2u
 #define F_STREAM 4u
+#define F_RETRY(seconds) ((unsigned)(seconds) << 8) /* Retry-After: the seconds a locked-out phone must wait */
 
 static const char *reason_phrase(int code)
 {
@@ -544,17 +545,19 @@ static const char *reason_phrase(int code)
  * length and ends when it closes. */
 static size_t head_format(char *out, size_t cap, int code, const char *type, size_t length, unsigned flags)
 {
-    char clen[48] = "";
+    char clen[48] = "", retry[32] = "";
 
     if (!(flags & F_STREAM))
         snprintf(clen, sizeof clen, "Content-Length: %zu\r\n", length);
+    if (flags >> 8)
+        snprintf(retry, sizeof retry, "Retry-After: %u\r\n", flags >> 8);
     int n = snprintf(out, cap,
                      "HTTP/1.1 %d %s\r\nContent-Type: %s\r\n%sCache-Control: no-store\r\n"
-                     "X-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\n%s%s"
+                     "X-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\n%s%s%s"
                      "Connection: close\r\n\r\n",
                      code, reason_phrase(code), type, clen,
                      (flags & F_CSP) ? "Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; frame-ancestors 'none'\r\n" : "",
-                     (flags & F_ALLOW_GET) ? "Allow: GET\r\n" : "");
+                     (flags & F_ALLOW_GET) ? "Allow: GET\r\n" : "", retry);
 
     return n < 0 ? 0 : (size_t)n >= cap ? cap - 1 : (size_t)n; /* every head is about 350 bytes: the clamp is a seat belt */
 }
@@ -884,7 +887,7 @@ static void serve(struct client *c, const struct target *t, uint64_t now)
 
 /* ---- v2: phone control (docs/COMPANION.md; present only while companion_control_enabled()) ------------------- */
 
-enum post_kind { POST_NONE, POST_PAIR, POST_DO };
+enum post_kind { POST_NONE, POST_PAIR, POST_DO, POST_UNPAIR };
 
 #define BODY_MAX 160u
 #define CMD_WAIT_MS 500u /* the game answers within a frame; this long without an answer the phone is told "timeout" */
@@ -983,8 +986,8 @@ static const struct kv *kv_get(const struct kv *kv, unsigned count, const char *
     return NULL;
 }
 
-static void reply_json(struct client *c, int code, uint64_t now, const char *fmt, ...) __attribute__((format(printf, 4, 5)));
-static void reply_json(struct client *c, int code, uint64_t now, const char *fmt, ...)
+static void reply_json(struct client *c, int code, unsigned flags, uint64_t now, const char *fmt, ...) __attribute__((format(printf, 5, 6)));
+static void reply_json(struct client *c, int code, unsigned flags, uint64_t now, const char *fmt, ...)
 {
     char body[200];
     va_list ap;
@@ -993,7 +996,7 @@ static void reply_json(struct client *c, int code, uint64_t now, const char *fmt
     va_start(ap, fmt);
     n = vsnprintf(body, sizeof body, fmt, ap);
     va_end(ap);
-    queue_whole(c, code, "application/json", body, n < 0 ? 0 : (size_t)n >= sizeof body ? sizeof body - 1 : (size_t)n, 0);
+    queue_whole(c, code, "application/json", body, n < 0 ? 0 : (size_t)n >= sizeof body ? sizeof body - 1 : (size_t)n, flags);
     begin_send(c, now);
 }
 
@@ -1024,7 +1027,7 @@ static void post_pair(struct client *c, const char *body, size_t n, uint64_t now
 
     peer_text(c->peer_be, peer);
     if (!flat_parse(body, n, kv, &count) || count != 1 || (pin = kv_get(kv, count, "pin")) == NULL || !pin->is_str) {
-        reply_json(c, 400, now, "{\"v\":2,\"e\":\"json\"}");
+        reply_json(c, 400, 0, now, "{\"v\":2,\"e\":\"json\"}");
         return;
     }
     r = auth_pair(c->peer_be, pin->str, strlen(pin->str), now, &out);
@@ -1032,27 +1035,31 @@ static void post_pair(struct client *c, const char *body, size_t n, uint64_t now
     case AUTH_PAIR_OK:
         companion_control_forget(out.slot);
         say("pair ok peer=%s token=#%u live=%u", peer, out.slot, auth_live_tokens());
-        reply_json(c, 200, now, "{\"v\":2,\"tok\":\"%s\",\"ttl\":%u}", out.token, (unsigned)out.ttl_s);
+        reply_json(c, 200, 0, now, "{\"v\":2,\"tok\":\"%s\",\"ttl\":%u}", out.token, (unsigned)out.ttl_s);
         break;
     case AUTH_PAIR_WRONG:
     case AUTH_PAIR_BAD:
         say("pair wrong peer=%s total=%u left=%u", peer, auth_wrong_total(), out.left);
-        reply_json(c, 401, now, "{\"v\":2,\"e\":\"pin\",\"left\":%u}", out.left);
+        reply_json(c, 401, 0, now, "{\"v\":2,\"e\":\"pin\",\"left\":%u}", out.left);
         break;
     case AUTH_PAIR_LOCKED:
     case AUTH_PAIR_GLOBAL:
         say("pair %s peer=%s wait=%us total=%u", r == AUTH_PAIR_GLOBAL ? "global-lock" : "peer-lock", peer, out.wait_s, auth_wrong_total());
-        reply_json(c, 429, now, "{\"v\":2,\"e\":\"locked\",\"wait\":%u}", out.wait_s);
+        reply_json(c, 429, F_RETRY(out.wait_s), now, "{\"v\":2,\"e\":\"locked\",\"wait\":%u}", out.wait_s);
         break;
     case AUTH_PAIR_KILLED:
         say("pair killed peer=%s total=%u; phone control is off until the owner turns it on again", peer, auth_wrong_total());
-        companion_control_set_enabled(false);
+        companion_control_kill();
         auth_revoke_all();
-        reply_json(c, 403, now, "{\"v\":2,\"e\":\"off\"}");
+        reply_json(c, 403, 0, now, "{\"v\":2,\"e\":\"off\"}");
+        break;
+    case AUTH_PAIR_NOPIN:
+        say("pair refused peer=%s: the console has no PIN", peer);
+        reply_json(c, 403, 0, now, "{\"v\":2,\"e\":\"off\"}");
         break;
     case AUTH_PAIR_NORNG:
         say("error op=random; no token made");
-        reply_json(c, 503, now, "{\"v\":2,\"e\":\"random\"}");
+        reply_json(c, 503, 0, now, "{\"v\":2,\"e\":\"random\"}");
         break;
     }
 }
@@ -1066,19 +1073,19 @@ static void post_do(struct client *c, const char *body, size_t n, uint64_t now)
     uint8_t act = 0;
     int slot;
 
-    slot = c->has_token ? auth_token(c->token, strlen(c->token), now) : -1;
+    slot = c->has_token ? auth_token(c->token, AUTH_TOKEN_CHARS, now) : -1;
     if (slot < 0) {
-        reply_json(c, 401, now, "{\"v\":2,\"e\":\"token\"}");
+        reply_json(c, 401, 0, now, "{\"v\":2,\"e\":\"token\"}");
         return;
     }
     if (!auth_command_ok((unsigned)slot, now)) {
-        reply_json(c, 429, now, "{\"v\":2,\"e\":\"rate\"}");
+        reply_json(c, 429, 0, now, "{\"v\":2,\"e\":\"rate\"}");
         return;
     }
     if (!flat_parse(body, n, kv, &count) || (kn = kv_get(kv, count, "n")) == NULL || (kq = kv_get(kv, count, "q")) == NULL
         || (ka = kv_get(kv, count, "a")) == NULL || kn->is_str || kq->is_str || !ka->is_str || kn->num <= 0
         || kq->num > 65535 || act_from_name(ka->str, &act) == NULL) {
-        reply_json(c, 400, now, "{\"v\":2,\"e\":\"json\"}");
+        reply_json(c, 400, 0, now, "{\"v\":2,\"e\":\"json\"}");
         return;
     }
     km = kv_get(kv, count, "m");
@@ -1087,13 +1094,13 @@ static void post_do(struct client *c, const char *body, size_t n, uint64_t now)
         const char *k = kv[i].key;
 
         if (strcmp(k, "n") && strcmp(k, "q") && strcmp(k, "a") && strcmp(k, "m") && strcmp(k, "t")) {
-            reply_json(c, 400, now, "{\"v\":2,\"e\":\"json\"}");
+            reply_json(c, 400, 0, now, "{\"v\":2,\"e\":\"json\"}");
             return;
         }
     }
     if ((km != NULL && (km->is_str || km->num > 3 || act != ACT_MOVE)) || (kt != NULL && (kt->is_str || kt->num > 3 || act != ACT_TARGET))
         || (act == ACT_MOVE && km == NULL) || (act == ACT_TARGET && kt == NULL)) {
-        reply_json(c, 400, now, "{\"v\":2,\"e\":\"json\"}");
+        reply_json(c, 400, 0, now, "{\"v\":2,\"e\":\"json\"}");
         return;
     }
     cmd.ticket = ++s.ticket;
@@ -1104,7 +1111,7 @@ static void post_do(struct client *c, const char *body, size_t n, uint64_t now)
     cmd.act = act;
     cmd.arg = act == ACT_MOVE ? (uint8_t)km->num : act == ACT_TARGET ? (uint8_t)kt->num : 0;
     if (!companion_ctl_submit(&cmd)) {
-        reply_json(c, 503, now, "{\"v\":2,\"e\":\"busy\"}");
+        reply_json(c, 503, 0, now, "{\"v\":2,\"e\":\"busy\"}");
         return;
     }
     c->phase = PH_CMD;
@@ -1113,13 +1120,37 @@ static void post_do(struct client *c, const char *body, size_t n, uint64_t now)
     c->cmd_ms = now;
 }
 
-/* The whole body is here: pair or command. */
+/* "Forget this phone": the token that asks is revoked, the others stay. */
+static void post_unpair(struct client *c, const char *body, size_t n, uint64_t now)
+{
+    struct kv kv[6];
+    unsigned count;
+    int slot = c->has_token ? auth_token(c->token, AUTH_TOKEN_CHARS, now) : -1;
+    char peer[16];
+
+    if (slot < 0) {
+        reply_json(c, 401, 0, now, "{\"v\":2,\"e\":\"token\"}");
+        return;
+    }
+    if (!flat_parse(body, n, kv, &count) || count != 0) {
+        reply_json(c, 400, 0, now, "{\"v\":2,\"e\":\"json\"}");
+        return;
+    }
+    auth_revoke((unsigned)slot);
+    peer_text(c->peer_be, peer);
+    say("unpair peer=%s token=#%d live=%u", peer, slot, auth_live_tokens());
+    reply_json(c, 200, 0, now, "{\"v\":2}");
+}
+
+/* The whole body is here: pair, command or unpair. */
 static void exec_post(struct client *c, uint64_t now)
 {
     const char *body = c->req + c->head_len;
 
     if (c->post == POST_PAIR)
         post_pair(c, body, c->body_need, now);
+    else if (c->post == POST_UNPAIR)
+        post_unpair(c, body, c->body_need, now);
     else
         post_do(c, body, c->body_need, now);
 }
@@ -1174,7 +1205,7 @@ static void reap_results(uint64_t now)
             struct client *c = &s.client[i];
 
             if (c->phase == PH_CMD && c->ticket == res.ticket) {
-                reply_json(c, 200, now, "{\"v\":2,\"n\":%u,\"r\":\"%s\"}", (unsigned)c->cmd_n,
+                reply_json(c, 200, 0, now, "{\"v\":2,\"n\":%u,\"r\":\"%s\"}", (unsigned)c->cmd_n,
                            res.code < sizeof names / sizeof names[0] ? names[res.code] : "?");
                 break;
             }
@@ -1194,6 +1225,8 @@ static void route(struct client *c, const struct request *r, uint64_t now)
         begin_post(c, r, POST_PAIR, now);
     else if (!r->get && r->post && companion_control_enabled() && path_is(r->path, r->path_len, "/api/do"))
         begin_post(c, r, POST_DO, now);
+    else if (!r->get && r->post && companion_control_enabled() && path_is(r->path, r->path_len, "/api/unpair"))
+        begin_post(c, r, POST_UNPAIR, now);
     else if (!r->get)
         reject(c, 405, "method", F_ALLOW_GET, now);
     else if (!resolve(r->path, r->path_len, &t))
@@ -1339,7 +1372,7 @@ static void client_tick(struct client *c, uint64_t now)
         break;
     case PH_CMD:
         if (now - c->cmd_ms >= CMD_WAIT_MS) /* the game did not answer: the phone may resend the same n and learn */
-            reply_json(c, 200, now, "{\"v\":2,\"n\":%u,\"r\":\"timeout\"}", (unsigned)c->cmd_n);
+            reply_json(c, 200, 0, now, "{\"v\":2,\"n\":%u,\"r\":\"timeout\"}", (unsigned)c->cmd_n);
         break;
     case PH_SEND:
     case PH_FREE:
@@ -1672,6 +1705,8 @@ static void serve_once(void)
     s.sampled_ms = companion_mailbox_sampled_ms();
     s.view = current_view();
     reap_results(now);
+    if (auth_sync())
+        say("pin: a new PIN is in force; every token and every lockout is gone");
     if (s.control_was && !companion_control_enabled()) {
         auth_revoke_all();
         say("control off: every token revoked");
@@ -1744,7 +1779,7 @@ void companion_net_main(const struct companion_net_cfg *cfg)
     now = now_ms();
     s.started_ms = now;
     s.next_stats_ms = now + STATS_MS;
-    auth_init(cfg->pin, companion_os_random);
+    auth_init(NULL, companion_os_random);
     if (companion_os_net_up(log_line) != 0) {
         /* Nothing can be served and waiting does not fix it: say so and idle until stopped. */
         atomic_store_explicit(&pub.state, COMPANION_NET_NO_NETWORK, memory_order_relaxed);

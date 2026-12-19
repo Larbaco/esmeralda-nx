@@ -1,11 +1,14 @@
 /*
- * companion_auth.h: the PIN, the session tokens and the limits of phone control (docs/COMPANION.md, v2). Pure: no
+ * companion_auth.h: the PIN, the session tokens and the limits of phone control (docs/COMPANION.md 11.6). Pure: no
  * socket, no clock of its own (every call is given `now`), no pret; the server thread calls it, and the tests
- * drive it with a fake clock. PROTOTYPE of the design.
+ * drive it with a fake clock and a fake random source.
  *
- * The PIN is 6 digits the console shows; a phone sends it once to /api/pair and gets a token (16 random bytes as
- * 26 base32 characters) to send as the X-Companion-Token header with every command. Tokens live in RAM only: a
- * restart, COMPANION CONTROL turned off, or a new PIN revokes them all.
+ * The PIN is 6 digits the console makes and shows (auth_pin_make); a phone sends it once to /api/pair and gets a
+ * token (16 random bytes as 26 base32 characters) to send as the X-Companion-Token header with every command.
+ * Tokens live in RAM only: a restart, PHONE CONTROL turned off, or a new PIN revokes them all.
+ *
+ * Two threads meet here, and only here: the game thread makes and publishes the PIN (auth_publish_pin), the server
+ * thread adopts it (auth_sync). Everything else is the server thread's alone.
  */
 #ifndef COMPANION_AUTH_H
 #define COMPANION_AUTH_H
@@ -31,8 +34,20 @@
 #define AUTH_CMD_BURST 20u                           /* commands a token may send at once ... */
 #define AUTH_CMD_PER_SEC 10u                         /* ... and per second after that */
 
-/* pin: AUTH_PIN_DIGITS ASCII digits (copied). random: the OS's cryptographic source (companion_os_random). */
+/* The server thread's start (and the tests'): everything forgotten. pin: AUTH_PIN_DIGITS ASCII digits (copied), or NULL
+ * for none until auth_sync adopts the published one. random: the OS's cryptographic source (companion_os_random). */
 void auth_init(const char *pin, int (*random)(void *buf, size_t n));
+
+/* Six uniformly random digits in out (with its end): 32 random bits, drawn again at 4,294,000,000 or more so that the
+ * remainder modulo 10^6 has no bias. 0, or -1 when there is no randomness: no PIN is made from nothing. */
+int auth_pin_make(int (*random)(void *buf, size_t n), char out[AUTH_PIN_DIGITS + 1]);
+
+/* Any thread: the PIN the server must use from now on (NULL: none), as the game thread keeps it. A new PIN ends every
+ * token and every lockout and counter, as a restart would. */
+void auth_publish_pin(const char *pin);
+/* Server thread, every pass of its loop (one atomic load): adopts what auth_publish_pin published since. True when it
+ * did, so that the caller can log it. */
+bool auth_sync(void);
 
 enum auth_pair {
     AUTH_PAIR_OK,
@@ -42,6 +57,7 @@ enum auth_pair {
     AUTH_PAIR_KILLED, /* AUTH_KILL_FAILS wrong PINs since the PIN was set: control must go off, the PIN rotate */
     AUTH_PAIR_BAD,    /* not 6 digits (counts as a wrong PIN) */
     AUTH_PAIR_NORNG,  /* no randomness: no token can be made */
+    AUTH_PAIR_NOPIN,  /* the console has no PIN (it makes one when control is turned on): nothing can pair */
 };
 
 struct auth_pair_out {
@@ -62,6 +78,8 @@ bool auth_command_ok(unsigned slot, uint64_t now_ms);
 
 /* Every token dies (control off, a new PIN, a restart). */
 void auth_revoke_all(void);
+/* One token dies (the phone's "forget this phone"). */
+void auth_revoke(unsigned slot);
 
 /* Counters for the stats line and the tests. */
 unsigned auth_live_tokens(void);
