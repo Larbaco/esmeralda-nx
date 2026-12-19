@@ -20,6 +20,7 @@
 #      with and without --companion-log give the same run log, trace and pictures
 #   7  the icons of companion_state_icon and the other pictures of companion_state_art
 #      (gdb on the host build; the pictures against pret's own gbagfx)
+#   8  stat stages: held until the game asks the player again (gdb on the host build)
 # Every line of every log passes docs/companion.schema.json and the rules of
 # tools/companion/check-schema.py. COMPANION_FIXTURES=DIR also writes the
 # fixtures of docs/evidence/companion/ (state-*.json) there.
@@ -102,6 +103,7 @@ fi
 # --- the base save and the fixtures ------------------------------------------------
 check "base: tests/route/menus.replay passes and the field fixture is built" "$HERE/make-field-save.sh" "$BUILD" "$OUT"
 fixture status party:0 mon:0:SPECIES_MUDKIP:12:MOVE_THUNDER_WAVE/MOVE_TACKLE money:100
+fixture stages party:0 mon:0:SPECIES_MUDKIP:12:MOVE_GROWL/MOVE_TACKLE money:100
 fixture double party:0 mon:0:SPECIES_COMBUSKEN:20:MOVE_EMBER/MOVE_SCRATCH/MOVE_DOUBLE_KICK/MOVE_GROWL \
   mon:1:SPECIES_MARSHTOMP:20:MOVE_WATER_GUN/MOVE_TACKLE/MOVE_MUD_SHOT/MOVE_GROWL warp:MAP_ROUTE104:25:16
 fixture safari party:1 mon:0:SPECIES_COMBUSKEN:20:MOVE_EMBER/MOVE_SCRATCH item:ITEM_POKEBLOCK_CASE:1 money:3000 \
@@ -215,6 +217,17 @@ check "status: the replay's own battle and party lines agree with the snapshots"
 check "status: the foe's PAR is published, after the move's animation" has status \
   'd["scene"] == "battle" and any(f["status"] == "PAR" for f in d["battle"]["foe"])'
 fixture_out state-status-par.json status 'd["scene"] == "battle" and any(f["status"] == "PAR" for f in d["battle"]["foe"])'
+check "stages: GROWL on the wild foe passes (tests/companion/stages.replay)" run stages "$HERE/stages.replay" "$OUT/stages.sav" ""
+check "stages: valid" snaps --lang en --ivs off --effect off "$(log stages)"
+check "stages: the foe's Attack is -1 (and nothing else) once the game asks again (its GROWL lowers yours too: both are listed)" has stages \
+  'd["scene"] == "battle" and any(f.get("st") == [-1, 0, 0, 0, 0, 0, 0] for f in d["battle"]["foe"])'
+check "stages: no snapshot has a stage before GROWL was used" python3 -I -c '
+import json, sys
+docs = [json.loads(l) for l in open(sys.argv[1])]
+first = next(i for i, d in enumerate(docs) if d["scene"] == "battle" and any("st" in f for f in d["battle"]["foe"]))
+used = next(i for i, d in enumerate(docs) if d["scene"] == "battle" and any(m["pp"] < m["max"] for b in d["battle"]["you"] for m in b["moves"]))
+sys.exit(0 if used < first else 1)' "$(log stages)"
+fixture_out state-battle-stages.json stages 'd["scene"] == "battle" and any("st" in f for f in d["battle"]["foe"])'
 check "double: a double trainer battle passes (tests/wide-battles2/double.replay)" \
   run double "$ROOT/tests/wide-battles2/double.replay" "$OUT/double.sav" "$ON"
 check "double: valid" snaps --lang en --ivs on --effect on "$(log double)"
@@ -328,6 +341,45 @@ EOF_GDB
     python3 -I "$HERE/art.py" check "$OUT/art" "$PRET"
 else
   echo "SKIP icons and art: gdb is not installed"
+fi
+
+# --- 8. stat stages are held until the game asks the player again ---------------------------------------
+if command -v gdb > /dev/null; then
+  cat > "$OUT/stages.gdb" <<'EOF_GDB'
+set pagination off
+set confirm off
+break companion_frame if gBattleMons[1].statStages[1] != 6 && gBattleMainFunc != 'battle_main.c'::HandleTurnActionSelectionState
+commands 1
+  silent
+  if $_isvoid($buf)
+    set $buf = (char *)malloc(16384)
+  end
+  set $n = (int)companion_state_build($buf, 16384, 9999)
+  printf "EARLY %s\n", $buf
+  continue
+end
+break companion_frame if gBattleMons[1].statStages[1] != 6 && gBattleMainFunc == 'battle_main.c'::HandleTurnActionSelectionState
+commands 2
+  silent
+  if $_isvoid($buf)
+    set $buf = (char *)malloc(16384)
+  end
+  set $n = (int)companion_state_build($buf, 16384, 9999)
+  printf "LATE %s\n", $buf
+  continue
+end
+run
+quit
+EOF_GDB
+  printf '' > "$OUT/stages-gdb.settings"
+  timeout 600 gdb -batch -x "$OUT/stages.gdb" --args "$BUILD/esmeralda" --headless --mute --save "$OUT/stages.sav" --settings "$OUT/stages-gdb.settings" \
+    --replay "$HERE/stages.replay" --replay-out "$OUT/stages-gdb" --companion-log "$OUT/stages-gdb.log" > "$OUT/stages-gdb.out" 2>&1 || true
+  check "stages: while the turn's messages are printing (the foe's stage is already -1 in the game), the snapshot has no stage ($(grep -c '^EARLY ' "$OUT/stages-gdb.out") samples)" \
+    bash -c 'n=$(grep -c "^EARLY " "$1"); [[ $n -gt 0 ]] && ! grep "^EARLY " "$1" | grep -q "\"st\":"' _ "$OUT/stages-gdb.out"
+  check "stages: when the game asks the player again, the snapshot has it ($(grep -c '^LATE ' "$OUT/stages-gdb.out") samples)" \
+    bash -c 'n=$(grep -c "^LATE " "$1"); [[ $n -gt 0 ]] && ! grep "^LATE " "$1" | grep -qv "\"st\":\[-1,0,0,0,0,0,0\]"' _ "$OUT/stages-gdb.out"
+else
+  echo "SKIP stages: gdb is not installed"
 fi
 
 if ((failed)); then echo "== companion state: FAILED (logs in $OUT)"; exit 1; fi

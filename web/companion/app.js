@@ -50,9 +50,10 @@
         wild: 'Wild', trainer: 'Trainer', safari: 'Safari', other: 'Battle', double: 'Double', vs: 'vs',
         foeWait: 'Waiting for the foe to appear…', none: 'Not in a battle.', strip: 'Party', stripOf: '{a} able, {f} fainted'
       },
+      stage: { acc: 'Acc', eva: 'Eva', accName: 'Accuracy', evaName: 'Evasion', up: 'raised', down: 'lowered', by: 'by' },
       eff: { 0: 'Neutral', 1: 'Super effective', 2: 'Not very effective', 3: 'No effect', 4: 'Status move' },
       where: {
-        here: 'You are in', unknown: 'Unknown place', area: 'Seen here', caught: 'Caught', seenOnly: 'Seen',
+        here: 'You are in', unknown: 'Unknown place', trail: 'Recent places', area: 'Seen here', caught: 'Caught', seenOnly: 'Seen',
         none: 'No Pokémon seen here yet.', hint: 'Only what the Pokédex already knows about this place.'
       },
       trainer: {
@@ -101,9 +102,10 @@
         wild: 'Selvagem', trainer: 'Treinador', safari: 'Safari', other: 'Batalha', double: 'Dupla', vs: 'vs',
         foeWait: 'Aguardando o oponente aparecer…', none: 'Fora de batalha.', strip: 'Equipe', stripOf: '{a} em pé, {f} desmaiados'
       },
+      stage: { acc: 'Prec', eva: 'Esq', accName: 'Precisão', evaName: 'Esquiva', up: 'aumentou', down: 'diminuiu', by: 'em' },
       eff: { 0: 'Neutro', 1: 'Super eficaz', 2: 'Pouco eficaz', 3: 'Sem efeito', 4: 'Golpe de status' },
       where: {
-        here: 'Você está em', unknown: 'Local desconhecido', area: 'Vistos aqui', caught: 'Capturado', seenOnly: 'Visto',
+        here: 'Você está em', unknown: 'Local desconhecido', trail: 'Lugares recentes', area: 'Vistos aqui', caught: 'Capturado', seenOnly: 'Visto',
         none: 'Nenhum Pokémon visto aqui ainda.', hint: 'Só o que a Pokédex já sabe sobre este lugar.'
       },
       trainer: {
@@ -487,6 +489,24 @@
     return li;
   }
 
+  // stat stages (the game's own words are messages; this is their running total, sent once the game asks the player again)
+  const STAGE_KEYS = ['atk', 'def', 'spa', 'spd', 'spe', 'acc', 'eva'];
+  function stageChips(m, L) {
+    const st = list(m.st);
+    if (st.length !== 7) return null;
+    const chips = [];
+    STAGE_KEYS.forEach((k, i) => {
+      const v = Math.max(-6, Math.min(6, int(st[i], 0)));
+      if (!v) return;
+      const short = L.stage[k] || L.statShort[k], full = L.stage[k + 'Name'] || L.stat[k];
+      const el = h('span', 'chip stg ' + (v > 0 ? 'up' : 'dn'), [sv(v > 0 ? 'i-up' : 'i-down'), short + ' ' + (v > 0 ? '+' : '−') + Math.abs(v)]);
+      el.setAttribute('role', 'img');
+      el.setAttribute('aria-label', full + ' ' + (v > 0 ? L.stage.up : L.stage.down) + ' ' + L.stage.by + ' ' + Math.abs(v));
+      chips.push(el);
+    });
+    return chips.length ? h('div', 'chips stages', chips) : null;
+  }
+
   function nameLines(m, L) {
     const name = text(m.name), nick = text(m.nick) || name;
     return [
@@ -656,7 +676,7 @@
     const hp = int(b.hp, 0), max = int(b.max, 0), down = max > 0 && hp <= 0;
     const flash = changed(key, text(b.status) + '|' + int(b.lv, 0));
     return h('div', 'frame plate' + (down ? ' fainted' : '') + (flash ? ' flash' : ''), [
-      h('div', 'row', [portrait(b), h('div', 'main', [nameLines(b, L), h('div', 'chips', down ? faintChip(L) : statusChip(b.status, L))])]),
+      h('div', 'row', [portrait(b), h('div', 'main', [nameLines(b, L), h('div', 'chips', down ? faintChip(L) : statusChip(b.status, L)), stageChips(b, L)])]),
       hpRow(L, key, scaled(hp, max), hpText(b), true),
       h('ul', 'tiles', list(b.moves).map((m) => moveTile(m, types, L, foes)))
     ]);
@@ -666,7 +686,7 @@
     const flash = changed(key, text(f.status) + '|' + int(f.lv, 0));
     return h('div', 'frame plate' + (bar === 0 ? ' fainted' : '') + (flash ? ' flash' : ''), [
       h('div', 'row', [portrait(f), h('div', 'main', [
-        nameLines(f, L), h('div', 'chips', [bar === 0 ? faintChip(L) : statusChip(f.status, L), list(f.types).map((t) => typeChip(t, types))])
+        nameLines(f, L), h('div', 'chips', [bar === 0 ? faintChip(L) : statusChip(f.status, L), list(f.types).map((t) => typeChip(t, types))]), stageChips(f, L)
       ])]),
       hpRow(L, key, bar, null, true)
     ]);
@@ -740,10 +760,39 @@
     ]);
   }
 
+  /* The trail: the last places the game named, kept by this page only (in memory and this tab's session storage,
+     never sent anywhere): A, then B, then C. A place twice in a row is one; the newest is last. */
+  const TRAIL_MAX = 6;
+  const trail = { list: [], loaded: false };
+  function trailStore(v) {
+    try {
+      if (v === undefined) return JSON.parse(sessionStorage.getItem('companion-trail') || '[]');
+      sessionStorage.setItem('companion-trail', JSON.stringify(v));
+    } catch (e) { /* private mode: memory only */ }
+    return [];
+  }
+  function noteTrail(map) {
+    if (!trail.loaded) { trail.loaded = true; trail.list = list(trailStore()).filter((x) => typeof x === 'string').slice(-TRAIL_MAX); }
+    if (!map || trail.list[trail.list.length - 1] === map) return;
+    trail.list.push(map);
+    if (trail.list.length > TRAIL_MAX) trail.list.shift();
+    trailStore(trail.list);
+  }
+  function trailEl(L) {
+    if (trail.list.length < 2) return null;
+    const items = [];
+    trail.list.forEach((name, i) => {
+      if (i) items.push(h('li', 'sep', '›'));
+      items.push(h('li', i === trail.list.length - 1 ? 'here' : '', name));
+    });
+    return h('section', 'trail', [h('h4', '', L.where.trail), h('ol', '', items)]);
+  }
+
   function paintWhere(s, L) {
     const where = isObj(s.where) ? s.where : null, map = where ? text(where.map) : '';
-    sync('where', [map, where ? where.area : null], (p) => {
+    sync('where', [map, where ? where.area : null, trail.list], (p) => {
       p.appendChild(h('div', 'frame where', [h('div', 'lab', L.where.here), h('div', 'map', map || L.where.unknown)]));
+      p.appendChild(trailEl(L));
       p.appendChild(areaStrip(where, L));
     });
   }
@@ -915,6 +964,7 @@
     if (!isObj(s)) return;
     if (Math.floor(Number(s.v)) !== SUPPORTED_V) { ui.versionBad = true; paintAll(); return; }
     ui.versionBad = false;
+    if (s.scene !== 'title' && isObj(s.where)) safe(() => noteTrail(text(s.where.map)));
     if (typeof s.frame === 'number') safe(() => loadFrame(int(s.frame, 0)));
     const was = ui.snap ? ui.snap.scene : null;
     ui.snap = s; // a seq that went backwards is a restarted game: it is painted like any other

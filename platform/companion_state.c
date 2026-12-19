@@ -663,6 +663,61 @@ static u32 shown_status1(u8 battler)
     return sShownStatus1[battler];
 }
 
+/*
+ * Stat stages. The game says each change in a message ("ZIGZAGOON's ATTACK fell!") and shows no running total;
+ * the snapshot carries the totals of every battler as they stand at the moment the game asks the player what to do
+ * next (HandleTurnActionSelectionState), when every message of the turn has been printed, and holds the last
+ * ones in between: never ahead of the messages (SetMoveEffect and the stat commands write the stage before the
+ * animation and the message). A new Pokemon in the place (a switch, a replacement) starts from none. The order is
+ * Attack, Defense, Sp. Atk, Sp. Def, Speed, Accuracy, Evasion, each from -6 to +6; the key is left out while all
+ * seven are 0.
+ */
+#define STAGES_SHOWN 7
+
+static struct {
+    u16 species;
+    u8 index;
+    s8 stage[STAGES_SHOWN];
+} sShownStages[MAX_BATTLERS_COUNT];
+
+static bool waiting_for_the_player(void)
+{
+    static const void *selecting;
+    static bool looked_up;
+
+    if (!looked_up) {
+        selecting = replay_symbol_find("battle_main.c:HandleTurnActionSelectionState");
+        looked_up = true;
+    }
+    return selecting != NULL && (const void *)gBattleMainFunc == selecting;
+}
+
+static void put_stages(struct jw *w, u8 battler, u16 species)
+{
+    static const u8 order[STAGES_SHOWN] = {STAT_ATK, STAT_DEF, STAT_SPATK, STAT_SPDEF, STAT_SPEED, STAT_ACC, STAT_EVASION};
+    const struct BattlePokemon *bm = &gBattleMons[battler];
+    bool any = false;
+
+    if (sShownStages[battler].species != species || sShownStages[battler].index != gBattlerPartyIndexes[battler]) {
+        memset(&sShownStages[battler], 0, sizeof sShownStages[battler]);
+        sShownStages[battler].species = species;
+        sShownStages[battler].index = gBattlerPartyIndexes[battler];
+    }
+    if (waiting_for_the_player()) {
+        for (unsigned i = 0; i < STAGES_SHOWN; i++)
+            sShownStages[battler].stage[i] = (s8)bm->statStages[order[i]] - DEFAULT_STAT_STAGE;
+    }
+    for (unsigned i = 0; i < STAGES_SHOWN; i++)
+        any |= sShownStages[battler].stage[i] != 0;
+    if (!any)
+        return;
+    jw_key(w, "st");
+    jw_arr_begin(w);
+    for (unsigned i = 0; i < STAGES_SHOWN; i++)
+        jw_int(w, sShownStages[battler].stage[i]);
+    jw_arr_end(w);
+}
+
 /* The type a move has for the attacker as the in-game effectiveness icon
  * takes it (battle_controller_player.c QolMoveType, which reads gActiveBattler). */
 static u8 battler_move_type(u8 attacker, u16 move)
@@ -786,6 +841,7 @@ static void put_you(struct jw *w, const struct view *v, u8 battler, const u8 *fo
     jw_kint(w, "max", bm->maxHP);
     jw_kstr(w, "status", status_text(shown_status1(battler)));
     jw_kstr(w, "gender", gender_text(GetMonGender(mon)));
+    put_stages(w, battler, species);
     jw_key(w, "moves");
     jw_arr_begin(w);
     for (u8 i = 0; i < MAX_MON_MOVES; i++) {
@@ -825,6 +881,7 @@ static void put_foe(struct jw *w, const struct view *v, u8 battler)
     jw_kint(w, "bar", max == 0 ? 0 : GetScaledHPFraction(GetMonData(mon, MON_DATA_HP), max, BAR_PIXELS));
     jw_kstr(w, "status", status_text(shown_status1(battler)));
     jw_kstr(w, "gender", gender_text(GetMonGender(mon)));
+    put_stages(w, battler, species);
     if (v->effect) {
         const struct BattlePokemon *bm = &gBattleMons[battler];
 
@@ -937,8 +994,10 @@ size_t companion_state_build(char *out, size_t cap, uint32_t seq)
         view.nav = FlagGet(FLAG_SYS_POKENAV_GET);
 
     jw_init(&w, out, cap > COMPANION_JSON_MAX + 1 ? COMPANION_JSON_MAX + 1 : cap);
-    if (scene != SCENE_BATTLE)
+    if (scene != SCENE_BATTLE) {
         memset(sShownStatus1, 0, sizeof sShownStatus1);
+        memset(sShownStages, 0, sizeof sShownStages);
+    }
     jw_obj_begin(&w);
     jw_kint(&w, "v", SCHEMA_VERSION);
     jw_kint(&w, "seq", seq);

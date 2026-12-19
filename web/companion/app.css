@@ -243,6 +243,12 @@ body.bg * { animation-play-state: paused !important; }
 .spk { display: block; width: 12px; height: 12px; border: 2px solid var(--hp-outline); background: var(--surface-2); transform: rotate(45deg); }
 .spk.on { background: var(--badge-on); }
 :root[data-scheme="sun"] .spk.on { background: #000; }
+/* stat stages: a chip per changed stat, an arrow and a sign so colour is never the only cue */
+.chips.stages { gap: 4px; }
+.chip.stg { height: 22px; padding: 0 6px 0 4px; gap: 3px; font-size: 14px; }
+.chip.stg svg { width: 10px; height: 10px; fill: currentColor; flex: none; }
+.chip.stg.up { --c: var(--eff1-bg); --ci: var(--eff1-ink); }
+.chip.stg.dn { --c: var(--eff3-bg); --ci: var(--eff3-ink); }
 .dtop { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
 .dtop .facts { flex: 1 1 160px; min-width: 0; }
 
@@ -361,6 +367,12 @@ h4 { margin: 0 0 6px; font: 400 16px/1 var(--font-micro); text-transform: upperc
 .where { padding: 18px 16px 20px; text-align: center; }
 .where .lab { font-family: var(--font-ui); font-weight: 800; font-size: 14px; }
 .where .map { margin-top: 8px; font: 600 32px/40px var(--font-pixel); overflow-wrap: anywhere; }
+.trail { max-width: 720px; margin: 16px auto 0; }
+.trail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.trail li { font: 600 16px/1 var(--font-pixel); padding: 6px 10px; border-radius: 999px; background: var(--surface); border: var(--rule) solid var(--rule-line); }
+.trail li.here { background: var(--c-where); color: var(--on-where); border-color: var(--c-where); }
+.trail li.sep { padding: 0; border: 0; background: none; color: var(--ink-2); }
+.trail h4 { margin-bottom: 8px; }
 .area { max-width: 720px; margin: 16px auto 0; }
 .amons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
 .amon { position: relative; display: grid; justify-items: center; gap: 4px; padding: 8px 4px 6px; border-radius: var(--r-btn); background: var(--surface); border: var(--rule) solid var(--rule-line); min-width: 0; }

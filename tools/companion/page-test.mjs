@@ -5,7 +5,7 @@
 // WebSocket and fetch), no packages, one Chrome at a time.
 //
 //   node tools/companion/page-test.mjs SCENARIO...      (or "all"; the long ones, mute, title and dim, take a minute)
-//   SCENARIO = sse nosse restart mute title auto hp theme reduce awake dim narrow
+//   SCENARIO = sse nosse restart mute title auto hp theme reduce awake dim narrow art trail
 //   awake needs LAN_IP=<an address of this machine>: Wake Lock only exists on secure origins, so the
 //   video path is tested on a plain http address.
 // Prints PASS or FAIL per check and exits 1 on a failure or a console error the scenario did not expect.
@@ -241,6 +241,57 @@ const SCENARIOS = {
     check('dim: dims after 60 s with nothing new (the play time ticking does not count)', await dim());
     await c.ev(`dispatchEvent(new Event('pointerdown'))`); await sleep(100);
     check('dim: a touch brightens it', !(await dim()));
+  },
+  /* v1.1: the game's window frame, front pictures, item icons, trainer picture, hexagons, stat stages and the Area strip,
+     against the mock game's made-up pictures; and ?art=off, which asks the game for no picture at all */
+  async art(c, port) {
+    const requests = (re) => (mockLog.match(re) || []).length;
+    const opaque = (sel) => c.ev(`(() => { const k = document.querySelector(${JSON.stringify(sel)}); if (!k) return -1;
+      const d = k.getContext('2d').getImageData(0, 0, k.width, k.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n; })()`);
+    await startMock(port, ['--fixture', '04-wild-en.json']);
+    await c.size(390, 844);
+    await c.nav(`http://127.0.0.1:${port}/?theme=day&tab=battle`); await sleep(4000);
+    const root = await c.ev(`JSON.stringify({has: document.documentElement.classList.contains('has-frame'),
+      frame: getComputedStyle(document.documentElement).getPropertyValue('--game-frame').trim().slice(0, 10)})`).then(JSON.parse);
+    check('art: the window frame is an image the page built (a blob: URL) and the panels use it', root.has && root.frame === 'url("blob:', JSON.stringify(root));
+    check('art: the frame is asked for once, by the number the snapshot gives (04-wild-en.json: /api/frame/0)', requests(/GET \/api\/frame\/0 /g) === 1, mockLog.split('\n').filter((l) => /frame/.test(l)).join('|'));
+    check('art: the foe and your Pokémon have a front picture with pixels', (await opaque('.pic.front')) > 300, String(await opaque('.pic.front')));
+    check('art: front pictures are asked for, one per Pokémon', requests(/GET \/api\/front\//g) >= 2);
+    const chips = await c.ev(`document.querySelectorAll('.stages .chip').length`);
+    check('art: stat stage chips for the foe (3) and for yours (3)', chips === 6, String(chips));
+    check('art: no 4xx or 5xx, no console error (the CSP lets the blob frame through)', c.bad.length === 0, c.bad.join(' | '));
+    await c.size(820, 1180, false);
+    await c.nav(`http://127.0.0.1:${port}/?theme=day&tab=party`); await sleep(3500);
+    await stopMock();
+    await startMock(port, ['--fixture', '03-field-ivs-en.json']);
+    await c.nav(`http://127.0.0.1:${port}/?theme=day&tab=party`); await sleep(4000);
+    const radars = await c.ev(`document.querySelectorAll('#p-detail svg.radar').length`);
+    check('art: the stat hexagon (IVs, EVs) and the contest graph are in the detail pane', radars === 2, String(radars));
+    check('art: the held item has its icon', (await c.ev(`document.querySelectorAll('.chip.item canvas.pic.item').length`)) >= 1);
+    await c.nav(`http://127.0.0.1:${port}/?theme=day&tab=trainer`); await sleep(2500);
+    check('art: the trainer card has its picture and its tier (stars)', (await opaque('.tcard canvas.pic.trainer')) > 300
+      && (await c.ev(`document.querySelector('.tcard').dataset.stars`)) !== undefined);
+    await c.nav(`http://127.0.0.1:${port}/?theme=day&tab=bag`); await sleep(2500);
+    check('art: the bag rows have item icons', (await c.ev(`document.querySelectorAll('.items canvas.pic.item').length`)) >= 3);
+    await c.nav(`http://127.0.0.1:${port}/?theme=day&tab=where`); await sleep(2500);
+    check('art: the Area strip lists the species the snapshot names, and nothing else', (await c.ev(`document.querySelectorAll('.amon').length`)) === 5);
+    // ?art=off: not one picture of the game is asked for
+    const before = requests(/GET \/api\/(icon|frame|front|item|trainer)\//g);
+    for (const t of ['party', 'trainer', 'bag', 'where']) { await c.nav(`http://127.0.0.1:${port}/?theme=day&art=off&tab=${t}`); await sleep(2500); }
+    await c.nav(`http://127.0.0.1:${port}/?theme=day&art=off&tab=party`); await sleep(2500);
+    check('art=off: no picture is asked for, the frame layer is off, placeholders stand in', requests(/GET \/api\/(icon|frame|front|item|trainer)\//g) === before
+      && (await c.ev(`!document.documentElement.classList.contains('has-frame') && document.querySelectorAll('canvas.ph').length > 0`)));
+  },
+  async trail(c, port) {
+    const maps = ['ROUTE 101', 'OLDALE TOWN', 'ROUTE 102', 'ROUTE 102', 'PETALBURG CITY'];
+    const dir = variants(maps.map((m) => ['02-field-en.json', (d) => { d.where.map = m; }]));
+    await startMock(port, ['--fixtures', dir, '--interval', '1.2']);
+    await c.nav(`http://127.0.0.1:${port}/?theme=day&tab=where`); await sleep(9000);
+    const t = await c.ev(`JSON.stringify([...document.querySelectorAll('.trail li:not(.sep)')].map((li) => li.textContent))`).then(JSON.parse);
+    check('trail: at most six places, none twice in a row (ROUTE 102 came twice in a row and is one), in the order they came',
+      t.length >= 3 && t.length <= 6 && t.every((x, i) => x !== t[i - 1]) && /OLDALE TOWN,ROUTE 102,PETALBURG CITY/.test(t.join()) && !/ROUTE 102,ROUTE 102/.test(t.join()), t.join());
+    check('trail: the newest is marked', (await c.ev(`document.querySelector('.trail li.here').textContent`)) === t[t.length - 1]);
+    rmSync(dir, { recursive: true, force: true });
   },
   async narrow(c, port) {
     await startMock(port, ['--interval', '1']);

@@ -40,7 +40,7 @@ MAX_BYTES = 12288
 HIDDEN_KEYS = {"friendship", "personality", "tid", "sid", "otid", "ot", "shiny", "shininess", "exp", "experience",
                "clock", "time", "rtc", "save", "pid"}
 # What the game's health box shows of a foe and nothing else.
-FOE_KEYS = {"icon", "pal", "name", "lv", "bar", "status", "gender", "types"}
+FOE_KEYS = {"icon", "pal", "name", "lv", "bar", "status", "gender", "st", "types"}
 
 
 # --- a validator of the schema subset ------------------------------------------
