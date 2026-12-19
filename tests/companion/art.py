@@ -40,6 +40,8 @@ SPECS = [
     ("front-mudkip-alt", FRONT, "SPECIES_MUDKIP", 1, "graphics/pokemon/mudkip/front.png", "graphics/pokemon/mudkip/shiny.pal", 2048),
     ("front-egg", FRONT, "SPECIES_EGG", 0, "graphics/pokemon/egg/front.png", "graphics/pokemon/egg/normal.pal", 2048),
     ("front-unown-b", FRONT, "SPECIES_UNOWN_B", 0, "graphics/pokemon/unown/b/front.png", "graphics/pokemon/unown/normal.pal", 2048),
+    ("front-poochyena", FRONT, "SPECIES_POOCHYENA", 0, "graphics/pokemon/poochyena/front.png", "graphics/pokemon/poochyena/normal.pal", 2048),
+    ("front-blaziken-alt", FRONT, "SPECIES_BLAZIKEN", 1, "graphics/pokemon/blaziken/front.png", "graphics/pokemon/blaziken/shiny.pal", 2048),
     ("front-none", FRONT, 0, 0, None, None, 0),
     ("front-past-unown-z", FRONT, "SPECIES_UNOWN_Z+1", 0, None, None, 0),
     ("front-small", FRONT, "SPECIES_BULBASAUR", 0, None, None, -1),  # a buffer of 2079 bytes
@@ -72,6 +74,17 @@ def gdb(out, pret):
         lines.append(f"set $n = (int)companion_state_art({kind}, {ident(pret, number)}, {shiny}, $buf, {cap})")
         lines.append(f'printf "ART {name} %d\\n", $n')
         lines.append(f'if $n > 0\n  dump binary memory {out}/art-{name}.bin $buf ($buf + $n)\nend')
+    # every picture the game has, normal and rare palette: one that fails to decode is a picture missing on the phone
+    lines += ["set $i = 1", "set $bad = 0",
+              "while $i <= 437", "  if (int)companion_state_art(2, $i, 0, $buf, 8192) != 2080 || (int)companion_state_art(2, $i, 1, $buf, 8192) != 2080",
+              "    printf \"BAD front %d\\n\", $i", "    set $bad = $bad + 1", "  end", "  set $i = $i + 1", "end",
+              "set $i = 0", "while $i < 377", "  if (int)companion_state_art(3, $i, 0, $buf, 8192) != 320",
+              "    printf \"BAD item %d\\n\", $i", "    set $bad = $bad + 1", "  end", "  set $i = $i + 1", "end",
+              "set $i = 0", "while $i < 93", "  if (int)companion_state_art(4, $i, 0, $buf, 8192) != 2080",
+              "    printf \"BAD trainer %d\\n\", $i", "    set $bad = $bad + 1", "  end", "  set $i = $i + 1", "end",
+              "set $i = 0", "while $i < 20", "  if (int)companion_state_art(1, $i, 0, $buf, 8192) != 320",
+              "    printf \"BAD frame %d\\n\", $i", "    set $bad = $bad + 1", "  end", "  set $i = $i + 1", "end",
+              'printf "ALL bad=%d\\n", $bad']
     lines += ['printf "ART null-buffer %d\\n", (int)companion_state_art(1, 0, 0, 0, 8192)',
               'printf "ART bad-kind %d\\n", (int)companion_state_art(99, 0, 0, $buf, 8192)', "kill", "quit"]
     print("\n".join(lines))
@@ -107,12 +120,16 @@ def check(out, pret):
             errors.append(f"{name}: the palette differs from pret's")
         if data[32:] != want_pix[:size]:
             errors.append(f"{name}: the pixels differ from pret's ({len(want_pix)} bytes of 4bpp)")
+    bad = re.search(r"^ALL bad=(\d+)$", (out / "art.out").read_text(), re.M)
+    if bad is None or bad.group(1) != "0":
+        errors.append("a picture of the game does not decode: " + ", ".join(re.findall(r"^BAD .*$", (out / "art.out").read_text(), re.M)[:10]))
     for name in ("null-buffer", "bad-kind"):
         if sizes.get(name) != 0:
             errors.append(f"{name}: answered {sizes.get(name)}, want 0")
     for e in errors:
         print(e)
-    print(("FAIL" if errors else "ok") + f": {len(SPECS)} pictures against pret's gbagfx, {len(errors)} mismatches")
+    print(("FAIL" if errors else "ok") + f": {len(SPECS)} pictures against pret's gbagfx and all 437 front pictures in both palettes, "
+          f"376 item icons, 93 trainer pictures and 20 frames decode, {len(errors)} mismatches")
     return 1 if errors else 0
 
 

@@ -1090,9 +1090,10 @@ static size_t art_lz(const u32 *pixels, const u32 *palette, size_t pixel_bytes, 
 {
     if (pixels == NULL || palette == NULL || cap < ART_PALETTE_BYTES + pixel_bytes)
         return 0;
-    if (companion_lz77((const uint8_t *)palette, out, ART_PALETTE_BYTES) != ART_PALETTE_BYTES)
+    if (companion_lz77_prefix((const uint8_t *)palette, out, ART_PALETTE_BYTES) != ART_PALETTE_BYTES)
         return 0;
-    if (companion_lz77((const uint8_t *)pixels, out + ART_PALETTE_BYTES, pixel_bytes) != pixel_bytes)
+    /* a still picture of some species (Poochyena, Blaziken) holds two 64x64 frames: the first is the one the game shows */
+    if (companion_lz77_prefix((const uint8_t *)pixels, out + ART_PALETTE_BYTES, pixel_bytes) != pixel_bytes)
         return 0;
     return ART_PALETTE_BYTES + pixel_bytes;
 }

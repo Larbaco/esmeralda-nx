@@ -123,6 +123,20 @@ int main(void)
         src[2] = 8;
         CHECK(companion_lz77(src, out, sizeof out) == 2048, "a stream of literals only is 2048 bytes");
     }
+    {   /* a prefix: the first 2048 bytes of a stream that names 8192 (a two-frame picture) */
+        static uint8_t big[8192], packed[8192 + 1100], got[8192];
+        size_t pn;
+
+        for (n = 0; n < sizeof big; n++)
+            big[n] = (uint8_t)((n * 7 + n / 64) & 0xFF);
+        pn = encode(big, sizeof big, packed);
+        CHECK(pn > 0 && companion_lz77(packed, got, 2048) == 0, "a stream that names more than the buffer is refused whole");
+        memset(got, 0xAA, sizeof got);
+        CHECK(companion_lz77_prefix(packed, got, 2048) == 2048 && memcmp(got, big, 2048) == 0 && got[2048] == 0xAA, "a prefix of it is its first bytes and no more");
+        CHECK(companion_lz77_prefix(packed, got, 8192) == 8192 && memcmp(got, big, 8192) == 0, "the whole of it as a prefix");
+        CHECK(companion_lz77_prefix(packed, got, 8193) == 0, "a prefix longer than the stream is refused");
+        CHECK(companion_lz77_prefix(packed, got, 0) == 0 && companion_lz77_prefix(NULL, got, 4) == 0 && companion_lz77_prefix(packed, NULL, 4) == 0, "a prefix of nothing, NULL");
+    }
     if (failures == 0)
         printf("ok\n");
     return failures != 0;

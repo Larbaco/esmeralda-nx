@@ -20,4 +20,12 @@
  */
 size_t companion_lz77(const uint8_t *src, uint8_t *dst, size_t cap);
 
+/*
+ * The first want bytes of a stream whose header names at least that many: some of the game's "still" front
+ * pictures are 64x128 (two frames, 8192 bytes) and the game shows the first 64x64 (the first 2048 bytes). Returns
+ * want, or 0 on the same faults as companion_lz77 or when the header names fewer. Reads no further than a
+ * stream of want bytes would.
+ */
+size_t companion_lz77_prefix(const uint8_t *src, uint8_t *dst, size_t want);
+
 #endif /* COMPANION_LZ_H */
