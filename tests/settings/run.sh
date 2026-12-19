@@ -19,6 +19,8 @@
 #      bottom equals the pictures in docs/evidence/settings/host-port-*.png.
 #   10. the game's page and the QOL page draw the pixels they drew before
 #      patch 0271 (pages.sha256, hashes of their screenshots' RGB).
+#   12. the PHONE CONTROL, PIN and NEW PIN rows (patch 0274): the PIN a line of settings.txt, shown on the page where
+#      the cursor is on PHONE CONTROL or NEW PIN and nowhere else, a new one made by A, never in a log line.
 #   11. the ADDRESS row with a server, on COMPANION_FAKE_ADDR_FILE's address
 #      and without a network, and the row following the setting (only once
 #      platform/companion_net.c is not a stub).
@@ -275,6 +277,31 @@ check "9 COMPANION is off with no settings file (defaults.replay), and the serve
 
 check "10 the game's and the QOL pages, English and Portuguese" play pages pages
 check "10 draw the pixels they drew before patch 0271" diff <(page_hashes "$OUT/pages") "$ROOT/tests/settings/pages.sha256"
+
+# PHONE CONTROL, PIN and NEW PIN (patch 0274, tests/settings/control.replay): the PIN is a line of settings.txt, kept in plain
+# text, never printed; A on NEW PIN makes another from the OS's random source.
+PFILE="$OUT/control.txt"
+printf '# a comment\nfuture_key=7\ncompanion_pin=482916\ncompanion_control=on\n' > "$PFILE"
+check "12 control.replay passes" play control control --settings "$PFILE"
+for shot in control-on new-pin-before cancel control-off control-off-cancel; do
+  check "12 the port page, $shot, is its evidence picture (the PIN 482916 where it shows)" same_picture "$OUT/control/$shot.png" "$EVIDENCE/host-port-$shot.png"
+done
+check "12 A on NEW PIN made another PIN: the picture changed" bash -c '! cmp -s "$1" "$2"' _ "$OUT/control/new-pin-before.png" "$OUT/control/new-pin-after.png"
+NEWPIN="$(sed -n 's/^companion_pin=\([0-9]\{6\}\)$/\1/p' "$PFILE")"
+check "12 settings.txt holds a new six-digit PIN, not 482916" bash -c '[[ -n "$1" && "$1" != 482916 ]]' _ "$NEWPIN"
+check "12 settings.txt keeps the comment and the line it does not know" bash -c 'grep -qx "# a comment" "$1" && grep -qx "future_key=7" "$1"' _ "$PFILE"
+check "12 settings.txt says companion_control=on (turned off and on again) and has the PIN once" bash -c 'grep -qx companion_control=on "$1" && test "$(grep -c "^companion_pin=" "$1")" = 1' _ "$PFILE"
+check "12 the log says a PIN was made, and neither PIN is in any line of the run's output" bash -c \
+  'grep -q "^companion: pin made (new PIN)" "$1/stderr.log" && ! grep -rqE "482916|$2" "$1/stderr.log" "$1/stdout.log"' _ "$OUT/control" "$NEWPIN"
+check "12 the start-up line says companion_pin=****** and companion_control=on" grep -qE '^settings: .* companion_control=on .*companion_pin=\*{6}$' "$OUT/control/stderr.log"
+check "12 the scene lines: control off, then on" test "$(sed -n 's/^scene: companion_control=\([a-z]*\) at frame .*/\1/p' "$OUT/control/stderr.log" | paste -sd,)" = off,on
+check "12 with phone control OFF (no setting) no PIN is ever made, and the port page's PIN row has nothing to say" bash -c \
+  'test "$(grep -c "pin made" "$1/missing/stderr.log")" = 0 && ! grep -q companion_pin "$2" ' _ "$OUT" "$OUT/after-change.txt"
+rm -f "$PFILE"; printf 'language=pt-BR\ncompanion_pin=135790\ncompanion_control=on\n' > "$PFILE"
+check "12 the same in Portuguese (CONTROLE REMOTO, NOVO PIN)" play control-pt control --settings "$PFILE"
+for shot in control-on control-off; do
+  check "12 the port page in Portuguese, $shot, is its evidence picture" same_picture "$OUT/control-pt/$shot.png" "$EVIDENCE/host-port-$shot-pt.png"
+done
 
 # The ADDRESS row needs a server (platform/companion_net.h): a stub says STARTING for ever.
 # COMPANION_FAKE_ADDR_FILE is the console's network ("A.B.C.D/N" or "none").

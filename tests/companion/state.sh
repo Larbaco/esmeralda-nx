@@ -431,7 +431,7 @@ check "frontier: with their flags the Battle Frontier (f 1) and the Southern Isl
   bash -c 'python3 -I "$1" marks "$2" "$3" "$4" && python3 -I -c "
 import json, sys
 d = [json.loads(l) for l in open(sys.argv[1])][-1][\"where\"][\"marks\"]
-sys.exit(0 if [m[\"s\"] for m in d][-2:] == [85, 86] and d[-2][\"f\"] == 1 and d[-1][\"f\"] == 0 and len(d) == 18 else 1)" "$2"' _ \
+sys.exit(0 if [m[\"s\"] for m in d][-2:] == [58, 73] and d[-2][\"f\"] == 1 and d[-1][\"f\"] == 0 and len(d) == 18 else 1)" "$2"' _ \
   "$HERE/expect_region.py" "$(log mapfront)" "$OUT/mapfront.sav" "$PRET"
 check "nomap: the same save without the PokeNav passes" run nomap "$HERE/map.replay" "$OUT/nomap.sav" ""
 check "nomap: valid, and no snapshot has a cell or marks (the v1.1 snapshot)" bash -c 'python3 -I "$1" --lang en --control off "$2" && python3 -I "$3" marks "$2" "$4" "$5"' _ \

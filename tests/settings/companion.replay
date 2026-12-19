@@ -1,5 +1,5 @@
-# The OPTION menu's port page after patch 0271: COMPANION and ADDRESS under the
-# button rows, nine rows in a window of seven. From a clean start: the page at
+# The OPTION menu's port page after patches 0271 and 0274: COMPANION and ADDRESS under the
+# button rows, then PHONE CONTROL, PIN and NEW PIN (tests/settings/control.replay), twelve rows in a window of seven. From a clean start: the page at
 # scroll 0, with the cursor on COMPANION (the header warns and the ADDRESS row
 # shows under it) and at the bottom, in English and in Portuguese; the cursor
 # skips ADDRESS; LEFT/RIGHT on COMPANION set it at once. No picture is taken with
@@ -35,8 +35,8 @@ press LEFT
 expect setting:PORT_SETTING_COMPANION=PORT_QOL_OFF
 wait 4
 screenshot port-companion-off-again
-# DOWN skips ADDRESS: the cursor is on CANCEL, and A leaves.
-press DOWN
+# DOWN skips ADDRESS: PHONE CONTROL, then CANCEL (PIN is only shown, NEW PIN is faded while control is OFF), and A leaves.
+press DOWN 2
 wait 4
 screenshot port-bottom
 press A until task:main_menu.c:Task_HandleMainMenuInput & !fade max 600
@@ -49,13 +49,13 @@ press R
 press UP
 wait 4
 screenshot port-bottom-wrap
-press UP
+press UP 2
 press RIGHT
 expect setting:PORT_SETTING_COMPANION=PORT_QOL_ON
 press LEFT
 expect setting:PORT_SETTING_COMPANION=PORT_QOL_OFF
-# CANCEL, then SCREEN: the list is back at scroll 0.
-press DOWN 2
+# PHONE CONTROL, CANCEL, then SCREEN: the list is back at scroll 0.
+press DOWN 3
 wait 4
 screenshot port-top-wrap
 
@@ -69,10 +69,10 @@ screenshot port-top-pt
 press DOWN 5
 wait 4
 screenshot port-companion-off-pt
-press DOWN
+press DOWN 2
 wait 4
 screenshot port-bottom-pt
-press UP
+press UP 2
 press RIGHT
 expect setting:PORT_SETTING_COMPANION=PORT_QOL_ON
 press B until task:main_menu.c:Task_HandleMainMenuInput & !fade max 600

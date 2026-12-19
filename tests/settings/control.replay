@@ -1,0 +1,42 @@
+# The PORT page's PHONE CONTROL, PIN and NEW PIN rows (patch 0274, docs/COMPANION.md 11.6.1), from a settings file that has
+# companion_control=on and companion_pin=482916 (tests/settings/run.sh): the header warns on PHONE CONTROL and the PIN row shows
+# the six digits there and on NEW PIN, bullets on CANCEL; A on NEW PIN makes another; control OFF blanks the PIN row and fades
+# NEW PIN, which the cursor then skips. Run: tests/settings/run.sh
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press DOWN
+press A until task:option_menu.c:Task_OptionMenuProcessInput max 600
+wait-until !fade max 600
+wait 10
+press R
+wait 4
+# SCREEN is row 0 (FILTER is skipped on the host): five DOWN reach COMPANION, one more PHONE CONTROL.
+press DOWN 6
+wait 4
+expect setting:PORT_SETTING_COMPANION_CONTROL=PORT_QOL_ON
+screenshot control-on
+# ADDRESS and PIN are only shown: the next stop is NEW PIN, with the digits still in view.
+press DOWN
+wait 4
+screenshot new-pin-before
+press A
+wait 4
+screenshot new-pin-after
+press DOWN
+wait 4
+screenshot cancel
+# CANCEL, NEW PIN, PHONE CONTROL: OFF at once, the PIN row blank, NEW PIN faded and skipped.
+press UP 2
+press LEFT
+wait 4
+expect setting:PORT_SETTING_COMPANION_CONTROL=PORT_QOL_OFF
+screenshot control-off
+press DOWN
+wait 4
+screenshot control-off-cancel
+press UP
+press RIGHT
+wait 4
+expect setting:PORT_SETTING_COMPANION_CONTROL=PORT_QOL_ON
+screenshot control-on-again
+press B until task:main_menu.c:Task_HandleMainMenuInput & !fade max 600
