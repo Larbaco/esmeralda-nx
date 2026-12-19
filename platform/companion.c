@@ -12,6 +12,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "companion_control.h"
 #include "companion_mailbox.h"
 #include "companion_net.h"
 #include "companion_os.h"
@@ -82,6 +83,7 @@ static void start_server(const char *via)
         .log = net_log,
         .icon = companion_state_icon,
         .art = companion_state_art,
+        .pin = c.options.pin,
     };
     companion_mailbox_reset(); /* no thread runs: a restart serves no stale snapshot */
     c.seq = 0;
@@ -114,6 +116,9 @@ void companion_init(const struct companion_options *options)
 {
     c.options = *options;
     companion_qr_set_theme(options->theme);
+    companion_control_set_log(net_log);
+    companion_control_set_pace_us(options->pace_us);
+    companion_control_set_enabled(options->control && options->pin != NULL && strlen(options->pin) == 6);
     companion_mailbox_reset();
     if (c.options.log_path != NULL) {
 #ifdef __SWITCH__
@@ -162,6 +167,7 @@ void companion_frame(uint32_t frame)
     unsigned us;
 
     c.frame_ns = 0;
+    companion_control_frame(frame); /* every frame, before the keys are written; returns at once while control is off */
     if (!c.sampling)
         return;
     period = FRAMES_PER_SAMPLE * (unsigned)(input_speed() > 1 ? input_speed() : 1);
@@ -220,6 +226,7 @@ void companion_hold(void)
 
 void companion_shutdown(void)
 {
+    companion_control_report();
     stop_server();
     if (c.log != NULL)
         fclose(c.log);

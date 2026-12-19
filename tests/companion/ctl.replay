@@ -1,0 +1,21 @@
+# Phone control (tests/companion/ctl_proto.py): the same wild battle as ctl-base.replay, but from the first menu the
+# replay presses nothing: the phone's taps, sent over HTTP, are the player. Route 102's grass from the fixture save.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+walk-to 29 17
+hold RIGHT until map=MAP_ROUTE102 & field max 600
+label find
+hold RIGHT until in_battle | x>=8 max 300
+goto found if in_battle
+hold LEFT until in_battle | x<=1 max 300
+goto find if !in_battle
+label found
+auto until choosing max 3000
+log CTL-BATTLE-OPEN
+# the console's side of the battle: advance the messages with A, leave the menus to the phone
+messages until !in_battle max 3000000
+wait-until field max 600
+log CTL-BATTLE-CLOSED
+wait 90

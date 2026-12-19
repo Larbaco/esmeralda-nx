@@ -301,6 +301,10 @@ static int parse_options(int argc, char **argv)
             options.wide_check = true;
             continue;
         }
+        if (strcmp(arg, "--companion-control") == 0) { /* prototype of v2: phone control, with --companion-pin */
+            options.companion.control = true;
+            continue;
+        }
         if (strcmp(arg, "--help") == 0) {
             usage(stdout);
             exit(0);
@@ -353,6 +357,10 @@ static int parse_options(int argc, char **argv)
             ok = parse_u32(value, &options.companion.hold_seconds);
         else if (strcmp(arg, "--companion-theme") == 0)
             options.companion.theme = value;
+        else if (strcmp(arg, "--companion-pin") == 0)
+            options.companion.pin = value;
+        else if (strcmp(arg, "--companion-pace-us") == 0)
+            ok = parse_u32(value, &options.companion.pace_us);
         else if (strcmp(arg, "--companion-cap") == 0)
             ok = parse_u32(value, &options.companion.json_cap) && options.companion.json_cap >= 512u;
         else if (strcmp(arg, "--shot") == 0)

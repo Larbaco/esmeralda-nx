@@ -18,6 +18,9 @@
  *   press KEYS until COND       tap KEYS until COND holds (dialogue)
  *   wait-until COND             no keys until COND holds
  *   auto until COND             the automatic player (below) until COND holds
+ *   messages until COND         the automatic player without the battle's action and move menus: it presses
+ *                               nothing there, so somebody else (the companion app's phone, tests/companion) chooses,
+ *                               and advances text and prompts like a person at the console
  *   expect COND                 fail the run unless COND holds now
  *   walk-to X Y                 walk to tile (X, Y) of the current map: a
  *                               path is planned every frame around walls,

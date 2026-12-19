@@ -1,0 +1,70 @@
+/*
+ * companion_auth.h: the PIN, the session tokens and the limits of phone control (docs/COMPANION.md, v2). Pure: no
+ * socket, no clock of its own (every call is given `now`), no pret; the server thread calls it, and the tests
+ * drive it with a fake clock. PROTOTYPE of the design.
+ *
+ * The PIN is 6 digits the console shows; a phone sends it once to /api/pair and gets a token (16 random bytes as
+ * 26 base32 characters) to send as the X-Companion-Token header with every command. Tokens live in RAM only: a
+ * restart, COMPANION CONTROL turned off, or a new PIN revokes them all.
+ */
+#ifndef COMPANION_AUTH_H
+#define COMPANION_AUTH_H
+
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+
+#define AUTH_PIN_DIGITS 6u
+#define AUTH_TOKEN_CHARS 26u /* 16 bytes, base32, no padding */
+#define AUTH_TOKEN_SLOTS 4u
+
+/* The limits (milliseconds), in one place so the doc and the tests quote them. */
+#define AUTH_TOKEN_IDLE_MS (2u * 3600u * 1000u)      /* a token unused this long dies */
+#define AUTH_TOKEN_LIFE_MS (12u * 3600u * 1000u)     /* and none lives longer than this, used or not */
+#define AUTH_PEER_FAILS 5u                           /* wrong PINs in a row from one address before it is locked out */
+#define AUTH_PEER_LOCK_MS 30000u                     /* the first lockout; doubles at each further one, up to: */
+#define AUTH_PEER_LOCK_MAX_MS (15u * 60u * 1000u)
+#define AUTH_GLOBAL_FAILS 10u                        /* wrong PINs from anyone within the window: pairing stops for all */
+#define AUTH_GLOBAL_WINDOW_MS (10u * 60u * 1000u)
+#define AUTH_GLOBAL_LOCK_MS (15u * 60u * 1000u)
+#define AUTH_KILL_FAILS 30u                          /* wrong PINs since the PIN was set: control turns itself off */
+#define AUTH_CMD_BURST 20u                           /* commands a token may send at once ... */
+#define AUTH_CMD_PER_SEC 10u                         /* ... and per second after that */
+
+/* pin: AUTH_PIN_DIGITS ASCII digits (copied). random: the OS's cryptographic source (companion_os_random). */
+void auth_init(const char *pin, int (*random)(void *buf, size_t n));
+
+enum auth_pair {
+    AUTH_PAIR_OK,
+    AUTH_PAIR_WRONG,  /* left = tries before this address is locked out */
+    AUTH_PAIR_LOCKED, /* this address is locked out: wait_s */
+    AUTH_PAIR_GLOBAL, /* too many wrong PINs from everyone: wait_s */
+    AUTH_PAIR_KILLED, /* AUTH_KILL_FAILS wrong PINs since the PIN was set: control must go off, the PIN rotate */
+    AUTH_PAIR_BAD,    /* not 6 digits (counts as a wrong PIN) */
+    AUTH_PAIR_NORNG,  /* no randomness: no token can be made */
+};
+
+struct auth_pair_out {
+    char token[AUTH_TOKEN_CHARS + 1];
+    unsigned slot;
+    unsigned left, wait_s;
+    uint64_t ttl_s;
+};
+
+/* peer: the address in network order. */
+enum auth_pair auth_pair(uint32_t peer, const char *pin, size_t n, uint64_t now_ms, struct auth_pair_out *out);
+
+/* The slot of a live token, or -1; refreshes its idle clock. */
+int auth_token(const char *token, size_t n, uint64_t now_ms);
+
+/* A token's command budget: false when it sends faster than the limit. */
+bool auth_command_ok(unsigned slot, uint64_t now_ms);
+
+/* Every token dies (control off, a new PIN, a restart). */
+void auth_revoke_all(void);
+
+/* Counters for the stats line and the tests. */
+unsigned auth_live_tokens(void);
+unsigned auth_wrong_total(void);
+
+#endif /* COMPANION_AUTH_H */

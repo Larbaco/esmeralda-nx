@@ -101,6 +101,8 @@ bool rg_is_warp(int x, int y);
  * is under a quarter), an evolution (let it happen, decline new moves), or
  * text (B, which also answers NO to a question). */
 void rg_auto(struct rg_keys *keys);
+/* rg_auto that leaves the battle action and move menus to somebody else (the replay verb "messages until COND"). */
+void rg_messages(struct rg_keys *keys);
 
 /* Writes the current map as text: collision and features per tile, the
  * objects, warps and triggers. 0, or -1. */

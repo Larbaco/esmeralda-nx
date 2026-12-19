@@ -1,0 +1,46 @@
+# Phone control, the baseline (tests/companion/ctl_proto.py): the same wild battle as ctl.replay, played with
+# button presses (three turns by hand, then the automatic player) instead of the phone's taps. Route 102's grass
+# from tests/companion/ctl_proto.py's fixture save.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+walk-to 29 17
+hold RIGHT until map=MAP_ROUTE102 & field max 600
+label find
+hold RIGHT until in_battle | x>=8 max 300
+goto found if in_battle
+hold LEFT until in_battle | x<=1 max 300
+goto find if !in_battle
+label found
+auto until choosing max 3000
+wait 30
+log CTL-BATTLE-OPEN
+# turn 1, by hand: FIGHT, WATER GUN (slot 2: the cursor goes DOWN), A
+press A
+wait 40
+press DOWN
+wait 10
+press A
+auto until choosing max 3000
+wait 30
+# turn 2: FIGHT, MUD-SLAP (slot 0: the cursor stands on 2 from the last turn, UP), A
+press A
+wait 40
+press UP
+wait 10
+press A
+auto until choosing max 3000
+wait 30
+# turn 3: FIGHT, GROWL (slot 1: RIGHT), A
+press A
+wait 40
+press RIGHT
+wait 10
+press A
+auto until choosing max 3000
+wait 30
+# from turn 4 the automatic player's own choice
+battle-auto
+log CTL-BATTLE-CLOSED
+wait 90

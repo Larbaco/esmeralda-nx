@@ -51,6 +51,7 @@ enum verb {
     V_PRESS_UNTIL,
     V_WAIT_UNTIL,
     V_AUTO_UNTIL,
+    V_MESSAGES_UNTIL,
     V_EXPECT,
     V_WALK,
     V_GRIND,
@@ -309,6 +310,7 @@ static int parse_line(const char *path, unsigned line_number, char *line, struct
         {"hold", V_HOLD, DEFAULT_HOLD_MAX},
         {"wait-until", V_WAIT_UNTIL, DEFAULT_WAIT_MAX},
         {"auto", V_AUTO_UNTIL, DEFAULT_WAIT_MAX},
+        {"messages", V_MESSAGES_UNTIL, DEFAULT_WAIT_MAX},
         {"expect", V_EXPECT, 0},
         {"walk-to", V_WALK, DEFAULT_WALK_MAX},
         {"grind", V_GRIND, DEFAULT_GRIND_MAX},
@@ -400,9 +402,10 @@ static int parse_line(const char *path, unsigned line_number, char *line, struct
             return parse_error(path, line_number, "condition '%s': %s", cond_text, error);
         c->has_cond = true;
         return 0;
+    case V_MESSAGES_UNTIL:
     case V_AUTO_UNTIL:
         if (!c->has_cond || count != 1)
-            return parse_error(path, line_number, "usage: auto until COND");
+            return parse_error(path, line_number, "usage: auto|messages until COND");
         return 0;
     case V_WALK:
     case V_GRIND: {
@@ -650,10 +653,13 @@ static enum outcome run(const struct command *c, uint32_t frame, const uint16_t 
     case V_PRESS_UNTIL:
     case V_WAIT_UNTIL:
     case V_AUTO_UNTIL:
+    case V_MESSAGES_UNTIL:
         if (cond_holds(&c->cond))
             return DONE;
         if (c->verb == V_AUTO_UNTIL)
             rg_auto(&s->keys);
+        else if (c->verb == V_MESSAGES_UNTIL)
+            rg_messages(&s->keys);
         else if (c->verb != V_WAIT_UNTIL)
             s->keys = (struct rg_keys){c->keys, c->verb == V_PRESS_UNTIL};
         return CONTINUE;

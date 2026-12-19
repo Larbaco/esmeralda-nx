@@ -51,6 +51,7 @@ extern bool8 (*const gDirectionBlockedMetatileFuncs[])(u8);
 static struct {
     const void *choose_action;  /* battle_controller_player.c */
     const void *choose_move;    /* battle_controller_player.c */
+    const void *choose_target;  /* battle_controller_player.c: only the "messages" verb needs it */
     const void *evolution_cb2;  /* evolution_scene.c CB2_EvolutionSceneUpdate */
     const void *evolution_task; /* evolution_scene.c Task_EvolutionScene */
 } code;
@@ -67,6 +68,7 @@ int rg_init(void)
 {
     code.choose_action = replay_symbol_find("battle_controller_player.c:HandleInputChooseAction");
     code.choose_move = replay_symbol_find("battle_controller_player.c:HandleInputChooseMove");
+    code.choose_target = replay_symbol_find("battle_controller_player.c:HandleInputChooseTarget");
     code.evolution_cb2 = replay_symbol_find("evolution_scene.c:CB2_EvolutionSceneUpdate");
     code.evolution_task = replay_symbol_find("evolution_scene.c:Task_EvolutionScene");
     if (code.choose_action == NULL || code.choose_move == NULL || code.evolution_cb2 == NULL
@@ -695,10 +697,20 @@ static bool should_run(void)
     return !(gBattleTypeFlags & BATTLE_TYPE_TRAINER) && gBattleMons[0].hp * 4 < gBattleMons[0].maxHP;
 }
 
+static bool leave_menus;
+
 static u16 battle_keys(void)
 {
     void (*controller)(void) = gBattlerControllerFuncs[0];
 
+    if (leave_menus) { /* the player's menus, of either of the two battlers of a double battle, are somebody else's */
+        for (u8 b = 0; b < MAX_BATTLERS_COUNT; b += 2) {
+            const void *f = (const void *)gBattlerControllerFuncs[b];
+
+            if (f != NULL && (f == code.choose_action || f == code.choose_move || f == code.choose_target))
+                return 0; /* the companion app's phone (tests/companion/ctl_proto.py) */
+        }
+    }
     if ((const void *)controller == code.choose_action)
         return toward(gActionSelectionCursor[0], should_run() ? 3 : 0);
     if ((const void *)controller == code.choose_move)
@@ -721,6 +733,15 @@ static u16 evolution_keys(void)
             return t->data[EVO_TASK_LEARN_YES_STATE] == MVSTATE_SHOW_MOVE_SELECT ? B_BUTTON : A_BUTTON;
     }
     return A_BUTTON; /* B would stop the evolution */
+}
+
+/* rg_auto without the battle menus: the text, the prompts and the evolutions only. A person at the phone chooses; a
+ * person at the console advances the messages. */
+void rg_messages(struct rg_keys *keys)
+{
+    leave_menus = true;
+    rg_auto(keys);
+    leave_menus = false;
 }
 
 void rg_auto(struct rg_keys *keys)

@@ -25,6 +25,9 @@ struct companion_options {
     unsigned hold_seconds; /* --companion-hold S (host): keep serving S seconds when the run ends */
     const char *theme;     /* --companion-theme day|night|sun|auto: the theme in the QR code's URL (default auto) */
     unsigned json_cap;     /* --companion-cap N (host, tests): a snapshot of at most N bytes, to reach the truncation path */
+    bool control;          /* --companion-control (prototype): phone control on, with --companion-pin */
+    const char *pin;       /* --companion-pin DDDDDD (prototype; the product's PIN is made and shown by the console) */
+    unsigned pace_us;      /* --companion-pace-us N (host, tests): sleep N us a frame while a battle menu waits */
 };
 
 /* After settings_load and load_rom_assets (the icons come from RAM tables the

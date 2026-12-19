@@ -1,0 +1,14 @@
+# Phone control in a double battle, the baseline (tests/companion/ctl_proto.py double): the same battle as ctl-double.replay
+# by BUTTON PRESSES, the automatic player's.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+walk-to 26 16
+hold RIGHT until !field max 120
+press B until choosing max 3000
+wait 30
+log CTL-BATTLE-OPEN
+battle-auto
+log CTL-BATTLE-CLOSED
+wait 90

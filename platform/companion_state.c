@@ -73,6 +73,7 @@
 #include "companion_state.h"
 #include "companion_text.h"
 #include "replay_symbols.h"
+#include "companion_control.h"
 
 #define SCHEMA_VERSION 1
 #define NAME_UTF8_SIZE 64 /* a 10-letter name has at most 40 bytes of UTF-8 */
@@ -832,6 +833,8 @@ static void put_you(struct jw *w, const struct view *v, u8 battler, const u8 *fo
     struct Pokemon *mon = battler_mon(battler, &species);
 
     jw_obj_begin(w);
+    if (companion_control_enabled())
+        jw_kint(w, "b", battler); /* the battler id a target choice names (v2 phone control) */
     jw_kint(w, "slot", gBattlerPartyIndexes[battler]);
     jw_kint(w, "icon", icon_of(mon, species));
     put_pal(w, mon);
@@ -873,6 +876,8 @@ static void put_foe(struct jw *w, const struct view *v, u8 battler)
 
     max = GetMonData(mon, MON_DATA_MAX_HP);
     jw_obj_begin(w);
+    if (companion_control_enabled())
+        jw_kint(w, "b", battler);
     jw_kint(w, "icon", icon_of(mon, species));
     put_pal(w, mon);
     jw_key(w, "name");
@@ -914,6 +919,49 @@ static void put_battle(struct jw *w, const struct view *v)
     for (unsigned i = 0; i < foe_count; i++)
         put_foe(w, v, foe[i]);
     jw_arr_end(w);
+    jw_obj_end(w);
+}
+
+/* Phone control (companion_control.h): which menu waits for the player, as the game's own controller says it. Only
+ * while control is ON; with it OFF the key is not there at all. */
+static void put_ctl(struct jw *w)
+{
+    static const char *const kinds[] = {NULL, "action", "move", "target"};
+    struct companion_ctl_view v;
+
+    companion_control_view(&v);
+    if (!v.on)
+        return;
+    jw_key(w, "ctl");
+    jw_obj_begin(w);
+    jw_kint(w, "q", v.q);
+    jw_key(w, "k");
+    if (kinds[v.kind] == NULL)
+        jw_null(w);
+    else
+        jw_str(w, kinds[v.kind]);
+    if (v.kind != CTL_NONE) {
+        jw_kint(w, "b", v.battler);
+        jw_kint(w, "cur", v.cursor);
+        if (v.kind == CTL_MOVE)
+            jw_kint(w, "mv", v.moves);
+        if (v.kind == CTL_TARGET) {
+            jw_key(w, "tg");
+            jw_arr_begin(w);
+            for (unsigned b = 0; b < MAX_BATTLERS_COUNT; b++)
+                if (v.targets & (1u << b))
+                    jw_int(w, (long)b);
+            jw_arr_end(w);
+        }
+        jw_kbool(w, "back", v.back);
+    }
+    if (v.last_end != NULL) {
+        jw_key(w, "last");
+        jw_obj_begin(w);
+        jw_kint(w, "n", v.last_n);
+        jw_kstr(w, "r", v.last_end);
+        jw_obj_end(w);
+    }
     jw_obj_end(w);
 }
 
@@ -1033,6 +1081,7 @@ size_t companion_state_build(char *out, size_t cap, uint32_t seq)
         put_battle(&w, &view);
     else
         jw_null(&w);
+    put_ctl(&w);
     if (w.overflow)
         return 0; /* nothing but the bag may be dropped */
     before_bag = jw_mark(&w);

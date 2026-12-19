@@ -12,6 +12,7 @@
 #include <net/if.h>
 #include <netinet/in.h>
 #include <pthread.h>
+#include <sys/random.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
@@ -51,6 +52,11 @@ int companion_os_thread_start(void (*entry)(void))
 void companion_os_thread_join(void)
 {
     pthread_join(thread, NULL);
+}
+
+int companion_os_random(void *buf, size_t n)
+{
+    return getrandom(buf, n, 0) == (ssize_t)n ? 0 : -1;
 }
 
 int companion_os_net_up(void (*log)(const char *line))

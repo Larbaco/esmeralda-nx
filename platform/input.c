@@ -3,6 +3,7 @@
  */
 #include <strings.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include "frame.h"
 #include "settings.h"
 #ifdef __SWITCH__
@@ -14,7 +15,7 @@
 
 #define KEYINPUT_OFFSET UINT32_C(0x130)
 
-static uint16_t held, suppressed;
+static uint16_t held, suppressed, synthetic;
 static int speed = 1;
 static int shortcut;
 static int quit_requested;
@@ -53,6 +54,38 @@ void input_suppress_held(void)
     suppressed |= held;
 }
 
+static FILE *keylog;
+static int keylog_state; /* 0 not asked, 1 open, -1 off */
+
+static int keylog_requested(void)
+{
+    if (keylog_state == 0) {
+        const char *path = getenv("ESM_KEYLOG");
+
+        keylog = path != NULL ? fopen(path, "w") : NULL;
+        keylog_state = keylog != NULL ? 1 : -1;
+    }
+    return keylog_state > 0;
+}
+
+static void keylog_write(uint16_t keys, uint16_t synth)
+{
+    static uint16_t last;
+
+    if (keys == last)
+        return;
+    last = keys;
+    fprintf(keylog, "%u %03x %03x\n", (unsigned)frame_count(), keys, synth);
+    fflush(keylog);
+}
+
+#define SYNTHETIC_MASK (INPUT_A | INPUT_B | INPUT_RIGHT | INPUT_LEFT | INPUT_UP | INPUT_DOWN)
+
+void input_synthetic(uint16_t actions)
+{
+    synthetic = actions & SYNTHETIC_MASK;
+}
+
 void input_write_keyinput(uint16_t physical)
 {
     uint16_t keys = 0, pressed = 0;
@@ -66,6 +99,9 @@ void input_write_keyinput(uint16_t physical)
                 pressed |= action;
         }
     }
+    keys |= synthetic;
+    if (keylog_requested()) /* prototype and tests: ESM_KEYLOG=PATH writes "frame actions synthetic" for every frame with a key down */
+        keylog_write(keys, synthetic);
     held = physical;
     shortcut = PORT_SHORTCUT_NONE;
     if (pressed & INPUT_X) {

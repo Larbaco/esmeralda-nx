@@ -31,6 +31,8 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
+#include "companion_auth.h"
+#include "companion_control.h"
 #include "companion_mailbox.h"
 #include "companion_os.h"
 
@@ -70,7 +72,7 @@
 _Static_assert(HEAD_MAX + 16 + 32 + COMPANION_JSON_MAX + 2 <= OUT_CAP, "a stream's first write must fit");
 _Static_assert(OUT_CAP - HEAD_MAX >= 2080, "a front picture is 32 + 2048 bytes");
 
-enum phase { PH_FREE, PH_HEADERS, PH_HOLD, PH_SEND, PH_STREAM };
+enum phase { PH_FREE, PH_HEADERS, PH_HOLD, PH_SEND, PH_STREAM, PH_BODY, PH_CMD };
 
 struct client {
     int fd;
@@ -82,6 +84,13 @@ struct client {
     uint32_t last_seq;
     uint64_t born_ms, asked_ms, progress_ms, ping_ms;
     uint64_t served, bytes;
+    /* v2, phone control (POST /api/pair and /api/do): what the headers said, kept while the body arrives */
+    uint8_t post;        /* enum post_kind */
+    size_t head_len, body_need;
+    char token[AUTH_TOKEN_CHARS + 1];
+    bool has_token;
+    uint32_t ticket, cmd_n;
+    uint64_t cmd_ms;
     size_t req_len, out_len, out_off, body_len, body_off;
     const uint8_t *body; /* sent after out: an embedded file, never copied */
     char req[REQ_CAP];
@@ -119,6 +128,8 @@ static struct {
     uint64_t started_ms, next_addr_ms, next_open_ms, next_stats_ms;
     uint64_t stats_requests, stats_events, stats_accepts;
     unsigned stats_peak; /* the most sockets open in this server at once since the last stats line */
+    bool control_was;    /* phone control was on at the last pass */
+    uint32_t ticket;     /* the last command ticket handed to the game thread */
     uint64_t sampled_ms; /* the game's last sample, read before the view so the view is at least that new */
     struct view view;
     struct log_gate plain, stream, reject, fault, bind;
@@ -199,6 +210,15 @@ struct request {
     const char *host;
     size_t host_len;
     unsigned hosts; /* Host headers seen */
+    bool post;
+    long content_length; /* -1: no Content-Length header */
+    const char *origin;
+    size_t origin_len;
+    unsigned origins;
+    const char *token; /* X-Companion-Token */
+    size_t token_len;
+    bool json;         /* Content-Type: application/json */
+    size_t head_len;   /* the request line and the headers, the blank line included */
 };
 
 static bool is_ctl(unsigned char c)
@@ -241,6 +261,8 @@ static bool request_line(const char *p, size_t n, struct request *r)
     if ((size_t)(p + n - version) != 8 || (memcmp(version, "HTTP/1.1", 8) != 0 && memcmp(version, "HTTP/1.0", 8) != 0))
         return false;
     r->get = sp1 - p == 3 && memcmp(p, "GET", 3) == 0;
+    r->post = sp1 - p == 4 && memcmp(p, "POST", 4) == 0;
+    r->content_length = -1;
     r->path = target;
     r->path_len = 0;
     while (target + r->path_len < sp2 && target[r->path_len] != '?' && target[r->path_len] != '#')
@@ -251,6 +273,11 @@ static bool request_line(const char *p, size_t n, struct request *r)
 static bool token_char(unsigned char c)
 {
     return c > 0x20 && c < 0x7f && c != ':';
+}
+
+static bool header_is(const char *p, size_t name_len, const char *lower)
+{
+    return strlen(lower) == name_len && strncasecmp(p, lower, name_len) == 0;
 }
 
 static bool header_line(const char *p, size_t n, struct request *r)
@@ -280,6 +307,39 @@ static bool header_line(const char *p, size_t n, struct request *r)
         r->host = v;
         r->host_len = (size_t)(end - v);
         r->hosts++;
+    } else {
+        const char *v = colon + 1, *end = p + n;
+
+        while (v < end && (*v == ' ' || *v == '\t'))
+            v++;
+        while (end > v && (end[-1] == ' ' || end[-1] == '\t'))
+            end--;
+        if (header_is(p, name, "content-length")) {
+            long len = 0;
+
+            r->content_length = end == v || end - v > 9 ? -2 : 0;
+            for (const char *d = v; r->content_length != -2 && d < end; d++) {
+                if (*d < '0' || *d > '9') {
+                    r->content_length = -2; /* not a number: refused later */
+                    break;
+                }
+                len = len * 10 + (*d - '0');
+            }
+            if (r->content_length != -2)
+                r->content_length = len;
+        } else if (header_is(p, name, "origin")) {
+            r->origin = v;
+            r->origin_len = (size_t)(end - v);
+            r->origins++;
+        } else if (header_is(p, name, "x-companion-token")) {
+            r->token = v;
+            r->token_len = (size_t)(end - v);
+        } else if (header_is(p, name, "content-type")) {
+            static const char json[] = "application/json";
+
+            r->json = (size_t)(end - v) >= sizeof json - 1 && strncasecmp(v, json, sizeof json - 1) == 0
+                      && ((size_t)(end - v) == sizeof json - 1 || v[sizeof json - 1] == ';');
+        }
     }
     return true;
 }
@@ -317,7 +377,8 @@ static enum parse http_parse(const char *buf, size_t len, struct request *r)
             return PARSE_BAD;
         p = le + 2;
     }
-    return r->hosts > 1 ? PARSE_BAD : PARSE_OK;
+    r->head_len = (size_t)(blank - buf) + 4;
+    return r->hosts > 1 || r->origins > 1 ? PARSE_BAD : PARSE_OK;
 }
 
 /* ---- routes and refusals -------------------------------------------------- */
@@ -459,10 +520,15 @@ static const char *reason_phrase(int code)
     switch (code) {
     case 200: return "OK";
     case 400: return "Bad Request";
+    case 401: return "Unauthorized";
     case 403: return "Forbidden";
     case 404: return "Not Found";
     case 405: return "Method Not Allowed";
     case 408: return "Request Timeout";
+    case 411: return "Length Required";
+    case 413: return "Payload Too Large";
+    case 415: return "Unsupported Media Type";
+    case 429: return "Too Many Requests";
     case 414: return "URI Too Long";
     case 431: return "Request Header Fields Too Large";
     default: return "Service Unavailable"; /* 503 */
@@ -792,6 +858,306 @@ static void serve(struct client *c, const struct target *t, uint64_t now)
     }
 }
 
+
+/* ---- v2: phone control (docs/COMPANION.md; present only while companion_control_enabled()) ------------------- */
+
+enum post_kind { POST_NONE, POST_PAIR, POST_DO };
+
+#define BODY_MAX 160u
+#define CMD_WAIT_MS 500u /* the game answers within a frame; this long without an answer the phone is told "timeout" */
+#define POLL_CMD_MS 3u
+
+struct kv {
+    char key[4];
+    bool is_str;
+    long num;
+    char str[AUTH_PIN_DIGITS + 12];
+};
+
+/* A flat JSON object: {"k":123,"s":"text"}: keys of 1-3 lower-case letters, whole numbers of at most nine digits,
+ * strings of letters and digits; no escapes, no nesting, no duplicates, at most 6 keys. Anything else is refused. */
+static bool flat_parse(const char *p, size_t n, struct kv *kv, unsigned *count)
+{
+    size_t i = 0;
+
+    *count = 0;
+#define WS() while (i < n && (p[i] == ' ' || p[i] == '\t' || p[i] == '\r' || p[i] == '\n')) i++
+    WS();
+    if (i >= n || p[i++] != '{')
+        return false;
+    WS();
+    if (i < n && p[i] == '}') {
+        i++;
+        WS();
+        return i == n;
+    }
+    for (;;) {
+        struct kv *e;
+        size_t k = 0;
+
+        if (*count >= 6)
+            return false;
+        e = &kv[*count];
+        memset(e, 0, sizeof *e);
+        WS();
+        if (i >= n || p[i++] != '"')
+            return false;
+        while (i < n && p[i] >= 'a' && p[i] <= 'z' && k < 3)
+            e->key[k++] = p[i++];
+        if (k == 0 || i >= n || p[i++] != '"')
+            return false;
+        for (unsigned j = 0; j < *count; j++)
+            if (strcmp(kv[j].key, e->key) == 0)
+                return false;
+        WS();
+        if (i >= n || p[i++] != ':')
+            return false;
+        WS();
+        if (i < n && p[i] == '"') {
+            size_t len = 0;
+
+            i++;
+            while (i < n && p[i] != '"') {
+                if (!((p[i] >= '0' && p[i] <= '9') || (p[i] >= 'a' && p[i] <= 'z') || (p[i] >= 'A' && p[i] <= 'Z')) || len >= sizeof e->str - 1)
+                    return false;
+                e->str[len++] = p[i++];
+            }
+            if (i >= n)
+                return false;
+            i++;
+            e->is_str = true;
+        } else {
+            size_t digits = 0;
+
+            while (i < n && p[i] >= '0' && p[i] <= '9' && digits < 9) {
+                e->num = e->num * 10 + (p[i++] - '0');
+                digits++;
+            }
+            if (digits == 0 || (i < n && p[i] >= '0' && p[i] <= '9'))
+                return false;
+        }
+        (*count)++;
+        WS();
+        if (i < n && p[i] == ',') {
+            i++;
+            continue;
+        }
+        if (i < n && p[i] == '}') {
+            i++;
+            WS();
+            return i == n;
+        }
+        return false;
+    }
+#undef WS
+}
+
+static const struct kv *kv_get(const struct kv *kv, unsigned count, const char *key)
+{
+    for (unsigned i = 0; i < count; i++)
+        if (strcmp(kv[i].key, key) == 0)
+            return &kv[i];
+    return NULL;
+}
+
+static void reply_json(struct client *c, int code, uint64_t now, const char *fmt, ...) __attribute__((format(printf, 4, 5)));
+static void reply_json(struct client *c, int code, uint64_t now, const char *fmt, ...)
+{
+    char body[200];
+    va_list ap;
+    int n;
+
+    va_start(ap, fmt);
+    n = vsnprintf(body, sizeof body, fmt, ap);
+    va_end(ap);
+    queue_whole(c, code, "application/json", body, n < 0 ? 0 : (size_t)n >= sizeof body ? sizeof body - 1 : (size_t)n, 0);
+    begin_send(c, now);
+}
+
+static const char *act_from_name(const char *name, uint8_t *act)
+{
+    static const struct { const char *name; uint8_t act; } names[] = {
+        {"fight", ACT_FIGHT}, {"bag", ACT_BAG}, {"mon", ACT_MON}, {"run", ACT_RUN},
+        {"move", ACT_MOVE}, {"target", ACT_TARGET}, {"back", ACT_BACK},
+    };
+
+    for (unsigned i = 0; i < sizeof names / sizeof names[0]; i++) {
+        if (strcmp(names[i].name, name) == 0) {
+            *act = names[i].act;
+            return names[i].name;
+        }
+    }
+    return NULL;
+}
+
+static void post_pair(struct client *c, const char *body, size_t n, uint64_t now)
+{
+    struct kv kv[6];
+    unsigned count;
+    const struct kv *pin;
+    struct auth_pair_out out;
+    char peer[16];
+    enum auth_pair r;
+
+    peer_text(c->peer_be, peer);
+    if (!flat_parse(body, n, kv, &count) || count != 1 || (pin = kv_get(kv, count, "pin")) == NULL || !pin->is_str) {
+        reply_json(c, 400, now, "{\"v\":2,\"e\":\"json\"}");
+        return;
+    }
+    r = auth_pair(c->peer_be, pin->str, strlen(pin->str), now, &out);
+    switch (r) {
+    case AUTH_PAIR_OK:
+        companion_control_forget(out.slot);
+        say("pair ok peer=%s token=#%u live=%u", peer, out.slot, auth_live_tokens());
+        reply_json(c, 200, now, "{\"v\":2,\"tok\":\"%s\",\"ttl\":%u}", out.token, (unsigned)out.ttl_s);
+        break;
+    case AUTH_PAIR_WRONG:
+    case AUTH_PAIR_BAD:
+        say("pair wrong peer=%s total=%u left=%u", peer, auth_wrong_total(), out.left);
+        reply_json(c, 401, now, "{\"v\":2,\"e\":\"pin\",\"left\":%u}", out.left);
+        break;
+    case AUTH_PAIR_LOCKED:
+    case AUTH_PAIR_GLOBAL:
+        say("pair %s peer=%s wait=%us total=%u", r == AUTH_PAIR_GLOBAL ? "global-lock" : "peer-lock", peer, out.wait_s, auth_wrong_total());
+        reply_json(c, 429, now, "{\"v\":2,\"e\":\"locked\",\"wait\":%u}", out.wait_s);
+        break;
+    case AUTH_PAIR_KILLED:
+        say("pair killed peer=%s total=%u; phone control is off until the owner turns it on again", peer, auth_wrong_total());
+        companion_control_set_enabled(false);
+        auth_revoke_all();
+        reply_json(c, 403, now, "{\"v\":2,\"e\":\"off\"}");
+        break;
+    case AUTH_PAIR_NORNG:
+        say("error op=random; no token made");
+        reply_json(c, 503, now, "{\"v\":2,\"e\":\"random\"}");
+        break;
+    }
+}
+
+static void post_do(struct client *c, const char *body, size_t n, uint64_t now)
+{
+    struct kv kv[6];
+    unsigned count;
+    const struct kv *kn, *kq, *ka, *km, *kt;
+    struct companion_cmd cmd;
+    uint8_t act = 0;
+    int slot;
+
+    slot = c->has_token ? auth_token(c->token, strlen(c->token), now) : -1;
+    if (slot < 0) {
+        reply_json(c, 401, now, "{\"v\":2,\"e\":\"token\"}");
+        return;
+    }
+    if (!auth_command_ok((unsigned)slot, now)) {
+        reply_json(c, 429, now, "{\"v\":2,\"e\":\"rate\"}");
+        return;
+    }
+    if (!flat_parse(body, n, kv, &count) || (kn = kv_get(kv, count, "n")) == NULL || (kq = kv_get(kv, count, "q")) == NULL
+        || (ka = kv_get(kv, count, "a")) == NULL || kn->is_str || kq->is_str || !ka->is_str || kn->num <= 0
+        || kq->num > 65535 || act_from_name(ka->str, &act) == NULL) {
+        reply_json(c, 400, now, "{\"v\":2,\"e\":\"json\"}");
+        return;
+    }
+    km = kv_get(kv, count, "m");
+    kt = kv_get(kv, count, "t");
+    for (unsigned i = 0; i < count; i++) { /* only these keys, and the argument only where the action takes one */
+        const char *k = kv[i].key;
+
+        if (strcmp(k, "n") && strcmp(k, "q") && strcmp(k, "a") && strcmp(k, "m") && strcmp(k, "t")) {
+            reply_json(c, 400, now, "{\"v\":2,\"e\":\"json\"}");
+            return;
+        }
+    }
+    if ((km != NULL && (km->is_str || km->num > 3 || act != ACT_MOVE)) || (kt != NULL && (kt->is_str || kt->num > 3 || act != ACT_TARGET))
+        || (act == ACT_MOVE && km == NULL) || (act == ACT_TARGET && kt == NULL)) {
+        reply_json(c, 400, now, "{\"v\":2,\"e\":\"json\"}");
+        return;
+    }
+    cmd.ticket = ++s.ticket;
+    cmd.n = (uint32_t)kn->num;
+    cmd.q = (uint16_t)kq->num;
+    cmd.slot = (uint8_t)slot;
+    cmd.act = act;
+    cmd.arg = act == ACT_MOVE ? (uint8_t)km->num : act == ACT_TARGET ? (uint8_t)kt->num : 0;
+    if (!companion_ctl_submit(&cmd)) {
+        reply_json(c, 503, now, "{\"v\":2,\"e\":\"busy\"}");
+        return;
+    }
+    c->phase = PH_CMD;
+    c->ticket = cmd.ticket;
+    c->cmd_n = cmd.n;
+    c->cmd_ms = now;
+}
+
+/* The whole body is here: pair or command. */
+static void exec_post(struct client *c, uint64_t now)
+{
+    const char *body = c->req + c->head_len;
+
+    if (c->post == POST_PAIR)
+        post_pair(c, body, c->body_need, now);
+    else
+        post_do(c, body, c->body_need, now);
+}
+
+/* A POST to one of the two routes, headers parsed: the checks that need no body, then wait for the body. */
+static void begin_post(struct client *c, const struct request *r, enum post_kind kind, uint64_t now)
+{
+    static const char scheme[] = "http://";
+
+    if (r->origin != NULL) { /* a page of another origin (CSRF): the page of this server sends none or its own */
+        if (r->origin_len != sizeof scheme - 1 + r->host_len || memcmp(r->origin, scheme, sizeof scheme - 1) != 0
+            || memcmp(r->origin + sizeof scheme - 1, r->host, r->host_len) != 0) {
+            reject(c, 403, "origin", 0, now);
+            return;
+        }
+    }
+    if (!r->json) {
+        reject(c, 415, "bad-request", 0, now);
+        return;
+    }
+    if (r->content_length < 0) {
+        reject(c, 411, "bad-request", 0, now);
+        return;
+    }
+    if ((size_t)r->content_length > BODY_MAX || r->head_len + (size_t)r->content_length > REQ_CAP) {
+        reject(c, 413, "bad-request", 0, now);
+        return;
+    }
+    c->post = (uint8_t)kind;
+    c->head_len = r->head_len;
+    c->body_need = (size_t)r->content_length;
+    c->has_token = r->token != NULL && r->token_len == AUTH_TOKEN_CHARS;
+    if (c->has_token) {
+        memcpy(c->token, r->token, AUTH_TOKEN_CHARS);
+        c->token[AUTH_TOKEN_CHARS] = '\0';
+    }
+    c->asked_ms = now;
+    if (c->req_len >= c->head_len + c->body_need)
+        exec_post(c, now);
+    else
+        c->phase = PH_BODY;
+}
+
+/* Answers held for the game thread. */
+static void reap_results(uint64_t now)
+{
+    struct companion_res res;
+    static const char *const names[] = {"?", "ok", "dup", "stale", "busy", "bad"};
+
+    while (companion_ctl_reap(&res)) {
+        for (unsigned i = 0; i < COMPANION_MAX_CLIENTS; i++) {
+            struct client *c = &s.client[i];
+
+            if (c->phase == PH_CMD && c->ticket == res.ticket) {
+                reply_json(c, 200, now, "{\"v\":2,\"n\":%u,\"r\":\"%s\"}", (unsigned)c->cmd_n,
+                           res.code < sizeof names / sizeof names[0] ? names[res.code] : "?");
+                break;
+            }
+        }
+    }
+}
+
 static void route(struct client *c, const struct request *r, uint64_t now)
 {
     struct target t;
@@ -800,6 +1166,10 @@ static void route(struct client *c, const struct request *r, uint64_t now)
         reject(c, 400, "bad-request", 0, now);
     else if (!host_allowed(r))
         reject(c, 403, "host", 0, now);
+    else if (!r->get && r->post && companion_control_enabled() && path_is(r->path, r->path_len, "/api/pair"))
+        begin_post(c, r, POST_PAIR, now);
+    else if (!r->get && r->post && companion_control_enabled() && path_is(r->path, r->path_len, "/api/do"))
+        begin_post(c, r, POST_DO, now);
     else if (!r->get)
         reject(c, 405, "method", F_ALLOW_GET, now);
     else if (!resolve(r->path, r->path_len, &t))
@@ -830,6 +1200,24 @@ static void read_headers(struct client *c, uint64_t now)
     case PARSE_HEADERS: reject(c, 431, "bad-request", 0, now); break;
     case PARSE_BAD: reject(c, 400, "bad-request", 0, now); break;
     }
+}
+
+static void read_body(struct client *c, uint64_t now)
+{
+    ssize_t n = recv(c->fd, c->req + c->req_len, REQ_CAP - c->req_len, 0);
+
+    if (n == 0) {
+        drop(c, "eof");
+        return;
+    }
+    if (n < 0) {
+        if (!would_block(errno))
+            fault(c, "recv", errno, "error", now);
+        return;
+    }
+    c->req_len += (size_t)n;
+    if (c->req_len >= c->head_len + c->body_need)
+        exec_post(c, now);
 }
 
 /* The page sends nothing after its request; an event stream reads only to
@@ -881,8 +1269,12 @@ static void client_event(struct client *c, short rev, uint64_t now)
         read_headers(c, now);
         break;
     case PH_HOLD:
+    case PH_CMD:
         if (rev & (POLLERR | POLLHUP | POLLNVAL))
             drop(c, (rev & POLLERR) ? "error" : "eof");
+        break;
+    case PH_BODY:
+        read_body(c, now);
         break;
     case PH_SEND:
         flush(c, now);
@@ -916,6 +1308,14 @@ static void client_tick(struct client *c, uint64_t now)
         break;
     case PH_STREAM:
         stream_pump(c, now);
+        break;
+    case PH_BODY:
+        if (now - c->born_ms >= HEADER_MS)
+            reject(c, 408, "timeout", 0, now);
+        break;
+    case PH_CMD:
+        if (now - c->cmd_ms >= CMD_WAIT_MS) /* the game did not answer: the phone may resend the same n and learn */
+            reply_json(c, 200, now, "{\"v\":2,\"n\":%u,\"r\":\"timeout\"}", (unsigned)c->cmd_n);
         break;
     case PH_SEND:
     case PH_FREE:
@@ -1198,7 +1598,7 @@ static void serve_once(void)
     static struct pollfd pfd[1 + COMPANION_MAX_CLIENTS + LINGER_SLOTS];
     static struct { enum ref_kind kind; unsigned idx; } ref[1 + COMPANION_MAX_CLIENTS + LINGER_SLOTS];
     unsigned n = 0, wait = POLL_IDLE_MS;
-    bool streaming = false, holding = false;
+    bool streaming = false, holding = false, commanding = false;
     uint64_t now;
     int r, err;
 
@@ -1210,7 +1610,7 @@ static void serve_once(void)
 
         if (c->phase == PH_FREE)
             continue;
-        if (c->phase == PH_HEADERS)
+        if (c->phase == PH_HEADERS || c->phase == PH_BODY)
             ev = POLLIN;
         else if (c->phase == PH_SEND)
             ev = POLLOUT;
@@ -1218,6 +1618,7 @@ static void serve_once(void)
             ev = (short)(POLLIN | (pending(c) ? POLLOUT : 0));
         streaming |= c->phase == PH_STREAM;
         holding |= c->phase == PH_HOLD;
+        commanding |= c->phase == PH_CMD;
         pfd[n] = (struct pollfd){.fd = c->fd, .events = ev};
         ref[n].kind = REF_CLIENT;
         ref[n++].idx = i;
@@ -1233,6 +1634,8 @@ static void serve_once(void)
         wait = POLL_STREAM_MS;
     if (holding)
         wait = POLL_HOLD_MS;
+    if (commanding)
+        wait = POLL_CMD_MS;
     r = poll(pfd, n, (int)wait);
     err = errno;
     now = now_ms();
@@ -1244,6 +1647,12 @@ static void serve_once(void)
      * after its arrival then also sees the snapshot that sample published. */
     s.sampled_ms = companion_mailbox_sampled_ms();
     s.view = current_view();
+    reap_results(now);
+    if (s.control_was && !companion_control_enabled()) {
+        auth_revoke_all();
+        say("control off: every token revoked");
+    }
+    s.control_was = companion_control_enabled();
     if (streaming)
         companion_mailbox_note_demand(now);
     if (r > 0 && pfd[0].revents) {
@@ -1311,6 +1720,7 @@ void companion_net_main(const struct companion_net_cfg *cfg)
     now = now_ms();
     s.started_ms = now;
     s.next_stats_ms = now + STATS_MS;
+    auth_init(cfg->pin, companion_os_random);
     if (companion_os_net_up(log_line) != 0) {
         /* Nothing can be served and waiting does not fix it: say so and idle until stopped. */
         atomic_store_explicit(&pub.state, COMPANION_NET_NO_NETWORK, memory_order_relaxed);

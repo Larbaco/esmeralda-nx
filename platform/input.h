@@ -36,6 +36,12 @@ int input_quit_requested(void);
 /* keys: physical buttons. Only the ten GBA actions reach KEYINPUT. */
 void input_write_keyinput(uint16_t keys);
 
+/* Game thread, at the host frame hook before input_write_keyinput: the actions the companion app presses for the
+ * NEXT frame (docs/COMPANION.md, v2). They are GBA actions, added after the button remap, so a swapped A and B on the
+ * controller does not change what the phone means; only A, B and the D-pad can be set (the rest is masked off: the
+ * phone never presses START, SELECT, L, R or the Switch's X, Y, ZL, ZR). 0 when nothing is pressed. */
+void input_synthetic(uint16_t actions);
+
 /* A key name (A, B, SELECT, START, RIGHT, LEFT, UP, DOWN, R, L, X, Y, ZL, ZR), or 0. */
 uint16_t input_key_from_name(const char *name);
 
