@@ -244,6 +244,26 @@ if doc1 is not None:
     check("1 an icon id with no icon is 404", st == 404, str(st))
     st, hd, body = request(port, "/api/icon/412")
     check("1 an icon is octet-stream and no-store", hd.get("content-type") == "application/octet-stream" and hd.get("cache-control") == "no-store")
+    # v1.1: the other pictures, from the game's RAM. Their bytes are kept in OUT (never in the repo) for e2e-nx.py to compare
+    # the NRO's with the host build's.
+    first = next(p for p in doc1["party"] if not p["egg"])
+    wanted = {"frame": (f"/api/frame/{doc1['frame']}", 320), "front": (f"/api/front/{first['icon']}", 2080),
+              "front-alt": (f"/api/front/{first['icon']}s", 2080), "item": (f"/api/item/{first['iid']}", 320),
+              "trainer": (f"/api/trainer/{doc1['trainer']['pic']}", 2080)}
+    got = {}
+    for name, (path, size) in wanted.items():
+        st, hd, body = request(port, path)
+        got[name] = body
+        check(f"1 {path} is {size} bytes of palette and pixels, octet-stream, no-store",
+              st == 200 and len(body) == size and hd.get("content-type") == "application/octet-stream" and hd.get("cache-control") == "no-store", f"{st} {len(body)}")
+        (OUT / f"art-{name}.bin").write_bytes(body)
+    check("1 the first Pokemon has its other palette in the snapshot (pal 1), and the two front pictures differ only in it",
+          first.get("pal") == 1 and got["front"][32:] == got["front-alt"][32:] and got["front"][:32] != got["front-alt"][:32])
+    check("1 every bag row, held item and picture id of the party is served", all(
+        request(port, f"/api/item/{r['id']}")[0] == 200 for k in ("items", "balls", "tms", "berries", "key") for r in doc1["bag"][k]) and all(
+        request(port, f"/api/front/{p['icon']}")[0] == 200 for p in doc1["party"]))
+    for bad in ("/api/frame/20", "/api/front/0", "/api/front/438", "/api/item/377", "/api/trainer/93", "/api/front/65535s"):
+        check(f"1 {bad} is 404", request(port, bad)[0] == 404)
     # the bundle
     files = sorted(p for p in WEB.rglob("*") if p.is_file() and not any(part.startswith(".") for part in p.relative_to(WEB).parts))
     check("1 the bundle has the page, its fonts and the licenses", {"index.html", "app.js", "app.css", "licenses.txt"} <= {p.name for p in files}

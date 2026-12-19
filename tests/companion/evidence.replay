@@ -1,0 +1,41 @@
+# The companion page's evidence (tools/evidence/companion.sh): the game plays from the evidence
+# fixture (a save with the PokeNav, contest conditions and a few Pokedex entries) and is held,
+# for the page's screenshots, in the field on Route 102 (hold 2), in a wild battle (hold 3), and
+# in the same battle after GROWL, once the game has asked what to do again, so the foe's Attack
+# is down one stage (hold 4). The evidence script makes one "pause-ms 60000" of the four.
+# Language: platform/replay.h.
+press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
+press START until task:main_menu.c:Task_HandleMainMenuInput max 600
+press A until cb2=CB2_Overworld max 2000
+wait-until field max 600
+wait 60
+log HOLD 1 field
+pause-ms 0
+walk-to 29 17
+hold RIGHT until map=MAP_ROUTE102 & field max 600
+wait 60
+log HOLD 2 route 102
+pause-ms 0
+label find
+hold RIGHT until in_battle | x>=8 max 300
+goto found if in_battle
+hold LEFT until in_battle | x<=1 max 300
+goto find if !in_battle
+label found
+auto until choosing max 3000
+wait 60
+log HOLD 3 battle
+pause-ms 0
+press A
+wait 30
+press RIGHT
+wait 10
+press A
+wait-until !choosing max 100
+wait-until choosing max 3000
+wait 120
+log HOLD 4 battle, GROWL used
+pause-ms 0
+battle-auto
+wait 90
+log HOLD END

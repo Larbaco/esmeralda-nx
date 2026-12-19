@@ -1,4 +1,4 @@
-# Companion app on the LAN (v1, built 2026-12-16, shipped 2026-12-18)
+# Companion app on the LAN (v1 built 2026-12-16, shipped 2026-12-18; v1.1 built 2026-12-19)
 
 Owner's request (2026-12-15, `docs/NEXT.md` "Later"): a web page, served by
 the running game to a phone or tablet on the same Wi-Fi, in the style of the
@@ -9,6 +9,11 @@ with its measurements (7), its tests and evidence (6) and the owner's test on
 the OLED (9). The phase 1 listener (`platform/companion_probe.c`) and its scripts
 are gone; its measurements stay in section 3 as history (the scripts are in
 `git show 0fd2efa`).
+
+v1.1 (section 1.2) added the game's own window frame, the front pictures, item icons and
+trainer picture, the stat hexagon and the contest condition graph, the Area strip, stat stages,
+the trail of recent places, the address as a QR code and the trainer card's tier colour; each
+is read from the game's RAM at runtime, so none of the game's art is in this repo.
 
 Citations: `platform/...` and `docs/...` are this repo at `8629ce7`
 (`p1-build`) unless a line says otherwise; `pret/...` is the patched pret copy
@@ -82,6 +87,48 @@ What differs from the phase 1 text (each is easy to change where it says):
 - The tests have a replay verb `pause-ms N` (a wall-clock pause, the only verb
   that reads the host's clock, off the frame watchdog) so a client outside the
   game can look at a held state.
+
+### 1.2 As built (v1.1)
+
+What the owner sees: the panels wear the frame of the FRAME TYPE chosen in OPTION; the Party's open
+card and the Battle plates show the front picture of the Pokemon, the held item and the bag show
+their 24 px icons, the Trainer card has its picture and a band and stars for its tier; an open
+card has the IVs/EVs hexagon (only with QoL SUMMARY IVS on) and, once the PokeNav is the player's,
+the contest condition graph; the Battle plates show stat stage chips; Where has the trail of the
+last places and the Area strip; and on the console, with the cursor on COMPANION in OPTION, a QR code
+of the address appears at the right of the picture.
+
+| Part | Files |
+|---|---|
+| Server: the art routes, `img-src 'self' data: blob:` | `platform/companion_net.c` (`/api/frame`, `/api/front`, `/api/item`, `/api/trainer`, `art_path`) |
+| The pictures from RAM, decoded on the server thread | `platform/companion_state.c` `companion_state_art`, `platform/companion_lz.c` (the GBA's LZ77, a pure function) |
+| Snapshot fields | `platform/companion_state.c` (`frame`, `pal`, `iid`, `id`, `cond`, `where.area`, `st`, `trainer.pic`/`stars`) |
+| The QR code | `platform/companion_qr.c` (game thread encodes, render thread copies under a sequence counter), `platform/qr_overlay.h` (drawing), `platform/qrcodegen.c` (Nayuki, MIT, unchanged), patch 0272, `--companion-theme` |
+| The page | `web/companion/app.js` (frame, pictures, radar charts, stage chips, area, trail, `?art=off`), `app.css` |
+| Tests | `tests/companion/art.py` (pictures against pret's gbagfx), `lz_test.c`, `qr_test.c`, `qr_check.py`, `qr_overlay_test.c`, `expect_area.py`, `stages.replay` and its gdb test in `state.sh`, `tools/companion/page-test.mjs art trail` |
+
+What differs from the plan of the roadmap, and why:
+
+- **The contest "hexagon" has five corners**: the PokeNav's Condition screen draws a pentagon (Cool,
+  Beauty, Cute, Smart, Tough) and a row of sparkles for the sheen (`pokenav_conditions.c`,
+  `menu_specialized.c`). The page draws the same. The snapshot carries each condition in the 32
+  steps the graph can draw (value / 8) and the sparkles (0 to 9), not the exact 0-255 values the
+  graph does not show. The stat hexagon (IVs and EVs, six corners) is a second chart.
+- **A rare palette is shown as the game draws it**, as `"pal":1` on the Pokemon whose picture the game
+  draws with its other palette (the summary screen, the battle): the phone's picture follows what the
+  game's own screen shows, with no label, star or text. The foe's is the same bit, shown in the battle
+  from the moment the foe's health box is drawn (its picture has been on the game's screen since
+  before that). The key is named `pal` and not `shiny`: `check-schema.py` still rejects a `shiny` key.
+- **Stat stages are held until the game asks the player** (`HandleTurnActionSelectionState`): the
+  game writes a stage before the animation and the message that announce it, so the snapshot
+  keeps the totals of the last question while the turn's messages print (tested by sampling 1,414
+  mid-turn frames and 124 at the question in gdb: no `st` before, `st` after). A new Pokemon in a place
+  starts from none. Both sides are listed: every change of either is a message in the game.
+- **The snapshot limit is 12 KiB** (was 8 KiB): the bag's item ids and the new fields made a full
+  bag with six full Pokemon and IVs on 10.3 KB, over the old limit. `COMPANION_JSON_MAX` in
+  `companion_mailbox.h`; `--companion-cap N` (host, tests) cuts it lower to reach the truncation path.
+- **`img-src 'self' data: blob:`**: `blob:` for the frame the page builds; `data:` stays for the page's
+  empty favicon (`data:,`), whose request the CSP would otherwise report as an error.
 
 ## 2. Trace
 
@@ -424,7 +471,7 @@ never touches pret: it only moves bytes and answers from `const` tables.
 
 ### 4.1 The snapshot (wire format v1, the contract)
 
-One JSON object, compact (no whitespace), UTF-8, at most 8 KiB (typical 3-5
+One JSON object, compact (no whitespace), UTF-8, at most 12 KiB (8 KiB in v1; typical 4-7
 KiB), built on the game thread. `v` is the major schema version (additive
 changes keep it; the page says "update the page" when it sees another major).
 `seq` counts published snapshots; one is published only when the text after
@@ -499,8 +546,27 @@ Fields:
   game's order, each a list of `{n, q}` (`q` the count; key items have no
   `q`; a TM or HM has `mv`, its move's name). A pocket with nothing in it is
   `[]`.
-- When the text would pass 8 KiB, `bag` becomes `null` and `"truncated":true`
+- When the text would pass 12 KiB, `bag` becomes `null` and `"truncated":true`
   is added (after `bag`); nothing else is ever dropped.
+
+v1.1 additions (all additive: `v` stays 1; the schema is `docs/companion.schema.json`):
+
+- `frame`: the player's FRAME TYPE, 0 to 19 (`optionsWindowFrameType`), `null` on the title screen;
+  `/api/frame/<frame>` serves its nine tiles.
+- `trainer.pic`: the trainer card's picture (`FacilityClassToPicIndex` of Brendan or May, 71 or 72),
+  `/api/trainer/<pic>`; `trainer.stars`: the card's stars, 0 to 4 (Hall of Fame, every Hoenn species but
+  Jirachi and Deoxys, the museum's paintings, every Frontier symbol: what `trainer_card.c` counts),
+  the card's tier.
+- party and battle entries: `icon` is also the id of the Pokemon's front picture,
+  `/api/front/<icon>`, and `"pal":1` (only when set) says the game draws it with its other palette,
+  `/api/front/<icon>s`. A held item has `iid` (the item id, `/api/item/<iid>`); every bag row has `id`.
+- party Pokemon (not eggs), once `FLAG_SYS_POKENAV_GET` is set: `cond`, `[cool, beauty, cute, smart,
+  tough, sparkles]`, the five conditions in the PokeNav graph's 32 steps (0-31) and its sparkles (0-9).
+- `where.area` (once the Pokedex is the player's): `[{"s":species,"n":name,"c":0|1}]`, the species of
+  this place the Pokedex has SEEN, in the order of the encounter tables, `c` 1 when also caught; at most
+  24. Nothing else about the place's species is ever sent (section 5.2).
+- battlers (yours and the foe's), only while any is not 0: `st`, `[atk, def, spa, spd, spe, acc, eva]`,
+  each -6 to +6, as of the game's last question to the player.
 
 Never in it (section 5.2): anything of the foe but the fields above, an
 egg's species or moves, friendship, personality, trait values, TID/SID, the
@@ -555,7 +621,7 @@ void companion_set_enabled(bool on);           /* settings apply callback; stop 
 int  companion_address(char *out, size_t n);   /* "192.168.1.5:8765", "" when none (OPTION row) */
 
 /* companion_mailbox.h: the only thing the two threads share */
-struct companion_doc { uint32_t seq, size; char json[COMPANION_JSON_MAX]; };   /* 8 KiB */
+struct companion_doc { uint32_t seq, size; char json[COMPANION_JSON_MAX]; };   /* 12 KiB */
 struct companion_doc *companion_mailbox_begin(void);          /* game: the free slot */
 void companion_mailbox_commit(struct companion_doc *d);       /* game: release store */
 const struct companion_doc *companion_mailbox_latest(uint32_t after_seq);   /* server: acquire */
@@ -585,7 +651,7 @@ and join, the address, applet focus, battery: about 80 lines each),
 | Work with no client | mirror copy still runs | skipped when nobody is watching |
 | Tests | decode logic only runnable inside the game build | JSON checked by schema on the host with no sockets; the network code is pure C and runs against a fake mailbox |
 | Future pret patches | any patch that adds a global to `GetMonData` silently breaks it | cannot break it |
-| Memory | mirror 3 KiB x2 + server JSON buffers | 3 x 8 KiB mailbox + per-client 8 KiB (max 4) |
+| Memory | mirror 3 KiB x2 + server JSON buffers | 3 x 12 KiB mailbox + per-client 12 KiB (max 4) |
 
 **Recommendation: B.** It keeps pret on the one thread that owns it, so the
 thread-safety audit that A needs (and cannot prove with the gates) does not
@@ -611,17 +677,21 @@ server sends the latest snapshot on connect, then one `data:` event per new
 `seq` (coalescing: a slow client skips versions, never queues them), plus every
 15 s a block with a `: ping` comment (so dead peers show as write errors) and a
 named `hb` event (the page sees a heartbeat; `EventSource` ignores comments). At most 4
-clients; the fifth gets `503`. No dynamic allocation after start: 4 x 8 KiB
+clients; the fifth gets `503`. No dynamic allocation after start: 4 x 12 KiB
 send buffers and one 2 KiB request buffer per connection in the header phase.
 
 HTTP surface, a fixed table (no path ever reaches a file system):
 
 | Route | Answer |
 |---|---|
-| `GET /`, `/app.js`, `/app.css`, `/fonts/*.woff2`, `/licenses.txt`, `/keepawake.*` | embedded bundle (every file of `web/companion/`), `Content-Security-Policy: default-src 'self'` |
+| `GET /`, `/app.js`, `/app.css`, `/fonts/*.woff2`, `/licenses.txt`, `/keepawake.*` | embedded bundle (every file of `web/companion/`), `Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; frame-ancestors 'none'` |
 | `GET /api/state` | latest JSON, `Cache-Control: no-store` |
 | `GET /api/events` | SSE |
 | `GET /api/icon/<species>` | 1056 bytes: 32 B palette + 1024 B tiles, from RAM, `no-store` |
+| `GET /api/frame/<0-19>` | 320 B: palette + the 9 tiles of a window frame (v1.1) |
+| `GET /api/front/<id>[s]` | 2080 B: palette + 64x64 pixels of a front picture, `s`: its other palette (v1.1) |
+| `GET /api/item/<id>` | 320 B: palette + 24x24 pixels of an item icon (v1.1) |
+| `GET /api/trainer/<id>` | 2080 B: palette + 64x64 pixels of a trainer picture (v1.1) |
 | `GET /api/health` | `{"v":1,"up":S}` |
 | other paths | 404; other methods 405 (v1 is read-only) |
 
@@ -648,7 +718,7 @@ reads at the frame boundary (v2, which will exist; needs the PIN of 5.6).
 
 ### 5.2 Never reveal what the game does not show
 
-- Foe: no IVs, EVs, nature, shininess, held item, ability, moves, PP, exact HP
+- Foe: no IVs, EVs, nature, held item, ability, moves, PP, exact HP
   or stats; only name, level, gender, status and the 48-pixel bar. The foe is
   shown only after the game has drawn it (its health box sprite is in use and
   visible, section 1.1), because `gEnemyParty[0]` is filled earlier. The trainer's unsent Pokemon are not listed.
@@ -667,6 +737,22 @@ reads at the frame boundary (v2, which will exist; needs the PIN of 5.6).
 - Friendship, personality, TID/SID, the clock, the RTC offset, save contents
   and the SD folder are never in the JSON.
 
+v1.1:
+
+- **Pictures** are the ones the game draws, nothing more. A Pokemon's front picture uses the palette
+  the game draws it with (`pal`), the foe's included, since its picture is on the game's screen before
+  its health box. The player's trainer picture is the one on the trainer card.
+- **IVs, EVs and the hexagon** only with `qol_summary_ivs` ON, only for your own Pokemon: the foe has no
+  such data in the snapshot to draw.
+- **Contest conditions** only once the PokeNav is the player's, never for an Egg, quantized to what the
+  PokeNav's graph can draw.
+- **The Area strip** is the Pokedex's AREA screen read the other way round: only species the player has
+  SEEN, only once the Pokedex is theirs, Wynaut hidden as the game hides it, the nine Altering Cave tables
+  reduced to the current one. A species not seen is not named, counted or hinted at (`expect_area.py`
+  checks it against the save's own Pokedex bits and pret's tables).
+- **Stat stages** are the running total of messages the player has read, sent at the game's next
+  question, never before the message that says them.
+
 Owner decisions on these choices are in section 10.
 
 ### 5.3 Sprites and icons
@@ -680,6 +766,17 @@ phone keeps no copy of game art. The web bundle contains none, and the leak
 check cannot see them because they never exist in the NRO. If time is short,
 the icons are the first thing to cut: the cards work with text and type
 colours only (CSS).
+
+v1.1 adds the same kind of picture, all from the game's RAM at runtime and `no-store`, none in the
+bundle or the repo: the window frame (9 tiles; the page builds a 24x24 image, a blob URL, and the
+panels' `border-image` shows it at one CSS pixel per game pixel), the front pictures (64x64, LZ77 in
+the game's tables, decoded by `companion_lz.c` on the server thread, so the page's decoder is the same
+for every picture), the item icons (24x24) and the trainer's picture (64x64). Every one is tested
+byte for byte against what pret's own `gbagfx` makes of the same PNG (`tests/companion/art.py`:
+25 pictures and the refusals; and every one of the game's 437 front pictures in both palettes, 376 item icons,
+93 trainer pictures and 20 frames decodes: a gdb pass found seven species whose still picture holds two
+64x64 frames, 8192 bytes, of which the game shows the first, and `companion_lz77_prefix` decodes it). `?art=off` on the page asks for none of them and draws placeholders:
+the committed evidence is made that way (section 6), so the repo holds no screenshot of the game's art.
 
 ### 5.4 Settings and the address
 
@@ -697,11 +794,16 @@ colours only (CSS).
   COMPANION the header shows the warning "ANYONE ON THE WI-FI CAN WATCH" ("QUEM
   ESTA NO WI-FI PODE VER") in place of the title. The page scrolls (nine rows,
   seven shown) and the list moves so the address stays under the toggle.
-- v1 shows the address as text. A QR code is v1.1: drawn by our own code (a
-  small encoder such as Nayuki's QR Code generator, MIT, with attribution
-  per `CLAUDE.md` rule 4) into the host overlay that already draws the speed
-  digits (`platform/speed_overlay.h`, `nx_host.c:233`), not through the GBA
-  screen, so it can be big enough to scan (6 px modules on a 720p frame).
+- The address is text, and since v1.1 also a QR code: while the PORT page's cursor is on COMPANION
+  and the server listens, the host overlay that draws the speed digits (`platform/qr_overlay.h`,
+  `nx_host.c` `draw_frame`, `video_sdl.c`) draws `http://A.B.C.D:PORT/?theme=auto` at the right edge of
+  the game's picture on a white quiet zone, 6 px modules on a 720p frame (8 px on 1080p, 1 px on the
+  host's 284x160 target), never through the GBA screen. The page asks once a frame
+  (`PlatformCompanionQrWanted`, patch 0272) and the code goes 250 ms after the last ask; the encoder is
+  Nayuki's QR Code generator (MIT, `platform/qrcodegen.c`, unchanged, attribution in `THIRD_PARTY.md`);
+  the log says `companion: qr shown 29x29 modules` and `qr hidden`. The console has no theme setting,
+  so the theme in the URL is `auto` (the page follows the phone) unless `args.txt` or the host's
+  command line says `--companion-theme day|night|sun`.
 - Port: 8765, then 8766-8774 if taken; the address row shows the one bound.
 
 ### 5.5 Language
@@ -856,11 +958,34 @@ spec, WCAG 1.4.3 and 2.5.8, the OFL FAQ and github.com/google/fonts.
    `settings.txt` starts it at boot.
 4. **page**: the page's own fixtures pass the schema.
 
+v1.1 added to those: in **state**, the window frame (a save with FRAME TYPE 10 publishes 9), the
+contest conditions (a save with the PokeNav and set conditions: the 32 steps and the sparkles, an Egg
+with none, none without the PokeNav), the Area strip (`expect_area.py`: the strip against pret's
+`wild_encounters.json` and the save's own Pokedex bits, English and Portuguese), the stat stages
+(`stages.replay`: Attack -1 once the game asks again; and a gdb run that samples the builder 1,414
+times mid-turn, with no `st`, and 124 times at the question, with it), the snapshot's size (a maxed party
+and a full bag in 12 KiB, and `--companion-cap 8192` for the truncation path), the pictures
+(`art.py`: 25 pictures byte for byte against what pret's `gbagfx` makes of their PNGs, the refusals, and every picture of the game decoding)
+and the LZ77 decoder and the QR code (`lz_test.c`, `qr_test.c` under ASan and UBSan; the QR codes
+decode to their address with OpenCV when it is installed; `qr_overlay_test.c` draws the overlay on an SDL
+software renderer, 1280x720 and 284x160, and `qr_overlay_check.py` checks where it is and decodes it);
+in **net**, the four picture routes (sizes, headers, the `s` suffix only on front pictures, every
+malformed id a 404) and the `img-src` header; in **e2e**, every picture of the party, the bag and the
+trainer served, the refusals, and the bytes of five pictures kept for the NRO's run; in the
+**settings** group, `companion: qr shown` and `qr hidden` as the cursor goes to COMPANION and away. The
+page has its own browser tests (`node tools/companion/page-test.mjs art trail`, against the mock game's
+made-up pictures; not a host gate because it needs Chrome): the frame is a blob image the panels use,
+the pictures have pixels, the stat chips, the two charts, the Area strip, the trail, and `?art=off`
+asks for no picture at all.
+
 `tests/companion/run-nx.sh` (not a host gate; under `flock
 /tmp/esmeralda-ryujinx.lock`) plays the same replay in the NRO under Ryujinx
 with `companion=on` and the same client on Linux: each hold's `/api/state` is
 the host build's byte for byte after `seq`, the stream, the bundle, a refusal,
-the clean thread exit and an empty heap probe. At the first hold it also drives
+the clean thread exit and an empty heap probe. At the first hold the NRO also serves the host
+build's bytes for the frame, the front picture (both palettes), the item icon and the trainer
+picture: assets from the ROM and the LZ77 decoder on the aarch64 server thread give the pixels
+pret's own build gives. At the first hold it also drives
 the real `curl` binary, through loopback and through the LAN address Ryujinx
 reports: `-i /api/state` (200, JSON, `no-store`), `-N /api/events`, `-I` and
 `-X POST` (405: there is no input), a foreign `Host` (403), a `/../` path (404),
@@ -868,8 +993,15 @@ an icon (1056 bytes); its transcript is `ryujinx-curl-v1.txt`.
 
 Evidence (`docs/evidence/companion/`, regenerated by `tools/evidence/companion.sh`):
 `phone-` (390x844) and `tablet-` (820x1180) screenshots of each tab in English and
-Portuguese, the game in the field (Route 102) and in a wild battle, and the four
-themes (Auto, Day, Night, Sun); `server-*.log` (the game's `companion:` lines, addresses redacted);
+Portuguese, the game in the field (Route 102) and in a wild battle, the battle after
+GROWL (stat stage chips), a full-length party pane (`tall-`, the hexagon and the contest graph),
+and the four themes (Auto, Day, Night, Sun). **The committed screenshots are taken with
+`?art=off`**: the page asks for none of the game's pictures and draws its own bevel and
+placeholders, so the repo holds no screenshot of the game's art (v1's held the party icons and
+are replaced); everything else in them is real, from the real game and its real server. With
+`COMPANION_PRIVATE_OUT=DIR` the script takes the same screenshots with the game's art (frame,
+pictures, icons) into DIR, which must be outside the repo (the owner's:
+`/mnt/cabal/tmp/esmeralda-companion-evidence-private/`); `server-*.log` (the game's `companion:` lines, addresses redacted);
 `state-*.json` (snapshots, validated by the state group); `ryujinx-nx.txt`,
 `ryujinx-curl-v1.txt` and `frames-ab.txt` (section 7). The probe's evidence of phase 1 stays beside them
 (`README.txt`).
@@ -978,7 +1110,7 @@ Other costs:
   noticed within 250 ms) and ten with a stream open, one `send` of 2.4 KB (a
   few KB at most) per new snapshot, which changes once a second at least
   while a game runs (play time).
-- Memory: 3 x 8 KiB mailbox, 4 x 8 KiB client buffers, a 64 KiB thread stack,
+- Memory: 3 x 12 KiB mailbox, 4 x 12 KiB client buffers (8 KiB each in v1), a 64 KiB thread stack,
   the 146 KB bundle in the NRO's data, and libnx's socket transfer memory (16 KiB
   fixed TCP buffers, one session, `sb_efficiency` 1). The Ryujinx run ends with
   `heap probe (final): 0 borrowed`; the console's `memory N MiB` boot line and
@@ -999,7 +1131,8 @@ test (section 9).
 
 Roadmap, in the order the research note gave (none of it is built):
 
-- **v1.1:** the game's front sprites, 24 px item icons and the trainer picture
+- **v1.1 (built 2026-12-19, section 1.2; the text below is the plan it was built from):**
+  the game's front sprites, 24 px item icons and the trainer picture
   from RAM at runtime (same `no-store` pattern as the party icons); **the game's
   own window frame, decided by the owner on 2026-12-18**: read from the owner's
   ROM at runtime and built into an image in the page (needs `img-src 'self'
@@ -1096,3 +1229,19 @@ Owner decisions of 2026-12-18 (roadmap only, nothing here is built in v1):
     it will land: the icon route's decoder (`companion_state_icon`) for the
     frame's tiles, the canvas builder in `web/companion/app.js`, and the CSP's
     `img-src 'self' blob:` (5.6).
+
+Decisions taken building v1.1 (2026-12-19; each is one place):
+
+13. **The snapshot limit is 12 KiB**, not 8: `COMPANION_JSON_MAX` (`companion_mailbox.h`),
+    `MAX_BYTES` in `tools/companion/check-schema.py`, the mock server's `JSON_MAX`.
+14. **A rare palette is drawn as the game draws it** (`pal`, foe included), no label: `put_pal` in
+    `companion_state.c`. Drop it and every picture takes the ordinary palette.
+15. **The foe's and your stat stages are both listed, held to the game's next question**:
+    `put_stages`/`waiting_for_the_player` in `companion_state.c`.
+16. **The contest graph is the PokeNav's pentagon in 32 steps**, with its sparkles: `put_cond`.
+17. **The Area strip is the Pokedex's AREA screen read backwards, seen species only**: `read_area`.
+18. **The QR code's theme is `auto`** unless `--companion-theme` says otherwise, because the console has
+    no theme setting (a setting would be a new OPTION row and patch); the code shows only while the
+    PORT page's cursor is on COMPANION: `companion_qr.c`, patch 0272.
+19. **The committed evidence is taken with `?art=off`** and the real art only goes to the owner's private
+    folder: `SHOTS_QUERY` in `tools/companion/shots.mjs`, `tools/evidence/companion.sh`.

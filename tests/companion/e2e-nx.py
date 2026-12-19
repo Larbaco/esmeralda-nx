@@ -210,6 +210,13 @@ for n, scene in ((1, "field"), (2, "field"), (3, "battle")):
     if n == 1:
         sizes = [len(request(port, f"/api/icon/{p['icon']}")[2]) for p in doc["party"]]
         check("1 every party icon is 1056 bytes", sizes and all(s == 1056 for s in sizes), str(sizes))
+        first = next(p for p in doc["party"] if not p["egg"])
+        for name, path in {"frame": f"/api/frame/{doc['frame']}", "front": f"/api/front/{first['icon']}", "front-alt": f"/api/front/{first['icon']}s",
+                           "item": f"/api/item/{first['iid']}", "trainer": f"/api/trainer/{doc['trainer']['pic']}"}.items():
+            st, hd, body = request(port, path)
+            ref = HOST / f"art-{name}.bin"
+            check(f"1 {path}: the NRO (assets from the ROM, decoded on the aarch64 server thread) serves the host build's bytes",
+                  st == 200 and ref.exists() and body == ref.read_bytes(), f"{st} {len(body)}")
         st, hd, body = request(port, "/")
         check("1 / is the bundle with the CSP", st == 200 and "default-src 'self'" in hd.get("content-security-policy", "")
               and body == (ROOT / "web/companion/index.html").read_bytes())

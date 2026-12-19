@@ -11,6 +11,8 @@
 //                 none given: no ?theme= in the URL, the page's Auto
 //         SYSTEM  light (default) or dark: what the browser reports as prefers-color-scheme (it decides Auto)
 //         MOTION  reduce: prefers-reduced-motion
+//   SHOTS_QUERY=art=off adds that to every URL: the page asks for none of the game's pictures and draws its own
+//   placeholders (the committed evidence is made that way; docs/COMPANION.md section 6)
 //   writes OUT_DIR/SIZE-PREFIX-TAB[-THEME][-dark][-reduce].png (-dark only when SYSTEM is dark and the
 //   theme is auto), the viewport as the phone shows it, 2x.
 import { spawn } from 'node:child_process';
@@ -68,7 +70,7 @@ for (const job of jobs) {
   await send('Emulation.setEmulatedMedia', { features: [
     { name: 'prefers-color-scheme', value: system },
     { name: 'prefers-reduced-motion', value: motion === 'reduce' ? 'reduce' : 'no-preference' }] });
-  await send('Page.navigate', { url: `http://127.0.0.1:${portArg}/?tab=${tab}${theme ? `&theme=${theme}` : ''}` });
+  await send('Page.navigate', { url: `http://127.0.0.1:${portArg}/?tab=${tab}${theme ? `&theme=${theme}` : ''}${process.env.SHOTS_QUERY ? `&${process.env.SHOTS_QUERY}` : ''}` });
   await sleep(3000); // first paint, the icons, the stream's first event (a paused game holds /api/state up to 400 ms)
   // a page that is wider than the screen is a bug the picture can hide (a phone zooms out or scrolls sideways)
   const wide = await send('Runtime.evaluate', { expression: 'document.documentElement.scrollWidth - innerWidth', returnByValue: true });
