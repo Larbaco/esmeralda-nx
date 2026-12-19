@@ -40,9 +40,9 @@ python3 -I "$ROOT/tools/save-fixture.py" "$WORK/field.sav" "$WORK/nav.sav" flag:
 python3 -I "$ROOT/tests/companion/fixture.py" "$WORK/nav.sav" "$WORK/evidence.sav" cond:0:28/12/3/19/7/130 cond:1:4/25/31/9/12/40 cond:2:15/15/15/15/15/0 \
   cond:3:0/2/0/31/3/255 cond:5:21/8/22/5/30/80 dex:SPECIES_WURMPLE:seen dex:SPECIES_ZIGZAGOON:owned dex:SPECIES_MARILL:seen \
   dex:SPECIES_MAGIKARP:owned dex:SPECIES_RALTS:seen
-# The replay holds once for 60 s: in the field (its second pause), the battle (third) or the battle after GROWL (fourth).
+# The replay holds once, for 3 x 60 s (a pause is at most 60 s; the committed and the private pass both need the hold): in the field (its second pause), the battle (third) or the battle after GROWL (fourth).
 hold_replay() { # hold_replay N FILE: the Nth pause-ms is 60000, the others 0
-  awk -v n="$1" '/^pause-ms [0-9]+$/ { k++; print (k == n ? "pause-ms 60000" : "pause-ms 0"); next } { print }' \
+  awk -v n="$1" '/^pause-ms [0-9]+$/ { k++; print (k == n ? "pause-ms 60000\npause-ms 60000\npause-ms 60000" : "pause-ms 0"); next } { print }' \
     "$ROOT/tests/companion/evidence.replay" > "$2"
 }
 
