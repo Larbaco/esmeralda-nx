@@ -123,6 +123,21 @@ static size_t icon_cb(unsigned id, uint8_t *out, size_t cap)
     return 1056;
 }
 
+/* The pictures of the game, made up: sizes as the game's (frame 320, front and trainer 2080, item 320), bytes by
+ * kind, id and the shiny flag, so a test can tell which one it got. */
+static size_t art_cb(unsigned kind, unsigned id, unsigned shiny, uint8_t *out, size_t cap)
+{
+    static const size_t sizes[COMPANION_ART_KINDS] = {0, 320, 2080, 320, 2080};
+    size_t n;
+
+    if (kind == 0 || kind >= COMPANION_ART_KINDS || id >= 100 || cap < sizes[kind])
+        return 0;
+    n = sizes[kind];
+    for (size_t i = 0; i < n; i++)
+        out[i] = (uint8_t)(kind * 31u + id * 7u + shiny * 101u + i);
+    return n;
+}
+
 static void entry(void)
 {
     in_server = true;
@@ -131,7 +146,7 @@ static void entry(void)
 
 static void start_server(void)
 {
-    cfg = (struct companion_net_cfg){.port = g.port, .port_tries = g.tries, .log = log_cb, .icon = icon_cb};
+    cfg = (struct companion_net_cfg){.port = g.port, .port_tries = g.tries, .log = log_cb, .icon = icon_cb, .art = art_cb};
     companion_mailbox_reset();
     g.seq = 0;
     g.last_body[0] = '\0';

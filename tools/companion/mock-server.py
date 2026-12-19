@@ -19,6 +19,8 @@ http://127.0.0.1:8765/ :
                              plus a named event the page can see)
   GET /api/icon/N            1056 bytes (16 BGR555 colours, two 32x32 4bpp
                              frames of 4x4 tiles) of a MADE-UP picture
+  GET /api/frame/N           320 bytes: 16 colours and 9 tiles (a 3x3 window
+                             frame) of a MADE-UP bevel
   GET /api/health            {"v":1,"up":SECONDS}
 
 The snapshots are tests/companion/fixtures/*.json (or --fixtures DIR). By
@@ -50,7 +52,7 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-CSP = "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'"
+CSP = "default-src 'self'; img-src 'self' data: blob:; frame-ancestors 'none'"
 TYPES = {  # as tools/companion/embed.py
     ".html": "text/html; charset=utf-8",
     ".js": "text/javascript; charset=utf-8",
@@ -152,6 +154,36 @@ def _shift(g, dx, dy):
             if 0 <= x - dx < 32 and 0 <= y - dy < 32:
                 out[y][x] = g[y - dy][x - dx]
     return out
+
+
+def _bgr555(colors):
+    colors = list(colors) + [(0, 0, 0)] * (16 - len(colors))
+    return b"".join(struct.pack("<H", ((b >> 3) << 10) | ((g >> 3) << 5) | (r >> 3)) for r, g, b in colors)
+
+
+def _tiles(grid, tw, th):
+    """4bpp tiles in row-major order from a grid[y][x] of colour indexes: what the GBA's VRAM holds."""
+    out = bytearray()
+    for ty in range(th):
+        for tx in range(tw):
+            for y in range(8):
+                for x in range(0, 8, 2):
+                    lo, hi = grid[ty * 8 + y][tx * 8 + x], grid[ty * 8 + y][tx * 8 + x + 1]
+                    out.append(lo | (hi << 4))
+    return bytes(out)
+
+
+def make_frame(n):
+    """A made-up window frame (3x3 tiles of 8x8): a bevel of three rings whose colour follows n. Not game art."""
+    hue = (n * 53) % 360 / 360.0
+    rgb = lambda s, v: tuple(int(c * 255) for c in colorsys.hsv_to_rgb(hue, s, v))
+    pal = _bgr555([(0, 0, 0), rgb(.35, .25), rgb(.30, .55), rgb(.18, .85)])
+    grid = [[0] * 24 for _ in range(24)]
+    for y in range(24):
+        for x in range(24):
+            ring = min(x, y, 23 - x, 23 - y)
+            grid[y][x] = (1, 2, 3, 0, 0, 0, 0, 0)[ring] if ring < 8 else 0
+    return pal + _tiles(grid, 3, 3)
 
 
 def make_icon(n):
@@ -272,6 +304,12 @@ class Handler(BaseHTTPRequestHandler):
             if not (n.isdigit() and int(n) < 1024):
                 return self.reply(404, b"not found\n")
             return self.reply(200, make_icon(int(n)), "application/octet-stream",
+                              [("Cache-Control", "no-store")])
+        if path.startswith("/api/frame/"):
+            n = path[len("/api/frame/"):]
+            if not (n.isdigit() and int(n) < 20):
+                return self.reply(404, b"not found\n")
+            return self.reply(200, make_frame(int(n)), "application/octet-stream",
                               [("Cache-Control", "no-store")])
         rel = "index.html" if path == "/" else path[1:]
         web = (cfg.web / rel).resolve()

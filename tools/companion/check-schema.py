@@ -13,8 +13,8 @@ which a schema cannot say:
 
   - at most 8192 bytes, valid UTF-8, no control character unescaped (json.loads);
   - the scene and the sections agree: "title" has nothing but v, seq, lang,
-    scene and types set; "field" has a trainer, a place, a party and a bag and
-    no battle; "battle" has a battle; the bag is null only for the title or
+    scene and types set; "field" has a window frame, a trainer, a place, a
+    party and a bag and no battle; "battle" has a battle; the bag is null only for the title or
     with "truncated":true after it;
   - the party's slots rise, an egg has the three keys of an egg, HP is at most
     the maximum, a Pokemon's types and moves exist;
@@ -134,7 +134,7 @@ def walk_keys(value, path=""):
 
 def check_rules(doc, text, opts, errors):
     scene = doc["scene"]
-    sections = ["trainer", "where", "party", "battle", "bag"]
+    sections = ["frame", "trainer", "where", "party", "battle", "bag"]
     if len(text.encode("utf-8")) > MAX_BYTES:
         errors.append(f"{len(text.encode('utf-8'))} bytes, more than {MAX_BYTES}")
     if opts.lang and doc["lang"] != opts.lang:
@@ -147,7 +147,7 @@ def check_rules(doc, text, opts, errors):
             if doc[s] is not None:
                 errors.append(f"scene title but {s} is not null")
     else:
-        for s in ("trainer", "where", "party"):
+        for s in ("frame", "trainer", "where", "party"):
             if doc[s] is None:
                 errors.append(f"scene {scene} but {s} is null")
         if scene == "field" and doc["battle"] is not None:

@@ -30,7 +30,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 ADDR = "192.0.2.10/24"  # a documentation address: nothing is ever sent to it
 BUILTIN = b'{"v":1,"seq":0,"lang":"en","scene":"title"}'
-CSP = "default-src 'self'; img-src 'self' data:; frame-ancestors 'none'"
+CSP = "default-src 'self'; img-src 'self' data: blob:; frame-ancestors 'none'"
 SCRIPT_SIZE = 300000
 
 
@@ -40,6 +40,14 @@ def expected_script():
 
 def expected_icon(icon_id):
     return bytes((icon_id * 7 + i) & 0xFF for i in range(1056))
+
+
+ART_SIZES = {"frame": (1, 320), "front": (2, 2080), "item": (3, 320), "trainer": (4, 2080)}
+
+
+def expected_art(name, art_id, shiny=0):
+    kind, size = ART_SIZES[name]
+    return bytes((kind * 31 + art_id * 7 + shiny * 101 + i) & 0xFF for i in range(size))
 
 
 def now_ms():
@@ -425,6 +433,22 @@ def sc_basic(ctx):
     icon = fetch(port, "/api/icon/5")
     r.check("icon: 1056 bytes from the callback", icon.status == 200 and icon.body == expected_icon(5)
             and icon.headers["content-type"] == "application/octet-stream" and icon.headers["cache-control"] == "no-store", icon.raw[:100])
+    for name, (kind, size) in ART_SIZES.items():
+        art = fetch(port, f"/api/{name}/7")
+        r.check(f"art: /api/{name}/7 is {size} bytes from the callback, octet-stream, no-store",
+                art.status == 200 and art.body == expected_art(name, 7) and art.headers["content-type"] == "application/octet-stream"
+                and art.headers["cache-control"] == "no-store" and art.headers["content-length"] == str(size), art.raw[:100])
+        r.check(f"art: /api/{name}/0 and /99", fetch(port, f"/api/{name}/0").body == expected_art(name, 0)
+                and fetch(port, f"/api/{name}/99").body == expected_art(name, 99))
+        for bad in [f"/api/{name}/100", f"/api/{name}/", f"/api/{name}/x", f"/api/{name}/1000000", f"/api/{name}/-1",
+                    f"/api/{name}/7/", f"/api/{name}/7x", f"/api/{name}/s", f"/api/{name}7"]:
+            got = fetch(port, bad)
+            r.check(f"404 for {bad}", got.status == 404, got.raw[:60])
+    shiny = fetch(port, "/api/front/7s")
+    r.check("art: /api/front/7s asks for the shiny palette and only the front picture does",
+            shiny.status == 200 and shiny.body == expected_art("front", 7, 1) and shiny.body != expected_art("front", 7)
+            and fetch(port, "/api/item/7s").status == 404 and fetch(port, "/api/frame/7s").status == 404
+            and fetch(port, "/api/icon/7s").status == 404, shiny.raw[:60])
     r.check("icon: id 0 and 99 too", fetch(port, "/api/icon/0").body == expected_icon(0) and fetch(port, "/api/icon/99").body == expected_icon(99))
     for path in ["/api/icon/500", "/api/icon/", "/api/icon/x", "/api/icon/1x", "/api/icon/1000000", "/api/icon/-1", "/api/icon/5/",
                  "/nope", "/../etc/passwd", "//", "/api/state/", "/API/STATE", "/api", "/api/events/x", "/%2e%2e/x", "/app.js/", "/index.html"]:

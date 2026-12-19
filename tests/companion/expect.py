@@ -150,6 +150,7 @@ def expected(save, pret, lang, ivs_on):
         "types": [text["types"][k] for k in sorted(text["types"], key=lambda k: C(k))],
         "party": party, "dex": {"seen": seen, "owned": owned},
         "trainer_id": sb2[0x0B] << 8 | sb2[0x0A],
+        "frame": (sb2[0x14] | sb2[0x15] << 8) >> 3 & 0x1F,
         "bag": {pocket: [{"n": text["items"][i], **({"q": q} if q is not None else {})} for i, q in items.items()]
                 for pocket, items in BAG.items()},
         "name": layout["decode_name"](sb2[:8]), "tm_moves": {"ITEM_TM28": text["moves"]["MOVE_DIG"], "ITEM_HM01": text["moves"]["MOVE_CUT"]},
@@ -194,7 +195,7 @@ def main():
         errors.append("no field snapshot with six Pokemon")
     else:
         got = {"types": first["types"], "party": first["party"], "dex": first["trainer"]["dex"],
-               "trainer_id": first["trainer"]["id"]}
+               "trainer_id": first["trainer"]["id"], "frame": first["frame"]}
         diff("snapshot", got, {k: want[k] for k in got}, errors)
         for pocket, entries in want["bag"].items():
             have = {e["n"]: e for e in first["bag"][pocket]}  # the base save holds other items too

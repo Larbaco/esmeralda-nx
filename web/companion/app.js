@@ -152,6 +152,9 @@
 
   /* ---- state ---- */
   const params = new URLSearchParams(location.search);
+  // ?art=off: no picture of the game is asked for (not the icons, the window frame or the sprites); the page draws
+  // its own placeholders. For screenshots that are kept in a public repository and for a console whose art is unreadable.
+  const ART = params.get('art') !== 'off';
   const ui = {
     snap: null, lang: /^pt/i.test(navigator.language || '') ? 'pt-BR' : 'en',
     tab: 'party', prevTab: 'party', auto: false, explicitTab: false, touchedAt: 0,
@@ -187,55 +190,93 @@
     next();
   }
 
-  /* ---- icons: 32 B palette + two 4bpp 32x32 frames, drawn side by side on one canvas, kept in memory only ---- */
-  const iconData = new Map(); // id -> [ImageData, ImageData]
-  const iconLoading = new Map(); // id -> Promise
-  const iconFailed = new Map(); // id -> time of the last failure
+  /* ---- the game's pictures: 32 B of palette, then 4bpp pixels in 8x8 tiles (what the GBA's VRAM holds). They come
+     from the game's RAM at runtime, are never cached by the browser (no-store) and live in memory only. The game serves
+     four clients and the event stream is one of them, so the pictures are asked for one at a time. ---- */
   let scratch = null;
   let iconChain = Promise.resolve();
-
-  function decodeIcon(buf) {
-    if (buf.byteLength < 1056) throw new Error('short icon');
-    const b = new Uint8Array(buf);
+  const getCx = () => (scratch = scratch || document.createElement('canvas').getContext('2d'));
+  function palette16(b) {
     const pal = [];
     for (let i = 0; i < 16; i++) {
       const c = b[2 * i] | (b[2 * i + 1] << 8);
       const r = c & 31, g = (c >> 5) & 31, bl = (c >> 10) & 31;
       pal.push([(r << 3) | (r >> 2), (g << 3) | (g >> 2), (bl << 3) | (bl >> 2)]);
     }
-    scratch = scratch || document.createElement('canvas').getContext('2d');
-    const frames = [];
-    for (let f = 0; f < 2; f++) {
-      const img = scratch.createImageData(32, 32);
-      const base = 32 + 512 * f;
-      for (let ty = 0; ty < 4; ty++) {
-        for (let tx = 0; tx < 4; tx++) {
-          for (let y = 0; y < 8; y++) {
-            for (let x = 0; x < 8; x++) {
-              const byte = b[base + (ty * 4 + tx) * 32 + y * 4 + (x >> 1)];
-              const ix = x & 1 ? byte >> 4 : byte & 15;
-              if (ix === 0) continue; // transparent
-              const p = ((ty * 8 + y) * 32 + tx * 8 + x) * 4;
-              img.data[p] = pal[ix][0]; img.data[p + 1] = pal[ix][1]; img.data[p + 2] = pal[ix][2]; img.data[p + 3] = 255;
-            }
+    return pal;
+  }
+  // tw x th tiles of 8x8 pixels, row-major, from byte `base`; colour 0 is transparent
+  function tilesImage(b, base, tw, th, pal) {
+    const w = tw * 8, img = getCx().createImageData(w, th * 8);
+    for (let ty = 0; ty < th; ty++) {
+      for (let tx = 0; tx < tw; tx++) {
+        for (let y = 0; y < 8; y++) {
+          for (let x = 0; x < 8; x++) {
+            const byte = b[base + (ty * tw + tx) * 32 + y * 4 + (x >> 1)];
+            const ix = x & 1 ? byte >> 4 : byte & 15;
+            if (ix === 0) continue;
+            const p = ((ty * 8 + y) * w + tx * 8 + x) * 4;
+            img.data[p] = pal[ix][0]; img.data[p + 1] = pal[ix][1]; img.data[p + 2] = pal[ix][2]; img.data[p + 3] = 255;
           }
         }
       }
-      frames.push(img);
     }
-    return frames;
+    return img;
+  }
+  function artBytes(url, size) {
+    const p = iconChain.then(() => fetchBody(url, 'arrayBuffer')).then((buf) => {
+      if (buf.byteLength < size) throw new Error('short picture');
+      return new Uint8Array(buf);
+    });
+    iconChain = p.catch(() => {});
+    return p;
+  }
+
+  /* ---- the window frame: the game's own, nine tiles. The page builds a 24 x 24 image from them (a blob URL, so the
+     CSP says img-src 'self' blob:) and the panels' border-image shows it; the Nintendo art is in the owner's RAM and
+     the owner's browser, never in the page or the repository. ---- */
+  const frame = { id: -1, url: '', failedAt: 0 };
+  function setFrame(url) {
+    if (frame.url) { try { URL.revokeObjectURL(frame.url); } catch (e) { /* the old one is just not freed */ } }
+    frame.url = url;
+    if (url) root.style.setProperty('--game-frame', 'url("' + url + '")'); else root.style.removeProperty('--game-frame');
+    root.classList.toggle('has-frame', !!url);
+  }
+  function loadFrame(id) {
+    if (!ART || id === frame.id || Date.now() - frame.failedAt < 15000) return;
+    frame.id = id;
+    artBytes('/api/frame/' + id, 320).then((b) => {
+      if (frame.id !== id) return null; // another frame was picked while this one came
+      const c = document.createElement('canvas');
+      c.width = c.height = 24;
+      c.getContext('2d').putImageData(tilesImage(b, 32, 3, 3, palette16(b)), 0, 0);
+      return new Promise((res) => (c.toBlob ? c.toBlob(res, 'image/png') : res(null)));
+    }).then((blob) => {
+      if (blob === null || frame.id < 0) return;
+      if (blob) setFrame(URL.createObjectURL(blob));
+    }).catch(() => { frame.id = -1; frame.failedAt = Date.now(); setFrame(''); });
+  }
+
+  /* ---- icons: 32 B palette + two 4bpp 32x32 frames, drawn side by side on one canvas, kept in memory only ---- */
+  const iconData = new Map(); // id -> [ImageData, ImageData]
+  const iconLoading = new Map(); // id -> Promise
+  const iconFailed = new Map(); // id -> time of the last failure
+
+  function decodeIcon(buf) {
+    if (buf.byteLength < 1056) throw new Error('short icon');
+    const b = new Uint8Array(buf), pal = palette16(b);
+    return [tilesImage(b, 32, 4, 4, pal), tilesImage(b, 32 + 512, 4, 4, pal)];
   }
 
   function loadIcon(id) {
+    if (!ART) return Promise.resolve(null);
     if (iconData.has(id)) return Promise.resolve(iconData.get(id));
     if (iconLoading.has(id)) return iconLoading.get(id);
     if (Date.now() - (iconFailed.get(id) || 0) < 15000) return Promise.resolve(null);
-    const p = iconChain
-      .then(() => fetchBody('/api/icon/' + id, 'arrayBuffer'))
-      .then((buf) => { const fr = decodeIcon(buf); iconData.set(id, fr); iconLoading.delete(id); return fr; })
+    const p = artBytes('/api/icon/' + id, 1056)
+      .then((b) => { const fr = decodeIcon(b.buffer); iconData.set(id, fr); iconLoading.delete(id); return fr; })
       .catch(() => { iconLoading.delete(id); iconFailed.set(id, Date.now()); return null; });
     iconLoading.set(id, p);
-    iconChain = p;
     return p;
   }
 
@@ -257,7 +298,8 @@
     c.width = 64; c.height = 32; c.className = 'icon';
     c.setAttribute('aria-hidden', 'true');
     c.dataset.icon = int(id, -1);
-    if (iconData.has(+c.dataset.icon)) drawIcon(c); else fillIcon(c);
+    if (!ART) c.classList.add('ph');
+    else if (iconData.has(+c.dataset.icon)) drawIcon(c); else fillIcon(c);
     return h('div', 'ico', h('div', 'win', c));
   }
   setInterval(() => { document.querySelectorAll('canvas.broken').forEach(fillIcon); }, 8000);
@@ -722,6 +764,7 @@
     if (!isObj(s)) return;
     if (Math.floor(Number(s.v)) !== SUPPORTED_V) { ui.versionBad = true; paintAll(); return; }
     ui.versionBad = false;
+    if (typeof s.frame === 'number') safe(() => loadFrame(int(s.frame, 0)));
     const was = ui.snap ? ui.snap.scene : null;
     ui.snap = s; // a seq that went backwards is a restarted game: it is painted like any other
     ui.lang = s.lang === 'pt-BR' ? 'pt-BR' : 'en';

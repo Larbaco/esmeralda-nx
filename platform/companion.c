@@ -80,6 +80,7 @@ static void start_server(const char *via)
         .port_tries = c.options.port_given ? 1u : PORT_TRIES,
         .log = net_log,
         .icon = companion_state_icon,
+        .art = companion_state_art,
     };
     companion_mailbox_reset(); /* no thread runs: a restart serves no stale snapshot */
     c.seq = 0;

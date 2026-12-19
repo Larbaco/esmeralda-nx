@@ -33,6 +33,7 @@
 #include "money.h"
 #include "overworld.h"
 #include "party_menu.h"
+#include "text_window.h"
 #include "pokemon.h"
 #include "pokemon_icon.h"
 #include "pokemon_summary_screen.h"
@@ -57,7 +58,9 @@
 #include "platform/port_settings.h"
 
 #include "companion_json.h"
+#include "companion_lz.h"
 #include "companion_mailbox.h"
+#include "companion_net.h"
 #include "companion_state.h"
 #include "companion_text.h"
 #include "replay_symbols.h"
@@ -790,6 +793,11 @@ size_t companion_state_build(char *out, size_t cap, uint32_t seq)
     jw_kstr(&w, "lang", view.ptbr ? "pt-BR" : "en");
     jw_kstr(&w, "scene", scene_names[scene]);
     put_types(&w);
+    jw_key(&w, "frame");
+    if (scene == SCENE_TITLE)
+        jw_null(&w);
+    else
+        jw_int(&w, gSaveBlock2Ptr->optionsWindowFrameType < WINDOW_FRAMES_COUNT ? gSaveBlock2Ptr->optionsWindowFrameType : 0);
     jw_key(&w, "trainer");
     if (scene == SCENE_TITLE)
         jw_null(&w);
@@ -854,4 +862,31 @@ size_t companion_state_icon(unsigned id, uint8_t *out, size_t cap)
     memcpy(out, gMonIconPalettes[palette], ICON_PALETTE_BYTES);
     memcpy(out + ICON_PALETTE_BYTES, gMonIconTable[id], ICON_TILE_BYTES);
     return ICON_PALETTE_BYTES + ICON_TILE_BYTES;
+}
+
+/* --- the other pictures (any thread) ------------------------------------------------ */
+
+#define ART_PALETTE_BYTES 32
+#define FRAME_TILE_BYTES 0x120 /* 9 tiles: LoadWindowGfx loads 0x120 bytes of a frame */
+#define FRAME_PIXEL_TILES 9
+
+size_t companion_state_art(unsigned kind, unsigned id, unsigned shiny, uint8_t *out, size_t cap)
+{
+    (void)shiny;
+    if (out == NULL)
+        return 0;
+    switch (kind) {
+    case COMPANION_ART_FRAME: {
+        const struct TilesPal *frame;
+
+        if (id >= WINDOW_FRAMES_COUNT || cap < ART_PALETTE_BYTES + FRAME_TILE_BYTES)
+            return 0;
+        frame = GetWindowFrameTilesPal((u8)id);
+        memcpy(out, frame->pal, ART_PALETTE_BYTES);
+        memcpy(out + ART_PALETTE_BYTES, frame->tiles, FRAME_TILE_BYTES);
+        return ART_PALETTE_BYTES + FRAME_TILE_BYTES;
+    }
+    default:
+        return 0;
+    }
 }

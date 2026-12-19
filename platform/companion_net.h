@@ -13,10 +13,15 @@
  *                                "id: SEQ\ndata: JSON\n\n" per new seq,
  *                                ": ping" + "event: hb" every 15 s, "retry: 2000" first
  *   GET /api/icon/<n>            companion_net_cfg.icon bytes, octet-stream
+ *   GET /api/frame/<n>           the game's window frame n (art kind 1)
+ *   GET /api/front/<n>[s]        a Pokemon's front picture, "s" for its shiny palette (kind 2)
+ *   GET /api/item/<n>            an item's 24x24 icon (kind 3)
+ *   GET /api/trainer/<n>         a trainer's picture (kind 4)
  *   GET /api/health              {"v":1,"up":SECONDS}
  * Every API answer is Cache-Control: no-store. No CORS header is ever sent.
  * The bundle is Content-Security-Policy: default-src 'self'; img-src 'self'
- * data:; frame-ancestors 'none'.
+ * data: blob:; frame-ancestors 'none' (blob: for the window frame the page
+ * builds from the game's tiles).
  *
  * Refusals (each logged as "reject ADDR reason=..."): 403 when the peer is
  * neither 127.0.0.1 nor in the console's subnet (address and mask from
@@ -43,6 +48,20 @@ struct companion_net_cfg {
      * tiles) into out and returns its size, or returns 0 for an unknown id.
      * Reads only data that never changes after start-up. */
     size_t (*icon)(unsigned id, uint8_t *out, size_t cap);
+    /* Server thread. The other pictures, straight from the game's RAM tables:
+     * kind is one of COMPANION_ART_*, id the number in the path, shiny 1 for
+     * "<n>s". Writes the picture (32 bytes of palette, then the pixels) into
+     * out and returns its size, or 0 for an unknown id. Reads only data that
+     * never changes after start-up. */
+    size_t (*art)(unsigned kind, unsigned id, unsigned shiny, uint8_t *out, size_t cap);
+};
+
+enum companion_art_kind {
+    COMPANION_ART_FRAME = 1, /* 32 B palette + 9 tiles of 4bpp: a 3x3 window frame */
+    COMPANION_ART_FRONT,     /* 32 B palette + 64x64 4bpp (8x8 tiles in order) */
+    COMPANION_ART_ITEM,      /* 32 B palette + 24x24 4bpp */
+    COMPANION_ART_TRAINER,   /* 32 B palette + 64x64 4bpp */
+    COMPANION_ART_KINDS
 };
 
 struct companion_asset {

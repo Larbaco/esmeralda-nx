@@ -14,6 +14,7 @@ EDIT is one of (SLOT is a party slot 0-5; the Pokemon must exist):
   ppup:SLOT:A/B/C/D         PP Ups (0-3) on each move
   ability:SLOT:N            the ability bit
   bag:ITEM_X:N              N more of the item in its pocket (save-fixture's item: cannot name a TM)
+  frame:N                   the player's FRAME TYPE option (0-19; SaveBlock2 +0x14, bits 3-7)
   bag-full                  every bag pocket full: its first items in pret's order, 99 of each
                             (1 of each key item), so a snapshot with all of it passes 8 KiB
 
@@ -121,6 +122,11 @@ def edit_slot(image, slot, edits):
                     item = items[i] if i < len(items) else 0
                     quantity = (1 if pocket == 5 else 99) if item else 0
                     put(base + 4 * i, struct.pack("<HH", item, quantity ^ (key32 & 0xFFFF) if item else 0))
+            continue
+        if kind == "frame":
+            word = struct.unpack_from("<H", image, starts[0] + 0x14)[0]
+            struct.pack_into("<H", image, starts[0] + 0x14, (word & ~(0x1F << 3)) | (int(args[0]) & 0x1F) << 3)
+            touched.add(0)
             continue
         if kind == "bag":
             number, pocket = item_numbers()[1][args[0]]

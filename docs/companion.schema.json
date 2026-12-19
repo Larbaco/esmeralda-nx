@@ -4,13 +4,14 @@
   "description": "One snapshot text. The checker tools/companion/check-schema.py reads a subset of draft-07 (type, properties, required, items, enum, minimum, maximum, minItems, maxItems, additionalProperties, plus $ref/definitions and oneOf) and adds the rules a schema cannot say: tools/companion/check-schema.py --help.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["v", "seq", "lang", "scene", "types", "trainer", "where", "party", "battle", "bag"],
+  "required": ["v", "seq", "lang", "scene", "types", "frame", "trainer", "where", "party", "battle", "bag"],
   "properties": {
     "v": {"type": "integer", "enum": [1]},
     "seq": {"type": "integer", "minimum": 1},
     "lang": {"type": "string", "enum": ["en", "pt-BR"]},
     "scene": {"type": "string", "enum": ["title", "field", "battle"]},
     "types": {"type": "array", "minItems": 18, "maxItems": 18, "items": {"type": "string"}},
+    "frame": {"type": ["integer", "null"], "minimum": 0, "maximum": 19},
     "trainer": {
       "type": ["object", "null"],
       "additionalProperties": false,

@@ -68,7 +68,7 @@
 #define NONE_SEQ UINT32_MAX /* a stream that has sent nothing */
 
 _Static_assert(HEAD_MAX + 16 + 32 + COMPANION_JSON_MAX + 2 <= OUT_CAP, "a stream's first write must fit");
-_Static_assert(OUT_CAP - HEAD_MAX >= 1056, "an icon is 32 + 1024 bytes");
+_Static_assert(OUT_CAP - HEAD_MAX >= 2080, "a front picture is 32 + 2048 bytes");
 
 enum phase { PH_FREE, PH_HEADERS, PH_HOLD, PH_SEND, PH_STREAM };
 
@@ -321,12 +321,14 @@ static enum parse http_parse(const char *buf, size_t len, struct request *r)
 
 /* ---- routes and refusals -------------------------------------------------- */
 
-enum target_kind { T_ASSET, T_STATE, T_EVENTS, T_ICON, T_HEALTH };
+enum target_kind { T_ASSET, T_STATE, T_EVENTS, T_ICON, T_ART, T_HEALTH };
 
 struct target {
     enum target_kind kind;
     const struct companion_asset *asset;
-    unsigned icon;
+    unsigned icon;    /* the id of an icon or of an art picture */
+    unsigned art;     /* enum companion_art_kind, for T_ART */
+    unsigned shiny;   /* "<n>s": the shiny palette of a front picture */
     const char *name; /* a fixed path for the log, never the client's bytes */
 };
 
@@ -337,10 +339,41 @@ static bool path_is(const char *p, size_t n, const char *lit)
     return n == k && memcmp(p, lit, k) == 0;
 }
 
+/* "/api/<word>/<digits>[s]": the digits are the id, a trailing 's' (front pictures only) asks for the shiny palette. */
+static bool art_path(const char *p, size_t n, const char *prefix, unsigned *id, unsigned *shiny, bool allow_shiny)
+{
+    size_t k = strlen(prefix), end = n;
+
+    if (n <= k || n > k + 7 || memcmp(p, prefix, k) != 0)
+        return false;
+    *shiny = 0;
+    if (allow_shiny && p[end - 1] == 's') {
+        *shiny = 1;
+        end--;
+    }
+    if (end <= k || end - k > 6)
+        return false;
+    *id = 0;
+    for (size_t i = k; i < end; i++) {
+        if (p[i] < '0' || p[i] > '9')
+            return false;
+        *id = *id * 10u + (unsigned)(p[i] - '0');
+    }
+    return true;
+}
+
 static bool resolve(const char *p, size_t n, struct target *t)
 {
-    static const char icon_prefix[] = "/api/icon/";
-    const size_t prefix = sizeof icon_prefix - 1;
+    static const struct {
+        const char *prefix, *name;
+        unsigned kind;
+    } arts[] = {
+        {"/api/frame/", "/api/frame", COMPANION_ART_FRAME},
+        {"/api/front/", "/api/front", COMPANION_ART_FRONT},
+        {"/api/item/", "/api/item", COMPANION_ART_ITEM},
+        {"/api/trainer/", "/api/trainer", COMPANION_ART_TRAINER},
+    };
+    unsigned id, shiny;
 
     memset(t, 0, sizeof *t);
     for (unsigned i = 0; i < companion_asset_count; i++) {
@@ -354,24 +387,35 @@ static bool resolve(const char *p, size_t n, struct target *t)
     if (path_is(p, n, "/api/state")) {
         t->kind = T_STATE;
         t->name = "/api/state";
-    } else if (path_is(p, n, "/api/events")) {
+        return true;
+    }
+    if (path_is(p, n, "/api/events")) {
         t->kind = T_EVENTS;
         t->name = "/api/events";
-    } else if (path_is(p, n, "/api/health")) {
+        return true;
+    }
+    if (path_is(p, n, "/api/health")) {
         t->kind = T_HEALTH;
         t->name = "/api/health";
-    } else if (n > prefix && n <= prefix + 6 && memcmp(p, icon_prefix, prefix) == 0) {
-        for (size_t i = prefix; i < n; i++) {
-            if (p[i] < '0' || p[i] > '9')
-                return false;
-            t->icon = t->icon * 10u + (unsigned)(p[i] - '0');
-        }
-        t->kind = T_ICON;
-        t->name = "/api/icon";
-    } else {
-        return false;
+        return true;
     }
-    return true;
+    if (art_path(p, n, "/api/icon/", &id, &shiny, false)) {
+        t->kind = T_ICON;
+        t->icon = id;
+        t->name = "/api/icon";
+        return true;
+    }
+    for (unsigned i = 0; i < sizeof arts / sizeof arts[0]; i++) {
+        if (art_path(p, n, arts[i].prefix, &id, &shiny, arts[i].kind == COMPANION_ART_FRONT)) {
+            t->kind = T_ART;
+            t->art = arts[i].kind;
+            t->icon = id;
+            t->shiny = shiny;
+            t->name = arts[i].name;
+            return true;
+        }
+    }
+    return false;
 }
 
 /* The console's address, "localhost" and 127.0.0.1, each with an optional :port. */
@@ -437,7 +481,7 @@ static size_t head_format(char *out, size_t cap, int code, const char *type, siz
                      "X-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\n%s%s"
                      "Connection: close\r\n\r\n",
                      code, reason_phrase(code), type, clen,
-                     (flags & F_CSP) ? "Content-Security-Policy: default-src 'self'; img-src 'self' data:; frame-ancestors 'none'\r\n" : "",
+                     (flags & F_CSP) ? "Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; frame-ancestors 'none'\r\n" : "",
                      (flags & F_ALLOW_GET) ? "Allow: GET\r\n" : "");
 
     return n < 0 ? 0 : (size_t)n >= cap ? cap - 1 : (size_t)n; /* every head is about 350 bytes: the clamp is a seat belt */
@@ -666,10 +710,10 @@ static void answer_events(struct client *c, uint64_t now)
     flush(c, now);
 }
 
-static void answer_icon(struct client *c, unsigned id, uint64_t now)
+static void answer_picture(struct client *c, size_t n, uint64_t now)
 {
     uint8_t *body = c->out + HEAD_MAX;
-    size_t n = s.cfg->icon != NULL ? s.cfg->icon(id, body, OUT_CAP - HEAD_MAX) : 0, h;
+    size_t h;
 
     if (n == 0 || n > OUT_CAP - HEAD_MAX) {
         reject(c, 404, "path", 0, now);
@@ -680,6 +724,20 @@ static void answer_icon(struct client *c, unsigned id, uint64_t now)
     queue_reset(c);
     c->out_len = h + n;
     begin_send(c, now);
+}
+
+static void answer_icon(struct client *c, unsigned id, uint64_t now)
+{
+    uint8_t *body = c->out + HEAD_MAX;
+
+    answer_picture(c, s.cfg->icon != NULL ? s.cfg->icon(id, body, OUT_CAP - HEAD_MAX) : 0, now);
+}
+
+static void answer_art(struct client *c, const struct target *t, uint64_t now)
+{
+    uint8_t *body = c->out + HEAD_MAX;
+
+    answer_picture(c, s.cfg->art != NULL ? s.cfg->art(t->art, t->icon, t->shiny, body, OUT_CAP - HEAD_MAX) : 0, now);
 }
 
 static void answer_health(struct client *c, uint64_t now)
@@ -717,6 +775,7 @@ static void serve(struct client *c, const struct target *t, uint64_t now)
     case T_ASSET: answer_asset(c, t->asset, now); break;
     case T_HEALTH: answer_health(c, now); break;
     case T_ICON: answer_icon(c, t->icon, now); break;
+    case T_ART: answer_art(c, t, now); break;
     case T_STATE:
     case T_EVENTS:
         companion_mailbox_note_demand(now);

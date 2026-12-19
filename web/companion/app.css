@@ -161,6 +161,15 @@ body.nodata .foot { padding-top: 0; }
   box-shadow: inset 0 0 0 2px var(--frame-hi), 0 3px 0 var(--line);
 }
 
+/* the game's own window frame (app.js loadFrame): the nine tiles the game keeps for the player's FRAME TYPE, drawn
+   at 1 CSS pixel per game pixel (crisp on 2x and 3x screens) in place of the bevel. The art is built at runtime from
+   the game's RAM; this file holds none of it. Without it (a game that does not answer, ?art=off) the bevel stays. */
+:root.has-frame .frame, :root.has-frame .card {
+  border: 8px solid transparent; border-image: var(--game-frame) 8 round; border-radius: 0; box-shadow: none;
+  background-clip: padding-box; image-rendering: pixelated;
+}
+:root.has-frame .frame > *, :root.has-frame .card > * { image-rendering: auto; }
+
 /* ---- chips ---- */
 .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
 .mon .chips { padding-right: 24px; }
@@ -188,6 +197,11 @@ body.nodata .foot { padding-top: 0; }
 }
 @keyframes flip { to { transform: translateX(calc(-64 * var(--px))); } }
 .icon.broken { animation: none; opacity: .25; }
+/* ?art=off: a neutral disc where the game's picture would be (two, one per animation frame) */
+.icon.ph {
+  background: radial-gradient(circle at 25% 56%, var(--ink-3) 0 22%, transparent 23%), radial-gradient(circle at 75% 56%, var(--ink-3) 0 22%, transparent 23%);
+  opacity: .35;
+}
 body.bg * { animation-play-state: paused !important; }
 .fainted .icon { filter: grayscale(1); }
 

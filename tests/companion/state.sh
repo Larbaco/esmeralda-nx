@@ -4,7 +4,7 @@
 # replay runs with --companion-log, which writes every published snapshot as a
 # line, and the lines are checked.
 #   1  the pieces with no game in them: the charmap table over every name the
-#      game has in both languages, the JSON writer; and (after the runs) the
+#      game has in both languages, the JSON writer, the LZ77 decoder; and (after the runs) the
 #      checker's own faults: 30 faults put into real snapshots, all rejected
 #   2  the title, the Continue screen and the new-game speech: "title" with
 #      everything else null, although a save is in RAM; the first game's
@@ -18,7 +18,8 @@
 #   5  the size limit: a maxed party and a full bag, with and without IVs
 #   6  the snapshot changes nothing: tests/route/menus.replay and first-gym.replay
 #      with and without --companion-log give the same run log, trace and pictures
-#   7  the icons of companion_state_icon (gdb on the host build)
+#   7  the icons of companion_state_icon and the other pictures of companion_state_art
+#      (gdb on the host build; the pictures against pret's own gbagfx)
 # Every line of every log passes docs/companion.schema.json and the rules of
 # tools/companion/check-schema.py. COMPANION_FIXTURES=DIR also writes the
 # fixtures of docs/evidence/companion/ (state-*.json) there.
@@ -89,6 +90,11 @@ if cc -Wall -Wextra -O1 -I "$ROOT/platform" "$HERE/json_test.c" "$ROOT/platform/
 else
   echo "FAIL json: json_test.c does not build"; failed=1
 fi
+if cc -Wall -Wextra -O1 -fsanitize=address,undefined -I "$ROOT/platform" "$HERE/lz_test.c" "$ROOT/platform/companion_lz.c" -o "$UNIT/lz_test"; then
+  check "lz: the GBA's LZ77 against an encoder of its own (round trips, hand-made streams, refusals), under ASan and UBSan" "$UNIT/lz_test"
+else
+  echo "FAIL lz: lz_test.c does not build"; failed=1
+fi
 if ls "$ROOT"/docs/evidence/companion/state-*.json > /dev/null 2>&1; then
   check "the fixtures in docs/evidence/companion pass the schema" snaps "$ROOT"/docs/evidence/companion/state-*.json
 fi
@@ -109,6 +115,7 @@ fixture maxed party:0 \
   mon:5:SPECIES_SHEDINJA:50:MOVE_SUPERSONIC/MOVE_MORNING_SUN/MOVE_DETECT/MOVE_BULK_UP:ITEM_POISON_BARB money:999999
 fixture2 maxfull maxed nick:0:ABCDEFGHIJ nick:1:KLMNOPQRST nick:2:UVWXYZabcd nick:3:efghijklmn nick:4:opqrstuvwx \
   nick:5:yz0123456 ivs:0:31/30/31/30/30/30 evs:0:255/255/255/255/255/255 bag-full
+fixture2 framed field frame:9
 ON='qol_summary_ivs=on\nqol_move_effectiveness=on\n'
 PT='language=pt-BR\n'
 PTON='language=pt-BR\nqol_summary_ivs=on\nqol_move_effectiveness=on\n'
@@ -137,6 +144,13 @@ for v in "en off|" "en on|$ON" "pt off|$PT" "pt on|$PTON"; do
   check "field $label: the party, trainer card, place, bag and Pokedex are what pret and the save say" \
     python3 -I "$HERE/expect.py" "$(log "$name")" "$OUT/field.sav" "$PRET" --lang "$lang" --ivs "$ivs"
 done
+check "frame: the field replay on a save with FRAME TYPE 10 passes" run field-frame "$HERE/field.replay" "$OUT/framed.sav" ""
+check "frame: frame is 9 from the first game snapshot to the last, null on the title screen only" python3 -I -c '
+import json, sys
+docs = [json.loads(l) for l in open(sys.argv[1])]
+ok = docs and all(d["frame"] == 9 for d in docs if d["scene"] != "title") and all(d["frame"] is None for d in docs if d["scene"] == "title")
+sys.exit(0 if ok and any(d["scene"] != "title" for d in docs) else 1)' "$(log field-frame)"
+check "frame: valid" snaps --lang en --ivs off --effect off "$(log field-frame)"
 check "field: the places walked through are the places named, in order" cross field-en-off "$OUT/field-en-off/stdout.log" --maps
 check "field: with the title, continue screen and field in order" test "$(scenes field-en-off)" = "title field"
 check "field: an Egg is only slot, icon and egg" has field-en-off \
@@ -273,8 +287,15 @@ EOF_GDB
   check "icons: the data is not empty" bash -c '! grep -qx "SUM bulbasaur 0" "$1" && grep -q "^SUM bulbasaur [1-9]" "$1"' _ "$OUT/icon.out"
   check "icons: no icon for none, past Unown Z, a huge id, a small buffer or a null buffer" \
     bash -c 'for k in none past-unown-z huge small-buffer null-buffer; do grep -qx "ICON $k 0" "$1" || exit 1; done' _ "$OUT/icon.out"
+  # the other pictures, against pret's own graphics tool (tests/companion/art.py)
+  mkdir -p "$OUT/art"
+  python3 -I "$HERE/art.py" gdb "$OUT/art" > "$OUT/art.gdb"
+  timeout 120 gdb -batch -x "$OUT/art.gdb" --args "$BUILD/esmeralda" --headless --mute --frames 30 \
+    --companion-log "$OUT/art.log" > "$OUT/art/art.out" 2>&1 || true
+  check "art: the window frames, front pictures, item icons and trainer pictures are pret's bytes, and the refusals hold" \
+    python3 -I "$HERE/art.py" check "$OUT/art" "$PRET"
 else
-  echo "SKIP icons: gdb is not installed"
+  echo "SKIP icons and art: gdb is not installed"
 fi
 
 if ((failed)); then echo "== companion state: FAILED (logs in $OUT)"; exit 1; fi

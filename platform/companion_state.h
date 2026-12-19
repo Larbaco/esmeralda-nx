@@ -27,4 +27,16 @@ const char *companion_state_body(const char *json);
  * with no icon. Reads only tables that never change after start-up. */
 size_t companion_state_icon(unsigned id, uint8_t *out, size_t cap);
 
+/* Any thread (the server's /api/frame, /api/front, /api/item and /api/trainer):
+ * the pictures of companion_net.h's enum companion_art_kind, straight from the
+ * game's RAM tables, 32 bytes of palette (16 BGR555 little-endian colours)
+ * and then the pixels, 4 bits each with the low nibble first, in 8x8 tiles
+ * (what the GBA's VRAM holds): a window frame is 9 tiles (3x3, 320 bytes in
+ * all); a front or trainer picture 64x64 pixels (8x8 tiles, 2080 bytes); an
+ * item icon 24x24 (3x3 tiles, 320 bytes). The compressed ones are decoded here
+ * (companion_lz.c). shiny picks a front picture's shiny palette. 0 for an
+ * unknown id or a buffer that is too small. Reads only tables that never
+ * change after start-up. */
+size_t companion_state_art(unsigned kind, unsigned id, unsigned shiny, uint8_t *out, size_t cap);
+
 #endif /* COMPANION_STATE_H */
