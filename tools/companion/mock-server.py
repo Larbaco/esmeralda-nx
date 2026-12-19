@@ -21,6 +21,10 @@ http://127.0.0.1:8765/ :
                              frames of 4x4 tiles) of a MADE-UP picture
   GET /api/frame/N           320 bytes: 16 colours and 9 tiles (a 3x3 window
                              frame) of a MADE-UP bevel
+  GET /api/front/N[s]        2080 bytes: 16 colours and 64x64 pixels of a MADE-UP
+                             creature ("s": another palette)
+  GET /api/item/N            320 bytes: 16 colours and 24x24 pixels of a MADE-UP ball
+  GET /api/trainer/N         2080 bytes: 16 colours and 64x64 pixels of a MADE-UP person
   GET /api/health            {"v":1,"up":SECONDS}
 
 The snapshots are tests/companion/fixtures/*.json (or --fixtures DIR). By
@@ -67,7 +71,7 @@ TYPES = {  # as tools/companion/embed.py
     ".png": "image/png",
     ".ico": "image/x-icon",
 }
-JSON_MAX = 8192  # the game's limit on one snapshot (section 4.1)
+JSON_MAX = 12288  # the game's limit on one snapshot (section 4.1)
 PING_SECONDS = 15
 HEARTBEAT = b": ping\nevent: hb\ndata: 1\n\n"  # what the game sends, platform/companion_net.c
 
@@ -184,6 +188,72 @@ def make_frame(n):
             ring = min(x, y, 23 - x, 23 - y)
             grid[y][x] = (1, 2, 3, 0, 0, 0, 0, 0)[ring] if ring < 8 else 0
     return pal + _tiles(grid, 3, 3)
+
+
+def _untile(data, tw, th):
+    grid = [[0] * (tw * 8) for _ in range(th * 8)]
+    i = 0
+    for ty in range(th):
+        for tx in range(tw):
+            for y in range(8):
+                for x in range(0, 8, 2):
+                    grid[ty * 8 + y][tx * 8 + x] = data[i] & 15
+                    grid[ty * 8 + y][tx * 8 + x + 1] = data[i] >> 4
+                    i += 1
+    return grid
+
+
+def make_front(n, shiny=False):
+    """A made-up creature at 64x64: the made-up icon's first frame doubled. Not game art."""
+    icon = make_icon(n)
+    pal = bytearray(icon[:32])
+    if shiny:  # another palette: swap the blue and green fields of every colour
+        for i in range(0, 32, 2):
+            c = pal[i] | pal[i + 1] << 8
+            r, g, b = c & 31, c >> 5 & 31, c >> 10 & 31
+            pal[i], pal[i + 1] = ((b << 10 | r << 5 | g) & 0xFF, (b << 10 | r << 5 | g) >> 8)
+    small = _untile(icon[32:32 + 512], 4, 4)
+    grid = [[small[y // 2][x // 2] for x in range(64)] for y in range(64)]
+    return bytes(pal) + _tiles(grid, 8, 8)
+
+
+def make_item(n):
+    """A made-up ball, 24x24, its colours following n. Not game art."""
+    hue = (n * 61) % 360 / 360.0
+    rgb = lambda s, v: tuple(int(c * 255) for c in colorsys.hsv_to_rgb(hue, s, v))
+    pal = _bgr555([(0, 0, 0), rgb(.8, .85), rgb(.7, .55), (250, 250, 250), (30, 30, 40)])
+    g = [[0] * 24 for _ in range(24)]
+    for y in range(24):
+        for x in range(24):
+            d = ((x - 11.5) ** 2 + (y - 11.5) ** 2) ** .5
+            if d <= 9.5:
+                g[y][x] = 4 if d > 8.5 else (3 if y > 12 else 1)
+            if abs(y - 12) < 1.2 and d <= 9.5:
+                g[y][x] = 4
+            if ((x - 8) ** 2 + (y - 7) ** 2) ** .5 < 2 and g[y][x] == 1:
+                g[y][x] = 2
+    return pal + _tiles(g, 3, 3)
+
+
+def make_trainer(n):
+    """A made-up person at 64x64 (a head, a body and a cap). Not game art."""
+    hue = (n * 29) % 360 / 360.0
+    rgb = lambda s, v: tuple(int(c * 255) for c in colorsys.hsv_to_rgb(hue, s, v))
+    pal = _bgr555([(0, 0, 0), (240, 205, 170), rgb(.65, .75), rgb(.5, .45), (30, 30, 40), (255, 255, 255)])
+    g = [[0] * 64 for _ in range(64)]
+    for y in range(64):
+        for x in range(64):
+            if ((x - 32) / 11) ** 2 + ((y - 20) / 12) ** 2 <= 1:
+                g[y][x] = 1
+            if 36 <= y < 62 and abs(x - 32) <= 12 + (y - 36) // 4:
+                g[y][x] = 2 if (x + y) % 9 else 3
+            if y < 16 and ((x - 32) / 13) ** 2 + ((y - 16) / 11) ** 2 <= 1:
+                g[y][x] = 3
+    for ex in (27, 37):
+        for dy in (0, 1):
+            for dx in (0, 1):
+                g[21 + dy][ex + dx] = 4
+    return bytes(pal) + _tiles(g, 8, 8)
 
 
 def make_icon(n):
@@ -311,6 +381,16 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(404, b"not found\n")
             return self.reply(200, make_frame(int(n)), "application/octet-stream",
                               [("Cache-Control", "no-store")])
+        for name, make, limit in (("front", None, 1024), ("item", make_item, 400), ("trainer", make_trainer, 93)):
+            prefix = f"/api/{name}/"
+            if path.startswith(prefix):
+                n = path[len(prefix):]
+                shiny = name == "front" and n.endswith("s")
+                n = n[:-1] if shiny else n
+                if not (n.isdigit() and int(n) < limit):
+                    return self.reply(404, b"not found\n")
+                body = make_front(int(n), shiny) if name == "front" else make(int(n))
+                return self.reply(200, body, "application/octet-stream", [("Cache-Control", "no-store")])
         rel = "index.html" if path == "/" else path[1:]
         web = (cfg.web / rel).resolve()
         inside = web.is_relative_to(cfg.web.resolve()) and not any(part.startswith(".") for part in pathlib.PurePosixPath(rel).parts)

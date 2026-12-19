@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The pictures the companion serves (companion_state_art, platform/companion_state.c), against pret's own pipeline.
 
-  art.py gdb OUT_DIR              prints a gdb script that calls companion_state_art on the host build and dumps each
+  art.py gdb OUT_DIR PRET_DIR     prints a gdb script that calls companion_state_art on the host build and dumps each
                                   answer to OUT_DIR/art-NAME.bin (and its size to stdout as "ART NAME N")
   art.py check OUT_DIR PRET_DIR   compares every dump with what pret's gbagfx makes of the same picture's PNG
                                   (the palette as .gbapal, the pixels as .4bpp), and the refusals
@@ -19,7 +19,15 @@ from pathlib import Path
 # kind numbers of companion_net.h's enum companion_art_kind
 FRAME, FRONT, ITEM, TRAINER = 1, 2, 3, 4
 
+def constant(pret, header, name):
+    """#define NAME VALUE in pret's include/constants/HEADER: a number, or an expression of other constants of it."""
+    text = (Path(pret) / "include/constants" / header).read_text()
+    value = re.search(rf"^#define {name}\s+(.+?)\s*(?://.*)?$", text, re.M).group(1)
+    return eval(re.sub(r"[A-Z_][A-Z0-9_]+", lambda m: str(constant(pret, header, m.group(0))), value), {})
+
+
 # NAME, kind, id, shiny, the PNG for the pixels, the palette's source (a .pal or a PNG), pixel bytes, or None for "refused"
+# (ids that are pret constants are looked up by check() and gdb(): see CONSTANTS)
 SPECS = [
     ("frame-0", FRAME, 0, 0, "graphics/text_window/1.png", "graphics/text_window/1.png", 288),
     ("frame-7", FRAME, 7, 0, "graphics/text_window/8.png", "graphics/text_window/8.png", 288),
@@ -27,15 +35,41 @@ SPECS = [
     ("frame-20", FRAME, 20, 0, None, None, 0),
     ("frame-huge", FRAME, 100000, 0, None, None, 0),
     ("frame-small", FRAME, 0, 0, None, None, -1),  # a buffer of 319 bytes
+    ("front-bulbasaur", FRONT, "SPECIES_BULBASAUR", 0, "graphics/pokemon/bulbasaur/front.png", "graphics/pokemon/bulbasaur/normal.pal", 2048),
+    ("front-bulbasaur-alt", FRONT, "SPECIES_BULBASAUR", 1, "graphics/pokemon/bulbasaur/front.png", "graphics/pokemon/bulbasaur/shiny.pal", 2048),
+    ("front-mudkip-alt", FRONT, "SPECIES_MUDKIP", 1, "graphics/pokemon/mudkip/front.png", "graphics/pokemon/mudkip/shiny.pal", 2048),
+    ("front-egg", FRONT, "SPECIES_EGG", 0, "graphics/pokemon/egg/front.png", "graphics/pokemon/egg/normal.pal", 2048),
+    ("front-unown-b", FRONT, "SPECIES_UNOWN_B", 0, "graphics/pokemon/unown/b/front.png", "graphics/pokemon/unown/normal.pal", 2048),
+    ("front-none", FRONT, 0, 0, None, None, 0),
+    ("front-past-unown-z", FRONT, "SPECIES_UNOWN_Z+1", 0, None, None, 0),
+    ("front-small", FRONT, "SPECIES_BULBASAUR", 0, None, None, -1),  # a buffer of 2079 bytes
+    ("item-potion", ITEM, "ITEM_POTION", 0, "graphics/items/icons/potion.png", "graphics/items/icon_palettes/potion.pal", 288),
+    ("item-master-ball", ITEM, "ITEM_MASTER_BALL", 0, "graphics/items/icons/master_ball.png", "graphics/items/icon_palettes/master_ball.pal", 288),
+    ("item-none", ITEM, 0, 0, "graphics/items/icons/question_mark.png", "graphics/items/icon_palettes/question_mark.pal", 288),
+    ("item-past-the-last", ITEM, "ITEMS_COUNT", 0, None, None, 0),
+    ("item-small", ITEM, "ITEM_POTION", 0, None, None, -1),  # a buffer of 319 bytes
+    ("trainer-brendan", TRAINER, "TRAINER_PIC_BRENDAN", 0, "graphics/trainers/front_pics/brendan.png", "graphics/trainers/palettes/brendan.pal", 2048),
+    ("trainer-may", TRAINER, "TRAINER_PIC_MAY", 0, "graphics/trainers/front_pics/may.png", "graphics/trainers/palettes/may.pal", 2048),
+    ("trainer-past-the-last", TRAINER, "TRAINER_PIC_RS_MAY+1", 0, None, None, 0),
+    ("trainer-small", TRAINER, "TRAINER_PIC_MAY", 0, None, None, -1),  # a buffer of 2079 bytes
 ]
+CONSTANT_HEADERS = {"SPECIES": "species.h", "ITEM": "items.h", "ITEMS": "items.h", "TRAINER": "trainers.h"}
 
 
-def gdb(out):
+def ident(pret, value):
+    """The number of an id given as an int or as 'CONSTANT' or 'CONSTANT+N' of pret."""
+    if isinstance(value, int):
+        return value
+    name, _, plus = value.partition("+")
+    return constant(pret, CONSTANT_HEADERS[name.split("_")[0]], name) + (int(plus) if plus else 0)
+
+
+def gdb(out, pret):
     lines = ["set pagination off", "set confirm off", "break companion_frame", "run",
              "set $buf = (unsigned char *)malloc(8192)"]
-    for name, kind, ident, shiny, *_rest in SPECS:
-        cap = 319 if name.endswith("-small") else 8192
-        lines.append(f"set $n = (int)companion_state_art({kind}, {ident}, {shiny}, $buf, {cap})")
+    for name, kind, number, shiny, _src, _pal, size in SPECS:
+        cap = 8192 if size >= 0 else {FRAME: 319, FRONT: 2079, ITEM: 319, TRAINER: 2079}[kind]
+        lines.append(f"set $n = (int)companion_state_art({kind}, {ident(pret, number)}, {shiny}, $buf, {cap})")
         lines.append(f'printf "ART {name} %d\\n", $n')
         lines.append(f'if $n > 0\n  dump binary memory {out}/art-{name}.bin $buf ($buf + $n)\nend')
     lines += ['printf "ART null-buffer %d\\n", (int)companion_state_art(1, 0, 0, 0, 8192)',
@@ -57,6 +91,8 @@ def check(out, pret):
     sizes = {m[0]: int(m[1]) for m in re.findall(r"^ART (\S+) (-?\d+)$", (out / "art.out").read_text(), re.M)}
     for name, kind, ident, shiny, pixels_src, pal_src, size in SPECS:
         got = sizes.get(name)
+        if size < 0:
+            size = 0
         if pixels_src is None:
             if got != 0:
                 errors.append(f"{name}: answered {got}, want a refusal (0)")
@@ -81,8 +117,8 @@ def check(out, pret):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 3 and sys.argv[1] == "gdb":
-        gdb(sys.argv[2])
+    if len(sys.argv) == 4 and sys.argv[1] == "gdb":
+        gdb(sys.argv[2], sys.argv[3])
     elif len(sys.argv) == 4 and sys.argv[1] == "check":
         sys.exit(check(sys.argv[2], sys.argv[3]))
     else:

@@ -39,7 +39,7 @@ ORDERS = ["GAEM", "GAME", "GEAM", "GEMA", "GMAE", "GMEA", "AGEM", "AGME", "AEGM"
 # fixture.py then does (the nickname, the Egg, the language, the status, HP).
 FIXTURE = [
     dict(species="SPECIES_MUDKIP", level=12, moves=["MOVE_TACKLE", "MOVE_GROWL", "MOVE_WATER_GUN", "MOVE_MUD_SLAP"],
-         item="ITEM_ORAN_BERRY", nick="Kira", ppup=[3, 0, 0, 0], evs=dict(hp=4, atk=0, **{"def": 8}, spa=252, spd=0, spe=0)),
+         item="ITEM_ORAN_BERRY", nick="Kira", shiny=True, ppup=[3, 0, 0, 0], evs=dict(hp=4, atk=0, **{"def": 8}, spa=252, spd=0, spe=0)),
     dict(species="SPECIES_RALTS", level=8, moves=["MOVE_GROWL", "MOVE_CONFUSION"], nick="?"),
     dict(species="SPECIES_ABRA", level=10, moves=["MOVE_HIDDEN_POWER", "MOVE_TELEPORT"],
          ivs=dict(hp=31, atk=30, **{"def": 31}, spa=30, spd=30, spe=30)),
@@ -63,6 +63,11 @@ def hidden_power_type(iv):
         | (iv["spa"] & 1) << 4 | (iv["spd"] & 1) << 5
     t = 15 * bits // 63 + 1
     return t + 1 if t >= 9 else t
+
+
+def is_shiny(personality, otid):
+    """The game's palette rule (GET_SHINY_VALUE < SHINY_ODDS), from the two numbers of the save."""
+    return ((otid >> 16) ^ (otid & 0xFFFF) ^ (personality >> 16) ^ (personality & 0xFFFF)) < 8
 
 
 def gender(species, personality):
@@ -133,10 +138,11 @@ def expected(save, pret, lang, ivs_on):
             moves.append({"n": text["moves"][move], "t": move_type, "pp": pp,
                           "max": pp + pp * 20 * spec.get("ppup", [0] * 4)[i] // 100})
         entry = {
-            "slot": slot, "icon": icon, "egg": False, "species": C(species), "name": text["species"][species],
+            "slot": slot, "icon": icon, **({"pal": 1} if is_shiny(personality, otid) else {}), "egg": False, "species": C(species), "name": text["species"][species],
             "nick": spec.get("nick", text["species"][species]), "lv": spec["level"], "hp": spec.get("hp", stats[0]),
             "max": stats[0], "status": spec.get("status", ""), "gender": gender(species, personality),
-            "item": text["items"][spec["item"]] if "item" in spec else "", "types": sorted(set(types), key=types.index),
+            "item": text["items"][spec["item"]] if "item" in spec else "",
+            **({"iid": C(spec["item"])} if "item" in spec else {}), "types": sorted(set(types), key=types.index),
             "ability": text["abilities"][ability], "nature": natures[personality % 25],
             "stats": {"atk": stats[1], "def": stats[2], "spa": stats[4], "spd": stats[5], "spe": stats[3]},
             "moves": moves,
@@ -151,7 +157,7 @@ def expected(save, pret, lang, ivs_on):
         "party": party, "dex": {"seen": seen, "owned": owned},
         "trainer_id": sb2[0x0B] << 8 | sb2[0x0A],
         "frame": (sb2[0x14] | sb2[0x15] << 8) >> 3 & 0x1F,
-        "bag": {pocket: [{"n": text["items"][i], **({"q": q} if q is not None else {})} for i, q in items.items()]
+        "bag": {pocket: [{"id": C(i), "n": text["items"][i], **({"q": q} if q is not None else {})} for i, q in items.items()]
                 for pocket, items in BAG.items()},
         "name": layout["decode_name"](sb2[:8]), "tm_moves": {"ITEM_TM28": text["moves"]["MOVE_DIG"], "ITEM_HM01": text["moves"]["MOVE_CUT"]},
         "maps": {"town": text["mapsecs"]["MAPSEC_PETALBURG_CITY"], "route": text["mapsecs"]["MAPSEC_ROUTE_102"]},
@@ -200,13 +206,16 @@ def main():
         for pocket, entries in want["bag"].items():
             have = {e["n"]: e for e in first["bag"][pocket]}  # the base save holds other items too
             for entry in entries:
+                if have.get(entry["n"], {}).get("id") != entry["id"]:
+                    errors.append(f"bag.{pocket}: {entry['n']} has id {have.get(entry['n'], {}).get('id')}, want {entry['id']}")
                 if have.get(entry["n"], {}).get("q") != entry.get("q") or ("q" not in entry and entry["n"] not in have):
                     errors.append(f"bag.{pocket}: {entry} not in {first['bag'][pocket]}")
         tm = {m["n"]: m["mv"] for m in first["bag"]["tms"]}
         for item, move in want["tm_moves"].items():
             if tm.get(want["bag"]["tms"][0]["n"] if item == "ITEM_TM28" else want["bag"]["tms"][1]["n"]) != move:
                 errors.append(f"bag.tms: {item} does not teach {move}: {tm}")
-        for key, expected_value in (("money", 3200), ("gender", "M"), ("badges", [0] * 8), ("name", want["name"])):
+        # the player is a boy (Brendan's picture, TRAINER_PIC_BRENDAN) with nothing of the card's four stars yet
+        for key, expected_value in (("money", 3200), ("gender", "M"), ("badges", [0] * 8), ("name", want["name"]), ("pic", 71), ("stars", 0)):
             if first["trainer"][key] != expected_value:
                 errors.append(f"trainer.{key}: {first['trainer'][key]!r}, want {expected_value!r}")
         if first["where"] != {"map": want["maps"]["town"], "mapsec": want["mapsec"]["town"]}:

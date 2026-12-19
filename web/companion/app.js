@@ -49,7 +49,7 @@
       where: { here: 'You are in', unknown: 'Unknown place' },
       trainer: {
         none: 'No trainer data yet.', id: 'ID', money: 'Money', play: 'Play time', dex: 'Pokédex', seen: 'Seen', owned: 'Owned',
-        badges: 'Badges', badge: 'Badge', earned: 'earned', notEarned: 'not earned'
+        badges: 'Badges', badge: 'Badge', earned: 'earned', notEarned: 'not earned', stars: '{n} of 4 stars on the card'
       },
       bag: {
         pockets: { items: 'Items', balls: 'Poké Balls', tms: 'TMs & HMs', berries: 'Berries', key: 'Key Items' },
@@ -92,7 +92,7 @@
       where: { here: 'Você está em', unknown: 'Local desconhecido' },
       trainer: {
         none: 'Sem dados do treinador ainda.', id: 'ID', money: 'Dinheiro', play: 'Tempo de jogo', dex: 'Pokédex', seen: 'Vistos',
-        owned: 'Capturados', badges: 'Insígnias', badge: 'Insígnia', earned: 'conquistada', notEarned: 'não conquistada'
+        owned: 'Capturados', badges: 'Insígnias', badge: 'Insígnia', earned: 'conquistada', notEarned: 'não conquistada', stars: '{n} de 4 estrelas no cartão'
       },
       bag: {
         pockets: { items: 'Itens', balls: 'Poké Bolas', tms: 'MTs e MOs', berries: 'Frutas', key: 'Itens-chave' },
@@ -304,6 +304,52 @@
   }
   setInterval(() => { document.querySelectorAll('canvas.broken').forEach(fillIcon); }, 8000);
 
+  /* ---- the other pictures: a Pokémon's front picture (64 x 64; a rare palette when the game draws it so), an item's
+     icon (24 x 24) and the trainer's picture (64 x 64). The same 32 B palette + tiles as the party icons. ---- */
+  const PICS = { front: [2080, 8, 8], item: [320, 3, 3], trainer: [2080, 8, 8] };
+  const picData = new Map(); // 'front:280s' -> ImageData
+  const picLoading = new Map();
+  const picFailed = new Map();
+  const picKey = (kind, id, alt) => kind + ':' + id + (alt ? 's' : '');
+
+  function loadPic(kind, id, alt) {
+    const key = picKey(kind, id, alt);
+    if (!ART) return Promise.resolve(null);
+    if (picData.has(key)) return Promise.resolve(picData.get(key));
+    if (picLoading.has(key)) return picLoading.get(key);
+    if (Date.now() - (picFailed.get(key) || 0) < 15000) return Promise.resolve(null);
+    const spec = PICS[kind];
+    const p = artBytes('/api/' + kind + '/' + id + (alt ? 's' : ''), spec[0])
+      .then((b) => { const img = tilesImage(b, 32, spec[1], spec[2], palette16(b)); picData.set(key, img); picLoading.delete(key); return img; })
+      .catch(() => { picLoading.delete(key); picFailed.set(key, Date.now()); return null; });
+    picLoading.set(key, p);
+    return p;
+  }
+  function fillPic(c) {
+    const key = c.dataset.key;
+    if (picData.has(key)) { c.classList.remove('broken'); c.getContext('2d').putImageData(picData.get(key), 0, 0); return; }
+    const m = /^(\w+):(\d+)(s?)$/.exec(key);
+    if (!m) { c.classList.add('broken'); return; }
+    loadPic(m[1], +m[2], m[3] === 's').then((img) => {
+      if (img) { c.classList.remove('broken'); c.getContext('2d').putImageData(img, 0, 0); } else c.classList.add('broken');
+    });
+  }
+  // a picture of the game on a canvas of its own size; id < 0 or no art leaves a placeholder
+  function pic(kind, id, alt) {
+    const spec = PICS[kind], c = document.createElement('canvas');
+    c.width = spec[1] * 8; c.height = spec[2] * 8;
+    c.className = 'pic ' + kind;
+    c.setAttribute('aria-hidden', 'true');
+    id = int(id, -1);
+    if (!ART) c.classList.add('ph');
+    else if (id < 0) c.classList.add('broken');
+    else { c.dataset.key = picKey(kind, id, alt); fillPic(c); }
+    return c;
+  }
+  const portrait = (m) => h('div', 'ico big', h('div', 'win', pic('front', m.icon, m.pal === 1)));
+  const itemPic = (id) => (int(id, 0) > 0 ? pic('item', id, false) : null);
+  setInterval(() => { document.querySelectorAll('canvas.pic.broken[data-key]').forEach(fillPic); }, 8000);
+
   /* ---- the HP bar: the game's 48 steps, drawn in whole steps and tweened linearly ---- */
   const drawn = new Map(); // bar key -> steps on screen now
   const tweens = new Map(); // bar key -> animation frame id
@@ -453,13 +499,14 @@
     const facts = h('dl', 'facts', [
       h('dt', '', L.ability), h('dd', '', text(m.ability) || '–'), h('dt', '', L.nature), h('dd', '', text(m.nature) || '–')
     ]);
-    return [facts, stats, moves, ivEvTable(m, L)];
+    return [h('div', 'dtop', [portrait(m), facts]), stats, moves, ivEvTable(m, L)];
   }
 
   function chipRow(m, types, L, down) {
-    const item = text(m.item);
+    const item = text(m.item), ic = itemPic(m.iid);
     return h('div', 'chips', [
-      down ? faintChip(L) : statusChip(m.status, L), list(m.types).map((t) => typeChip(t, types)), item ? h('span', 'chip item', item) : null
+      down ? faintChip(L) : statusChip(m.status, L), list(m.types).map((t) => typeChip(t, types)),
+      item ? h('span', 'chip item' + (ic ? ' haspic' : ''), [ic, item]) : null
     ]);
   }
 
@@ -531,7 +578,7 @@
     const hp = int(b.hp, 0), max = int(b.max, 0), down = max > 0 && hp <= 0;
     const flash = changed(key, text(b.status) + '|' + int(b.lv, 0));
     return h('div', 'frame plate' + (down ? ' fainted' : '') + (flash ? ' flash' : ''), [
-      h('div', 'row', [icon(b.icon), h('div', 'main', [nameLines(b, L), h('div', 'chips', down ? faintChip(L) : statusChip(b.status, L))])]),
+      h('div', 'row', [portrait(b), h('div', 'main', [nameLines(b, L), h('div', 'chips', down ? faintChip(L) : statusChip(b.status, L))])]),
       hpRow(L, key, scaled(hp, max), hpText(b), true),
       h('ul', 'tiles', list(b.moves).map((m) => moveTile(m, types, L, foes)))
     ]);
@@ -540,7 +587,7 @@
     const bar = Math.max(0, Math.min(48, int(f.bar, 0)));
     const flash = changed(key, text(f.status) + '|' + int(f.lv, 0));
     return h('div', 'frame plate' + (bar === 0 ? ' fainted' : '') + (flash ? ' flash' : ''), [
-      h('div', 'row', [icon(f.icon), h('div', 'main', [
+      h('div', 'row', [portrait(f), h('div', 'main', [
         nameLines(f, L), h('div', 'chips', [bar === 0 ? faintChip(L) : statusChip(f.status, L), list(f.types).map((t) => typeChip(t, types))])
       ])]),
       hpRow(L, key, bar, null, true)
@@ -614,8 +661,11 @@
       const seen = dex ? int(dex.seen, 0) : 0, owned = dex ? int(dex.owned, 0) : 0;
       const fill = h('i');
       fill.style.width = (seen > 0 ? Math.min(100, owned * 100 / seen) : 0) + '%';
-      p.appendChild(h('div', 'stack', h('div', 'frame tcard', [
-        h('div', 'who', [h('span', 'name', text(t.name)), genderEl(t.gender, L), h('span', 'tid', L.trainer.id + ' ' + String(int(t.id, 0)).padStart(5, '0'))]),
+      const stars = Math.max(0, Math.min(4, int(t.stars, 0)));
+      const card = h('div', 'frame tcard', [
+        h('div', 'tpic', h('div', 'ico big', h('div', 'win', pic('trainer', t.pic, false)))),
+        h('div', 'who', [h('span', 'name', text(t.name)), genderEl(t.gender, L), h('span', 'tid', L.trainer.id + ' ' + String(int(t.id, 0)).padStart(5, '0')),
+          h('span', 'stars', stars ? [h('span', 'sr', '★'.repeat(stars)), h('span', 'vh', L.trainer.stars.replace('{n}', stars))] : null)]),
         h('div', 'kv', [
           h('div', '', [h('div', 'k', L.trainer.money), h('div', 'v', num(int(t.money, 0)))]),
           play.length === 3 ? h('div', '', [h('div', 'k', L.trainer.play),
@@ -630,7 +680,9 @@
           return el;
         })),
         h('span', 'vh', L.trainer.badges + ' ' + earned + '/8')
-      ])));
+      ]);
+      card.dataset.stars = stars;
+      p.appendChild(h('div', 'stack', card));
     });
   }
 
@@ -656,7 +708,7 @@
       const rows = list(bag[ui.pocket]).filter(isObj);
       wrap.appendChild(tabs);
       wrap.appendChild(rows.length ? h('ul', 'frame items', rows.map((r) => h('li', '', [
-        h('span', 'iname', [text(r.n), r.mv ? h('span', 'mv', text(r.mv)) : null]),
+        h('span', 'iname', [h('span', 'iwin', itemPic(r.id)), h('span', 'itext', [text(r.n), r.mv ? h('span', 'mv', text(r.mv)) : null])]),
         r.q == null ? null : h('span', 'iq', '×' + int(r.q, 0))
       ]))) : h('p', 'empty', L.bag.empty));
       p.appendChild(wrap);

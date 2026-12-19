@@ -205,6 +205,21 @@ body.nodata .foot { padding-top: 0; }
 body.bg * { animation-play-state: paused !important; }
 .fainted .icon { filter: grayscale(1); }
 
+/* ---- the game's other pictures (app.js pic): front pictures and the trainer's 64 x 64, item icons 24 x 24 ---- */
+.pic { display: block; image-rendering: pixelated; }
+.pic.front, .pic.trainer { width: calc(64 * var(--px)); height: calc(64 * var(--px)); }
+.pic.item { width: calc(24 * var(--px)); height: calc(24 * var(--px)); }
+.pic.broken { opacity: .25; }
+.pic.ph { background: radial-gradient(circle at 50% 54%, var(--ink-3) 0 28%, transparent 29%); opacity: .35; }
+.pic.item.ph { background: radial-gradient(circle at 50% 50%, var(--ink-3) 0 36%, transparent 37%); }
+.ico.big { width: calc(64 * var(--px) + 12px); height: calc(64 * var(--px) + 12px); }
+.ico.big .win { width: calc(64 * var(--px)); height: calc(64 * var(--px)); }
+.fainted .pic.front { filter: grayscale(1); }
+.chip.item .pic.item { width: 24px; height: 24px; margin: 0 -2px 0 -6px; }
+.chip.item.haspic::before { display: none; }
+.dtop { display: flex; align-items: center; gap: 14px; }
+.dtop .facts { flex: 1; min-width: 0; }
+
 /* ---- the HP bar: 48 hard steps, a dark outline, a light row over a darker body ---- */
 .hp { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .lab { font: 400 16px/1 var(--font-micro); color: var(--ink-2); flex: none; }
@@ -321,7 +336,18 @@ h4 { margin: 0 0 6px; font: 400 16px/1 var(--font-micro); text-transform: upperc
 .where .lab { font-family: var(--font-ui); font-weight: 800; font-size: 14px; }
 .where .map { margin-top: 8px; font: 600 32px/40px var(--font-pixel); overflow-wrap: anywhere; }
 .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 720px; margin: 0 auto; }
-.tcard { padding: 14px; display: grid; gap: 12px; align-content: space-between; aspect-ratio: 1.58 / 1; }
+/* the trainer card: the picture the game keeps for it, the card's tier (its stars) as a band and in stars */
+.tcard {
+  --tier: #3f9b62; padding: 14px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-content: start;
+  background: linear-gradient(var(--tier) 0 10px, var(--surface) 10px);
+}
+.tcard[data-stars="1"] { --tier: #b0763c; } .tcard[data-stars="2"] { --tier: #c8602f; } .tcard[data-stars="3"] { --tier: #98a2ae; } .tcard[data-stars="4"] { --tier: #e2b21e; }
+:root[data-scheme="sun"] .tcard { background: var(--surface); border-top: 10px solid var(--tier); }
+.tcard > .tpic { grid-row: 1 / span 2; margin-top: 6px; }
+.tcard > .dex, .tcard > .badges, .tcard > .vh { grid-column: 1 / -1; }
+.tcard > .who { align-self: end; }
+.stars { display: inline-flex; width: 100%; font-size: 20px; line-height: 1; letter-spacing: 2px; }
+.stars .sr { color: var(--tier); -webkit-text-stroke: 1px var(--hp-outline); }
 .who { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .who .name { font: 600 24px/28px var(--font-pixel); overflow-wrap: anywhere; }
 .who .tid { margin-left: auto; font: 600 16px/1 var(--font-pixel); color: var(--ink-2); }
@@ -352,7 +378,10 @@ h4 { margin: 0 0 6px; font: 400 16px/1 var(--font-micro); text-transform: upperc
 .items { list-style: none; margin: 0 auto; padding: 0; max-width: 720px; }
 .items li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-top: var(--rule) solid var(--rule-line); }
 .items li:first-child { border-top: 0; }
-.iname { font-weight: 800; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.iname { font-weight: 800; flex: 1; min-width: 0; overflow-wrap: anywhere; display: flex; align-items: center; gap: 10px; }
+.iname .iwin { flex: none; min-width: 0; }
+.iname .iwin:empty { display: none; }
+.iname .itext { min-width: 0; }
 .iname .mv { display: block; color: var(--ink-2); font-weight: 700; font-size: 14px; }
 .iq { font: 600 16px/1 var(--font-pixel); }
 .notice { max-width: 720px; margin: 0 auto 12px; padding: 12px 14px; border-radius: var(--r-btn); font-weight: 700; background: var(--warn-bg); color: var(--warn-ink); border: var(--rule) solid var(--faint-line); }

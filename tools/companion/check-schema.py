@@ -11,7 +11,7 @@ required, items, enum, minimum, maximum, minItems, maxItems,
 additionalProperties, plus $ref into definitions and oneOf) and these rules,
 which a schema cannot say:
 
-  - at most 8192 bytes, valid UTF-8, no control character unescaped (json.loads);
+  - at most 12288 bytes, valid UTF-8, no control character unescaped (json.loads);
   - the scene and the sections agree: "title" has nothing but v, seq, lang,
     scene and types set; "field" has a window frame, a trainer, a place, a
     party and a bag and no battle; "battle" has a battle; the bag is null only for the title or
@@ -36,11 +36,11 @@ import re
 import sys
 from pathlib import Path
 
-MAX_BYTES = 8192
+MAX_BYTES = 12288
 HIDDEN_KEYS = {"friendship", "personality", "tid", "sid", "otid", "ot", "shiny", "shininess", "exp", "experience",
                "clock", "time", "rtc", "save", "pid"}
 # What the game's health box shows of a foe and nothing else.
-FOE_KEYS = {"icon", "name", "lv", "bar", "status", "gender", "types"}
+FOE_KEYS = {"icon", "pal", "name", "lv", "bar", "status", "gender", "types"}
 
 
 # --- a validator of the schema subset ------------------------------------------

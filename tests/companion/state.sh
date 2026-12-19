@@ -40,11 +40,11 @@ not() { ! "$@"; }
 check() { # check NAME COMMAND...
   if "${@:2}"; then echo "PASS $1"; else echo "FAIL $1"; failed=1; fi
 }
-run() { # run NAME REPLAY SAVE SETTINGS: the replay passes; the snapshots are in $OUT/NAME/snap.log
+run() { # run NAME REPLAY SAVE SETTINGS [OPTION...]: the replay passes; the snapshots are in $OUT/NAME/snap.log
   mkdir -p "$OUT/$1"
   printf '%b' "$4" > "$OUT/$1/settings.txt"
   "$BUILD/esmeralda" --headless --mute ${3:+--save "$3"} --settings "$OUT/$1/settings.txt" --replay "$2" \
-    --replay-out "$OUT/$1" --companion-log "$OUT/$1/snap.log" > "$OUT/$1/stdout.log" 2> "$OUT/$1/stderr.log"
+    --replay-out "$OUT/$1" --companion-log "$OUT/$1/snap.log" "${@:5}" > "$OUT/$1/stdout.log" 2> "$OUT/$1/stderr.log"
 }
 snaps() { python3 -I "$CHECK" "$@"; }
 cross() { # cross NAME RUN_LOG OPTIONS...: the replay's own account of the run (replay_game.c) against the snapshots
@@ -214,18 +214,29 @@ check "checker: rejects each of 30 faults put into a real field or battle snapsh
 
 # --- 5. the size limit -----------------------------------------------------------------
 check "maxed: six Pokemon with long names, IVs and EVs on, a full bag: passes" run maxed-on "$HERE/continue.replay" "$OUT/maxfull.sav" "$ON"
-check "maxed: valid, at most 8192 bytes" snaps --lang en --ivs on --effect on "$(log maxed-on)"
-check "maxed: the bag is dropped and \"truncated\":true follows it" has maxed-on 'd.get("truncated") is True and d["bag"] is None and d["party"]'
-check "maxed: nothing else is dropped (six Pokemon, four moves each, ivs and evs)" has maxed-on \
-  'd.get("truncated") and len(d["party"]) == 6 and all(len(p["moves"]) == 4 and "ivs" in p for p in d["party"])'
-check "maxed: the same fixture with IVs off fits with its bag" run maxed-off "$HERE/continue.replay" "$OUT/maxfull.sav" ""
-check "maxed off: valid" snaps --lang en --ivs off "$(log maxed-off)"
-check "maxed off: a full bag, no truncation, over 7000 bytes" python3 -I -c '
+check "maxed: valid, at most 12288 bytes, nothing dropped, over 9000 bytes" python3 -I -c '
 import json, sys
 last = open(sys.argv[1]).read().splitlines()[-1]
 d = json.loads(last)
-sys.exit(0 if "truncated" not in d and d["bag"] and len(last.encode()) > 7000 and len(d["bag"]["tms"]) > 50 else 1)' "$(log maxed-off)"
-fixture_out state-truncated.json maxed-on 'd.get("truncated")'
+sys.exit(0 if "truncated" not in d and d["bag"] and len(d["party"]) == 6 and 9000 < len(last.encode()) <= 12288 else 1)' "$(log maxed-on)"
+check "maxed: valid" snaps --lang en --ivs on --effect on "$(log maxed-on)"
+check "maxed: the same fixture with IVs off fits with its bag, over 8000 bytes" run maxed-off "$HERE/continue.replay" "$OUT/maxfull.sav" ""
+check "maxed off: valid" snaps --lang en --ivs off "$(log maxed-off)"
+check "maxed off: a full bag, no truncation, over 8000 bytes" python3 -I -c '
+import json, sys
+last = open(sys.argv[1]).read().splitlines()[-1]
+d = json.loads(last)
+sys.exit(0 if "truncated" not in d and d["bag"] and len(last.encode()) > 8000 and len(d["bag"]["tms"]) > 50 else 1)' "$(log maxed-off)"
+check "capped: the same snapshot cut at 8192 bytes (--companion-cap) passes" run maxed-cap "$HERE/continue.replay" "$OUT/maxfull.sav" "$ON" --companion-cap 8192
+check "capped: valid, at most 8192 bytes" python3 -I -c '
+import json, sys
+lines = open(sys.argv[1]).read().splitlines()
+sys.exit(0 if lines and all(len(l.encode()) <= 8192 for l in lines) and all(json.loads(l) for l in lines) else 1)' "$(log maxed-cap)"
+check "capped: valid" snaps --lang en --ivs on --effect on "$(log maxed-cap)"
+check "capped: the bag is dropped and \"truncated\":true follows it" has maxed-cap 'd.get("truncated") is True and d["bag"] is None and d["party"]'
+check "capped: nothing else is dropped (six Pokemon, four moves each, ivs and evs)" has maxed-cap \
+  'd.get("truncated") and len(d["party"]) == 6 and all(len(p["moves"]) == 4 and "ivs" in p for p in d["party"])'
+fixture_out state-truncated.json maxed-cap 'd.get("truncated")'
 
 # --- 6. the snapshot changes nothing -------------------------------------------------------
 same_run() { # same_run NAME_A NAME_B: the same run log, trace and pictures
@@ -289,7 +300,7 @@ EOF_GDB
     bash -c 'for k in none past-unown-z huge small-buffer null-buffer; do grep -qx "ICON $k 0" "$1" || exit 1; done' _ "$OUT/icon.out"
   # the other pictures, against pret's own graphics tool (tests/companion/art.py)
   mkdir -p "$OUT/art"
-  python3 -I "$HERE/art.py" gdb "$OUT/art" > "$OUT/art.gdb"
+  python3 -I "$HERE/art.py" gdb "$OUT/art" "$PRET" > "$OUT/art.gdb"
   timeout 120 gdb -batch -x "$OUT/art.gdb" --args "$BUILD/esmeralda" --headless --mute --frames 30 \
     --companion-log "$OUT/art.log" > "$OUT/art/art.out" 2>&1 || true
   check "art: the window frames, front pictures, item icons and trainer pictures are pret's bytes, and the refusals hold" \

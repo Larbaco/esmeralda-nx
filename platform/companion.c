@@ -171,7 +171,8 @@ void companion_frame(uint32_t frame)
         return; /* nobody is watching */
     c.last_frame = frame;
     doc = companion_mailbox_begin();
-    size = companion_state_build(doc->json, sizeof doc->json, c.seq + 1);
+    size = companion_state_build(doc->json, c.options.json_cap != 0 && c.options.json_cap < sizeof doc->json ? c.options.json_cap + 1 : sizeof doc->json,
+                                 c.seq + 1);
     if (size == 0) {
         if (c.build_errors++ % 600u == 0)
             companion_log("error op=build; no snapshot (%u so far)", c.build_errors);

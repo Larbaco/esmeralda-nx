@@ -61,7 +61,7 @@ def faults(field, battle):
     yield "hp above max", edit(field, lambda d: d["party"][mon].update(hp=d["party"][mon]["max"] + 1)), []
     yield "a status the game has not", edit(field, lambda d: d["party"][mon].update(status="XXX")), []
     yield "seven Pokemon", edit(field, lambda d: d["party"].extend([d["party"][egg]] * 7)), []
-    yield "more than 8192 bytes", edit(field, lambda d: d["bag"]["items"].extend({"n": "X" * 40, "q": 1} for _ in range(200))), []
+    yield "more than 12288 bytes", edit(field, lambda d: d["bag"]["items"].extend({"id": 1, "n": "X" * 40, "q": 1} for _ in range(300))), []
     yield "a control character left in a string", json.dumps(field).replace(field["trainer"]["name"], "A\u0001B").replace("\\u0001", "\x01"), []
     yield "not JSON", "{\"v\":1,", []
 

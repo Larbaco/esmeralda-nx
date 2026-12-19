@@ -9,7 +9,7 @@
 
 #include <stdint.h>
 
-#define COMPANION_JSON_MAX 8192u
+#define COMPANION_JSON_MAX 12288u
 
 struct companion_doc {
     uint32_t seq;  /* 1, 2, ...; 0 means no snapshot yet */

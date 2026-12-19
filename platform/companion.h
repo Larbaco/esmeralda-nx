@@ -23,6 +23,7 @@ struct companion_options {
     unsigned port;
     const char *log_path;  /* --companion-log PATH (host): sample all the time, append each published snapshot as a line */
     unsigned hold_seconds; /* --companion-hold S (host): keep serving S seconds when the run ends */
+    unsigned json_cap;     /* --companion-cap N (host, tests): a snapshot of at most N bytes, to reach the truncation path */
 };
 
 /* After settings_load and load_rom_assets (the icons come from RAM tables the

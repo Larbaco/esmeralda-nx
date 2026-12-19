@@ -26,9 +26,11 @@
 #include "battle.h"
 #include "battle_interface.h"
 #include "battle_main.h"
+#include "contest_util.h"
 #include "data.h"
 #include "event_data.h"
 #include "item.h"
+#include "item_icon.h"
 #include "main.h"
 #include "money.h"
 #include "overworld.h"
@@ -45,8 +47,10 @@
 #include "constants/battle.h"
 #include "constants/battle_move_effects.h"
 #include "constants/battle_script_commands.h"
+#include "constants/battle_frontier.h"
 #include "constants/characters.h"
 #include "constants/flags.h"
+#include "constants/game_stat.h"
 #include "constants/item.h"
 #include "constants/items.h"
 #include "constants/map_groups.h"
@@ -54,6 +58,7 @@
 #include "constants/pokemon.h"
 #include "constants/region_map_sections.h"
 #include "constants/species.h"
+#include "constants/trainers.h"
 #include "platform/language.h"
 #include "platform/port_settings.h"
 
@@ -216,6 +221,14 @@ static u16 icon_of(struct Pokemon *mon, u16 species)
     return GetIconSpecies(species, GetMonData(mon, MON_DATA_PERSONALITY));
 }
 
+/* 1 when the game draws this Pokemon's picture with its rare palette: the palette is what the game shows (the
+ * summary screen, the battle), so the phone's picture follows it; nothing else is said about it. */
+static void put_pal(struct jw *w, struct Pokemon *mon)
+{
+    if (IsShinyOtIdPersonality(GetMonData(mon, MON_DATA_OT_ID), GetMonData(mon, MON_DATA_PERSONALITY)))
+        jw_kint(w, "pal", 1);
+}
+
 static void put_party_mon(struct jw *w, const struct view *v, u8 slot, struct Pokemon *mon)
 {
     u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
@@ -241,6 +254,7 @@ static void put_party_mon(struct jw *w, const struct view *v, u8 slot, struct Po
     if (v->ivs)
         iv = read_ivs(mon);
     jw_kint(w, "icon", icon_of(mon, species));
+    put_pal(w, mon);
     jw_kbool(w, "egg", false);
     jw_kint(w, "species", species);
     put_names(w, mon, species);
@@ -250,10 +264,12 @@ static void put_party_mon(struct jw *w, const struct view *v, u8 slot, struct Po
     jw_kstr(w, "status", status_text(GetMonData(mon, MON_DATA_STATUS)));
     jw_kstr(w, "gender", gender_text(GetMonGender(mon)));
     jw_key(w, "item");
-    if (item == ITEM_NONE || item >= ITEMS_COUNT)
+    if (item == ITEM_NONE || item >= ITEMS_COUNT) {
         jw_str(w, "");
-    else
+    } else {
         put_game_text(w, GetItemName(item), ITEM_NAME_LENGTH + 1);
+        jw_kint(w, "iid", item);
+    }
     jw_key(w, "types");
     jw_arr_begin(w);
     jw_int(w, info->types[0]);
@@ -344,6 +360,27 @@ static unsigned dex_count(bool owned)
     return count;
 }
 
+/* The stars of the trainer card of this game (trainer_card.c SetPlayerCardData and TrainerCard_GenerateCardForPlayer
+ * for CARD_TYPE_EMERALD), read the way they are without HasAllHoennMons' clean-up of the Pokedex: the Hall of Fame,
+ * every Pokemon of Hoenn but Jirachi and Deoxys, the museum's paintings, every Frontier symbol. The card's color
+ * is its tier. */
+static unsigned trainer_stars(void)
+{
+    unsigned stars = 0;
+    bool hoenn = true, symbols = true;
+    u32 hall = GetGameStat(GAME_STAT_ENTERED_HOF) ? GetGameStat(GAME_STAT_FIRST_HOF_PLAY_TIME) : 0;
+
+    for (u16 i = 1; i <= HOENN_DEX_COUNT - 2 && hoenn; i++)
+        hoenn = dex_bit(HoennToNationalOrder(i), true);
+    for (u8 i = 0; i < NUM_FRONTIER_FACILITIES && symbols; i++)
+        symbols = FlagGet(FLAG_SYS_TOWER_SILVER + 2 * i) && FlagGet(FLAG_SYS_TOWER_GOLD + 2 * i);
+    stars += hall != 0;
+    stars += hoenn;
+    stars += CountPlayerMuseumPaintings() >= CONTEST_CATEGORIES_COUNT;
+    stars += symbols;
+    return stars;
+}
+
 static void put_trainer(struct jw *w)
 {
     static const u16 badge_flags[NUM_BADGES] = {FLAG_BADGE01_GET, FLAG_BADGE02_GET, FLAG_BADGE03_GET,
@@ -358,6 +395,8 @@ static void put_trainer(struct jw *w)
     jw_kstr(w, "name", name);
     jw_kstr(w, "gender", sb2->playerGender == FEMALE ? "F" : "M");
     jw_kint(w, "id", (sb2->playerTrainerId[1] << 8) | sb2->playerTrainerId[0]);
+    jw_kint(w, "pic", FacilityClassToPicIndex(sb2->playerGender == FEMALE ? FACILITY_CLASS_MAY : FACILITY_CLASS_BRENDAN));
+    jw_kint(w, "stars", trainer_stars());
     jw_kint(w, "money", GetMoney(&gSaveBlock1Ptr->money));
     jw_key(w, "badges");
     jw_arr_begin(w);
@@ -457,6 +496,7 @@ static void put_bag_pocket(struct jw *w, u8 pocket)
         if (item == ITEM_NONE || item >= ITEMS_COUNT || quantity == 0)
             continue;
         jw_obj_begin(w);
+        jw_kint(w, "id", item);
         jw_key(w, "n");
         put_game_text(w, GetItemName(item), ITEM_NAME_LENGTH + 1);
         if (pocket != POCKET_KEY_ITEMS)
@@ -633,6 +673,7 @@ static void put_you(struct jw *w, const struct view *v, u8 battler, const u8 *fo
     jw_obj_begin(w);
     jw_kint(w, "slot", gBattlerPartyIndexes[battler]);
     jw_kint(w, "icon", icon_of(mon, species));
+    put_pal(w, mon);
     put_names(w, mon, species);
     jw_kint(w, "lv", bm->level);
     jw_kint(w, "hp", bm->hp);
@@ -671,6 +712,7 @@ static void put_foe(struct jw *w, const struct view *v, u8 battler)
     max = GetMonData(mon, MON_DATA_MAX_HP);
     jw_obj_begin(w);
     jw_kint(w, "icon", icon_of(mon, species));
+    put_pal(w, mon);
     jw_key(w, "name");
     PUT_ROW(w, gSpeciesNames[species]);
     jw_kint(w, "lv", GetMonData(mon, MON_DATA_LEVEL));
@@ -870,12 +912,40 @@ size_t companion_state_icon(unsigned id, uint8_t *out, size_t cap)
 #define FRAME_TILE_BYTES 0x120 /* 9 tiles: LoadWindowGfx loads 0x120 bytes of a frame */
 #define FRAME_PIXEL_TILES 9
 
+#define PIC_BYTES (MON_PIC_SIZE)      /* 64x64, 4 bits a pixel */
+#define ITEM_PIC_BYTES 288            /* 24x24 */
+#define TRAINER_PIC_COUNT (TRAINER_PIC_RS_MAY + 1)
+
+/* A picture the game keeps as two LZ77 streams: the palette (32 bytes) first in the answer, then the pixels. */
+static size_t art_lz(const u32 *pixels, const u32 *palette, size_t pixel_bytes, uint8_t *out, size_t cap)
+{
+    if (pixels == NULL || palette == NULL || cap < ART_PALETTE_BYTES + pixel_bytes)
+        return 0;
+    if (companion_lz77((const uint8_t *)palette, out, ART_PALETTE_BYTES) != ART_PALETTE_BYTES)
+        return 0;
+    if (companion_lz77((const uint8_t *)pixels, out + ART_PALETTE_BYTES, pixel_bytes) != pixel_bytes)
+        return 0;
+    return ART_PALETTE_BYTES + pixel_bytes;
+}
+
 size_t companion_state_art(unsigned kind, unsigned id, unsigned shiny, uint8_t *out, size_t cap)
 {
-    (void)shiny;
     if (out == NULL)
         return 0;
     switch (kind) {
+    case COMPANION_ART_FRONT:
+        if (id == SPECIES_NONE || id > SPECIES_UNOWN_Z)
+            return 0;
+        return art_lz(gMonStillFrontPicTable[id].data, shiny ? gMonShinyPaletteTable[id].data : gMonPaletteTable[id].data,
+                      PIC_BYTES, out, cap);
+    case COMPANION_ART_ITEM:
+        if (id >= ITEMS_COUNT)
+            return 0;
+        return art_lz(GetItemIconPicOrPalette(id, 0), GetItemIconPicOrPalette(id, 1), ITEM_PIC_BYTES, out, cap);
+    case COMPANION_ART_TRAINER:
+        if (id >= TRAINER_PIC_COUNT)
+            return 0;
+        return art_lz(gTrainerFrontPicTable[id].data, gTrainerFrontPicPaletteTable[id].data, PIC_BYTES, out, cap);
     case COMPANION_ART_FRAME: {
         const struct TilesPal *frame;
 

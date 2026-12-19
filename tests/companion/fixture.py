@@ -14,9 +14,10 @@ EDIT is one of (SLOT is a party slot 0-5; the Pokemon must exist):
   ppup:SLOT:A/B/C/D         PP Ups (0-3) on each move
   ability:SLOT:N            the ability bit
   bag:ITEM_X:N              N more of the item in its pocket (save-fixture's item: cannot name a TM)
+  shiny:SLOT                the Pokemon's OT ID is made to match its personality, so the game draws it with its rare palette
   frame:N                   the player's FRAME TYPE option (0-19; SaveBlock2 +0x14, bits 3-7)
   bag-full                  every bag pocket full: its first items in pret's order, 99 of each
-                            (1 of each key item), so a snapshot with all of it passes 8 KiB
+                            (1 of each key item), so a snapshot with all of it nears the limit of 12 KiB
 
 The output holds nothing the input did not but numbers and names from pret's
 tables. Edits the newest valid slot (the one the game loads) and fixes each
@@ -148,6 +149,9 @@ def edit_slot(image, slot, edits):
             put(mon + 80, struct.pack("<I", int(args[1])))
         elif kind == "hp":
             put(mon + 86, struct.pack("<H", int(args[1])))
+        elif kind == "shiny":
+            otid = (((otid & 0xFFFF) ^ (personality >> 16) ^ (personality & 0xFFFF)) << 16) | (otid & 0xFFFF)  # shiny value 0
+            put(mon + 4, struct.pack("<I", otid))
         elif kind == "nick":
             text = args[1]
             if len(text) > 10:
