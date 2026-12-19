@@ -35,7 +35,7 @@ build() { # build NAME COMMAND...: the compiler's output goes to OUT/NAME.build.
   "${@:2}" > "$OUT/$1.build.log" 2>&1
 }
 check "1 the server builds clean (-Wall -Wextra -Wshadow)" build plain \
-  "$CC" "${WARN[@]}" -O2 -g -DCOUNT_ALLOC -Wl,--wrap=malloc,--wrap=calloc,--wrap=realloc,--wrap=free,--wrap=send \
+  "$CC" "${WARN[@]}" -O2 -g -DCOUNT_ALLOC -Wl,--wrap=malloc,--wrap=calloc,--wrap=realloc,--wrap=free,--wrap=send,--wrap=socket,--wrap=accept,--wrap=close \
   -o "$OUT/driver" "$T/driver.c" "$P/companion_net.c" "${LIB[@]}"
 check "1 the same under ASan and UBSan" build asan \
   "$CC" "${WARN[@]}" "${SAN[@]}" -Wl,--wrap=send -o "$OUT/driver-asan" "$T/driver.c" "$P/companion_net.c" "${LIB[@]}"

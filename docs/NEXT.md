@@ -1037,6 +1037,14 @@ pret code runs off the game thread.
     control exists.** v1 stays read-only with no PIN.
   - **v1.1 will use the game's own window frame**, read from the owner's ROM at
     runtime: no Nintendo art in the repo, the web bundle or the page's source.
+- **First console test (owner, 2026-12-19): the page came up without its style.** The phone's
+  Chrome showed the text, unstyled and not live; the log had one `connect path=/` per load and
+  nothing else. Not reproducible in Ryujinx (a real Chrome loads everything); the cause that fits
+  is the socket driver's budget (`sb_efficiency = 1`: one connection's buffers at a time). Fixed
+  2026-12-19 (`docs/COMPANION.md` 3.4): buffers for the 8 sockets the server may have open, the
+  server keeps under that number (2 lingering connections, not 16), a test that fails without it,
+  real-browser tests on the host build and in Ryujinx, and `accepts=`/`peak_sockets=` in the
+  minute's `stats` line. Not verified on a console: the owner's next test is the proof.
 - **Left for the owner:** the OLED test (`docs/COMPANION.md` 9: HOME, sleep,
   Wi-Fi off and on are unverified on a console; every transition is a
   `companion:` line in `boot.log`). Then v1.1 (the window frame above, a QR code of

@@ -68,6 +68,43 @@ ssize_t __wrap_send(int fd, const void *buf, size_t n, int flags)
 }
 
 #ifdef COUNT_ALLOC
+/* The sockets the server thread has open: socket(), accept() and close() are wrapped, so a test can ask how many it ever
+ * had at once (the console's socket budget, companion_net.h). */
+static atomic_int open_socks, peak_socks;
+static atomic_bool is_sock[4096];
+static void sock_opened(int fd)
+{
+    if (fd >= 0 && fd < 4096 && in_server && !atomic_exchange(&is_sock[fd], true)) {
+        int n = atomic_fetch_add(&open_socks, 1) + 1, old = atomic_load(&peak_socks);
+
+        while (n > old && !atomic_compare_exchange_weak(&peak_socks, &old, n))
+            ;
+    }
+}
+int __real_socket(int, int, int);
+int __wrap_socket(int domain, int type, int protocol)
+{
+    int fd = __real_socket(domain, type, protocol);
+
+    sock_opened(fd);
+    return fd;
+}
+int __real_accept(int, struct sockaddr *, socklen_t *);
+int __wrap_accept(int fd, struct sockaddr *addr, socklen_t *len)
+{
+    int c = __real_accept(fd, addr, len);
+
+    sock_opened(c);
+    return c;
+}
+int __real_close(int);
+int __wrap_close(int fd)
+{
+    if (fd >= 0 && fd < 4096 && atomic_exchange(&is_sock[fd], false))
+        atomic_fetch_sub(&open_socks, 1);
+    return __real_close(fd);
+}
+
 /* Direct calls from the server's objects only (ld --wrap); libc's own are out of reach. */
 void *__real_malloc(size_t);
 void *__real_calloc(size_t, size_t);
@@ -246,6 +283,13 @@ static bool command(char *line)
         kill_listener();
     else if (strcmp(line, "mallocs") == 0)
         printf("mallocs=%lu\n", (unsigned long)atomic_load(&allocs));
+    else if (strcmp(line, "sockets") == 0) {
+#ifdef COUNT_ALLOC
+        printf("sockets open=%d peak=%d budget=%u\n", atomic_load(&open_socks), atomic_load(&peak_socks), (unsigned)COMPANION_SOCKET_BUDGET);
+#else
+        printf("sockets unknown\n");
+#endif
+    }
     else if (strcmp(line, "halt") == 0) /* stop the server, keep the driver */
         stop_server(true);
     else if (strcmp(line, "restart") == 0) {

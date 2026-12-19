@@ -404,6 +404,57 @@ connection did not either, and 200 simultaneous clients were all answered.
   the page shows "no network" on the console and the old URL is dead until
   the address returns, possibly a different one.
 
+### 3.4 The first console test (2026-12-19): the page came up without its style
+
+The owner's first test of v1 on the OLED (NRO c6ee378, `logs/20261219-004505/boot.log`): the
+phone's Chrome showed the page's text with no style and nothing live. The log: net up, the
+address, `listening`; then one `client ... connect path=/` per page load and `stats 60s:
+requests=1 events=0`; no `reject`, no `error`, and not one request for `/app.css`, `/app.js`,
+a font or `/api/*`. The server answered the document and then saw nothing of the browser's
+other connections.
+
+What was checked, and what was not:
+
+- **Not reproducible in Ryujinx.** The same NRO, a phone-sized headless Chrome (user agent and
+  all), the page loaded from the LAN address and from loopback: the document, the stylesheet, the
+  script, the fonts, `/api/state` and `/api/events` all asked for, answered 200 and finished, the
+  page styled and live, eight `connect` lines in the guest's log
+  (`tests/companion/browser-nx.py`, run before the fix). The server's logic (the document whole,
+  `Content-Length`, `Connection: close`, linger, the CSP) is not the cause, and neither are the
+  browser's rules about the address, the CSP or the Host header.
+- **The cause that fits every line of the log**: the console's socket driver was given buffers
+  for one socket. `companion_os_net_up` set `SocketInitConfig.sb_efficiency = 1` (libnx: "number of
+  buffers for each socket", standard values 1 to 8) with fixed 16 KiB TCP buffers, because the
+  phase 1 probe ran in Ryujinx, which does not model a socket budget. On the console the bsd service
+  hands out its transfer memory to sockets in units of that count: with one, the first connection
+  of a page load takes it, and the browser's next connections (a browser opens its stylesheet and
+  script connections together, before the first has closed) are never accepted at the TCP level: no
+  accept, no reset, nothing in our log, and the phone waits. After the first connection is gone
+  (or after the listener is rebuilt by toggling COMPANION) the next page load's document is served
+  again: the three loads in the log each served exactly one. This is inferred from the log and
+  libnx's header; **it is not verified on a console** (no emulator models it): the fix is made so that
+  the next test shows it either way (below).
+- **The fix.** The server keeps its own open sockets under a budget it states
+  (`COMPANION_SOCKET_BUDGET` in `companion_net.h`: the listener, 4 clients, 2 connections
+  lingering after their answer, and the one being accepted: 8, libnx's "standard" maximum), and the
+  Switch's socket driver is given buffers for that many (`sb_efficiency = COMPANION_SOCKET_BUDGET`,
+  658 KiB of transfer memory). Lingering connections were 16; they are 2, so a burst or a page load
+  cannot hold more sockets than the budget. The test that fails without the fix:
+  `tests/companion/net/test_net.py budget`, where the driver counts the sockets the server thread
+  opens and closes (`--wrap=socket,accept,close`) through page loads of seven parallel connections, a burst of
+  200 idle connections and 200 that leave at once, and the peak must not pass the budget: 22 with v1's
+  limits (it fails against a budget of 1), 8 now. And the real-browser tests, which pass before and
+  after and are there so a page that does not come up cannot pass a gate again:
+  `tests/companion/e2e.py` step 4 (host build) and `tests/companion/browser-nx.py` (the NRO in
+  Ryujinx), both through `browser_lib.py` and `tools/companion/browser-check.mjs`.
+- **What the next console test will show** (`boot.log`): `companion: sockets: buffers for 8 ...`
+  after `net up`; one `connect path=` line for each of `/`, `/app.css`, `/app.js`, the fonts and
+  `/api/*` per page load; and the minute's line now has `accepts=N` (connections accepted) and
+  `peak_sockets=P/8`. If the page is still unstyled with `accepts` equal to the number of page loads, the
+  browser's connections are not reaching the console (a network or browser rule, not the server): the
+  phone's Chrome version and what `chrome://net-export` or a desktop browser on the same Wi-Fi shows
+  would be the next step.
+
 ## 4. Design: the data shape first
 
 Who owns what (one owner each; nothing is shared except the mailbox and a few
@@ -751,7 +802,7 @@ companion: reject A.B.C.D reason=subnet|host|full|method|bad-request|timeout|pat
 companion: error op=accept errno=N; listener rebuilt (n=3)   companion: address changed; listener rebuilt
 companion: error op=recv errno=104; client A.B.C.D dropped
 companion: publish seq=412 bytes=3811 build_us=180          (the first 20, then one a minute)
-companion: stats 60s: requests=R events=E clients=C build_us_max=U battery=87% charging=0
+companion: stats 60s: requests=R events=E accepts=A clients=C peak_sockets=P/8 build_us_max=U battery=87% charging=0
 companion: stopped: S served, E errors, R rebuilds          companion: thread joined (rc=0x0) and closed (rc=0x0)
 ```
 
@@ -1034,7 +1085,9 @@ clients. Then:
    port from 8766 to 8774 if 8765 is taken). Note the line it shows first
    (STARTING) and after a second (the address).
 2. On the phone open `http://A.B.C.D:8765/`. Expect the page with a green dot
-   and your party. Walk to another map (the place name changes), enter a battle
+   and your party, styled. (The first test, of v1, showed the text with no style: section 3.4. In
+   `boot.log` the load must show a `connect path=` line for `/`, `/app.css`, `/app.js`, the fonts
+   and `/api/state` or `/api/events`, and the minute's `stats` line `accepts=` and `peak_sockets=`.) Walk to another map (the place name changes), enter a battle
    (the Battle tab opens by itself, the foe's bar follows its HP), change
    LANGUAGE in OPTION (the page's names change), open the bag.
 3. Press HOME, wait 30 s, return to the game. Does the page recover by itself

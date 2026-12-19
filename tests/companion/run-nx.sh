@@ -23,3 +23,10 @@ python3 -I "$ROOT/tests/companion/e2e.py" "$BUILD" "$OUT/host/fixtures/field.sav
   exit 1
 }
 python3 -I "$ROOT/tests/companion/e2e-nx.py" "$NRO" "$OUT/host/fixtures/field.sav" "$OUT/host/e2e" "$OUT/nx"
+# A real browser (headless Chrome, a phone's size and user agent) against the NRO: the page must come up styled and live
+# (tests/companion/browser-nx.py; the first console test of v1 showed the text with no style, docs/COMPANION.md 3.4).
+if command -v node > /dev/null && command -v google-chrome > /dev/null; then
+  python3 -I "$ROOT/tests/companion/browser-nx.py" "$NRO" "$OUT/host/fixtures/field.sav" "$OUT/browser"
+else
+  echo "SKIP a real browser against the NRO: node and google-chrome are needed"
+fi

@@ -34,6 +34,21 @@
 
 #define COMPANION_MAX_CLIENTS 4u
 
+/*
+ * The sockets the server may have open at once, and the budget the console's socket driver is given for them.
+ * The Switch's bsd service shares one transfer memory among every TCP socket's buffers, in units of
+ * SocketInitConfig.sb_efficiency sockets (companion_os_nx.c): a connection that cannot get its buffers is never
+ * answered at the TCP level (no accept, no RST, no log line on our side), and the phone waits. The first real
+ * console test of v1 (2026-12-19) showed exactly that with a budget of one: the page's "/" was served and every
+ * follow-up connection of the browser (the stylesheet, the script) never arrived. So the server keeps its own open
+ * sockets under the budget: the listener, at most COMPANION_MAX_CLIENTS clients, at most COMPANION_LINGER_SLOTS
+ * finished connections waiting for their peer to close, and the one being accepted. libnx documents sb_efficiency
+ * as 1 to 8 ("standard values").
+ */
+#define COMPANION_LINGER_SLOTS 2u
+#define COMPANION_SOCKET_BUDGET (1u + COMPANION_MAX_CLIENTS + COMPANION_LINGER_SLOTS + 1u)
+_Static_assert(COMPANION_SOCKET_BUDGET <= 8u, "libnx documents sb_efficiency up to 8");
+
 struct companion_net_cfg {
     unsigned port;        /* first port to try; 0: let the OS pick (tests) */
     unsigned port_tries;  /* ports tried upward from port (10: 8765 to 8774) */
