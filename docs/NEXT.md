@@ -1094,7 +1094,21 @@ pret code runs off the game thread.
   - **Open for the owner (11.13, each with a recommendation):** plain PIN over HTTP or signed requests; the PIN in plain text
     in `settings.txt`; BAG and POKEMON as open-on-the-console buttons; no A button on the phone in v2.0; names of every
     place on the map in v2.1; the local map in v2.2.
-- **Left for the owner:** the OLED test again with the fixed NRO (`docs/COMPANION.md` 9, with the v1.1 steps 2b: HOME, sleep,
+- **Layout for every screen shape, shipped 2026-12-19** (`docs/COMPANION.md` 1.3 and 6.1). The owner's first working OLED test of v1.1:
+  the page "did not look good on my Galaxy S23 Ultra" (Chrome). The page had been drawn at 390 px and looked at at 390 and 820. A check
+  now loads it at 28 screen shapes (the S23 at its two display sizes, portrait and landscape, toolbars shown and hidden, and at Android's
+  largest font size; a small Android phone; two iPhones; a foldable's two screens; three tablets; a desktop), every tab, in the field and in
+  a battle, in English and in Portuguese: 448 cases, **244 failed on v1.1 and none fails now**; the same check fails on v1.1's page in all 176
+  S23 cases (a step of the `companion` group, so it cannot go blind). What the S23 had: the game's pictures at 5.625 device pixels per game
+  pixel (uneven), the window frame and the item icons at 2.8125; on its side with Chrome's toolbar shown, two of the five tabs off the screen
+  (unreachable); at the largest font size, names and chips cut. What changed: a layout system (fluid type and spacing, `env()` safe areas,
+  `dvh`, the game's art snapped to whole device pixels, a bar or a rail for the tabs and one pane or two named once, container queries,
+  44 px targets), the page's own icon, and a refused path named in the log. Evidence: `docs/evidence/companion/` regenerated (`?art=off`) with
+  `s23-*` and `s23l-*` and the S23 before and after; every screenshot looked at. Gates (2026-12-19, tree on `13d607f`, NRO 7e10ed43): `tools/perf-gates.sh` 15 of 15 on `build/dev` and `build/dev-rom` (the `companion` group 907 checks, 0 failed, with `layout`: 448 cases, 0 with a problem, and its control: the page of v1.1 fails 176 of 176), `tests/translation/run.sh` on both, `tests/dist` (catalog 14,709 rows, fonts 5, songs 530, tables 4,067 ranges on `build/dev-rom` and the NRO's build), the leak check 0 bytes, `tests/route/run-nx.sh` (390 lines, 12 screenshots), `tools/check-saves.sh --nro` 0 failed, `tools/evidence/g7.sh` (border 17764/17764, switch 299/299), `tests/companion/run-nx.sh` (58 checks, 0 failed).
+  **Not established:** what the S23's Chrome asked for in the three `reject ... reason=path` lines of the owner's 2026-12-19 `boot.log`
+  (headless Chrome asks for nothing but the page's own requests; the phone was in use). The log line names the path from now on.
+- **Left for the owner:** the OLED test again with the fixed NRO (`docs/COMPANION.md` 9, with the v1.1 steps 2b and the layout step 2c
+  (the S23 in portrait and on its side, toolbar shown and hidden, largest font size): HOME, sleep,
   Wi-Fi off and on are unverified on a console; every transition is a
   `companion:` line in `boot.log`). Then v2 (phone control behind a
   PIN, the Hoenn map, the Pokedex).
