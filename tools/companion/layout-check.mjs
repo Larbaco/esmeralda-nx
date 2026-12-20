@@ -1,11 +1,14 @@
 // The companion page's layout check (docs/COMPANION.md, section 6.1): the page in headless Chrome at every screen
 // shape the owner's devices and their cousins have, against tools/companion/mock-server.py, every tab, in the field
-// and in a battle, English and Portuguese. For each case it checks what a phone's owner sees go wrong:
+// and in a battle, English and Portuguese, and (v2) every screen of phone control and the Map tab: the PIN box, the touch menu for each
+// question the console can ask (action, the partner's, move, target, wait, sent) and the map, against the mock game with --control (a
+// session token is put in the page's storage for the screens of a phone that has paired). For each case it checks what a phone's
+// owner sees go wrong:
 //   hscroll    the page scrolls sideways, or a visible box sticks out of the screen
 //   safe       text, a button or a picture inside a safe area (a camera cut-out, the status bar, the gesture bar)
 //   clipped    text cut off by a box that hides its overflow (an ellipsis counts: the name is not whole)
 //   overflow   text that spills out of its own box (a number too wide for its column)
-//   target     a tappable thing smaller than 44 x 44 CSS px (WCAG 2.5.5)
+//   target     a tappable thing smaller than 44 x 44 CSS px (WCAG 2.5.5), or a button of the touch menu (not Back) under 56 x 56
 //   rail       content behind the tab bar or the side rail, or the bar itself off the screen
 //   pixel      a game picture drawn at a non-integer number of device pixels per game pixel (it blurs or shimmers),
 //              or the window frame's border
@@ -13,7 +16,7 @@
 //
 //   node tools/companion/layout-check.mjs [options]
 //     --only SUBSTR[,SUBSTR]   run the viewports whose name contains one of these (names: --list)
-//     --states a,b             field-en battle-en field-pt battle-pt bag-en bag-pt (default: all)
+//     --states a,b             field-en battle-en field-pt battle-pt bag-en bag-pt, and the v2 screens (--list-states) (default: all)
 //     --shots DIR              also write a PNG of every case (NAME.png, at the device's own pixel ratio)
 //     --shot-only REGEX        only the cases whose name matches get a PNG
 //     --art on|off             ?art=off asks for none of the game's pictures (default on: the mock's made-up ones)
@@ -23,6 +26,7 @@
 //     --json FILE              every case's issues as JSON
 //     --eval EXPR              print what EXPR gives in the page of each viewport and state (debugging)
 //     --list                   print the viewports and exit
+//     --list-states            print the states (fixture, tabs) and exit
 //   Environment: CHROME (default google-chrome), TMPDIR.
 //
 // What the viewports are. Chrome on Android reports the layout viewport and the safe-area insets of the moment, so
@@ -37,7 +41,7 @@ import { spawn } from 'node:child_process';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -82,6 +86,9 @@ const VIEWPORTS = [
 ];
 
 /* ---- the fixtures: field and battle, English and Portuguese; the bag at its fullest ---- */
+// control: the mock runs with --control (fixtures/control/); token: the page holds a session token, as a phone that paired does;
+// wait: what must be on the page before it is audited; art: 'off' asks for none of the game's pictures (the Map's committed shots)
+const CTL = (fixture, tabs, wait, extra = {}) => ({ fixture, tabs, wait, control: true, token: true, ...extra });
 const STATES = {
   'field-en': { fixture: '03-field-ivs-en.json', tabs: ['party', 'battle', 'where', 'trainer', 'bag'] },
   'battle-en': { fixture: '05-double-trainer-en.json', tabs: ['battle', 'party'] },
@@ -89,11 +96,30 @@ const STATES = {
   'battle-pt': { fixture: '11-double-trainer-ptbr.json', tabs: ['battle', 'party'] },
   'bag-en': { fixture: '06-bag-full-en.json', tabs: ['bag'] },
   'bag-pt': { fixture: '12-bag-full-ptbr.json', tabs: ['bag'] },
+  // phone control, not paired: the PIN box under the plates (and with no battle), the Play button in the header of the other tabs
+  'pair-en': CTL('c4-action-en.json', ['battle', 'party', 'where'], '#pair:not([hidden])', { token: false }),
+  'pairfield-en': CTL('c1-field-map-en.json', ['battle', 'trainer'], '#pair:not([hidden])', { token: false }),
+  'pair-pt': CTL('c11-action-ptbr.json', ['battle', 'bag'], '#pair:not([hidden])', { token: false }),
+  // paired: the touch menu for each question the console asks
+  'action-en': CTL('c4-action-en.json', ['battle'], '#ctl .mbtn'),
+  'partner-en': CTL('c9-partner-action-en.json', ['battle'], '#ctl .mbtn'),
+  'move-en': CTL('c5-move-en.json', ['battle'], '#ctl .mbtn'),
+  'movedbl-en': CTL('c10-move-double-en.json', ['battle'], '#ctl .mbtn'),
+  'target-en': CTL('c8-target-double-en.json', ['battle'], '#ctl .mbtn'),
+  'wait-en': CTL('c6-wait-en.json', ['battle'], '#ctl .wait'),
+  'sent-en': CTL('c7-sent-en.json', ['battle'], '#ctl .mbtn'),
+  'action-pt': CTL('c11-action-ptbr.json', ['battle'], '#ctl .mbtn'),
+  'move-pt': CTL('c12-move-ptbr.json', ['battle'], '#ctl .mbtn'),
+  'target-pt': CTL('c14-target-double-ptbr.json', ['battle'], '#ctl .mbtn'),
+  // the Map tab (art off: the plain grid), and the Where tab with its Map link
+  'map-en': CTL('c1-field-map-en.json', ['map', 'where'], '.where', { art: 'off' }),
+  'map-pt': CTL('c13-field-map-ptbr.json', ['map', 'where'], '.where', { art: 'off' }),
+  'frontier-en': CTL('c2-field-map-frontier-en.json', ['map'], '.where', { art: 'off' }),
 };
 
 /* ---- command line ---- */
 const argv = process.argv.slice(2);
-const opt = { only: [], states: Object.keys(STATES), shots: '', shotOnly: null, art: 'on', web: '', webRev: '', expectFail: false, json: '', list: false, eval: '' };
+const opt = { only: [], states: Object.keys(STATES), shots: '', shotOnly: null, art: 'on', web: '', webRev: '', expectFail: false, json: '', list: false, listStates: false, eval: '' };
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i], next = () => argv[++i];
   if (a === '--only') opt.only = next().split(',');
@@ -106,16 +132,18 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === '--expect-fail') opt.expectFail = true;
   else if (a === '--json') opt.json = next();
   else if (a === '--list') opt.list = true;
+  else if (a === '--list-states') opt.listStates = true;
   else if (a === '--eval') opt.eval = next();
   else { console.error(`unknown option ${a}`); process.exit(2); }
 }
 if (opt.list) { for (const v of VIEWPORTS) console.log(`${v.name}\t${v.w}x${v.h}@${v.dpr}\tinsets ${JSON.stringify(v.insets)}${v.text ? `\ttext x${v.text}` : ''}`); process.exit(0); }
+if (opt.listStates) { for (const [k, v] of Object.entries(STATES)) console.log(`${k}\t${v.control ? 'control/' : ''}${v.fixture}\t${v.tabs.join(',')}${v.token === false ? '\tnot paired' : ''}${v.art ? `\tart ${v.art}` : ''}`); process.exit(0); }
 const wanted = VIEWPORTS.filter((v) => !opt.only.length || opt.only.some((o) => v.name.includes(o)));
 for (const s of opt.states) if (!STATES[s]) { console.error(`unknown state ${s}`); process.exit(2); }
 
 /* ---- the page under test ---- */
 const work = mkdtempSync(join(TMP, 'companion-layout-'));
-let webDir = opt.web ? join(process.cwd(), opt.web) : join(ROOT, 'web/companion');
+let webDir = opt.web ? resolve(process.cwd(), opt.web) : join(ROOT, 'web/companion');
 if (opt.webRev) {
   webDir = join(work, 'web');
   mkdirSync(webDir, { recursive: true });
@@ -124,14 +152,18 @@ if (opt.webRev) {
 
 /* ---- mock games, one per fixture ---- */
 const mocks = new Map();
-const BASE = 18900 + Math.floor(Math.random() * 60) * 10;
+const BASE = 18900 + Math.floor(Math.random() * 30) * 30;
 async function startMocks() {
-  let i = 0;
+  const byFixture = new Map(); // a mock serves one snapshot: the states that share it share the mock
   for (const s of opt.states) {
-    const port = BASE + i++;
-    const p = spawn('python3', ['-I', join(ROOT, 'tools/companion/mock-server.py'), '--port', String(port), '--fixture', STATES[s].fixture, '--web', webDir, '--max-clients', '0'],
-      { stdio: ['ignore', 'ignore', 'ignore'] });
-    mocks.set(s, { port, p });
+    const st = STATES[s], key = `${st.control ? 'control/' : ''}${st.fixture}`;
+    if (!byFixture.has(key)) {
+      const port = BASE + byFixture.size;
+      const p = spawn('python3', ['-I', join(ROOT, 'tools/companion/mock-server.py'), '--port', String(port), '--fixture', st.fixture, '--web', webDir, '--max-clients', '0', ...(st.control ? ['--control'] : [])],
+        { stdio: ['ignore', 'ignore', 'ignore'] });
+      byFixture.set(key, { port, p });
+    }
+    mocks.set(s, byFixture.get(key));
   }
   for (const { port } of mocks.values()) {
     for (let t = 0; ; t++) {
@@ -289,11 +321,22 @@ const AUDIT = `((dpr) => {
   for (const e of targets) {
     const r = e.getBoundingClientRect();
     if (r.width < 43.5 || r.height < 43.5) add('target', e, Math.round(r.width) + ' x ' + Math.round(r.height) + ' CSS px');
+    else if (e.matches('.mbtn:not(.back)') && (r.width < 55.5 || r.height < 55.5)) add('target', e, 'a button of the touch menu is ' + Math.round(r.width) + ' x ' + Math.round(r.height) + ' CSS px, 56 x 56 or more');
   }
 
   // 4. safe areas: what a person reads or taps stays out of the insets (a background may go under them)
   const things = texts.map((t) => ({ el: t.el, r: t.u })).concat(targets.map((e) => ({ el: e, r: e.getBoundingClientRect() })),
-    Array.from(document.body.querySelectorAll('canvas')).filter((e) => vis(e) && !sr(e)).map((e) => ({ el: e, r: e.getBoundingClientRect() })));
+    // a canvas is judged by what shows of it: an icon's two frames sit side by side and its window hides the second
+    Array.from(document.body.querySelectorAll('canvas')).filter((e) => vis(e) && !sr(e)).map((e) => {
+      const r = e.getBoundingClientRect();
+      let L = r.left, R = r.right, T = r.top, B = r.bottom;
+      for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) {
+        if (!clips(a)) continue;
+        const c = a.getBoundingClientRect();
+        L = Math.max(L, c.left); R = Math.min(R, c.right); T = Math.max(T, c.top); B = Math.min(B, c.bottom);
+      }
+      return { el: e, r: { left: L, right: R, top: T, bottom: B, width: R - L, height: B - T } };
+    }));
   const fixedThing = (th) => inFixed(th.el);
   for (const th of things) {
     const r = th.r;
@@ -400,22 +443,27 @@ for (const vp of wanted) {
   await send('Emulation.setUserAgentOverride', { userAgent: vp.desktop ? UA_DESKTOP : UA });
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
   for (const st of opt.states) {
-    const { port } = mocks.get(st);
-    await send('Page.navigate', { url: `http://127.0.0.1:${port}/?theme=day${opt.art === 'off' ? '&art=off' : ''}` });
+    const { port } = mocks.get(st), S = STATES[st], artOff = opt.art === 'off' || S.art === 'off';
+    // the storage of a phone that has paired holds a token (the mock does not look at it on a GET); one that has not holds none
+    const tokenSrc = S.token ? `try { localStorage.setItem('companion.tok', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'); localStorage.setItem('companion.n', '0'); } catch (e) { /* no storage */ }`
+      : `try { localStorage.removeItem('companion.tok'); } catch (e) { /* no storage */ }`;
+    const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', { source: tokenSrc });
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}/?theme=day${artOff ? '&art=off' : ''}` });
     let ready = false;
     for (let i = 0; i < 80 && !ready; i++) {
       await sleep(100);
-      try { ready = await evaluate(`!!document.body && !document.body.classList.contains('nodata') && document.fonts.status === 'loaded' && !!document.querySelector('.mon, .plate, .tcard, .where')`); } catch { /* still loading */ }
+      try { ready = await evaluate(`!!document.body && !document.body.classList.contains('nodata') && document.fonts.status === 'loaded' && !!document.querySelector('.mon, .plate, .tcard, .where')${S.wait ? ` && !!document.querySelector(${JSON.stringify(S.wait)})` : ''}`); } catch { /* still loading */ }
     }
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
     if (!ready) { results.push({ name: `${vp.name}/${st}`, issues: [{ kind: 'load', el: 'page', detail: 'the page did not paint the game' }] }); continue; }
-    await sleep(opt.art === 'off' ? 300 : 900); // the pictures
+    await sleep(artOff ? 300 : 900); // the pictures
     if (vp.text) { await evaluate(`${SCALE_TEXT}(${vp.text})`); await evaluate(`window.dispatchEvent(new Event('resize'))`); await sleep(250); await evaluate(`window.dispatchEvent(new Event('resize'))`); await sleep(150); }
     if (opt.eval) console.log(`${vp.name}/${st}: ${JSON.stringify(await evaluate(opt.eval))}`);
     for (const tab of STATES[st].tabs) {
       const name = `${vp.name}/${st}/${tab}`;
       cases++;
       await evaluate(`(() => { document.getElementById('t-${tab}').click(); window.scrollTo(0, 0); })()`);
-      await sleep(280);
+      await sleep(tab === 'map' ? 700 : 280); // the map's picture is fetched when its tab first opens
       if (tab === 'party') await evaluate(`(() => { const s = document.querySelector('details.mon:not(.egg) > summary'); if (s && !s.parentElement.open) s.click(); })()`), await sleep(300);
       let issues = [];
       try {
