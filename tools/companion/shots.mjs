@@ -9,11 +9,15 @@
 //                 pane), s23 (the Galaxy S23 Ultra's Chrome at its default display size, 384x744 CSS px at a pixel ratio
 //                 of 2.8125 with the toolbar shown, a gesture bar of 24 px) or s23l (the same on its side, 824x304, a camera
 //                 cut-out of 32 px at the left: the tightest screen the page has to fit)
-//         TAB     party, battle, where, trainer or bag; party-open is the party with the first card open
+//         TAB     party, battle, where, map, trainer or bag; party-open is the party with the first card open
 //         THEME   day, night, sun or auto (the page's own switch; light and dark mean day and night);
 //                 none given: no ?theme= in the URL, the page's Auto
 //         SYSTEM  light (default) or dark: what the browser reports as prefers-color-scheme (it decides Auto)
 //         MOTION  reduce: prefers-reduced-motion
+//   SHOTS_TOKEN=1 puts a session token in the page's storage first, as a phone that has paired has: the touch menu then shows
+//   instead of the PIN box (v2; the mock game with --control does not look at the token on a GET)
+//   SHOTS_SCROLL=SELECTOR scrolls the first element that matches it to the foot of the screen before the picture (the touch menu and the
+//   PIN box are below the plates: SHOTS_SCROLL='#ctl:not([hidden]), #pair:not([hidden])')
 //   SHOTS_QUERY=art=off adds that to every URL: the page asks for none of the game's pictures and draws its own
 //   placeholders (the committed evidence is made that way; docs/COMPANION.md section 6)
 //   writes OUT_DIR/SIZE-PREFIX-TAB[-THEME][-dark][-reduce].png (-dark only when SYSTEM is dark and the
@@ -70,6 +74,9 @@ ws.onmessage = (m) => {
 const send = (method, params = {}) => new Promise((res, rej) => { const id = ++n; pending.set(id, { res, rej }); ws.send(JSON.stringify({ id, method, params })); });
 for (const d of ['Page', 'Runtime', 'Log']) await send(`${d}.enable`);
 
+if (process.env.SHOTS_TOKEN) {
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: `try { localStorage.setItem('companion.tok', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'); localStorage.setItem('companion.n', '0'); } catch (e) { /* no storage */ }` });
+}
 for (const job of jobs) {
   const [size, tabJob, theme = '', system = 'light', motion = ''] = job.split(':');
   const open = tabJob.endsWith('-open'), tab = tabJob.replace(/-open$/, '');
@@ -84,6 +91,10 @@ for (const job of jobs) {
   if (open) {
     await send('Runtime.evaluate', { expression: `(() => { const s = document.querySelector('details.mon:not(.egg) > summary'); if (s && !s.parentElement.open) s.click(); })()` });
     await sleep(500);
+  }
+  if (process.env.SHOTS_SCROLL) {
+    await send('Runtime.evaluate', { expression: `(() => { const e = document.querySelector(${JSON.stringify(process.env.SHOTS_SCROLL)}); if (e) e.scrollIntoView({ block: 'end' }); })()` });
+    await sleep(300);
   }
   // a page that is wider than the screen is a bug the picture can hide (a phone zooms out or scrolls sideways)
   const wide = await send('Runtime.evaluate', { expression: 'document.documentElement.scrollWidth - innerWidth', returnByValue: true });
