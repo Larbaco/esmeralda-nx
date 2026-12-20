@@ -1298,6 +1298,33 @@ clients. Then:
 Turn COMPANION OFF afterwards if the Wi-Fi is not yours alone: while it is ON
 anyone on that Wi-Fi can open the page.
 
+### 9.1 v2.0: pairing, a battle from the phone, the map (the owner's OLED test)
+
+With the NRO of v2.0 (11.15). Nothing here writes to the SD from the PC; the FTP reads are read only.
+
+1. START, OPTION, R (PORT OPTION), COMPANION ON, then PHONE CONTROL (CONTROLE REMOTO): RIGHT sets it ON. The header warns
+   ANYONE WITH THE PIN CAN PLAY and the PIN row shows six digits. Write them down: they show only while the cursor is on PHONE CONTROL
+   or NEW PIN. Move the cursor to CANCEL: the PIN row is dots. `boot.log` has `companion: pin made (control on)` and no digits.
+2. On the phone open the address (the QR code of step 2b still works). The Battle tab has "Play from the phone" and the PIN box.
+   Type the PIN, Pair: the box goes away. Wrong PINs: the page says how many tries are left; the fifth locks the phone for 30 s.
+3. Walk into a wild battle (grass) and play it from the phone: FIGHT; the console's cursor moves and its move menu opens as if you had
+   pressed A; tap a move; the console plays it. Do one turn with BAG: the console opens its own bag, press B there to come back (the phone
+   does nothing for BAG and POKéMON but open the menu). RUN asks for a second tap. Messages that wait for A (the level-up box, "learn move?")
+   wait for A on the console: the phone says so. `boot.log` has `ctl accept`, `ctl key` (one line per press, with the frame) and `ctl end ... r=done`.
+4. A double battle if you can: the target choice, Back at the target choice, Back at the second Pokemon's menu.
+5. The Map tab (needs the PokeNav): Hoenn with your dot, pinch and drag, tap a town for its name and whether you can fly there.
+6. HOME while a command is on its way (tap FIGHT and press HOME at once): when you return the command is dropped, not played late
+   (`ctl drop ... stale` in `boot.log`). Then sleep 2 minutes and wake: does the page still play (the token lives 2 hours idle)? Wi-Fi off for
+   10 s and on: same question; if the page asks for the PIN again, say so.
+7. NEW PIN on the console: the phone is unpaired (its next tap shows the PIN box). Turn PHONE CONTROL OFF: the page loses the panel and
+   the menus; `POST` to the address answers 405 again.
+8. Read `boot.log` over FTP (read only): `pair ok`, `pair wrong`, `pair peer-lock`, `ctl accept/key/end/drop`, the `ctl cost` line at the end
+   of the run, `stats 60s`; the PIN and the token are in no line. Send back which steps worked and the `companion:` lines, and the
+   `companion_ms` columns of `frames.csv` (a sample with the map costs a little more).
+
+Turn PHONE CONTROL OFF when you are done unless the Wi-Fi is yours alone: whoever has the PIN plays your battles, and the PIN
+is in `settings.txt` in plain text (do not share that file).
+
 ## 10. Decisions taken, and where to change each
 
 The owner may correct any of these; each is one place:
@@ -1859,10 +1886,10 @@ saved and put back (a Fly map or Pokedex region screen that is open keeps its ow
 Measured on the host: the sample (the whole snapshot) 11 to 15 us median with the map's part.
 
 **Proof, rendered from the ROM through the server and looked at** (host build, the fixture save `map.sav`: the
-PokeNav, six visited places, standing on Route 104; `tools/companion/map-proto/`):
+PokeNav, six visited places, standing on Route 104; `tools/companion/render-region.py`, now; the prototype page is gone):
 
 ```
-$ python3 tools/companion/map-proto/render_region.py PORT map.png
+$ python3 tools/companion/render-region.py PORT map.png
 scene field | place: ROUTE 104 | mapsec 19 | cell [1, 9]
   mark {'s': 0, 'n': 'LITTLEROOT TOWN', 'f': 1} ... {'s': 15, 'n': 'EVER GRANDE CITY', 'f': 0}     (16 marks: no Frontier, no Southern Island)
 wrote map.png (1024, 640) payload 16400 bytes sections 87 cache-control no-store
@@ -1870,9 +1897,9 @@ wrote map.png (1024, 640) payload 16400 bytes sections 87 cache-control no-store
 
 The image (`map-hoenn-from-rom-route104.png`) is in the owner's private evidence folder, never committed: the whole of Hoenn,
 the player's dot below Rustboro on Route 104, red rings on the six visited places and grey on the others. The JavaScript
-decoder and the pan-and-zoom canvas of `tools/companion/map-proto/map.js` rendered the same bytes in headless Chrome at
+decoder and the pan-and-zoom canvas of the prototype's `map.js` (now `web/companion/map.js`) rendered the same bytes in headless Chrome at
 390 x 844 CSS pixels (device pixel ratio 2): fitted, and zoomed to 5 CSS pixels a game pixel on the player. The gestures
-were driven with real input events through the DevTools protocol (`tools/companion/map-proto/gesture-test.mjs`: touch
+were driven with real input events through the DevTools protocol (the prototype's `gesture-test.mjs`, now `tools/companion/map-test.mjs`: touch
 emulation, `Input.dispatchTouchEvent` and `dispatchMouseEvent`), and all ten checks pass: the picture starts fitted; the wheel
 zooms about the pointer (the game pixel under it stays put); a two-finger pinch out zooms about the middle of the fingers;
 one finger pans by the finger's move (within one move event: Chrome's touch slop swallows the first); a long drag stops at the
@@ -1974,7 +2001,7 @@ All new tests are a group of `tools/perf-gates.sh` (`companion`, extended) and a
 | late command | `ctl.sh` | `--companion-stall-ms 2000`: the held command is `stale`, nothing is pressed |
 | schema | `state.sh`, `check-schema.py` | `ctl`, `b`, `cell`, `marks` shapes; marks never include the Battle Frontier or the Southern Island without their flags (`expect_region.py` reads the save's flags and `GetMapsecType`'s table); `cell` against a gdb call of the game's own function over 30 positions (towns, routes, caves, indoors, the S.S. Tidal, Marine Cave); OFF snapshot equals v1.1's |
 | region payload | `art.py`-like `region.py` | `/api/region` header, sizes, the 233 tiles, the 32-colour palette, the 28 x 15 grid and the section table equal what pret's own `gbagfx` makes of `map.png`/`map.bin` and `region_map_sections.json` |
-| page | `tools/companion/page-test.mjs`; the map's pointer test grows from `tools/companion/map-proto/gesture-test.mjs` (touch emulation, wheel, pinch, drag, double click, Me: 10 checks, **pass today**) | the pairing box and its four error texts; the touch menu per `ctl.k` against `fixtures/` with `ctl` (the mock server learns `/api/pair` and `/api/do`); one send per question; the Map tab: decode, fit, pinch about a point, pan clamps, **+/-/Fit/Me**, the tap on a mark, `?art=off` |
+| page | `tools/companion/page-test.mjs`; `tools/companion/map-test.mjs` (the module in headless Chrome with real touch, wheel, mouse and key events: decode and its refusals, fit, pinch, pan, edges, double click, + - Fit Me, the tap on a mark, art off, reduced motion, resize) | the pairing box and its four error texts; the touch menu per `ctl.k` against `fixtures/` with `ctl` (the mock server learns `/api/pair` and `/api/do`); one send per question; the Map tab: decode, fit, pinch about a point, pan clamps, **+/-/Fit/Me**, the tap on a mark, `?art=off` |
 | OFF is the original game | `settings`, `companion` | the PORT page's first lines and the QOL page unchanged; with control OFF the `ctl` key is absent and a `POST` is 405 |
 | leak check | `tools/dist/leak-check.py` | the new text is in `OWN`; the page's strings are not ROM text; no art in the bundle |
 
@@ -2076,21 +2103,21 @@ The text below is the list as the design had it, with the recommendations; 9 to 
 11. **A griefing lock**: ten wrong PINs from anyone lock pairing for 15 minutes; thirty turn control off. *Recommend
     keeping both*; NEW PIN clears them.
 
-### 11.14 What the prototype is, and is not
+### 11.14 What the prototype was, and what became of it
 
-Branch `companion-v2`. Kept as the reference (rewritten with tests, not merged): `platform/companion_control.{c,h}` (the
-rings, the observation and the executor), `platform/companion_auth.{c,h}` and `tests/companion/auth_test.c`, the `input_synthetic`
-mask in `platform/input.c`, the POST code of `companion_net.c` (`begin_post`, `post_pair`, `post_do`, `flat_parse`,
-`reap_results`), `region_cell`, `put_region` and `companion_state_region` in `companion_state.c`, the replay verb
-`messages` (`rg_messages`), `tests/companion/ctl_proto.py`, `ctl*.replay`, `map.replay` and `tools/companion/map-proto/`.
-Throwaway: `--companion-control` and `--companion-pin` (the product reads the settings), `--companion-pace-us` and
-`--companion-stall-ms` (host test knobs: keep, documented, behind `--help`), `ESM_KEYLOG` (keep as a host-only
-variable), the prototype's page (`tools/companion/map-proto/make_page.py` makes a page with the game's art in it: private).
+The branch `companion-v2` started as a prototype (`f1d853d`) that proved the input path by running it. It was rewritten into the
+product, not merged as it was: `platform/companion_control.{c,h}`, `companion_auth.{c,h}`, the POST code of `companion_net.c`, `region_cell`,
+`put_region` and `companion_state_region`, the replay verb `messages` and `tests/companion/ctl_proto.py` (now `ctl.py`) are the same code
+with its throwaway parts removed: `--companion-control` and `--companion-pin` are gone (the setting and `settings.txt` replace them),
+`--companion-pace-us` and `--companion-stall-ms` stay as documented host test knobs (`esmeralda --help`), `ESM_KEYLOG` stays as a host-only
+environment variable. The prototype's page (`tools/companion/map-proto/`, which had the game's art in it) was deleted once `map-test.mjs`,
+`region.py` and `expect_region.py` covered the same proofs.
 
-Known gaps of the prototype, each a task above: `docs/companion.schema.json` is not updated (the brief allowed two docs) and
-`check-schema.py` rejects the new keys as it should (`$.where: unexpected key cell`, `... marks`, `$: unexpected key ctl`):
-P0 adds them; `look_up` runs in the first control frame; `post_do` finds the token with
-`strlen`; no `/api/unpair` and no `Retry-After` header; `GET /api/region` has no test against pret's tools; the NX file
-`switch/companion_os_nx.c` (`randomGet`) was written and **not compiled** (no devkitPro in this session); the OPTION rows,
-the settings and the PIN's persistence are not built; Ryujinx was not run (the brief: only if needed; the design asks for
-it in 11.10 and P6).
+Gaps the prototype listed, each closed in 11.15: the schema and `check-schema.py` take `ctl`, `b`, `cell` and `marks`; the symbol lookup
+moved out of the first control frame; the token is compared at its fixed length; `/api/unpair` and `Retry-After` exist; `/api/region` is
+tested against pret's tools; `companion_os_nx.c`'s `randomGet` compiles and runs (NRO, Ryujinx); the OPTION rows, the setting and the PIN's
+persistence are built (patches 0273, 0274); Ryujinx was run (11.15.3).
+
+### 11.15 As built (v2.0, 2026-12-19)
+
+@@BUILT@@

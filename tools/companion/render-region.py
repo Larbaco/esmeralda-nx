@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""PROTOTYPE (docs/COMPANION.md, v2): draws the Hoenn region map from what the companion server serves, and what the
-snapshot says about it. The page's decoder (web/companion, v2) does the same in JavaScript.
+"""Draws the Hoenn region map from what the companion server serves (GET /api/region) and what the snapshot says about it (where.cell,
+where.marks), with PIL: the way to LOOK at the real answer. The page (web/companion/map.js) does the same in JavaScript.
 
-usage: render_region.py PORT OUT.png [--zoom N] [--raw OUT.bin]
+The picture is the game's own art, read from the player's ROM: write OUT.png only to a private folder outside the repository
+(/mnt/cabal/tmp/esmeralda-companion-evidence-private/ on the owner's machine). Never commit it.
+
+usage: render-region.py PORT OUT.png [--zoom N] [--raw OUT.bin]
 
 GET /api/region is the picture the game's own tables hold (filled from the owner's ROM at start-up): the layout is in
 platform/companion_state.c. GET /api/state has where.cell (the PokeNav's icon tile) and where.marks (the towns and
