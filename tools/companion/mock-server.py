@@ -2,7 +2,7 @@
 """Fake game for developing the companion page without the game.
 
 usage: tools/companion/mock-server.py [--port N] [--bind ADDR]
-           [--fixture NAME_OR_PATH] [--interval SECONDS]
+           [--fixture NAME_OR_PATH] [--select] [--interval SECONDS]
            [--no-sse] [--sse-drop SECONDS] [--max-sse N]
            [--ping SECONDS] [--mute-first SECONDS]
 
@@ -34,6 +34,9 @@ http://127.0.0.1:8765/ :
 are then tests/companion/fixtures/control/ (the questions of each touch menu and the map); --advance moves to the next one when a
 command is accepted, as the game moves to the next question; --hold-ms delays each answer (the page's "no answer from the console").
 Without --control every POST is 405, as the game has it with control off.
+--select loads every snapshot of the folder, keeps the first and never rotates; GET /__select/NAME (a file name, its stem or the
+part before its first dash: c5) makes that snapshot the current one and sends it to the open streams, as the game moves to its
+next question. For tests that drive one page through several screens.
 
 The snapshots are tests/companion/fixtures/*.json (or --fixtures DIR). By
 default the server replays them in file-name order, one per --interval
@@ -108,6 +111,17 @@ class Hub:
             if self.version == seen:
                 self.cond.wait(timeout)
             return self.docs[self.index], self.version
+
+    def select(self, name):
+        """Make the snapshot called NAME (file name, stem or the part before the first dash) the current one; its file name, or None."""
+        with self.cond:
+            for i, (doc, _, _) in enumerate(self.docs):
+                if name in (doc, doc.rsplit(".", 1)[0], doc.split("-", 1)[0]):
+                    self.index = i
+                    self.version += 1
+                    self.cond.notify_all()
+                    return doc
+        return None
 
     def run(self):
         while self.rotate:
@@ -477,6 +491,9 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/__log" and cfg.control is not None:
             with cfg.control.lock:
                 return self.reply(200, json.dumps(cfg.control.log).encode(), "application/json", [("Cache-Control", "no-store")])
+        if path.startswith("/__select/") and cfg.select:
+            doc = cfg.hub.select(path[len("/__select/"):])
+            return self.reply(200 if doc else 404, (doc or "no such snapshot").encode(), "text/plain; charset=utf-8", [("Cache-Control", "no-store")])
         if path == "/api/region":
             return self.reply(200, fake_region(), "application/octet-stream", [("Cache-Control", "no-store")])
         if path.startswith("/api/icon/"):
@@ -547,6 +564,7 @@ class Handler(BaseHTTPRequestHandler):
                 return no("json")
             with cfg.control.lock:
                 del cfg.control.tokens[token]
+                cfg.control.log.append({"unpair": "ok"})
             return self.json(200, {"v": 2})
         if obj is None or not {"n", "q", "a"} <= set(obj) or set(obj) - {"n", "q", "a", "m", "t"} or not isinstance(obj["a"], str) \
                 or not isinstance(obj["n"], int) or not isinstance(obj["q"], int) or obj["n"] < 1 or obj["q"] > 65535 \
@@ -636,6 +654,7 @@ def main():
     ap.add_argument("--fixtures", type=pathlib.Path, default=ROOT / "tests/companion/fixtures")
     ap.add_argument("--fixture", help="serve only this snapshot (a path, or a name or stem in --fixtures)")
     ap.add_argument("--interval", type=float, default=1.0, help="seconds per snapshot when replaying")
+    ap.add_argument("--select", action="store_true", help="every snapshot loaded, none rotates; GET /__select/NAME makes one current (for tests)")
     ap.add_argument("--no-sse", action="store_true", help="answer /api/events with 503")
     ap.add_argument("--sse-drop", type=float, default=0, help="close each event stream after this many seconds")
     ap.add_argument("--max-sse", type=int, default=4, help="event streams allowed at once (default 4)")
@@ -650,11 +669,11 @@ def main():
     if a.control and a.fixtures == ROOT / "tests/companion/fixtures":
         a.fixtures = a.fixtures / "control"
 
-    hub = Hub(load_docs(a.fixtures, a.fixture), a.interval, rotate=not a.fixture)
+    hub = Hub(load_docs(a.fixtures, a.fixture), a.interval, rotate=not a.fixture and not a.select)
     control = Control(hub, a.advance, a.hold_ms, a.lock_seconds) if a.control else None
     srv = Server((a.bind, a.port), Handler)
     srv.cfg = argparse.Namespace(hub=hub, web=a.web, no_sse=a.no_sse, sse_drop=a.sse_drop, max_sse=a.max_sse,
-                                 streams=0, clients=0, opened=0, max_clients=a.max_clients, lock=threading.Lock(), ping=a.ping, mute_first=a.mute_first, control=control)
+                                 streams=0, clients=0, opened=0, max_clients=a.max_clients, lock=threading.Lock(), ping=a.ping, mute_first=a.mute_first, control=control, select=a.select)
     threading.Thread(target=hub.run, daemon=True).start()
     host, port = srv.server_address[:2]
     log(f"listening on http://{host}:{port}/ with {len(hub.docs)} snapshot(s)"
