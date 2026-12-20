@@ -2,7 +2,8 @@
 # The companion app in the NRO under Ryujinx (docs/COMPANION.md, section 6): the
 # guest plays tests/companion/hold.replay with the setting on, and clients on Linux
 # (tests/companion/e2e-nx.py) check what it serves, against the host build's same
-# state. Needs the host e2e's output first.
+# state. Needs the host e2e's output first. From v2 on, also phone control: tests/companion/ctl-nx.py (a battle from HTTP, the
+# host's key stream as plain buttons, control off), after the host's ctl.sh.
 #   tests/companion/run-nx.sh [NRO] [OUT_DIR] [HOST_BUILD_DIR]
 # Runs under `flock /tmp/esmeralda-ryujinx.lock` (only one Ryujinx at a time on the machine).
 # Environment: RYU_BIN, RYU_ROOT, RYU_SEED as tools/ryu-run.sh; ESMERALDA_ROM for the host half.
@@ -23,6 +24,14 @@ python3 -I "$ROOT/tests/companion/e2e.py" "$BUILD" "$OUT/host/fixtures/field.sav
   exit 1
 }
 python3 -I "$ROOT/tests/companion/e2e-nx.py" "$NRO" "$OUT/host/fixtures/field.sav" "$OUT/host/e2e" "$OUT/nx"
+# Phone control (v2.0): the host's battle from HTTP and its key stream, then the NRO's: pairing with libnx's randomGet, a battle won
+# from HTTP at the console's own pace, the host's key stream as plain buttons ending in the host's state, control off is v1.1's route table
+# (tests/companion/ctl-nx.py, docs/COMPANION.md 11.10).
+"$ROOT/tests/companion/ctl.sh" "$BUILD" "$OUT/host/ctl" > "$OUT/host/ctl.log" 2>&1 || {
+  echo "run-nx.sh: the host's ctl.sh failed (see $OUT/host/ctl.log)" >&2
+  exit 1
+}
+python3 -I "$ROOT/tests/companion/ctl-nx.py" "$NRO" "$OUT/host/ctl" "$OUT/ctl-nx"
 # A real browser (headless Chrome, a phone's size and user agent) against the NRO: the page must come up styled and live
 # (tests/companion/browser-nx.py; the first console test of v1 showed the text with no style, docs/COMPANION.md 3.4).
 if command -v node > /dev/null && command -v google-chrome > /dev/null; then

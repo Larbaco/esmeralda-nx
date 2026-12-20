@@ -31,14 +31,10 @@ import subprocess
 import sys
 import time
 
-BUILD = pathlib.Path(sys.argv[1]).resolve()
-BASE_SAVE = pathlib.Path(sys.argv[2]).resolve()
-OUT = pathlib.Path(sys.argv[3]).resolve()
-WHICH = sys.argv[4] if len(sys.argv) > 4 else "all"
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-OUT.mkdir(parents=True, exist_ok=True)
 PIN = "482916"
+BUILD = BASE_SAVE = OUT = None  # set by main(); tests/companion/ctl-nx.py (the NRO under Ryujinx) imports the phone's side of this file
 failed = 0
 
 
@@ -254,20 +250,22 @@ def wrong_state_matrix(phone, ctl, kind_label):
     check(f"3 at a {kind_label} question every action that does not belong to it, and a stale q, is bad or stale (nothing pressed)", ok, str(answers))
 
 
-def play(phone, policy, label):
-    """The phone's loop: read the snapshot, answer each new question by the policy. Returns the answers and the wall time."""
+def play(phone, policy, label, limit=150, wait_s=0.0):
+    """The phone's loop: read the snapshot, answer each new question by the policy. Returns the answers and the wall time.
+    wait_s: a pause between two reads while nothing asks (the NRO's tests, where each read is a connection through Ryujinx)."""
     last_q, results, t0, seen_battle, tries = None, [], time.monotonic(), False, {}
-    deadline = time.monotonic() + 150
+    deadline = time.monotonic() + limit
     while time.monotonic() < deadline:
         d = state(phone.port)
         if d["scene"] != "battle":
             if seen_battle:
                 break
+            time.sleep(wait_s)
             continue
         seen_battle = True
         ctl = d["ctl"]
         if ctl["k"] is None or ctl["q"] == last_q:
-            time.sleep(0.002)
+            time.sleep(max(0.002, wait_s))
             continue
         act, arg = policy(d, ctl)
         if act is None:
@@ -325,7 +323,7 @@ def logs_checks(game, label):
     cost = re.search(r"ctl cost: (\d+) frames with no question mean (\d+) ns, (\d+) with one mean (\d+) ns, max (\d+) ns", err)
     if cost:
         print(f"   {label}: cost of companion_control_frame: no question mean {cost.group(2)} ns over {cost.group(1)} frames; with a question "
-              f"{cost.group(4)} ns over {cost.group(3)}; max {cost.group(5)} ns (the first frame, with the symbol lookup)")
+              f"{cost.group(4)} ns over {cost.group(3)}; max {cost.group(5)} ns")
     check(f"4 {label}: the PIN is never logged", PIN not in err)
     snaps = subprocess.run([sys.executable, "-I", str(ROOT / "tools/companion/check-schema.py"), "--control", "on", "--lang", "en", str(game.dir / "snap.log")],
                            capture_output=True, text=True)
@@ -359,6 +357,14 @@ def single():
     phone = Phone(port)
     auth_and_protocol_checks(port, phone)
     check("2 the replay reached the first menu", game.wait_line("stdout", r"# CTL-BATTLE-OPEN", timeout=120) is not None)
+    c = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
+    c.request("GET", "/api/region")
+    region = c.getresponse()
+    blob = region.read()
+    c.close()
+    check("2 GET /api/region (the Hoenn map, read from the ROM) is 16,400 bytes, no-store and needs no token", region.status == 200
+          and len(blob) == 16400 and blob[:4] == b"HRM1" and region.getheader("Cache-Control") == "no-store", f"{region.status} {len(blob)}")
+    (OUT / "region.bin").write_bytes(blob)
 
     flags = {"action": False, "move": False}
     turn = [0]
@@ -476,8 +482,19 @@ def double():
     equivalence(game, "double", "double")
 
 
-if WHICH in ("single", "all"):
-    single()
-if WHICH in ("double", "all"):
-    double()
-sys.exit(failed)
+def main():
+    global BUILD, BASE_SAVE, OUT
+    BUILD = pathlib.Path(sys.argv[1]).resolve()
+    BASE_SAVE = pathlib.Path(sys.argv[2]).resolve()
+    OUT = pathlib.Path(sys.argv[3]).resolve()
+    which = sys.argv[4] if len(sys.argv) > 4 else "all"
+    OUT.mkdir(parents=True, exist_ok=True)
+    if which in ("single", "all"):
+        single()
+    if which in ("double", "all"):
+        double()
+    return failed
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -10,6 +10,9 @@
 #   AB_CLIENT, AB_CLIENT_FOR  a command started in the background for the runs of the variants
 #             named in AB_CLIENT_FOR (space separated) and stopped after each (the companion
 #             app's load, tools/companion/load-client.py)
+#   AB_CLIENT_<name>  the same for one variant alone, with its own command (a variant's name
+#             may use letters and digits only here): the phone of v2's variants pairs and sends
+#             commands, the others only read (tools/nx-v2-ab.sh)
 #   --rounds  default 2
 #   --args    more options for every run (tools/nx-g2.sh --args), e.g. --uncapped:
 #             then fps is the segment's frames over its time (throughput)
@@ -96,7 +99,12 @@ for ((r = 1; r <= rounds; r++)); do
     label="$name-$mode-$r"
     dir="$out/$label"
     client=""
-    if [[ -n "${AB_CLIENT:-}" && " ${AB_CLIENT_FOR:-} " == *" $name "* ]]; then
+    own="AB_CLIENT_${name//[^A-Za-z0-9]/_}"
+    if [[ -n "${!own:-}" ]]; then
+      mkdir -p "$dir"
+      ${!own} > "$dir/client.out" 2>&1 &
+      client=$!
+    elif [[ -n "${AB_CLIENT:-}" && " ${AB_CLIENT_FOR:-} " == *" $name "* ]]; then
       mkdir -p "$dir"
       $AB_CLIENT > "$dir/client.out" 2>&1 &
       client=$!
