@@ -119,8 +119,9 @@ save = (HOST / "run/ctl.sav").read_bytes()
 
 # ---- A. a battle from HTTP at the NRO's own pace -----------------------------------------------------------------
 settings = f"companion=on\ncompanion_control=on\ncompanion_pin={PIN}\n"
-files = {"companion-ctl.sav": save, "companion-ctl.txt": settings, "companion-ctl.replay": (HERE / "ctl.replay").read_text()}
-nx = Nx("live", files, f"--headless --save {GUEST}/companion-ctl.sav --settings {GUEST}/companion-ctl.txt --replay {GUEST}/companion-ctl.replay")
+files = {"companion-ctl.sav": save, "companion-ctl.txt": settings, "companion-ctl.replay": (HERE / "ctl.replay").read_text() + "\nlog CTL-NX-END\npause-ms 8000\nwait 30\n"}
+# no --headless: the guest paces itself at the GBA's frame rate, as it does on a console (a headless replay runs as fast as it can)
+nx = Nx("live", files, f"--save {GUEST}/companion-ctl.sav --settings {GUEST}/companion-ctl.txt --replay {GUEST}/companion-ctl.replay")
 check("A the NRO started in Ryujinx", bool(nx.started()))
 if not nx.dir:
     nx.kill()
@@ -136,8 +137,8 @@ check("1 a wrong PIN is 401 with the tries left", st == 401 and body.get("left")
 st, body = phone.pair()
 check("1 the right PIN pairs in the NRO: a 26-character token (libnx's randomGet) and the lifetime", st == 200 and len(body.get("tok", "")) == 26
       and body.get("ttl") == 43200, f"{st} {body}")
-check("1 the guest's log has the pairing, with the token's slot and not its text", bool(re.search(r"companion: pair ok peer=\S+ token=#0", nx.boot()))
-      and phone.tok not in nx.boot())
+paired = nx.wait_for(lambda: re.search(r"companion: pair ok peer=\S+ token=#0", nx.boot()), 30)
+check("1 the guest's log has the pairing, with the token's slot and not its text", paired is not None and phone.tok not in nx.boot())
 d = ctl.state(port)
 check("1 control is on: the snapshot has ctl, and no question outside a battle", d.get("ctl", {}).get("k") is None and d["scene"] != "battle")
 check("A the replay reached the first menu", nx.wait_for(lambda: re.search(r"# CTL-BATTLE-OPEN", nx.stdout()), 400) is not None)
@@ -207,8 +208,6 @@ check("B the guest listens", port is not None)
 if port is None:
     nx.kill()
     sys.exit(1)
-check("B the replay of the host's keys reached its end", nx.wait_for(lambda: re.search(r"# KEYS-END", nx.stdout()), 600) is not None)
-time.sleep(1.0)
 import http.client  # noqa: E402
 
 
@@ -221,6 +220,20 @@ def get(path):
     return r.status, {k.lower(): v for k, v in r.getheaders()}, data
 
 
+def poll_until_end():
+    """The game samples its snapshot only while somebody asks (docs/COMPANION.md 4): a phone that looks now and then keeps it current."""
+    if re.search(r"# KEYS-END", nx.stdout()):
+        return True
+    try:
+        get("/api/state")
+    except OSError:
+        pass
+    time.sleep(0.4)
+    return False
+
+
+check("B the replay of the host's keys reached its end", nx.wait_for(poll_until_end, 600) is not None)
+time.sleep(1.0)
 st, hd, data = get("/api/state")
 text = data.decode("utf-8")
 host_last = (HOST / "run/single-buttons/snap.log").read_text().splitlines()[-1]

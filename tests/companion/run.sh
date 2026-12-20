@@ -75,4 +75,21 @@ for f in "$HERE"/fixtures/*.json; do
     echo "FAIL page: $name"; cat "$OUT/page-$name.out"; failed=1
   fi
 done
+# v2: the snapshots with phone control's part and the map (tests/companion/make_ctl_fixtures.py), the question each touch menu answers.
+for f in "$HERE"/fixtures/control/*.json; do
+  name="$(basename "$f")"
+  lang=en; [[ $name == *-ptbr.json ]] && lang=pt-BR
+  extra=()
+  [[ $name == *-move-* || $name == *-target-* ]] && extra+=(--effect on)
+  if python3 -I "$ROOT/tools/companion/check-schema.py" --lang "$lang" --control on "${extra[@]}" "$f" > "$OUT/page-control-$name.out" 2>&1; then
+    echo "PASS page: control/$name passes the schema with phone control on"
+  else
+    echo "FAIL page: control/$name"; cat "$OUT/page-control-$name.out"; failed=1
+  fi
+done
+if python3 -I "$HERE/make_ctl_fixtures.py" > "$OUT/make-ctl-fixtures.out" 2>&1 && git -C "$ROOT" diff --quiet -- tests/companion/fixtures/control; then
+  echo "PASS page: tests/companion/make_ctl_fixtures.py writes the committed control fixtures"
+else
+  echo "FAIL page: the control fixtures differ from what make_ctl_fixtures.py writes"; failed=1
+fi
 exit $failed

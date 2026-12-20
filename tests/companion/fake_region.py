@@ -15,6 +15,10 @@ SECTIONS = [(4, 11, 1, 1), (4, 9, 1, 1), (2, 14, 1, 1), (5, 3, 1, 1), (3, 0, 1, 
             (8, 10, 1, 2), (8, 6, 2, 1), (0, 5, 1, 2), (12, 0, 1, 1), (18, 3, 2, 1), (24, 5, 2, 1), (21, 7, 1, 1), (27, 8, 1, 2)]
 
 
+# the Battle Frontier and the Southern Island, sections 58 and 73 of the game's list (the marks that need a landmark flag)
+LANDMARKS = {58: (22, 12, 1, 1), 73: (12, 14, 1, 1)}
+
+
 def make():
     out = bytearray(b"HRM1")
     out += bytes([TILES_W, TILES_H, OX, OY, COLS, ROWS, FIRST, COLORS])
@@ -41,13 +45,13 @@ def make():
             tilemap.append(1 if inside and (tx + ty) % 7 else 2 if inside else 0)
     out += tilemap
     grid = bytearray([255] * (COLS * ROWS))
-    for i, (x, y, w, h) in enumerate(SECTIONS):
+    for i, (x, y, w, h) in list(enumerate(SECTIONS)) + [(i, r) for i, r in LANDMARKS.items()]:
         for dy in range(h):
             for dx in range(w):
                 grid[(y + dy) * COLS + x + dx] = i
     out += grid
     for i in range(NSEC):
-        out += bytes(SECTIONS[i] if i < len(SECTIONS) else (0, 0, 1, 1))
+        out += bytes(SECTIONS[i] if i < len(SECTIONS) else LANDMARKS.get(i, (0, 0, 1, 1)))
     return bytes(out)
 
 
