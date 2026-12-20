@@ -41,6 +41,13 @@ PAIRS = [
     ("'more' arrow", "more", "surface", 3),
     ("gem live", "gem-live", "bg", 3), ("gem reconnecting", "gem-wait", "bg", 3), ("gem no game", "gem-none", "bg", 3),
     ("frame", "line", "bg", 3), ("frame on a card", "line", "surface", 3), ("bar outline", "hp-outline", "surface", 3),
+    # v2: the Map tab, the touch menu and the PIN box (the text of a button, the error line and a primary button are pairs above)
+    ("tab glyph on map", "on-map", "c-map", 3),
+    ("map: a ring for a place you can fly to, on the map's sea", "map-fly", "map-sea", 3), ("map: a ring for a place not visited, on the sea", "map-no", "map-sea", 3),
+    ("map: the player's outline on the sea", "map-ink", "map-sea", 3), ("map: the player's fill against its outline", "map-me", "map-ink", 3),
+    ("menu: the outline of the asking plate, on the page", "brand", "bg", 3), ("menu: the outline of the asking plate, on a card", "brand", "surface", 3),
+    ("menu: the spinner's arc on the page", "brand", "bg", 3), ("menu: a button's outline on the page", "line", "bg", 3),
+    ("menu: a flashing button (a refused command)", "err-ink", "err-bg", 4.5), ("menu: tap again to run", "warn-ink", "warn-bg", 4.5),
     ("bar fill, green", "g-body", "hp-track", 3), ("bar fill, yellow", "y-body", "hp-track", 3), ("bar fill, red", "r-body", "hp-track", 3),
 ]
 # graphics only: reported, never failing (the bar's own outline and the LOW label carry the meaning)
