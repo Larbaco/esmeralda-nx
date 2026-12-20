@@ -349,6 +349,31 @@ static const char *act_name(uint8_t a)
     return a < sizeof names / sizeof names[0] ? names[a] : "?";
 }
 
+/* The lines of refused commands: the first 20, then one a minute, with how many were refused since (a phone that sends ten a second
+ * that cannot act must not fill boot.log; every accepted command and every key is still a line). */
+static struct { unsigned logged, since; uint32_t next_ms; } drops;
+static char drop_text[40];
+
+static bool drop_log_due(uint32_t now_ms)
+{
+    drops.since++;
+    if (drops.logged >= 20u && (int32_t)(now_ms - drops.next_ms) < 0)
+        return false;
+    if (drops.logged >= 20u)
+        drops.next_ms = now_ms + 60000u;
+    drop_text[0] = '\0';
+    if (drops.since > 1)
+        snprintf(drop_text, sizeof drop_text, " (%u refused since the last line)", drops.since);
+    drops.logged++;
+    drops.since = 0;
+    return true;
+}
+
+static const char *drop_note(void)
+{
+    return drop_text;
+}
+
 static void drain(uint32_t frame)
 {
     struct companion_cmd c;
@@ -368,11 +393,14 @@ static void drain(uint32_t frame)
                 g.have_n[c.slot] = 0;
             continue;
         }
-        r = judge(&c, (uint32_t)(companion_os_now_ns() / 1000000u));
+        uint32_t now_ms = (uint32_t)(companion_os_now_ns() / 1000000u);
+
+        r = judge(&c, now_ms);
         if (r == RES_OK)
             g.ex.start = frame;
-        say("ctl %s n=%u q=%u act=%s arg=%u at kind=%u q=%u -> %s", r == RES_OK ? "accept" : "drop", c.n, c.q,
-            act_name(c.act), c.arg, g.kind, g.q, result_name(r));
+        if (r == RES_OK || drop_log_due(now_ms))
+            say("ctl %s n=%u q=%u act=%s arg=%u at kind=%u q=%u -> %s%s", r == RES_OK ? "accept" : "drop", c.n, c.q, act_name(c.act),
+                c.arg, g.kind, g.q, result_name(r), r == RES_OK ? "" : drop_note());
         res_push(c.ticket, r);
     }
 }
