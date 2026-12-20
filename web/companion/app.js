@@ -8,7 +8,7 @@
   'use strict';
 
   const SUPPORTED_V = 1;
-  const TABS = ['party', 'battle', 'where', 'trainer', 'bag'];
+  const TABS = ['party', 'battle', 'where', 'map', 'trainer', 'bag'];
   const POCKETS = ['items', 'balls', 'tms', 'berries', 'key'];
   const STAT_KEYS = ['atk', 'def', 'spa', 'spd', 'spe'];
   const IVEV_KEYS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
@@ -23,7 +23,7 @@
   const STR = {
     en: {
       title: 'Companion',
-      tabs: { party: 'Party', battle: 'Battle', where: 'Where', trainer: 'Trainer', bag: 'Bag' },
+      tabs: { party: 'Party', battle: 'Battle', where: 'Where', map: 'Map', trainer: 'Trainer', bag: 'Bag' },
       link: {
         connecting: 'Connecting…', live: 'Live', retry: 'Reconnecting…', none: 'No game running', down: 'Game not reachable',
         ago: 'last update {n} s ago'
@@ -71,11 +71,29 @@
         note: 'Not guaranteed. Also set Auto-Lock to Never (iPhone) or Stay awake (Android).',
         fail: 'This browser did not allow it. Set Auto-Lock to Never instead.'
       },
-      lic: 'Font licenses'
+      lic: 'Font licenses',
+      // phone control (docs/COMPANION.md 11.9): the PIN box, the touch menu; its words are the page's own
+      ctl: {
+        play: 'Play from the phone', playS: 'Play', hint: 'Type the 6-digit PIN the console shows.', pair: 'Pair',
+        forget: 'Forget this phone', paired: 'Paired: you can play from here.',
+        e: {
+          fmt: 'The PIN has 6 digits.', pin: 'Wrong PIN, {n} tries left.', pin1: 'Wrong PIN, 1 try left.', lock: 'Locked, try again in {s} s.',
+          off: 'Control was turned off after too many wrong PINs: turn it on again on the console.', net: 'No answer from the console.',
+          other: 'Something went wrong ({c}).', sess: 'This phone was signed out: type the PIN again.'
+        },
+        ask: 'What should {n} do?', mv: 'Pick a move', tg: 'Which one?', wait: 'The battle is going: continue on the console',
+        fight: 'FIGHT', bag: 'BAG', mon: 'POKéMON', run: 'RUN', onc: '(on the console)', again: 'Tap again to run', back: 'Back',
+        turn: 'Your turn: {l}', sent: 'Sent…', noans: 'No answer from the console, trying again…', slow: 'Slow down',
+        foe: 'Foe', ally: 'Partner', mvA: '{n}, {t} type, PP {a} of {b}', tgA: '{n}, {s}, {v}'
+      },
+      map: {
+        aria: 'Map of Hoenn', inA: 'Zoom in', outA: 'Zoom out', fitA: 'Show the whole map', meA: 'Center on my position', fit: 'Fit', me: 'Me',
+        you: 'You', fly: 'Can fly here', no: 'Not visited', load: 'Loading the map…', err: 'The map is not available on this console yet.'
+      }
     },
     'pt-BR': {
       title: 'Segunda tela',
-      tabs: { party: 'Equipe', battle: 'Batalha', where: 'Local', trainer: 'Treinador', bag: 'Mochila' },
+      tabs: { party: 'Equipe', battle: 'Batalha', where: 'Local', map: 'Mapa', trainer: 'Treinador', bag: 'Mochila' },
       link: {
         connecting: 'Conectando…', live: 'Ao vivo', retry: 'Reconectando…', none: 'Nenhum jogo em andamento', down: 'Jogo inacessível',
         ago: 'última atualização há {n} s'
@@ -123,7 +141,24 @@
         note: 'Sem garantia. Ajuste também o Bloqueio Automático para Nunca (iPhone) ou Manter ativo (Android).',
         fail: 'Este navegador não permitiu. Ajuste o Bloqueio Automático para Nunca.'
       },
-      lic: 'Licenças das fontes'
+      lic: 'Licenças das fontes',
+      ctl: {
+        play: 'Jogar pelo celular', playS: 'Jogar', hint: 'Digite o PIN de 6 dígitos que o console mostra.', pair: 'Parear',
+        forget: 'Esquecer este celular', paired: 'Pareado: você já pode jogar daqui.',
+        e: {
+          fmt: 'O PIN tem 6 dígitos.', pin: 'PIN errado, restam {n} tentativas.', pin1: 'PIN errado, resta 1 tentativa.', lock: 'Bloqueado, tente de novo em {s} s.',
+          off: 'O controle foi desligado após PINs errados demais: ligue de novo no console.', net: 'Sem resposta do console.',
+          other: 'Algo deu errado ({c}).', sess: 'Este celular foi desconectado: digite o PIN de novo.'
+        },
+        ask: 'O que {n} deve fazer?', mv: 'Escolha um golpe', tg: 'Qual deles?', wait: 'A batalha segue: continue no console',
+        fight: 'LUTAR', bag: 'BOLSA', mon: 'POKéMON', run: 'FUGIR', onc: '(no console)', again: 'Toque de novo para fugir', back: 'Voltar',
+        turn: 'Sua vez: {l}', sent: 'Enviado…', noans: 'Sem resposta do console, tentando de novo…', slow: 'Devagar',
+        foe: 'Oponente', ally: 'Parceiro', mvA: '{n}, tipo {t}, PP {a} de {b}', tgA: '{n}, {s}, {v}'
+      },
+      map: {
+        aria: 'Mapa de Hoenn', inA: 'Aproximar', outA: 'Afastar', fitA: 'Mostrar o mapa inteiro', meA: 'Centralizar em mim', fit: 'Tudo', me: 'Eu',
+        you: 'Você', fly: 'Pode voar até aqui', no: 'Não visitado', load: 'Carregando o mapa…', err: 'O mapa ainda não está disponível neste console.'
+      }
     }
   };
 
@@ -177,13 +212,37 @@
     snap: null, lang: /^pt/i.test(navigator.language || '') ? 'pt-BR' : 'en',
     tab: 'party', prevTab: 'party', auto: false, explicitTab: false, touchedAt: 0,
     pocket: 'items', theme: 'auto', sel: -1, versionBad: false, shellLang: '',
-    open: new Set(), sigs: {}, stores: { party: new Map(), foe: new Map(), you: new Map() }
+    open: new Set(), sigs: {}, stores: { party: new Map(), foe: new Map(), you: new Map() },
+    sent: null, note: '', flash: -1, qk: '', said: '', wasBusy: false, runQ: -1, runAt: 0 // phone control
   };
   const net = { es: null, gen: 0, fails: 0, live: false, timer: null, lastEventAt: 0, lastResume: 0 };
   const panels = {};
   const lang = () => STR[ui.lang];
   // two panes or one: app.css says so (its --panes), so the page's script and its style cannot disagree
   const wide = () => { try { return getComputedStyle(root).getPropertyValue('--panes').trim() === '2'; } catch (e) { return false; } };
+
+  // the browser's storage may be absent or refuse writes (a private window): localStorage, then sessionStorage, then memory
+  const mem = {}, STORES = ['localStorage', 'sessionStorage'];
+  const kv = {
+    get(k) {
+      for (let i = 0; i < 2; i++) { try { const v = window[STORES[i]].getItem(k); if (v !== null) return v; } catch (e) { /* not here */ } }
+      return k in mem ? mem[k] : null;
+    },
+    set(k, v) { mem[k] = v; STORES.some((s) => { try { window[s].setItem(k, v); return true; } catch (e) { return false; } }); },
+    del(k) { delete mem[k]; STORES.forEach((s) => { try { window[s].removeItem(k); } catch (e) { /* not here */ } }); }
+  };
+  const fmt = (t, o) => t.replace(/\{(\w)\}/g, (m, k) => (k in o ? o[k] : m));
+
+  // Phone control (docs/COMPANION.md 11.6.2): the session token and the last number sent live in the browser's storage and, as
+  // X-Companion-Token, in the header of a POST: nowhere else.
+  const TOK = /^[A-Z2-7]{26}$/;
+  const auth = { tok: kv.get('companion.tok') || '', n: int(+kv.get('companion.n'), 0) };
+  if (!TOK.test(auth.tok)) auth.tok = '';
+  const pair = { busy: false, err: '', left: 0, code: 0, until: 0 };
+  function setTok(tok, n) {
+    auth.tok = tok; auth.n = n; ui.sent = null;
+    if (tok) { kv.set('companion.tok', tok); kv.set('companion.n', String(n)); } else { kv.del('companion.tok'); kv.del('companion.n'); }
+  }
 
   // A GET that gives up after 4 s (a game that hangs must not stall the page) and is never cached.
   function fetchBody(url, kind) {
@@ -673,10 +732,10 @@
   }
 
   /* ---- battle ---- */
-  function youPlate(b, types, foes, L, key) {
+  function youPlate(b, types, foes, L, key, asking) {
     const hp = int(b.hp, 0), max = int(b.max, 0), down = max > 0 && hp <= 0;
     const flash = changed(key, text(b.status) + '|' + int(b.lv, 0));
-    return h('div', 'frame plate' + (down ? ' fainted' : '') + (flash ? ' flash' : ''), [
+    return h('div', 'frame plate' + (down ? ' fainted' : '') + (flash ? ' flash' : '') + (asking ? ' ask' : ''), [
       h('div', 'row', [portrait(b), h('div', 'main', [nameLines(b, L), h('div', 'chips', down ? faintChip(L) : statusChip(b.status, L)), stageChips(b, L)])]),
       hpRow(L, key, scaled(hp, max), hpText(b), true),
       h('ul', 'tiles', list(b.moves).map((m) => moveTile(m, types, L, foes)))
@@ -723,8 +782,9 @@
     p.vs.textContent = L.battle.vs;
     p.vs.hidden = !you.length;
     const foeNames = JSON.stringify(foes.map((f) => f.name));
+    const asks = auth.tok && isObj(s.ctl) && s.ctl.k ? s.ctl.b : -1; // the battler the console asks about: its plate is outlined
     reconcile(p.you, ui.stores.you, you.map((m, i) => ({
-      key: 'y' + i, sig: tsig + foeNames + JSON.stringify(m), build: () => youPlate(m, types, foes, L, 'y' + i + ':' + int(m.slot, 0))
+      key: 'y' + i, sig: tsig + foeNames + JSON.stringify(m) + (m.b === asks), build: () => youPlate(m, types, foes, L, 'y' + i + ':' + int(m.slot, 0), m.b === asks)
     })));
     sync('strip', s.party, (el) => el.appendChild(partyStrip(s.party, L)));
   }
@@ -791,10 +851,10 @@
 
   function paintWhere(s, L) {
     const where = isObj(s.where) ? s.where : null, map = where ? text(where.map) : '';
-    sync('where', [map, where ? where.area : null, trail.list], (p) => {
-      p.appendChild(h('div', 'frame where', [h('div', 'lab', L.where.here), h('div', 'map', map || L.where.unknown)]));
-      p.appendChild(trailEl(L));
-      p.appendChild(areaStrip(where, L));
+    sync('where', [map, where ? where.area : null, trail.list, hasCell(s)], (p) => {
+      const to = hasCell(s) ? h('a', 'btn maplink', L.tabs.map) : null;
+      if (to) to.href = '#map';
+      put(p, [h('div', 'frame where', [h('div', 'lab', L.where.here), h('div', 'map', map || L.where.unknown), to]), trailEl(L), areaStrip(where, L)]); // trailEl is null until a second place
     });
   }
 
@@ -864,6 +924,207 @@
     });
   }
 
+  /* ---- phone control: the PIN box and the touch menu (docs/COMPANION.md 11.4, 11.6.2, 11.9). The console asks one question
+     at a time (ctl.k); the page draws its buttons and sends at most one answer to it. ---- */
+  function post(path, body, tok) {
+    const ctl = window.AbortController ? new AbortController() : null;
+    const timer = setTimeout(() => { if (ctl) ctl.abort(); }, 4000);
+    const headers = { 'Content-Type': 'application/json' };
+    if (tok) headers['X-Companion-Token'] = tok;
+    return fetch(path, { method: 'POST', headers, body: JSON.stringify(body), cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+      .then((r) => r.json().then((j) => [r, isObj(j) ? j : {}], () => [r, {}]))
+      .then((v) => { clearTimeout(timer); return { code: v[0].status, j: v[1], wait: int(+v[0].headers.get('Retry-After'), 0) }; }, (e) => { clearTimeout(timer); throw e; });
+  }
+  let flip = false;
+  function say(t) { flip = !flip; $('say').textContent = t + (flip ? '\u200b' : ''); } // the live region: a changed text is read out
+  const repaint = () => safe(() => paintCtl(ui.snap, lang()));
+  function note(k) { ui.note = k; repaint(); setTimeout(() => { if (ui.note === k) { ui.note = ''; repaint(); } }, 3000); }
+
+  function doPair(pin) {
+    if (pair.busy || Date.now() < pair.until) return;
+    pair.err = '';
+    if (!/^\d{6}$/.test(pin)) pair.err = 'fmt';
+    else {
+      pair.busy = true;
+      post('/api/pair', { pin }).then((r) => {
+        pair.busy = false;
+        if (r.code === 200 && TOK.test(text(r.j.tok))) { setTok(r.j.tok, 0); $('pin').value = ''; say(lang().ctl.paired); }
+        else if (r.code === 401) { pair.left = int(r.j.left, 0); pair.err = pair.left === 1 ? 'pin1' : 'pin'; }
+        else if (r.code === 429) {
+          const wait = int(r.j.wait, 0) || r.wait || 30;
+          pair.err = 'lock'; pair.until = Date.now() + 1000 * wait;
+          setTimeout(repaint, 1000 * wait + 50); // the button is back the moment the lockout ends
+        }
+        else if (r.code === 403) pair.err = 'off';
+        else { pair.err = 'other'; pair.code = r.code; }
+        paintAll();
+      }, () => { pair.busy = false; pair.err = 'net'; paintAll(); });
+    }
+    paintAll();
+  }
+
+  // One command at a time: `ui.sent` is it, from the tap until the console moves on. Every button of the menu is disabled
+  // meanwhile, so a double tap cannot send twice (and `dup` covers a lost reply).
+  function act(c, body, i) {
+    if (ui.sent || !auth.tok) return;
+    auth.n++;
+    kv.set('companion.n', String(auth.n));
+    ui.sent = { n: auth.n, q: c.q, body, i, t: Date.now(), maybe: false, fail: 0, again: false, retried: false, busy: false };
+    try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) { /* no motor */ }
+    repaint();
+    tx(ui.sent);
+  }
+  function tx(m) {
+    const was = m.maybe; // an earlier try may have reached the console
+    m.maybe = true; m.fail = 0;
+    post('/api/do', Object.assign({ n: m.n, q: m.q }, m.body), auth.tok).then((r) => {
+      if (ui.sent !== m) return; // the snapshot has moved on already
+      const res = r.code === 200 ? r.j.r : r.code;
+      if (res === 'ok' || res === 'busy') m.busy = res === 'busy'; // ctl.q moves on, or ctl.last ends it
+      else if (res === 'dup') {
+        if (was) return; // the first try did arrive: as ok
+        const c = ui.snap && isObj(ui.snap.ctl) && isObj(ui.snap.ctl.last) ? int(ui.snap.ctl.last.n, 0) : 0;
+        auth.n = m.n = Math.max(m.n, c) + 20; // a lost count (another tab, cleared storage): jump ahead, once
+        kv.set('companion.n', String(auth.n));
+        tx(m);
+      } else if (res === 'timeout') hold(m);
+      else if (res === 503 && !m.again) { m.again = true; m.maybe = false; setTimeout(() => { if (ui.sent === m) tx(m); }, 300); }
+      else {
+        ui.sent = null;
+        if (res === 401) { setTok('', 0); pair.err = 'sess'; }
+        else if (res === 'stale') getState().then((s) => safe(() => apply(s)), () => {});
+        else if (res === 429 || res === 503) note('slow');
+        else if (res === 'bad') { ui.flash = m.i; setTimeout(() => { ui.flash = -1; repaint(); }, 700); console.warn('companion: the console refused', m.body); }
+        else console.warn('companion: unexpected answer', r.code, r.j);
+        paintAll();
+      }
+    }, () => hold(m));
+  }
+  // no answer: the same n goes again, once, when the stream is live again (heard)
+  function hold(m) {
+    if (m.retried) { ui.sent = null; note('net'); return; }
+    m.fail = Date.now();
+    repaint();
+  }
+  function resend() {
+    const m = ui.sent;
+    if (m && m.fail && Date.now() - m.fail > 300) { m.retried = true; tx(m); repaint(); }
+  }
+  // the console moved on (a new question), or ended the command: the buttons come back
+  function settle(c) {
+    const m = ui.sent, last = isObj(c.last) ? c.last : null;
+    if (m && (c.q !== m.q || (last && last.r !== 'run' && (last.n === m.n || m.busy)))) ui.sent = null;
+  }
+
+  const ACTS = ['fight', 'bag', 'mon', 'run'];
+  const typeIdx = (t) => { const i = int(t, 9); return i >= 0 && i <= 17 ? i : 9; };
+  function drawMenu(s, c, L) {
+    const C = L.ctl, b = s.battle, types = list(s.types), foes = list(b.foe).filter(isObj), you = list(b.you).filter(isObj);
+    const me = you.filter((m) => m.b === c.b)[0], m = ui.sent;
+    const busy = !!m || (isObj(c.last) && c.last.r === 'run');
+    const armed = ui.runQ === c.q && Date.now() - ui.runAt < 3000;
+    const tgs = list(c.tg).map((t) => foes.filter((f) => f.b === t)[0] || you.filter((y) => y.b === t)[0]);
+    const line = m && m.fail ? C.noans : busy ? C.sent : ui.note === 'net' ? C.e.net : C[ui.note] || '';
+    const qk = [c.k, c.q, c.b].join(), fresh = ui.qk !== qk || (ui.wasBusy && !busy);
+    sync('ctl', [c.k, c.q, c.b, c.back, c.mv, busy, armed, line, ui.flash, types, c.k === 'move' ? [me && me.moves, foes.map((f) => f.name)] : c.k === 'target' ? tgs : me && me.nick], (p) => {
+      let n = 0;
+      const mk = (cls, kids, label, body) => {
+        const i = n++, el = h('button', 'mbtn ' + cls + (ui.flash === i ? ' bad' : ''), kids);
+        el.type = 'button'; el.disabled = busy;
+        el.setAttribute('aria-label', label);
+        el.addEventListener('click', () => (typeof body === 'function' ? body() : act(c, body, i)));
+        return el;
+      };
+      const who = (x) => text(x.nick) || text(x.name);
+      let ask = '', btns = [];
+      if (c.k === 'action') {
+        ask = fmt(C.ask, { n: me ? who(me) : '' });
+        btns = ACTS.map((a) => {
+          const out = a === 'bag' || a === 'mon', go = a === 'run' && armed;
+          return mk(a + (go ? ' armed' : ''), [h('span', '', go ? C.again : C[a]), out ? h('small', '', C.onc) : null], C[a] + (out ? ' ' + C.onc : ''),
+            a === 'run' && !armed ? () => { ui.runQ = c.q; ui.runAt = Date.now(); say(C.again); repaint(); setTimeout(repaint, 3100); } : { a });
+        });
+      } else if (c.k === 'move') {
+        ask = C.mv;
+        btns = list(me && me.moves).slice(0, int(c.mv, 4)).map((x, i) => {
+          const t = typeIdx(x.t), pp = int(x.pp, -1);
+          return mk('mv t' + t + (pp === 0 ? ' dry' : ''), [h('span', 'mname', text(x.n)), h('div', 'top1', [typeChip(x.t, types), ppEl(x, L)]), effMarks(x.eff, foes, L)],
+            fmt(C.mvA, { n: text(x.n), t: text(types[t]), a: pp, b: int(x.max, 0) }), { a: 'move', m: i });
+        });
+      } else if (c.k === 'target') {
+        ask = C.tg;
+        btns = tgs.map((x, i) => {
+          if (!x) return null;
+          const foe = foes.indexOf(x) >= 0, steps = foe ? Math.max(0, Math.min(48, int(x.bar, 0))) : scaled(int(x.hp, 0), int(x.max, 0));
+          return mk('tg', [h('div', 'l1', [h('span', 'nick', who(x)), typeof x.lv === 'number' ? h('span', 'lv', L.lv + ' ' + int(x.lv, 0)) : null]),
+            h('span', 'side', foe ? C.foe : C.ally), hpBar('t' + c.tg[i], steps, false, L.hp)],
+            fmt(C.tgA, { n: who(x), s: foe ? C.foe : C.ally, v: L.lv + ' ' + int(x.lv, 0) }), { a: 'target', t: c.tg[i] });
+        });
+      } else {
+        p.appendChild(h('p', 'pending wait', [h('i', 'spin'), C.wait]));
+        return;
+      }
+      p.appendChild(h('p', 'ask', ask));
+      p.appendChild(h('div', 'mgrid k-' + c.k, btns));
+      if (c.back) p.appendChild(mk('back', C.back, C.back, { a: 'back' }));
+      if (line) p.appendChild(h('p', 'sent', line));
+    });
+    ui.qk = qk; ui.wasBusy = busy;
+    if (c.k && ui.qk !== ui.said) {
+      ui.said = ui.qk;
+      const names = c.k === 'action' ? ACTS.map((a) => C[a]) : c.k === 'move' ? list(me && me.moves).slice(0, int(c.mv, 4)).map((x) => text(x.n)) : tgs.filter(Boolean).map((x) => text(x.nick) || text(x.name));
+      say(c.k === 'action' ? fmt(C.turn, { l: names.join(', ') }) : (c.k === 'move' ? C.mv : C.tg) + ': ' + names.join(', '));
+    }
+    if (fresh && c.k && !busy && ui.tab === 'battle') { const f = panels.ctl.querySelector('button:not(:disabled)'); if (f) { f.focus({ preventScroll: true }); panels.ctl.scrollIntoView({ block: 'nearest' }); } }
+  }
+
+  function paintCtl(s, L) {
+    if (!s) return;
+    const c = isObj(s.ctl) ? s.ctl : null, C = L.ctl;
+    if (!c && auth.tok) setTok('', 0); // control was turned off on the console: the token is dead
+    if (c) settle(c);
+    const open = !!c && !auth.tok;
+    if (pair.until && Date.now() >= pair.until) { pair.until = 0; if (pair.err === 'lock') pair.err = ''; }
+    const wait = Math.ceil((pair.until - Date.now()) / 1000), e = open && pair.err ? fmt(C.e[pair.err], { n: pair.left, s: wait, c: pair.code }) : '';
+    $('pair').hidden = !open;
+    $('pair-e').hidden = !e;
+    $('pair-e').textContent = e;
+    $('pair-go').disabled = pair.busy || wait > 0;
+    $('play').hidden = !open || ui.tab === 'battle';
+    $('forget').hidden = !(c && auth.tok);
+    const live = !!c && !!auth.tok && isObj(s.battle);
+    $('ctl').hidden = !live;
+    if (live) drawMenu(s, c, L);
+  }
+
+  /* ---- the Hoenn map (docs/COMPANION.md 11.8.4): map.js draws it, this is the tab around it. The picture is asked for once,
+     when the tab is first opened, and kept in memory only. ---- */
+  const mapx = { view: null, st: '', at: 0, on: false, mark: '' };
+  const hasCell = (s) => !!s && isObj(s.where) && Array.isArray(s.where.cell);
+  function loadMap() {
+    mapx.st = 'load'; mapx.at = Date.now();
+    artBytes('/api/region', 16).then((u8) => {
+      const region = HoennMap.decode(u8.buffer);
+      mapx.st = 'ok'; mapx.on = true;
+      $('mapbox').hidden = false;
+      mapx.view = HoennMap.create($('map'), region, { art: ART, onMark: (k) => { mapx.mark = k ? text(k.n) : ''; paintMap(ui.snap, lang()); } });
+      paintAll();
+    }).catch(() => { mapx.st = 'err'; paintAll(); });
+  }
+  function paintMap(s, L) {
+    if (!s) return;
+    const M = L.map, show = ui.tab === 'map' && hasCell(s);
+    if (show && (!mapx.st || (mapx.st === 'err' && Date.now() - mapx.at > 15000))) loadMap();
+    const v = mapx.view;
+    if (v) { v.update(s); if (show !== mapx.on) { mapx.on = show; v.setActive(show); } }
+    $('mapbox').hidden = mapx.st !== 'ok';
+    $('m-note').hidden = !(show && mapx.st !== 'ok');
+    $('m-note').textContent = mapx.st === 'err' ? M.err : M.load;
+    const k = list(s.where && s.where.marks).filter((x) => x.n === mapx.mark)[0], chip = $('m-chip');
+    chip.hidden = !k;
+    if (k) { chip.className = 'mapchip ' + (k.f ? 'fly' : 'no'); chip.textContent = text(k.n) + ': ' + (k.f ? M.fly : M.no).toLowerCase(); }
+  }
+
   /* ---- the link: one state, and the gem that shows it ---- */
   function linkState() {
     if (net.fails >= 3) return 'down';
@@ -899,7 +1160,15 @@
       safe(measure); // the names changed length
       $('lic').textContent = L.lic;
       $('awake-note').textContent = L.awake.note;
+      const C = L.ctl, M = L.map;
+      $('play').textContent = C.playS; $('play').setAttribute('aria-label', C.play);
+      $('pair-h').textContent = C.play; $('pair-p').textContent = C.hint; $('pair-go').textContent = C.pair; $('forget').textContent = C.forget;
+      $('map').setAttribute('aria-label', M.aria);
+      [['m-in', 'inA'], ['m-out', 'outA'], ['m-fit', 'fitA'], ['m-me', 'meA']].forEach((b) => $(b[0]).setAttribute('aria-label', M[b[1]]));
+      $('m-fit').textContent = M.fit; $('m-me').textContent = M.me;
+      $('lg-me').textContent = M.you; $('lg-fly').textContent = M.fly; $('lg-no').textContent = M.no;
     }
+    $('t-map').hidden = !hasCell(s);
     document.body.dataset.tab = ui.tab;
     TABS.forEach((t) => $('t-' + t).setAttribute('aria-selected', String(t === ui.tab)));
     $('t-battle').classList.toggle('live', !!s && s.scene === 'battle' && ui.tab !== 'battle');
@@ -926,7 +1195,7 @@
     safe(paintShell);
     if (ui.snap && !ui.versionBad) {
       const s = ui.snap, L = lang();
-      [paintParty, paintBattle, paintWhere, paintTrainer, paintBag].forEach((fn) => safe(() => fn(s, L)));
+      [paintParty, paintBattle, paintWhere, paintTrainer, paintBag, paintCtl, paintMap].forEach((fn) => safe(() => fn(s, L)));
     }
     safe(paintNet);
   }
@@ -973,6 +1242,7 @@
     ui.lang = s.lang === 'pt-BR' ? 'pt-BR' : 'en';
     const sig = JSON.stringify([s.scene, s.where, s.party, s.battle, s.bag, isObj(s.trainer) ? [s.trainer.name, s.trainer.money, s.trainer.badges, s.trainer.dex] : 0]);
     if (sig !== lastSig) { lastSig = sig; bump(); }
+    if (ui.tab === 'map' && !hasCell(s)) ui.tab = 'where'; // the Map tab is the PokéNav's
     const opened = autoTab(was, s.scene);
     paintAll();
     if (opened) slide($('p-battle'), 0, tok('--t-fade'));
@@ -981,7 +1251,7 @@
   /* ---- connection: first paint from /api/state, then SSE; polling when SSE keeps failing ---- */
   const getState = () => fetchBody('/api/state', 'json');
 
-  function heard() { net.lastEventAt = Date.now(); net.fails = 0; net.live = true; }
+  function heard() { net.lastEventAt = Date.now(); net.fails = 0; net.live = true; resend(); }
 
   function stop() {
     net.gen++;
@@ -1053,10 +1323,7 @@
 
   /* ---- theme: Auto follows the system, never forces dark ---- */
   const dark = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
-  const keep = {
-    get() { try { return localStorage.getItem('companion-theme'); } catch (e) { try { return sessionStorage.getItem('companion-theme'); } catch (e2) { return null; } } },
-    set(v) { try { localStorage.setItem('companion-theme', v); } catch (e) { try { sessionStorage.setItem('companion-theme', v); } catch (e2) { /* private mode: memory only */ } } }
-  };
+  const keep = { get: () => kv.get('companion-theme'), set: (v) => kv.set('companion-theme', v) };
   function applyTheme() {
     const scheme = ui.theme === 'auto' ? (dark && dark.matches ? 'night' : 'day') : ui.theme;
     root.dataset.scheme = scheme;
@@ -1182,6 +1449,8 @@
     b.body = h('div', null, [b.kinds, b.foes, b.wait, b.vs, b.you, panels.strip]);
     b.appendChild(b.none);
     b.appendChild(b.body);
+    panels.ctl = $('ctl');
+    b.appendChild($('pair')); b.appendChild(panels.ctl); // under the plates
 
     $('rail').addEventListener('click', (e) => {
       const t = e.target.closest ? e.target.closest('.tab') : null;
@@ -1197,6 +1466,22 @@
       if (!card || !wide()) return;
       e.preventDefault();
       if (!card.classList.contains('egg')) { ui.sel = +card.dataset.slot; paintAll(); }
+    });
+    panels.where.addEventListener('click', (e) => {
+      const a = e.target.closest ? e.target.closest('.maplink') : null;
+      if (a) { e.preventDefault(); showTab('map', true); }
+    });
+    $('pair-f').addEventListener('submit', (e) => { e.preventDefault(); doPair($('pin').value.trim()); });
+    $('pin').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, ''); });
+    $('play').addEventListener('click', () => { showTab('battle', true); $('pin').focus(); });
+    $('forget').addEventListener('click', () => {
+      const t = auth.tok;
+      setTok('', 0);
+      paintAll();
+      if (t) post('/api/unpair', {}, t).then(() => {}, () => {});
+    });
+    [['m-in', (v) => v.step(1)], ['m-out', (v) => v.step(-1)], ['m-fit', (v) => v.fitView()], ['m-me', (v) => v.me()]].forEach((b) => {
+      $(b[0]).addEventListener('click', () => { if (mapx.view) b[1](mapx.view); });
     });
     $('theme').addEventListener('click', () => setTheme(THEMES[(THEMES.indexOf(ui.theme) + 1) % THEMES.length], true));
     $('awake').addEventListener('click', toggleAwake);
@@ -1221,6 +1506,8 @@
       if (document.hidden) return;
       if (net.lastEventAt && Date.now() - net.lastEventAt > DEAD_MS) connect(); // not even a heartbeat
       paintNet();
+      if (pair.until) repaint(); // the lockout's countdown
+      if (ui.sent && Date.now() - ui.sent.t > 8000) { ui.sent = null; repaint(); } // the console never answered: the buttons come back
       if (Date.now() - lastChange > 60000) document.body.classList.add('dim');
     }, 1000);
 

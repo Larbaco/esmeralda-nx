@@ -22,7 +22,7 @@
   --line: #46627c; --frame-hi: #c9dae8; --rule-line: var(--frame-hi);
   --brand: #087f52; --brand-ink: #fff; --brand-deep: #065a3d;
   --c-party: #087f52; --on-party: #fff; --c-battle: #c93a22; --on-battle: #fff;
-  --c-where: #2468b3; --on-where: #fff; --c-trainer: #f0b92e; --on-trainer: #0f1f19;
+  --c-where: #2468b3; --on-where: #fff; --c-map: #6b3fa0; --on-map: #fff; --c-trainer: #f0b92e; --on-trainer: #0f1f19;
   --bag-m: #2f6286; --bag-f: #a23c6c; --on-bag: #fff;
   --hp-track: #d5ddd8; --hp-outline: #2b3f38;
   --faint-bg: #fbebc2; --faint-line: #9a6a12;
@@ -32,6 +32,8 @@
   --eff1-bg: #d3f2dd; --eff1-ink: #0b5d27; --eff2-bg: #ffe6c2; --eff2-ink: #7a3d00;
   --eff3-bg: #f6d3d0; --eff3-ink: #8e1b14; --eff4-bg: #dde4f0; --eff4-ink: #2c3a52;
   --badge-on: #ffc93c; --badge-on-ink: #6b4a00;
+  /* the map's own colours (map.js draws the same): they do not change with the theme */
+  --map-sea: #cfe0f4; --map-fly: #c4161c; --map-no: #4a5568; --map-me: #ffd400; --map-ink: #161616;
 
   /* the game's own HP bar: a light row over a darker body, per colour */
   --g-light: #7af0b0; --g-body: #25b26b; --y-light: #ffee7a; --y-body: #e3b80a;
@@ -69,7 +71,7 @@
   --line: #6f93ad; --frame-hi: #2b4256;
   --brand: #3ccb8c; --brand-ink: #06241a; --brand-deep: #7fe3b5;
   --c-party: #3ccb8c; --on-party: #06130e; --c-battle: #ff7058; --on-battle: #06130e;
-  --c-where: #5ca3f0; --on-where: #06130e; --c-trainer: #f4c54a; --on-trainer: #06130e;
+  --c-where: #5ca3f0; --on-where: #06130e; --c-map: #b99cf0; --on-map: #06130e; --c-trainer: #f4c54a; --on-trainer: #06130e;
   --bag-m: #6fa8d6; --bag-f: #e58ab2; --on-bag: #06130e;
   --hp-track: #0a1410; --hp-outline: #6f93ad;
   --faint-bg: #33270e; --faint-line: #d6a641;
@@ -102,7 +104,7 @@
 @media (prefers-contrast: more) { :root, :root[data-scheme] { --rule: 3px; --chip-ring: 2px; --ink-2: var(--ink); --ink-3: var(--ink); } }
 @media (prefers-reduced-motion: reduce) {
   :root { --t-tick: 0ms; --t-page: 0ms; --t-fade: 0ms; --t-flash: 0ms; --t-hp: 0ms; --t-bob: 0ms; --t-gem: 0ms; }
-  .ico .icon, .gem, .more { animation: none !important; }
+  .ico .icon, .gem, .more, .spin { animation: none !important; }
 }
 
 /* the 18 type chips (ids as the snapshot's `types` list) and the status chips: fill, then text */
@@ -161,7 +163,7 @@ body.dim .top, body.dim .rail { filter: brightness(.7); }
 main { max-width: 1240px; margin: 0 auto; }
 body.stale main { opacity: .55; }
 .panel { display: none; padding: var(--gap) var(--pr) 4px var(--pl); }
-body[data-tab="party"] #p-party, body[data-tab="battle"] #p-battle, body[data-tab="where"] #p-where,
+body[data-tab="party"] #p-party, body[data-tab="battle"] #p-battle, body[data-tab="where"] #p-where, body[data-tab="map"] #p-map,
 body[data-tab="trainer"] #p-trainer, body[data-tab="bag"] #p-bag { display: block; }
 body.nodata .panel { display: none !important; }
 .foot { padding: calc(var(--gap) * 1.5) var(--pr) 8px var(--pl); display: grid; gap: 8px; justify-items: start; }
@@ -476,7 +478,60 @@ h4 { margin: 0 0 6px; font: 400 var(--fs-micro)/1.2 var(--font-micro); text-tran
 .notice { max-width: 720px; margin: 0 auto 12px; padding: 12px 14px; border-radius: var(--r-btn); font-weight: 700; background: var(--warn-bg); color: var(--warn-ink); border: var(--rule) solid var(--faint-line); }
 .bagwrap { max-width: 720px; margin: 0 auto; }
 
-/* ---- the tab bar: five round colour-coded buttons, at the bottom (a rail at the left on a short landscape phone
+/* ---- phone control: the PIN box and the touch menu (docs/COMPANION.md 11.9) ---- */
+.pair, .ctl { max-width: 720px; margin: var(--gap) auto 0; }
+.pair { padding: 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.pair h3 { margin: 0; font: 600 var(--fs-nick)/1.15 var(--font-pixel); }
+.pairf { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pairf label { flex: 1 0 100%; font-size: var(--fs-small); font-weight: 700; color: var(--ink-2); }
+.pairf input {
+  flex: 1 1 8em; min-width: 0; min-height: 48px; padding: 0 12px; text-align: center; letter-spacing: .25em; color: var(--ink);
+  background: var(--surface-2); border: var(--rule) solid var(--line); border-radius: var(--r-btn); font: 600 var(--fs-big)/1 var(--font-pixel);
+}
+.btn:disabled { opacity: .55; cursor: default; }
+.err { margin: 0; padding: 8px 12px; border-radius: var(--r-btn); background: var(--err-bg); color: var(--err-ink); font-weight: 700; font-size: var(--fs-small); }
+.ctl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.pair, .ctl { scroll-margin: calc(var(--top-h) + 8px) 0 calc(var(--rail-h) + var(--sab) + 16px); }
+.ask { margin: 0; font: 600 var(--fs-nick)/1.2 var(--font-pixel); overflow-wrap: anywhere; }
+.plate.ask { outline: 3px solid var(--brand); outline-offset: 2px; }
+.mgrid { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mgrid.k-action { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+.mbtn {
+  min-width: 56px; min-height: 56px; padding: 8px 12px; display: grid; gap: 2px; align-content: center; justify-items: center; text-align: center; cursor: pointer;
+  border: var(--rule) solid var(--line); border-radius: var(--r-btn); background: var(--surface); color: var(--ink); font: 800 var(--fs-body)/1.2 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+.mbtn small { font-size: var(--fs-small); font-weight: 700; color: var(--ink-2); }
+.mbtn.fight { min-height: 76px; background: var(--brand); border-color: var(--brand); color: var(--brand-ink); font-size: var(--fs-big); }
+.mbtn.armed { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--faint-line); }
+.mbtn:disabled { opacity: .55; cursor: default; }
+.mbtn:not(:disabled):active { transform: scale(.97); }
+.mbtn.mv, .mbtn.tg { justify-items: stretch; text-align: left; }
+.mbtn.mv { border-left: 8px solid var(--c, var(--line)); }
+.mbtn.dry { opacity: .7; }
+.mbtn .top1 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 6px; }
+.mbtn .side { font-size: var(--fs-small); font-weight: 700; color: var(--ink-2); }
+.mbtn.back { min-height: 44px; justify-self: start; padding: 0 22px; }
+.mbtn.bad { animation: badf var(--t-flash) linear 2; }
+@keyframes badf { 50% { background: var(--err-bg); color: var(--err-ink); } }
+.sent { margin: 0; font-size: var(--fs-small); font-weight: 700; color: var(--ink-2); }
+.spin { display: inline-block; vertical-align: middle; width: 18px; height: 18px; margin-right: 10px; border: 3px solid var(--line); border-top-color: var(--brand); border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- the Map tab: map.js draws the canvas ---- */
+.mapbox { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.mapcv { display: block; width: 100%; aspect-ratio: 8 / 5; max-height: 72vh; max-height: 72dvh; background: var(--map-sea); border: var(--frame) solid var(--line); border-radius: var(--r-panel); }
+.mapbar { display: flex; gap: 8px; }
+.mapbar .btn { flex: 1 1 0; min-width: 44px; padding: 6px 4px; }
+.mapchip { margin: 0; padding: 8px 12px; display: flex; align-items: center; gap: 10px; overflow-wrap: anywhere; font-weight: 800; background: var(--surface); border: var(--rule) solid var(--line); border-radius: var(--r-btn); }
+.sw, .mapchip::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 3px; background: var(--map-sea); border: 3px solid var(--map-fly); }
+.mapchip.no::before, .sw.no { border: 3px dashed var(--map-no); }
+.sw.me { border: 2px solid var(--map-ink); border-radius: 50%; background: var(--map-me); }
+.maplg { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--fs-small); font-weight: 700; color: var(--ink-2); }
+.maplg li { display: flex; align-items: center; gap: 8px; }
+.maplink { display: inline-flex; align-items: center; margin-top: 12px; text-decoration: none; }
+
+/* ---- the tab bar: six round colour-coded buttons (the Map's is there with the PokéNav), at the bottom (a rail at the left on a short landscape phone
    and on a wide landscape screen, below) ---- */
 .rail {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; justify-content: space-around; gap: 2px;
@@ -493,6 +548,7 @@ body.nodata .rail { display: none; }
 .tab .lbl { white-space: nowrap; text-align: center; font-size: calc(var(--fs-tab) * var(--tab-fit, 1)); }
 .tab[data-tab="battle"] { --ac: var(--c-battle); --on: var(--on-battle); }
 .tab[data-tab="where"] { --ac: var(--c-where); --on: var(--on-where); }
+.tab[data-tab="map"] { --ac: var(--c-map); --on: var(--on-map); }
 .tab[data-tab="trainer"] { --ac: var(--c-trainer); --on: var(--on-trainer); }
 .tab[data-tab="bag"] { --ac: var(--bag); --on: var(--on-bag); }
 .disc {
@@ -523,13 +579,17 @@ body.nodata .rail { display: none; }
   main { display: grid; grid-template-columns: var(--list-w) minmax(0, 1fr); gap: 0 var(--gap); align-items: start; padding-top: var(--gap); }
   .panel { padding: 0 var(--pr) 4px 0; }
   #p-party { display: block; grid-column: 1; grid-row: 1 / span 4; margin-left: var(--pl); border-radius: var(--r-panel); padding: var(--gap); border: var(--rule) solid var(--rule-line); }
-  body[data-tab] #p-battle, body[data-tab] #p-where, body[data-tab] #p-trainer, body[data-tab] #p-bag, body[data-tab] #p-detail { display: none; }
+  body[data-tab] #p-battle, body[data-tab] #p-where, body[data-tab] #p-map, body[data-tab] #p-trainer, body[data-tab] #p-bag, body[data-tab] #p-detail { display: none; }
   body[data-tab="party"] #p-detail, body[data-tab="battle"] #p-battle, body[data-tab="bag"] #p-bag,
   body[data-tab="where"] #p-where, body[data-tab="where"] #p-trainer, body[data-tab="trainer"] #p-where, body[data-tab="trainer"] #p-trainer { display: block; grid-column: 2; }
+  /* the Map tab: the map takes the right pane, the place's card and the trail replace the party at the left */
+  body[data-tab="map"] #p-party, body[data-tab="map"] .maplink { display: none; }
+  body[data-tab="map"] #p-where { display: block; grid-column: 1; grid-row: 1; margin-left: var(--pl); }
+  body[data-tab="map"] #p-map { display: block; grid-column: 2; grid-row: 1; }
   body[data-tab="trainer"] #p-trainer { order: -1; }
   body[data-tab="trainer"] #p-trainer, body[data-tab="trainer"] #p-where { grid-row: auto; }
   /* the pane that is alone at the right stays in view while the party scrolls, and scrolls by itself if it is taller than the screen */
-  body[data-tab="party"] #p-detail, body[data-tab="battle"] #p-battle, body[data-tab="bag"] #p-bag {
+  body[data-tab="party"] #p-detail, body[data-tab="battle"] #p-battle, body[data-tab="bag"] #p-bag, body[data-tab="map"] #p-map {
     position: sticky; top: calc(var(--top-h) + var(--gap)); align-self: start; overflow-y: auto; overscroll-behavior: contain;
     max-height: calc(100vh - var(--top-h) - var(--rail-h) - var(--sab) - 2 * var(--gap));
     max-height: calc(100dvh - var(--top-h) - var(--rail-h) - var(--sab) - 2 * var(--gap));
@@ -550,7 +610,7 @@ body.nodata .rail { display: none; }
   body.nodata { padding-left: 0; }
   .top { position: static; min-height: 48px; }
   .rail {
-    top: 0; right: auto; bottom: 0; left: 0; flex-direction: column; justify-content: flex-start; gap: 8px; width: max-content; min-width: var(--rail-w);
+    top: 0; right: auto; bottom: 0; left: 0; flex-direction: column; justify-content: flex-start; gap: 4px; width: max-content; min-width: var(--rail-w);
     padding: calc(6px + var(--sat)) 6px calc(6px + var(--sab)) calc(6px + var(--sal)); overflow-y: auto; overscroll-behavior: contain;
     border: var(--frame) solid var(--line); border-left: 0; border-top: 0; border-bottom: 0; border-radius: 0 18px 18px 0;
     box-shadow: inset -2px 0 0 var(--frame-hi);
@@ -562,7 +622,8 @@ body.nodata .rail { display: none; }
 /* a very short screen: the tab names stay for a screen reader and the buttons shrink to their discs */
 @media (orientation: landscape) and (max-height: 360px) {
   .tab .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .tab { min-height: 48px; }
+  .rail { gap: 0; }
+  .tab { min-height: 44px; } /* six of them (the Map's is there with the PokéNav) fit between a camera's inset and the gesture bar */
 }
 
 /* a short landscape screen: tighter cards, the smaller pictures */
