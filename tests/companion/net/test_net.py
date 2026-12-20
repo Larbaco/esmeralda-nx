@@ -1542,6 +1542,8 @@ def sc_ctl_pair(ctx):
     got = raw_exchange(port, f"POST /api/pair HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nContent-Type: application/json\r\nTransfer-Encoding: chunked\r\n\r\n10\r\n".encode() + b'{"pin":"482916"}\r\n0\r\n\r\n')
     r.check("a chunked body (no Content-Length) is 411", got.status == 411, got.raw[:80])
 
+    srv.seen(r"companion: pair ok peer=127\.0\.0\.1 token=#0", timeout=10.0)
+    srv.seen(r"companion: pair wrong peer=127\.0\.0\.1", timeout=10.0)
     log = "\n".join(line for _, line in srv.lines)
     r.check("the log says pair ok and pair wrong, with the token's slot and never its text",
             all(w in log for w in ("pair ok peer=127.0.0.1 token=#0", "pair wrong peer=127.0.0.1")) and tok not in log and tok2 not in log)
@@ -1572,6 +1574,8 @@ def sc_ctl_lock(ctx):
     got = pair(port, source="127.0.0.6")
     r.check("ten wrong PINs from anybody lock pairing for everybody (429, a long Retry-After)",
             got.status == 429 and int(got.headers.get("retry-after", 0)) > 800, got.raw[:200])
+    srv.seen(r"companion: pair peer-lock peer=127\.0\.0\.2", timeout=10.0)  # the log is read by a thread that can lag on a loaded machine
+    srv.seen(r"companion: pair global-lock", timeout=10.0)
     log = "\n".join(line for _, line in srv.lines)
     r.check("the log says peer-lock and global-lock, with the address and the count", all(w in log for w in ("pair peer-lock peer=127.0.0.2", "pair global-lock")))
     r.check("the PIN is in no line of the log", PIN not in log)

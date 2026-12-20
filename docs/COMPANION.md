@@ -10,7 +10,7 @@ the OLED (9). The phase 1 listener (`platform/companion_probe.c`) and its script
 are gone; its measurements stay in section 3 as history (the scripts are in
 `git show 0fd2efa`).
 
-v2 (section 11, designed 2026-12-19 with a running prototype on the branch `companion-v2`, not built on `main`) adds the Hoenn map
+v2.0 (section 11, designed 2026-12-19 with a running prototype, built the same day: 11.15) adds the Hoenn map
 and phone control of the battle menus (the moves, the target in doubles, the action menu) behind a mandatory PIN.
 
 v1.1 (section 1.2) added the game's own window frame, the front pictures, item icons and
@@ -1227,7 +1227,7 @@ polling fallback (`net`, `e2e`, `page`), the visual pass (5.9), the NRO under
 Ryujinx (`run-nx.sh`) and the frame cost (section 7). Left: the owner's OLED
 test (section 9).
 
-Roadmap, in the order the research note gave (v1.1 was built on 2026-12-19, section 1.2; v2 is not):
+Roadmap, in the order the research note gave (v1.1 and v2.0 were built on 2026-12-19, sections 1.2 and 11.15):
 
 - **v1.1 (built 2026-12-19, section 1.2; the text below is the plan it was built from):**
   the game's front sprites, 24 px item icons and the trainer picture
@@ -1241,15 +1241,15 @@ Roadmap, in the order the research note gave (v1.1 was built on 2026-12-19, sect
   caught); a client-side trail of recent places; a QR code of the address drawn
   by the host overlay that draws the speed digits, with the theme in its URL;
   stat stages once the snapshot carries them; the trainer card's tier color.
-- **v2 (designed and proved 2026-12-19, section 11; not built):** the Hoenn map from the game's own tables (the picture,
+- **v2.0 (built 2026-12-19, section 11, as built in 11.15; the text below is the plan it was built from):** the Hoenn map from the game's own tables (the picture,
   the player's icon, the towns and landmarks the game marks, pan and zoom; read from the owner's ROM at runtime, no art in the
   repo) and **phone control of the battle menus** (the move menu with type, PP and the effectiveness icon, the target choice
   in doubles, FIGHT and RUN; BAG and POKEMON only open the console's own menus; text, items and the party stay on the console),
   as synthetic A, B and D-pad presses through the input layer, behind a separate PHONE CONTROL toggle (OFF by default) and a
   mandatory PIN of 6 digits made and shown by the console (decided by the owner on 2026-12-18; 11.6): no input route answers
   without it, the read-only pages stay as in v1.1, and the original game's gates stay byte for byte with control OFF.
-  Phases P0 to P6, each ending in a gate: 11.12. **v2.1:** the party menu from the phone (switching), the prompts that wait for A, names of
-  every place on the map. **v2.2:** the local area map (ORAS's AreaNav) with a fog of war, after the map zoom-out (11.8.5).
+  Phases P0 to P6, each ending in a gate: 11.12. **v2.1:** the party menu from the phone (switching), an A button for the prompts that wait for it (known prompts only: level-up, learn
+  move, next POKEMON; the owner may change this), names of every place on the map. **v2.2:** the local area map (ORAS's AreaNav) with a fog of war, after the map zoom-out (11.8.5).
   Later still: a Pokedex browser (seen species) and the Match Call and rematch list.
 - **Not planned:** Amie/Refresh petting and friendship meters (hidden by the
   game), chatter in the style of the Rotom Dex, Roto Loto, Poke Finder, the PSS
