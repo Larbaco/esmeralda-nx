@@ -2120,4 +2120,70 @@ persistence are built (patches 0273, 0274); Ryujinx was run (11.15.3).
 
 ### 11.15 As built (v2.0, 2026-12-19)
 
-@@BUILT@@
+Branch `companion-v2`, merged into `p1-build` and `main` (the commit is in `docs/NEXT.md`). The design above was followed. Written from the
+code and the runs of 2026-12-19; "measured" is a run of that day on this host, Ryujinx or the host build, "UNVERIFIED" is what only the
+console can say (the owner's OLED test, 9.1).
+
+#### 11.15.1 What was built, phase by phase
+
+| Phase | Built | Proof (all in the `companion` group of `tools/perf-gates.sh` unless said) |
+|---|---|---|
+| P0 | `docs/companion.schema.json` and `tools/companion/check-schema.py` take `ctl`, the battler ids `b`, `where.cell` and `where.marks` (`--control on|off`; a question's fields must agree with its kind) | `state.sh`; every fixture, and `tests/companion/fixtures/control/` (made by `make_ctl_fixtures.py`) |
+| P1 | settings `companion_control` and the line `companion_pin=` of `settings.txt`; patches 0273 (the setting, `PlatformCompanionPin`, `PlatformCompanionNewPin`) and 0274 (PHONE CONTROL, PIN, NEW PIN rows, EN and PT-BR); the PIN is made by `auth_pin_make` from `companion_os_random` | `tests/settings/run.sh` section 12 (pictures in `docs/evidence/settings/`, the first seven lines at scroll 0, the header and the QOL page unchanged), `auth_test.c` (the draw is uniform, rejects the tail), the PIN in no log line and in no file of a run but `settings.txt` |
+| P2 | `companion_auth.c`, the POST body phase, `/api/pair`, `/api/do`, `/api/unpair`, `Retry-After`, the origin, content-type and size rules, the flat JSON parser | `net.sh`: `auth_test` under ASan and UBSan, the scenarios `ctl-off`, `ctl-pair`, `ctl-lock`, `ctl-do`, `ctl-kill` against a fake game thread (`tests/companion/net/control_stub.c`), the POST parser fuzzed with every prefix (150,000 bodies) |
+| P3 | `companion_control.c` (the rings, the executor, the question numbers, the key log), `input_synthetic`, the `ctl` snapshot, `ESM_KEYLOG`, the late-command rule, the kill from the server thread to the game thread | `ctl.sh` (single and double battle won from HTTP; the replay of its key log as plain buttons is the same game), `ctl-state.sh` (under gdb) |
+| P5 | `companion_state_region`, `GET /api/region`, `where.cell`, `where.marks` | `region.py` (the answer equals pret's gbagfx and tables), `expect_region.py` (the marks against the save's flags and `GetMapsecType`, the cell at 30 places) |
+| P4, P5b | the page: pairing panel, touch menus, the Map tab (`web/companion/map.js`) | @@UI@@ |
+| P6 | the NRO under Ryujinx, the frame-cost A/B, the owner's script (9.1) | @@NX@@ |
+
+#### 11.15.2 What differs from the design above
+
+- **Settled decisions** (11.13): 1 to 8 as the table there says; each is where 11.15.1 and section 10 say.
+- **Labels, measured** with `tools/translation/textlib.py` (dots of the normal font): `PHONE CONTROL` 75, **`CONTROLE REMOTO` 87**
+  (the working name `CONTROLE CELULAR` is 93, over the 92 of the QOL rows, so it was dropped), `NEW PIN` 39, `NOVO PIN` 45, the header warnings
+  `ANYONE WITH THE PIN CAN PLAY` 153 and `QUEM TEM O PIN PODE JOGAR` 135 (the header takes about 190), `NEW PIN NEEDED` 78 and
+  `NOVO PIN NECESSÁRIO` 108 (the PIN row's value zone is 134 wide).
+- **The PIN row**: the cursor skips it (it is only shown), so "on PIN" cannot happen; the digits show while the cursor is on PHONE CONTROL **or on
+  NEW PIN**, dots (the charmap has no asterisk) elsewhere. NEW PIN is faded and skipped while control is OFF. The page has 12 rows
+  (11 and CANCEL). The two pictures of the bottom of the page were regenerated; the top ones were not.
+- **The kill, whole**: the server thread turns control off at once for every thread (`companion_control_kill`), and the game thread, which owns
+  the settings, at its next frame turns the setting OFF, drops the `companion_pin=` line and the PORT page says NEW PIN NEEDED. Turning control
+  ON again makes a new PIN. A PORT page that is open follows by itself (polled with the ADDRESS row). `ctl-state.sh` runs this half under gdb.
+- **No PIN at all** (control cannot be on without one; a hand-edited file with control on and no PIN makes one at boot) is `403 {"e":"off"}`,
+  not a kill.
+- **The token** is compared at its fixed 26 characters; a command costs one of the token's 20 even when its body is refused (a flood of bad
+  bodies is a flood).
+- **The executor reads the move at the cursor from the party Pokemon**, as pret's `HandleInputChooseTarget` does for the "user may be chosen"
+  rule (11.2.2 said `gBattleMons`; a Mimic or a Transform would have parted them). `ctl-state.sh` compares the offered set with the game's own cycle,
+  for the four moves and for a move whose flags allow the user.
+- **`ctl.last.r` is `run` while a command is being pressed**, then `done`, `abort-state`, `abort-timeout` or `abort-stuck` (the schema has all five).
+- **The symbol lookup** is done at the toggle (`companion_control_set_enabled(true)`), never in a frame: the executor's frame costs a mean of
+  29 to 49 ns with no question and 260 to 420 ns with one (host, `ctl cost:`), the maximum under 0.1 ms.
+- **Log lines for refused commands** are the first 20 and then one a minute, with the count refused since; accepted commands, keys and ends are
+  every one a line.
+- **The marks' section ids** are the game's list order: the sixteen towns and cities are 0 to 15, the Battle Frontier is 58 and the Southern
+  Island 73 (the JSON file's order, not the numbers a guess gives).
+- **Tests the design named and the product has under other names**: `tests/companion/ctl.sh` (+ `ctl.py`), `ctl-state.sh` (+ `ctl_state.py`,
+  `ctl-state.gdb`, `ctl-kill.gdb`), `region.py`, `expect_region.py`, `map-test.mjs`, `fake_region.py` (a made-up region payload with the
+  game's layout and tiles of its own, so the page's tests hold none of the game's art), the mock server's `--control`.
+- **The `ctl.sh` run's key stream** (`single-keys.replay`) and its final snapshot are what `tests/companion/ctl-nx.py` plays in the NRO.
+- **`--companion-port` is needed in headless tests** (a server only runs with COMPANION on); they write `companion_control=on` and
+  `companion_pin=482916` to the run's `settings.txt`.
+
+#### 11.15.3 Cut and deferred
+
+- **An A button on the phone** (decision 5): v2.1, for known prompts only. The page says "continue on the console".
+- **Route names on the map** (decision 7): v2.1; **the local area map** (decision 8): v2.2 with a fog of war.
+- **HMAC-signed requests** (decision 1): not built; the PIN and the token cross the Wi-Fi in clear (11.6.4).
+- **BAG and POKéMON from the phone**: only open the console's menu; the party menu (switching) is v2.1.
+- **The Ryujinx run of the whole G2 with phone commands pressing keys** was not done: G2's key script plays its own game, so v2play's phone
+  sends commands that cannot act (a question number that is never the open one); the presses are measured in the live battle run instead (11.15.5).
+
+#### 11.15.4 Gates
+
+@@GATES@@
+
+#### 11.15.5 Frame cost
+
+@@FRAMES@@
+
