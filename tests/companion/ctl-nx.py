@@ -45,7 +45,8 @@ class Nx:
         self.start = time.time()
         self.out = OUT / label
         self.ryu = subprocess.Popen([str(ROOT / "tools/ryu-run.sh"), "--nro", str(NRO), "--out", str(self.out / "ryu"), "--args", args,
-                                     f"ctl-nx-{label}", "900", ""], stdout=open(OUT / f"{label}-ryu.out", "w"), stderr=subprocess.STDOUT)
+                                     f"ctl-nx-{label}", "900", ""], stdout=open(OUT / f"{label}-ryu.out", "w"), stderr=subprocess.STDOUT,
+                                    start_new_session=True)
         self.dir = None
 
     def wait_for(self, fn, timeout):
@@ -81,6 +82,13 @@ class Nx:
         m = self.wait_for(lambda: re.search(r"companion: listening 0\.0\.0\.0:(\d+)", self.boot()), 120)
         return int(m.group(1)) if m else None
 
+    def kill(self):
+        """The whole tree of the run (ryu-run.sh, xvfb-run, Ryujinx): killing the script alone leaves the emulator running."""
+        try:
+            os.killpg(self.ryu.pid, 15)
+        except (ProcessLookupError, PermissionError):
+            pass
+
     def finish(self):
         rc = self.ryu.wait(timeout=900) if self.ryu.poll() is None else self.ryu.returncode
         time.sleep(1)
@@ -110,17 +118,17 @@ OUT.mkdir(parents=True)
 save = (HOST / "run/ctl.sav").read_bytes()
 
 # ---- A. a battle from HTTP at the NRO's own pace -----------------------------------------------------------------
-settings = f"companion_control=on\ncompanion_pin={PIN}\n"
+settings = f"companion=on\ncompanion_control=on\ncompanion_pin={PIN}\n"
 files = {"companion-ctl.sav": save, "companion-ctl.txt": settings, "companion-ctl.replay": (HERE / "ctl.replay").read_text()}
 nx = Nx("live", files, f"--headless --save {GUEST}/companion-ctl.sav --settings {GUEST}/companion-ctl.txt --replay {GUEST}/companion-ctl.replay")
 check("A the NRO started in Ryujinx", bool(nx.started()))
 if not nx.dir:
-    nx.ryu.kill()
+    nx.kill()
     sys.exit(1)
 port = nx.port()
 check("A the guest listens", port is not None)
 if port is None:
-    nx.ryu.kill()
+    nx.kill()
     sys.exit(1)
 phone = ctl.Phone(port)
 st, body = ctl.post(port, "/api/pair", {"pin": "000000"})
@@ -192,12 +200,12 @@ files = {"companion-keys.sav": save, "companion-keys.txt": "companion=on\n", "co
 nx = Nx("keys", files, f"--headless --save {GUEST}/companion-keys.sav --settings {GUEST}/companion-keys.txt --replay {GUEST}/companion-keys.replay")
 check("B the NRO started in Ryujinx", bool(nx.started()))
 if not nx.dir:
-    nx.ryu.kill()
+    nx.kill()
     sys.exit(1)
 port = nx.port()
 check("B the guest listens", port is not None)
 if port is None:
-    nx.ryu.kill()
+    nx.kill()
     sys.exit(1)
 check("B the replay of the host's keys reached its end", nx.wait_for(lambda: re.search(r"# KEYS-END", nx.stdout()), 600) is not None)
 time.sleep(1.0)

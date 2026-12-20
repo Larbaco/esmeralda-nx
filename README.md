@@ -34,9 +34,16 @@ to start without it.
 - **Companion app, off by default.** OPTION → PORT OPTION → COMPANION serves a
   page on your Wi-Fi, like the 3DS's lower screen: open the address shown under
   it on a phone or tablet to see the party, the battle, the place, the trainer
-  card and the bag, live, in English or Português. It is read-only and answers
-  only devices on the console's own network; anyone on that Wi-Fi can watch
-  while it is on (`docs/COMPANION.md`).
+  card and the bag, live, in English or Português, and a Map tab with the Hoenn
+  map once you have the PokéNav (the picture is read from your ROM at start-up,
+  like every other asset). It answers only devices on the console's own network;
+  anyone on that Wi-Fi can watch while it is on. By default it is read-only.
+  PHONE CONTROL, a second switch under it (off by default), lets a phone play the
+  battle menus: FIGHT, the moves and the target (RUN asks twice; BAG and POKéMON
+  only open the console's own menu, and text that waits for A waits for the
+  console). The console makes a six-digit PIN and shows it on that page; the phone
+  sends it once. The PIN is kept in plain text in `settings.txt`, so do not share
+  that file (`docs/COMPANION.md`).
 - **mGBA-compatible saves.** The save is the cartridge's 128 KiB flash
   image, so it continues in mGBA (or on a cartridge) and back.
 - **Assets from your ROM.** The program checks the ROM's SHA-1 and copies
@@ -70,8 +77,9 @@ If no ROM matches, the Switch shows an error that names the folder.
 | Y | bag |
 
 In OPTION, press R for the second page, **PORT OPTION**: SCREEN,
-FILTER, LANGUAGE, SPEED STEP, REMAP BUTTONS, RESET BUTTONS and COMPANION (the page
-scrolls; the address to open on a phone shows under it), and R again
+FILTER, LANGUAGE, SPEED STEP, REMAP BUTTONS, RESET BUTTONS, COMPANION (the page
+scrolls; the address to open on a phone shows under it), PHONE CONTROL with its PIN
+and NEW PIN, and R again
 for **QOL**: L/R BAG POCKET and EFFECTIVENESS, both OFF by default. L goes
 back a page. They are kept in `sdmc:/switch/esmeralda-nx/settings.txt`,
 never in the save.

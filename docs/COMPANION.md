@@ -1369,7 +1369,7 @@ Decisions taken designing v2 (2026-12-19; the whole design is section 11, each o
 24. **The map is read-only, part of COMPANION, from the game's tables by symbol name; the local area map waits for a fog of war**:
     `companion_state_region`, `put_region`, `/api/region` (11.8).
 
-## 11. v2: the Hoenn map and phone control (designed 2026-12-19, prototype on branch `companion-v2`)
+## 11. v2: the Hoenn map and phone control (designed 2026-12-19, built 2026-12-19 on branch `companion-v2`; 11.15 says what was built)
 
 Owner's requests of 2026-12-19, after v1.1 worked on the OLED: "I want to use the attacks straight from the
 companion, like the 3DS's second screen" (the owner decided on 2026-12-18 that v2 has phone control and that a PIN is
@@ -2036,7 +2036,24 @@ additions from both: merge in the order below).
 
 An intermediate release after P5b (the map alone) is fine.
 
-### 11.13 Open decisions for the owner, with the recommendation
+### 11.13 Decisions, and the ones still open
+
+**Settled by the orchestrator on 2026-12-19, taking the designer's recommendations** (the owner may change any of them; each is where
+11.15 says it lives):
+
+| # | Decision | Where |
+|---|---|---|
+| 1 | Plain HTTP, the PIN and the token in the clear, in v2.0. No HMAC | 11.6.4 |
+| 2 | The PIN is made by the console, with a NEW PIN action | 11.6.1, patch 0274 |
+| 3 | The PIN is stored in plain text in `settings.txt`; the settings log line masks it | 11.6.1, `settings.c` |
+| 4 | BAG and POKéMON are buttons that only open that menu on the console | 11.1.1, 11.9 |
+| 5 | **No A button on the phone to advance text in v2.0.** Queued for v2.1, for known prompts only (level-up, learn move, next POKéMON). The owner may change this | 11.1.1 |
+| 6 | RUN asks for a second tap on the page | 11.9 |
+| 7 | Route names on the map: v2.1 | 11.8.4 |
+| 8 | The local area map: v2.2, with a fog of war | 11.8.5 |
+
+The text below is the list as the design had it, with the recommendations; 9 to 11 were not put to the orchestrator and stand as written
+(the Map tab needs the PokeNav; the labels are measured in 11.15; both griefing locks stay).
 
 1. **Plain PIN over HTTP, or HMAC-signed requests?** Plain protects against guests and web pages, not against a
    member of the Wi-Fi reading its traffic. *Recommend plain for v2.0*; the blast radius is the battle menus and

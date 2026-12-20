@@ -63,8 +63,16 @@ A, use R. Use ↑/↓ para escolher a linha e ←/→ para trocar o valor.
   abaixo mostra um endereço (por exemplo 192.168.1.5:8765). Abra-o no
   navegador de um celular ou tablet na MESMA rede Wi-Fi para ver a equipe, a
   batalha, o local, o treinador e a mochila ao vivo (docs/COMPANION.md).
-  Só mostra, não controla o jogo. Qualquer aparelho nessa rede pode ver
-  enquanto estiver ligada. Cada passo do teste no console está na seção 9 do
+  Qualquer aparelho nessa rede pode ver enquanto estiver ligada. Só mostra:
+  ela não controla o jogo. A aba Mapa mostra Hoenn quando você tem o PokéNav.
+- CONTROLE REMOTO (PHONE CONTROL), desligado de início: deixa um celular
+  escolher LUTAR, os golpes e o alvo nas batalhas (FUGIR pede um segundo toque;
+  BOLSA e POKÉMON só abrem o menu no console, e o texto que espera A continua
+  no console). O console cria um PIN de seis dígitos e o mostra na linha PIN
+  quando o cursor está em CONTROLE REMOTO ou NOVO PIN; o celular o envia uma vez.
+  NOVO PIN troca o PIN e encerra todos os pareamentos. O PIN fica em texto
+  puro no settings.txt: não compartilhe esse arquivo. Quem tem o PIN joga as
+  batalhas; desligado, nada disso existe. Cada passo do teste no console está na seção 9 do
   docs/COMPANION.md; as linhas "companion:" do boot.log dizem o que houve.
 Essas opções valem para todos os perfis e ficam em
 sd:/switch/esmeralda-nx/settings.txt, separadas do save.
