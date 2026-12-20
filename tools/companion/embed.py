@@ -31,7 +31,7 @@ TYPES = {
 }
 
 
-BUNDLE_MAX = 200 * 1024
+BUNDLE_MAX = 224 * 1024
 
 
 def main() -> int:

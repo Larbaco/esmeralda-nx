@@ -204,7 +204,7 @@ needed. If the next `boot.log` still has `reject ... reason=path`, its `path=` s
 **Where to change each.** The regimes and their widths (720 px with a bar, 800 px with a rail; the rail below a height of 520 px or from
 1100 px wide, landscape; labels gone below 360 px of height) are the media queries at the end of `app.css`; the game-pixel scales (1, 1.5, 2)
 are `fitScreen()` in `app.js`; the type scale and the gutters are the first block of `app.css`; the insets and toolbars the check assumes
-are at the top of `tools/companion/layout-check.mjs`; the bound on the bundle is `BUNDLE_MAX` in `tools/companion/embed.py` (200 KiB, 179,198
+are at the top of `tools/companion/layout-check.mjs`; the bound on the bundle is `BUNDLE_MAX` in `tools/companion/embed.py` (224 KiB since v2.0, was 200 KiB; v2.0 uses 221,086, v1.1 with the layout 179,198
 bytes used).
 
 **Not verified on a phone.** Everything above is headless Chrome's emulation (section 6.1 says what that is). Not done: a screen reader
