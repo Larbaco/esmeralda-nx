@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # The companion's server thread (platform/companion_net.c with the host OS layer
 # and the mailbox), tested alone: no ROM, no game build.
+#   0. tests/companion/auth_test.c: the PIN, the tokens and the limits of phone control (docs/COMPANION.md 11.6.3);
 #   1. build tests/companion/net/driver.c, a fake game thread around the real
 #      server, twice: plain (counting allocations) and under ASan + UBSan; and
 #      the request parser's fuzz harness under ASan + UBSan;
@@ -49,6 +50,11 @@ if [[ "$failed" != 0 ]]; then
   cat "$OUT"/*.build.log >&2
   exit 1
 fi
+
+# The PIN, the tokens and every limit of docs/COMPANION.md 11.6.3 against a fake clock and a fake random source (no network, no game).
+check "1 auth_test builds under ASan and UBSan" build auth \
+  "$CC" "${WARN[@]}" "${SAN[@]}" -o "$OUT/auth_test" "$ROOT/tests/companion/auth_test.c" "$P/companion_auth.c"
+check "1 the PIN, the tokens, the lockouts, the kill, the rates and a new PIN, against a fake clock" "$OUT/auth_test"
 
 # The server's own code allocates nothing after it starts: none of these calls
 # may appear in it (the plain driver also counts them while it runs).

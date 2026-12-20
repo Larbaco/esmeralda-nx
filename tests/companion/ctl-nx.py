@@ -183,14 +183,28 @@ check("3 every accepted command named the question that was waiting, and every c
       and bool(ends) and all(e[2] == "done" for e in ends), str(sorted(set(e[2] for e in ends))))
 check("3 every key the phone pressed was pressed at kind 1 to 3", bool(keys) and all(k[2] in "123" for k in keys), str(keys[:5]))
 check("A the guest saw the pairing, a wrong PIN and the lockout in its log", all(s in b for s in ("pair ok", "pair wrong", "pair peer-lock")))
+# The frames of the battle itself (the open menu to the closed battle; the replay's last pause is no frame of the game): the guest paces itself
+# at the GBA's rate with a phone playing, as it does without one (G2's limits: 59.5 fps and p99 17.5 ms: tools/frame-stats.py)
 frames = sorted(nx.dir.glob("frames.csv"))
-fps = None
-if frames:
-    r = subprocess.run([sys.executable, "-I", str(ROOT / "tools/frame-stats.py"), str(frames[0])], capture_output=True, text=True)
-    m = re.search(r"([0-9]+\.[0-9]+) fps", r.stdout)
-    fps = float(m.group(1)) if m else None
+fps = p99 = None
+opened = re.search(r"^\s*(\d+)\s+# CTL-BATTLE-OPEN", nx.stdout(), re.M)
+closed = re.search(r"^\s*(\d+)\s+# CTL-BATTLE-CLOSED", nx.stdout(), re.M)
+if frames and opened and closed:
+    import csv
+    rows = list(csv.reader(open(frames[0])))
+    header, body = rows[0], [r for r in rows[1:] if int(opened.group(1)) <= int(r[0]) <= int(closed.group(1))]
+    window = OUT / "live-battle-frames.csv"
+    with open(window, "w", newline="") as f:
+        csv.writer(f).writerows([header] + body)
+    r = subprocess.run([sys.executable, "-I", str(ROOT / "tools/frame-stats.py"), "--warmup", "0", str(window)], capture_output=True, text=True)
     (OUT / "live-frame-stats.txt").write_text(r.stdout)
-check("3 frames.csv: the frame rate with a phone playing is 59.727 (the GBA's)", fps is not None and abs(fps - 59.727) < 0.05, f"{fps}\n{r.stdout[-300:] if frames else 'no frames.csv'}")
+    m = re.search(r"^1x: \d+ frames over [0-9.]+ s, ([0-9.]+) fps", r.stdout, re.M)
+    fps = float(m.group(1)) if m else None
+    m = re.search(r"dt ms p50 [0-9.]+\s+p95 [0-9.]+\s+p99 ([0-9.]+)", r.stdout)
+    p99 = float(m.group(1)) if m else None
+    print(f"   nx frames of the battle: {len(body)} rows, {fps} fps, dt p99 {p99} ms")
+check("3 frames.csv, the battle's frames: the frame rate with a phone playing is the GBA's (59.5 or more; 59.727 is the cap) and the p99 of dt is at most 17.5 ms (G2)",
+      fps is not None and fps >= 59.5 and p99 is not None and p99 <= 17.5, f"{fps} fps, p99 {p99}")
 cost = re.findall(r"companion: ctl cost: (.*)", b)
 check("3 the guest says what the executor cost (a line at shutdown)", bool(cost), "")
 log_checks("A", nx)
