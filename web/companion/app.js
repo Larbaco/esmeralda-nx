@@ -182,7 +182,8 @@
   const net = { es: null, gen: 0, fails: 0, live: false, timer: null, lastEventAt: 0, lastResume: 0 };
   const panels = {};
   const lang = () => STR[ui.lang];
-  const wide = () => !!window.matchMedia && matchMedia('(min-width: 768px)').matches;
+  // two panes or one: app.css says so (its --panes), so the page's script and its style cannot disagree
+  const wide = () => { try { return getComputedStyle(root).getPropertyValue('--panes').trim() === '2'; } catch (e) { return false; } };
 
   // A GET that gives up after 4 s (a game that hangs must not stall the page) and is never cached.
   function fetchBody(url, kind) {
@@ -895,6 +896,7 @@
       root.lang = ui.lang;
       document.title = L.title;
       TABS.forEach((t) => { $('t-' + t).lastChild.textContent = L.tabs[t]; });
+      safe(measure); // the names changed length
       $('lic').textContent = L.lic;
       $('awake-note').textContent = L.awake.note;
     }
@@ -1111,8 +1113,59 @@
     document.body.classList.remove('dim');
   }
 
+  /* ---- the screen: the game's pictures at whole device pixels, and the bars' real sizes ---- */
+  // One game pixel is drawn --g1, --g15 and --g2 CSS px wide (1, 1.5 and 2 pixels of the game per CSS pixel), each
+  // snapped to a whole number of device pixels: a screen with a ratio of 2.8125 draws 3, 4 and 6, so the game's
+  // pictures, the window frame and the HP bars are never blurred or uneven. app.css holds 1, 1.5 and 2 px as the fallback.
+  function fitScreen() {
+    const dpr = window.devicePixelRatio || 1;
+    [['--g1', 1], ['--g15', 1.5], ['--g2', 2]].forEach((p) => root.style.setProperty(p[0], (Math.max(1, Math.round(p[1] * dpr)) / dpr).toFixed(5) + 'px'));
+  }
+  // The tab bar's and the header's real heights (they grow with the font size), so the page never ends behind the bar
+  // and a pane that sticks knows how much of the screen it has. A bar at the bottom or a rail at the left, whichever
+  // app.css chose for this screen.
+  function measure() {
+    const bar = $('rail'), top = document.querySelector('.top');
+    if (bar && bar.offsetWidth > 0) {
+      const r = bar.getBoundingClientRect(), side = r.height > r.width;
+      root.style.setProperty('--rail-h', side ? '0px' : Math.ceil(r.height) + 'px');
+      root.style.setProperty('--rail-w', side ? Math.ceil(r.width) + 'px' : '0px');
+    }
+    if (top) root.style.setProperty('--top-h', getComputedStyle(top).position === 'sticky' ? Math.ceil(top.getBoundingClientRect().height) + 'px' : '0px');
+    fitTabs();
+  }
+  // The tab names are one line each and a tab is a fifth of the screen wide: with a large font (Android's setting
+  // multiplies the page's text) "Treinador" is wider than its tab. Scale the labels down together until the widest fits
+  // (a bar at the bottom only: a rail at the left is as wide as its widest name).
+  function fitTabs() {
+    const bar = $('rail');
+    if (!bar || bar.offsetWidth === 0) return;
+    let fit = 1;
+    if (bar.offsetHeight < bar.offsetWidth) {
+      const prev = parseFloat(root.style.getPropertyValue('--tab-fit')) || 1;
+      let ratio = 0; // the widest name against its tab, at the size it has now
+      Array.prototype.forEach.call(bar.querySelectorAll('.tab'), (t) => {
+        const l = t.querySelector('.lbl');
+        if (l) ratio = Math.max(ratio, l.getBoundingClientRect().width / Math.max(1, t.clientWidth - 2));
+      });
+      fit = ratio > 1 ? prev / ratio : ratio < 0.85 && prev < 1 ? Math.min(1, prev / (ratio / 0.95)) : prev;
+      fit = Math.max(0.7, Math.min(1, fit));
+    }
+    root.style.setProperty('--tab-fit', fit.toFixed(3));
+  }
+  function watchScreen() {
+    safe(fitScreen); safe(measure);
+    addEventListener('resize', () => { safe(fitScreen); safe(measure); });
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => safe(measure)); // the names change width when their font arrives
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(() => safe(measure));
+      ro.observe($('rail')); ro.observe(document.querySelector('.top'));
+    }
+  }
+
   /* ---- start ---- */
   function init() {
+    watchScreen();
     TABS.forEach((t) => { panels[t] = $('p-' + t); });
     panels.detail = $('p-detail');
     panels.strip = h('div');

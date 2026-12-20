@@ -1,30 +1,21 @@
 companion: enabled port=0 via=option
 companion: net up (host sockets)
 companion: address 192.0.2.7/24
-companion: listening 192.0.2.7:36849
-companion: publish seq=1 bytes=274 build_us=4
-companion: publish seq=2 bytes=3314 build_us=80
-companion: publish seq=3 bytes=3314 build_us=23
-companion: publish seq=4 bytes=3314 build_us=23
-companion: publish seq=5 bytes=3314 build_us=25
-companion: publish seq=6 bytes=3313 build_us=22
-companion: publish seq=7 bytes=3313 build_us=23
-companion: publish seq=8 bytes=3313 build_us=23
-companion: publish seq=9 bytes=3313 build_us=24
-companion: publish seq=10 bytes=3314 build_us=24
+companion: listening 192.0.2.7:43459
+companion: publish seq=1 bytes=274 build_us=121
+companion: publish seq=2 bytes=3314 build_us=79
+companion: publish seq=3 bytes=3314 build_us=27
+companion: publish seq=4 bytes=3314 build_us=27
+companion: publish seq=5 bytes=3314 build_us=27
+companion: publish seq=6 bytes=3313 build_us=26
+companion: publish seq=7 bytes=3313 build_us=25
+companion: publish seq=8 bytes=3313 build_us=25
+companion: publish seq=9 bytes=3313 build_us=25
+companion: publish seq=10 bytes=3314 build_us=26
 companion: publish seq=11 bytes=3432 build_us=28
-companion: publish seq=12 bytes=3432 build_us=23
+companion: publish seq=12 bytes=3432 build_us=25
 companion: client 192.0.2.7 connect path=/ clients=2/4
 companion: client 192.0.2.7 connect path=/app.css clients=1/4
-companion: client 192.0.2.7 connect path=/app.js clients=1/4
-companion: client 192.0.2.7 connect path=/api/state clients=1/4
-companion: client 192.0.2.7 connect path=/fonts/pixelify.woff2 clients=2/4
-companion: client 192.0.2.7 connect path=/api/events clients=2/4
-companion: client 192.0.2.7 connect path=/fonts/nunito.woff2 clients=3/4
-companion: client 192.0.2.7 connect path=/fonts/silkscreen.woff2 clients=3/4
-companion: client 192.0.2.7 connect path=/ clients=2/4
-companion: client closed reason=eof served=1 bytes=3619
-companion: client 192.0.2.7 connect path=/app.css clients=2/4
 companion: client 192.0.2.7 connect path=/app.js clients=1/4
 companion: client 192.0.2.7 connect path=/api/state clients=1/4
 companion: client 192.0.2.7 connect path=/fonts/pixelify.woff2 clients=3/4
@@ -35,8 +26,17 @@ companion: client 192.0.2.7 connect path=/ clients=2/4
 companion: client closed reason=eof served=1 bytes=3619
 companion: client 192.0.2.7 connect path=/app.css clients=1/4
 companion: client 192.0.2.7 connect path=/app.js clients=1/4
+companion: client 192.0.2.7 connect path=/api/state clients=3/4
+companion: client 192.0.2.7 connect path=/fonts/pixelify.woff2 clients=3/4
+companion: client 192.0.2.7 connect path=/api/events clients=2/4
+companion: client 192.0.2.7 connect path=/fonts/nunito.woff2 clients=3/4
+companion: client 192.0.2.7 connect path=/fonts/silkscreen.woff2 clients=3/4
+companion: client 192.0.2.7 connect path=/ clients=2/4
+companion: client closed reason=eof served=1 bytes=3619
+companion: client 192.0.2.7 connect path=/app.css clients=1/4
+companion: client 192.0.2.7 connect path=/app.js clients=1/4
 companion: client 192.0.2.7 connect path=/api/state clients=1/4
-companion: client 192.0.2.7 connect path=/fonts/pixelify.woff2 clients=2/4
+companion: client 192.0.2.7 connect path=/fonts/pixelify.woff2 clients=3/4
 companion: client 192.0.2.7 connect path=/api/events clients=2/4
 companion: client 192.0.2.7 connect path=/fonts/nunito.woff2 clients=3/4
 companion: client closed reason=eof served=1 bytes=3619
@@ -71,8 +71,12 @@ companion: client closed reason=eof served=1 bytes=3619
 companion: client 192.0.2.7 connect path=/api/events clients=2/4
 companion: client closed reason=eof served=1 bytes=3619
 companion: client 192.0.2.7 connect path=/api/events clients=2/4
-companion: stats 60s: requests=216 events=19 accepts=217 clients=1 peak_sockets=4/8 build_us_max=121 battery=n/a charging=n/a
+companion: stats 60s: requests=150 events=18 accepts=152 clients=2 peak_sockets=4/8 build_us_max=145 battery=n/a charging=n/a
 companion: client closed reason=eof served=1 bytes=3619
 companion: client 192.0.2.7 connect path=/api/events clients=2/4
 companion: client closed reason=eof served=1 bytes=3619
 companion: client 192.0.2.7 connect path=/ clients=2/4
+companion: stats 60s: requests=370 events=19 accepts=370 clients=1 peak_sockets=4/8 build_us_max=0 battery=n/a charging=n/a
+companion: client 192.0.2.7 connect path=/api/events clients=2/4
+companion: client 192.0.2.7 connect path=/ clients=2/4
+companion: client closed reason=eof served=1 bytes=3619

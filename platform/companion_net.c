@@ -720,9 +720,21 @@ static void begin_send(struct client *c, uint64_t now)
     flush(c, now);
 }
 
+/* What a client asked for, as a log word: printable ASCII only, at most 40 characters, so a hostile target cannot
+ * forge a line or fill the card. */
+static void log_word(char *out, size_t cap, const char *p, size_t n)
+{
+    size_t i = 0;
+
+    for (; i < n && i + 1 < cap && i < 40; i++)
+        out[i] = (p[i] > ' ' && p[i] < 0x7f && p[i] != '"') ? p[i] : '?';
+    out[i] = '\0';
+}
+
 /* Refuses a request that has a client slot. The reason is logged unless the
- * gate says it was said often enough. */
-static void reject(struct client *c, int code, const char *reason, unsigned flags, uint64_t now)
+ * gate says it was said often enough; `what`, when there is one, is the path that was refused (a 404 the log
+ * could not tell apart from the next one, on the owner's first console test of the page). */
+static void reject_what(struct client *c, int code, const char *reason, const char *what, unsigned flags, uint64_t now)
 {
     size_t h;
 
@@ -730,13 +742,21 @@ static void reject(struct client *c, int code, const char *reason, unsigned flag
         char peer[16];
 
         peer_text(c->peer_be, peer);
-        say("reject %s reason=%s", peer, reason);
+        if (what != NULL)
+            say("reject %s reason=%s path=%s", peer, reason, what);
+        else
+            say("reject %s reason=%s", peer, reason);
     }
     queue_reset(c);
     h = error_format((char *)c->out, HEAD_MAX + 64, code, flags);
     c->out_len = h;
     c->logged = false;
     begin_send(c, now);
+}
+
+static void reject(struct client *c, int code, const char *reason, unsigned flags, uint64_t now)
+{
+    reject_what(c, code, reason, NULL, flags, now);
 }
 
 /* A peer that never got a slot (not on the subnet, or the server is full). */
@@ -785,13 +805,16 @@ static void answer_events(struct client *c, uint64_t now)
     flush(c, now);
 }
 
-static void answer_picture(struct client *c, size_t n, uint64_t now)
+static void answer_picture(struct client *c, size_t n, const struct target *t, uint64_t now)
 {
     uint8_t *body = c->out + HEAD_MAX;
     size_t h;
 
-    if (n == 0 || n > OUT_CAP - HEAD_MAX) {
-        reject(c, 404, "path", 0, now);
+    if (n == 0 || n > OUT_CAP - HEAD_MAX) { /* a route the server has, an id it has no picture for */
+        char what[48];
+
+        snprintf(what, sizeof what, "%s/%u%s", t->name, t->icon, t->shiny ? "s" : "");
+        reject_what(c, 404, "path", what, 0, now);
         return;
     }
     h = head_format((char *)c->out, HEAD_MAX, 200, "application/octet-stream", n, 0);
@@ -801,18 +824,18 @@ static void answer_picture(struct client *c, size_t n, uint64_t now)
     begin_send(c, now);
 }
 
-static void answer_icon(struct client *c, unsigned id, uint64_t now)
+static void answer_icon(struct client *c, const struct target *t, uint64_t now)
 {
     uint8_t *body = c->out + HEAD_MAX;
 
-    answer_picture(c, s.cfg->icon != NULL ? s.cfg->icon(id, body, OUT_CAP - HEAD_MAX) : 0, now);
+    answer_picture(c, s.cfg->icon != NULL ? s.cfg->icon(t->icon, body, OUT_CAP - HEAD_MAX) : 0, t, now);
 }
 
 static void answer_art(struct client *c, const struct target *t, uint64_t now)
 {
     uint8_t *body = c->out + HEAD_MAX;
 
-    answer_picture(c, s.cfg->art != NULL ? s.cfg->art(t->art, t->icon, t->shiny, body, OUT_CAP - HEAD_MAX) : 0, now);
+    answer_picture(c, s.cfg->art != NULL ? s.cfg->art(t->art, t->icon, t->shiny, body, OUT_CAP - HEAD_MAX) : 0, t, now);
 }
 
 static void answer_health(struct client *c, uint64_t now)
@@ -866,7 +889,7 @@ static void serve(struct client *c, const struct target *t, uint64_t now)
     switch (t->kind) {
     case T_ASSET: answer_asset(c, t->asset, now); break;
     case T_HEALTH: answer_health(c, now); break;
-    case T_ICON: answer_icon(c, t->icon, now); break;
+    case T_ICON: answer_icon(c, t, now); break;
     case T_ART: answer_art(c, t, now); break;
     case T_REGION: answer_region(c, now); break;
     case T_STATE:
@@ -1229,8 +1252,12 @@ static void route(struct client *c, const struct request *r, uint64_t now)
         begin_post(c, r, POST_UNPAIR, now);
     else if (!r->get)
         reject(c, 405, "method", F_ALLOW_GET, now);
-    else if (!resolve(r->path, r->path_len, &t))
-        reject(c, 404, "path", 0, now);
+    else if (!resolve(r->path, r->path_len, &t)) {
+        char what[48];
+
+        log_word(what, sizeof what, r->path, r->path_len);
+        reject_what(c, 404, "path", what, 0, now);
+    }
     else
         serve(c, &t, now);
 }

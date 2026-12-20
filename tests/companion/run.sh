@@ -16,6 +16,9 @@
 # refusal of a POST, the body parser fuzzed); state the Hoenn map (the marks and the cell against pret, GET /api/region against
 # gbagfx) and the control's part of the snapshot; ctl.sh a battle won from HTTP commands, single and double, with the proof
 # that the game cannot tell them from buttons; ctl-state.sh the executor's view of the controller against pret's own variables.
+#   layout  tests/companion/layout.sh: the page at 28 screen shapes (the Galaxy S23 Ultra, other phones, a foldable,
+#           tablets, a desktop), every tab, field and battle, English and Portuguese, in headless Chrome; and the same check
+#           on the page of v1.1, which it must fail (docs/COMPANION.md 6.1)
 # v1.1 added to these: state checks the window frame, the contest conditions, the Area strip, the stat stages
 # (stages.replay and a gdb run), the pictures against pret's gbagfx (art.py), the LZ77 decoder and the QR code
 # (lz_test.c, qr_test.c, qr_overlay_test.c); net checks the picture routes and the socket budget (the server
@@ -92,4 +95,7 @@ if python3 -I "$HERE/make_ctl_fixtures.py" > "$OUT/make-ctl-fixtures.out" 2>&1 &
 else
   echo "FAIL page: the control fixtures differ from what make_ctl_fixtures.py writes"; failed=1
 fi
+
+# The page's layout at every screen shape, and the check's own negative control (tests/companion/layout.sh).
+"$HERE/layout.sh" "$OUT/layout" || failed=1
 exit $failed
