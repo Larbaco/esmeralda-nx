@@ -25,15 +25,58 @@
 # a few Pokedex entries and a shiny lead (tests/companion/fixture.py), with QoL SUMMARY IVS on so the
 # hexagon shows.
 # The addresses in the logs are replaced by 192.0.2.7.
+# v2 (phone control and the Map tab, docs/COMPANION.md 11.9 and 11.8.4): the screens that follow the console's question (the PIN box, the
+# action, move, target, partner's, wait and sent menus, in English and Portuguese) and the Map tab are made against the mock game
+# (tools/companion/mock-server.py --control: fixtures made by tests/companion/make_ctl_fixtures.py, a MADE-UP region), always with
+# ?art=off, so no picture of the game is in them; the console's real region map is never rendered here:
+#   {phone,tablet}-LANG-ctl-SCREEN-battle-day.png     SCREEN = pair, action, move, target, partner, wait, sent (not all in both sizes)
+#   tall-en-ctl-pair-battle-day.png, phone-en-ctl-pair-field-battle-day.png    the box under a whole battle, and with no battle
+#   phone-en-ctl-pair-header-party-day.png            the header's Play button, from another tab
+#   {phone,tablet}-LANG-map-map-day.png, phone-en-map-where-day.png     the Map tab, and the Where tab with its Map link
+# They need no game and no ROM: "tools/evidence/companion.sh --mock [OUT_DIR]" makes only these; the full run makes them last.
 #   [COMPANION_PRIVATE_OUT=DIR] tools/evidence/companion.sh [BUILD_DIR] [OUT_DIR]
-#   (needs ESMERALDA_ROM, google-chrome and node 22+)
+#   tools/evidence/companion.sh --mock [OUT_DIR]
+#   (needs google-chrome and node 22+, and for the game's screenshots ESMERALDA_ROM)
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-BUILD="$(realpath "${1:-$ROOT/build/dev}")"
-OUT="${2:-$ROOT/docs/evidence/companion}"
+MOCK_ONLY=0
+[[ "${1:-}" == --mock ]] && { MOCK_ONLY=1; shift; }
+if ((MOCK_ONLY)); then OUT="${1:-$ROOT/docs/evidence/companion}"; else BUILD="$(realpath "${1:-$ROOT/build/dev}")"; OUT="${2:-$ROOT/docs/evidence/companion}"; fi
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/companion-evidence.XXXXXX")"
 trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$OUT"
+
+mock_shots() { # mock_shots FIXTURE PREFIX [paired] JOB...: one mock game with phone control pinned to FIXTURE, shots of it (?art=off)
+  local fixture=$1 prefix=$2 paired=$3; shift 3
+  local log="$WORK/mock-$prefix.log" mock port
+  python3 -I "$ROOT/tools/companion/mock-server.py" --port 0 --control --fixture "$fixture" 2> "$log" &
+  mock=$!
+  until port="$(sed -n 's/.*listening on http:\/\/127\.0\.0\.1:\([0-9]*\)\/.*/\1/p' "$log")"; [[ -n "$port" ]]; do sleep 0.1; done
+  local token=""; [[ $paired == paired ]] && token=1
+  SHOTS_TOKEN="$token" SHOTS_QUERY="art=off" SHOTS_SCROLL="${SCROLL:-}" node "$ROOT/tools/companion/shots.mjs" "$port" "$OUT" "$prefix" "$@"
+  kill "$mock" 2> /dev/null || true
+  wait "$mock" 2> /dev/null || true
+}
+
+control_shots() {
+  local SCROLL='#ctl:not([hidden]), #pair:not([hidden])' # the menu and the box are under the plates: the picture is of them
+  export SCROLL
+  mock_shots c4-action-en.json en-ctl-pair unpaired phone:battle:day tablet:battle:day tall:battle:day
+  SCROLL='' mock_shots c4-action-en.json en-ctl-pair-header unpaired phone:party:day
+  mock_shots c1-field-map-en.json en-ctl-pair-field unpaired phone:battle:day
+  mock_shots c4-action-en.json en-ctl-action paired phone:battle:day tablet:battle:day
+  mock_shots c5-move-en.json en-ctl-move paired phone:battle:day
+  mock_shots c8-target-double-en.json en-ctl-target paired phone:battle:day tablet:battle:day
+  mock_shots c9-partner-action-en.json en-ctl-partner paired phone:battle:day
+  mock_shots c6-wait-en.json en-ctl-wait paired phone:battle:day
+  mock_shots c7-sent-en.json en-ctl-sent paired phone:battle:day
+  mock_shots c11-action-ptbr.json ptbr-ctl-action paired phone:battle:day
+  mock_shots c12-move-ptbr.json ptbr-ctl-move paired phone:battle:day
+  SCROLL='' mock_shots c1-field-map-en.json en-map paired phone:map:day tablet:map:day phone:where:day
+  SCROLL='' mock_shots c13-field-map-ptbr.json ptbr-map paired phone:map:day
+  unset SCROLL
+}
+if ((MOCK_ONLY)); then control_shots; ls "$OUT"/*-ctl-*.png "$OUT"/*-map-*.png | wc -l; exit 0; fi
 
 PRIVATE="${COMPANION_PRIVATE_OUT:-}"
 case "$PRIVATE" in "$ROOT"/*) echo "COMPANION_PRIVATE_OUT must be outside the repository: it holds the game's art" >&2; exit 2 ;; esac
@@ -126,4 +169,5 @@ for lang in en ptbr; do
   shots "$lang-stages" phone:battle:day tablet:battle:day
   stop
 done
+control_shots
 ls "$OUT"/*.png | wc -l

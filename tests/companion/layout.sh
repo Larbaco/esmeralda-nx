@@ -13,7 +13,7 @@
 #      the page's storage), the Map tab (art off) and the Where tab with its Map link; the menu's buttons must be 56 x 56.
 #   2. the same check on the page of v1.1 (13d607f, before the layout work), for the S23 viewports and the v1.1 states only. It
 #      must FAIL there: a check that passes a page it was written to reject is blind.
-#   3. the same for the touch menu: the page of this tree with its buttons' minimum size taken out must FAIL on the menu's states.
+#   3. the same for the touch menu: the page of this tree with its buttons squeezed to 36 px must FAIL on the menu's states.
 # Needs node 22+ and google-chrome (skipped, loudly, without them). A few minutes; one Chrome.
 # usage: tests/companion/layout.sh [OUT_DIR]
 set -uo pipefail
@@ -43,15 +43,12 @@ if git -C "$ROOT" cat-file -e 13d607f^{commit} 2> /dev/null; then
 else
   echo "SKIP layout control: the history before the layout work (13d607f) is not in this clone"
 fi
-# The touch menu's own negative control: its buttons without their minimum size (56 x 56) are too small to tap, and the check says so.
+# The touch menu's own negative control: the same page with its buttons squeezed to 36 px is too small to tap, and the check says so.
 rm -rf "$OUT/web-small"
 mkdir -p "$OUT/web-small"
 cp -r "$ROOT/web/companion/." "$OUT/web-small/"
-sed -i 's/min-width: 56px; min-height: 56px;/min-width: 0; min-height: 0;/; s/\.mbtn\.fight { min-height: 76px;/.mbtn.fight { min-height: 0;/' "$OUT/web-small/app.css"
-if cmp -s "$ROOT/web/companion/app.css" "$OUT/web-small/app.css"; then
-  echo "FAIL menu control: the sed that breaks the menu's buttons changed nothing (their rule moved)"
-  failed=1
-elif node "$ROOT/tools/companion/layout-check.mjs" --web "$OUT/web-small" --only s23-fhd-p-hidden --states action-en,move-en,target-en --expect-fail > "$OUT/layout-menu-control.log" 2>&1; then
+printf '\n.mbtn { height: 36px; min-height: 0; }\n' >> "$OUT/web-small/app.css"
+if node "$ROOT/tools/companion/layout-check.mjs" --web "$OUT/web-small" --only s23-fhd-p-hidden --states action-en,move-en,target-en --expect-fail > "$OUT/layout-menu-control.log" 2>&1; then
   echo "PASS menu control: a touch menu with buttons too small to tap fails the check ($(grep '^layout:' "$OUT/layout-menu-control.log" | sed 's/^layout: //'))"
 else
   cat "$OUT/layout-menu-control.log"

@@ -616,7 +616,8 @@ body.nodata .rail { display: none; }
     box-shadow: inset -2px 0 0 var(--frame-hi);
   }
   .tab:first-child { margin-top: auto; } .tab:last-child { margin-bottom: auto; }
-  .tab { flex: none; max-width: none; min-height: 52px; width: 100%; padding: 0 2px; }
+  .tab { flex: none; max-width: none; min-height: 48px; width: 100%; padding: 0 2px; gap: 2px; }
+  .disc { width: 32px; height: 32px; } /* six tabs (the Map's is there with the PokéNav) fit in 384 px with a 24 px gesture bar */
   .tab.live::after { right: calc(50% - 26px); }
 }
 /* a very short screen: the tab names stay for a screen reader and the buttons shrink to their discs */
