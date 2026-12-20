@@ -200,7 +200,7 @@ if frames and opened and closed:
     (OUT / "live-frame-stats.txt").write_text(r.stdout)
     m = re.search(r"^1x: \d+ frames over [0-9.]+ s, ([0-9.]+) fps", r.stdout, re.M)
     fps = float(m.group(1)) if m else None
-    m = re.search(r"dt ms p50 [0-9.]+\s+p95 [0-9.]+\s+p99 ([0-9.]+)", r.stdout)
+    m = re.search(r"dt ms\s+p50 [0-9.]+\s+p95 [0-9.]+\s+p99 ([0-9.]+)", r.stdout)
     p99 = float(m.group(1)) if m else None
     print(f"   nx frames of the battle: {len(body)} rows, {fps} fps, dt p99 {p99} ms")
 check("3 frames.csv, the battle's frames: the frame rate with a phone playing is the GBA's (59.5 or more; 59.727 is the cap) and the p99 of dt is at most 17.5 ms (G2)",

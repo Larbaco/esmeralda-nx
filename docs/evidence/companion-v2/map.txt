@@ -1,0 +1,2 @@
+ok: 3 snapshots with a place, 3 with the map, 16 marks expected, 0 mismatches
+ok: 30 of 30 places run, 0 mismatches

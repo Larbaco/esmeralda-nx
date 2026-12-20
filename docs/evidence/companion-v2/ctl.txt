@@ -1,0 +1,80 @@
+PASS 1 the baseline replay passes (a wild battle won with button presses)
+   baseline: WON; party MUDKIP L5 hp 15/21, RALTS L8 hp 24/24; moves by turn [2, 0, 1, 3, 3, 3, 3, 3]
+PASS 1 the baseline won in more than three turns
+PASS 2 the server listens with control on
+PASS 3 a command without a token is 401
+PASS 3 a command with a made-up token is 401
+PASS 3 a pairing from another origin is 403
+PASS 3 a pairing that is not application/json is 415
+PASS 3 a body over 160 bytes is 413
+PASS 3 a pairing body with an extra key is 400
+PASS 3 a POST with no Content-Length is 411
+PASS 3 a wrong PIN is 401 and says how many tries are left
+PASS 3 the right PIN pairs: 200, a 26-character token, a lifetime
+PASS 3 control is on: the snapshot has ctl, and no question outside a battle
+PASS 3 a command outside a battle is stale (nothing pressed)
+PASS 2 the replay reached the first menu
+PASS 2 GET /api/region (the Hoenn map, read from the ROM) is 16,400 bytes, no-store and needs no token
+PASS 3 at a action question every action that does not belong to it, and a stale q, is bad or stale (nothing pressed)
+PASS 3 a flood of commands is cut by the token's rate limit (429) after its burst of 20
+PASS 3 at a move question every action that does not belong to it, and a stale q, is bad or stale (nothing pressed)
+PASS 3 the same n sent again is dup (nothing pressed twice)
+PASS 2 the battle was won from HTTP: the replay saw the battle close
+PASS 2 every command that was answered was ok
+PASS 2 the battle is WON
+   http: WON; party MUDKIP L5 hp 19/21, RALTS L8 hp 24/24; 5 turns in 3.27 s of wall time
+PASS 3 five wrong PINs from one address lock it out: 429 and the wait
+PASS 3 while locked out even the right PIN is refused (429)
+PASS 2 the game ended cleanly
+PASS 4 pair, wrong-PIN and lockout lines are in the game's log, and the token is not
+   single: the game's log: 10 accepted, 21 dropped (['bad', 'stale']), ends ['done']
+PASS 4 single: every accepted command named the question that was waiting (q equal)
+PASS 4 single: every command ended 'done' (the menu was left by the press)
+PASS 4 single: the game saw only A, B and the D-pad from the phone (never START, SELECT, L, R)
+PASS 4 single: every key the phone pressed was pressed while a question (action, move, target) waited: kind 1-3, never 0
+PASS 4 single: the key log and the ctl key lines are the same frames (nothing pressed that the log does not say)
+   single: cost of companion_control_frame: no question mean 32 ns over 4304 frames; with a question 234 ns over 1504; max 17368 ns
+PASS 4 single: the PIN is never logged
+PASS 4 single: every snapshot of the run (ctl in every scene, the battler ids in the battle) passes the schema with phone control on
+PASS 4 single: the PIN's digits are in no file of the run but settings.txt
+   single: the key log of the HTTP run (3792 frames of change) is a replay of 61 lines
+PASS 5 single: the replay of the HTTP run's keys, as plain buttons with no phone and no control, passes
+PASS 5 single: no listener, no pairing, no ctl line in that run
+PASS 5 single: the game was given the same keys at every frame
+PASS 5 single: the same snapshots, one for one, from the first frame to the last
+PASS 5 single: the same trace of callbacks, maps and positions
+PASS 5 single: the same battle outcome and party
+PASS 1 double: the baseline replay (button presses) passes and wins
+   double baseline: WON; party COMBUSKEN L20 hp 58/60, MARSHTOMP L20 hp 64/64
+PASS 2 double: paired
+PASS 2 double: the replay reached the first menu
+PASS 3 at a target question every action that does not belong to it, and a stale q, is bad or stale (nothing pressed)
+PASS 3 double: the partner's action menu offers back (B cancels to the first battler's menu)
+PASS 2 double: the battle was won from HTTP
+PASS 2 double: WON
+PASS 3 double: the command the game held for two seconds (a HOME or a sleep in miniature) was answered 'timeout' to the phone ...
+PASS 3 double: ... the game dropped it as stale and pressed nothing for it (its log line comes before the accepted n=1)
+PASS 3 double: ... a late command uses its n up for nothing: the same n sent again was accepted, and everything else was ok
+   double: WON; party COMBUSKEN L20 hp 60/60, MARSHTOMP L20 hp 64/64; 13 commands in 4.96 s, targets offered [[1, 2, 3], [1, 2, 3], [1, 2, 3]], chosen [3, 3, 3]
+   double: questions in order [('action', 0), ('move', 0), ('target', 0), ('move', 0), ('target', 0), ('action', 2), ('action', 0), ('move', 0), ('target', 0), ('action', 2), ('move', 2), ('target', 2)]
+PASS 3 double: both battlers were asked (battler ids 0 and 2)
+PASS 3 double: B at a target choice went back to the move menu and B at the partner's menu back to the first battler's
+PASS 3 double: the target choice offered the foes and the partner, never the user
+PASS 2 double: the game ended cleanly
+   double: the game's log: 12 accepted, 4 dropped (['bad', 'stale']), ends ['done']
+PASS 4 double: every accepted command named the question that was waiting (q equal)
+PASS 4 double: every command ended 'done' (the menu was left by the press)
+PASS 4 double: the game saw only A, B and the D-pad from the phone (never START, SELECT, L, R)
+PASS 4 double: every key the phone pressed was pressed while a question (action, move, target) waited: kind 1-3, never 0
+PASS 4 double: the key log and the ctl key lines are the same frames (nothing pressed that the log does not say)
+   double: cost of companion_control_frame: no question mean 27 ns over 3129 frames; with a question 211 ns over 1597; max 54225 ns
+PASS 4 double: the PIN is never logged
+PASS 4 double: every snapshot of the run (ctl in every scene, the battler ids in the battle) passes the schema with phone control on
+PASS 4 double: the PIN's digits are in no file of the run but settings.txt
+   double: the key log of the HTTP run (2989 frames of change) is a replay of 54 lines
+PASS 5 double: the replay of the HTTP run's keys, as plain buttons with no phone and no control, passes
+PASS 5 double: no listener, no pairing, no ctl line in that run
+PASS 5 double: the game was given the same keys at every frame
+PASS 5 double: the same snapshots, one for one, from the first frame to the last
+PASS 5 double: the same trace of callbacks, maps and positions
+PASS 5 double: the same battle outcome and party

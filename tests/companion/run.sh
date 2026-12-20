@@ -98,4 +98,29 @@ fi
 
 # The page's layout at every screen shape, and the check's own negative control (tests/companion/layout.sh).
 "$HERE/layout.sh" "$OUT/layout" || failed=1
+# The page's behaviour in headless Chrome (tools/companion/page-test.mjs: the event stream, the themes, the PIN box, the touch menus, the
+# Map tab), the map module with real touch, wheel and key events (map-test.mjs) and the colour pairs (contrast.py). `awake` needs an
+# address of this machine on a plain http origin (Wake Lock): it is skipped, loudly, without one.
+if command -v node > /dev/null && command -v "${CHROME:-google-chrome}" > /dev/null; then
+  scenarios=$(sed -n 's#^//   SCENARIO = ##p' "$ROOT/tools/companion/page-test.mjs" | head -1)
+  lan=${LAN_IP:-$(hostname -I 2> /dev/null | tr ' ' '\n' | grep -E '^(10|192\.168)\.' | head -1)}
+  [[ -z "$lan" ]] && { echo "SKIP page-test awake: no LAN_IP"; scenarios=${scenarios/awake/}; }
+  if LAN_IP="$lan" node "$ROOT/tools/companion/page-test.mjs" $scenarios > "$OUT/page-test.log" 2>&1; then
+    echo "PASS page-test: $(grep -c '^PASS' "$OUT/page-test.log") checks"
+  else
+    grep -v '^PASS' "$OUT/page-test.log" | head -40; echo "FAIL page-test"; failed=1
+  fi
+  if node "$ROOT/tools/companion/map-test.mjs" > "$OUT/map-test.log" 2>&1; then
+    echo "PASS map-test: $(grep -c '^PASS' "$OUT/map-test.log") checks"
+  else
+    grep -v '^PASS' "$OUT/map-test.log" | head -40; echo "FAIL map-test"; failed=1
+  fi
+else
+  echo "SKIP page-test and map-test: need node 22+ and google-chrome"
+fi
+if python3 -I "$ROOT/tools/companion/contrast.py" > "$OUT/contrast.log" 2>&1; then
+  echo "PASS contrast: every colour pair of the page passes"
+else
+  cat "$OUT/contrast.log"; echo "FAIL contrast"; failed=1
+fi
 exit $failed
