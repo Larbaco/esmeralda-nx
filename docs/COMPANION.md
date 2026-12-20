@@ -1,4 +1,4 @@
-# Companion app on the LAN (v1 built 2026-12-16, shipped 2026-12-18; v1.1 built 2026-12-19)
+# Companion app on the LAN (v1 built 2026-12-16, shipped 2026-12-18; v1.1 built 2026-12-19; layout for every screen shape 2026-12-19)
 
 Owner's request (2026-12-15, `docs/NEXT.md` "Later"): a web page, served by
 the running game to a phone or tablet on the same Wi-Fi, in the style of the
@@ -14,6 +14,10 @@ v1.1 (section 1.2) added the game's own window frame, the front pictures, item i
 trainer picture, the stat hexagon and the contest condition graph, the Area strip, stat stages,
 the trail of recent places, the address as a QR code and the trainer card's tier colour; each
 is read from the game's RAM at runtime, so none of the game's art is in this repo.
+
+After the first working console test of v1.1 the owner said the page "did not look good on my Galaxy S23 Ultra"
+(Chrome on Android). Section 1.3 is the layout pass that answered it: a layout system for every screen shape, and a
+test that fails when a shape breaks (section 6.1).
 
 Citations: `platform/...` and `docs/...` are this repo at `8629ce7`
 (`p1-build`) unless a line says otherwise; `pret/...` is the patched pret copy
@@ -136,6 +140,74 @@ What differs from the plan of the roadmap, and why:
   `companion_mailbox.h`; `--companion-cap N` (host, tests) cuts it lower to reach the truncation path.
 - **`img-src 'self' data: blob:`**: `blob:` for the frame the page builds; `data:` stays for the page's
   empty favicon (`data:,`), whose request the CSP would otherwise report as an error.
+
+### 1.3 As built (the layout, 2026-12-19)
+
+**What was wrong, measured.** `tools/companion/layout-check.mjs` (section 6.1) loads the page of v1.1 (`13d607f`) in headless
+Chrome at 28 screen shapes, every tab, in the field and in a battle, in English and in Portuguese: 448 cases. **244 of them had a
+problem**: 516 pictures at a fractional number of device pixels per game pixel, 188 things inside a safe area, 96 tab-bar
+problems, 75 pieces of text cut off and 22 that spilled out of their box. All 11 Galaxy S23 Ultra shapes failed in all their
+16 cases (the other shapes that failed were the phones on their side, the foldable's cover screen and the large text).
+
+| Shape | What the owner's phone showed (v1.1) |
+|---|---|
+| S23 Ultra, FHD+ (384 CSS px, pixel ratio 2.8125) and WQHD+ (412, 3.5), any orientation | The game's pictures at 2 CSS px per game pixel: 5.625 (FHD+) or 7 (WQHD+) device pixels, so a Pokemon's picture had rows and columns of different widths; the window frame (8 CSS px, 2.8125 or 3.5 device pixels per game pixel) and the item icons in a chip (24 CSS px, 2.8125 or 3.5) were worse. A pixel-art page on a phone whose ratio is not a whole number is soft or uneven: that is the first thing that "did not look good". |
+| S23 on its side with the toolbar shown (824 x 304) | The tab rail (five buttons, 56 CSS px each) was taller than the screen: Party was at -15..45 and Bag at 257..317 on a 304 px screen, so **two of the five tabs could not be reached**. With the camera cut-out (a 32 px inset) the party list sat beside the rail's shadow, and the open card cut `ORAN BERRY` and `SYNCHRONIZE`. |
+| Android's largest font size (about 130%) | Names, chips, move names and the level cut by their boxes (`Egg`, `CONFUSION`, `PSYCHIC`); `Treinador` and `Mochila` touched in the tab bar. |
+| iPhone 390 and 430 on their side (44-59 px side insets) | Chips, numbers and names inside the notch's inset, and cut by the plates. |
+| Everything else (portrait phones, the foldable's inner screen, the tablets, the desktop) | No failure of the check, but by eye: a trainer card whose play time touched the card's edge, the bag's pockets wrapped in two lines (`Poké Bolas`), a tab bar of 107 CSS px (94 now, with the 24 px gesture bar in both), a header of 62 (54 now), the foe's plate 202 px tall (166 now) and the Battle page 2,090 px on a 744 px screen (1,942 now). |
+
+**What changed** (`web/companion/app.css`, `app.js`, `index.html`; no change to the data):
+
+- **Pictures at whole device pixels.** One game pixel is `--g1`, `--g15` or `--g2` CSS px (1, 1.5 and 2 game pixels per CSS pixel), each
+  snapped by `app.js fitScreen()` to a whole number of device pixels: a screen with a ratio of 2.8125 draws 3, 4 and 6; 3.5 draws 4, 5 and 7.
+  The party icons, the front and item pictures, the trainer's picture, the window frame's border (`--fb`, 8 game pixels), the HP bar's
+  steps and Silkscreen's size (8 game pixels, its own grid) all use them. The fallbacks in the stylesheet are 1, 1.5 and 2 px.
+- **Fluid type and spacing**: every font size is a `--fs-*` token with a `clamp()`, the gutter and the gap are `clamp()`s; no fixed
+  heights on text, unitless line heights; names wrap where they were cut.
+- **Safe areas.** `--sat/--sar/--sab/--sal` (`env(safe-area-inset-*)`), `--pl/--pr` for the page's side margins (a rail takes the
+  left inset in its regime), the bar's bottom padding, the header's top padding; the real tab bar's and header's heights are measured
+  (`measure()`, a `ResizeObserver`) so the page never ends behind the bar, whatever the font size.
+- **Dynamic viewport units**: `100dvh` (with a `100vh` fallback) for the page and for the pane that sticks.
+- **Two named regimes** (end of `app.css`): where the tabs are (a bar at the bottom; or a rail at the left on a phone on its side, where
+  the height is the scarce thing, and on a wide landscape screen) and how many panes (one, or two: the party at the left and the open
+  card, the battle, the place and trainer or the bag at the right, from 720 px with a bar and from 800 px with a rail). The two-pane
+  block sets `--panes: 2`, which `app.js wide()` reads, so the script and the style cannot disagree. The pane at the right sticks while the
+  party scrolls and scrolls by itself if it is taller than the screen. In the rail regime the header scrolls away, the labels go (the
+  names stay for a screen reader) below 360 px of height, and the rail scrolls rather than lose a tab.
+- **Container queries**: a card, a plate and the trainer card are containers (`box`): the front picture is 1.5 or 2 game pixels
+  by the plate's width, the open card's detail has two columns from 520 px of card, the move tiles one or two columns by `em`.
+- **Touch targets** of at least 44 x 44 CSS px (the header's button, the pockets, the Keep-screen-on button, the licence link, the tabs and
+  the cards); the tab names shrink together (`fitTabs()`) until the widest fits its tab.
+- **The favicon and the log** (section 5.7): a gem drawn by `tools/companion/icon.py`, inline; a refused path is named in the log.
+
+**The result.** `tests/companion/layout.sh`: 448 cases on 28 viewports, **0 with a problem** (244 on v1.1), and the same check on the page of
+v1.1 fails in all 176 S23 cases. By eye (all 85 screenshots of `docs/evidence/companion/` and the checker's own were looked at, not only
+counted): on the S23 in portrait a Pokemon's picture has square pixels, the open card shows the portrait with the ability and the nature
+beside it and the stats and moves under it, the foe's plate is 166 px (202), the tab bar 94 px (107) and the header 54 (62); on its side
+all five tabs are on the screen at 304 px of height (icons only below 360 px) with the party and the open card side by side; at the largest
+font size nothing is cut and the tab names shrink together to fit their tabs; tablets and the foldable's inner screen show two panes,
+a wide landscape screen a rail. `?art=off` and the game's own art both pass.
+
+**Chrome and the three `reject ... path` lines.** The owner's first v1.1 console test (`boot.log`, 2026-12-19) has three of them,
+32, 64 and 111 s after the page's first request and not with it. Headless Chrome 158 loading the v1.1 page and this tree's page asks
+the server for the page's own requests and nothing else (28 each: the document, the style, the script, the three fonts, the data and the
+pictures; no `/favicon.ico`, touch icon or manifest, with the old `data:,` icon and with the new one), so what the S23's Chrome asked for
+is **not established**: the phone was in use and the tablet locked when this was built, and the log did not name the path. Two things
+were done so the next log settles it: the refused path is in the log line (5.7), and the page has a real icon so that no fallback probe is
+needed. If the next `boot.log` still has `reject ... reason=path`, its `path=` says what it is, and one line in `resolve()`
+(`platform/companion_net.c`) serves it.
+
+**Where to change each.** The regimes and their widths (720 px with a bar, 800 px with a rail; the rail below a height of 520 px or from
+1100 px wide, landscape; labels gone below 360 px of height) are the media queries at the end of `app.css`; the game-pixel scales (1, 1.5, 2)
+are `fitScreen()` in `app.js`; the type scale and the gutters are the first block of `app.css`; the insets and toolbars the check assumes
+are at the top of `tools/companion/layout-check.mjs`; the bound on the bundle is `BUNDLE_MAX` in `tools/companion/embed.py` (200 KiB, 179,198
+bytes used).
+
+**Not verified on a phone.** Everything above is headless Chrome's emulation (section 6.1 says what that is). Not done: a screen reader
+pass on the new rail without labels (the names are in the page for it), a landscape layout for the foldable's cover screen different from
+the phones', and the A/B of the page's cost on the console (the page is 12 KB larger, 111 KB against 99 KB; the game's cost is unchanged: nothing of the
+server changed but a log line).
 
 ## 2. Trace
 
@@ -907,7 +979,8 @@ companion: net up (socket init ok, nifm ok)                 companion: applet fo
 companion: address A.B.C.D/N  |  address none               companion: listening 0.0.0.0:8766
 companion: client A.B.C.D connect path=/api/events clients=1/4
 companion: client closed reason=eof|error|ping|stalled|server served=N bytes=B
-companion: reject A.B.C.D reason=subnet|host|full|method|bad-request|timeout|path
+companion: reject A.B.C.D reason=subnet|host|full|method|bad-request|timeout
+companion: reject A.B.C.D reason=path path=/favicon.ico      (a 404: the path asked for, printable ASCII, at most 40 characters)
 companion: error op=accept errno=N; listener rebuilt (n=3)   companion: address changed; listener rebuilt
 companion: error op=recv errno=104; client A.B.C.D dropped
 companion: publish seq=412 bytes=3811 build_us=180          (the first 20, then one a minute)
@@ -917,6 +990,12 @@ companion: stopped: S served, E errors, R rebuilds          companion: thread jo
 
 Connect, reject and error lines are rate-limited per kind (the first 20, then
 one a minute). `battery` is psm's on the Switch and `n/a` on the host.
+
+A `reject ... reason=path` names the path since 2026-12-19: the owner's first v1.1 console test had three of them and the log could not
+say what they were (they came 32, 64 and 111 s after the page loaded, not with it, so they were not the browser's probes for a
+favicon, which are made at load). The page declares its own icon, an inline PNG of its gem (`tools/companion/icon.py`), so a browser
+has an image to show and no reason to ask for `/favicon.ico`; the `path=` of the next `boot.log` says what the three were. A 404 for a
+route the server has but an id it has no picture for (`/api/front/9999`) is logged with its route and id.
 
 ### 5.8 Charmap to UTF-8
 
@@ -951,8 +1030,11 @@ drawn with original CSS and SVG only:
   night|sun`; `prefers-contrast: more`, `forced-colors` and
   `prefers-reduced-motion` are honored. The worst text pair is 5.02:1 in Day,
   6.67:1 in Night and 6.18:1 in Sun (`tools/companion/contrast.py`).
-- Phone first (390 px), two panes from 768 px (party left, detail, battle or
-  trainer and place right), a side rail on a short landscape phone.
+- A layout system, not a list of devices (section 1.3): fluid type and spacing (`clamp()`, every font size a `--fs-*` token), the
+  screen's safe areas (`env()`), dynamic viewport units, the game's pictures at a whole number of device pixels per game pixel
+  (`--g1`, `--g15`, `--g2`), container queries for what is inside a card, and two named regimes: the tabs at the bottom or at the
+  left (a rail: a phone on its side, a wide landscape screen), and one pane or two (the party at the left, the open card, the battle,
+  the place and trainer or the bag at the right) from 720 px with a bar and 800 px with a rail. Targets are 44 CSS px or more.
 - Plain HTTP on a LAN is not a secure context: Screen Wake Lock is unavailable
   there, so Keep screen on is a best-effort button (a muted looping video as
   NoSleep.js does, `keepawake.mp4/webm`, made by `tools/companion/keepawake.sh`),
@@ -966,8 +1048,8 @@ drawn with original CSS and SVG only:
 - Fonts: self-hosted woff2, SIL OFL 1.1, subset to Latin with the Portuguese
   accents (`tools/companion/fonts.py`, pinned to a google/fonts commit and
   checked by sha256), their license texts in `web/companion/licenses/` and
-  `/licenses.txt`. Never a font extracted from a game. The bundle is about 146
-  KB (fonts 48 KB, page 78 KB, licenses 18 KB, the two keep-awake clips 2 KB).
+  `/licenses.txt`. Never a font extracted from a game. The bundle is about 175
+  KB (fonts 48 KB, page 108 KB, licenses 18 KB, the two keep-awake clips 2 KB; 179,198 bytes of the 204,800 `embed.py` allows).
 
 Sources the direction cites (links only): Nintendo's manuals for Pokemon X,
 Omega Ruby and Alpha Sapphire and the X/Y quick guide on csassets.nintendo.com
@@ -1015,6 +1097,7 @@ spec, WCAG 1.4.3 and 2.5.8, the OFL FAQ and github.com/google/fonts.
    trace are byte for byte the run with the server ON. Then `companion=on` in
    `settings.txt` starts it at boot.
 4. **page**: the page's own fixtures pass the schema.
+5. **layout** (`tests/companion/layout.sh`, section 6.1): the page at 28 screen shapes, every tab, and the same check failing on the page of v1.1.
 
 v1.1 added to those: in **state**, the window frame (a save with FRAME TYPE 10 publishes 9), the
 contest conditions (a save with the PokeNav and set conditions: the 32 steps and the sparkles, an Egg
@@ -1050,7 +1133,8 @@ reports: `-i /api/state` (200, JSON, `no-store`), `-N /api/events`, `-I` and
 an icon (1056 bytes); its transcript is `ryujinx-curl-v1.txt`.
 
 Evidence (`docs/evidence/companion/`, regenerated by `tools/evidence/companion.sh`):
-`phone-` (390x844) and `tablet-` (820x1180) screenshots of each tab in English and
+`phone-` (390x844), `tablet-` (820x1180) and `s23-` and `s23l-` (the Galaxy S23 Ultra's Chrome at its default display size, 384x744
+at 2.8125 with the toolbar shown, and on its side, 824x304 with a 32 px cut-out and a 24 px gesture bar) screenshots of each tab in English and
 Portuguese, the game in the field (Route 102) and in a wild battle, the battle after
 GROWL (stat stage chips), a full-length party pane (`tall-`, the hexagon and the contest graph),
 and the four themes (Auto, Day, Night, Sun). **The committed screenshots are taken with
@@ -1062,7 +1146,45 @@ pictures, icons) into DIR, which must be outside the repo (the owner's:
 a private folder of the owner's outside the repo); `server-*.log` (the game's `companion:` lines, addresses redacted);
 `state-*.json` (snapshots, validated by the state group); `ryujinx-nx.txt`,
 `ryujinx-curl-v1.txt` and `frames-ab.txt` (section 7). The probe's evidence of phase 1 stays beside them
-(`README.txt`).
+(`README.txt`). `tools/evidence/companion-layout.sh` makes the before and after of the layout work
+(`s23-before-*.png` and `s23-after-*.png`, `s23l-before-*.png` and `s23l-after-*.png`: the page of v1.1 and this tree's, from git and
+from the tree, both served by the mock game with `?art=off`, in the same state). `layout-v11.txt` is the layout check's report on the page of v1.1
+(`node tools/companion/layout-check.mjs --web-rev 13d607f`: 244 of 448 cases with a problem) and `layout.txt` its report on this tree's page (0 of 448).
+
+### 6.1 The layout check
+
+`tests/companion/layout.sh` (a step of `tests/companion/run.sh`) runs `node tools/companion/layout-check.mjs`: the page in headless Chrome
+(DevTools protocol, no packages) against `tools/companion/mock-server.py`, one mock game per fixture, at **28 viewports**, each tab, in
+the field and in a battle, English and Portuguese (448 cases; `--list` prints the viewports; about 7 minutes):
+
+| Shapes (CSS px, pixel ratio) | Cases |
+|---|---|
+| Galaxy S23 Ultra: 384 x 824 at 2.8125 (FHD+) and 412 x 883 at 3.5 (WQHD+), portrait and landscape, with Chrome's toolbars shown and hidden | 8 |
+| the same at Android's largest font size (every font size x 1.3, line heights as the stylesheet says): FHD+ portrait and landscape, WQHD+ portrait, toolbar shown | 3 |
+| small Android 360 x 640; iPhone 390 x 844 and 430 x 932 (insets 47-59 top, 34 bottom, 47-59 at the sides on their side); portrait and landscape | 6 |
+| Galaxy Z Fold: cover 344 x 882 and inner 904 x 1104, portrait and landscape | 4 |
+| tablets 768 x 1024, 820 x 1180, 1024 x 1366, portrait and landscape | 6 |
+| desktop 1440 x 900 | 1 |
+
+Per case, in this order: **hscroll** (the page scrolls sideways, or a visible box or text sticks out of the screen), **clipped** (text cut
+by a box that hides its overflow; the ink is measured, not the line box, so a 16 px line around 14 px text is not a false alarm
+until a "y" is cut; an ellipsis counts), **overflow** (text that spills out of its own box), **target** (a button, link, summary or tab under 44 x
+44 CSS px), **safe** (text, a button or a picture inside a safe-area inset; a fixed thing off the screen is **rail**), **rail** (the end of
+the page behind the tab bar or the gesture area; anything under a side rail) and **pixel** (a game picture at a non-integer number of device
+pixels per game pixel, or the window frame's `--fb`). A scroll container's content is the container's business (the pane that sticks).
+
+What the emulation is, so nobody mistakes it for a phone: the viewport, the pixel ratio, the safe-area insets and touch come from the
+DevTools protocol; the insets and toolbars are **assumptions** written once at the top of the script (a status bar of 24 px, an address bar of 56,
+a gesture bar of 24, a camera cut-out of 32 at the left on its side; Chrome draws edge to edge from Android 15 with `viewport-fit=cover`);
+the emulation snaps a border to whole CSS px where a console's Chrome snaps to device pixels, so the frame is checked from what the stylesheet
+asks for; and the font size is scaled the way Android's setting scales text, not by Chrome's own text-scaling code. **Not verified on a
+phone**: the S23 was in use and the tablet locked when this was built, so nothing here was run on a real Chrome for Android; section 9
+asks the owner for that.
+
+**The check must fail on the page it was written to reject.** `tests/companion/layout.sh` runs it a second time on the page of v1.1,
+taken from git (`--web-rev 13d607f`, S23 viewports only, `--expect-fail`): it fails in all 176 S23 cases there (section 1.3 has what
+failed) and passes on this tree's page. `--only`, `--states`, `--eval`, `--shots DIR` and `--art off` are for looking: a check that cannot be seen
+is hard to fix.
 
 ## 7. Performance and power
 
@@ -1277,6 +1399,11 @@ clients. Then:
    (only species the Pokedex has seen); after Growl or a stat move the plates show the stage chips at the
    game's next question. If a picture is missing the page shows a grey placeholder and `boot.log` has
    the `connect path=/api/front/N` (or `item`, `frame`, `trainer`) line: say which.
+2c. (layout, 2026-12-19) Look at the page on the S23 in portrait and on its side, with Chrome's address bar shown and hidden (scroll a
+   little), once with Android's font size at the largest step (Settings, Display, Font size and style): all five tabs reachable, a
+   Pokemon's picture with square pixels (no rows of different widths), nothing under the gesture bar or the camera, nothing cut. If something
+   is not right, a screenshot, the display size (Settings, Display, Screen resolution), the font size and Chrome's version say which of the
+   28 shapes of 6.1 to add. `boot.log` should have no `reject ... reason=path` line at all; if it has, its `path=` says what asked.
 3. Press HOME, wait 30 s, return to the game. Does the page recover by itself
    ("Reconnecting", then live)? If not, reload it and note that.
 4. Put the console to sleep for 2 minutes, wake it. Same question.

@@ -1,0 +1,33 @@
+# tools/companion/layout-check.mjs   (the companion page of this tree, 2026-12-19; tests/companion/layout.sh)
+# 448 cases: 28 viewports x each tab, in the field and in a battle, English and Portuguese. The viewports (name, CSS px at pixel ratio, safe-area insets):
+#   s23-fhd-p-hidden	384x824@2.8125	insets {"top":24,"right":0,"bottom":24,"left":0}
+#   s23-fhd-l-hidden	824x384@2.8125	insets {"top":0,"right":0,"bottom":24,"left":32}
+#   s23-fhd-p-shown	384x744@2.8125	insets {"top":0,"right":0,"bottom":24,"left":0}
+#   s23-fhd-l-shown	824x304@2.8125	insets {"top":0,"right":0,"bottom":24,"left":32}
+#   s23-wqhd-p-hidden	412x883@3.5	insets {"top":24,"right":0,"bottom":24,"left":0}
+#   s23-wqhd-l-hidden	883x412@3.5	insets {"top":0,"right":0,"bottom":24,"left":32}
+#   s23-wqhd-p-shown	412x803@3.5	insets {"top":0,"right":0,"bottom":24,"left":0}
+#   s23-wqhd-l-shown	883x332@3.5	insets {"top":0,"right":0,"bottom":24,"left":32}
+#   s23-fhd-text130-p-shown	384x744@2.8125	insets {"top":0,"right":0,"bottom":24,"left":0}	text x1.3
+#   s23-fhd-text130-l-shown	824x304@2.8125	insets {"top":0,"right":0,"bottom":24,"left":32}	text x1.3
+#   s23-wqhd-text130-p-shown	412x803@3.5	insets {"top":0,"right":0,"bottom":24,"left":0}	text x1.3
+#   android-small-p	360x640@3	insets {"top":24,"right":0,"bottom":24,"left":0}
+#   android-small-l	640x360@3	insets {"top":0,"right":0,"bottom":24,"left":0}
+#   iphone-390-p	390x844@3	insets {"top":47,"right":0,"bottom":34,"left":0}
+#   iphone-390-l	844x390@3	insets {"top":0,"right":47,"bottom":21,"left":47}
+#   iphone-430-p	430x932@3	insets {"top":59,"right":0,"bottom":34,"left":0}
+#   iphone-430-l	932x430@3	insets {"top":0,"right":59,"bottom":21,"left":59}
+#   fold-cover-p	344x882@2.625	insets {"top":24,"right":0,"bottom":24,"left":0}
+#   fold-cover-l	882x344@2.625	insets {"top":0,"right":0,"bottom":24,"left":32}
+#   fold-inner-p	904x1104@2	insets {"top":24,"right":0,"bottom":24,"left":0}
+#   fold-inner-l	1104x904@2	insets {"top":0,"right":0,"bottom":24,"left":32}
+#   tablet-768-p	768x1024@2	insets {"top":24,"right":0,"bottom":20,"left":0}
+#   tablet-768-l	1024x768@2	insets {"top":24,"right":0,"bottom":20,"left":0}
+#   tablet-820-p	820x1180@2	insets {"top":24,"right":0,"bottom":20,"left":0}
+#   tablet-820-l	1180x820@2	insets {"top":24,"right":0,"bottom":20,"left":0}
+#   tablet-1024-p	1024x1366@2	insets {"top":24,"right":0,"bottom":20,"left":0}
+#   tablet-1024-l	1366x1024@2	insets {"top":24,"right":0,"bottom":20,"left":0}
+#   desktop-1440	1440x900@1	insets {"top":0,"right":0,"bottom":0,"left":0}
+#
+layout: 448 cases on 28 viewports in 370 s, 0 cases with a problem
+PASS layout
