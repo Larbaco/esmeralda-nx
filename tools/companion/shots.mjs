@@ -22,10 +22,9 @@
 //   placeholders (the committed evidence is made that way; docs/COMPANION.md section 6)
 //   writes OUT_DIR/SIZE-PREFIX-TAB[-THEME][-dark][-reduce].png (-dark only when SYSTEM is dark and the
 //   theme is auto), the viewport as the phone shows it, 2x (the s23 sizes at the S23's own 2.8125x).
-import { spawn } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { launchChrome, sleep } from './cdp.mjs';
 
 const [, , portArg, out, prefix, ...jobs] = process.argv;
 if (!portArg || !out || !prefix || jobs.length === 0) {
@@ -37,41 +36,16 @@ const SIZES = {
   s23: { w: 384, h: 744, dpr: 2.8125, insets: { top: 0, right: 0, bottom: 24, left: 0 } },
   s23l: { w: 824, h: 304, dpr: 2.8125, insets: { top: 0, right: 0, bottom: 24, left: 32 } },
 };
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 mkdirSync(out, { recursive: true });
 
-const profile = mkdtempSync(join(process.env.TMPDIR || tmpdir(), 'companion-shots-'));
-const debugPort = 9300 + Math.floor(Math.random() * 600);
-const chrome = spawn(process.env.CHROME || 'google-chrome', [
-  '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
-  `--remote-debugging-port=${debugPort}`, `--user-data-dir=${profile}`, 'about:blank',
-], { stdio: 'ignore' });
-process.on('exit', () => chrome.kill());
-
-for (let i = 0; ; i++) {
-  try { if ((await fetch(`http://127.0.0.1:${debugPort}/json/version`)).ok) break; } catch { /* not up yet */ }
-  if (i > 100) { console.error('Chrome did not start'); process.exit(1); }
-  await sleep(100);
-}
-const info = await (await fetch(`http://127.0.0.1:${debugPort}/json/new?about:blank`, { method: 'PUT' })).json();
-const ws = new WebSocket(info.webSocketDebuggerUrl);
-await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
-let n = 0;
-const pending = new Map();
 const problems = [];
-ws.onmessage = (m) => {
-  const msg = JSON.parse(m.data);
-  if (msg.id && pending.has(msg.id)) {
-    const { res, rej } = pending.get(msg.id);
-    pending.delete(msg.id);
-    msg.error ? rej(new Error(JSON.stringify(msg.error))) : res(msg.result);
-  } else if (msg.method === 'Runtime.exceptionThrown') {
+const { send, close } = await launchChrome('shots', (msg) => {
+  if (msg.method === 'Runtime.exceptionThrown') {
     problems.push(msg.params.exceptionDetails.exception?.description || msg.params.exceptionDetails.text);
   } else if (msg.method === 'Log.entryAdded' && msg.params.entry.level === 'error') {
     problems.push(`${msg.params.entry.text} ${msg.params.entry.url || ''}`);
   }
-};
-const send = (method, params = {}) => new Promise((res, rej) => { const id = ++n; pending.set(id, { res, rej }); ws.send(JSON.stringify({ id, method, params })); });
+});
 for (const d of ['Page', 'Runtime', 'Log']) await send(`${d}.enable`);
 
 if (process.env.SHOTS_TOKEN) {
@@ -104,8 +78,5 @@ for (const job of jobs) {
   writeFileSync(join(out, `${size}-${prefix}-${tabJob}${tag}.png`), Buffer.from(r.data, 'base64'));
 }
 if (problems.length) { console.error('console problems:\n' + problems.join('\n')); process.exitCode = 1; }
-ws.close();
-chrome.kill();
-await new Promise((r) => chrome.once('exit', r));
-rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+await close();
 process.exit(process.exitCode || 0);

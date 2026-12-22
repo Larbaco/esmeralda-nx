@@ -12,7 +12,7 @@
 #             app's load, tools/companion/load-client.py)
 #   AB_CLIENT_<name>  the same for one variant alone, with its own command (a variant's name
 #             may use letters and digits only here): the phone of v2's variants pairs and sends
-#             commands, the others only read (tools/nx-v2-ab.sh)
+#             commands, the others only read
 #   --rounds  default 2
 #   --args    more options for every run (tools/nx-g2.sh --args), e.g. --uncapped:
 #             then fps is the segment's frames over its time (throughput)

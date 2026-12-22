@@ -31,15 +31,14 @@ import json
 import re
 import runpy
 import struct
-import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 layout = runpy.run_path(str(ROOT / "tools/save-facts.py"))
-SECTOR, DATA, SIZES = layout["SECTOR"], layout["DATA"], layout["SIZES"]
+Slot, SIZES, edit_newest = layout["Slot"], layout["SIZES"], layout["edit_newest"]
 PRET = ROOT / "third_party/pokeemerald"
 
 # SaveBlock2
-PLAYER_NAME, PLAYER_GENDER, SPECIAL_WARP_FLAGS, TRAINER_ID, ENCRYPTION_KEY = 0x00, 0x08, 0x09, 0x0A, 0xAC
+PLAYER_NAME, PLAYER_GENDER, SPECIAL_WARP_FLAGS, TRAINER_ID = 0x00, 0x08, 0x09, 0x0A
 # SaveBlock1
 CONTINUE_WARP = 0x0C
 PARTY_COUNT, PARTY, MON_SIZE = 0x234, 0x238, 100
@@ -80,7 +79,8 @@ def constants(*headers):
 
 C = constants("include/constants/flags.h", "include/constants/vars.h", "include/constants/items.h",
               "include/constants/moves.h", "include/constants/species.h", "include/constants/pokemon.h",
-              "include/constants/abilities.h", "include/constants/opponents.h")
+              "include/constants/abilities.h", "include/constants/opponents.h", "include/constants/berry.h",
+              "include/constants/rematches.h")
 
 
 def entries(path, field_re):
@@ -148,18 +148,8 @@ def checksum16(secure):
 
 
 def edit_slot(image, slot, edits):
-    starts = {}
-    for i in range(layout["SECTORS_PER_SLOT"]):
-        start = (slot * layout["SECTORS_PER_SLOT"] + i) * SECTOR
-        starts[struct.unpack_from("<H", image, start + 0xFF4)[0]] = start
-    key32 = struct.unpack_from("<I", image, starts[0] + ENCRYPTION_KEY)[0]
-    key = key32 & 0xFFFF
-    touched = set()
-
-    def at(offset):
-        block, rest = divmod(offset, DATA)
-        touched.add(block + 1)
-        return starts[block + 1] + rest
+    s = Slot(image, slot)
+    at, key, key32, starts = s.at, s.key, s.key32, s.starts
 
     # SaveBlock1 fields never straddle a sector for the sizes used here,
     # except where read byte by byte.
@@ -217,8 +207,7 @@ def edit_slot(image, slot, edits):
                      if json.loads((PRET / "data/maps" / m / "map.json").read_text())["id"] == args[0]]
             if not found:
                 raise SystemExit(f"no map {args[0]}")
-            image[starts[0] + SPECIAL_WARP_FLAGS] |= 1  # CONTINUE_GAME_WARP
-            touched.add(0)
+            image[s.sector(0, SPECIAL_WARP_FLAGS)] |= 1  # CONTINUE_GAME_WARP
             put(CONTINUE_WARP, struct.pack("<bbbxhh", found[0][0], found[0][1], -1, int(args[1]), int(args[2])))
         elif kind == "party":
             put(PARTY_COUNT, [int(args[0])])
@@ -277,9 +266,7 @@ def edit_slot(image, slot, edits):
             store_secure(mon, personality, otid, secure)
         else:
             raise SystemExit(f"unknown edit {edit}")
-    for sid in touched:
-        struct.pack_into("<H", image, starts[sid] + 0xFF6,
-                         layout["checksum"](image[starts[sid]:starts[sid] + SIZES[sid]]))
+    s.done()
 
 
 POCKET_OF = {}
@@ -291,17 +278,7 @@ for _chunk in (PRET / "src/data/items.h").read_text().split("[ITEM_")[1:]:
 
 
 def main():
-    if len(sys.argv) < 3:
-        raise SystemExit(__doc__)
-    image = bytearray(Path(sys.argv[1]).read_bytes())
-    slots = [(layout["read_slot"](image, s)[1], s) for s in range(2) if layout["read_slot"](image, s)[0] is not None]
-    if not slots:
-        raise SystemExit(f"{sys.argv[1]}: no valid save slot")
-    slot = max(slots)[1]
-    edit_slot(image, slot, sys.argv[3:])
-    assert layout["read_slot"](image, slot)[0] is not None
-    with open(sys.argv[2], "xb") as out:
-        out.write(image)
+    edit_newest(__doc__, edit_slot)
 
 
 if __name__ == "__main__":

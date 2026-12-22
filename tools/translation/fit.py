@@ -113,7 +113,6 @@ def check_text(text: str, prof: Profile, cm, wd, vars_: dict[str, int]) -> list[
     for ch in lay.bad_chars:
         problems.append(f'no glyph for {ch!r} (U+{ord(ch):04X})')
     page_line = 0
-    n_breaks_on_page = 0
     for i, ln in enumerate(lay.lines):
         if ln.width > prof.width:
             problems.append(f'line {i + 1} is {ln.width} dots, the window holds {prof.width}: '

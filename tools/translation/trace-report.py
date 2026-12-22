@@ -13,14 +13,12 @@ of their own: they are listed apart, with the text that was printed.
 from __future__ import annotations
 
 import argparse
-import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import catalog  # noqa: E402
-import extract  # noqa: E402
 import pretscan  # noqa: E402
 
 ROOT = HERE.parent.parent
@@ -36,7 +34,6 @@ def main() -> int:
     ap.add_argument('--keys', action='store_true')
     a = ap.parse_args()
     tree = pretscan.scan(a.pret)
-    by_key = {e.key: e for e in tree}
     by_symbol: dict[str, list[pretscan.Entry]] = {}
     for e in tree:
         by_symbol.setdefault(e.key.split(':')[-1], []).append(e)

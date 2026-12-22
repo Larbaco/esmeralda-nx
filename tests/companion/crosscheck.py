@@ -18,11 +18,6 @@ import re
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-sys.dont_write_bytecode = True  # a test leaves nothing in the tree
-sys.path.insert(0, str(HERE))
-import names  # noqa: E402
-
 
 def main():
     parser = argparse.ArgumentParser()

@@ -775,7 +775,6 @@ def sc_skip(ctx):
     fast = Sse(port)
     slow = Sse(port, rcvbuf=1024)
     slow.pump(0.3)
-    held = len(slow.events())
     for _ in range(30):  # three seconds with the slow client not reading at all (under the 10 s stall limit)
         fast.pump(0.1)
     published = srv.status()["seq"]

@@ -11,21 +11,20 @@
 #                                                         a light system), Night and Sun, 390 px and one tablet each
 #   phone-en-battle-battle[-night|-sun].png, tablet-en-battle-battle-night.png
 #   server-LANG-STATE.log   the game's companion: lines, addresses redacted
-#   {phone,tablet}-en-stages-battle-day.png               the same battle after GROWL: stat stage chips (v1.1)
+#   {phone,tablet}-en-stages-battle-day.png               the same battle after GROWL: stat stage chips
 #   {s23,s23l}-LANG-field-{party-open,where,trainer,bag}-day.png, {s23,s23l}-LANG-battle-{battle,party}-day.png
 #                                                         the Galaxy S23 Ultra's Chrome, portrait (384 x 744 at 2.8125, toolbar
 #                                                         shown) and on its side (824 x 304, a 32 px cut-out): docs/COMPANION.md 6.1
-#                                                         (the before and after of the layout work: tools/evidence/companion-layout.sh)
 # The game's own pictures are the game's art; they are not in the page: the bundle has none and the
 # icons, the window frame, the front pictures, the item icons and the trainer's picture come from the
-# game's RAM at runtime (no-store). So the COMMITTED screenshots are taken with ?art=off (the page asks
+# game's RAM at runtime (no-store). So the screenshots are taken with ?art=off (the page asks
 # for none of them and draws placeholders and its own bevel), and the screenshots that show the game's art
 # are taken only when COMPANION_PRIVATE_OUT names a folder, which must be outside the repository. The game's data (names, levels, hexagons,
 # the Area strip, stat stages) is real in both. The save is a fixture with the PokeNav, contest conditions,
 # a few Pokedex entries and a shiny lead (tests/companion/fixture.py), with QoL SUMMARY IVS on so the
 # hexagon shows.
 # The addresses in the logs are replaced by 192.0.2.7.
-# v2 (phone control and the Map tab, docs/COMPANION.md 11.9 and 11.8.4): the screens that follow the console's question (the PIN box, the
+# Phone control and the Map tab (docs/COMPANION.md 11.9 and 11.8.4): the screens that follow the console's question (the PIN box, the
 # action, move, target, partner's, wait and sent menus, in English and Portuguese) and the Map tab are made against the mock game
 # (tools/companion/mock-server.py --control: fixtures made by tests/companion/make_ctl_fixtures.py, a MADE-UP region), always with
 # ?art=off, so no picture of the game is in them; the console's real region map is never rendered here:
@@ -34,14 +33,15 @@
 #   phone-en-ctl-pair-header-party-day.png            the header's Play button, from another tab
 #   {phone,tablet}-LANG-map-map-day.png, phone-en-map-where-day.png     the Map tab, and the Where tab with its Map link
 # They need no game and no ROM: "tools/evidence/companion.sh --mock [OUT_DIR]" makes only these; the full run makes them last.
-#   [COMPANION_PRIVATE_OUT=DIR] tools/evidence/companion.sh [BUILD_DIR] [OUT_DIR]
-#   tools/evidence/companion.sh --mock [OUT_DIR]
+# OUT_DIR is where the whole matrix goes (a folder the caller names, outside the repository's evidence set).
+#   [COMPANION_PRIVATE_OUT=DIR] tools/evidence/companion.sh BUILD_DIR OUT_DIR
+#   tools/evidence/companion.sh --mock OUT_DIR
 #   (needs google-chrome and node 22+, and for the game's screenshots ESMERALDA_ROM)
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 MOCK_ONLY=0
 [[ "${1:-}" == --mock ]] && { MOCK_ONLY=1; shift; }
-if ((MOCK_ONLY)); then OUT="${1:-$ROOT/docs/evidence/companion}"; else BUILD="$(realpath "${1:-$ROOT/build/dev}")"; OUT="${2:-$ROOT/docs/evidence/companion}"; fi
+if ((MOCK_ONLY)); then OUT="${1:?usage: companion.sh --mock OUT_DIR}"; else BUILD="$(realpath "${1:?usage: companion.sh BUILD_DIR OUT_DIR}")"; OUT="${2:?usage: companion.sh BUILD_DIR OUT_DIR}"; fi
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/companion-evidence.XXXXXX")"
 trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$OUT"
@@ -86,7 +86,7 @@ python3 -I "$ROOT/tools/save-fixture.py" "$WORK/field.sav" "$WORK/nav.sav" flag:
 python3 -I "$ROOT/tests/companion/fixture.py" "$WORK/nav.sav" "$WORK/evidence.sav" cond:0:28/12/3/19/7/130 cond:1:4/25/31/9/12/40 cond:2:15/15/15/15/15/0 \
   cond:3:0/2/0/31/3/255 cond:5:21/8/22/5/30/80 dex:SPECIES_WURMPLE:seen dex:SPECIES_ZIGZAGOON:owned dex:SPECIES_MARILL:seen \
   dex:SPECIES_MAGIKARP:owned dex:SPECIES_RALTS:seen
-# The replay holds once, for 3 x 60 s (a pause is at most 60 s; the committed and the private pass both need the hold): in the field (its second pause), the battle (third) or the battle after GROWL (fourth).
+# The replay holds once, for 3 x 60 s (a pause is at most 60 s; the art=off and the private pass both need the hold): in the field (its second pause), the battle (third) or the battle after GROWL (fourth).
 hold_replay() { # hold_replay N FILE: the Nth pause-ms is 60000, the others 0
   awk -v n="$1" '/^pause-ms [0-9]+$/ { k++; print (k == n ? "pause-ms 60000\npause-ms 60000\npause-ms 60000" : "pause-ms 0"); next } { print }' \
     "$ROOT/tests/companion/evidence.replay" > "$2"
@@ -127,7 +127,7 @@ stop() {
   grep '^companion:' "$run/stderr.log" | redact > "$OUT/server-$lang-$state.log"
 }
 
-shots() { # shots PREFIX JOB...: the committed set (?art=off) and, when COMPANION_PRIVATE_OUT is set, the same with the game's art
+shots() { # shots PREFIX JOB...: the set with ?art=off and, when COMPANION_PRIVATE_OUT is set, the same with the game's art
   local prefix=$1; shift
   SHOTS_QUERY="art=off" node "$ROOT/tools/companion/shots.mjs" "$port" "$OUT" "$prefix" "$@"
   [[ -z "$PRIVATE" ]] || SHOTS_QUERY="" node "$ROOT/tools/companion/shots.mjs" "$port" "$PRIVATE" "$prefix" "$@"

@@ -31,18 +31,14 @@ from pathlib import Path
 import re
 import runpy
 import struct
-import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 layout = runpy.run_path(str(ROOT / "tools/save-facts.py"))
-SECTOR, DATA, SIZES = layout["SECTOR"], layout["DATA"], layout["SIZES"]
-PRET = ROOT / "third_party/pokeemerald"
+Slot, edit_newest = layout["Slot"], layout["edit_newest"]
+sf = runpy.run_path(str(ROOT / "tools/save-fixture.py"))  # pret's constants and tables
+C, PRET, POCKETS, SUBSTRUCT_ORDERS = sf["C"], sf["PRET"], sf["POCKETS"], sf["SUBSTRUCT_ORDERS"]
 
-ENCRYPTION_KEY = 0xAC  # SaveBlock2
-PARTY_COUNT, PARTY, MON_SIZE = 0x234, 0x238, 100  # SaveBlock1
-POCKETS = {1: (0x560, 30), 2: (0x650, 16), 3: (0x690, 64), 4: (0x790, 46), 5: (0x5D8, 30)}
-SUBSTRUCT_ORDERS = ["GAEM", "GAME", "GEAM", "GEMA", "GMAE", "GMEA", "AGEM", "AGME", "AEGM", "AEMG", "AMGE", "AMEG",
-                    "EGAM", "EGMA", "EAGM", "EAMG", "EMGA", "EMAG", "MGAE", "MGEA", "MAGE", "MAEG", "MEGA", "MEAG"]
+PARTY, MON_SIZE = 0x238, 100  # SaveBlock1
 POCKET_IDS = {"POCKET_ITEMS": 1, "POCKET_POKE_BALLS": 2, "POCKET_TM_HM": 3, "POCKET_BERRIES": 4, "POCKET_KEY_ITEMS": 5}
 
 
@@ -74,24 +70,15 @@ def item_numbers():
 
 def national_number(species_const):
     """The National Pokedex number of a species, as pret's sSpeciesToNationalPokedexNum has it."""
-    species = runpy.run_path(str(ROOT / "tools/save-fixture.py"))["C"](species_const)
+    species = C(species_const)
     order = {n: i for i, n in enumerate(dict.fromkeys(re.findall(r"^\s*NATIONAL_DEX_(\w+),", (PRET / "include/constants/pokedex.h").read_text(), re.M)))}
     table = re.search(r"sSpeciesToNationalPokedexNum\[NUM_SPECIES - 1\] =\s*\{(.*?)\};", (PRET / "src/pokemon.c").read_text(), re.S).group(1)
     return order[re.findall(r"SPECIES_TO_NATIONAL\((\w+)\)", table)[species - 1]]
 
 
 def edit_slot(image, slot, edits):
-    starts = {}
-    for i in range(layout["SECTORS_PER_SLOT"]):
-        start = (slot * layout["SECTORS_PER_SLOT"] + i) * SECTOR
-        starts[struct.unpack_from("<H", image, start + 0xFF4)[0]] = start
-    key32 = struct.unpack_from("<I", image, starts[0] + ENCRYPTION_KEY)[0]
-    touched = set()
-
-    def at(offset):
-        block, rest = divmod(offset, DATA)
-        touched.add(block + 1)
-        return starts[block + 1] + rest
+    s = Slot(image, slot)
+    at, key32 = s.at, s.key32
 
     def get(offset, n):
         return bytes(image[at(offset + i)] for i in range(n))
@@ -140,17 +127,16 @@ def edit_slot(image, slot, edits):
             n, mask = national_number(args[0]), 0
             mask = 1 << ((n - 1) % 8)
             offset = (n - 1) // 8
-            sb2 = starts[0] + 0x18  # SaveBlock2.pokedex: owned at +0x10, seen at +0x44
+            sb2 = s.sector(0, 0x18)  # SaveBlock2.pokedex: owned at +0x10, seen at +0x44
             for where in ([sb2 + 0x44 + offset] + ([sb2 + 0x10 + offset] if args[1] == "owned" else [])):
                 image[where] |= mask
             for base in (0x988, 0x3B24):  # SaveBlock1.seen1 and seen2
                 put(base + offset, [get(base + offset, 1)[0] | mask])
-            touched.add(0)
             continue
         if kind == "frame":
-            word = struct.unpack_from("<H", image, starts[0] + 0x14)[0]
-            struct.pack_into("<H", image, starts[0] + 0x14, (word & ~(0x1F << 3)) | (int(args[0]) & 0x1F) << 3)
-            touched.add(0)
+            frame = s.sector(0, 0x14)
+            word = struct.unpack_from("<H", image, frame)[0]
+            struct.pack_into("<H", image, frame, (word & ~(0x1F << 3)) | (int(args[0]) & 0x1F) << 3)
             continue
         if kind == "bag":
             number, pocket = item_numbers()[1][args[0]]
@@ -206,22 +192,11 @@ def edit_slot(image, slot, edits):
         else:
             raise SystemExit(f"unknown edit {edit}")
         close_mon(mon, personality, otid, secure)
-    for sid in touched:
-        struct.pack_into("<H", image, starts[sid] + 0xFF6, layout["checksum"](image[starts[sid]:starts[sid] + SIZES[sid]]))
+    s.done()
 
 
 def main():
-    if len(sys.argv) < 3:
-        raise SystemExit(__doc__)
-    image = bytearray(Path(sys.argv[1]).read_bytes())
-    slots = [(layout["read_slot"](image, s)[1], s) for s in range(2) if layout["read_slot"](image, s)[0] is not None]
-    if not slots:
-        raise SystemExit(f"{sys.argv[1]}: no valid save slot")
-    slot = max(slots)[1]
-    edit_slot(image, slot, sys.argv[3:])
-    assert layout["read_slot"](image, slot)[0] is not None
-    with open(sys.argv[2], "xb") as out:
-        out.write(image)
+    edit_newest(__doc__, edit_slot)
 
 
 if __name__ == "__main__":
