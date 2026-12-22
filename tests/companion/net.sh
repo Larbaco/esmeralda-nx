@@ -30,7 +30,7 @@ P="$ROOT/platform"
 T="$ROOT/tests/companion/net"
 WARN=(-std=gnu17 -Wall -Wextra -Wshadow -pthread "-I$P")
 SAN=(-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=undefined)
-LIB=("$T/assets.c" "$T/control_stub.c" "$P/companion_os_host.c" "$P/companion_mailbox.c" "$P/companion_auth.c")
+LIB=("$T/assets.c" "$T/control_stub.c" "$P/companion_os_host.c" "$P/companion_mailbox.c" "$P/companion_auth.c" "$P/companion_request.c")
 
 build() { # build NAME COMMAND...: the compiler's output goes to OUT/NAME.build.log
   "${@:2}" > "$OUT/$1.build.log" 2>&1
@@ -58,8 +58,8 @@ check "1 the PIN, the tokens, the lockouts, the kill, the rates and a new PIN, a
 
 # The server's own code allocates nothing after it starts: none of these calls
 # may appear in it (the plain driver also counts them while it runs).
-check "1 companion_net.c has no allocation calls" bash -c \
-  "! grep -nE '\\b(malloc|calloc|realloc|strdup|asprintf|getifaddrs)\\b|\\bfree *\\(' '$P/companion_net.c'"
+check "1 companion_net.c and companion_request.c have no allocation calls" bash -c \
+  "! grep -nE '\\b(malloc|calloc|realloc|strdup|asprintf|getifaddrs)\\b|\\bfree *\\(' '$P/companion_net.c' '$P/companion_request.c'"
 
 # Pass 2 runs beside the socket tests: it is CPU only.
 FUZZ_INPUTS="${COMPANION_NET_FUZZ_INPUTS:-150000}"
