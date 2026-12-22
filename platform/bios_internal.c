@@ -15,7 +15,7 @@
 #include <inttypes.h>
 #include <stdio.h>
 
-uintptr_t bios_address_of(const void *pointer)
+static uintptr_t bios_address_of(const void *pointer)
 {
     uintptr_t address = 0;
     memcpy(&address, &pointer, sizeof address);

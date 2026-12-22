@@ -24,10 +24,6 @@ _Static_assert(__BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__,
 
 #define BIOS_BITS_PER_BYTE 8u
 
-/* The GBA address of a native pointer: the same number (gba_memmap.h).
- * uintptr_t at both widths, as gba_memmap.h is. */
-uintptr_t bios_address_of(const void *pointer);
-
 /* transfer_bounds_ok() for [start, start + length) that, on refusal, prints
  * "bios: <function>: <what> <address> + <length> refused" to stderr. */
 bool bios_range_ok(const char *function, const char *what, const void *start, size_t length,

@@ -14,10 +14,9 @@
  * size leaves the held byte unwritten. Both follow here from writing the
  * same way, not from special cases.
  *
- * The source is read one byte at a time against a bound: the caller's
- * length for the bios_*_bounded functions, none for the game-facing ones,
- * which trust the stream as the hardware does (the header gives no input
- * length). Streams are little-endian, as the GBA is.
+ * The source is read one byte at a time and trusted, as the hardware trusts
+ * it (the header gives no input length). Streams are little-endian, as the
+ * GBA is.
  */
 #include "bios_stream.h"
 
@@ -26,38 +25,28 @@
 #include "bios_internal.h"
 
 /* Header bit fields (GBATEK). */
-#define HEADER_UNIT_MASK 0x0Fu
 #define HEADER_TYPE_SHIFT 4u
 #define HEADER_TYPE_MASK 0x0Fu
 #define HEADER_SIZE_SHIFT 8u
 /* A "Vram" writer's unit: 16 bits, two bytes. */
 #define WRITE16_UNIT_SIZE 2u
 
-int bios_stream_open(struct bios_source *source, const char *function, const void *src, size_t src_size, unsigned type,
+int bios_stream_open(struct bios_source *source, const char *function, const void *src, unsigned type,
                      struct bios_stream_header *header)
 {
-    if (src_size < BIOS_STREAM_HEADER_SIZE) {
-        return BIOS_ERR_TRUNCATED;
-    }
     if (!bios_range_ok(function, "header", src, BIOS_STREAM_HEADER_SIZE, TRANSFER_READ)) {
         return BIOS_ERR_RANGE;
     }
     source->bytes = src;
-    source->size = src_size;
     source->position = BIOS_STREAM_HEADER_SIZE;
     uint32_t word = bios_load32(source->bytes);
-    header->unit = word & HEADER_UNIT_MASK;
     header->size = word >> HEADER_SIZE_SHIFT;
     return ((word >> HEADER_TYPE_SHIFT) & HEADER_TYPE_MASK) == type ? BIOS_OK : BIOS_ERR_HEADER;
 }
 
-bool bios_source_byte(struct bios_source *source, uint8_t *byte)
+uint8_t bios_source_byte(struct bios_source *source)
 {
-    if (source->position >= source->size) {
-        return false;
-    }
-    *byte = source->bytes[source->position++];
-    return true;
+    return source->bytes[source->position++];
 }
 
 int bios_sink_open(struct bios_sink *sink, const char *function, void *dest, size_t size, enum bios_write_width width)
@@ -104,9 +93,6 @@ void bios_stream_report(const char *function, int error)
         break;
     case BIOS_ERR_STREAM:
         (void)fprintf(stderr, "bios: %s: malformed stream; output stopped\n", function);
-        break;
-    case BIOS_ERR_TRUNCATED:
-        (void)fprintf(stderr, "bios: %s: stream ended early; output stopped\n", function);
         break;
     default:
         break;

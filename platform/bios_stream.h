@@ -1,7 +1,7 @@
 /*
- * bios_stream.h: the parts of the BIOS decompressors they all share (see
- * bios_stream.c). Internal to bios_decompress.c and bios_unfilter.c; the
- * public interface is bios.h.
+ * bios_stream.h: the parts of the BIOS decompressors they share (see
+ * bios_stream.c). Internal to bios_decompress.c; the public interface is
+ * bios.h.
  */
 #ifndef BIOS_STREAM_H
 #define BIOS_STREAM_H
@@ -14,35 +14,29 @@
 
 /* GBATEK "BIOS Decompression Functions", data header bits 4-7. */
 #define BIOS_STREAM_LZ77 1u
-#define BIOS_STREAM_HUFFMAN 2u
 #define BIOS_STREAM_RUN_LENGTH 3u
-#define BIOS_STREAM_DIFF 8u
 #define BIOS_STREAM_HEADER_SIZE 4u
-/* The source bound of the game-facing functions: trust the stream. */
-#define BIOS_STREAM_UNBOUNDED SIZE_MAX
 
 /* The 32-bit data header. */
 struct bios_stream_header {
-    unsigned unit; /* bits 0-3: reserved, or the unit size (Huffman bits, Diff bytes) */
     uint32_t size; /* bits 8-31: bytes after decompression */
 };
 
-/* The compressed bytes, read front to back. */
+/* The compressed bytes, read front to back. Unbounded: the stream is trusted,
+ * as the hardware trusts it. */
 struct bios_source {
     const uint8_t *bytes;
-    size_t size;     /* how many may be read; BIOS_STREAM_UNBOUNDED to trust the stream */
     size_t position; /* the next byte */
 };
 
 /* Reads the header of the stream at src: BIOS_OK, BIOS_ERR_RANGE (the
- * header's 4 bytes are not readable; printed), BIOS_ERR_TRUNCATED (src_size
- * < 4) or BIOS_ERR_HEADER (bits 4-7 are not type). Leaves source at the
- * first byte after the header. */
-int bios_stream_open(struct bios_source *source, const char *function, const void *src, size_t src_size, unsigned type,
+ * header's 4 bytes are not readable; printed) or BIOS_ERR_HEADER (bits 4-7
+ * are not type). Leaves source at the first byte after the header. */
+int bios_stream_open(struct bios_source *source, const char *function, const void *src, unsigned type,
                      struct bios_stream_header *header);
 
-/* The next source byte; false (and no byte) past the source's bound. */
-bool bios_source_byte(struct bios_source *source, uint8_t *byte);
+/* The next source byte. */
+uint8_t bios_source_byte(struct bios_source *source);
 
 /* The output of a byte-oriented decoder, written as the "Wram" (8-bit) or
  * "Vram" (16-bit) variant writes it. */

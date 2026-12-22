@@ -7,7 +7,7 @@
  * (gba_memmap_host), the interrupt check flags a host variable, and
  * SoftReset longjmps directly.
  *
- * Stands in for SWI 00h-05h and 25h (GBATEK "BIOS Reset Functions", "BIOS
+ * Stands in for SWI 00h-01h, 05h and 25h (GBATEK "BIOS Reset Functions", "BIOS
  * Halt Functions", "BIOS Multi Boot (Single Game Pak)", "GBA BIOS RAM Usage";
  * https://problemkaputt.de/gbatek.htm#biosfunctions) and for the parts of
  * libagbsyscall that wrap them (SoftReset = IME 0, RegisterRamReset, SWI 00h).
@@ -23,11 +23,9 @@
  *
  * SoftReset restarts the game. Natively the restart point is a jmp_buf the
  * frame loop registers (bios_set_reset_target); the reset longjmps there
- * after clearing what the BIOS clears, and never exits the process (the
- * ports' exit(0) is what this replaces). The jump goes through
- * game_hooks_unwind, which first leaves the battle test runner's stack if a
- * test body is running on it (game_hooks.h). The re-entry flag at 3007FFAh (ROM
- * or EWRAM) has no native meaning: there is one entry point.
+ * after clearing what the BIOS clears, and never exits the process. The
+ * re-entry flag at 3007FFAh (ROM or EWRAM) has no native meaning: there is
+ * one entry point.
  *
  * Single-threaded: the frame loop and the game share the main thread, so
  * the hook and the target are plain module state.
@@ -39,9 +37,6 @@
 #include "gba_irq.h"
 #include "gba_memmap.h"
 
-/* GBATEK "GBA BIOS RAM Usage": "3007FF8h 2 IRQ IF Check Flags (for SWI
- * IntrWait/VBlankIntrWait functions)". */
-#define BIOS_INTR_CHECK_ADDRESS UINT32_C(0x03007FF8)
 /* GBATEK SoftReset: zero-filled area [3007E00h..3007FFFh], the last 200h
  * bytes of IWRAM; RegisterRamReset's IWRAM clear is "excluding last 200h
  * bytes". */
@@ -148,12 +143,6 @@ int bios_init(void (*run_frame)(void))
     return BIOS_OK;
 }
 
-void bios_shutdown(void)
-{
-    frame_hook = NULL;
-    reset_target = NULL;
-}
-
 void bios_set_reset_target(jmp_buf *target)
 {
     reset_target = target;
@@ -197,16 +186,16 @@ void RegisterRamReset(uint32_t resetFlags)
     *gba_io_u16(IO_DISPCNT) = DISPCNT_FORCED_BLANK;
 }
 
-int bios_soft_reset(uint32_t resetFlags)
+void SoftReset(uint32_t resetFlags)
 {
     if (reset_target == NULL) {
         (void)fprintf(
             stderr,
             "bios: SoftReset: no reset target (bios_set_reset_target); nothing reset, returning to the caller\n");
-        return BIOS_ERR_NO_RESET_TARGET;
+        return;
     }
     *gba_io_u16(IO_IME) = IME_DISABLED;
-    /* One frame passes before anything is cleared (bios.h, bios_soft_reset): the keys are read
+    /* One frame passes before anything is cleared (bios.h, SoftReset): the keys are read
      * again in it. No handler of the game runs in it, with IME off. */
     if (frame_hook != NULL) {
         frame_hook();
@@ -216,48 +205,15 @@ int bios_soft_reset(uint32_t resetFlags)
     longjmp(*reset_target, BIOS_RESET_JUMP_VALUE);
 }
 
-void SoftReset(uint32_t resetFlags)
+void VBlankIntrWait(void)
 {
-    (void)bios_soft_reset(resetFlags); /* returns only without a target, after printing */
-}
-
-void SoftResetRom(uint32_t resetFlags)
-{
-    (void)bios_soft_reset(resetFlags);
-}
-
-void SoftResetExram(uint32_t resetFlags)
-{
-    (void)bios_soft_reset(resetFlags & ~BIOS_RESET_EWRAM);
-}
-
-void IntrWait(uint32_t discardOldFlags, uint32_t waitFlags)
-{
-    uint16_t wanted = (uint16_t)(waitFlags & UINT16_MAX);
+    const uint16_t wanted = UINT16_C(1) << GBA_IRQ_VBLANK;
     *gba_io_u16(IO_IME) = IME_ENABLED;
-    if (discardOldFlags != 0) {
-        *intr_check() = (uint16_t)(*intr_check() & ~wanted);
-    }
+    *intr_check() = (uint16_t)(*intr_check() & ~wanted);
     while (frame_hook != NULL && (*intr_check() & wanted) == 0) {
         frame_hook();
     }
     *intr_check() = (uint16_t)(*intr_check() & ~wanted);
-}
-
-void VBlankIntrWait(void)
-{
-    IntrWait(1, UINT32_C(1) << GBA_IRQ_VBLANK);
-}
-
-void Halt(void)
-{
-    if (frame_hook != NULL) {
-        frame_hook();
-    }
-}
-
-void Stop(void)
-{
 }
 
 int MultiBoot(struct MultiBootParam *mp)

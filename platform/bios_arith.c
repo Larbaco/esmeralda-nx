@@ -8,10 +8,9 @@
  * file does the same, with the 32-bit wraparound done on unsigned values
  * (bios_internal.h) so nothing here is undefined behaviour.
  *
- * Div: GBATEK gives the three results and the example -1234/10 = -123
- * remainder -4; that is truncation toward zero with the remainder taking
- * the numerator's sign, computed here on magnitudes. Division by zero hangs
- * the BIOS; here it returns zeros and says so once.
+ * Div: GBATEK's example is -1234/10 = -123 (remainder -4): truncation toward
+ * zero, computed here on magnitudes. Division by zero hangs the BIOS; here it
+ * returns 0 and says so once.
  *
  * ArcTan: GBATEK gives the fixed-point formats and warns of inaccuracy
  * beyond pi/4 but not the method. The BIOS evaluates an odd polynomial in
@@ -23,8 +22,7 @@
  * opened for this file). Two checks tie them to arctangent: at t = 4000h
  * (tan 1.0) every step is exactly b' = c - b and the result is exactly 2000h
  * (45 degrees), and for |t| <= 4000h the result is within 1.36 units of
- * atan (test_bios_arith.c). A primary-source check (a BIOS disassembly) is
- * still worth doing.
+ * atan. A primary-source check (a BIOS disassembly) is still worth doing.
  *
  * ArcTan2: picks the octant from the signs of x and y and from |x| against
  * |y|, so ArcTan only ever sees a ratio of magnitude <= 1, and adds or
@@ -70,43 +68,17 @@ static uint32_t magnitude(int32_t value)
     return value < 0 ? 0u - (uint32_t)value : (uint32_t)value;
 }
 
-struct bios_div_result bios_div(int32_t number, int32_t denom)
+int32_t Div(int32_t num, int32_t denom)
 {
-    struct bios_div_result result = {0, 0, 0};
     if (denom == 0) {
         if (!warned_div_by_zero) {
             (void)fprintf(stderr, "bios: Div: division by zero (the BIOS would hang); returning 0\n");
             warned_div_by_zero = true;
         }
-        return result;
+        return 0;
     }
-    uint32_t quotient = magnitude(number) / magnitude(denom);
-    uint32_t remainder = magnitude(number) % magnitude(denom);
-    bool negative_quotient = (number < 0) != (denom < 0);
-    result.quotient = bios_s32_from_bits(negative_quotient ? 0u - quotient : quotient);
-    result.remainder = bios_s32_from_bits(number < 0 ? 0u - remainder : remainder);
-    result.abs_quotient = quotient;
-    return result;
-}
-
-int32_t Div(int32_t num, int32_t denom)
-{
-    return bios_div(num, denom).quotient;
-}
-
-int32_t Mod(int32_t num, int32_t denom)
-{
-    return bios_div(num, denom).remainder;
-}
-
-int32_t DivArm(int32_t denom, int32_t num)
-{
-    return bios_div(num, denom).quotient;
-}
-
-int32_t ModArm(int32_t denom, int32_t num)
-{
-    return bios_div(num, denom).remainder;
+    uint32_t quotient = magnitude(num) / magnitude(denom);
+    return bios_s32_from_bits((num < 0) != (denom < 0) ? 0u - quotient : quotient);
 }
 
 /* Digit-by-digit (base 4) integer square root: the floor, exact for every
@@ -131,7 +103,7 @@ uint16_t Sqrt(uint32_t num)
     return (uint16_t)root;
 }
 
-int16_t ArcTan(int16_t tan)
+static int16_t ArcTan(int16_t tan)
 {
     int32_t t = tan;
     int32_t a = -bios_asr(bios_mul(t, t), ARCTAN_FRACTION_BITS);
