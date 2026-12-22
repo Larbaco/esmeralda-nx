@@ -26,6 +26,7 @@ export async function launchChrome(label, onEvent = () => {}, extraArgs = []) {
   let ws;
   try {
     for (let i = 0; ; i++) {
+      if (!chrome.pid || chrome.exitCode !== null || chrome.signalCode) throw new Error('Chrome did not start');
       try { if ((await fetch(`http://127.0.0.1:${port}/json/version`)).ok) break; } catch { /* not up yet */ }
       if (i > 100) throw new Error('Chrome did not start');
       await sleep(100);
