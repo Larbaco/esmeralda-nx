@@ -27,7 +27,7 @@ sys.path.insert(0, str(HERE))
 import ctl  # noqa: E402  (the phone's side: Phone, state, post, play, the refusal checks)
 
 NRO, HOST, OUT = (pathlib.Path(a).resolve() for a in sys.argv[1:4])
-RYU_ROOT = pathlib.Path(os.environ.get("RYU_ROOT", "/tmp/esmeralda-ryu"))
+RYU_ROOT = pathlib.Path(os.environ.get("RYU_ROOT") or os.environ.get("TMPDIR", "/tmp") + "/esmeralda-ryu")
 SD = RYU_ROOT / "sdcard/switch/esmeralda-nx"
 GUEST = "sdmc:/switch/esmeralda-nx"
 PIN = ctl.PIN

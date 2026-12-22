@@ -20,7 +20,7 @@ import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 NRO, SAVE, OUT = (pathlib.Path(a).resolve() for a in sys.argv[1:4])
-RYU_ROOT = pathlib.Path(os.environ.get("RYU_ROOT", "/tmp/esmeralda-ryu"))
+RYU_ROOT = pathlib.Path(os.environ.get("RYU_ROOT") or os.environ.get("TMPDIR", "/tmp") + "/esmeralda-ryu")
 SD = RYU_ROOT / "sdcard/switch/esmeralda-nx"
 GUEST = "sdmc:/switch/esmeralda-nx"
 sys.path.insert(0, str(ROOT / "tests/companion"))

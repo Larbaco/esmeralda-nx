@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The companion app's page, as a phone and a tablet show it (docs/COMPANION.md,
-# section 6), from a host build: the game plays tests/companion/hold.replay from a
+# "Tests and evidence"), from a host build: the game plays tests/companion/hold.replay from a
 # fixture save with the real server on, held in the field (Route 102) and in a
 # wild battle, and a headless Chrome takes the page's screenshots (tools/companion/shots.mjs) from the real
 # server, in English and in Portuguese.
@@ -32,7 +32,7 @@
 #   tall-en-ctl-pair-battle-day.png, phone-en-ctl-pair-field-battle-day.png    the box under a whole battle, and with no battle
 #   phone-en-ctl-pair-header-party-day.png            the header's Play button, from another tab
 #   {phone,tablet}-LANG-map-map-day.png, phone-en-map-where-day.png     the Map tab, and the Where tab with its Map link
-# They need no game and no ROM: "tools/evidence/companion.sh --mock [OUT_DIR]" makes only these; the full run makes them last.
+# They need no game and no ROM: "tools/evidence/companion.sh --mock OUT_DIR" makes only these; the full run makes them last.
 # OUT_DIR is where the whole matrix goes (a folder the caller names, outside the repository's evidence set).
 #   [COMPANION_PRIVATE_OUT=DIR] tools/evidence/companion.sh BUILD_DIR OUT_DIR
 #   tools/evidence/companion.sh --mock OUT_DIR

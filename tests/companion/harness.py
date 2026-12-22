@@ -34,7 +34,6 @@ class Stream(threading.Thread):
 
     def __init__(self, port):
         super().__init__(daemon=True)
-        self.port = port
         self.events = []
         self.ended = False
         self.sock = socket.create_connection(("127.0.0.1", port), timeout=10)

@@ -51,8 +51,11 @@ saves() {
 
 gates=(ppu menus check-route check-menus saves settings qol-ui qol qol-w2 qol-w3b qol-w3a wide-battles2 qol-fanfare easychat-sort companion)
 for gate in "${gates[@]}"; do
-  ( if declare -F "$gate" > /dev/null; then "$gate"; else "$ROOT/tests/$gate/run.sh" "$BUILD" "$WORK/$gate"; fi \
-      > "$WORK/$gate.log" 2>&1; echo $? > "$WORK/$gate.status" ) &
+  ( case $gate in
+      ppu | menus | check-route | check-menus | saves) "$gate" ;;
+      *) "$ROOT/tests/$gate/run.sh" "$BUILD" "$WORK/$gate" ;;
+    esac > "$WORK/$gate.log" 2>&1
+    echo $? > "$WORK/$gate.status" ) &
 done
 wait
 fail=0

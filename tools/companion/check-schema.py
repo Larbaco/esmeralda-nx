@@ -24,13 +24,13 @@ which a schema cannot say:
   - --ivs on: every Pokemon of the party has ivs and evs; off: none has;
   - --effect on: every foe has types and every move of "you" has one eff code
     per foe; off: none has either;
-  - --control on: every snapshot has "ctl" (phone control, section 11.4.2) and
+  - --control on: every snapshot has "ctl" (phone control) and
     every battler and foe has its battler id "b"; off: none has either. A
     question's fields agree with its kind (an action menu has a cursor 0-3 and
     no moves or targets; a move menu has "mv" moves and a cursor below it; a
     target choice names the battlers it reaches and the cursor is one of them;
     "ctl.b" is the battler of a "you" entry), and nothing outside a battle asks;
-  - the map (section 11.8): "cell" and "marks" need the PokeNav, so they only
+  - the map: "cell" and "marks" need the PokeNav, so they only
     ever appear in a "field" or "battle" snapshot; a mark's section id is not
     repeated and has a name (which marks the save's flags allow, and where the
     icon is, tests/companion/expect_region.py checks against the game);

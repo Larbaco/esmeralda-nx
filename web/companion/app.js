@@ -1,5 +1,5 @@
 /* The companion page (docs/COMPANION.md). Plain JS, ES2017, no libraries, no
-   external requests. It paints the snapshot the game serves (section 4.1) and
+   external requests. It paints the snapshot the game serves and
    nothing else: every game name (species, move, item, type, map, ability,
    nature) comes from the snapshot as is; the page's own words are in STR.
    The page holds no game art and no game text list. Names from the snapshot

@@ -14,10 +14,13 @@ export async function launchChrome(label, onEvent = () => {}, extraArgs = []) {
   const port = 9300 + Math.floor(Math.random() * 600);
   const chrome = spawn(process.env.CHROME || 'google-chrome', ['--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
     ...extraArgs, `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
-  process.on('exit', () => chrome.kill());
+  const exited = new Promise((r) => chrome.once('exit', r));
+  const kill = () => chrome.kill();
+  process.on('exit', kill);
   const close = async () => {
-    chrome.kill();
-    await new Promise((r) => (chrome.exitCode !== null ? r() : chrome.once('exit', r)));
+    kill();
+    await exited;
+    process.off('exit', kill);
     rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
   };
   for (let i = 0; ; i++) {

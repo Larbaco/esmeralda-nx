@@ -83,7 +83,7 @@ TYPES = {  # as tools/companion/embed.py
     ".png": "image/png",
     ".ico": "image/x-icon",
 }
-JSON_MAX = 12288  # the game's limit on one snapshot (section 4.1)
+JSON_MAX = 12288  # the game's limit on one snapshot
 PING_SECONDS = 15
 HEARTBEAT = b": ping\nevent: hb\ndata: 1\n\n"  # what the game sends, platform/companion_net.c
 
