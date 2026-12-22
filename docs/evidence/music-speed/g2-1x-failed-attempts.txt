@@ -1,3 +1,0 @@
-attempt 1: host cpu: mean 36% busy, 6.8 s at >=95%, cpu pressure avg10 max 32.1% (16 cpus), memory pressure full avg10 max 0.0% 1x: 7500 frames over 129.95 s, 57.714 fps 
-attempt 2: host cpu: mean 59% busy, 17.5 s at >=95%, cpu pressure avg10 max 29.8% (16 cpus), memory pressure full avg10 max 1.2% 1x: 7500 frames over 136.67 s, 54.878 fps 
-attempt 3: host cpu: mean 35% busy, 0.0 s at >=95%, cpu pressure avg10 max 5.2% (16 cpus), memory pressure full avg10 max 0.2% 1x: 7500 frames over 127.27 s, 58.931 fps 

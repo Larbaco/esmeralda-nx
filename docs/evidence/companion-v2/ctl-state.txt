@@ -1,7 +1,0 @@
-PASS ctl-state: the double battle's menus, the battle types and the target cycles under gdb ran
-ok: 1963 frame hooks held against pret's controller states and cursors, 5 battle types without a question, 5 target sets against the game's own cursor, 0 mismatches
-PASS ctl-state: the view of the executor is pret's own controller state, battler and cursor at every hook; no question in a Safari, Wally, link or recorded battle; the targets are the game's own cycle
-PASS ctl-kill: control was on, the server's kill turned it off for every thread at once
-PASS ctl-kill: the game thread's next frames turned the setting off and voided the PIN (the PORT page says NEW PIN NEEDED)
-PASS ctl-kill: settings.txt says companion_control=off, has no PIN and keeps the other lines
-PASS ctl-kill: the log says the control was killed, and holds neither PIN

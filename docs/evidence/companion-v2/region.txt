@@ -1,1 +1,0 @@
-ok: the answer (16400 bytes) against gbagfx's tiles and palette, map.bin, the grid and 87 section rectangles of pret, 0 mismatches
