@@ -36,11 +36,7 @@ import importlib.util
 import os
 import sys
 
-from PIL import Image
 
-GBA_WIDTH = 240
-HEIGHT = 160
-MAGENTA = (248, 0, 248)  # PPU_WIDE_DEBUG_COLOUR 0x7C1F as 8-bit RGB
 SCROLL_FRAMES = 32  # two steps: a margin's dots are well inside the screen
 # Between the two frames flowers animate and NPCs walk through a margin on a
 # static row: up to 7% of a margin on this route. A ring column left stale
@@ -51,11 +47,7 @@ _spec = importlib.util.spec_from_file_location(
     "check_battle_margins", os.path.join(os.path.dirname(os.path.abspath(__file__)), "check-battle-margins.py"))
 battle = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(battle)
-
-
-def load(path):
-    image = Image.open(path).convert("RGB")
-    return image.width, image.tobytes()
+GBA_WIDTH, HEIGHT, MAGENTA, load = battle.GBA_WIDTH, battle.HEIGHT, battle.MAGENTA, battle.load
 
 
 def row(data, width, y, x0, x1):
