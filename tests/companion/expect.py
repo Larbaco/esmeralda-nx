@@ -26,14 +26,12 @@ sys.path.insert(0, str(HERE))
 import names  # noqa: E402
 
 fixture = runpy.run_path(str(ROOT / "tools/save-fixture.py"))
-SPECIES_INFO, MOVES, C, stats_for = fixture["SPECIES_INFO"], fixture["MOVES"], fixture["C"], fixture["stats_for"]
+SPECIES_INFO, MOVES, C, stats_for, ORDERS = (fixture[k] for k in ("SPECIES_INFO", "MOVES", "C", "stats_for", "SUBSTRUCT_ORDERS"))
 layout = runpy.run_path(str(ROOT / "tools/save-facts.py"))
 
 PARTY, MON_SIZE = 0x238, 100
 SEEN1, SEEN2 = 0x988, 0x3B24  # SaveBlock1
 POKEDEX = 0x18                # SaveBlock2: owned at +0x10, seen at +0x44
-ORDERS = ["GAEM", "GAME", "GEAM", "GEMA", "GMAE", "GMEA", "AGEM", "AGME", "AEGM", "AEMG", "AMGE", "AMEG",
-          "EGAM", "EGMA", "EAGM", "EAMG", "EMGA", "EMAG", "MGAE", "MGEA", "MAGE", "MAEG", "MEGA", "MEAG"]
 
 # What tests/companion/state.sh builds: slot, species, level, moves and what
 # fixture.py then does (the nickname, the Egg, the language, the status, HP).
@@ -111,7 +109,6 @@ def expected(save, pret, lang, ivs_on):
         raw = sb1[PARTY + MON_SIZE * slot:][:80]
         personality, otid = struct.unpack_from("<II", raw)
         species = spec["species"]
-        info = SPECIES_INFO[species]
         if spec.get("egg"):
             party.append({"slot": slot, "icon": 412, "egg": True})
             continue

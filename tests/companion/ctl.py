@@ -35,14 +35,9 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PIN = "482916"
 BUILD = BASE_SAVE = OUT = None  # set by main(); tests/companion/ctl-nx.py (the NRO under Ryujinx) imports the phone's side of this file
-failed = 0
-
-
-def check(name, ok, detail=""):
-    global failed
-    print(("PASS " if ok else "FAIL ") + name + ("" if ok or not detail else f"  ({detail})"), flush=True)
-    if not ok:
-        failed = 1
+sys.path.insert(0, str(HERE))
+import harness  # noqa: E402
+from harness import check  # noqa: E402
 
 
 def fixture(name, *args):
@@ -462,7 +457,6 @@ def double():
     check("2 double: the battle was won from HTTP", game.wait_line("stdout", r"# CTL-BATTLE-CLOSED", timeout=120) is not None)
     over = re.search(r"battle over: (.*)", game.text("stdout"))
     check("2 double: WON", over is not None and over.group(1).startswith("WON"), over and over.group(1))
-    stale = [r for r in results if r[2] != "ok"]
     err = game.text("stderr")
     check("3 double: the command the game held for two seconds (a HOME or a sleep in miniature) was answered 'timeout' to the phone ...",
           results[0][2] == "timeout", str(results[:3]))
@@ -493,7 +487,7 @@ def main():
         single()
     if which in ("double", "all"):
         double()
-    return failed
+    return harness.failed
 
 
 if __name__ == "__main__":

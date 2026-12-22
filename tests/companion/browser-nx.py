@@ -10,7 +10,6 @@ guest's own count of what it served (the "stats" and "client closed" lines of bo
 A page that is not styled and live, or a request the server never saw, fails. Writes OUT_DIR/browser-*.json and
 OUT_DIR/browser-*.png (private: they may show the game's art; keep them out of the repo).
 """
-import json
 import os
 import pathlib
 import re
@@ -24,15 +23,9 @@ NRO, SAVE, OUT = (pathlib.Path(a).resolve() for a in sys.argv[1:4])
 RYU_ROOT = pathlib.Path(os.environ.get("RYU_ROOT", "/tmp/esmeralda-ryu"))
 SD = RYU_ROOT / "sdcard/switch/esmeralda-nx"
 GUEST = "sdmc:/switch/esmeralda-nx"
-failed = 0
-
-
-def check(name, ok, detail=""):
-    global failed
-    print(("PASS " if ok else "FAIL ") + name + ("" if ok or not detail else f"  ({detail})"), flush=True)
-    if not ok:
-        failed = 1
-
+sys.path.insert(0, str(ROOT / "tests/companion"))
+import harness  # noqa: E402
+from harness import check  # noqa: E402
 
 shutil.rmtree(OUT, ignore_errors=True)
 OUT.mkdir(parents=True)
@@ -90,7 +83,6 @@ port = int(m.group(1))
 import http.client  # noqa: E402
 import threading  # noqa: E402
 
-sys.path.insert(0, str(ROOT / "tests/companion"))
 import browser_lib  # noqa: E402
 
 
@@ -131,4 +123,4 @@ try:
 except subprocess.TimeoutExpired:
     ryu.kill()
 print("\nguest's companion: lines:\n" + text)
-sys.exit(failed)
+sys.exit(harness.failed)

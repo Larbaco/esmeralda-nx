@@ -27,7 +27,6 @@ usage: e2e.py BUILD_DIR SAVE OUT_DIR       (the fixture save is tests/companion/
    the built-in "no snapshot yet" text before the game has sampled, and a stop
    leaves nothing listening.
 """
-import http.client
 import json
 import os
 import pathlib
@@ -35,7 +34,6 @@ import re
 import socket
 import subprocess
 import sys
-import threading
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -46,27 +44,9 @@ HERE = pathlib.Path(__file__).resolve().parent
 CHECK = ROOT / "tools/companion/check-schema.py"
 REPLAY = ROOT / "tests/companion/hold.replay"
 WEB = ROOT / "web/companion"
-failed = 0
-
-
-def check(name, ok, detail=""):
-    global failed
-    print(("PASS " if ok else "FAIL ") + name + ("" if ok or not detail else f"  ({detail})"), flush=True)
-    if not ok:
-        failed = 1
-
-
-def request(port, path, method="GET", headers=None, src=None, timeout=10):
-    """(status, headers, body) of one request, or (None, {}, error text)."""
-    try:
-        c = http.client.HTTPConnection("127.0.0.1", port, timeout=timeout, source_address=(src, 0) if src else None)
-        c.request(method, path, headers=headers or {})
-        r = c.getresponse()
-        body = r.read()
-        c.close()
-        return r.status, {k.lower(): v for k, v in r.getheaders()}, body
-    except Exception as e:  # noqa: BLE001 - a refused or reset connection is a result here
-        return None, {}, repr(e)
+sys.path.insert(0, str(HERE))
+import harness  # noqa: E402
+from harness import Stream, check, request  # noqa: E402
 
 
 def raw(port, data, timeout=5):
@@ -84,47 +64,6 @@ def raw(port, data, timeout=5):
         pass
     s.close()
     return out.split(b"\r\n")[0].decode("latin-1")
-
-
-class Stream(threading.Thread):
-    """An /api/events client that records (seconds, seq, snapshot) per event."""
-
-    def __init__(self, port):
-        super().__init__(daemon=True)
-        self.port = port
-        self.events = []
-        self.ended = False
-        self.sock = socket.create_connection(("127.0.0.1", port), timeout=10)
-        self.sock.sendall(b"GET /api/events HTTP/1.1\r\nHost: 127.0.0.1\r\nAccept: text/event-stream\r\n\r\n")
-
-    def run(self):
-        buf = b""
-        self.sock.settimeout(1.0)
-        while not self.ended:
-            try:
-                chunk = self.sock.recv(65536)
-            except socket.timeout:
-                continue
-            except OSError:
-                break
-            if not chunk:
-                break
-            buf += chunk
-            while b"\n\n" in buf:
-                block, buf = buf.split(b"\n\n", 1)
-                data = [ln[6:] for ln in block.split(b"\n") if ln.startswith(b"data: ")]
-                if data:
-                    doc = json.loads(data[0])
-                    self.events.append((time.monotonic(), doc["seq"], doc))
-        self.ended = True
-
-    def stop(self):
-        self.ended = True
-        try:
-            self.sock.shutdown(socket.SHUT_RDWR)  # a close alone waits for the thread's recv
-            self.sock.close()
-        except OSError:
-            pass
 
 
 def validate(doc_text, name, *extra):
@@ -397,7 +336,6 @@ check("3 stopped and joined", re.search(r"companion: stopped", boot.text("stderr
 # What a phone does and a curl does not: it loads the document, then opens several connections at once for the stylesheet,
 # the script, the fonts and the data. Held in the field (pause-ms), headless Chrome with a phone's size and user agent must get
 # a styled, live page, and the game must have logged every request.
-sys.path.insert(0, str(HERE))
 import browser_lib  # noqa: E402
 
 if browser_lib.available():
@@ -428,4 +366,4 @@ if browser_lib.available():
     bg.finish(10)
 else:
     print("SKIP 4 a real browser: node and google-chrome are needed")
-sys.exit(failed)
+sys.exit(harness.failed)
