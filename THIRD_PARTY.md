@@ -11,15 +11,15 @@ build glue. License: `third_party/licenses/pokeemerald-expansion-native.LICENSE`
 (MIT, scoped to that project's platform layer; it claims no rights over the
 pret decompilation or Nintendo's material). Each file keeps its header.
 
-Copied unchanged (`platform/`): `bios.h`, `bios_internal.h`,
+Copied (`platform/`), and since then only trimmed of functions and comments
+this port has no use for: `bios.h`, `bios_internal.h`,
 `bios_internal.c`, `bios_arith.c`, `bios_affine.c`, `bios_memory.c`,
-`bios_decompress.c`, `bios_stream.c`, `bios_stream.h`, `bios_unfilter.c`,
-`bios_sound.c`, `interrupt.c`, `interrupt.h`, `gba_irq.h`, `gba_timing.h`,
+`bios_decompress.c`, `bios_stream.c`, `bios_stream.h`, `interrupt.c`, `interrupt.h`, `gba_irq.h`, `gba_timing.h`,
 `timer.c`, `timer.h`, `lcd_status.c`, `lcd_status.h`, `dma.c`, `dma.h`,
 `dma_hooks.h`, `ppu.c`, `ppu.h`, `ppu_bg.c`, `ppu_obj.c`, `ppu_window.c`,
 `ppu_blend.c`, `transfer_bounds.h`, `rtc.c`, `rtc.h`, `rtc_calendar.c`,
 `rtc_calendar.h`, `rtc_offset_store.c`, `rtc_offset_store.h`,
-`gcn_multiboot.c`, `game_hooks.h` (unused header kept with the set),
+`gcn_multiboot.c`,
 `m4a_output.c` (one include changed to quotes), `m4a_output.h`, `psg.c`,
 `psg.h`, `psg_internal.h`, `psg_channel.c`, `psg_square.c`, `psg_wave.c`,
 `psg_noise.c`, `sound_grid.c`, `sound_grid.h`, `sound_mix.c`, `sound_mix.h`,

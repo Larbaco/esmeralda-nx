@@ -53,7 +53,7 @@ control adds two small wait-free rings (section 9).
 |---|---|
 | Lifecycle, sampling, host options (`--companion-port`, `--companion-log`, `--companion-hold`, `--companion-cap N`, `--companion-theme`, `--companion-pace-us`, `--companion-stall-ms`) | `platform/companion.c`, `companion.h`, `main.c` |
 | The mailbox (the triple buffer, 12 KiB slots) | `platform/companion_mailbox.c` |
-| Server thread: HTTP/1.1 and SSE, non-blocking, no pret | `platform/companion_net.c`, `companion_net.h` |
+| Server thread: HTTP/1.1 and SSE, non-blocking, no pret | `platform/companion_net.c`, `companion_net.h`; the request parser is `companion_request.c` |
 | OS layers: sockets, address, thread, applet, battery, random | `platform/companion_os_host.c`, `platform/switch/companion_os_nx.c` |
 | Snapshot builder (game thread; the only file with pret headers), JSON writer, charmap | `platform/companion_state.c`, `companion_json.c`, `companion_text.c`, `tools/companion/gen_charmap.py` |
 | Pictures: LZ77 decoder (a pure function) | `platform/companion_lz.c` |
