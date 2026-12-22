@@ -98,8 +98,8 @@ report.
 ## Build from source
 
 The Switch build needs Docker (it runs a pinned devkitA64 image), Python 3,
-make, a C compiler and the libpng headers for pret's asset tools. It needs no
-ROM.
+make, C and C++ compilers and the libpng headers for pret's asset tools. It needs
+no ROM.
 
 ```bash
 git clone --recurse-submodules https://github.com/Larbaco/esmeralda-nx

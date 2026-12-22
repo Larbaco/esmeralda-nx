@@ -7,7 +7,7 @@
  * opens the device at.
  * Here: a push model, SDL_OpenAudioDevice (not the legacy SDL_OpenAudio)
  * with no callback, and SDL_QueueAudio once per frame, as the reference
- * ports do (docs/research/); the ports' pitfalls avoided here are the
+ * ports do (docs/PRIOR_ART.md); the ports' pitfalls avoided here are the
  * unbounded queue, unchecked calls and missing cleanup.
  *
  * Format: signed 16-bit native-endian stereo. allowed_changes = 0 makes SDL

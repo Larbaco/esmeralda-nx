@@ -4,7 +4,7 @@
 # Run: tests/translation/wave2.sh BUILD_DIR OUT_DIR
 
 # New Game to the Stone Badge: the G1 route (docs/GOAL.md).
-# Language: platform/replay.h. Run: tests/route/run.sh
+# Language: platform/replay.h.
 
 goto start
 

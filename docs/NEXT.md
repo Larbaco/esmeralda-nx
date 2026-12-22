@@ -61,14 +61,18 @@ Releases go out from `main` as features land (`docs/RELEASES.md`).
 
 ## The gates before a merge
 
-Everything needs `ESMERALDA_ROM`. Host builds: `build/dev` (assets compiled
+Everything needs `ESMERALDA_ROM`; the page tests need Node 22+ and Chrome, and
+skip without them (a merge needs no `SKIP` in the `companion` log); the save and
+G2 checks need the owner's saves and mGBA (`SAVES_DIR`, `MGBA_RUN`, `G2_SAVE`:
+the scripts' headers). Host builds: `build/dev` (assets compiled
 in) and `build/dev-rom` (assets from the ROM, `-DESMERALDA_ASSETS_FROM_ROM=ON`).
 
 - `tools/perf-gates.sh BUILD` on both host builds: every group runs and passes.
 - `tests/translation/run.sh BUILD` on both.
 - `tests/dist/` checks and the leak check (`docs/DISTRIBUTION.md`).
 - `tests/route/run-nx.sh` (the NRO in Ryujinx plays the first-gym route to the
-  host's run log and screenshots).
+  host's run log and screenshots; run `tests/route/run.sh build/dev` first, it
+  makes the pictures to compare with).
 - `tools/check-saves.sh --nro`, `tools/evidence/g7.sh`, and for companion
   changes `tests/companion/run-nx.sh`.
 - A change that can cost speed: `tools/nx-g2.sh` (G2's fps and p99), and an A/B

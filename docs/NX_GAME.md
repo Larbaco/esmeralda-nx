@@ -289,7 +289,7 @@ frames that differ (0 on the G2 segment, the first-gym route and the menus repla
 owner's Route 101 save with the keys in `tests/g2/presses.txt` (three wild battles
 and the walks between them), judges frames 1400-8899 with `tools/frame-stats.py` and
 fails a run whose `--trace` differs from `tests/g2/host-trace.txt`. `tools/nx-g2-ab.sh
-[--rounds N] [--args "--uncapped"]` runs NROs interleaved on that segment, gives each
+[--rounds N] [--args "--uncapped"] base=OLD.nro new=NEW.nro` runs NROs interleaved on that segment, gives each
 run's CPU a frame on all threads and keeps the runs on an unsaturated host with no
 Ryujinx pause (a frame over 100 ms: Ryujinx stopped every guest thread). A single run
 of a fast host means nothing; compare interleaved runs. Anchors: at 1× the segment

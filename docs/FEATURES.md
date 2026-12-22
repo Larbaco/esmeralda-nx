@@ -97,8 +97,8 @@ tables, and the place it acts:
    `#ifdef PLATFORM_NATIVE`, and `PlatformQolEvent("what, %d", n)` each time
    it fires (`platform/qol.c`).
 5. New text goes only in the port's own sources (`OWN` in
-   `tools/dist/romtext.py`: `option_menu.c`, `start_menu.c`, `port_qol*.c`),
-   never as a literal equal to a ROM string: the leak check fails on one.
+   `tools/dist/romtext.py`: `option_menu.c`, `start_menu.c`, `port_qol.c`, `port_qol_w3b.c`; text in
+   another file needs its name there), never as a literal equal to a ROM string: the leak check fails on one.
    Point at the game's symbol instead.
 6. A test in `tests/qol*/run.sh`: a replay that branches on
    `setting:PORT_SETTING_*`, asserts the change played off and on, and the

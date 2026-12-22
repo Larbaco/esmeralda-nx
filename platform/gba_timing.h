@@ -14,7 +14,6 @@
 
 /* GBATEK "LCD Dimensions and Timings": 240 x 160 visible dots; a line is 308
  * dots of 4 cycles; 228 lines, 160 drawn and 68 of V-Blank. */
-#define GBA_LCD_VISIBLE_DOTS 240u
 #define GBA_LCD_VISIBLE_LINES 160u
 #define GBA_LCD_TOTAL_LINES 228u
 #define GBA_LCD_DOTS_PER_LINE 308u

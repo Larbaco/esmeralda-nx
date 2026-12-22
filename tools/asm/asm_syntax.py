@@ -1,10 +1,8 @@
 """Read the lines and statements of ARM GNU assembler source.
 
 Stands in for nothing on the GBA: it is build glue. asm_filter.py rewrites
-expansion's ARM assembler text for the host assembler, and
-check_battle_script_operands.py reads the battle script macros written in the
-same syntax. Both need the same few facts about it (the GNU as manual,
-"Syntax"):
+pret's ARM assembler text for the host assembler, and needs these facts about
+its syntax (the GNU as manual, "Syntax"):
 
   * '@' starts an end-of-line comment on ARM. '\\@' (the macro execution
     counter) is not a comment and is kept. An '@' inside a string ("a@b")
