@@ -352,7 +352,7 @@ static const char *act_name(uint8_t a)
 /* The lines of refused commands: the first 20, then one a minute, with how many were refused since (a phone that sends ten a second
  * that cannot act must not fill boot.log; every accepted command and every key is still a line). */
 static struct { unsigned logged, since; uint32_t next_ms; } drops;
-static char drop_text[40];
+static char drop_text[48]; /* " (4294967295 refused since the last line)" is 42 bytes with its NUL */
 
 static bool drop_log_due(uint32_t now_ms)
 {
