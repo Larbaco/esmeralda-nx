@@ -1,8 +1,0 @@
-# G5 on 421fbd6: tools/ryu-run.sh m-ff (title screen, ZR held 20 s), tools/frame-stats.py
-[    26.818] ff: on (x3) at frame 1171
-[    46.831] ff: off at frame 4757
-fast-forward (ff_mult 3): 3586 frames over 20.01 s, 179.181 fps
-  dt ms   p50 5.581  p95 5.581  p99 6.644  max 25.390
-  work ms p50 0.429  p95 0.812  p99 2.826  max 25.389  mean 0.561
-  draw ms p50 0.003  p95 0.010  p99 0.061  max 7.211  (1196 drawn)
-  3.00x GBA speed; drawn 1196 of 3586 frames

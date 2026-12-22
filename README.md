@@ -20,17 +20,19 @@ to start without it.
   picture between bars. OPTION → SCREEN = GBA gives the original 3:2.
 - **Full speed.** 59.73 fps, the GBA's own rate, measured on a Switch OLED.
 - **Português (BR).** A LANGUAGE option switches between English and
-  Brazilian Portuguese at once. The translation is partial (about a quarter
-  of the text); the rest stays in English.
+  Brazilian Portuguese at once. The text is fully translated; some artwork
+  that contains English words is not.
 - **Switch users.** Each Switch user has their own save. The game uses the
   user picked in HOME, or shows the user selector.
 - **Speed and controls.** ZL/ZR step the speed from 1× to 8×. X opens the
   Hoenn map once you have the PokéNav, Y opens the bag, and START lists
   QUIT GAME. Every button can be remapped in the game's OPTION menu.
-- **Quality of life, off by default.** OPTION's QOL page turns on L/R to
-  change the bag's pocket and an effectiveness icon beside each move in
-  battle (▲ super effective, ▼ not very, ✕ no effect, a dot neutral, a
-  burst for status moves), read from the target's types only.
+- **Quality of life, off by default.** OPTION's QOL page has 30 options and an
+  event-ticket action: instant text and faster HP bars, running indoors, an
+  effectiveness icon beside each move in battle (▲ super effective, ▼ not very,
+  ✕ no effect), reusable TMs, trade evolutions without trading, HMs from the
+  bag, IVs and EVs on the summary screen, a faster Pokémon Center and more
+  (`docs/FEATURES.md`).
 - **Companion app, off by default.** OPTION → PORT OPTION → COMPANION serves a
   page on your Wi-Fi, like the 3DS's lower screen: open the address shown under
   it on a phone or tablet to see the party, the battle, the place, the trainer
@@ -80,8 +82,7 @@ In OPTION, press R for the second page, **PORT OPTION**: SCREEN,
 FILTER, LANGUAGE, SPEED STEP, REMAP BUTTONS, RESET BUTTONS, COMPANION (the page
 scrolls; the address to open on a phone shows under it), PHONE CONTROL with its PIN
 and NEW PIN, and R again
-for **QOL**: L/R BAG POCKET and EFFECTIVENESS, both OFF by default. L goes
-back a page. They are kept in `sdmc:/switch/esmeralda-nx/settings.txt`,
+for **QOL**, whose rows are all OFF by default. L goes back a page. They are kept in `sdmc:/switch/esmeralda-nx/settings.txt`,
 never in the save.
 
 ### Saves
@@ -124,8 +125,8 @@ lists the options (headless runs, screenshots, input replays).
 The configure step copies the pinned `third_party/pokeemerald` and applies
 `patches/` to the copy (`docs/PATCHES.md`); pret itself is never edited.
 mGBA running the same ROM is the reference for every frame, sound and save
-(`tools/oracle/`). The plan, the decisions and the test gates are in
-`PLAN.md`, `docs/DECISIONS.md` and `tools/perf-gates.sh`. The leak check
+(`tools/oracle/`). The goals, the decisions and the test gates are in
+`docs/GOAL.md`, `docs/DECISIONS.md` and `tools/perf-gates.sh`. The leak check
 (`tools/dist/leak-check.py`) runs in CI on every build and fails if game
 content is compiled into the NRO.
 
@@ -166,11 +167,11 @@ para o Switch e lê gráficos, sons, textos e dados da **sua** ROM ao iniciar.
 Nenhum arquivo do jogo vem junto.
 
 **Recursos:** tela 16:9 no mapa e nas batalhas; 59,73 fps (a taxa do GBA);
-idioma Português (BR) no menu OPTION, trocado na hora (tradução parcial);
+idioma Português (BR) no menu OPTION, trocado na hora (texto todo traduzido);
 um save por usuário do Switch; velocidade de 1× a 8× em ZL/ZR, X abre o mapa,
-Y abre a mochila e todos os botões podem ser trocados; na página MELHORIAS,
-desligadas de início, L/R trocam o bolso da mochila e um ícone mostra a eficácia
-de cada golpe na batalha; em OPTION, SEGUNDA TELA (desligada de início) mostra
+Y abre a mochila e todos os botões podem ser trocados; a página MELHORIAS
+tem 30 opções, todas desligadas de início (texto imediato, ícone de eficácia dos
+golpes, MTs reutilizáveis e mais); em OPTION, SEGUNDA TELA (desligada de início) mostra
 um endereço para abrir no celular, na mesma rede Wi-Fi, com a equipe, a batalha,
 o local, o treinador e a mochila ao vivo; saves no formato do GBA,
 compatíveis com o mGBA.

@@ -1,4 +1,0 @@
-# G1 on 421fbd6: tests/route/run-nx.sh against a host run of the same tree (build/route/run1)
-replay: 191029 frames (83011 drawn) in 140.6 s of wall time (1359 frames/s)
-run-nx.sh: the NRO's run log is the same as the x86-64 one (390 lines)
-run-nx.sh: the 12 screenshots are the same as build/route/run1's

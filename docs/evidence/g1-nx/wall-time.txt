@@ -1,1 +1,0 @@
-replay: 191029 frames (83011 drawn) in 233.8 s of wall time (817 frames/s)

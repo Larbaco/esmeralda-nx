@@ -1,8 +1,11 @@
 # The game on the Switch
 
 `build/nx-game/esmeraldanx.nro` is the game itself: pret's C and data
-cross-compiled for aarch64 with the platform layer, on the host from
-`platform/switch/nx_host.h` (`docs/NX_SKELETON.md`).
+cross-compiled for aarch64 with the platform layer. The Switch side of the
+platform is `platform/switch/` (the host layer `nx_host.h`, audio, logs, crash
+reports, profiles, the PPU's line workers). A skeleton NRO
+(`platform/switch/skeleton/`, `tools/build-nx-skeleton.sh`) exercises
+`nx_host.h` without the game and is a test bench for the host layer.
 
 ## Build
 
@@ -11,17 +14,19 @@ tools/build-nx.sh            # needs docker, the host toolchain of README.md
 tools/nx-sd-folder.sh        # ~/.cache/esmeralda-nx/sd/switch/esmeralda-nx/: NRO + README.txt, no ROM
 ```
 
-The script builds pret's tools and assets on the host into
-`build/nx-game/pret` (they are data and headers, the same for any target),
-then configures `CMakeLists.txt` with devkitA64's `Switch.cmake` in the pinned
-image (`tools/dk.sh`). The image rebuilds pret's `preproc`, because the host's
-needs glibc 2.38 and the image has 2.36; `tools/pretcc` and `tools/asm/pretas`
-take it from `PRET_PREPROC`, and the data is assembled with
-`aarch64-none-elf-as` (`PRET_AS`). libnx's specs link a PIE NRO.
+The script builds pret's tools and assets on the host into `build/nx-game/pret`
+(data and headers, the same for any target), then configures `CMakeLists.txt`
+with devkitA64's `Switch.cmake` in the pinned image (`tools/dk.sh`:
+`devkitpro/devkita64@sha256:1fc388c3…`, devkitA64 r29.2, gcc 15.2, libnx 4.12,
+SDL2 2.28.5 for video; audio is libnx audren directly). Any other command runs
+the same way: `tools/dk.sh aarch64-none-elf-addr2line …`. The image rebuilds
+pret's `preproc`, because the host's needs glibc 2.38 and the image has 2.36;
+`tools/pretcc` and `tools/asm/pretas` take it from `PRET_PREPROC`, and the data
+is assembled with `aarch64-none-elf-as` (`PRET_AS`). libnx's specs link a PIE NRO.
 
-The NRO is a from-ROM build (`ESMERALDA_ASSETS_FROM_ROM`, on by default for
-the Switch): it carries none of the INCBIN'd assets' bytes and copies them
-from the checked ROM at boot (`docs/DISTRIBUTION.md`, D1).
+The NRO is a from-ROM build (`ESMERALDA_ASSETS_FROM_ROM`, on by default for the
+Switch): it carries none of the assets' bytes and copies them from the checked
+ROM at boot (`docs/DISTRIBUTION.md`).
 
 ## On the SD card
 
@@ -29,292 +34,274 @@ from the checked ROM at boot (`docs/DISTRIBUTION.md`, D1).
 |---|---|
 | `sdmc:/switch/esmeralda-nx/esmeraldanx.nro` | the game |
 | `sdmc:/switch/esmeralda-nx/*.gba` | the owner's ROM under any name: each `.gba` there is checked by SHA-1 and the first match (by name) is used; none opens the system error applet |
-| `sdmc:/switch/esmeralda-nx/saves/<user>/<rom name>.sav`, `.sav.rtc` | the 128 KiB flash save (GBA layout) and the clock offset, one folder per Switch user (Profiles, below); the ROM's name with `.sav`, as mGBA names it, or an existing `emerald.sav` while no `<rom name>.sav` exists |
-| `sdmc:/switch/esmeralda-nx/saves/<user>/profile.txt`, `imported.txt` | the user's nickname and first day, and what was copied into the folder when it was made; for people, the game does not read them |
+| `sdmc:/switch/esmeralda-nx/saves/<user>/<rom name>.sav`, `.sav.rtc` | the 128 KiB flash save (GBA layout) and the clock offset, one folder per Switch user (Profiles); named as mGBA names it, or an existing `emerald.sav` while no `<rom name>.sav` exists |
+| `.../saves/<user>/profile.txt`, `imported.txt` | the user's nickname and first day, and what was copied into the folder when it was made; for people, the game does not read them |
 | `sdmc:/switch/esmeralda-nx/<rom name>.sav`, `emerald.sav` | saves from before profiles: copied into each new user folder, never changed again |
-| `sdmc:/switch/esmeralda-nx/settings.txt` | the port's settings (SCREEN, FILTER, LANGUAGE, SPEED STEP and button assignments), set in the game's OPTION menu, page 2 (`docs/NEXT.md`); written when one changes, apart from the save |
-| `sdmc:/switch/esmeralda-nx/args.txt` | optional: the host build's options (`--press`, `--frames`, `--shot`, `--save`, `--settings`, `--headless`, `--replay`, `--narrow`, `--filter nearest\|sharp`; the last two for one run, over `settings.txt`), plus `--uncapped` for benchmarks |
+| `sdmc:/switch/esmeralda-nx/settings.txt` | the port's settings (`docs/FEATURES.md`); written when one changes, apart from the save |
+| `sdmc:/switch/esmeralda-nx/args.txt` | optional: the host build's options (`--press`, `--frames`, `--shot`, `--save`, `--settings`, `--headless`, `--replay`, `--narrow`, `--filter nearest\|sharp`; the last two for one run, over `settings.txt`), plus `--uncapped` and `--pace-spin-us N` for benchmarks |
 | `sdmc:/switch/esmeralda-nx/logs/<run>/` | `boot.log`, `frames.csv`, `stdout.log`, `stderr.log`, `crash.txt`; `replay/` for a replay (run log, screenshots, save) |
 
-A log with no `exit:` lines is not a crash: closing the game from HOME ends the
-suspended process, so the log just stops, usually after a `pace: N ms behind,
-resync` line (the HOME press, logged when the game ran again). Six of the
-seven earlier runs of the NRO ended that way. A crash is a `crash:` line and
-`crash.txt` (CPU exceptions only), and a hang is frames.csv ending while the
-log's clock goes on (the writer flushes every 200 ms); frames.csv with normal
-rows (`work_ms` under 1 ms) to its last line is a game that was running when it
-was closed (`docs/NEXT.md`, QoL W3 items 1 to 8).
-
-Pad: A, B, L, R, Plus = Start, Minus = Select, D-pad or left stick. X opens the
-region map after getting the PokéNav and Y the bag in the free overworld.
-ZL/ZR decrease/increase speed once per press, from 1× to 8×. The old
-`--ff-mult` argument is ignored. The sound keeps its tempo at every speed
-(patch 0180, `docs/NEXT.md`, "Music at every speed"). See
-`docs/NEXT.md` for remapping and QUIT GAME. Earlier performance evidence
-below predates these controls. While fast-forwarding the host draws at
-most one frame per display refresh, and the frames it will not draw skip
-the PPU (`frame_skip_next_picture`).
-
-Audio: the 65536 Hz mix is resampled linearly to audren's 48 kHz
+Pad: A, B, L, R, Plus = Start, Minus = Select, D-pad or left stick (dead zone
+8192). X, Y, ZL and ZR are the port's (`docs/FEATURES.md`, "Controls"). Audio:
+the 65536 Hz mix is resampled linearly to audren's 48 kHz
 (`platform/switch/nx_sound.c`).
+
+## The host layer (`platform/switch/nx_host.h`)
+
+| Call | What it does |
+|---|---|
+| `nx_host_init(name)` | log folder, stdout/stderr capture, crash handler, window, audio, pad |
+| `nx_host_present(gba555, w, h)` | the frame boundary: draw, wait for the deadline, write the CSV row, pump applet and pad |
+| `nx_host_queue_audio(stereo, frames)` | s16 stereo at 48 kHz; returns the frames accepted, drops the rest once 64 ms is queued |
+| `nx_host_poll_input()` | `keys` (GBA `REG_KEYINPUT` bit order, 1 = held) and the raw `buttons` |
+| `nx_host_set_filter(f)` | `NX_FILTER_NEAREST` or `NX_FILTER_SHARP` (default) |
+| `nx_host_should_quit()` | HOME / applet exit requested |
+| `nx_host_log(fmt, …)` | a line in boot.log and in `svcOutputDebugString`; any thread |
+| `nx_host_shutdown()` | closes audio and video, joins and `threadClose`s every thread, probes the heap |
+
+Pixels use the GBA's own 15-bit layout (red in bits 0-4, blue in 10-14); any
+width works (284×160 is 16:9 at 160 lines).
+
+**Pacing** runs on the system tick with the renderer's vsync off. Each frame
+waits for an absolute deadline every 16.7427 ms (GBA 59.7275 Hz): it sleeps to
+1.5 ms before it and spins on the tick for the rest (`--pace-spin-us N`; 0 sleeps
+the whole wait), so the GBA rate sets the game speed, not the panel's 60 Hz. More
+than 4 frames behind (HOME, sleep, a host stall in the emulator) resyncs and logs
+`pace: … resync`. Under fast-forward the deadline step is divided by the
+multiplier and the host draws at most one frame per 16.6 ms; the frames it will
+not draw skip the PPU (`frame_skip_next_picture`).
+
+**Sharp filter:** the frame is scaled up with nearest to the next integer scale
+in a render target, then bilinear down to the panel. At 4.5× (handheld) each
+pixel edge gets one blended column; nearest at 4.5× leaves uneven pixel widths.
+
+**Audio** runs on its own audren thread (core 1) following dw3-switch's
+OLED-proven driver: 4 wavebufs of 512 frames, refilled as audren finishes each
+one. If the voice stops it is restarted and the restart is counted. An underrun
+is a refill (the moment the device needs samples) that finds fewer than 512
+frames queued; the gap plays as silence and the queue re-primes to 21 ms.
+SDL2's Switch audio driver was dropped after it stopped taking samples for 55 s
+in a docked Ryujinx run. Audio rate drift is not handled: the game clock (the
+system tick) and the audren clock are assumed equal (they matched over 60 s in
+Ryujinx); a resampler that follows the queue depth would fix a drift on hardware.
+
+## Logs
+
+Each run gets `sdmc:/switch/esmeralda-nx/logs/<YYYYMMDD-HHMMSS>/`, and
+`logs/latest.txt` names it (replaced by removing the old file and then renaming,
+because FAT refuses rename over an existing file).
+
+| File | Content |
+|---|---|
+| `boot.log` | host lines: boot, video/audio setup, mode and filter changes, speed, resyncs, `scene:`, `qol:`, `companion:` and `profile:` lines, exit steps, heap probes |
+| `stdout.log`, `stderr.log` | the program's stdout and stderr (a devoptab hook) |
+| `frames.csv` | one row per game frame |
+| `crash.txt` | only after a crash |
+
+`frames.csv` columns: `frame, dt_ms` (boundary to boundary), `work_ms` (boundary
+to the start of the pacing sleep), `ff, ff_mult, drawn, draw_ms` (the hand-over
+to the render thread), `audio_queued, underruns, audio_dropped, audio_played,
+keys, late_ms` (the frame boundary minus its pacing deadline), then the stages
+`game_ms` (pret's code since the last host hook), `lines_ms` (lines 0-159: their
+handlers, H-Blank DMA and the line captures), `ppu_ms` (the game thread's part of
+drawing the lines), `vblank_ms` (with `m4a_ms`, the m4a mixer, inside it),
+`mix_ms` (the frame's sound), `workers_ms` (the line workers' CPU time) and
+`render_ms` (the render thread's upload, render and present; the last two are not
+in `work_ms`), `shown_ms` (a shown frame's start to the end of its present) and
+`companion_ms` (the companion's sample). `tools/frame-stats.py` reads it and splits
+the frames over 17.5 ms into those whose work took over a frame and those that
+woke late.
+
+One writer thread (core 2) owns every file and appends with open/append/close
+every 200 ms: Horizon allows one writer per file, and a handle that stays open
+loses its tail on a crash. Host lines also go to `svcOutputDebugString`, which
+Ryujinx logs at once (its `sdmc:` mirror lags guest writes, so a log read while it
+runs can look like a hang).
+
+**Reading a log.** A log with no `exit:` line is not a crash: closing the game from
+HOME ends the suspended process, so the log just stops, usually after a `pace: N
+ms behind, resync` line (the HOME press, logged when the game ran again). A crash
+is a `crash:` line and `crash.txt` (CPU exceptions only). A hang is `frames.csv`
+ending while the log's clock goes on; `frames.csv` with normal rows (`game_ms`
+about 0.02 ms on an idle screen, `work_ms` under 1 ms) to its last line is a game
+that was running when it was closed. A "Y bag pressed" line is `input.c` logging the
+key on any screen; only the field's start menu acts on it. A run's log has no
+`LZ77` warning: trainer back pics are not compressed and start with a zero word
+(size 0), so the GBA, mGBA and the port write nothing.
+
+## Crash reports
+
+`crash.txt` holds `module_base`, the registers with `base+0x…` offsets and the
+frame-pointer backtrace. hbl loads the NRO at a different address each run, often
+above 4 GiB, so only the offsets are stable:
+
+```sh
+tools/symbolize-crash.sh crash.txt build/nx-game/cmake/esmeralda.elf
+```
+
+Ryujinx does not deliver guest data aborts to the libnx handler, so the skeleton's
+`crash=sim@N` flag calls the handler with live registers; the real fault path has
+not been exercised, and abort/assert/`fatalThrow` are not wrapped (dw3 wraps them
+with `-Wl,--wrap`).
 
 ## Profiles
 
-Each Switch user has their own save, chosen at launch as the owner's
-dw3-switch does it (its `docs/PER_USER_SAVES.md`;
-`platform/switch/nx_profile.c`):
+Each Switch user has their own save, chosen at launch as the owner's dw3-switch
+does it (`platform/switch/nx_profile.c`):
 
 1. `accountInitialize`. If the account service fails, the save folder is
    `saves/shared/`.
-2. The preselected user (`accountGetPreselectedUser`): a HOME forwarder or
-   an hbmenu started over a game (title override) passes the user picked on
-   HOME, and no selector is shown.
+2. The preselected user (`accountGetPreselectedUser`): a HOME forwarder or an
+   hbmenu started over a game passes the user picked on HOME, and no selector shows.
 3. Else the only user, when the console has one.
-4. Else the system's profile selector (`pselShowUserSelector`). If the
-   player cancels it, the game does not start: nothing is written and the
-   NRO returns to where it was launched from.
+4. Else the system's profile selector (`pselShowUserSelector`). If the player
+   cancels it, the game does not start: nothing is written and the NRO returns to
+   where it was launched from.
 
-The user's folder is `saves/<uid>/`, the account's 32 hex digits (uid[0]
-then uid[1]), with `profile.txt` (`nickname=`, `first_seen=`) to tell the
-folders apart. Another profile cannot see it in the game, but the files are
-plain files on the SD: this separates players, it does not protect saves.
+The user's folder is `saves/<uid>/`, the account's 32 hex digits, with
+`profile.txt` (`nickname=`, `first_seen=`). Another profile cannot see it in the
+game, but the files are plain files on the SD: this separates players, it does not
+protect saves.
 
 **The old save.** The first time a user's folder is made, the saves in
-`sdmc:/switch/esmeralda-nx/` (`<rom name>.sav` and `emerald.sav`, each with
-its `.rtc` and any `.tmp` a stopped write left) are copied into it, and
-`imported.txt` records what was copied. They are copied, never moved: the
-originals stay as they are, and every user who starts the game for the
-first time gets a copy of them. The folder is filled under
-`saves/<uid>.tmp` and renamed, so a stop half way copies again next time.
-If the folder cannot be made, the game plays on the base folder, as before
-profiles, and logs it.
+`sdmc:/switch/esmeralda-nx/` (`<rom name>.sav` and `emerald.sav`, each with its
+`.rtc` and any `.tmp` a stopped write left) are copied into it, and `imported.txt`
+records what. They are copied, never moved: every user who starts the game for the
+first time gets a copy. The folder is filled under `saves/<uid>.tmp` and renamed,
+so a stop half way copies again next time. If the folder cannot be made, the game
+plays on the base folder and logs it. The port's settings stay one file for every
+user. `--save` (the Ryujinx tools pass `--save sdmc:/switch/esmeralda-nx/emerald.sav`)
+and `--replay` skip the whole step.
 
-The port's own settings stay one file for every user. `--save` (the
-Ryujinx tools pass `--save sdmc:/switch/esmeralda-nx/emerald.sav`) and
-`--replay` skip the whole step: no account call, no folder.
-
-boot.log has a `profile:` line for each step: the applet type, the result
-code of each call, the user count, why the user was chosen, the folder, each
-file copied or `folder exists: no copy`, the save, and `account service
-closed` at exit. The OLED's answers (preselected or not, from the Album and
-from a forwarder; the selector's result on a cancel) are not checked yet.
-
-Ryujinx (2026-12-14) starts an NRO as an Application and passes its
-last-opened user as the preselected one (`accountGetPreselectedUser rc=0x0
-valid=1`), with one user or two, so it never shows the selector and the
-cancel path cannot be run there. A plain launch made
-`saves/00000000000000010000000000000000/` (nickname RyuPlayer), copied the
-base folder's `rom.sav` into it, continued it (Teros on the CONTINUE
-screen) and saved there (counter 1 to 2), and the base `rom.sav` kept its
-sha1; the next launch logged `folder exists: no copy`.
+boot.log has a `profile:` line per step: the applet type, each call's result code,
+the user count, why the user was chosen, the folder, each file copied or `folder
+exists: no copy`, the save, and `account service closed` at exit. Ryujinx starts an
+NRO as an Application and passes its last-opened user as the preselected one, so it
+never shows the selector and the cancel path cannot be run there. **Not verified on
+the OLED:** preselected or not from the Album and from a forwarder; the selector's
+result on a cancel.
 
 ## Replays
 
-`--headless --replay sdmc:/switch/esmeralda-nx/<script>` in `args.txt` plays
-an input replay (`platform/replay.h`) as on Linux: no pacing, no sound
-output, and the PPU draws only the frames a screenshot reads. Scripts name
-pret's static functions and variables (`task:main_menu.c:Task_...`); the NRO
-keeps no symbol table, so `tools/pretcc` gives each a global alias and
-`tools/replay/symbols.py` links a table of them into both builds
-(`platform/replay_symbols.h`). Without `--headless` the replay plays in the
-window at 1x, with the pad still read.
+`--headless --replay sdmc:/switch/esmeralda-nx/<script>` in `args.txt` plays an
+input replay (`platform/replay.h`) as on Linux: no pacing, no sound output, and the
+PPU draws only the frames a screenshot reads. Scripts name pret's static functions
+and variables (`task:main_menu.c:Task_...`); the NRO keeps no symbol table, so
+`tools/pretcc` gives each a global alias and `tools/replay/symbols.py` links a
+table of them into both builds (`platform/replay_symbols.h`). Without `--headless`
+the replay plays in the window at 1×, with the pad still read.
 
-`tests/route/run-nx.sh [--evidence]` plays `tests/route/first-gym.replay`
-this way in Ryujinx (`$RYU_ROOT`, the ROM at `rom.gba`) and fails unless the
-run log equals `docs/evidence/g1/run.log` and the screenshots equal those of
-a Linux run of the same tree (`tests/route/run.sh`, `build/route/run1`). On
-2026-12-12 they were equal: 390 lines, 12 screenshots, PASS at frame 191029
-with `FLAG_BADGE01_GET` (`docs/evidence/g1-nx/`), at 284 wide. The guest
-took 1418 s (135 frames/s, 83011 of 191029 frames drawn) with another
-Ryujinx running beside it; the same route at 240 wide, before widescreen,
-took 802 s (238 frames/s) with Ryujinx alone on the host.
+`tests/route/run-nx.sh [--evidence]` plays `tests/route/first-gym.replay` this way
+in Ryujinx (`$RYU_ROOT`, the ROM at `rom.gba`) and fails unless the run log equals
+`docs/evidence/g1/run.log` and the screenshots equal those of a Linux run of the
+same tree (`tests/route/run.sh`, `build/route/run1`): the route is deterministic
+across x86-64 and aarch64. `tools/nx-esmeralda.sh` runs the NRO under Ryujinx with
+the Linux build's command line (`--save` and `--shot` mapped to the emulated SD);
+`tools/check-saves.sh --nro` uses it.
 
-## Evidence (Ryujinx)
+## Running in Ryujinx
 
-`tools/nx-game-evidence.sh` runs a scripted new game to the player's house and
-a save at 1×, then CONTINUE from that save, pad keys and 20 s of ZR, handheld
-and docked, into `docs/evidence/nx-game/`.
+```sh
+tools/ryu-run.sh [--docked] [--nro FILE] [--flags "frames=3800"] [--args "OPTIONS"] <label> <seconds> "<actions>"
+tools/frame-stats.py --min-fps 59.5 --max-p99 17.5 ~/.cache/esmeralda-nx/ryu-evidence/<label>/guest-logs/frames.csv
+```
 
-| | handheld | docked |
-|---|---|---|
-| G2, 1×, 10580 frames (176 s) | 59.683 fps, p99 18.55 ms (fail) | 59.641 fps, p99 18.73 ms (fail) |
-| G5, ZR held 20 s | 179.18 fps (3.00×) | 179.18 fps (3.00×) |
+The runner uses its own Xvfb display, never the user's screen, and the isolated
+root `$RYU_ROOT` (default `${TMPDIR:-/tmp}/esmeralda-ryu`). On first use it seeds
+keys, firmware and config from `$RYU_SEED` (default `${TMPDIR:-/tmp}/emerald-ryu`),
+without that root's SD card, which may hold another project's ROM. `RYU_BIN` names
+the Ryujinx executable. It copies the NRO to `sdcard/switch/esmeralda-nx/`, writes
+the skeleton flags or `args.txt`, runs the actions, and ends when the guest logs
+`exit: done` or `CRASH:`, or when time runs out. It records the host CPU per run
+(`host-cpu.log`, and a `host cpu:` line in `summary.txt`): judge a run's p99
+against its load. It sets Ryujinx's audio backend to Dummy (the audio renderer
+still runs on a real-time clock, so the guest consumes 48,000 frames/s and
+underruns are real, but nothing plays) and hides Ryujinx's `Kernel` log class
+(Ryubing logs "Unknown ThreadType struct version" about 12 lines per frame).
+Only one agent uses Ryujinx at a time (`flock /tmp/esmeralda-ryujinx.lock`).
 
-The G2 row above is a build before widescreen and before the PPU work
-below, on another segment; G2 now passes (Performance).
+Actions: `sleep:N`, `key:K`, `down:K`, `up:K`, `shot:NAME` (Ryujinx's F8 capture at
+guest resolution as `NAME.png`, and the Xvfb screen as `NAME-x11.png`). F8 stalls the
+guest while it encodes (a 274 ms frame and 10 resyncs once), so measured runs take no
+screenshots. Keys are X keysyms; player 1's Pro Controller:
 
-## Performance (G2)
+| Switch | Key | Switch | Key |
+|---|---|---|---|
+| A / B / X / Y | `z` / `x` / `c` / `v` | ZL / ZR | `q` / `o` |
+| L / R | `e` / `u` | Plus / Minus | `equal` / `minus` (both together quit the skeleton) |
+| D-pad | arrow keys | left / right stick | `w a s d` / `i j k l` |
 
-`tools/nx-g2.sh [--docked] <label>` measures G2 in Ryujinx. It continues
-the owner's Route 101 save with the keys in `tests/g2/presses.txt`: three
-wild battles in the grass and the walks between them. It judges frames
-1400-8899 (7500 frames, 125.6 s) with `tools/frame-stats.py`, and fails a
-run whose `--trace` differs from `tests/g2/host-trace.txt`. frames.csv has
-`late_ms`, the frame boundary minus its pacing deadline, so frame-stats
-splits the frames over 17.5 ms into those whose work took over a frame and
-those that woke late.
+Skeleton flags (`--flags`, written to `skeleton-flags.txt`): `frames=N`, `ff=N`,
+`filter=nearest|sharp`, `uncapped`, `crash=sim@N`, `width=N`.
 
-| G2 segment, Ryujinx | handheld | docked |
-|---|---|---|
-| fbea368 (before) | 58.551 fps, p99 25.80 ms, work p50 16.0 ms (fail) | not run |
-| now | 59.727 fps, p99 16.746 ms in 3 of 3 runs, work p50 2.93 ms (pass) | 59.727 fps, p99 16.747-16.750 ms in 3 of 3 runs, work p50 2.95 ms (pass) |
+Things Ryujinx gets wrong or cannot show: its time zone archive is missing, so the
+guest's local time is UTC and run folders are named in UTC; frame-time bursts of 25
+to 520 ms line up with host load, not with the guest (a run on a quiet host had no
+frame over 33 ms); a run during which other jobs held the host at 95% for tens of
+seconds fails either way (41-57 fps); HOME and sleep do not exist for an NRO there
+(the exit path is SDL's `appletMainLoop` producing `SDL_QUIT`, so the scripted runs
+end through `frames=N`, `exit: done` or Plus+Minus); nxlink stdio and the HOME exit
+back to hbmenu and Sphaira are untested; whether presenting with vsync off tears and
+the real audren timing need the OLED. **The OLED decides G2, not Ryujinx.**
 
-`docs/evidence/g2/` has every run (`runs.txt`, host load included) and the
-report, boot.log and trace of one handheld and one docked run. With the
-whole wait slept (`--pace-spin-us 0`) docked runs gave p99 17.12, 18.33
-and 17.30 ms. The NRO's screenshots at 10 frames of the segment equal the
-host build's pixel for pixel, and G5 still holds: 179.18 fps (3.00x) with
-ZR held.
+## Performance (G2, G6, G6b)
 
-What changed, in the order measured (`docs/GOAL.md`, iteration 11):
+How the frame is built, so a change does not undo it (`docs/GOAL.md` has the pass
+criteria). All of it keeps the pixels: `tools/ppu-gates.sh` and `tools/perf-gates.sh`
+must pass, and `ESMERALDA_PPU_CHECK=1` draws every line both ways and counts the
+frames that differ (0 on the G2 segment, the first-gym route and the menus replay).
 
-- **Lines drawn after the frame, on three cores.** `frame.c` captures each
-  line's registers at its moment (`ppu_capture_line`) and draws all 160
-  lines after line 159 (`ppu_draw_captured_line`). H-Blank code in pret
-  writes I/O registers only, which the capture holds;
-  `ESMERALDA_PPU_CHECK=1` draws every line both ways and counts the frames
-  that differ (0 on the G2 segment). On the Switch the game's thread and
-  workers on cores 1 and 2 share the lines (`platform/switch/nx_lines.c`).
-  Work p50 17.5 to 6.1 ms.
-- **Cheaper dots.** Text BGs decode a tile row at a time; a dot whose
-  window turns effects off takes the top pixel alone; windows mark spans;
-  OAM is read once a frame. Work p50 6.1 to 3.0 ms.
-- **Pacing that spins the last 1.5 ms.** With the work at 3 ms, most
-  frames over 17.5 ms were late wakes from the sleep: `late_ms` p50
-  0.06 ms but p99 0.7-1.5 ms, 51-83 frames a run against a budget of 75.
-  The wait now sleeps to 1.5 ms before the deadline and spins on the tick
-  (`--pace-spin-us N` in args.txt; 0 sleeps the whole wait).
+- **Lines drawn after the frame, on three cores.** `frame.c` captures each line's
+  registers at its moment (`ppu_capture_line`) and draws all 160 lines after line
+  159 (`ppu_draw_captured_line`). H-Blank code in pret writes I/O registers only,
+  which the capture holds. The game's thread and workers on cores 1 and 2 share the
+  lines (`platform/switch/nx_lines.c`). After line 159 the frame copies VRAM and
+  palette RAM (97 KiB) and starts the workers; the game thread runs V-Blank and the
+  mix, then helps with the lines left. The field's wide maps have two sets for this.
+- **The picture leaves the game thread.** The line workers convert each line for
+  the texture as they draw it, and a render thread on core 2 owns the SDL renderer:
+  the game thread hands each picture over and paces while the render thread uploads,
+  renders and presents it. Two picture buffers keep the workers and the render
+  thread apart.
+- **Frames pipelined.** The PPU keeps two frames of what the lines read (captured
+  lines, the OAM table, the view, the VRAM and palette copy): frame N is drawn by the
+  workers while the game thread runs V-Blank and frame N+1, which finishes N's lines
+  before starting its own. A hook that reads the pixels (a screenshot, a replay)
+  waits first. The workers convert a line for the texture only when the host will
+  show it. So at 1× `work_ms` no longer measures the frame's cost: use the CPU a
+  frame on all threads (`tools/nx-g2-ab.sh` prints it) and `shown_ms`.
+- **Cheaper dots.** Text BGs decode a tile row at a time (one shuffle of the palette
+  bank); a dot whose window turns effects off takes the top pixel alone; windows mark
+  spans; OAM is read once a frame; a line's top dots and, where it can blend, the
+  pixel under them are composed back to front eight dots at a time (GCC vector types,
+  NEON on the Switch); an OBJ's row is read a tile row at a time and merged eight dots
+  at a time; OBJs are listed by pointer; no colour clear on lines without OBJ dots;
+  BG lines with no visible dot are left out of the composition.
+- **Smaller:** the platform at -O3 (pret's code stays -O2), the frame log row
+  without printf, VRAM and palette bases held in registers.
+- **Tried and dropped:** composing the top-only dots layer by layer (no gain on the
+  host profile), -O3 for pret's code (no gain over the platform alone), LTO over the
+  platform (PPU -0.07 ms but mix +0.07 ms), the OBJ row per tile without the
+  eight-dot merge, the tile row's nibbles with 128-bit vectors (fewer instructions
+  but slower in Ryujinx).
 
-Discarded: composing the top-only dots back to front, layer by layer, gave
-no measurable gain on the host profile.
+**Measuring.** `tools/nx-g2.sh [--docked] <label>` measures G2: it continues the
+owner's Route 101 save with the keys in `tests/g2/presses.txt` (three wild battles
+and the walks between them), judges frames 1400-8899 with `tools/frame-stats.py` and
+fails a run whose `--trace` differs from `tests/g2/host-trace.txt`. `tools/nx-g2-ab.sh
+[--rounds N] [--args "--uncapped"]` runs NROs interleaved on that segment, gives each
+run's CPU a frame on all threads and keeps the runs on an unsaturated host with no
+Ryujinx pause (a frame over 100 ms: Ryujinx stopped every guest thread). A single run
+of a fast host means nothing; compare interleaved runs. Anchors: at 1× the segment
+passes G2 at 59.727 fps with p99 16.75 ms; fast-forward at ZR held is 179.18 fps
+(3.00×); uncapped it runs at about 880 fps.
 
-`tools/ppu-gates.sh` is the pixel gate for PPU and frame-loop changes: p1
-and g3 reproduce their evidence, the first-gym route logs
-`docs/evidence/g1/run.log` with screenshots whose center 240 columns equal
-`docs/evidence/g1`, and the G2 segment passes `ESMERALDA_PPU_CHECK`.
+A Ryujinx frame-time spike shows up the first time a game state is reached (the
+emulator translates guest code on first use); the console runs native code.
 
-Host load decides Ryujinx runs. A run during which other jobs held the
-host at 95% busy for tens of seconds fails either way (41-57 fps); runs on
-an idle host are the ones compared. The OLED is not measured.
+## Known gaps
 
-## Per-frame work (G6)
-
-frames.csv splits each frame's `work_ms` into stages (`platform/frame.h`,
-`tools/frame-stats.py`): `game_ms` (pret's code since the last host hook),
-`lines_ms` (lines 0-159: their handlers, H-Blank DMA and the line
-captures), `ppu_ms` (the game thread's part of drawing the lines), `vblank_ms`
-(with `m4a_ms`, the m4a mixer, inside it), `mix_ms` (the frame's sound),
-`draw_ms` (the hand-over to the render thread), `workers_ms` (the line
-workers' CPU time) and `render_ms` (the render thread's upload, render and
-present), the last two not in `work_ms`, and `shown_ms` (a shown frame's
-start to the end of its present). `tools/nx-g2-ab.sh [--args --uncapped]`
-runs NROs interleaved on the G2 segment, gives each run's CPU a frame on
-all threads, and keeps the runs on an unsaturated host with no Ryujinx pause (a frame over 100 ms: Ryujinx
-stopped every guest thread, seen while the host's swap was full).
-`tools/perf-gates.sh` runs the host gates a change must pass.
-
-| G2 segment, Ryujinx, work_ms | handheld mean | handheld p50 | docked mean | docked p50 |
-|---|---|---|---|---|
-| 278fe85 (3 and 2 runs) | 3.213 | 2.942 | 3.212 | 2.951 |
-| 13de4f8 (2 clean of 3, and 2 runs) | 1.560 (48.6%) | 1.405 (47.8%) | 1.524 (47.4%) | 1.385 (46.9%) |
-
-Every run of both kept 59.727 fps with p99 16.745-16.748 ms (one final
-handheld run, with a pause, 59.654 fps). Mean stage times, handheld:
-
-| ms | game | lines | PPU | V-Blank (m4a) | mix | draw | other | render thread |
-|---|---|---|---|---|---|---|---|---|
-| 8bf0697 (278fe85's code, timed; 4 runs) | 0.089 | 0.072 | 1.81 | 0.092 (0.042) | 0.252 | 0.99 | 0.10 | none |
-| 13de4f8 (2 runs) | 0.096 | 0.042 | 1.03 | 0.092 (0.049) | 0.223 | 0.013 | 0.07 | 0.80 |
-
-Where it went, in the order measured (`docs/evidence/g6/runs.txt` has
-every run, the profiled ones and the dropped ones):
-
-- **The picture leaves the game thread.** The line workers convert each
-  line for the texture as they draw it, and a render thread on core 2 owns
-  the SDL renderer: the game thread hands each picture over (0.01 ms) and
-  paces while the render thread uploads (0.31 ms), renders (0.15) and
-  presents (0.31) it. Two picture buffers keep the workers and the render
-  thread apart. Work mean 2.72 to 1.99 ms in the render thread's A/B.
-- **The PPU, eight dots at a time** (GCC vector types, NEON on the Switch):
-  a line's top dots and, on lines that can blend, the pixel under them,
-  composed back to front instead of a front-to-back walk per dot; a text
-  BG's 4bpp tile row decoded with one shuffle of its palette bank; an
-  OBJ's row read a tile row at a time and merged eight dots at a time.
-  Each was checked against the code it replaces on every dot of the G2
-  segment, the first-gym route and the menus replay (0 differences).
-- **The lines are drawn while V-Blank and the sound mix run.** After line
-  159 the frame copies VRAM and palette RAM (97 KiB, 0.02 ms) and starts
-  the workers; the game thread runs V-Blank and the mix, then helps with
-  the lines left. The field's wide maps have two sets for this.
-- **Smaller:** the platform at -O3 (pret's code stays -O2), the frame log
-  row without printf, VRAM and palette bases held in registers.
-
-Dropped: -O3 for pret's code too (no gain over the platform alone), LTO
-over the platform (PPU -0.07 ms but mix +0.07 ms), the OBJ row read per
-tile without the eight-dot merge (no measurable change on its own).
-
-Uncapped (`--uncapped`, the same segment): 436 to 678 fps, 1.56x. The host
-presents at most every 16.6 ms, so uncapped the base pays its 0.95 ms
-present on one frame in seven and the render thread's share of the 1x gain
-is absent; the 1.56x is the rest (`docs/evidence/g6/uncapped.txt`).
-
-On 13de4f8 the rest still holds: the first-gym route in the NRO logs
-the same 390 lines and draws the same 12 screenshots as the host (158 s of
-guest wall time, 222 s before), 10 screenshots of the G2 segment equal the
-host's, `tools/check-saves.sh --nro` passes 23/23, and ZR runs at 179.18 fps
-(3.00x). `tools/perf-gates.sh` also runs `ESMERALDA_PPU_CHECK` on the
-first-gym route and the menus replay (0 frames differ), which before ran
-only on the G2 segment.
-
-## Throughput (G6b)
-
-Uncapped (`tools/nx-g2-ab.sh --args --uncapped`) the segment runs as fast as
-the game thread goes, with the PPU still drawing every frame (`--trace`)
-and one picture shown a display refresh. In one interleaved session, 3 runs
-each:
-
-| | fps | CPU a frame, all threads | game thread | line workers |
-|---|---|---|---|---|
-| 278fe85 | 415.1 (413-431) | 5.77 ms (its code with `workers_ms`, 419 fps) | 2.38 ms | 3.39 ms |
-| 421fbd6 | 886.2 (817-887) | 3.65 ms | 1.13 ms | 2.02 ms |
-
-2.13x by the medians (the final run at 817 fps had the host 46% busy). The
-render thread adds 0.50 ms a frame of wall time on core 2 (one present in
-about 15 frames, slowed by sharing the core with a worker). What gave it,
-after 13de4f8's 1.56x:
-
-- **Frames pipelined.** The PPU keeps two frames of what the lines read
-  (captured lines, the OAM table, the view, the VRAM and palette copy):
-  frame N is drawn by the workers while the game thread runs V-Blank and
-  frame N+1, which finishes N's lines, helping, before starting its own. A
-  hook that reads the pixels (a screenshot, a replay) waits for them
-  first. The workers convert a line for the texture only when the host
-  will show it, and the render thread waits for a picture's last row.
-  655/680 to 737/770 fps.
-- **Per-line overheads:** OBJs listed by pointer, no colour clear on lines
-  without OBJ dots, whole tile rows decoded inline: 737/756 to 775/782 fps.
-- **BG lines with no visible dot left out** of the composition: 757/792/721
-  to 889/896/880 fps; the workers' CPU 2.37 to 2.01 ms a frame. Which BGs
-  those lines are was not measured.
-
-Dropped: the tile row's nibbles with 128-bit vectors. Fewer aarch64
-instructions than GCC's 256-bit vector built on the stack, but 3 runs each
-in Ryujinx gave 783/789/778 to 749/745/753 fps.
-
-At 1x the same code moves the PPU off the game thread: work_ms handheld
-mean 3.224 to 0.708 ms, p50 2.958 to 0.478 ms (docked 3.323 to 0.585,
-3.035 to 0.473), so work_ms no longer measures the frame's cost. The CPU a
-frame on all threads does: 6.67 ms (278fe85's code, timed) to 4.63 ms
-handheld, 4.37 ms docked. A frame is shown 2.35-2.42 ms after its start
-(p50; p99 6.0-13.6 ms), inside its 16.74 ms slot, against about 2.14 ms
-(p99 5.5) at 13de4f8 (`docs/evidence/g6/g6b-latency.txt`). G2 still
-passes: 59.647-59.727 fps, p99 16.746-16.773 ms.
-
-On 421fbd6 G1 (`run-nx.sh`: 390 lines, 12 screenshots, 141 s of guest wall
-time), the 10 G2 screenshots, G4 (`check-saves.sh --nro` 23/23) and G5
-(179.18 fps, 3.00x) hold.
-
-The limit at 13de4f8 was the PPU: 1.0 ms of the game thread's 1.5 ms, about 3 ms
-of CPU a frame over three cores (BGs about half of it, OBJs, the top
-pass and blends the rest, in a profiled run). Game code, the lines and the
-frame log are 0.2 ms the PPU cannot overlap.
+- Nothing here has been verified on the OLED except what the owner's runs showed
+  (59.726 fps with no frame over 17.5 ms in battles at 284 wide).
+- No nxlink stdio. `shot:` waits 1 s for Ryujinx's F8 file, which can land later on a
+  saturated host and be missed.

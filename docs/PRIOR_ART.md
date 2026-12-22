@@ -1,6 +1,6 @@
 # Prior art: native (non-emulated) ports of pret GBA decomps, aimed at a Switch Emerald port
 
-Goal: a private, ROM-gated (sha1 f3ae0881...) native Nintendo Switch port of Pokémon Emerald built from pret/pokeemerald C, compiled for aarch64 with devkitA64 + SDL2. This file collects what already exists so the plan reuses ideas instead of rediscovering them.
+Goal: a ROM-gated (sha1 f3ae0881...) native Nintendo Switch port of Pokémon Emerald built from pret/pokeemerald C, compiled for aarch64 with devkitA64 + SDL2. This file collects what already exists so the plan reuses ideas instead of rediscovering them.
 
 Research date: 2026-12-12. Labels:
 - **[V]** verified. I read the source file, doc, or page myself (shallow clones under `prior-art/src_*` and `prior-art/full_*`, or `gh api` metadata).
@@ -192,16 +192,16 @@ Rule: own implementation. Copy only from permissive sources, with attribution.
 
 ---
 
-## 7. Open questions for the plan
+## 7. The plan's questions, and how they were settled
 
-1. **Pointer scheme on Horizon.** Is a PIE NRO with self-relative bytecode (OWCramer) enough, or should we keep 32-bit absolutes behind an emerald-nx-style low loader? The first needs no special SVCs and runs on Ryujinx. The second avoids touching about 300 stride sites. A spike should settle it [I].
-2. **Address space claims.** Can an NRO reserve fixed low VA such as 0x02000000 so we could mirror GBA regions as uehlbran does? emerald-nx says hbloader's NRO placement is random and only a 128 MiB-2 GiB gap was usable [R]. Needs a `minprobe`-style test on the owner's Switch (<switch-ip>).
-3. **What does ROM-gating mean?** (a) a sha1 check only, with assets built from pret's checked-in files (all Emerald ports), or (b) assets extracted from the user's ROM at first run or build time (TMC model). (b) keeps Nintendo assets out of anything we ship [I].
-4. **Save interop.** Must `.sav` files round-trip with mGBA and a real cart? If yes, build the SaveBlock1 converter and test it both ways from the start.
-5. **Renderer threading.** Plan for 3-core line-parallel rendering from day one, given TMC's 43 fps single-core figure on A57 [V].
-6. **Audio backend.** SDL2 queue on Switch, or a direct libnx audout feeder (emerald-nx)? Measure latency and CPU.
-7. **Repo placement.** EmeraldRecomp's CLAUDE.md forbids decomp C entering that repo. The new port must live in its own private repo, not under `EmeraldRecomp/` [V CLAUDE.md].
-8. **Upstream sync policy.** Use a single guard macro plus an `UPSTREAM_MODIFICATIONS.md` ledger with a CI check that the GBA ROM still matches (uehlbran's model), or fork freely?
+1. **Pointer scheme on Horizon:** a relocatable PIE NRO with slot-relative bytecode pointers (`docs/DECISIONS.md`, D1; evidence in `docs/DW3_LESSONS.md` §1).
+2. **Address space claims:** hbloader places the NRO at a random address, often above 4 GiB, so no fixed low mirror of the GBA regions is used (same evidence).
+3. **What ROM-gating means:** a SHA-1 check, and every asset, song, text and table is copied from the player's ROM at boot (`docs/DISTRIBUTION.md`).
+4. **Save interop:** `.sav` files round-trip with mGBA both ways (`docs/SAVE_LAYOUT.md`, G4).
+5. **Renderer threading:** the PPU draws the 160 lines on three cores after the frame (`docs/NX_GAME.md`, "Performance").
+6. **Audio backend:** libnx audren directly (`docs/NX_GAME.md`).
+7. **Repo placement:** its own repo, never under `EmeraldRecomp/`; it has been public since D5.
+8. **Upstream sync policy:** pret is a pinned submodule; port changes are `patches/` applied to a build copy (`docs/PATCHES.md`).
 
 ---
 
