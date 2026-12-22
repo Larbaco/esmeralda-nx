@@ -59,8 +59,3 @@ int transfer_bounds_init(void)
     state.ready = true;
     return TRANSFER_BOUNDS_OK;
 }
-
-void transfer_bounds_shutdown(void)
-{
-    state.ready = false;
-}

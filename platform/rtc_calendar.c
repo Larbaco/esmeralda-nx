@@ -33,8 +33,6 @@
 #define UNIX_DAYS_TO_2000 10957    /* 1970-01-01 to 2000-01-01 */
 #define BCD_BASE 10
 #define BCD_NIBBLE_BITS 4
-#define BCD_NIBBLE_MASK 0x0Fu
-#define BCD_MAX_DIGIT 9
 
 static const uint8_t days_in_month_common[RTC_MONTHS_PER_YEAR] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 
@@ -43,21 +41,12 @@ uint8_t rtc_calendar_to_bcd(int value)
     return (uint8_t)(((value / BCD_BASE) << BCD_NIBBLE_BITS) | (value % BCD_BASE));
 }
 
-int rtc_calendar_from_bcd(unsigned bcd)
-{
-    unsigned tens = bcd >> BCD_NIBBLE_BITS;
-    unsigned ones = bcd & BCD_NIBBLE_MASK;
-    if (tens > BCD_MAX_DIGIT || ones > BCD_MAX_DIGIT)
-        return -1;
-    return (int)(tens * BCD_BASE + ones);
-}
-
 static bool is_chip_leap_year(int year)
 {
     return year % CHIP_LEAP_PERIOD == 0;
 }
 
-int rtc_calendar_days_in_month(int year, int month)
+static int days_in_month(int year, int month)
 {
     if (month == 2 && is_chip_leap_year(year))
         return days_in_month_common[1] + 1;
@@ -81,7 +70,7 @@ static int days_from_chip_date(int year, int month, int day)
     int days = year * DAYS_PER_YEAR + (year + CHIP_LEAP_PERIOD - 1) / CHIP_LEAP_PERIOD;
     int m;
     for (m = 1; m < month; m++)
-        days += rtc_calendar_days_in_month(year, m);
+        days += days_in_month(year, m);
     return days + day - 1;
 }
 
@@ -119,11 +108,6 @@ int64_t rtc_calendar_seconds_of_day(int hour, int minute, int second)
     return ((int64_t)hour * RTC_MINUTES_PER_HOUR + minute) * RTC_SECONDS_PER_MINUTE + second;
 }
 
-int64_t rtc_calendar_midnight_before(int64_t chip_seconds)
-{
-    return floor_div(chip_seconds, RTC_SECONDS_PER_DAY) * RTC_SECONDS_PER_DAY;
-}
-
 int64_t rtc_calendar_seconds_from(const struct rtc_calendar_time *t)
 {
     int64_t days = UNIX_DAYS_TO_2000 + days_from_chip_date(t->year, t->month, t->day);
@@ -147,8 +131,8 @@ struct rtc_calendar_time rtc_calendar_time_from_seconds(int64_t chip_seconds)
             break;
         remaining -= year_days;
     }
-    for (t.month = 1; remaining >= rtc_calendar_days_in_month(t.year, t.month); t.month++)
-        remaining -= rtc_calendar_days_in_month(t.year, t.month);
+    for (t.month = 1; remaining >= days_in_month(t.year, t.month); t.month++)
+        remaining -= days_in_month(t.year, t.month);
     t.day = remaining + 1;
     t.hour = (int)(second_of_day / ((int64_t)RTC_MINUTES_PER_HOUR * RTC_SECONDS_PER_MINUTE));
     t.minute = (int)(second_of_day / RTC_SECONDS_PER_MINUTE % RTC_MINUTES_PER_HOUR);

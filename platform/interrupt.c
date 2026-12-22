@@ -184,6 +184,17 @@ static bool service(size_t slot)
     return ran;
 }
 
+/* Forgets the table and the requests. */
+static void interrupt_shutdown(void)
+{
+    controller.initialised = false;
+    controller.halted = false;
+    controller.table = NULL;
+    controller.count = 0;
+    controller.requests = 0;
+    controller.stored = 0;
+}
+
 int interrupt_init(interrupt_handler const *table, size_t count)
 {
     interrupt_shutdown();
@@ -199,16 +210,6 @@ int interrupt_init(interrupt_handler const *table, size_t count)
     store_requests(); /* no requests: GBATEK, IF is 0 at power-on */
     controller.initialised = true;
     return INTERRUPT_OK;
-}
-
-void interrupt_shutdown(void)
-{
-    controller.initialised = false;
-    controller.halted = false;
-    controller.table = NULL;
-    controller.count = 0;
-    controller.requests = 0;
-    controller.stored = 0;
 }
 
 void interrupt_raise(enum gba_irq source)

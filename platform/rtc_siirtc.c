@@ -18,7 +18,7 @@
  * (locked, or no time source) answers with zeros, as the chip always
  * answers and RtcGetRawInfo (src/rtc.c) ignores the result. The original's
  * SiiRtcSetAlarm is static and unused (it is not in siirtc.h), so it is not
- * carried over; rtc_set_alarm remains in rtc.h. Followed: src/siirtc.c.
+ * carried over. Followed: src/siirtc.c.
  *
  * This file is compiled with the game's flags (platform/Makefile, as
  * inspect.c is), because it fills the game's struct SiiRtcInfo. Module

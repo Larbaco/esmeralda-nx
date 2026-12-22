@@ -140,10 +140,6 @@ typedef void (*interrupt_handler)(void);
  * initialised. */
 int interrupt_init(interrupt_handler const *table, size_t count);
 
-/* Forgets the table and the requests. Safe at any time: before init, after
- * a failed init, more than once. The I/O registers are left as they are. */
-void interrupt_shutdown(void);
-
 /* Sets the source's bit in IF, as the hardware does when the event happens.
  * Does not dispatch. Rejected with a report on stderr, IF unchanged, if the
  * controller is not initialised, the source is not a gba_irq, or the table

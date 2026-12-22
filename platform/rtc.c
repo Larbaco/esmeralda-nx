@@ -16,8 +16,8 @@
  * rtc_siirtc.c calls this module instead of src/siirtc.c's GPIO pin toggling). The
  * counters are not stored: the chip time is the host's UTC time plus a
  * persisted offset in seconds, so the clock keeps running while the
- * game is off and "set the time" means "compute the offset". No reference
- * port is copied; this is written from GBATEK and expansion's own sources.
+ * game is off. No reference port is copied; this is written from GBATEK and
+ * expansion's own sources.
  *
  * DECISIONS.
  *  - UTC plus a persisted offset. A cartridge clock is set once to the wall
@@ -25,7 +25,7 @@
  *    seconds are the source's UTC plus an offset. On first run the offset is
  *    the host's local-minus-UTC at that instant (host_file_local_time, its
  *    only use), so the game shows wall time; after that only the player's
- *    set operations move it. With no offset file configured, the offset
+ *    reset moves it. With no offset file configured, the offset
  *    starts the same way and is not saved.
  *  - Calendar and BCD: rtc_calendar.c (year range and the 2099 -> 2000 wrap,
  *    leap years, the computed day of week).
@@ -39,9 +39,9 @@
  *  - After reset the chip's counters read 00h with day and month 01h; the
  *    model shows 2000-01-01 00:00:00 and the computed weekday (Saturday),
  *    where the chip would show weekday 00h.
- *  - The alarm is accepted and stored; nothing fires. Expansion never uses it.
- *  - Not modelled: the interrupt outputs, the test-mode flag (second bit 7),
- *    the serial protocol, and write protection.
+ *  - Not modelled: the alarm (expansion never uses it), the interrupt
+ *    outputs, the test-mode flag (second bit 7), the serial protocol, and
+ *    write protection.
  */
 #include "rtc.h"
 
@@ -69,8 +69,6 @@ struct rtc_state {
     int64_t offset;                        /* seconds added to the time source's UTC */
     char offset_path[HOST_FILE_PATH_SIZE]; /* empty: no persistence */
     uint8_t status;                        /* RTC_STATUS_* */
-    uint8_t alarm_hour_bcd;                /* with the PM flag */
-    uint8_t alarm_minute_bcd;
 };
 
 static struct rtc_state chip;
@@ -130,10 +128,13 @@ static int chip_seconds_now(int64_t *out)
 /* Makes the chip read chip_seconds now, persisting before committing. A file
  * that was replaced but not yet synced is the offset on disk, so the chip
  * takes it too: running on the old one would disagree with the next start. */
-static int set_chip_seconds_at(int64_t chip_seconds, int64_t utc)
+static int set_chip_seconds(int64_t chip_seconds)
 {
+    int64_t utc;
     int64_t new_offset;
 
+    if (host_utc_seconds(&utc) != 0)
+        return -1;
     new_offset = chip_seconds - utc;
     if (new_offset < -RTC_OFFSET_LIMIT || new_offset > RTC_OFFSET_LIMIT) {
         (void)fprintf(stderr, "rtc: offset %lld out of range\n", (long long)new_offset);
@@ -143,15 +144,6 @@ static int set_chip_seconds_at(int64_t chip_seconds, int64_t utc)
         return -1;
     chip.offset = new_offset;
     return 0;
-}
-
-static int set_chip_seconds(int64_t chip_seconds)
-{
-    int64_t utc;
-
-    if (host_utc_seconds(&utc) != 0)
-        return -1;
-    return set_chip_seconds_at(chip_seconds, utc);
 }
 
 /* ---- hour register ------------------------------------------------------------- */
@@ -167,54 +159,10 @@ static uint8_t encode_hour(int hour24)
     return (uint8_t)(rtc_calendar_to_bcd(is_24_hour_mode() ? hour24 : hour24 % RTC_NOON_HOUR) | pm);
 }
 
-/* The hour register as written by the game, to a 24-hour value; -1 if invalid. */
-static int decode_hour(uint8_t hour_bcd)
-{
-    int hour;
-    if (hour_bcd & ~(RTC_HOUR_PM | RTC_HOUR_MASK))
-        return -1;
-    hour = rtc_calendar_from_bcd(hour_bcd & RTC_HOUR_MASK);
-    if (is_24_hour_mode())
-        return hour < RTC_HOURS_PER_DAY ? hour : -1; /* the PM flag is read only here */
-    if (hour < 0 || hour >= RTC_NOON_HOUR)
-        return -1;
-    return hour + ((hour_bcd & RTC_HOUR_PM) ? RTC_NOON_HOUR : 0);
-}
-
-/* ---- validation of what the game writes ------------------------------------------ */
-
-static int in_range(int value, int low, int high)
-{
-    return value >= low && value <= high;
-}
-
-/* hour24, minute, second of a time write; -1 if any is invalid. */
-static int decode_time_fields(const struct rtc_datetime *in, int *hour24, int *minute, int *second)
-{
-    *hour24 = decode_hour(in->hour_bcd);
-    *minute = rtc_calendar_from_bcd(in->minute_bcd);
-    *second = rtc_calendar_from_bcd(in->second_bcd);
-    if (*hour24 < 0 || !in_range(*minute, 0, RTC_MINUTES_PER_HOUR - 1)
-        || !in_range(*second, 0, RTC_SECONDS_PER_MINUTE - 1))
-        return -1;
-    return 0;
-}
-
-static int decode_date_fields(const struct rtc_datetime *in, int *year, int *month, int *day)
-{
-    int weekday = rtc_calendar_from_bcd(in->day_of_week_bcd);
-    *year = rtc_calendar_from_bcd(in->year_bcd);
-    *month = rtc_calendar_from_bcd(in->month_bcd);
-    *day = rtc_calendar_from_bcd(in->day_bcd);
-    if (!in_range(*year, 0, RTC_CHIP_YEARS - 1) || !in_range(*month, 1, RTC_MONTHS_PER_YEAR)
-        || !in_range(weekday, 0, RTC_CHIP_MAX_WEEKDAY))
-        return -1;
-    return in_range(*day, 1, rtc_calendar_days_in_month(*year, *month)) ? 0 : -1;
-}
-
 /* ---- public interface ----------------------------------------------------------------- */
 
-void rtc_shutdown(void)
+/* Forgets the state; the chip is uninitialised until init_with_seed succeeds. */
+static void rtc_shutdown(void)
 {
     memset(&chip, 0, sizeof chip);
 }
@@ -291,17 +239,6 @@ int rtc_get_datetime(struct rtc_datetime *out)
     return 0;
 }
 
-int rtc_set_datetime(const struct rtc_datetime *in)
-{
-    int year, month, day, hour, minute, second;
-
-    if (!chip.initialised || in == NULL || decode_date_fields(in, &year, &month, &day) != 0
-        || decode_time_fields(in, &hour, &minute, &second) != 0)
-        return -1;
-    return set_chip_seconds(rtc_calendar_seconds_from(&(struct rtc_calendar_time){
-        .year = year, .month = month, .day = day, .hour = hour, .minute = minute, .second = second}));
-}
-
 int rtc_get_time(struct rtc_datetime *out)
 {
     struct rtc_datetime full;
@@ -314,19 +251,6 @@ int rtc_get_time(struct rtc_datetime *out)
     return 0;
 }
 
-int rtc_set_time(const struct rtc_datetime *in)
-{
-    int hour, minute, second;
-    int64_t utc;
-
-    if (!chip.initialised || in == NULL || decode_time_fields(in, &hour, &minute, &second) != 0
-        || host_utc_seconds(&utc) != 0)
-        return -1;
-    /* One time-source sample for both the current date and the new offset. */
-    return set_chip_seconds_at(
-        rtc_calendar_midnight_before(utc + chip.offset) + rtc_calendar_seconds_of_day(hour, minute, second), utc);
-}
-
 int rtc_reset(void)
 {
     if (!chip.initialised)
@@ -334,34 +258,5 @@ int rtc_reset(void)
     if (set_chip_seconds(rtc_calendar_seconds_from(&(struct rtc_calendar_time){.year = 0, .month = 1, .day = 1})) != 0)
         return -1;
     chip.status = STATUS_AFTER_RESET;
-    chip.alarm_hour_bcd = 0;
-    chip.alarm_minute_bcd = 0;
-    return 0;
-}
-
-int rtc_set_alarm(const struct rtc_datetime *in)
-{
-    int hour, minute;
-
-    if (!chip.initialised || in == NULL)
-        return -1;
-    if (in->hour_bcd & ~(RTC_HOUR_PM | RTC_HOUR_MASK))
-        return -1;
-    hour = rtc_calendar_from_bcd(in->hour_bcd & RTC_HOUR_MASK);
-    minute = rtc_calendar_from_bcd(in->minute_bcd);
-    if (!in_range(hour, 0, RTC_HOURS_PER_DAY - 1) || !in_range(minute, 0, RTC_MINUTES_PER_HOUR - 1))
-        return -1;
-    chip.alarm_hour_bcd = (uint8_t)(rtc_calendar_to_bcd(hour) | (hour >= RTC_NOON_HOUR ? RTC_HOUR_PM : 0));
-    chip.alarm_minute_bcd = rtc_calendar_to_bcd(minute);
-    return 0;
-}
-
-int rtc_get_alarm(struct rtc_datetime *out)
-{
-    if (!chip.initialised || out == NULL)
-        return -1;
-    memset(out, 0, sizeof *out);
-    out->hour_bcd = chip.alarm_hour_bcd;
-    out->minute_bcd = chip.alarm_minute_bcd;
     return 0;
 }

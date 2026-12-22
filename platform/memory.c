@@ -41,36 +41,29 @@ void PlatformPackPtrFailed(const void *ptr)
     abort();
 }
 
-static const struct gba_region_info regions[GBA_REGION_COUNT] = {
-    [GBA_REGION_EWRAM] = {(uintptr_t)gPlatformEwram, GBA_EWRAM_BASE, GBA_EWRAM_SIZE, "EWRAM"},
-    [GBA_REGION_IWRAM] = {(uintptr_t)gPlatformIwram, GBA_IWRAM_BASE, GBA_IWRAM_SIZE, "IWRAM"},
-    [GBA_REGION_IO] = {(uintptr_t)gPlatformIo, GBA_IO_BASE, GBA_IO_SIZE, "I/O"},
-    [GBA_REGION_PALETTE_RAM] = {(uintptr_t)gPlatformPltt, GBA_PALETTE_RAM_BASE, GBA_PALETTE_RAM_SIZE, "palette RAM"},
-    [GBA_REGION_VRAM] = {(uintptr_t)gPlatformVram, GBA_VRAM_BASE, GBA_VRAM_SIZE, "VRAM"},
-    [GBA_REGION_OAM] = {(uintptr_t)gPlatformOam, GBA_OAM_BASE, GBA_OAM_SIZE, "OAM"},
-    [GBA_REGION_SRAM] = {(uintptr_t)gPlatformFlash, GBA_SRAM_BASE, GBA_SRAM_SIZE, "flash"},
+struct gba_region_info {
+    uintptr_t base;    /* host address of the first byte */
+    uint32_t gba_base; /* GBA address of the first byte */
+    size_t size;
 };
 
-const struct gba_region_info *gba_memmap_info(enum gba_region region)
-{
-    if (region <= GBA_REGION_NONE || region >= GBA_REGION_COUNT)
-        return NULL;
-    return &regions[region];
-}
-
-bool gba_memmap_contains(uintptr_t address, size_t length, enum gba_region region)
-{
-    const struct gba_region_info *info = gba_memmap_info(region);
-
-    if (info == NULL || length == 0 || address + length < address)
-        return false;
-    return address >= info->base && address + length <= info->base + info->size;
-}
+static const struct gba_region_info regions[GBA_REGION_COUNT] = {
+    [GBA_REGION_EWRAM] = {(uintptr_t)gPlatformEwram, GBA_EWRAM_BASE, GBA_EWRAM_SIZE},
+    [GBA_REGION_IWRAM] = {(uintptr_t)gPlatformIwram, GBA_IWRAM_BASE, GBA_IWRAM_SIZE},
+    [GBA_REGION_IO] = {(uintptr_t)gPlatformIo, GBA_IO_BASE, GBA_IO_SIZE},
+    [GBA_REGION_PALETTE_RAM] = {(uintptr_t)gPlatformPltt, GBA_PALETTE_RAM_BASE, GBA_PALETTE_RAM_SIZE},
+    [GBA_REGION_VRAM] = {(uintptr_t)gPlatformVram, GBA_VRAM_BASE, GBA_VRAM_SIZE},
+    [GBA_REGION_OAM] = {(uintptr_t)gPlatformOam, GBA_OAM_BASE, GBA_OAM_SIZE},
+    [GBA_REGION_SRAM] = {(uintptr_t)gPlatformFlash, GBA_SRAM_BASE, GBA_SRAM_SIZE},
+};
 
 enum gba_region gba_memmap_region_of(uintptr_t address, size_t length)
 {
+    if (length == 0 || address + length < address)
+        return GBA_REGION_NONE;
     for (int region = GBA_REGION_NONE + 1; region < GBA_REGION_COUNT; region++) {
-        if (gba_memmap_contains(address, length, (enum gba_region)region))
+        const struct gba_region_info *info = &regions[region];
+        if (address >= info->base && address + length <= info->base + info->size)
             return (enum gba_region)region;
     }
     return GBA_REGION_NONE;

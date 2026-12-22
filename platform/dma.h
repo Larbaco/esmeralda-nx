@@ -100,7 +100,7 @@
 enum dma_error {
     DMA_OK = 0,
     DMA_ERR_NO_RAISE = -1,        /* dma_init() was given a NULL raise function */
-    DMA_ERR_NOT_INITIALISED = -2, /* dma_set() before dma_init() or after dma_shutdown() */
+    DMA_ERR_NOT_INITIALISED = -2, /* dma_set() before dma_init() */
     DMA_ERR_CHANNEL = -3,         /* channel number 4 or above */
     DMA_ERR_TIMING = -4,          /* "special" start timing: recorded, never run */
     DMA_ERR_SOURCE_CONTROL = -5,  /* source address control 3, "Prohibited" */
@@ -112,10 +112,6 @@ enum dma_error {
  * (main passes interrupt_raise). Does not touch the registers. Returns
  * DMA_OK, or DMA_ERR_NO_RAISE for NULL, leaving the module uninitialised. */
 int dma_init(void (*raise)(enum gba_irq));
-
-/* Forgets the raise function and every channel's state. Safe at any time,
- * including before init and twice. Does not touch the registers. */
-void dma_shutdown(void);
 
 /* dma_set (declared in dma_hooks.h). Writes the registers as above. Then,
  * if control's enable bit is clear, the channel is idle and the result is

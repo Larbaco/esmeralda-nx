@@ -335,11 +335,6 @@ int dma_init(void (*raise)(enum gba_irq))
     return DMA_OK;
 }
 
-void dma_shutdown(void)
-{
-    memset(&state, 0, sizeof state);
-}
-
 /* Starts a channel dma_set() has just enabled: copies its block now or arms
  * it for its VBlank or HBlank. Returns DMA_OK or why it did not start. */
 static int start_channel(unsigned channel)

@@ -67,7 +67,4 @@ unsigned lcd_status_begin_line(uint16_t line);
  * (1u << GBA_IRQ_HBLANK) if its enable is set, else 0. */
 unsigned lcd_status_begin_hblank(void);
 
-/* The current line, as VCOUNT holds it. */
-uint16_t lcd_status_line(void);
-
 #endif /* LCD_STATUS_H */

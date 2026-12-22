@@ -53,8 +53,3 @@ unsigned lcd_status_begin_hblank(void)
     *dispstat = value;
     return (value & LCD_DISPSTAT_HBLANK_IRQ) ? 1u << GBA_IRQ_HBLANK : 0u;
 }
-
-uint16_t lcd_status_line(void)
-{
-    return (uint16_t)(*gba_io_u16(LCD_VCOUNT_OFFSET) & VCOUNT_LINE_MASK);
-}

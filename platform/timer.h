@@ -53,9 +53,6 @@ enum timer_error {
  * TIMER_ERR_NO_RAISE for NULL, leaving the module uninitialised. */
 int timer_init(void (*raise)(enum gba_irq));
 
-/* Forgets the raise function. Safe at any time, including before init. */
-void timer_shutdown(void);
-
 /* Advances all four timers by `cycles` CPU cycles, in order 0..3 so that
  * cascades see their source's overflows; writes the current counters into
  * TMxCNT_L; raises the overflow interrupt of each timer that overflowed and

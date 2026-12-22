@@ -70,8 +70,4 @@ int audio_dump_append(const int16_t *stereo, size_t frames);
  * or the header could not be written or the file closed. */
 int audio_dump_finish(void);
 
-/* audio_dump_finish with the result dropped (a failure is still reported):
- * main's stop step. Safe at any time and twice. */
-void audio_dump_shutdown(void);
-
 #endif /* PLATFORM_AUDIO_DUMP_H */

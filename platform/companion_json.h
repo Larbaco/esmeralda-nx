@@ -38,7 +38,6 @@ void jw_arr_end(struct jw *w);
 /* A key of an object, ASCII with no escapes needed (the schema's own names). */
 void jw_key(struct jw *w, const char *key);
 void jw_int(struct jw *w, long value);
-void jw_bool(struct jw *w, bool value);
 void jw_null(struct jw *w);
 /* A UTF-8 string, quotes, backslashes and control characters escaped. */
 void jw_str(struct jw *w, const char *utf8);

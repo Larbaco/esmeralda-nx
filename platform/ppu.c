@@ -485,11 +485,6 @@ int ppu_init(void)
     return PPU_OK;
 }
 
-void ppu_shutdown(void)
-{
-    ppu.initialized = false;
-}
-
 void ppu_latch_vblank(void)
 {
     struct ppu_regs regs;

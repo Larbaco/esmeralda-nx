@@ -109,7 +109,7 @@ void jw_int(struct jw *w, long value)
     put(w, text, (size_t)n);
 }
 
-void jw_bool(struct jw *w, bool value)
+static void jw_bool(struct jw *w, bool value)
 {
     separate(w);
     put(w, value ? "true" : "false", value ? 4 : 5);

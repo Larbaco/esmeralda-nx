@@ -12,9 +12,8 @@
  *  - GBA_*_BASE are GBA addresses (GBATEK "GBA Memory Map"). Modules that
  *    compute addresses the way the hardware does (the PPU) use them, and
  *    gba_memmap_host() turns one into the host byte it names.
- *  - Everything the game hands the platform is a host pointer. The region
- *    bases in gba_memmap_info() and the ranges gba_memmap_region_of() and
- *    gba_memmap_contains() take are host addresses.
+ *  - Everything the game hands the platform is a host pointer. The ranges
+ *    gba_memmap_region_of() takes are host addresses.
  */
 #ifndef GBA_MEMMAP_H
 #define GBA_MEMMAP_H
@@ -67,23 +66,9 @@ enum gba_region {
     GBA_REGION_COUNT
 };
 
-struct gba_region_info {
-    uintptr_t base;    /* host address of the first byte */
-    uint32_t gba_base; /* GBA address of the first byte */
-    size_t size;
-    const char *name;
-};
-
-/* True if [address, address + length) lies inside region (host addresses).
- * False for length 0 and for a range that wraps. */
-bool gba_memmap_contains(uintptr_t address, size_t length, enum gba_region region);
-
 /* The one region holding all of [address, address + length) (host
  * addresses), or GBA_REGION_NONE. */
 enum gba_region gba_memmap_region_of(uintptr_t address, size_t length);
-
-/* The region's bases, size and name; NULL for GBA_REGION_NONE. */
-const struct gba_region_info *gba_memmap_info(enum gba_region region);
 
 /* The host byte at a GBA address, or NULL if no region holds
  * [gba_address, gba_address + length). */

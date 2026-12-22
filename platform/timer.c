@@ -82,11 +82,6 @@ int timer_init(void (*raise)(enum gba_irq))
     return TIMER_OK;
 }
 
-void timer_shutdown(void)
-{
-    raise_irq = NULL;
-}
-
 /* Adds `ticks` to the counter, reloading on each overflow; returns how many
  * overflows that was. Wide arithmetic: ticks can be up to UINT32_MAX. */
 static uint32_t count_ticks(struct timer *t, uint64_t ticks)

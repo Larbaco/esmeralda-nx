@@ -1292,7 +1292,6 @@ size_t companion_state_region(const uint8_t **out)
 
 #define ART_PALETTE_BYTES 32
 #define FRAME_TILE_BYTES 0x120 /* 9 tiles: LoadWindowGfx loads 0x120 bytes of a frame */
-#define FRAME_PIXEL_TILES 9
 
 #define PIC_BYTES (MON_PIC_SIZE)      /* 64x64, 4 bits a pixel */
 #define ITEM_PIC_BYTES 288            /* 24x24 */

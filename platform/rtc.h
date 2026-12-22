@@ -33,7 +33,6 @@
  * (the SiiRtc API masks it off, & 0x7F, after a read); in 12-hour mode it is
  * read/write. Bit 6 is always zero. */
 #define RTC_HOUR_PM 0x80u
-#define RTC_HOUR_MASK 0x3Fu
 
 /* One field per register of the datetime command, in the order the chip
  * transfers them; same order as the first seven bytes of struct SiiRtcInfo. */
@@ -65,9 +64,6 @@ int rtc_init(rtc_time_source source, const char *offset_file_path);
  * time zone. For a deterministic source (--rtc-fixed). */
 int rtc_init_utc(rtc_time_source source, const char *offset_file_path);
 
-/* Releases the module. Safe without a prior successful rtc_init. */
-void rtc_shutdown(void);
-
 /* Status byte in RTC_STATUS_* layout. Reading clears the power-off flag. */
 int rtc_get_status(uint8_t *status);
 /* Writes the read/write bits; RTC_STATUS_POWER is ignored (read only); any
@@ -75,30 +71,12 @@ int rtc_get_status(uint8_t *status);
 int rtc_set_status(uint8_t status);
 
 int rtc_get_datetime(struct rtc_datetime *out);
-/* Rejects invalid BCD and out-of-range fields without changing anything.
- * day_of_week_bcd is validated (00h..06h) but the stored value is computed
- * from the date. Persists the offset; on failure the offset on disk and in
- * the chip are unchanged. (A failed directory sync after the file was
- * replaced is not a failure here: the new offset is on disk and in the chip,
- * and the failure is reported on stderr.) */
-int rtc_set_datetime(const struct rtc_datetime *in);
-
 /* hour, minute, second only; the other fields are left untouched in out. */
 int rtc_get_time(struct rtc_datetime *out);
-int rtc_set_time(const struct rtc_datetime *in);
 
 /* The chip's force-reset: status becomes 00h (12-hour mode, expansion's
  * SiiRtcReset follows with SiiRtcSetStatus(24-hour)), the time becomes
  * 2000-01-01 00:00:00. Persists the offset. */
 int rtc_reset(void);
-
-/* Alarm: hour and minute BCD are validated and stored; no alarm ever fires
- * and no interrupt is raised, since expansion never calls it (SiiRtcSetAlarm
- * is static UNUSED in src/siirtc.c and has no native counterpart). Only the
- * hour and minute fields are used; the PM flag is derived from the hour, as the
- * original code does. */
-int rtc_set_alarm(const struct rtc_datetime *in);
-/* Reads the stored alarm back (hour with its PM flag, minute); other fields 0. */
-int rtc_get_alarm(struct rtc_datetime *out);
 
 #endif /* PLATFORM_RTC_H */

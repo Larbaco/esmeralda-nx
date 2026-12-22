@@ -18,18 +18,11 @@ enum transfer_bounds_error { TRANSFER_BOUNDS_OK = 0, TRANSFER_BOUNDS_ERR_STACK =
 
 /* True if every byte of [address, address + length) may be accessed that way.
  * length 0 is false. Wraparound of address + length is false. Before
- * transfer_bounds_init() (or after shutdown) it is always false. */
+ * transfer_bounds_init() it is always false. */
 bool transfer_bounds_ok(uintptr_t address, size_t length, enum transfer_access access);
 
-/* Records the image and stack bounds (host_image). Call once, on the main
- * thread, before any transfer. Returns TRANSFER_BOUNDS_OK, or an error from
- * transfer_bounds_error after printing which lookup failed. Calling it again
- * shuts down first, so a failed re-init leaves every query false.
- * Threading: the state is written only here and in shutdown, on the main
- * thread, before any query; queries only read it. */
+/* Records the stack bound. Call once, on the main thread, before any
+ * transfer; queries only read it afterwards. Returns TRANSFER_BOUNDS_OK. */
 int transfer_bounds_init(void);
-
-/* Forgets the bounds. Safe without init and safe to call twice. */
-void transfer_bounds_shutdown(void);
 
 #endif /* TRANSFER_BOUNDS_H */

@@ -181,8 +181,3 @@ int audio_dump_finish(void)
     forget();
     return status;
 }
-
-void audio_dump_shutdown(void)
-{
-    (void)audio_dump_finish(); /* reported */
-}

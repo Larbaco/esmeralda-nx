@@ -43,7 +43,7 @@
 
 enum ppu_error {
     PPU_OK = 0,
-    PPU_ERR_NOT_INITIALIZED = -1, /* ppu_render_line() before ppu_init() or after ppu_shutdown() */
+    PPU_ERR_NOT_INITIALIZED = -1, /* ppu_render_line() before ppu_init() */
     PPU_ERR_BAD_LINE = -2,        /* line >= PPU_SCREEN_HEIGHT; nothing is written */
     PPU_ERR_NULL_OUTPUT = -3,     /* out is NULL; nothing is written */
     PPU_ERR_UNSUPPORTED_MODE = -4 /* DISPCNT BG mode 2 to 7; the line is written black */
@@ -52,11 +52,6 @@ enum ppu_error {
 /* Resets the module and latches the affine reference points from the
  * registers as a VBlank would. Returns PPU_OK. Calling it again resets again. */
 int ppu_init(void);
-
-/* Ends the module; ppu_render_line() fails until the next ppu_init(). Safe
- * to call at any time, including before init and more than once. Owns no
- * resource. */
-void ppu_shutdown(void);
 
 /* Called by the frame loop at the start of VBlank, before any line of the
  * next frame: copies the BG2X, BG2Y, BG3X and BG3Y reference points to the
