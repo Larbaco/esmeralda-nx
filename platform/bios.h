@@ -108,8 +108,9 @@ void RegisterRamReset(uint32_t resetFlags);
 
 /* ---- Halt functions (GBATEK "BIOS Halt Functions") -------------------- */
 
-/* SWI 05h: IntrWait(1, V-Blank). The frame boundary: calls the frame hook
- * until INTR_CHECK (3007FF8h) has the V-Blank bit, then clears it. */
+/* SWI 05h: IntrWait(1, V-Blank). The frame boundary: sets IME to 1, drops a
+ * V-Blank already pending in INTR_CHECK (3007FF8h), calls the frame hook until
+ * a new one is there, then clears it. Without a hook it returns at once. */
 void VBlankIntrWait(void);
 
 /* ---- Arithmetic (GBATEK "BIOS Arithmetic Functions") ------------------ */

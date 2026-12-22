@@ -14,7 +14,7 @@
 
 enum transfer_access { TRANSFER_READ, TRANSFER_WRITE };
 
-enum transfer_bounds_error { TRANSFER_BOUNDS_OK = 0, TRANSFER_BOUNDS_ERR_STACK = -1 };
+enum transfer_bounds_error { TRANSFER_BOUNDS_OK = 0 };
 
 /* True if every byte of [address, address + length) may be accessed that way.
  * length 0 is false. Wraparound of address + length is false. Before
