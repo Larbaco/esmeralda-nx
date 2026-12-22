@@ -20,55 +20,22 @@ checksum.
 """
 from pathlib import Path
 import json
-import re
 import runpy
 import struct
-import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 layout = runpy.run_path(str(ROOT / "tools/save-facts.py"))
-SECTOR, DATA, SIZES = layout["SECTOR"], layout["DATA"], layout["SIZES"]
-PRET = ROOT / "third_party/pokeemerald"
+Slot, edit_newest = layout["Slot"], layout["edit_newest"]
+sf = runpy.run_path(str(ROOT / "tools/save-fixture.py"))  # pret's constants and tables
+C, POCKETS, POCKET_OF, SUBSTRUCT_ORDERS, PRET = (sf[k] for k in ("C", "POCKETS", "POCKET_OF", "SUBSTRUCT_ORDERS", "PRET"))
 
-ENCRYPTION_KEY = 0xAC                   # SaveBlock2.encryptionKey
 PARTY = 0x238                           # SaveBlock1.playerParty
 PC_ITEMS = 0x498
-POCKETS = {1: (0x560, 30), 2: (0x650, 16), 3: (0x690, 64), 4: (0x790, 46), 5: (0x5D8, 30)}
 FLAGS = 0x1270
 VARS = 0x139C
 BERRY_TREES = 0x169C
-SUBSTRUCT_ORDERS = ["GAEM", "GAME", "GEAM", "GEMA", "GMAE", "GMEA", "AGEM", "AGME", "AEGM", "AEMG", "AMGE", "AMEG",
-                    "EGAM", "EGMA", "EAGM", "EAMG", "EMGA", "EMAG", "MGAE", "MGEA", "MAGE", "MAEG", "MEGA", "MEAG"]
 
 
-def constants(*headers):
-    names = {}
-    for header in headers:
-        enum = None
-        for line in (PRET / header).read_text().splitlines():
-            m = re.match(r"#define\s+(\w+)\s+(.+?)\s*(//.*)?$", line)
-            if m:
-                names[m.group(1)] = m.group(2)
-            elif re.match(r"\s*enum\b", line):
-                enum = 0
-            elif enum is not None and line.startswith("}"):
-                enum = None
-            elif enum is not None and (m := re.match(r"\s*([A-Z_][A-Z0-9_]*)\s*(?:=\s*([^,]+))?,?", line)):
-                if m.group(2):
-                    enum = eval(re.sub(r"\b([A-Z_][A-Z0-9_]*)\b", lambda w: names[w.group(1)], m.group(2)), {})
-                names[m.group(1)] = str(enum)
-                enum += 1
-
-    def value(name):
-        expr = names[name]
-        for _ in range(8):
-            expr = re.sub(r"\b([A-Z_][A-Z0-9_]*)\b", lambda w: f"({names[w.group(1)]})" if w.group(1) in names else w.group(1), expr)
-        return eval(expr, {})
-    return value
-
-
-C = constants("include/constants/flags.h", "include/constants/vars.h", "include/constants/items.h", "include/constants/moves.h",
-              "include/constants/berry.h", "include/constants/opponents.h", "include/constants/rematches.h")
 def map_id(name):
     groups = json.loads((PRET / "data/maps/map_groups.json").read_text())
     for group, group_name in enumerate(groups["group_order"]):
@@ -78,27 +45,9 @@ def map_id(name):
     raise SystemExit(f"no map {name}")
 
 
-POCKET_OF = {}
-for line in (PRET / "src/data/items.h").read_text().split("[ITEM_")[1:]:
-    item = "ITEM_" + line.split("]")[0]
-    m = re.search(r"\.pocket = (POCKET_\w+)", line)
-    if m:
-        POCKET_OF[item] = {"POCKET_ITEMS": 1, "POCKET_POKE_BALLS": 2, "POCKET_TM_HM": 3, "POCKET_BERRIES": 4,
-                           "POCKET_KEY_ITEMS": 5}[m.group(1)]
-
-
 def edit_slot(image, slot, edits):
-    starts = {}
-    for i in range(layout["SECTORS_PER_SLOT"]):
-        start = (slot * layout["SECTORS_PER_SLOT"] + i) * SECTOR
-        starts[struct.unpack_from("<H", image, start + 0xFF4)[0]] = start
-    key = struct.unpack_from("<I", image, starts[0] + ENCRYPTION_KEY)[0] & 0xFFFF
-    touched = set()
-
-    def at(offset):
-        block, rest = divmod(offset, DATA)
-        touched.add(block + 1)
-        return starts[block + 1] + rest
+    s = Slot(image, slot)
+    at, key = s.at, s.key
 
     def u16(offset, value=None):
         if value is None:
@@ -169,8 +118,7 @@ def edit_slot(image, slot, edits):
                 u16(mon + 34 + 4 * i, word >> 16)
         elif kind == "warp":
             group, num = map_id(args[0])
-            image[starts[0] + 0x09] |= 1  # SaveBlock2.specialSaveWarpFlags: CONTINUE_GAME_WARP
-            touched.add(0)
+            image[s.sector(0, 0x09)] |= 1  # SaveBlock2.specialSaveWarpFlags: CONTINUE_GAME_WARP
             u8(0x0C, group)  # SaveBlock1.continueGameWarp
             u8(0x0D, num)
             u8(0x0E, 0xFF)
@@ -179,10 +127,9 @@ def edit_slot(image, slot, edits):
         elif kind == "dex":
             assert args == ["seen"]
             seen = bytes([0xFF] * 48 + [0x03])  # 386 Pokemon
-            dex = starts[0] + 0x18  # SaveBlock2.pokedex: nationalMagic at +2, seen[52] at +0x44
+            dex = s.sector(0, 0x18)  # SaveBlock2.pokedex: nationalMagic at +2, seen[52] at +0x44
             image[dex + 2] = 0xDA
             image[dex + 0x44:dex + 0x44 + len(seen)] = seen
-            touched.add(0)
             for i, byte in enumerate(seen):  # a seen flag also needs SaveBlock1.seen1 and seen2
                 u8(0x988 + i, byte)
                 u8(0x3B24 + i, byte)
@@ -196,21 +143,11 @@ def edit_slot(image, slot, edits):
             u8(tree + 5, 0)
         else:
             raise SystemExit(f"unknown edit {edit}")
-    for sid in touched:
-        struct.pack_into("<H", image, starts[sid] + 0xFF6,
-                         layout["checksum"](image[starts[sid]:starts[sid] + SIZES[sid]]))
+    s.done()
 
 
 def main():
-    if len(sys.argv) < 3:
-        raise SystemExit(__doc__)
-    image = bytearray(Path(sys.argv[1]).read_bytes())
-    slots = [(layout["read_slot"](image, s)[1], s) for s in range(2) if layout["read_slot"](image, s)[0] is not None]
-    slot = max(slots)[1]
-    edit_slot(image, slot, sys.argv[3:])
-    assert layout["read_slot"](image, slot)[0] is not None
-    with open(sys.argv[2], "xb") as out:
-        out.write(image)
+    edit_newest(__doc__, edit_slot)
 
 
 if __name__ == "__main__":

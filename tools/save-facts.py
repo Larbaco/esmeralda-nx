@@ -57,6 +57,51 @@ def read_slot(image, slot):
     return blocks, counter
 
 
+def valid_slots(image):
+    """[(counter, slot)] of the slots a game would load."""
+    return [(counter, slot) for slot in (0, 1) for blocks, counter in [read_slot(image, slot)] if blocks is not None]
+
+
+class Slot:
+    """One slot of an image, for the fixture scripts: sector(sid, offset) and at(offset) (a SaveBlock1 byte) give the
+    image offset and mark the sector written; done() fixes the checksums of the marked sectors."""
+
+    def __init__(self, image, slot):
+        self.image, self.slot, self.starts, self.touched = image, slot, {}, set()
+        for i in range(SECTORS_PER_SLOT):
+            start = (slot * SECTORS_PER_SLOT + i) * SECTOR
+            self.starts[struct.unpack_from("<H", image, start + 0xFF4)[0]] = start
+        self.key32 = struct.unpack_from("<I", image, self.starts[0] + 0xAC)[0]  # SaveBlock2.encryptionKey
+        self.key = self.key32 & 0xFFFF
+
+    def sector(self, sid, offset):
+        self.touched.add(sid)
+        return self.starts[sid] + offset
+
+    def at(self, offset):
+        block, rest = divmod(offset, DATA)
+        return self.sector(block + 1, rest)
+
+    def done(self):
+        for sid in self.touched:
+            start = self.starts[sid]
+            struct.pack_into("<H", self.image, start + 0xFF6, checksum(self.image[start:start + SIZES[sid]]))
+        assert read_slot(self.image, self.slot)[0] is not None
+
+
+def edit_newest(doc, edit_slot):
+    """The main of a fixture script `IN.sav OUT.sav EDIT...`: edit_slot(image, slot, edits) on the slot the game loads."""
+    if len(sys.argv) < 3:
+        raise SystemExit(doc)
+    image = bytearray(pathlib.Path(sys.argv[1]).read_bytes())
+    slots = valid_slots(image)
+    if not slots:
+        raise SystemExit(f"{sys.argv[1]}: no valid save slot")
+    edit_slot(image, max(slots)[1], sys.argv[3:])
+    with open(sys.argv[2], "xb") as out:
+        out.write(image)
+
+
 def decode_name(raw):
     out = []
     for b in raw:
