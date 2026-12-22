@@ -7,7 +7,7 @@
  * the CPU waits until it is done; GBATEK "GBA DMA Transfers",
  * https://problemkaputt.de/gbatek.htm#gbadmatransfers. Clean room from
  * GBATEK; the native policy (what is relaxed, refused or not emulated, and
- * why) is in dma.h. Design: docs/RESEARCH.md, "DMA". Single-threaded.
+ * why) is in dma.h. Single-threaded.
  *
  * Addresses. A channel's addresses are kept as uintptr_t, as the hardware's
  * internal address registers are integers: stepping a block's address below

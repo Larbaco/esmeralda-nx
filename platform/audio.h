@@ -6,8 +6,7 @@
  * signed 16-bit stereo samples per frame and queues them here. This is
  * the only module that calls SDL's audio API; the other modules that use SDL
  * (video, input, frame, frame_pacer, main) name what they use in their own
- * headers. Design:
- * docs/RESEARCH.md "Audio".
+ * headers.
  *
  * Threading: single-threaded by design. There is no audio callback; SDL's
  * own audio thread drains a queue that SDL_QueueAudio fills under SDL's

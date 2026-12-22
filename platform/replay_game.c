@@ -708,7 +708,7 @@ static u16 battle_keys(void)
             const void *f = (const void *)gBattlerControllerFuncs[b];
 
             if (f != NULL && (f == code.choose_action || f == code.choose_move || f == code.choose_target))
-                return 0; /* the companion app's phone (tests/companion/ctl_proto.py) */
+                return 0; /* the companion app's phone (tests/companion/ctl.py) */
         }
     }
     if ((const void *)controller == code.choose_action)

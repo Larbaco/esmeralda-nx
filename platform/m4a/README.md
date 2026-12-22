@@ -33,10 +33,6 @@ instruction. The reference ports' C engines were not used.
 | `m4a_note.c` | `ply_note`: voice selection, channel allocation and stealing, channel start. |
 | `m4a_commands.c` | `MPlayJumpTableCopy` and the `ply_*` track commands, with the BIOS-read guard `chk_adr_r2`. |
 | `m4a_clear64.c` | `SoundMainBTM`, in its own file (see "How the game links it"). |
-| `../test/test_m4a_*.c` | Unit tests: mixer, render, sequencer (`test_m4a_engine.c`), note, commands, output (`test_m4a_output.c`, the platform's `m4a_output.c`). They live with the other platform tests and follow their `// deps:` convention. |
-| `test_m4a_support.c/.h`, `test_m4a_c_reference.c/.h` | Test fixtures and the `src/m4a.c` functions the tests need. |
-| `Makefile` | Standalone build of the engine and its tests (`BITS=32` or `64`); also builds `m4a_output.c` and `gba_memmap.c` for `test_m4a_output.c`. |
-| `difftest/` | Differential test of the C against the original assembly (see "Tests"). |
 
 ## Assembly symbol to C
 
@@ -165,8 +161,7 @@ do. `SelectFrame` rejects any other frame size.
 ## Departures from the assembly
 
 All of them concern state the game never produces. Each one replaces an
-out-of-bounds read or write with a defined result, and each has a unit
-test.
+out-of-bounds read or write with a defined result.
 
 | Situation | Assembly | C |
 |---|---|---|
@@ -194,26 +189,17 @@ what is reconciled, not the engine:
   layout under `.ifdef NATIVE_POINTER_SIZE_8` (`asm/macros/m4a.inc`,
   `asm/macros/music_voice.inc`, `sound/music_player_table.inc`'s `TRACK_SIZE`
   of 112, the table alignments in `sound/song_table.inc` and
-  `sound/cry_tables.inc`), and `platform/build_glue/asm_filter.py` does the
-  same for mid2agb's song headers. Each is a row in
-  `docs/UPSTREAM_MODIFICATIONS.md`.
-- **Layout check.** The 64-bit link runs `platform/build_glue/check_data_layout.py`,
-  which compares every byte of the assembled `ToneData`, `Song`, `MusicPlayer`
-  and `SongHeader` with a reference assembled with 4-byte pointers, against the
-  struct layout at each width (printed by `data_layout_probe.c`, compiled with
-  the game's flags), and `check_relocations.py`, which checks the width of each
-  address word. `docs/ARCHITECTURE.md`, "The 64-bit build".
+  `sound/cry_tables.inc`; patch 0006), and `tools/asm/asm_filter.py` does the
+  same for mid2agb's song headers.
 - **`Clear64byte`.** It clears 64 bytes at both widths, as the assembly does;
   `m4a_layout.h` asserts at both widths that this stops short of a track's
   `cmdPtr`.
 - **Key-split voices.** The table's address stays a 4-byte word in
-  `ToneData.attack..release` (`voice_keysplit`); the relocation check allows a
-  4-byte word at that offset of a `ToneData` and nowhere else. `KeySplitTable`
-  zero-extends it (`m4a_note.c`).
+  `ToneData.attack..release` (`voice_keysplit`). `KeySplitTable` zero-extends
+  it (`m4a_note.c`).
 - **Song data.** Track bytecode holds 4-byte addresses (`GOTO`, `PATT`, `REPT`),
-  which the relocation check keeps at 4 bytes. `JumpToAddressAt` zero-extends
-  them (`m4a_commands.c`); that holds because the non-PIE build links the data
-  at 0x40000000, below 4 GiB.
+  which the songs are assembled as offsets from the slot (patch 0002, D1 in
+  `docs/DECISIONS.md`); `JumpToAddressAt` adds the slot back (`m4a_commands.c`).
 - **Compressed samples, track tie-break, BIOS-read guard, `ply_port`.** Each
   goes through a `uintptr_t` and is the same at both widths (`m4a_render.c`,
   `m4a_note.c`, `m4a_commands.c`, `m4a_mixer.c`).
@@ -221,10 +207,8 @@ what is reconciled, not the engine:
 ## How the game links it
 
 - **`src/m4a_1.s` is left out of the native build** and these files are linked
-  instead. `platform/Makefile` already puts `m4a/m4a_*.c` into
-  `libplatform.a` and runs `test/test_m4a_*.c` with the other platform
-  tests. The engine's calls into `src/m4a.c` and `src/m4a_tables.c` are
-  resolved by the game link.
+  instead (patch 0004). The engine's calls into `src/m4a.c` and
+  `src/m4a_tables.c` are resolved by the game link.
 - **`SoundMainBTM`'s prototype.** `include/gba/m4a_internal.h` declares
   `void SoundMainBTM(void)`, but every caller passes the address to clear
   (`Clear64byte` calls it as `void (*)(void *)`). The definition takes the
@@ -242,63 +226,6 @@ what is reconciled, not the engine:
   from the ring to the FIFO register. That is harmless, but it is not
   needed.
 - **`src/m4a.c` under the native build.** `SampleFreqSet`'s poll of `VCOUNT`
-  (which reads 161 while the game runs, `docs/ARCHITECTURE.md`, "The frame")
+  (which reads 161 while the game runs)
   and the unused `swi 0x2A` in `MusicPlayerJumpTableCopy` are compiled out
-  (`docs/UPSTREAM_MODIFICATIONS.md`, `src/m4a.c`). `MAX_LINES` and
-  `NUM_MUSIC_PLAYERS` are symbols whose address is their value, which
-  `platform/gba_game.ld` defines. `SoundInit` stores `(s32)soundInfo->pcmBuffer`
-  in `REG_DMA1SAD`, a pointer cast to 32 bits that holds because the non-PIE
-  build links below 4 GiB. `TrkVolPitSet` shifts the signed `keyShift` left,
-  which UBSan's `shift-base` check, off for expansion's objects, would report
-  (`docs/ARCHITECTURE.md`, "Known divergences").
-
-## Tests
-
-```
-make -C platform test [BITS=64]        # every platform test, the 137 m4a ones included
-make -C platform/m4a test [BITS=64]    # the m4a tests alone, six binaries
-make -C platform/m4a/difftest run      # needs arm-none-eabi-gcc (newlib) and qemu-arm
-```
-
-**Build flags.** The tests build as `platform/Makefile` builds every
-test: `-m32` or `-m64`, `-std=gnu17 -Wall -Wextra -Wshadow
--Wstrict-prototypes -Wconversion -Werror`, under AddressSanitizer,
-UndefinedBehaviorSanitizer and LeakSanitizer, linked non-PIE with
-`gba_regions.ld`. Expansion's headers are system headers, but they come
-in with `-idirafter` instead of `-isystem`: `-isystem` searches them
-before libc's, and expansion's `include/strings.h` then shadows the
-`<strings.h>` that glibc's `<string.h>` includes.
-
-**Fixtures.** The GBA regions (IWRAM with `SOUND_INFO_PTR`, the I/O
-registers) exist at their GBA addresses because `gba_regions.ld` puts
-them there, as for every platform test. The fixture maps one more page
-below 0x02000000 for the BIOS-read guard, and the tests link
-`src/m4a_tables.c` for the engine's tables. `src/m4a.c` cannot be
-built standalone (it includes `global.h` and an ARM `swi`), so the tests
-supply its functions: `MidiKeyToFreq` and `TrkVolPitSet` transcribed in
-`test_m4a_c_reference.c`, the others recording their calls.
-
-**Expected values.** Expected values come from the assembly's arithmetic
-worked by hand (the numbers are in the comments), or from small
-reference models written independently of the engine: a floor-division
-interpolating player, a DPCM decoder written from the format, and 64-bit
-products.
-
-**The differential test** builds one driver twice:
-
-- for ARM, with the original `src/m4a_1.s`, as a bare-metal newlib
-  program run under `qemu-arm` with the IWRAM and I/O pages linked at
-  their GBA addresses;
-- natively (32-bit), with this C, under the sanitizers.
-
-It runs 300 random mixer scenarios and 60 random sequencer scenarios.
-The mixer scenarios cover every channel type, envelope phase, reverb,
-frame position and step up to 2^32. The sequencer scenarios run two
-chained players on random songs with notes, ties, rhythm and key-split
-voices, PSG voices, LFOs, `PATT`, `REPT`, `GOTO`, `PORT` and running
-status. The driver prints the engine's whole state after every frame.
-The two outputs are identical over all 11400 frames. The scenarios stay
-inside the behaviour both sides define, so they avoid the departures
-listed above.
-
-Note: `make -C platform test` does not run the differential test, because it needs `arm-none-eabi-gcc` with newlib and `qemu-arm`; run `make -C platform/m4a/difftest run` by hand after changing the engine, and before every release.
+  (patches 0004 and 0007).

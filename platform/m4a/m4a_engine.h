@@ -10,7 +10,7 @@
  *
  * Followed: the assembly itself (src/m4a_1.s, constants from
  * constants/m4a_constants.inc). The reference ports' C engines are not
- * used (docs/C-RULES.md, licensing rule). README.md maps every assembly
+ * used. README.md maps every assembly
  * symbol to its C function.
  *
  * Public interface: none of its own. include/gba/m4a_internal.h and

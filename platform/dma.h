@@ -6,15 +6,14 @@
  * hardware a channel copies a block of 16- or 32-bit units while the CPU
  * waits: at once when its enable bit is set ("Immediately"), or at each
  * VBlank or HBlank, optionally repeating; it can raise an interrupt at the
- * end of each block. Design: docs/RESEARCH.md, "DMA".
+ * end of each block.
  *
  * How the game reaches it. A register write is a plain store in the native
  * process, so it cannot start a transfer. Under PLATFORM_NATIVE, expansion's
  * DmaSetUnchecked (which every DmaSet, DmaCopy*, DmaFill* and DmaClear*
  * macro reaches) calls dma_set() and DmaStop calls dma_stop()
  * (dma_hooks.h). The frame loop calls dma_run_timing(DMA_TIMING_HBLANK)
- * between scanlines and dma_run_timing(DMA_TIMING_VBLANK) on entering VBlank
- * (docs/ARCHITECTURE.md, "The frame").
+ * between scanlines and dma_run_timing(DMA_TIMING_VBLANK) on entering VBlank.
  *
  * Registers. dma_set() writes DMAxSAD, DMAxDAD and DMAxCNT (CNT_L and CNT_H
  * as one 32-bit store) exactly as the macro did, so the game reads back what
@@ -60,7 +59,7 @@
  *    finished immediate transfer, so on hardware each is such an edge.
  *  - "Special" start timing (sound FIFO on DMA1/2, video capture on DMA3,
  *    prohibited on DMA0) is not emulated: the audio mixer feeds the speaker
- *    directly (docs/RESEARCH.md, "Audio"). dma_set() records it in the
+ *    directly. dma_set() records it in the
  *    registers, with the enable bit, prints a note to stderr the first time,
  *    and returns DMA_ERR_TIMING; the channel never runs.
  *  - Game Pak DRQ (CNT_H bit 11, DMA3) is recorded and has no effect: there

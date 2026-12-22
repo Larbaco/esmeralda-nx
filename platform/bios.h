@@ -3,60 +3,35 @@
  *
  * Stands in for the 16 KiB BIOS ROM at 00000000h and the SWI calls into it
  * (GBATEK "BIOS Functions", https://problemkaputt.de/gbatek.htm#biosfunctions).
- * On the GBA, expansion's libagbsyscall stubs load arguments into r0-r3 and
- * execute "svc #n"; the native link substitutes these functions for those
- * stubs: every name, parameter list and return type below is the one
- * include/gba/syscall.h declares (or, for the functions syscall.h does not
- * declare, the name libagbsyscall/libagbsyscall.s exports), so no expansion
- * header changes. platform/test/test_bios.c includes both headers in one
- * translation unit, so the compiler proves the declarations agree.
+ * Every name, parameter list and return type below is the one
+ * include/gba/syscall.h declares, so the game's headers do not change. This
+ * header does not include them: the structs the game passes are only declared
+ * here, and the implementation reads and writes them at the byte offsets
+ * GBATEK gives. Include it before <gba/syscall.h>, or where MODERN is 0: under
+ * MODERN, syscall.h makes CpuSet and CpuFastSet function-like macros.
  *
- * This header does not include expansion's headers (docs/ARCHITECTURE.md).
- * The structs the game passes are only declared here; the implementation
- * reads and writes them at the byte offsets GBATEK gives, and the tests
- * assert that expansion's definitions have those offsets. Include this header
- * before <gba/syscall.h>, or where MODERN is 0: under MODERN, syscall.h makes
- * CpuSet and CpuFastSet function-like macros.
+ * Written from GBATEK and tonc ("BIOS calls",
+ * https://www.coranac.com/tonc/text/swi.htm); no reference port's or
+ * emulator's BIOS code was read. Where GBATEK leaves a behaviour open, the
+ * function's comment says what this implementation does.
  *
- * The implementation is split by GBATEK's groups:
- *   bios_arith.c       Div, Sqrt, ArcTan2
- *   bios_affine.c      BgAffineSet, ObjAffineSet
- *   bios_memory.c      CpuSet, CpuFastSet
- *   bios_decompress.c  LZ77UnComp*, RLUnComp*
- *   bios_control.c     resets, halts, the frame hook, MultiBoot
- *   bios_stream.c      the decompressors' header and writers
- *   bios_internal.c    helpers shared by the files above (bios_internal.h)
- * Written from GBATEK, tonc ("BIOS calls",
- * https://www.coranac.com/tonc/text/swi.htm) and expansion's own m4a.c; no
- * reference port's or emulator's BIOS code was read (docs/C-RULES.md,
- * licensing). Where GBATEK leaves a behaviour open, the function's comment
- * below says what this implementation does; ArcTan's coefficients are the
- * one fact not taken from those sources (bios_arith.c says where from).
- *
- * Not provided: the BIOS sound driver (SWI 1Ah-1Eh, 20h-24h, 28h-2Ah:
- * SoundDriverInit and the rest, MusicPlayer*), which expansion replaces with
- * its own m4a engine and never calls; GetBiosChecksum, HardReset and
- * CustomHalt, which libagbsyscall does not export. A game reference to one of
- * them fails the native link.
+ * Not provided: the BIOS sound driver (the game's own m4a engine replaces it)
+ * and every SWI the game does not call. A game reference to one of them fails
+ * the native link.
  *
  * Validation. Every byte range a call reads or writes whose length comes
- * from the game (a count, a header, an unpack length) is checked with
- * transfer_bounds_ok() (transfer_bounds.h) before any byte is touched; a
- * refused call prints one line naming the function and the range to stderr
- * and does nothing. transfer_bounds_init() must have run (main does it).
- * Alignment is NOT checked: GBATEK requires 4-byte (or 2-byte) aligned
- * addresses for CpuSet, CpuFastSet, BitUnPack and the "Vram" decompressors,
- * and the hardware ignores the low address bits, but expansion compiles the
- * GBA build with -mabi=apcs-gnu, which pads every struct to 4-byte alignment,
- * and the native ABI does not, so native callers legitimately pass 2-byte and
- * 1-byte aligned addresses (CpuFastFill(..., gSaveBlock1Ptr->pcItems)).
- * Masking the low bits natively would write the neighbouring bytes, so every
- * unit is copied with memcpy at the address given.
+ * from the game (a count, a header) is checked with transfer_bounds_ok()
+ * before any byte is touched; a refused call prints one line naming the
+ * function and the range to stderr and does nothing. transfer_bounds_init()
+ * must have run (main does it). Alignment is NOT checked: GBATEK requires
+ * aligned addresses for CpuSet, CpuFastSet and the "Vram" decompressors, but
+ * the GBA build pads every struct to 4-byte alignment and the native ABI
+ * does not, so native callers legitimately pass 2-byte and 1-byte aligned
+ * addresses (CpuFastFill(..., gSaveBlock1Ptr->pcItems)). Every unit is copied
+ * with memcpy at the address given.
  *
- * Host assumptions: little-endian, as the GBA is (bios_internal.h asserts
- * it); two's complement int32_t (guaranteed by <stdint.h>). No floating
- * point: the BIOS has none, and every fixed-point value here has an explicit
- * width.
+ * Host: little-endian, as the GBA is (bios_internal.h asserts it). No
+ * floating point: the BIOS has none.
  */
 #ifndef BIOS_H
 #define BIOS_H
@@ -65,8 +40,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-/* The game's structs, defined in expansion's include/gba/types.h,
- * include/gba/multiboot.h, include/gba/m4a_internal.h and src/assertf.c. */
+/* The game's structs, defined in include/gba/types.h and include/gba/multiboot.h. */
 struct BgAffineSrcData;
 struct BgAffineDstData;
 struct ObjAffineSrcData;
@@ -81,11 +55,11 @@ enum bios_error {
 
 /* ---- Control surface for the frame loop ------------------------------- */
 
-/* Starts the module. run_frame is what VBlankIntrWait and SoftReset call to let one frame pass (main passes the frame
- * loop's step, which renders, runs the timers and dispatches VBlank, whose
- * handler ORs the flag into INTR_CHECK). NULL is allowed: then those calls
- * let no frame pass (tests). Forgets any reset target. Always returns
- * BIOS_OK. */
+/* Starts the module. run_frame is what VBlankIntrWait and SoftReset call to
+ * let one frame pass (main passes the frame loop's step, which renders, runs
+ * the timers and dispatches VBlank, whose handler ORs the flag into
+ * INTR_CHECK). NULL: those calls let no frame pass. Forgets any reset target.
+ * Always returns BIOS_OK. */
 int bios_init(void (*run_frame)(void));
 
 /* The jmp_buf SoftReset longjmps to (with BIOS_RESET_JUMP_VALUE) after
@@ -125,14 +99,11 @@ void SoftReset(uint32_t resetFlags);
 
 /* SWI 01h. Clears the regions and resets the I/O registers resetFlags names
  * (BIOS_RESET_*), and always sets DISPCNT to 0080h (forced blank), as
- * GBATEK's bug note says. Registers: bit 7 zeroes the LCD, DMA, timer,
- * KEYCNT and IE/IF/WAITCNT/IME registers, but not the read-only VCOUNT,
- * KEYINPUT or DISPSTAT bits 0-2 (writes to them do nothing on hardware;
- * natively the frame loop and input own them), nor POSTFLG/HALTCNT; bit 6
- * zeroes 4000060h-40000A7h except SOUNDBIAS (the BIOS's SoundBias owns it;
- * GBATEK gives no reset value); bit 5 zeroes the SIO registers and sets RCNT
- * to 8000h ("switches to general purpose mode"). GBATEK's "LSBs of SIODATA32
- * are always destroyed" is not reproduced: it names no value. */
+ * GBATEK's bug note says. Not reset: the read-only VCOUNT, KEYINPUT and
+ * DISPSTAT bits 0-2 (natively the frame loop and input own them), POSTFLG,
+ * HALTCNT, and SOUNDBIAS. RCNT becomes 8000h ("general purpose mode").
+ * GBATEK's "LSBs of SIODATA32 are always destroyed" is not reproduced: it
+ * names no value. */
 void RegisterRamReset(uint32_t resetFlags);
 
 /* ---- Halt functions (GBATEK "BIOS Halt Functions") -------------------- */
@@ -162,18 +133,10 @@ uint16_t ArcTan2(int16_t x, int16_t y);
 
 /* ---- Rotation/scaling (GBATEK "BIOS Rotation/Scaling Functions") ------ */
 
-/* SWI 0Eh. For each of count 20-byte source entries (s32 texX, s32 texY,
- * 8 fractional bits; s16 scrX, scrY; s16 sx, sy, 8 fractional bits; u16
- * alpha) writes one 16-byte destination entry (s16 pa, pb, pc, pd; s32 dx,
- * dy, 8 fractional bits):
- *   pa = sx*cos(a), pb = -sx*sin(a), pc = sy*sin(a), pd = sy*cos(a)
- *   dx = texX - (pa*scrX + pb*scrY), dy = texY - (pc*scrX + pd*scrY)
- * (the matrix and its sign convention are tonc's, "BIOS calls", eq. 17.1).
- * The angle uses only alpha's upper 8 bits (GBATEK). sin and cos come from a
- * 256-entry table in 1.14 fixed point; each matrix element is the product
- * shifted right 14 (rounding toward minus infinity), so 0, 90, 180 and 270
- * degrees are exact. dx and dy use those shifted elements, so the screen
- * point (scrX, scrY) maps exactly to (texX, texY). count <= 0 does nothing. */
+/* SWI 0Eh. For each of count 20-byte source entries writes one 16-byte
+ * destination entry (the layouts and the matrix, tonc's eq. 17.1, are in
+ * bios_affine.c). The angle uses only alpha's upper 8 bits (GBATEK).
+ * count <= 0 does nothing. */
 void BgAffineSet(struct BgAffineSrcData *src, struct BgAffineDstData *dest, int32_t count);
 
 /* SWI 0Fh. For each of count source entries (s16 sx, sy; u16 alpha; entries

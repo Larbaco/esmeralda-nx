@@ -45,9 +45,9 @@
  * enables a source (agb_flash.c, link.c, ereader_helpers.c, librfu_*.c).
  *
  * THE NATIVE MODEL. The game's handlers run synchronously on the main thread,
- * when the platform calls interrupt_dispatch() at the points
- * docs/ARCHITECTURE.md "The frame" names; interrupt_raise() only latches a
- * request. interrupt_dispatch() reproduces IntrMain's search order, slot
+ * when the platform calls interrupt_dispatch() at the points the frame loop
+ * (frame.h) names; interrupt_raise() only latches a request.
+ * interrupt_dispatch() reproduces IntrMain's search order, slot
  * mapping, acknowledgement at line 98, IME at lines 49-57, the restore of IE
  * and IME at lines 126-127, and the Game Pak halt. Two differences:
  *  - No nesting. A request raised while a handler runs is serviced when that
@@ -62,27 +62,22 @@
  *    INTERRUPT_IF_MARKER, bit 15, which the hardware never sets. Before
  *    using the requests it compares IF with what it stored: a different
  *    value is a game write, and the requests that write names are cleared.
- *    Every game write of REG_IF in expansion stores INTR_FLAG_* bits only
- *    (bits 0-13), so it always differs from the stored value and is seen,
- *    including the stale-request idiom REG_IF = INTR_FLAG_SERIAL with
- *    Serial the only request (librfu_sio32id.c:68 and :103; also
- *    agb_flash.c:93, link.c:1812, ereader_helpers.c:511, librfu_stwi.c:467,
- *    librfu_intr.c:370, libgcnmultiboot.s:324 and :614). What remains:
+ *    The game's writes (the stale-request idiom REG_IF = INTR_FLAG_SERIAL in
+ *    librfu, agb_flash.c, link.c, ereader_helpers.c) store INTR_FLAG_* bits
+ *    only (bits 0-13), so each differs from the stored value and is seen.
+ *    What remains:
  *     * Of several game writes between two calls into this module, only the
- *       last is seen: two of the sites above with different bits in one
- *       frame, with no raise or dispatch between them, lose the first one's
- *       acknowledgement.
+ *       last is seen.
  *     * A raw read of IF sees bit 15 set (GBATEK: not used); a read masked
- *       with INTR_FLAG_* sees exactly the requests. Expansion never reads IF
- *       (no read of REG_IF in src/ or include/, checked 2026-10-08).
- *     * A read-modify-write would carry the marker back. REG_IF &= x is
+ *       with INTR_FLAG_* sees exactly the requests. The game never reads IF.
+ *     * A read-modify-write would carry the marker back: REG_IF &= x is
  *       still seen and clears the requests in x, as on the GBA; REG_IF |= x
  *       is seen and clears every request, as on the GBA, unless x is 0 or
- *       already pending, when it equals the stored value and is missed.
- *       Expansion has no read-modify-write of IF.
+ *       already pending, when it equals the stored value and is missed. The
+ *       game has none.
  *
  * Registers are read and written as halfwords at their GBA addresses, which
- * gba_memmap.h maps natively; this module never includes expansion's headers.
+ * gba_memmap.h maps natively; this module never includes the game's headers.
  */
 #ifndef INTERRUPT_H
 #define INTERRUPT_H
@@ -129,9 +124,8 @@ enum interrupt_error {
 typedef void (*interrupt_handler)(void);
 
 /* Powers the controller on: no requests (IF holds only INTERRUPT_IF_MARKER),
- * not halted. table is
- * the game's handler table in gIntrTable order (src/main.c), and count its
- * length, at most INTERRUPT_TABLE_LENGTH. The table is read at each dispatch,
+ * not halted. table is the game's handler table in gIntrTable order
+ * (src/main.c), and count its length, at most INTERRUPT_TABLE_LENGTH. The table is read at each dispatch,
  * not copied, because the game fills and changes gIntrTable as it runs
  * (InitIntrHandlers, RestoreSerialTimer3IntrHandlers, the flash and RFU
  * timers). IE and IME are the game's and are not touched. Calling it again

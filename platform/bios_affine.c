@@ -27,7 +27,7 @@
  *
  * Structs are read and written at GBATEK's byte offsets with memcpy, so any
  * alignment works (bios.h, alignment) and expansion's struct definitions are
- * not needed here; test_bios.c asserts they have these offsets.
+ * not needed here.
  */
 #include <inttypes.h>
 #include <stdio.h>

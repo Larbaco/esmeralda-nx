@@ -3,7 +3,7 @@
  * Adapted from dw3-switch (MIT, same owner; THIRD_PARTY.md):
  * platforms/switch/source/user_switch.c (the account calls and their order)
  * and port/saves/user_saves.c (the folder name and the copy of the old
- * saves). Design and owner decisions: dw3's docs/PER_USER_SAVES.md. Changed
+ * saves). Changed
  * here: one folder per user with the saves in it (no region folders), the
  * resolver calls libnx directly (no provider seam), and the files copied are
  * this game's saves. The save's name in the folder is main.c's rule from

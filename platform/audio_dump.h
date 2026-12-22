@@ -13,7 +13,7 @@
  * recording is finished, at the game's normal end (main). A crash, or an end
  * that skips the finish, leaves the samples in the file and the header's
  * sizes at 0: `sox --ignore-length` reads such a file. Nothing touches the
- * recording from a fault handler (docs/C-RULES.md, "Concurrency").
+ * recording from a fault handler.
  *
  * A failed write (a full disk) never stops the game: it is reported once, the
  * recording takes nothing more, and audio_dump_finish fails, so the process

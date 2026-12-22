@@ -12,7 +12,7 @@
  * nx_log.c, MIT, same owner).
  *
  * Sync is Mutex + CondVar, not kernel events: an hbl process hit
- * LimitReached creating events (dw3 docs/NX_KERNEL_SYNC_OBJECTS.md).
+ * LimitReached creating events.
  */
 #include "nx_internal.h"
 

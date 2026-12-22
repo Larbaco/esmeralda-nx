@@ -6,8 +6,8 @@
  * THIRD_PARTY.md) and adapted for esmeralda-nx: includes vanilla pret's
  * global.h in place of expansion's config/general.h.
  *
- * Stands in for src/siirtc.c, which the native build leaves out
- * (Makefile.native): that file reaches the chip by bit-banging the
+ * Stands in for src/siirtc.c, which the native build leaves out:
+ * that file reaches the chip by bit-banging the
  * cartridge's GPIO port at 0x080000C4-0x080000C8 (GBATEK "GBA Cart
  * Real-Time Clock (RTC)", https://problemkaputt.de/gbatek.htm#gbacartrealtimeclockrtc),
  * which the native build does not have. The calls here are the file's own
@@ -20,9 +20,8 @@
  * SiiRtcSetAlarm is static and unused (it is not in siirtc.h), so it is not
  * carried over. Followed: src/siirtc.c.
  *
- * This file is compiled with the game's flags (platform/Makefile, as
- * inspect.c is), because it fills the game's struct SiiRtcInfo. Module
- * state: whether the chip is locked.
+ * This file is compiled with the game's flags, because it fills the game's
+ * struct SiiRtcInfo. Module state: whether the chip is locked.
  */
 #include "rtc.h"
 

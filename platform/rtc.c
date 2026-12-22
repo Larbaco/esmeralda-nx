@@ -54,7 +54,7 @@
 #include "rtc_calendar.h"
 #include "rtc_offset_store.h"
 
-_Static_assert(sizeof(time_t) >= 8, "rtc.c needs a 64-bit time_t (-D_TIME_BITS=64, platform/Makefile)");
+_Static_assert(sizeof(time_t) >= 8, "rtc.c needs a 64-bit time_t");
 
 #define TM_YEAR_BASE 1900
 

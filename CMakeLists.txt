@@ -22,7 +22,7 @@ endforeach()
 # to PRET_DIR and applies patches/*.patch there (re-run on every configure;
 # it is a no-op when the pin and the patches are unchanged). For patch
 # development, point PRET_DIR at a git checkout of pret with
-# -DPRET_DIR=<dir> -DPRET_APPLY_PATCHES=OFF (docs/BUILDING.md).
+# -DPRET_DIR=<dir> -DPRET_APPLY_PATCHES=OFF.
 # ---------------------------------------------------------------------------
 set(PRET_DIR "${CMAKE_BINARY_DIR}/pret" CACHE PATH "Patched pret build copy")
 option(PRET_APPLY_PATCHES "Create PRET_DIR from the submodule and patches/" ON)
@@ -309,7 +309,7 @@ if(NINTENDO_SWITCH)
   set(NX_GIT_REV "unknown" CACHE STRING "Source revision shown in boot.log")
   target_compile_definitions(esmeralda PRIVATE "NX_GIT_REV=\"${NX_GIT_REV}\"")
   # hbmenu's version (NACP display version, 15 characters at most); a release
-  # sets it from its tag (tools/dist/release.sh).
+  # sets it from its tag (tools/dist/release.py).
   set(NX_APP_VERSION "0.1.0" CACHE STRING "Version shown in hbmenu")
   target_link_libraries(esmeralda PRIVATE nx_host)
   # nx_game.c times m4a's SoundMain for frames.csv.

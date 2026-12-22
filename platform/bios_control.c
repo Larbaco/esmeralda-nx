@@ -18,8 +18,7 @@
  * BIOS flags at 3007FF8h (INTR_CHECK); the BIOS returns when the awaited
  * flag appears there. Natively, "sleeping" is calling the frame hook the
  * frame loop registered with bios_init(), which renders a frame, runs the
- * timers and dispatches the interrupts (docs/ARCHITECTURE.md, "The frame");
- * the flag check is the hardware's, unchanged.
+ * timers and dispatches the interrupts; the flag check is the hardware's, unchanged.
  *
  * SoftReset restarts the game. Natively the restart point is a jmp_buf the
  * frame loop registers (bios_set_reset_target); the reset longjmps there

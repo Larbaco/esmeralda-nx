@@ -15,9 +15,8 @@
  * is the assembly's exact layout, which the C structs have only where a
  * pointer is 4 bytes. At 64 bits the assembled sound data is emitted in the
  * C structs' layout (asm/macros/m4a.inc and music_voice.inc under
- * NATIVE_POINTER_SIZE_8) and the 64-bit link compares it with them
- * (platform/build_glue/check_data_layout.py; platform/m4a/README.md, "The
- * 64-bit layout"). The engine is little-endian like the GBA; nothing here
+ * NATIVE_POINTER_SIZE_8; platform/m4a/README.md, "The 64-bit layout"). The
+ * engine is little-endian like the GBA; nothing here
  * depends on alignment beyond the structs' natural alignment.
  */
 #ifndef GUARD_PLATFORM_M4A_LAYOUT_H

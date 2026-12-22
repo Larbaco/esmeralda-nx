@@ -5,8 +5,7 @@
  * hardware each counts CPU cycles divided by a prescaler (or the overflows
  * of the timer before it), reloads on overflow and can raise an interrupt;
  * GBATEK "GBA Timers". Clean room from GBATEK; the frame-granular design and
- * the plain-memory policy for TMxCNT_L are in docs/RESEARCH.md ("Timers and
- * RTC") and timer.h. Single-threaded: the frame loop calls timer_advance().
+ * the plain-memory policy for TMxCNT_L are in timer.h. Single-threaded: the frame loop calls timer_advance().
  */
 #include <stdbool.h>
 #include <stddef.h>

@@ -14,8 +14,8 @@
  * Supported: BG modes 0 and 1, the only modes the game sets (src/ sets
  * DISPCNT_MODE_0 and DISPCNT_MODE_1 only). Modes 2 to 7 draw a black line
  * and return PPU_ERR_UNSUPPORTED_MODE. Written from GBATEK, clean room; the
- * reference ports' renderers are derived from GPL code and were not read
- * (docs/C-RULES.md, licensing). Where GBATEK is silent or ambiguous the
+ * reference ports' renderers are derived from GPL code and were not read.
+ * Where GBATEK is silent or ambiguous the
  * choice made is written next to the code that makes it.
  *
  * WHO DOES WHAT. The frame loop owns time: it sets VCOUNT and the DISPSTAT
@@ -61,10 +61,8 @@ int ppu_init(void);
  * line 0 (the game's VBlank handler flushing its buffered registers) is
  * picked up at line 0 as well. Writes are noticed by their value changing
  * (the registers are plain memory): rewriting the value already there is not
- * a re-copy, as it is on hardware. The game never does that mid-frame; a
- * future H-Blank effect that needs it wants a write hook in the I/O write
- * path (DMA to 0x04000028-0x0400003C), not this comparison. A wide view
- * shown until V-Blank ends here (ppu_wide_show). */
+ * a re-copy, as it is on hardware. The game never does that mid-frame. A wide
+ * view shown until V-Blank ends here (ppu_wide_show). */
 void ppu_latch_vblank(void);
 
 /* Renders one line (0..159) into out[ppu_line_width()] as BGR555 with bit 15
