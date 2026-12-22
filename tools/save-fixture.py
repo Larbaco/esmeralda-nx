@@ -38,7 +38,7 @@ Slot, SIZES, edit_newest = layout["Slot"], layout["SIZES"], layout["edit_newest"
 PRET = ROOT / "third_party/pokeemerald"
 
 # SaveBlock2
-PLAYER_NAME, PLAYER_GENDER, SPECIAL_WARP_FLAGS, TRAINER_ID, ENCRYPTION_KEY = 0x00, 0x08, 0x09, 0x0A, 0xAC
+PLAYER_NAME, PLAYER_GENDER, SPECIAL_WARP_FLAGS, TRAINER_ID = 0x00, 0x08, 0x09, 0x0A
 # SaveBlock1
 CONTINUE_WARP = 0x0C
 PARTY_COUNT, PARTY, MON_SIZE = 0x234, 0x238, 100

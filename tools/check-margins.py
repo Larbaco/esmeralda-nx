@@ -158,7 +158,7 @@ def main():
         for other in (frame + SCROLL_FRAMES, frame - SCROLL_FRAMES):
             if other not in images or not trace.at(other)[0] or trace.at(other)[1][0] != pos[0]:
                 continue
-            o_width, o_data = images[other]
+            _, o_data = images[other]
             dx, rows = best_shift(data, o_data, width, margin)
             if abs(dx) < margin + 1 or len(rows) < HEIGHT // 2:
                 continue  # the camera did not move sideways far enough
