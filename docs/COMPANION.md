@@ -169,8 +169,11 @@ bag with six full Pokémon and IVs is 10.4 KB), built on the game thread. `v` is
 the major schema version (additive changes keep it; the page says "update the
 page" on another major). `seq` counts published snapshots and is the SSE `id`.
 A section the game cannot show yet is `null` (scene `title`: everything but `v`,
-`seq`, `lang`, `scene` and `types` is `null`). Numbers are integers. Strings are
+`seq`, `lang`, `scene`, `types` and, while phone control is ON, `ctl`). Numbers are integers. Strings are
 the names the game itself shows, in the language of `lang`.
+
+Abridged; whole ones that pass the schema are in `tests/companion/fixtures/`
+(`control/c5-move-en.json` has `ctl`).
 
 ```json
 {"v":1,"seq":412,"lang":"pt-BR","scene":"battle",
@@ -185,9 +188,9 @@ the names the game itself shows, in the language of `lang`.
            "moves":[{"n":"Growl","t":0,"pp":40,"max":40}],"cond":[10,3,5,2,4,3]},
           {"slot":1,"icon":412,"egg":true}],
  "battle":{"kind":"wild","double":false,
-           "you":[{"b":0,"slot":0,"icon":280,"name":"RALTS","lv":12,"hp":34,"max":36,"status":"","gender":"F","moves":[]}],
+           "you":[{"b":0,"slot":0,"icon":280,"name":"RALTS","nick":"Kira","lv":12,"hp":34,"max":36,"status":"","gender":"F","moves":[]}],
            "foe":[{"b":1,"icon":263,"name":"ZIGZAGOON","lv":3,"bar":48,"status":"","gender":"M"}]},
- "bag":{"items":[{"n":"Potion","q":5,"id":13}],"balls":[],"tms":[{"n":"TM28","q":1,"mv":"Dig"}],"berries":[],"key":[]},
+ "bag":{"items":[{"n":"Potion","q":5,"id":13}],"balls":[],"tms":[{"n":"TM28","q":1,"id":316,"mv":"Dig"}],"berries":[],"key":[]},
  "ctl":{"q":14,"k":"move","b":0,"cur":2,"mv":4,"back":true,"last":{"n":58,"r":"done"}}}
 ```
 
@@ -443,9 +446,9 @@ Present only while control is ON.
 
 | Route | Auth | Body (JSON, `application/json`, at most 160 bytes) | Answers |
 |---|---|---|---|
-| `POST /api/pair` | none (the PIN is the credential) | `{"pin":"482916"}` | 200 `{"v":2,"tok":"<26 chars A-Z2-7>","ttl":43200}`; 401 `{"e":"pin","left":N}`; 429 `{"e":"locked","wait":S}` + `Retry-After`; 403 `{"e":"off"}` (killed, or no PIN); 503 `{"e":"random"}`; 400 `{"e":"json"}` |
+| `POST /api/pair` | none (the PIN is the credential) | `{"pin":"482916"}` | 200 `{"v":2,"tok":"<26 chars A-Z2-7>","ttl":43200}`; 401 `{"v":2,"e":"pin","left":N}` (every error body has `"v":2`); 429 `{"e":"locked","wait":S}` + `Retry-After`; 403 `{"e":"off"}` (killed, or no PIN); 503 `{"e":"random"}`; 400 `{"e":"json"}` |
 | `POST /api/do` | header `X-Companion-Token: <tok>` | `{"n":7,"q":412,"a":"move","m":2}` | 200 `{"v":2,"n":7,"r":R}`; 401 `{"e":"token"}`; 429 `{"e":"rate"}`; 503 `{"e":"busy"}`; 400 `{"e":"json"}` |
-| `POST /api/unpair` | token | `{}` | 200; the token's slot is revoked |
+| `POST /api/unpair` | token | `{}` | 200 `{"v":2}`; the token's slot is revoked |
 
 Other refusals: 403 `origin` (an `Origin` header that is not `http://` + `Host`),
 411 (no `Content-Length`), 413, 415 (not JSON), 408 (body not done in 2 s). The
@@ -455,7 +458,7 @@ digits (at most 18), no escapes, nesting, duplicate or unknown key; anything
 else is 400, so the protocol cannot grow silently.
 
 `/api/do` fields: `n` the token's sequence number (from 1, strictly increasing
-per token), `q` the question number the page saw, `a` one of `fight`, `bag`,
+per token), `q` the question number the page saw (0 to 65535), `a` one of `fight`, `bag`,
 `mon`, `run` (kind `action`), `move` (with `m` 0 to 3), `target` (with `t` 0 to
 3, a battler in `ctl.tg`), `back` (where `ctl.back` is true).
 

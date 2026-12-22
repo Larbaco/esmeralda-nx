@@ -3,8 +3,8 @@
 The owner's goal (2026-12-12): playable in Ryujinx up to the first gym, at 60
 fps, with widescreen, saves compatible with GBA emulators, and fast-forward.
 It grew with G6 (performance, 2026-12-13) and G7 (battles in widescreen,
-2026-12-14). All seven are met; their gates still run on every change
-(`docs/NEXT.md`, "The gates before a merge").
+2026-12-14). All seven are met. `docs/NEXT.md`, "The gates before a merge", says which
+gates run on every merge and which only for a change that can cost speed.
 
 Every item is checked on the Switch NRO running in Ryujinx (the Ryubing build,
 an isolated root, `tools/ryu-run.sh`), unless the item says otherwise.
@@ -19,6 +19,10 @@ an isolated root, `tools/ryu-run.sh`), unless the item says otherwise.
 | G6 | Per-frame work halved (owner, 2026-12-13: "melhorar o desempenho em 100%") | On the G2 segment in Ryujinx handheld, the mean and the p50 of `work_ms` are each ≤ 50% of the NRO built from 278fe85, in one interleaved session, ≥ 2 runs each, counting only runs on an unsaturated host with no Ryujinx pause. Docked does not regress. Pixels and behaviour unchanged | `tools/nx-g2-ab.sh`, `tools/perf-gates.sh` |
 | G6b | Throughput doubled | On the G2 segment with `--uncapped` (the PPU drawing every frame), fps ≥ 2× the 278fe85 NRO's, interleaved, ≥ 2 runs each, clean runs only; the CPU a frame on all threads reported | `tools/nx-g2-ab.sh --args --uncapped` |
 | G7 | Battles fill the 16:9 screen (owner, 2026-12-14) | In the default (wide) build every battle frame is 284 wide with no pillarbox bars and no garbage (wrapped or undrawn tilemap columns, stray tiles, art cut mid-tile): the intro, wild and trainer battles, messages, the action and move menus, HP and EXP bars, a switch, a catch, a faint, running away and the end fade. The scene goes on into the margins, the text box and the menus reach both edges, the healthboxes and sprites stay readable. Screens opened from a battle may stay pillarboxed; every width change is on a black frame. `--narrow` and the G1-G6 gates are unchanged | `tools/evidence/g7.sh` (`docs/WIDESCREEN.md`, "Battles (G7)") |
+
+Measured in Ryujinx handheld, clean runs, interleaved: G6 `work_ms` mean 3.213 to
+1.560 ms and p50 2.942 to 1.405 ms (3 runs of 278fe85, 2 of 13de4f8; docked
+3.212 to 1.524 ms); G6b 415.1 to 886.2 fps (3 runs each, 278fe85 and 421fbd6).
 
 G6 and G6b were measured against the NRO of commit 278fe85 (the Linux `build/dev`
 host numbers are not a substitute); `docs/NX_GAME.md` says what the speed

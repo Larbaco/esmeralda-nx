@@ -190,8 +190,9 @@ with `--wide-debug` and a `--narrow` run capture every second battle frame
 of the menus replay and every sixth of the route, and every frame within 3
 of a width change. `tools/check-battle-margins.py` checks them, and the
 checkpoints in `tools/evidence/g7_checkpoints.txt` go to
-`docs/evidence/g7/`, the wide frame beside the narrow one. The NRO in Ryujinx draws
-the same checkpoint frames as the host, byte for byte (`tests/route/run-nx.sh`).
+`docs/evidence/g7/`, the wide frame beside the narrow one. This
+is a host check; in Ryujinx `tests/route/run-nx.sh` compares the first-gym
+route's screenshots with the host's.
 
 | Check | Pass when |
 |---|---|

@@ -27,7 +27,7 @@ to start without it.
 - **Speed and controls.** ZL/ZR step the speed from 1× to 8×. X opens the
   Hoenn map once you have the PokéNav, Y opens the bag, and START lists
   QUIT GAME. Every button can be remapped in the game's OPTION menu.
-- **Quality of life, off by default.** OPTION's QOL page has 30 toggles and an
+- **Quality of life, off by default.** OPTION's QOL page has 30 options and an
   event-ticket action: instant text and faster HP bars, running indoors, an
   effectiveness icon beside each move in battle (▲ super effective, ▼ not very,
   ✕ no effect), reusable TMs, trade evolutions without trading, HMs from the

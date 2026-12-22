@@ -27,9 +27,12 @@ Releases go out from `main` as features land (`docs/RELEASES.md`).
   p99 +0.13 ms paired and idle, +0.30 ms with ten commands a second, over
   v1.1's). G2's 17.5 ms holds and the likely cause is Ryujinx translating
   code on first use, but only the console's `frames.csv` settles it.
-- **Not verified on a console:** the companion across HOME, sleep and Wi-Fi
-  loss, the page on a real phone, and the socket-budget fix
-  (`docs/COMPANION.md`, "Sockets").
+- **Not verified on a console:** the companion across sleep and Wi-Fi loss.
+  (v1.1 on the OLED, 2026-12-19: Chrome on a phone loaded the whole page and
+  used at most 4 of the 8 sockets.)
+- **Profiles, owner's OLED test:** start from the Album and from the forwarder,
+  cancel the user selector once, and send `boot.log`'s `profile:` lines
+  (`docs/NX_GAME.md`, "Profiles").
 - **QoL:** which features to add is open.
 - **At each pret bump:** regenerate `platform/dist/rom_tables.tsv` and run
   `leak-check.py --rom ROM --fail-on-rom` locally (`docs/DISTRIBUTION.md`).
@@ -68,5 +71,7 @@ in) and `build/dev-rom` (assets from the ROM, `-DESMERALDA_ASSETS_FROM_ROM=ON`).
   host's run log and screenshots).
 - `tools/check-saves.sh --nro`, `tools/evidence/g7.sh`, and for companion
   changes `tests/companion/run-nx.sh`.
+- A change that can cost speed: `tools/nx-g2.sh` (G2's fps and p99), and an A/B
+  with `tools/nx-g2-ab.sh` for G6 and G6b (`docs/NX_GAME.md`, "Measuring").
 - Evidence the scripts regenerate (`docs/evidence/p1`, `g3`, `g7`, `g4`) must
   come out unchanged.

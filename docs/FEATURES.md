@@ -169,8 +169,8 @@ back on if the owner asks.
 ## The QOL page
 
 OPTION's third page (MELHORIAS in Portuguese). Seven rows show; the page
-scrolls with arrows at its right edge. Rows in page order; the `settings.txt`
-key is `qol_` plus the name in the second column.
+scrolls with arrows at its right edge. Grouped by subject here,
+not in page order (`sQolOptionRows` has that); the `settings.txt` key is `qol_` plus the name in the second column.
 
 ### Interface and text
 
@@ -179,7 +179,7 @@ key is `qol_` plus the name in the second column.
 | L/R BAG POCKET (L/R NA MOCHILA) | `bag_pockets_lr` | L and R turn the bag's pocket as LEFT and RIGHT do (Items, Poké Balls, TMs & HMs, Berries, Key Items). With BUTTON MODE L=A, L stays A and only R turns. The keys are actions, so they follow the remapping |
 | EFFECTIVENESS (EFICÁCIA) | `move_effectiveness` | an icon after each move name in the battle's move menu: green ▲ super effective (2× and 4×), red ▼ not very effective, grey dot neutral, dark ✕ no effect, a yellow burst for a status move (power 0). 7 dots wide, 5 when the name leaves no room (26 of 355 English names); colors written into colors 7 to 10 of the move windows' palette (patch 0192). Reads the target's two types and the type chart as `Cmd_typecalc` walks it (FORESIGHT included), never an ability. HIDDEN POWER uses its real type from the IVs, WEATHER BALL the weather's. Moves whose damage the chart does not scale (SEISMIC TOSS, SONICBOOM, SUPER FANG, one-hit KOs, COUNTER) show only ✕ or the dot. In doubles it measures against the battler A would aim at and follows the highlighted target while choosing; B brings it back |
 | INSTANT TEXT (TEXTO IMEDIATO) | `instant_text` | a 4th text speed above FAST: each page prints in one frame; `{PAUSE}` codes still wait. The save's TEXT SPEED is untouched. It is a QOL row, not a value of page 1's TEXT SPEED, so page 1 stays as the game draws it; ON overrides TEXT SPEED. A message is not held by its fanfare (below) |
-| BAR SPEED (VEL. DAS BARRAS) | `bar_speed` | NORMAL, FAST or INSTANT: HP and EXP bars take 4 steps a frame, or all of them; the HP number ends on the same value |
+| BAR SPEED (VEL. DAS BARRAS) | `bar_speed` | NORMAL (default), FAST or INSTANT: HP and EXP bars take 4 steps a frame, or all of them; the HP number ends on the same value |
 | HOLD A/B TEXT (SEGURAR A/B) | `hold_text` | A or B held turns message pages and closes boxes at the key repeat's pace (after 40 frames, then every 5), so the press that opens a message does not skip it. B held to run also turns pages (B TOGGLES RUN frees B) |
 | SUMMARY IV/EV (RESUMO IV/EV) | `summary_ivs` | the skills page colors a stat the nature raises red and one it lowers blue; A cycles STATS, IVs and EVs (title tab POKéMON IVs / EVs); the view is kept while UP and DOWN change the Pokémon, the page changes and the screen closes and opens, until the game is closed (patch 0259; toggling off resets it, so a new session starts on STATS). HIDDEN POWER's type icon shows the type its IVs make. Also works on the Battle Factory's rental Pokémon. The companion shows IVs, EVs and Hidden Power's real type only with this on |
 | PARTY/PC MENUS (MENUS EQUIPE/PC) | `party_pc_shortcuts` | in the field's party menu SELECT starts SWITCH on the Pokémon under the cursor and a second SELECT swaps; NICKNAME after ITEM for a Pokémon the Name Rater would rename (the player's own, not an Egg; no Name Rater TV show); MOVE POKéMON first in the PC's menu. The action window holds nine entries, so a Pokémon with four field moves shows NICKNAME and not RELEARN |
