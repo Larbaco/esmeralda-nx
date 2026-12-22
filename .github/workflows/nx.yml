@@ -6,9 +6,8 @@
 # The NRO copies its INCBIN'd assets (graphics, palettes, tilemaps, map
 # blocks, sound samples), songs, English text, Latin fonts and the data
 # tables equal to the ROM from the player's ROM at boot (docs/DISTRIBUTION.md,
-# D1–D4). Until the D5 audit and release it stays a
-# private artifact of this private repo: no Release, nothing public
-# (CLAUDE.md rule 1, PLAN.md "Assets"). The build needs no ROM; the game
+# D1–D4). It is a workflow artifact, not a release: releases come from
+# release.yml (docs/RELEASES.md). The build needs no ROM; the game
 # checks the owner's rom.gba on the SD card when it starts.
 name: nx
 

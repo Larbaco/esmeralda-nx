@@ -29,9 +29,18 @@ Those projects, and the ports in `docs/PRIOR_ART.md`, are reference only.
 
 ## Layout
 
-- `PLAN.md`: phases, PRs, and the evidence each one needs.
+- `README.md`: what it is, install, build, credits, legal.
+- `docs/NEXT.md`: the queue, the open items, the settled constraints and the gates before a merge.
+- `docs/GOAL.md`: the goals G1-G7 and how each is gated.
+- `docs/FEATURES.md`: the port's features (settings, controls, every QOL row), "Adding a setting".
+- `docs/COMPANION.md`: the LAN companion app, as built.
+- `docs/WIDESCREEN.md`: the 284-wide frames: field, sprites, battles, checks, gaps.
+- `docs/NX_GAME.md`: the Switch build: SD layout, host layer, logs, profiles, Ryujinx runs, performance.
+- `docs/DISTRIBUTION.md`: how the NRO carries no game content (D1-D5) and the leak check.
+- `docs/RELEASES.md`: tags, the release workflow, what a release holds.
+- `docs/DECISIONS.md`: settled decisions with their evidence. `docs/PATCHES.md`: the patch series. `docs/SAVE_LAYOUT.md`: the save converter.
+- `docs/TRANSLATION.md`: the Portuguese (pt-BR) translation: approach, catalog, fonts, fit checker, waves (`translations/`, `tools/translation/`, patch 0110).
 - `docs/PRIOR_ART.md`: existing ports, per-subsystem approaches, licenses.
 - `docs/DW3_LESSONS.md`: what to copy or learn from the owner's dw3-switch (MIT, same owner, copying allowed).
-- `docs/DECISIONS.md`: settled decisions with their evidence.
-- `tools/port-inventory.sh <pret>`: counts what must change for 64-bit.
-- `docs/TRANSLATION.md`: the Portuguese (pt-BR) translation: approach, catalog, fonts, fit checker, waves, the playable slice (`translations/`, `tools/translation/`, patch 0110).
+- `docs/walkthrough/`: the Portuguese walkthrough. `docs/evidence/`: the pictures and logs the gates compare (`p1`, `g1`, `g3`, `g4`, `g7`, `menus`, `settings`, `companion/state-*.json`) and a few pictures per feature; `docs/evidence/d5/` is the history audit.
+- `THIRD_PARTY.md`: copied code and its licenses.
