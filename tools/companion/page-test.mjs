@@ -189,6 +189,7 @@ const SCENARIOS = {
     const steps = runs.map((v) => +v.split(':')[0]);
     check('hp: 34/36 draws 45 of 48 steps, 5/36 draws 6', steps[0] === 45 && steps.includes(6), runs.join(' '));
     check('hp: the bar moves a few whole steps per frame, not at once', steps.slice(0, 10).every((n, i, a) => i === 0 || n < a[i - 1]) && steps.length > 20);
+    check('hp: and it goes back up to 45', steps.lastIndexOf(45) > steps.indexOf(6), runs.join(' '));
     const colour = (v) => { const [n, k] = v.split(':'); return k === (n > 24 ? 'g' : n > 9 ? 'y' : n > 0 ? 'r' : 'e'); };
     check('hp: the colour follows the thresholds, 24 and 9, on every step of the way', runs.some((v) => v.endsWith(':y')) && runs.some((v) => v.endsWith(':r')) && runs.every(colour), runs.join(' '));
     rmSync(dir, { recursive: true, force: true });

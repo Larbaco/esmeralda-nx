@@ -90,8 +90,8 @@ class Slot:
 
 
 def edit_newest(doc, edit_slot):
-    """The main of a fixture script `IN.sav OUT.sav EDIT...`: edit_slot(image, slot, edits) on the valid slot
-    with the highest counter (the game's choice until the counter wraps at 2^32)."""
+    """The main of a fixture script `IN.sav OUT.sav EDIT...`: edit_slot(image, slot, edits) on the slot with the
+    highest counter: the one the game loads from a whole save whose counter has not wrapped."""
     if len(sys.argv) < 3:
         raise SystemExit(doc)
     image = bytearray(pathlib.Path(sys.argv[1]).read_bytes())

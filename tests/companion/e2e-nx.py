@@ -25,7 +25,7 @@ import time
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tests/companion"))
 NRO, SAVE, HOST, OUT = (pathlib.Path(a).resolve() for a in sys.argv[1:5])
-RYU_ROOT = pathlib.Path(os.environ.get("RYU_ROOT") or os.environ.get("TMPDIR", "/tmp") + "/esmeralda-ryu")
+RYU_ROOT = pathlib.Path(os.environ.get("RYU_ROOT") or (os.environ.get("TMPDIR") or "/tmp") + "/esmeralda-ryu")
 SD = RYU_ROOT / "sdcard/switch/esmeralda-nx"
 GUEST = "sdmc:/switch/esmeralda-nx"
 import harness  # noqa: E402

@@ -14,7 +14,7 @@ export async function launchChrome(label, onEvent = () => {}, extraArgs = []) {
   const port = 9300 + Math.floor(Math.random() * 600);
   const chrome = spawn(process.env.CHROME || 'google-chrome', ['--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
     ...extraArgs, `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
-  const exited = new Promise((r) => chrome.once('exit', r));
+  const exited = new Promise((r) => { chrome.once('exit', r); chrome.once('error', r); }); // error: it could not be started
   const kill = () => chrome.kill();
   process.on('exit', kill);
   const close = async () => {
@@ -23,14 +23,17 @@ export async function launchChrome(label, onEvent = () => {}, extraArgs = []) {
     process.off('exit', kill);
     rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
   };
-  for (let i = 0; ; i++) {
-    try { if ((await fetch(`http://127.0.0.1:${port}/json/version`)).ok) break; } catch { /* not up yet */ }
-    if (i > 100) { await close(); throw new Error('Chrome did not start'); }
-    await sleep(100);
-  }
-  const info = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json();
-  const ws = new WebSocket(info.webSocketDebuggerUrl);
-  await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
+  let ws;
+  try {
+    for (let i = 0; ; i++) {
+      try { if ((await fetch(`http://127.0.0.1:${port}/json/version`)).ok) break; } catch { /* not up yet */ }
+      if (i > 100) throw new Error('Chrome did not start');
+      await sleep(100);
+    }
+    const info = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json();
+    ws = new WebSocket(info.webSocketDebuggerUrl);
+    await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
+  } catch (e) { await close(); throw e; }
   let n = 0;
   const pending = new Map();
   ws.onmessage = (m) => {

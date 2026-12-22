@@ -62,9 +62,9 @@ Releases go out from `main` as features land (`docs/RELEASES.md`).
 ## The gates before a merge
 
 Everything needs `ESMERALDA_ROM`; the page tests need Node 22+ and Chrome, and
-skip without them (a merge needs no `SKIP` in the `companion` log); the save and
-G2 checks need the owner's saves and mGBA (`SAVES_DIR`, `MGBA_RUN`, `G2_SAVE`:
-the scripts' headers). Host builds: `build/dev` (assets compiled
+skip when either command is missing (a merge needs no line that starts with `SKIP`
+in the `companion` log); the save check needs the owner's saves and mGBA
+(`SAVES_DIR`, `MGBA_RUN`), and G2 its save (`G2_SAVE`): see the scripts' headers. Host builds: `build/dev` (assets compiled
 in) and `build/dev-rom` (assets from the ROM, `-DESMERALDA_ASSETS_FROM_ROM=ON`).
 
 - `tools/perf-gates.sh BUILD` on both host builds: every group runs and passes.
