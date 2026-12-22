@@ -885,7 +885,9 @@ def sc_peers_leave(ctx):
     hit = srv.wait_log(r"client closed reason=(error|eof) served=\d+", 3, m)
     r.check("a reset stream is dropped (reason=error, or eof when the reset raced)", hit is not None, srv.lines[m:])
     errors_before = srv.status()["errors"]
-    for i in range(40):  # download the bundle's script and walk away mid-answer: the next write meets a closed peer
+    for i in range(400):  # download the bundle's script and walk away mid-answer: the next write meets a closed peer
+        if i >= 40 and i % 20 == 0 and srv.status()["errors"] > errors_before:
+            break  # on a loaded machine the whole answer can be written before the peer leaves: try until one is not
         s = connect(port, rcvbuf=2048)
         s.sendall(request("GET", "/app.js", port=port))
         s.recv(1000)
