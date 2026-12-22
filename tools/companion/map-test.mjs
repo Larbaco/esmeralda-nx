@@ -5,16 +5,16 @@
 // edges, the pinch's floor, a double click, the + and - steps and Me and Fit, a tap on a mark and a tap elsewhere, art off, reduced
 // motion, the keys, a resize, and no error on the page.
 //   node tools/companion/map-test.mjs          (Node 22+: global WebSocket and fetch; Chrome as google-chrome or $CHROME)
-import { spawn, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { launchChrome, sleep } from './cdp.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const TMP = process.env.TMPDIR || tmpdir();
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failed = false;
 const check = (name, cond, extra = '') => { if (!cond) failed = true; console.log(`${cond ? 'PASS' : 'FAIL'} ${name}${extra ? '  ' + extra : ''}`); };
 
@@ -45,24 +45,12 @@ const server = createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}/`;
 
-const profile = mkdtempSync(join(TMP, 'map-test-'));
-const cdpPort = 9300 + Math.floor(Math.random() * 600);
-const chrome = spawn(process.env.CHROME || 'google-chrome', ['--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars', '--no-first-run',
-  `--remote-debugging-port=${cdpPort}`, `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
-const done = (code) => { chrome.kill(); server.close(); try { rmSync(profile, { recursive: true, force: true }); } catch { /* left */ } process.exit(code); };
-for (let i = 0; ; i++) { try { if ((await fetch(`http://127.0.0.1:${cdpPort}/json/version`)).ok) break; } catch { /* not yet */ } if (i > 100) done(1); await sleep(100); }
-const info = await (await fetch(`http://127.0.0.1:${cdpPort}/json/new?about:blank`, { method: 'PUT' })).json();
-const ws = new WebSocket(info.webSocketDebuggerUrl);
-await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
-let n = 0;
-const pending = new Map(), problems = [];
-ws.onmessage = (m) => {
-  const msg = JSON.parse(m.data);
-  if (msg.id && pending.has(msg.id)) { const { res, rej } = pending.get(msg.id); pending.delete(msg.id); msg.error ? rej(new Error(JSON.stringify(msg.error))) : res(msg.result); }
-  else if (msg.method === 'Runtime.exceptionThrown') problems.push(msg.params.exceptionDetails.exception?.description || msg.params.exceptionDetails.text);
+const problems = [];
+const { send: cdp, close } = await launchChrome('map-test', (msg) => {
+  if (msg.method === 'Runtime.exceptionThrown') problems.push(msg.params.exceptionDetails.exception?.description || msg.params.exceptionDetails.text);
   else if (msg.method === 'Log.entryAdded' && msg.params.entry.level === 'error') problems.push(msg.params.entry.text);
-};
-const cdp = (method, params = {}) => new Promise((res, rej) => { const id = ++n; pending.set(id, { res, rej }); ws.send(JSON.stringify({ id, method, params })); });
+});
+const done = async (code) => { await close(); server.close(); process.exit(code); };
 const ev = async (expr) => (await cdp('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true })).result.value;
 for (const d of ['Page', 'Runtime', 'Log']) await cdp(`${d}.enable`);
 await cdp('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
@@ -269,4 +257,4 @@ await ev('view.update({ where: { cell: [20, 9], marks: [] } })');
 check('update() takes the new place and ends a selection whose mark is gone', (await st()).selected === -1);
 check('no error on the page from start to end', problems.length === 0, problems.join(' | '));
 console.log(failed ? 'FAILED' : 'ALL PASS');
-done(failed ? 1 : 0);
+await done(failed ? 1 : 0);

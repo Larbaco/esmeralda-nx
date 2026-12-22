@@ -17,37 +17,19 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { launchChrome, sleep } from './cdp.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const FIXTURES = join(ROOT, 'tests/companion/fixtures');
 const TMP = process.env.TMPDIR || tmpdir();
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let failed = false;
 const check = (name, cond, extra = '') => { if (!cond) failed = true; console.log(`${cond ? 'PASS' : 'FAIL'} ${name}${extra ? '  ' + extra : ''}`); };
 
 /* ---- one headless Chrome over the DevTools protocol ---- */
 async function launch() {
-  const profile = mkdtempSync(join(TMP, 'companion-page-test-'));
-  const port = 9300 + Math.floor(Math.random() * 600);
-  const chrome = spawn(process.env.CHROME || 'google-chrome', ['--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars', '--no-first-run',
-    `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
-  for (let i = 0; ; i++) {
-    try { if ((await fetch(`http://127.0.0.1:${port}/json/version`)).ok) break; } catch { /* not up yet */ }
-    if (i > 100) throw new Error('Chrome did not start');
-    await sleep(100);
-  }
-  const info = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json();
-  const ws = new WebSocket(info.webSocketDebuggerUrl);
-  await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
-  let n = 0;
-  const pending = new Map(), problems = [], bad = [], warns = [], routes = [];
-  ws.onmessage = (m) => {
-    const msg = JSON.parse(m.data);
-    if (msg.id && pending.has(msg.id)) {
-      const { res, rej } = pending.get(msg.id);
-      pending.delete(msg.id);
-      msg.error ? rej(new Error(JSON.stringify(msg.error))) : res(msg.result);
-    } else if (msg.method === 'Runtime.exceptionThrown') {
+  const problems = [], bad = [], warns = [], routes = [];
+  const { send, close } = await launchChrome('page-test', (msg) => {
+    if (msg.method === 'Runtime.exceptionThrown') {
       problems.push(msg.params.exceptionDetails.exception?.description || msg.params.exceptionDetails.text);
     } else if (msg.method === 'Log.entryAdded' && msg.params.entry.level === 'error') {
       problems.push(`${msg.params.entry.text} ${msg.params.entry.url || ''}`);
@@ -64,8 +46,7 @@ async function launch() {
       else if (out) send('Fetch.fulfillRequest', { requestId, responseCode: out.status, responseHeaders: [{ name: 'Content-Type', value: 'application/json' }, ...Object.entries(out.headers || {}).map(([name, value]) => ({ name, value }))], body: Buffer.from(out.body ?? '{}').toString('base64') });
       else send('Fetch.continueRequest', { requestId });
     }
-  };
-  const send = (method, params = {}) => new Promise((res, rej) => { const id = ++n; pending.set(id, { res, rej }); ws.send(JSON.stringify({ id, method, params })); });
+  });
   for (const d of ['Page', 'Runtime', 'Log', 'Network']) await send(`${d}.enable`);
   return {
     problems, bad, warns,
@@ -87,12 +68,7 @@ async function launch() {
       if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails));
       return r.result.value;
     },
-    async close() {
-      ws.close();
-      chrome.kill();
-      await new Promise((r) => chrome.once('exit', r));
-      rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
-    },
+    close,
   };
 }
 

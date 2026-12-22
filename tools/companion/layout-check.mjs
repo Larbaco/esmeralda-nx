@@ -43,10 +43,10 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { launchChrome, sleep } from './cdp.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const TMP = process.env.TMPDIR || tmpdir();
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* ---- the screen shapes ---- */
 const ins = (top, right, bottom, left) => ({ top, right, bottom, left });
@@ -175,45 +175,22 @@ async function startMocks() {
 }
 
 /* ---- Chrome over the DevTools protocol ---- */
-const profile = mkdtempSync(join(TMP, 'companion-layout-chrome-'));
-const debugPort = 9300 + Math.floor(Math.random() * 600);
-const chrome = spawn(process.env.CHROME || 'google-chrome', ['--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars', '--no-first-run',
-  '--no-default-browser-check', '--mute-audio', `--remote-debugging-port=${debugPort}`, `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
+process.on('exit', () => { for (const { p } of mocks.values()) p.kill(); });
+const consoleProblems = [];
+const { send, close } = await launchChrome('layout', (msg) => {
+  if (msg.method === 'Runtime.exceptionThrown') {
+    consoleProblems.push(msg.params.exceptionDetails.exception?.description || msg.params.exceptionDetails.text);
+  }
+}, ['--mute-audio']);
 let cleaned = false;
 async function cleanup() {
   if (cleaned) return;
   cleaned = true;
-  chrome.kill();
   for (const { p } of mocks.values()) p.kill();
-  await new Promise((r) => (chrome.exitCode !== null ? r() : chrome.once('exit', r)));
-  rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+  await close();
   rmSync(work, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
 }
-process.on('exit', () => { chrome.kill(); for (const { p } of mocks.values()) p.kill(); });
 for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { cleanup().then(() => process.exit(130)); });
-
-for (let i = 0; ; i++) {
-  try { if ((await fetch(`http://127.0.0.1:${debugPort}/json/version`)).ok) break; } catch { /* not up yet */ }
-  if (i > 100) { console.error('Chrome did not start'); await cleanup(); process.exit(1); }
-  await sleep(100);
-}
-const info = await (await fetch(`http://127.0.0.1:${debugPort}/json/new?about:blank`, { method: 'PUT' })).json();
-const ws = new WebSocket(info.webSocketDebuggerUrl);
-await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
-let msgId = 0;
-const pending = new Map();
-const consoleProblems = [];
-ws.onmessage = (m) => {
-  const msg = JSON.parse(m.data);
-  if (msg.id && pending.has(msg.id)) {
-    const { res, rej } = pending.get(msg.id);
-    pending.delete(msg.id);
-    msg.error ? rej(new Error(JSON.stringify(msg.error))) : res(msg.result);
-  } else if (msg.method === 'Runtime.exceptionThrown') {
-    consoleProblems.push(msg.params.exceptionDetails.exception?.description || msg.params.exceptionDetails.text);
-  }
-};
-const send = (method, params = {}) => new Promise((res, rej) => { const id = ++msgId; pending.set(id, { res, rej }); ws.send(JSON.stringify({ id, method, params })); });
 const evaluate = async (expression) => {
   const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
   if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails).slice(0, 600));
