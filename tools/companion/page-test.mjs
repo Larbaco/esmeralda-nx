@@ -179,10 +179,10 @@ const SCENARIOS = {
   },
   async hp(c, port) {
     const dir = variants([34, 5, 34].map((hp) => ['02-field-en.json', (d) => { d.party[0].hp = hp; }]));
-    await startMock(port, ['--fixtures', dir, '--interval', '4']);
+    await startMock(port, ['--fixtures', dir, '--interval', '6']); // watched from 2.5 s on: a slow start must not miss the first change
     await c.nav(`http://127.0.0.1:${port}/?theme=day`); await sleep(2500);
     const seen = [];
-    for (const t0 = Date.now(); Date.now() - t0 < 9000; await sleep(25)) {
+    for (const t0 = Date.now(); Date.now() - t0 < 13000; await sleep(25)) {
       seen.push(await c.ev(`(() => { const f = document.querySelector('.mon .fill'); return f.style.getPropertyValue('--n') + ':' + f.className.replace('fill ', ''); })()`));
     }
     const runs = seen.filter((v, i) => v !== seen[i - 1]);
