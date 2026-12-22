@@ -6,7 +6,7 @@ too: the scene goes on into the margins and the text box and the menus reach
 both edges (Battles, below). Every other screen (intro, title, menus, bag,
 party, summary, the Pokedex page after a catch, evolution) is the GBA's 240
 x 160 between black bars. SCREEN = GBA in the OPTION menu's port page
-(`docs/NEXT.md`), or `--narrow` for one run, gives the GBA's 240 x 160
+(`docs/FEATURES.md`), or `--narrow` for one run, gives the GBA's 240 x 160
 frames; a change in the menu takes effect from the next frame.
 
 ## Width
@@ -166,17 +166,17 @@ second frame of every walk and every frame around each width change (2,413
 frames), runs `tools/check-margins.py` on them and copies 27 checkpoint
 frames to `docs/evidence/g3/`. The checks:
 
-| Check | Pass when | Result |
-|---|---|---|
-| center | the wide frame's center 240 columns equal the `--narrow` frame (in a battle, but for the box's outer columns) | 2413/2413 |
-| pillarbox | a narrow frame's bars are black | 63/63 |
-| undrawn | a wide frame's margins have no cell the field never drew | 2350/2350 |
-| garbage | a wide frame's margins equal the reference run's | 2350/2350 |
-| switch | at each width change, one side is a black frame | 33/33 |
-| scroll | walking sideways, a margin shows what the GBA's own columns show once the camera gets there | 1280/1280, lowest 0.926 equal |
+| Check | Pass when |
+|---|---|
+| center | the wide frame's center 240 columns equal the `--narrow` frame (in a battle, but for the box's outer columns) |
+| pillarbox | a narrow frame's bars are black |
+| undrawn | a wide frame's margins have no cell the field never drew |
+| garbage | a wide frame's margins equal the reference run's |
+| switch | at each width change, one side is a black frame |
+| scroll | walking sideways, a margin shows what the GBA's own columns show once the camera gets there |
 
-`garbage` and `scroll` fail on a build whose ring keeps stale columns (a test
-build that never drew the new right-hand column: 573 and 68 failures).
+`garbage` and `scroll` fail on a build whose ring keeps stale columns (a test build
+that never drew the new right-hand column), so the checks cannot go blind.
 
 ### Battles (G7)
 
@@ -190,22 +190,20 @@ with `--wide-debug` and a `--narrow` run capture every second battle frame
 of the menus replay and every sixth of the route, and every frame within 3
 of a width change. `tools/check-battle-margins.py` checks them, and the
 checkpoints in `tools/evidence/g7_checkpoints.txt` go to
-`docs/evidence/g7/`, the wide frame beside the narrow one
-(`docs/evidence/g7/ryujinx/`: the same frames drawn by the NRO in
-Ryujinx, equal to the host's byte for byte).
+`docs/evidence/g7/`, the wide frame beside the narrow one. The NRO in Ryujinx draws
+the same checkpoint frames as the host, byte for byte (`tests/route/run-nx.sh`).
 
-| Check | Pass when | menus | first gym |
-|---|---|---|---|
-| center | the center 240 columns equal `--narrow` (in a battle, outside the box's outer columns) | 21021/21021 | 21664/21664 |
-| pillarbox | a narrow frame's bars are black | 615/615 | 524/524 |
-| wide | a battle frame showing the text box is wide | 17201/17201 | 17764/17764 |
-| undrawn | no magenta (an undrawn wide map cell) in a wide frame's margins | 20406/20406 | 21140/21140 |
-| border | the box's outermost tiles are the GBA's, whole at the frame's edges, and not also at the GBA's edges | 17201/17201 | 17764/17764 |
-| switch | at each width change, one side is black or the wide side's margins are | 179/179 | 299/299 |
+| Check | Pass when |
+|---|---|
+| center | the center 240 columns equal `--narrow` (in a battle, outside the box's outer columns) |
+| pillarbox | a narrow frame's bars are black |
+| wide | a battle frame showing the text box is wide |
+| undrawn | no magenta (an undrawn wide map cell) in a wide frame's margins |
+| border | the box's outermost tiles are the GBA's, whole at the frame's edges, and not also at the GBA's edges |
+| switch | at each width change, one side is black or the wide side's margins are |
 
-Since patch 0095 (2026-12-15) the field's view ends when a battle resets its
-BGs, a frame earlier, on a black frame: a few fewer frames and width
-changes are counted than before (menus 21028 frames, 181 changes).
+Since patch 0095 the field's view ends when a battle resets its BGs, a frame
+earlier, on a black frame.
 
 The checks found one fault on the way: widening the text box as it was
 loaded also widened the evolution scene's box, which stays narrow, so the
@@ -216,41 +214,56 @@ wide while its BGs are still black, with black margins.
 
 ## Cost
 
-Host, x86-64 RelWithDebInfo, headless, the G3 route (29,600 frames, 17,939
-of them wide), user CPU time of 10 interleaved pairs on a 16-core machine
-other jobs kept at load 15:
+A wide frame draws 284 dots instead of 240, 18% more PPU work (the PPU is about 96%
+of a headless run's CPU time), about 0.23 ms per wide frame on the host. The field
+ring's own work (a few dozen metatiles per step, a 12 KiB copy per frame) is below
+the noise. The Switch pays the same 18% of PPU time on field and battle frames. G2
+still passes with 72% battle frames and a battle frame at 284 wide
+(`docs/NX_GAME.md`, "Performance"); the owner measured 59.726 fps with no frame over
+17.5 ms on the OLED.
 
-| | median | range |
+### Battles beyond the routes
+
+`tests/wide-battles2/run.sh` (the `wide-battles2` gate) plays each case's replay three
+times (trace, wide with `--wide-debug`, `--narrow`) from fixtures that
+`tools/save-fixture.py` makes from the menus replay's save at test time (built Pokémon
+from pret's tables, a continue warp, flags, items, money; no save is committed), and
+checks the battle frames with `tools/check-battle-margins.py`; non-battle screens get a
+black-bars check. `tools/evidence/wide-battles2.sh` keeps the wide frame beside the GBA
+one.
+
+| Case | Script | What it covers |
 |---|---|---|
-| `--narrow` | 40.1 s (1.36 ms/frame) | 38.7-42.5 s |
-| widescreen | 44.3 s (1.50 ms/frame) | 42.8-49.8 s |
-| difference per pair | 4.0 s: 0.23 ms per wide frame | 0.17-0.47 ms |
+| Move animations with their own background | `case-anim.sh` | every background a battle loads (PSYCHIC, NIGHT SHADE, THUNDER, SKY ATTACK, GUILLOTINE, FISSURE...), SURF's wave, HYPER BEAM |
+| Double battle | `case-double.sh` | the effectiveness icons follow the target cursor (foe, partner, other foe, back) |
+| Level-up banner past column 240 | `case-levelup.sh` | an EXP. SHARE holder never sent in; the banner slides in through the right margin |
+| Safari Zone | `case-safari.sh` | entrance, grass, the Safari menu, GO NEAR, BALL, RUN |
+| Battle Frontier | `case-frontier.sh` | Tower, Factory (rental, swap), Pike (four rooms, a double), Arena (judging), Palace, Pyramid (floor, bag), Dome (card, tree) |
+| Partner multi battle | `case-multi.sh` | Steven at the Space Center, the multi party screens |
+| Contests | `case-contest.sh` | Lilycove, five rounds, results, ribbon, back to the lobby; the lobby's paintings |
 
-The PPU is the limiter: timing `ppu_render_line` in a throwaway build gave
-39.5 of 41.1 s in a narrow run, about 96%. A wide frame draws 284 dots
-instead of 240, 18% more, which predicts 0.24 ms per wide frame. The field
-ring's own work (a few dozen metatiles per step, a 12 KiB copy per frame)
-is below the noise. The Switch pays the same 18% of PPU time on field
-frames (P9 measures it).
-
-### Battles
-
-A battle frame draws 284 dots instead of 240, as a field frame does: the
-PPU's work on it is about 18% more. The G2 segment is 72% battle frames
-(5439 of 7500), so its PPU work grows by about 13%. Host, headless G2
-segment with every frame drawn (`--trace`), user CPU of 077fa1b against
-374d456 in interleaved pairs on a loaded host: 3.14 against 3.50 s and
-3.27 against 3.93 s in the two quietest pairs (0.35 to 0.39-0.44 ms a
-frame).
-
-Performance: measured by the owner on the Switch OLED (59.726 fps, no
-frame over 17.5 ms, line workers 1.97 ms a frame against 1.69-1.72 ms
-before). Ryujinx, handheld, the one clean interleaved pair
-(`docs/evidence/g7/perf-ryujinx.txt`, with the host-loaded runs): 077fa1b
-59.684 fps, p99 17.273 ms, work mean 0.823 ms, CPU 6.406 ms a frame;
-374d456 59.691 fps, p99 16.757 ms, work mean 0.684 ms, CPU 5.813 ms a frame.
-One pair on a shared host cannot resolve a difference of this size; the
-other agents' builds kept every other run saturated.
+What the cases found, so nobody repeats the mistakes:
+- **Move backgrounds (patch 0093).** `LoadMoveBg` replaces the environment in BG3's
+  first screen block; read on past the screen, the margins showed the second block
+  drawn with the move's tiles. New PPU margin kinds `PPU_MARGIN_OWN_WRAP` and
+  `PPU_MARGIN_OWN_MIRROR`. boot.log: `scene: battle: move background N, BG3 margins ...`
+  (N is pret's `BG_*`).
+- **Native crashes**, each a read the GBA makes through NULL into its BIOS: a double
+  battle as the session's first cry (patch 0066), running from a Pokémon with a shadow such
+  as WINGULL (0067), HYPER BEAM's eighth orb animation read from the next table in the ROM
+  (0068), leaving a contest's results (0069).
+- **Battle Arena (0094).** The referee box, drawn over the message box and erased back,
+  left the GBA's border beside the moved one; BG2 shares BG1's buffer there and its second
+  block showed the Arena's windows in the right margin.
+- **Screens that stay wide by mistake (0095).** Screens entered from the field without its
+  teardown (contest results and paintings, the Factory's rental and swap screens) kept the
+  field's wide view and showed their sprites in the bars; resetting the BGs now ends it.
+- **The level-up box (0091).** The stat box is on BG1, whose battle map is 256 dots across,
+  so the left margin read BG1's own map on past the edge and showed the box's right border
+  again; BG1 draws nothing in the margins while the box is up (boot.log: `scene: battle:
+  level-up box, BG1 margins empty`).
+- **The START menu** was rebuilt wider at its first UP/DOWN; it now opens 10 tiles wide
+  (`docs/FEATURES.md`, "Controls").
 
 ## Gaps
 
@@ -259,21 +272,17 @@ Battles:
 - Screens opened from a battle stay pillarboxed: the bag, the party and
   the summary, the Pokedex page after a catch, the naming screen, and the
   evolution scene after a battle (with the GBA's text box).
-- Checked on the two replays and on `tests/wide-battles2` (fixtures made
-  from the menus replay's save, `docs/NEXT.md` "Wide battles 2"): every
-  move background a battle loads, SURF and HYPER BEAM, a double battle, the
-  level-up banner, a Safari battle, and the Battle Frontier, contest and
-  partner cases that file lists. Link battles need a link and are not run;
-  the trade evolution is not run.
+- Checked on the two replays and on `tests/wide-battles2` (below). Link battles need
+  a link and are not run; the trade evolution is not run.
 - A window that reaches the GBA's right edge on BG1 or BG2 ends there, as
   the GBA puts it: the level-up box (BG1 columns 18-29) and the level-up
   banner (BG2 columns 18-29) have the scene beside them in the right
   margin. BG1's map is 256 dots across, so read on past the screen's edges
   its left margin would show the box's right border again; while the box is
   up BG1 draws nothing in the margins (patch 0091). BG2's map is 512 dots
-  across and does not wrap in the frame. Both are checked by
-  `tools/evidence/widescreen-fixes.sh` (the banner with gdb: no replay
-  levels up a Pokemon that is not sent out).
+  across and does not wrap in the frame. The box is checked in the menus and
+  first-gym replays (`tools/evidence/g7.sh`) and the banner by
+  `tests/wide-battles2/case-levelup.sh`.
 
 Field:
 
