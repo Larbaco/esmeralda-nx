@@ -4,7 +4,7 @@ Date: Tue, 15 Dec 2026 10:42:07 -0300
 Subject: [PATCH] native: the QOL page's field, text and battle rows, and its
  scrolling
 
-Eight more QoL toggles of W1 (docs/NEXT.md) on 0190's QOL page, OFF by
+Eight more QoL toggles of W1 (docs/FEATURES.md, "The QOL page") on 0190's QOL page, OFF by
 default (the original game), kept in settings.txt and never in the save:
 INSTANT TEXT, BAR SPEED, HOLD A/B TEXT, RUN INDOORS, B TOGGLES RUN, REPEL
 PROMPT, PC: B DROPS and EXP. SHARE ALL. Their settings go before the
@@ -131,7 +131,7 @@ index e11454509..cab003497 100644
  
 -// The QoL page: OFF (the original game) or ON, one row per feature.
 +// The QoL page: OFF (the original game) or ON, one row per feature
-+// (docs/NEXT.md, "Adding a setting"), then CANCEL. QOL_VISIBLE_ROWS show at
++// (docs/FEATURES.md, "Adding a setting"), then CANCEL. QOL_VISIBLE_ROWS show at
 +// a time; the list scrolls with the cursor.
  static const u8 sText_QolOption[] = _("QOL");
  static const u8 sText_QolOptionPt[] = _("MELHORIAS");

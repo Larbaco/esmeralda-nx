@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The companion's server thread (platform/companion_net.c with the host OS layer
 # and the mailbox), tested alone: no ROM, no game build.
-#   0. tests/companion/auth_test.c: the PIN, the tokens and the limits of phone control (docs/COMPANION.md 11.6.3);
+#   0. tests/companion/auth_test.c: the PIN, the tokens and the limits of phone control (docs/COMPANION.md, "The PIN");
 #   1. build tests/companion/net/driver.c, a fake game thread around the real
 #      server, twice: plain (counting allocations) and under ASan + UBSan; and
 #      the request parser's fuzz harness under ASan + UBSan;
@@ -41,7 +41,7 @@ check "1 the server builds clean (-Wall -Wextra -Wshadow)" build plain \
 check "1 the same under ASan and UBSan" build asan \
   "$CC" "${WARN[@]}" "${SAN[@]}" -Wl,--wrap=send -o "$OUT/driver-asan" "$T/driver.c" "$P/companion_net.c" "${LIB[@]}"
 # The thirty-wrong-PINs kill cannot be reached in real time (ten wrong PINs lock pairing for 15 minutes), so one extra
-# driver is built with the two lockouts out of the way; nothing else differs (docs/COMPANION.md 11.10).
+# driver is built with the two lockouts out of the way; nothing else differs (docs/COMPANION.md, "Tests and evidence").
 check "1 the driver for the kill test builds (AUTH_PEER_FAILS and AUTH_GLOBAL_FAILS out of the way)" build kill \
   "$CC" "${WARN[@]}" -O2 -g -DAUTH_PEER_FAILS=1000 -DAUTH_GLOBAL_FAILS=1000 -Wl,--wrap=send -o "$OUT/driver-kill" "$T/driver.c" "$P/companion_net.c" "${LIB[@]}"
 check "1 the parser's fuzz harness builds" build fuzz \
@@ -51,7 +51,7 @@ if [[ "$failed" != 0 ]]; then
   exit 1
 fi
 
-# The PIN, the tokens and every limit of docs/COMPANION.md 11.6.3 against a fake clock and a fake random source (no network, no game).
+# The PIN, the tokens and every limit of docs/COMPANION.md, "The PIN" against a fake clock and a fake random source (no network, no game).
 check "1 auth_test builds under ASan and UBSan" build auth \
   "$CC" "${WARN[@]}" "${SAN[@]}" -o "$OUT/auth_test" "$ROOT/tests/companion/auth_test.c" "$P/companion_auth.c"
 check "1 the PIN, the tokens, the lockouts, the kill, the rates and a new PIN, against a fake clock" "$OUT/auth_test"

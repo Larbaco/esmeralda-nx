@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks companion snapshots (docs/COMPANION.md section 4.1).
+"""Checks companion snapshots (docs/COMPANION.md, "The snapshot (wire format)").
 
     check-schema.py [--schema FILE] [--lang en|pt-BR] [--ivs on|off]
                     [--effect on|off] [--control on|off] FILE...
@@ -217,7 +217,7 @@ def check_rules(doc, text, opts, errors):
 
 
 def check_control(doc, opts, errors):
-    """Phone control's part of the snapshot (docs/COMPANION.md 11.4.2): the "ctl" object and the battler ids."""
+    """Phone control's part of the snapshot (docs/COMPANION.md, "The routes of phone control"): the "ctl" object and the battler ids."""
     battle = doc.get("battle")
     ctl = doc.get("ctl")
     ids = [e.get("b") for side in ("you", "foe") for e in (battle or {}).get(side, [])]

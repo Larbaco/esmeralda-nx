@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GET /api/region's payload (companion_state_region, platform/companion_state.c, docs/COMPANION.md 11.8.2), against pret's own
+"""GET /api/region's payload (companion_state_region, platform/companion_state.c, docs/COMPANION.md, "The Hoenn map"), against pret's own
 pipeline.
 
   region.py gdb OUT_DIR           prints a gdb script that calls companion_state_region on the host build and dumps the answer to
@@ -8,7 +8,7 @@ pipeline.
                                   graphics/pokenav/region_map/map.png, its palette, the tile map map.bin, the section grid of
                                   src/data/region_map/region_map_layout.h and the rectangles of region_map_sections.json
 
-The answer is the layout of docs/COMPANION.md 11.8.2: "HRM1", the sizes, the palette, 233 tiles of 64 bytes, the 32 x 20 tile
+The answer is the layout of docs/COMPANION.md, "The Hoenn map": "HRM1", the sizes, the palette, 233 tiles of 64 bytes, the 32 x 20 tile
 map, the 28 x 15 grid of section ids and the rectangle of every section. Nothing is taken from the game's answer but the
 answer itself. Prints one line per mismatch and exits 1 if there is any.
 """

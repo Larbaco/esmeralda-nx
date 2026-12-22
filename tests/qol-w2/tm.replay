@@ -1,4 +1,4 @@
-# REUSABLE TMS and FORGET HMS (docs/NEXT.md, QoL W2), from tests/qol-w2/w2-save.py's
+# REUSABLE TMS and FORGET HMS (docs/FEATURES.md, "The QOL page"), from tests/qol-w2/w2-save.py's
 # fixture: an ONIX knowing STRENGTH, TACKLE, HARDEN and BIND, and TM06 (TOXIC).
 # The Petalburg Mart: SELL TM06, then NO at the price; with REUSABLE TMS the
 # clerk does not buy it. Then TM06 from the bag: ONIX forgets STRENGTH (FORGET

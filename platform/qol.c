@@ -1,5 +1,5 @@
 /*
- * qol.c: boot.log lines for the QoL toggles (port_settings.h, docs/NEXT.md
+ * qol.c: boot.log lines for the QoL toggles (port_settings.h, docs/FEATURES.md, "The QOL page"
  * "QoL in waves"), so a run on the Switch shows what each feature decided.
  */
 #include <stdio.h>

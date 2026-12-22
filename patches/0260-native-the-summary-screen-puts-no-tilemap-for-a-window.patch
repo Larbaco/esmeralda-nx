@@ -18,7 +18,7 @@ Nothing is drawn differently.
 Found by running the summary screen under -fsanitize=undefined while
 looking for the owner's IV screen "crash". That run's logs show no crash
 and this read is harmless in the NRO's layout, so it is not the cause
-(docs/NEXT.md, QoL W3 items 1 to 8).
+(docs/FEATURES.md, "The QOL page", SUMMARY IV/EV).
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 ---

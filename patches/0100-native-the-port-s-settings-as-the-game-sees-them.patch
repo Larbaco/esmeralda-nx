@@ -22,7 +22,7 @@ index 000000000..a2eec0034
 +#ifndef GUARD_PLATFORM_PORT_SETTINGS_H
 +#define GUARD_PLATFORM_PORT_SETTINGS_H
 +
-+// esmeralda-nx's own settings (docs/NEXT.md): kept by the platform in
++// esmeralda-nx's own settings (docs/FEATURES.md, "The settings base"): kept by the platform in
 +// settings.txt, never in the save, which stays a GBA save. Each setting is
 +// one of a few named values, numbered from 0; value 0 is the default and
 +// the original game's behavior.

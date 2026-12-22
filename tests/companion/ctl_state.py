@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The executor's view of the battle controller, against pret's own globals (docs/COMPANION.md 11.10, tests/companion/ctl-state.sh).
+"""The executor's view of the battle controller, against pret's own globals (docs/COMPANION.md, "Tests and evidence", tests/companion/ctl-state.sh).
 
   ctl_state.py check GDB_OUT
 

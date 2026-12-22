@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The companion page's layout, at every screen shape (docs/COMPANION.md, section 6.1).
+# The companion page's layout, at every screen shape (docs/COMPANION.md, "The layout check").
 #   1. tools/companion/layout-check.mjs on the page of this tree: 28 viewports (the owner's Galaxy S23 Ultra at both
 #      of its display sizes, portrait and landscape, with the browser's toolbars shown and hidden, and at Android's
 #      largest font size; a small Android phone, two iPhones, a foldable's cover and inner screens, three tablets,

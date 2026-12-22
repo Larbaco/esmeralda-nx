@@ -18,11 +18,11 @@
 # that the game cannot tell them from buttons; ctl-state.sh the executor's view of the controller against pret's own variables.
 #   layout  tests/companion/layout.sh: the page at 28 screen shapes (the Galaxy S23 Ultra, other phones, a foldable,
 #           tablets, a desktop), every tab, field and battle, English and Portuguese, in headless Chrome; and the same check
-#           on the page of v1.1, which it must fail (docs/COMPANION.md 6.1)
+#           on the page of v1.1, which it must fail (docs/COMPANION.md, "The layout check")
 # v1.1 added to these: state checks the window frame, the contest conditions, the Area strip, the stat stages
 # (stages.replay and a gdb run), the pictures against pret's gbagfx (art.py), the LZ77 decoder and the QR code
 # (lz_test.c, qr_test.c, qr_overlay_test.c); net checks the picture routes and the socket budget (the server
-# never has more sockets open than the console's driver has buffers for, docs/COMPANION.md 3.4); e2e serves every
+# never has more sockets open than the console's driver has buffers for, docs/COMPANION.md, "Sockets"); e2e serves every
 # picture and loads the page in a real Chrome (browser_lib.py). tests/companion/browser-nx.py is the same browser
 # against the NRO in Ryujinx (run-nx.sh).
 # usage: tests/companion/run.sh [BUILD_DIR] [OUT_DIR]   (needs ESMERALDA_ROM)

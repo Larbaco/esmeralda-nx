@@ -8,7 +8,7 @@ tried every half second until it does), then keeps one event stream open and ask
 /api/state HZ times a second (default 10), as a page that polls and streams would, until
 it is killed (SIGTERM prints what it did). Standard library only.
 
-v2 (docs/COMPANION.md 11.11): --pin pairs with phone control first (POST /api/pair, once; a token), and --commands HZ then sends a
+v2 (docs/COMPANION.md, "Frame cost"): --pin pairs with phone control first (POST /api/pair, once; a token), and --commands HZ then sends a
 command that cannot act, HZ times a second: a `fight` with a question number that is never the open one, so the server parses it, the game
 thread judges it (stale, or refused outside a battle) and answers, and nothing is pressed (the A/B's game must stay the one the host's trace
 says). --region asks for GET /api/region once, as the Map tab does when it opens.

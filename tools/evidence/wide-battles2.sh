@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Widescreen battles 2 (docs/NEXT.md, "Wide battles 2"): runs
+# Widescreen battles 2 (docs/WIDESCREEN.md, "Battles beyond the routes"): runs
 # tests/wide-battles2/run.sh and keeps in docs/evidence/wide-battles2/ the
 # replays' screenshots, each the wide frame (284, --wide-debug: an undrawn
 # margin cell would be magenta) beside the GBA one (--narrow):

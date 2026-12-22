@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phone control (docs/COMPANION.md 11.2, 11.5): wild and double battles won from HTTP on the host build, and the proof
+"""Phone control (docs/COMPANION.md, "The input path", "The judgement of a command"): wild and double battles won from HTTP on the host build, and the proof
 that the game cannot tell the phone's taps from button presses.
 
 usage: ctl.py BUILD_DIR BASE_SAVE OUT_DIR [single|double|all]     (tests/companion/ctl.sh runs it)
@@ -50,7 +50,7 @@ class Game:
     def __init__(self, name, save, replay, extra, env=None, control=False):
         self.dir = OUT / name
         self.dir.mkdir(parents=True, exist_ok=True)
-        # PHONE CONTROL and its PIN are lines of settings.txt (docs/COMPANION.md 11.6.1); a plain-button run has neither
+        # PHONE CONTROL and its PIN are lines of settings.txt (docs/COMPANION.md, "The PIN"); a plain-button run has neither
         (self.dir / "settings.txt").write_text(f"companion_control=on\ncompanion_pin={PIN}\n" if control else "")
         self.save = save
         args = [str(BUILD / "esmeralda"), "--headless", "--mute", "--save", str(save), "--settings", str(self.dir / "settings.txt"),

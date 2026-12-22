@@ -25,7 +25,7 @@ index 1e311a739..05a61f1ab 100644
      PORT_LANGUAGE_COUNT,
  };
  
-+// The QoL toggles (docs/NEXT.md, "QoL in waves"): OFF is the original game.
++// The QoL toggles (docs/FEATURES.md, "The QOL page"): OFF is the original game.
 +// PORT_SETTING_QOL_BAG_POCKETS: L and R turn the bag's pocket.
 +// PORT_SETTING_QOL_MOVE_EFFECT: an effectiveness icon after each move name.
 +enum

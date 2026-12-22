@@ -32,7 +32,7 @@ index 000000000..fedc7587c
 +#define GUARD_PLATFORM_PORT_SOUND_H
 +
 +// esmeralda-nx: the sound keeps the GBA's tempo at every game speed
-+// (docs/NEXT.md, "Music at every speed"). At speed N the game runs N frames
++// (docs/FEATURES.md, "Sound at every speed"). At speed N the game runs N frames
 +// for each one the player sees, and the sound engine (m4aSoundVSync and
 +// m4aSoundMain) runs in one of those N, so the songs and their waits follow
 +// real time. At 1x it runs every frame, as on the GBA.

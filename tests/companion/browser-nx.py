@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A real browser against the companion server in the NRO under Ryujinx (docs/COMPANION.md, section 6).
+"""A real browser against the companion server in the NRO under Ryujinx (docs/COMPANION.md, "Tests and evidence").
 
 usage: browser-nx.py NRO FIELD_SAV OUT_DIR       (run under `flock /tmp/esmeralda-ryujinx.lock`; see run-nx.sh)
 

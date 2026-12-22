@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# QoL W2 (patches 0240-0243, docs/NEXT.md), headless:
+# QoL W2 (patches 0240-0243, docs/FEATURES.md, "The QOL page"), headless:
 #   page    the QOL page's three W2 rows set ON, then in Portuguese;
 #           settings.txt keeps them and the log has each change
 #   then, from the menus replay's save in Petalburg made into a W2 fixture

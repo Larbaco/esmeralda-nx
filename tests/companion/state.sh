@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The companion app's snapshot builder (platform/companion_state.c,
-# docs/COMPANION.md section 4.1), headless on the host build, no sockets: each
+# docs/COMPANION.md, "The snapshot (wire format)"), headless on the host build, no sockets: each
 # replay runs with --companion-log, which writes every published snapshot as a
 # line, and the lines are checked.
 #   1  the pieces with no game in them: the charmap table over every name the
@@ -406,7 +406,7 @@ else
 fi
 
 # --- 9. v2: the Hoenn map, and phone control's part of the snapshot ------------------------------------------------
-# where.cell and where.marks (docs/COMPANION.md 11.4.2, 11.8) exist only with the PokeNav; the marks are the towns the save
+# where.cell and where.marks (docs/COMPANION.md, "The Hoenn map") exist only with the PokeNav; the marks are the towns the save
 # has visited and the two landmarks its flags allow, the cell is where the game's own function puts the icon.
 VISITED=(flag:FLAG_VISITED_LITTLEROOT_TOWN flag:FLAG_VISITED_OLDALE_TOWN flag:FLAG_VISITED_PETALBURG_CITY
          flag:FLAG_VISITED_RUSTBORO_CITY flag:FLAG_VISITED_SLATEPORT_CITY flag:FLAG_VISITED_DEWFORD_TOWN)

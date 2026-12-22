@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The companion app in the NRO under Ryujinx, with curl-like clients on Linux (docs/COMPANION.md, section 6).
+"""The companion app in the NRO under Ryujinx, with curl-like clients on Linux (docs/COMPANION.md, "Tests and evidence").
 
 usage: e2e-nx.py NRO FIELD_SAV HOST_E2E_DIR OUT_DIR       (run by tests/companion/run-nx.sh under flock)
 

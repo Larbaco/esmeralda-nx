@@ -14,7 +14,7 @@
 #   {phone,tablet}-en-stages-battle-day.png               the same battle after GROWL: stat stage chips
 #   {s23,s23l}-LANG-field-{party-open,where,trainer,bag}-day.png, {s23,s23l}-LANG-battle-{battle,party}-day.png
 #                                                         the Galaxy S23 Ultra's Chrome, portrait (384 x 744 at 2.8125, toolbar
-#                                                         shown) and on its side (824 x 304, a 32 px cut-out): docs/COMPANION.md 6.1
+#                                                         shown) and on its side (824 x 304, a 32 px cut-out): docs/COMPANION.md, "The layout check"
 # The game's own pictures are the game's art; they are not in the page: the bundle has none and the
 # icons, the window frame, the front pictures, the item icons and the trainer's picture come from the
 # game's RAM at runtime (no-store). So the screenshots are taken with ?art=off (the page asks
@@ -24,7 +24,7 @@
 # a few Pokedex entries and a shiny lead (tests/companion/fixture.py), with QoL SUMMARY IVS on so the
 # hexagon shows.
 # The addresses in the logs are replaced by 192.0.2.7.
-# Phone control and the Map tab (docs/COMPANION.md 11.9 and 11.8.4): the screens that follow the console's question (the PIN box, the
+# Phone control and the Map tab (docs/COMPANION.md, "The page" and "The Hoenn map"): the screens that follow the console's question (the PIN box, the
 # action, move, target, partner's, wait and sent menus, in English and Portuguese) and the Map tab are made against the mock game
 # (tools/companion/mock-server.py --control: fixtures made by tests/companion/make_ctl_fixtures.py, a MADE-UP region), always with
 # ?art=off, so no picture of the game is in them; the console's real region map is never rendered here:

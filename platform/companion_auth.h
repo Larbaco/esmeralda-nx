@@ -1,5 +1,5 @@
 /*
- * companion_auth.h: the PIN, the session tokens and the limits of phone control (docs/COMPANION.md 11.6). Pure: no
+ * companion_auth.h: the PIN, the session tokens and the limits of phone control (docs/COMPANION.md, "The PIN"). Pure: no
  * socket, no clock of its own (every call is given `now`), no pret; the server thread calls it, and the tests
  * drive it with a fake clock and a fake random source.
  *

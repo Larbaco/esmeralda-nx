@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phone control on the host build (docs/COMPANION.md 11.2.3, 11.5.2, 11.10): a wild battle and a double battle won from HTTP
+# Phone control on the host build (docs/COMPANION.md, "The input path", "The judgement of a command", "Tests and evidence"): a wild battle and a double battle won from HTTP
 # commands, every refusal, the logs, and the proof that the game cannot tell the phone's taps from button presses (the key log of
 # the HTTP run, replayed as plain buttons, gives the same game). tests/companion/ctl.py does the work; this script makes its base
 # save. The key stream of the single battle is left in OUT/run/single-keys.replay for tests/companion/run-nx.sh.

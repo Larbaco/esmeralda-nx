@@ -3,7 +3,7 @@
    /licenses.txt). Every colour, size and duration is a token in the first
    block, so a theme is one block.
 
-   The layout is a system, not a list of devices (docs/COMPANION.md 5.9, tools/companion/layout-check.mjs):
+   The layout is a system, not a list of devices (docs/COMPANION.md, "The page", tools/companion/layout-check.mjs):
    fluid type and spacing (clamp), the screen's own safe areas (env), dynamic viewport units (dvh), game
    pictures at a whole number of device pixels per game pixel (--g1 .. --g3, set by app.js), two named regimes
    (a tab bar or a rail; one pane or two, at the end of this file) and container queries for what is inside a
@@ -478,7 +478,7 @@ h4 { margin: 0 0 6px; font: 400 var(--fs-micro)/1.2 var(--font-micro); text-tran
 .notice { max-width: 720px; margin: 0 auto 12px; padding: 12px 14px; border-radius: var(--r-btn); font-weight: 700; background: var(--warn-bg); color: var(--warn-ink); border: var(--rule) solid var(--faint-line); }
 .bagwrap { max-width: 720px; margin: 0 auto; }
 
-/* ---- phone control: the PIN box and the touch menu (docs/COMPANION.md 11.9) ---- */
+/* ---- phone control: the PIN box and the touch menu (docs/COMPANION.md, "The page") ---- */
 .pair, .ctl { max-width: 720px; margin: var(--gap) auto 0; }
 .pair { padding: 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .pair h3 { margin: 0; font: 600 var(--fs-nick)/1.15 var(--font-pixel); }

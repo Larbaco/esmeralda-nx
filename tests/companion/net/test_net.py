@@ -1418,7 +1418,7 @@ def sc_fuzz(ctx):
     return r.rows
 
 
-# ---- phone control (docs/COMPANION.md 11.3 to 11.6): the routes, the PIN, the tokens, the refusals ---------------------
+# ---- phone control (docs/COMPANION.md, "Threads and rings" to "The PIN"): the routes, the PIN, the tokens, the refusals ---------------------
 
 PIN = "482916"
 CTL_ENV = {"COMPANION_FAKE_CONTROL": "1", "COMPANION_FAKE_PIN": PIN}

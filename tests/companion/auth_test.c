@@ -1,6 +1,6 @@
 /*
  * auth_test.c: the PIN, the tokens and the limits of phone control (platform/companion_auth.c), against a fake clock
- * and a fake random source: every limit of docs/COMPANION.md's v2 section, by its number.
+ * and a fake random source: every limit of docs/COMPANION.md, "The PIN".
  *   cc -std=gnu17 -fsanitize=address,undefined -Iplatform tests/companion/auth_test.c platform/companion_auth.c -o auth_test
  */
 #include <stdio.h>

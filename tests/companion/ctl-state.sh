@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The executor of phone control (platform/companion_control.c, docs/COMPANION.md 11.10), under gdb on the host build: at each of
+# The executor of phone control (platform/companion_control.c, docs/COMPANION.md, "Tests and evidence"), under gdb on the host build: at each of
 # the three controller states its view of the battle is what pret's own globals say; at a Safari, Wally, link or recorded battle
 # there is no question; and the targets it offers are the ones pret's own HandleInputChooseTarget cycles through.
 # usage: tests/companion/ctl-state.sh [BUILD_DIR] [OUT_DIR]   (needs ESMERALDA_ROM and gdb)

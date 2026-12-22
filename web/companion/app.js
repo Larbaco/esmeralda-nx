@@ -72,7 +72,7 @@
         fail: 'This browser did not allow it. Set Auto-Lock to Never instead.'
       },
       lic: 'Font licenses',
-      // phone control (docs/COMPANION.md 11.9): the PIN box, the touch menu; its words are the page's own
+      // phone control (docs/COMPANION.md, "The page"): the PIN box, the touch menu; its words are the page's own
       ctl: {
         play: 'Play from the phone', playS: 'Play', hint: 'Type the 6-digit PIN the console shows.', pair: 'Pair',
         forget: 'Forget this phone', paired: 'Paired: you can play from here.',
@@ -233,7 +233,7 @@
   };
   const fmt = (t, o) => t.replace(/\{(\w)\}/g, (m, k) => (k in o ? o[k] : m));
 
-  // Phone control (docs/COMPANION.md 11.6.2): the session token and the last number sent live in the browser's storage and, as
+  // Phone control (docs/COMPANION.md, "The PIN"): the session token and the last number sent live in the browser's storage and, as
   // X-Companion-Token, in the header of a POST: nowhere else.
   const TOK = /^[A-Z2-7]{26}$/;
   const auth = { tok: kv.get('companion.tok') || '', n: int(+kv.get('companion.n'), 0) };
@@ -924,7 +924,7 @@
     });
   }
 
-  /* ---- phone control: the PIN box and the touch menu (docs/COMPANION.md 11.4, 11.6.2, 11.9). The console asks one question
+  /* ---- phone control: the PIN box and the touch menu (docs/COMPANION.md, "The routes of phone control", "The PIN", "The page"). The console asks one question
      at a time (ctl.k); the page draws its buttons and sends at most one answer to it. ---- */
   function post(path, body, tok) {
     const ctl = window.AbortController ? new AbortController() : null;
@@ -1097,7 +1097,7 @@
     if (live) drawMenu(s, c, L);
   }
 
-  /* ---- the Hoenn map (docs/COMPANION.md 11.8.4): map.js draws it, this is the tab around it. The picture is asked for once,
+  /* ---- the Hoenn map (docs/COMPANION.md, "The Hoenn map"): map.js draws it, this is the tab around it. The picture is asked for once,
      when the tab is first opened, and kept in memory only. ---- */
   const mapx = { view: null, st: '', at: 0, on: false, mark: '' };
   const hasCell = (s) => !!s && isObj(s.where) && Array.isArray(s.where.cell);

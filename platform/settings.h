@@ -34,7 +34,7 @@ int settings_value_named(int setting, const char *name);
  * unless the menu sets the setting. */
 void settings_override(int setting, int value);
 
-/* The PIN of phone control (docs/COMPANION.md 11.6.1), a line of the file, companion_pin=DDDDDD, kept in plain text:
+/* The PIN of phone control (docs/COMPANION.md, "The PIN"), a line of the file, companion_pin=DDDDDD, kept in plain text:
  * the six digits, or NULL when there is none (a value that is not exactly six digits is none). settings_pin_set
  * stores it (NULL removes it), marks the file to write, and keeps every other line as it was. The PIN is never
  * printed: the start-up line says companion_pin=******. */

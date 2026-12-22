@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# INSTANT TEXT and the fanfare waits (docs/NEXT.md "INSTANT TEXT and the
+# INSTANT TEXT and the fanfare waits (docs/FEATURES.md "INSTANT TEXT and the
 # fanfares"), headless. Each scenario is played with the toggle off (the
 # original game: the player waits the fanfare out, no "qol:" line) and on
 # (the message is answered while the fanfare plays, the music resumes after

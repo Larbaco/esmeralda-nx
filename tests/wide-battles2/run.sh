@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Widescreen battles, the cases the routes never reach (docs/NEXT.md, "Wide
-# battles 2"), headless, each from a test fixture made from the menus
+# Widescreen battles, the cases the routes never reach (docs/WIDESCREEN.md, "Battles
+# beyond the routes"), headless, each from a test fixture made from the menus
 # replay's save by tools/save-fixture.py (nothing is shipped or committed):
 # the cases are the case-*.sh files beside this one (each says what it plays).
 # For each case a --trace run plays the replay; then a default run with

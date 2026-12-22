@@ -3,7 +3,7 @@
  * thread, bsd sockets, the console's address (nifm), the applet's state and
  * the battery (psm). Everything but thread start and join runs on the server
  * thread. Shapes follow the phase 1 probe, which ran in Ryujinx; the real
- * console's behavior is unverified (docs/COMPANION.md, section 3.3).
+ * console's behavior is unverified (docs/COMPANION.md, "Sockets").
  */
 #include "../companion_os.h"
 

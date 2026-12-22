@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Phone control in the NRO under Ryujinx (docs/COMPANION.md 11.10, the five steps of the Ryujinx check).
+"""Phone control in the NRO under Ryujinx (docs/COMPANION.md, "Tests and evidence").
 
 usage: ctl-nx.py NRO HOST_CTL_DIR OUT_DIR       (run by tests/companion/run-nx.sh under flock; HOST_CTL_DIR is tests/companion/ctl.sh's
                                                   output: the fixture save, the key stream, the host's final snapshot, the region)
@@ -8,7 +8,7 @@ Two guest runs of the NRO, each with its own settings.txt:
      wrongly and locked out, then plays a wild battle from HTTP at the NRO's own pace (no --companion-pace-us: 59.73 frames a second),
      and the guest's log and frames.csv are read: every command answered ok, the battle won, every `ctl key` at a question (kind 1-3).
   B. control OFF: the host build's recorded key stream (tests/companion/ctl.sh) is played as plain buttons; at its end /api/state is the
-     host build's byte for byte after seq (the game is deterministic across the two builds: the cross-build form of 11.2.3); POST
+     host build's byte for byte after seq (the game is deterministic across the two builds); POST
      /api/pair is 405, /api/state has no ctl; /api/region is the host's 16,400 bytes.
 Both: the thread is joined and closed, no companion error, the heap probe borrows nothing.
 """
@@ -235,7 +235,7 @@ def get(path):
 
 
 def poll_until_end():
-    """The game samples its snapshot only while somebody asks (docs/COMPANION.md 4): a phone that looks now and then keeps it current."""
+    """The game samples its snapshot only while somebody asks (docs/COMPANION.md, "Architecture"): a phone that looks now and then keeps it current."""
     if re.search(r"# KEYS-END", nx.stdout()):
         return True
     try:

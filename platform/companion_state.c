@@ -1,9 +1,9 @@
 /*
  * companion_state.c: the companion app's snapshot (companion_state.h), the
- * wire format of docs/COMPANION.md section 4.1. GAME THREAD ONLY, and the one
+ * wire format of docs/COMPANION.md, "The snapshot (wire format)". GAME THREAD ONLY, and the one
  * file of the companion that includes pret's headers.
  *
- * The rules this file keeps (docs/COMPANION.md 2.3 and 5.2):
+ * The rules this file keeps (docs/COMPANION.md, "What the snapshot builder reads" and "Never reveal what the game does not show"):
  *  - It changes nothing the game does. It calls only pret functions that
  *    write nothing but their own destination: GetMonData (which decrypts and
  *    re-encrypts the mon it reads, as every read of the game does), the name
@@ -726,7 +726,7 @@ static bool healthbox_drawn(u8 battler)
  * status it showed before from the moment the script stands at its
  * statusanimation command until the animation ends (statusAnimActive), so the
  * phone shows the status when the game starts to say it, not before. The
- * message and the icon come a little later (docs/evidence/companion/state-verification.txt).
+ * message and the icon come a little later.
  */
 static u32 sShownStatus1[MAX_BATTLERS_COUNT];
 
@@ -1120,7 +1120,7 @@ size_t companion_state_build(char *out, size_t cap, uint32_t seq)
     jw_init(&w, out, cap > COMPANION_JSON_MAX + 1 ? COMPANION_JSON_MAX + 1 : cap);
     /* The symbol table is searched by name, a scan of tens of thousands of rows, once: the first sample does it (on the
      * title screen), not the first battle's. (The 8-12 ms samples the A/B shows in Ryujinx at the first sample of each
-     * new state are not this: they are the emulator translating code run for the first time; docs/COMPANION.md 7.) */
+     * new state are not this: they are the emulator translating code run for the first time; docs/COMPANION.md, "Frame cost".) */
     (void)waiting_for_the_player();
     if (scene != SCENE_BATTLE) {
         memset(sShownStatus1, 0, sizeof sShownStatus1);

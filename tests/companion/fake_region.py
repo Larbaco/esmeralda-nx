@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A made-up /api/region answer (docs/COMPANION.md 11.8.2) for the page's tests: the same layout the console serves, with tiles
+"""A made-up /api/region answer (docs/COMPANION.md, "The Hoenn map") for the page's tests: the same layout the console serves, with tiles
 the tests draw themselves (a sea, a land, a coast and a check) in place of the game's picture, so that nothing of the game's art is
 in the repo. 87 sections, the first sixteen the towns' places at the same cells as the game's, so a snapshot's marks land on them.
 

@@ -1,5 +1,5 @@
 /*
- * companion_control.c: the game thread's half of phone control (companion_control.h), docs/COMPANION.md 11.2, 11.3
+ * companion_control.c: the game thread's half of phone control (companion_control.h), docs/COMPANION.md, "The input path" and "Threads and rings"
  * and 11.5.
  *
  * Reads pret's own battle globals through its headers, as replay_game.c does (that file's automatic player is the

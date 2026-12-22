@@ -19,7 +19,7 @@
 //   SHOTS_SCROLL=SELECTOR scrolls the first element that matches it to the foot of the screen before the picture (the touch menu and the
 //   PIN box are below the plates: SHOTS_SCROLL='#ctl:not([hidden]), #pair:not([hidden])')
 //   SHOTS_QUERY=art=off adds that to every URL: the page asks for none of the game's pictures and draws its own
-//   placeholders (the committed evidence is made that way; docs/COMPANION.md section 6)
+//   placeholders (the committed evidence is made that way; docs/COMPANION.md, "Tests and evidence")
 //   writes OUT_DIR/SIZE-PREFIX-TAB[-THEME][-dark][-reduce].png (-dark only when SYSTEM is dark and the
 //   theme is auto), the viewport as the phone shows it, 2x (the s23 sizes at the S23's own 2.8125x).
 import { mkdirSync, writeFileSync } from 'node:fs';

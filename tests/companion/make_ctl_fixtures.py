@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes tests/companion/fixtures/control/*.json: snapshots with phone control's part (docs/COMPANION.md 11.4.2: ctl, the battler
+"""Writes tests/companion/fixtures/control/*.json: snapshots with phone control's part (docs/COMPANION.md, "The routes of phone control": ctl, the battler
 ids b, where.cell and where.marks), made from the v1.1 fixtures of the parent folder so that the page's tests (the mock server, the
 page tests, the layout and screenshot tools) have every question the touch menu answers and the map to draw. Deterministic; run it
 again after a fixture of the parent changes. The files hold what the game's snapshots hold and nothing made up beyond that: the same

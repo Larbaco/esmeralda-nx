@@ -6,7 +6,7 @@
 #   tools/apply_patches.sh --check         # verify pin, clean tree, patches apply
 #   tools/apply_patches.sh --force [DEST]  # copy + apply even when nothing changed
 #
-# Incremental (docs/BUILD_SPEED.md): the result is stamped with a hash of the
+# Incremental (dw3-switch's docs/BUILD_SPEED.md): the result is stamped with a hash of the
 # pin, the patches and this script. When the stamp matches and nothing in the
 # build copy was edited since, the copy is left alone. When the inputs did
 # change, the new tree is built on the side and synced into place by content,

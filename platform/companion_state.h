@@ -2,7 +2,7 @@
  * companion_state.h: the snapshot. GAME THREAD ONLY, and the only part of the
  * companion that includes pret's headers. It reads the game's globals, the
  * language overlay (PortText) and the QoL settings, and writes the versioned
- * JSON text of docs/COMPANION.md section 4.1, names already in the language
+ * JSON text of docs/COMPANION.md, "The snapshot (wire format)", names already in the language
  * the game shows. Nothing here ever reads what the game hides.
  */
 #ifndef COMPANION_STATE_H

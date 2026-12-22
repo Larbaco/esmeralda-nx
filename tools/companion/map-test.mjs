@@ -1,4 +1,4 @@
-// The Hoenn map's module (web/companion/map.js, docs/COMPANION.md 11.8) in headless Chrome, with real input events through the
+// The Hoenn map's module (web/companion/map.js, docs/COMPANION.md, "The Hoenn map") in headless Chrome, with real input events through the
 // DevTools protocol (touch emulation, mouse wheel and clicks, key presses) on a made-up region (tests/companion/fake_region.py: the
 // game's layout with tiles of its own, so no art of the game is in the repo):
 // decode and its refusals, the fitted start, the wheel about the pointer, a pinch about the fingers' middle, a one-finger pan and its

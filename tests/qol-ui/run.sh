@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# QoL wave 1, the UI toggles on the OPTION menu's QOL page (docs/NEXT.md,
-# "QoL in waves"), headless from clean starts:
+# QoL wave 1, the UI toggles on the OPTION menu's QOL page (docs/FEATURES.md,
+# "The QOL page"), headless from clean starts:
 #   1. option.replay: R twice reaches QOL, both rows turn ON and are written to
 #      settings.txt; L goes back through PORT OPTION to the game's page.
 #   2. bag.replay: with L/R BAG POCKET ON, R and L turn the pocket (L from

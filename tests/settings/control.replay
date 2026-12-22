@@ -1,4 +1,4 @@
-# The PORT page's PHONE CONTROL, PIN and NEW PIN rows (patch 0274, docs/COMPANION.md 11.6.1), from a settings file that has
+# The PORT page's PHONE CONTROL, PIN and NEW PIN rows (patch 0274, docs/COMPANION.md, "The PIN"), from a settings file that has
 # companion_control=on and companion_pin=482916 (tests/settings/run.sh): the header warns on PHONE CONTROL and the PIN row shows
 # the six digits there and on NEW PIN, bullets on CANCEL; A on NEW PIN makes another; control OFF blanks the PIN row and fades
 # NEW PIN, which the cursor then skips. Run: tests/settings/run.sh

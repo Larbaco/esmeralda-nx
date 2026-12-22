@@ -1,4 +1,4 @@
-# The Hoenn map (docs/COMPANION.md 11.8): a fixture save with the PokeNav continues in the field; the snapshots it
+# The Hoenn map (docs/COMPANION.md, "The Hoenn map"): a fixture save with the PokeNav continues in the field; the snapshots it
 # publishes there have where.cell and where.marks (tests/companion/expect_region.py reads them).
 press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000
 press START until task:main_menu.c:Task_HandleMainMenuInput max 600

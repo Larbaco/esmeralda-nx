@@ -1,4 +1,4 @@
-# The QOL page's W2 rows (docs/NEXT.md, QoL W2), after W1's ten: REUSABLE TMS,
+# The QOL page's W2 rows (docs/FEATURES.md, "The QOL page"), after W1's ten: REUSABLE TMS,
 # NO-TRADE EVOS and FORGET HMS set ON, then the page in Portuguese.
 # Run: tests/qol-w2/run.sh
 press START until task:title_screen.c:Task_TitleScreenPhase3 max 2000

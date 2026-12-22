@@ -7,7 +7,7 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two rows under RESET BUTTONS (docs/COMPANION.md 5.4). COMPANION is OFF or ON
+Two rows under RESET BUTTONS (docs/COMPANION.md, "Settings, address and QR code"). COMPANION is OFF or ON
 like the QoL toggles (SEGUNDA TELA in Portuguese): LEFT and RIGHT set it at
 once through PlatformSettingSet, which writes companion= to settings.txt and
 starts or stops the server. ADDRESS only shows: A.B.C.D:PORT from
@@ -399,8 +399,8 @@ index bf6ef94ce..959ea248d 100644
  }
  
  // The QoL page: OFF (the original game) or ON, one row per feature
--// (docs/NEXT.md, "Adding a setting"), then CANCEL. QOL_VISIBLE_ROWS show at
-+// (docs/NEXT.md, "Adding a setting"), then CANCEL. OPTION_VISIBLE_ROWS show at
+-// (docs/FEATURES.md, "Adding a setting"), then CANCEL. QOL_VISIBLE_ROWS show at
++// (docs/FEATURES.md, "Adding a setting"), then CANCEL. OPTION_VISIBLE_ROWS show at
  // a time; the list scrolls with the cursor.
  static const u8 sText_QolOption[] = _("QOL");
  static const u8 sText_QolOptionPt[] = _("MELHORIAS");

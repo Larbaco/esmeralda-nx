@@ -1,4 +1,4 @@
-# NO-TRADE EVOS (docs/NEXT.md, QoL W2), from tests/qol-w2/w2-save.py's fixture:
+# NO-TRADE EVOS (docs/FEATURES.md, "The QOL page"), from tests/qol-w2/w2-save.py's fixture:
 # an ONIX, a KADABRA at level 3, a METAL COAT and a RARE CANDY first in the
 # ITEMS pocket. With the toggle the METAL COAT is used on ONIX as a stone
 # (STEELIX) and the RARE CANDY's level-up evolves KADABRA (ALAKAZAM); without

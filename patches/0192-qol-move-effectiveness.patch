@@ -74,7 +74,7 @@ index a1a1c43f1..a7072fd16 100644
 +}
 +
 +#ifdef PLATFORM_NATIVE
-+// QoL (docs/NEXT.md, W1): an icon after each move name for how the move fares
++// QoL (docs/FEATURES.md, "The QOL page"): an icon after each move name for how the move fares
 +// against the target's types alone, from the game's type chart; abilities
 +// stay hidden. The icons use colors 7-10 of the move windows' palette, black
 +// and unused in the battle's text palette.

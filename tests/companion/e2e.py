@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The companion app end to end on the host build (docs/COMPANION.md section 6).
+"""The companion app end to end on the host build (docs/COMPANION.md, "Tests and evidence").
 
 usage: e2e.py BUILD_DIR SAVE OUT_DIR       (the fixture save is tests/companion/state.sh's field.sav)
 

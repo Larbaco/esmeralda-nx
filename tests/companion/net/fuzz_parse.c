@@ -9,7 +9,7 @@
  * inserted CR, LF, NUL, space and colon, cut spans, duplicated lines, long
  * fields, junk at the end). Each is parsed from an exactly sized heap block,
  * so a read past the end faults, at many prefix lengths. The request templates include the POSTs of phone control
- * (docs/COMPANION.md 11.4), and a second pass fuzzes the flat JSON parser of their bodies. Checked:
+ * (docs/COMPANION.md, "The routes of phone control"), and a second pass fuzzes the flat JSON parser of their bodies. Checked:
  *   - a verdict, once it is not "need more", never changes as more bytes
  *     arrive (and an accepted request keeps its path and Host);
  *   - an accepted request has a path that starts with '/', inside the input,

@@ -172,7 +172,7 @@ static void usage(FILE *out)
                   "  --companion-hold S  host: keep serving the companion app S more seconds when the run ends\n"
                   "  --companion-theme T the theme in the QR code's address: auto (default), day, night or sun\n"
                   "  --companion-cap N   host: cut the companion snapshot at N bytes (the truncation path of\n"
-                  "                      docs/COMPANION.md 4.1, for tests)\n"
+                  "                      docs/COMPANION.md, The snapshot; for tests)\n"
                   "  --companion-pace-us N\n"
                   "                      host, tests: sleep N microseconds a frame while a battle menu waits\n"
                   "                      for the phone (a headless game would spin through its menus)\n"
@@ -180,7 +180,7 @@ static void usage(FILE *out)
                   "                      host, tests: the game thread sleeps N ms once before it first reads a\n"
                   "                      phone command (a HOME or a sleep in miniature: the command is late)\n"
                   "  ESM_KEYLOG=PATH     host, tests: write \"frame keys phone-keys\" for every frame the game's\n"
-                  "                      keys changed, the phone's included (docs/COMPANION.md 11.5.4)\n",
+                  "                      keys changed, the phone's included (docs/COMPANION.md, Log lines)\n",
                   DEFAULT_HOLD);
 }
 

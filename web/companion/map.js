@@ -1,5 +1,5 @@
 /*
- * The Hoenn map of the companion page (docs/COMPANION.md 11.8).
+ * The Hoenn map of the companion page (docs/COMPANION.md, "The Hoenn map").
  *
  * decode(buffer) reads what GET /api/region serves: the game's own region map picture (tiles, palette, tile map), the grid of
  * sections under the PokeNav's cursor and every section's rectangle, all read from the player's ROM by the console at start-up

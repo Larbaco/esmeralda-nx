@@ -1,5 +1,5 @@
 /*
- * companion_control.h: the companion app's phone control (docs/COMPANION.md 11): the battle's action, move and target
+ * companion_control.h: the companion app's phone control (docs/COMPANION.md, "Phone control"): the battle's action, move and target
  * menus, answered from the phone as synthetic button presses.
  *
  * Two threads meet here and nowhere else (besides the mailbox of the snapshot):

@@ -55,7 +55,7 @@ void companion_set_enabled(bool on);
 void companion_hold(void);
 void companion_shutdown(void);
 
-/* The setting's apply callback (settings.c) for PORT_SETTING_COMPANION_CONTROL (docs/COMPANION.md 11.6): turning it on
+/* The setting's apply callback (settings.c) for PORT_SETTING_COMPANION_CONTROL (docs/COMPANION.md, "The PIN"): turning it on
  * makes the PIN when there is none, then phone control follows the setting, the PIN and the server. */
 void companion_control_apply(bool on);
 

@@ -6,7 +6,7 @@ usage: tools/companion/mock-server.py [--port N] [--bind ADDR]
            [--no-sse] [--max-sse N]
            [--ping SECONDS] [--mute-first SECONDS]
 
-Serves web/companion/ and the game's API (docs/COMPANION.md section 4.3) on
+Serves web/companion/ and the game's API (docs/COMPANION.md, "Transport and routes") on
 http://127.0.0.1:8765/ :
 
   GET /, /app.js, ...        every file of web/companion/ (fonts/x.woff2,
@@ -29,7 +29,7 @@ http://127.0.0.1:8765/ :
   GET /api/region            16,400 bytes: the Hoenn map's answer with a MADE-UP picture (tests/companion/fake_region.py)
 
 --control (v2) turns phone control on, as PHONE CONTROL does on the console: POST /api/pair with the PIN 482916 gives a token, POST
-/api/do takes the commands of docs/COMPANION.md 11.4.1 and answers as the game thread would (ok, dup, stale, bad, busy, timeout), POST
+/api/do takes the commands of docs/COMPANION.md, "The routes of phone control" and answers as the game thread would (ok, dup, stale, bad, busy, timeout), POST
 /api/unpair forgets a token, five wrong PINs lock the address (--lock-seconds), and GET /__log lists what the mock saw. The snapshots
 are then tests/companion/fixtures/control/ (the questions of each touch menu and the map); --advance moves to the next one when a
 command is accepted, as the game moves to the next question.

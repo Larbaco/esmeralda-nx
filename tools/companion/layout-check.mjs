@@ -1,4 +1,4 @@
-// The companion page's layout check (docs/COMPANION.md, section 6.1): the page in headless Chrome at every screen
+// The companion page's layout check (docs/COMPANION.md, "The layout check"): the page in headless Chrome at every screen
 // shape the owner's devices and their cousins have, against tools/companion/mock-server.py, every tab, in the field
 // and in a battle, English and Portuguese, and (v2) every screen of phone control and the Map tab: the PIN box, the touch menu for each
 // question the console can ask (action, the partner's, move, target, wait, sent) and the map, against the mock game with --control (a

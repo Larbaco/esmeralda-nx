@@ -6,7 +6,7 @@ Subject: [PATCH] native: the PORT page asks for the companion's QR code
 While the cursor is on COMPANION the page calls PlatformCompanionQrWanted(1) once a
 frame, and PlatformCompanionQrWanted(0) otherwise. The host overlay that draws the
 speed digits draws the address as a QR code for as long as the page keeps asking and
-the server listens (docs/COMPANION.md 5.4). The call draws nothing into the GBA
+the server listens (docs/COMPANION.md, "Settings, address and QR code"). The call draws nothing into the GBA
 screen and does nothing with COMPANION OFF: the page's pixels do not change.
 ---
  include/platform/port_settings.h | 4 ++++

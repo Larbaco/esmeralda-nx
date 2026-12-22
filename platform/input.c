@@ -56,7 +56,7 @@ void input_suppress_held(void)
 
 #ifndef __SWITCH__
 /* Host tests: ESM_KEYLOG=PATH writes "frame keys phone-keys" (hex) for every frame the keys of KEYINPUT changed, the phone's
- * presses included (docs/COMPANION.md 11.5.4): the whole input of a run, which a replay of plain buttons reproduces. Read once. */
+ * presses included (docs/COMPANION.md, "Log lines"): the whole input of a run, which a replay of plain buttons reproduces. Read once. */
 static FILE *keylog;
 static int keylog_state; /* 0 not asked, 1 open, -1 off */
 

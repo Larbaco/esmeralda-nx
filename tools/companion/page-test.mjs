@@ -7,7 +7,7 @@
 //   node tools/companion/page-test.mjs SCENARIO...      (or "all"; the long ones, mute, title and dim, take a minute)
 //   SCENARIO = sse nosse restart mute title auto hp theme reduce awake dim narrow art trail pair touch map
 //   pair, touch and map (v2) run the mock with --control: the PIN box and its errors, the touch menus and what a command's answers
-//   do, the Map tab (docs/COMPANION.md 11.9, 11.8.4). They watch the mock's /__log and, for the answers a mock cannot give on
+//   do, the Map tab (docs/COMPANION.md, "The page", "The Hoenn map"). They watch the mock's /__log and, for the answers a mock cannot give on
 //   demand, answer /api/do (or /api/region) themselves through the DevTools protocol.
 //   awake needs LAN_IP=<an address of this machine>: Wake Lock only exists on secure origins, so the
 //   video path is tested on a plain http address.
@@ -299,7 +299,7 @@ const SCENARIOS = {
     check('trail: the newest is marked', (await c.ev(`document.querySelector('.trail li.here').textContent`)) === t[t.length - 1]);
     rmSync(dir, { recursive: true, force: true });
   },
-  /* v2: pairing (docs/COMPANION.md 11.6.2, 11.9) */
+  /* v2: pairing (docs/COMPANION.md, "The PIN", "The page") */
   async pair(c, port) {
     const ui = () => c.ev(`JSON.stringify({show: !document.getElementById('pair').hidden, err: document.getElementById('pair-e').hidden ? '' : document.getElementById('pair-e').textContent,
       go: document.getElementById('pair-go').disabled, goText: document.getElementById('pair-go').textContent, tok: localStorage.getItem('companion.tok'), n: localStorage.getItem('companion.n'),
@@ -419,7 +419,7 @@ const SCENARIOS = {
     rmSync(dir, { recursive: true, force: true });
     return /401|403|429|500|Failed to load resource/;
   },
-  /* v2: the touch menus (docs/COMPANION.md 11.9) and what each answer of /api/do does to the page */
+  /* v2: the touch menus (docs/COMPANION.md, "The page") and what each answer of /api/do does to the page */
   async touch(c, port) {
     const base = `http://127.0.0.1:${port}/`;
     const q = (n) => 30 + n;
@@ -632,7 +632,7 @@ const SCENARIOS = {
     rmSync(dir, { recursive: true, force: true });
     return /404|Failed to load resource/;
   },
-  /* v2: the Map tab (docs/COMPANION.md 11.8.4) around map.js, against the mock's made-up /api/region (the module has its own test) */
+  /* v2: the Map tab (docs/COMPANION.md, "The Hoenn map") around map.js, against the mock's made-up /api/region (the module has its own test) */
   async map(c, port) {
     const base = `http://127.0.0.1:${port}/`;
     const dir = variants([['control/c1-field-map-en.json'], ['control/c3-field-nomap-ctl-en.json'], ['control/c13-field-map-ptbr.json']]);

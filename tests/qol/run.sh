@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# QoL W1, field/text/battle (patches 0180-0184, docs/NEXT.md), headless:
+# QoL W1, field/text/battle (patches 0180-0184, docs/FEATURES.md, "The QOL page"), headless:
 #   page    the OPTION menu's QOL page: R turns 1 -> 2 -> 3 -> 1, L back,
 #           every row set, the list scrolled, Portuguese; settings.txt keeps
 #           each toggle and the log has each change

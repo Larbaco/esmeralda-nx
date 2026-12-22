@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Hoenn map of the companion's snapshot (docs/COMPANION.md 11.4.2, 11.8): where.marks and where.cell against pret's
+"""The Hoenn map of the companion's snapshot (docs/COMPANION.md, "The Hoenn map"): where.marks and where.cell against pret's
 own data and the save's flags, never against the game's answer.
 
   expect_region.py marks LOG SAVE PRET [--no-pokenav]

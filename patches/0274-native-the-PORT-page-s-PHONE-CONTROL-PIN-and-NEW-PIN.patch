@@ -3,7 +3,7 @@ From: Thiago Cabral <6701593+Larbaco@users.noreply.github.com>
 Date: Sat, 19 Dec 2026 17:49:07 -0300
 Subject: [PATCH] native: the PORT page's PHONE CONTROL, PIN and NEW PIN rows
 
-Three rows under ADDRESS (docs/COMPANION.md 11.6.1). PHONE CONTROL is OFF or ON like the QoL toggles
+Three rows under ADDRESS (docs/COMPANION.md, "The PIN"). PHONE CONTROL is OFF or ON like the QoL toggles
 (CONTROLE REMOTO in Portuguese, 87 dots, measured with tools/translation/textlib.py: the 92 of the QOL
 rows is the limit); LEFT and RIGHT set it at once through PlatformSettingSet. With the cursor on it the
 header warns ANYONE WITH THE PIN CAN PLAY (QUEM TEM O PIN PODE JOGAR) in the place the COMPANION row's
@@ -32,7 +32,7 @@ index 5deb95f..355aa47 100644
  // the title and the page hint.
  static const u8 sText_CompanionWarning[] = _("ANYONE ON THE WI-FI CAN WATCH");
  static const u8 sText_CompanionWarningPt[] = _("QUEM ESTÁ NO WI-FI PODE VER");
-+// PHONE CONTROL (docs/COMPANION.md 11.6): the phone plays the battle menus after it sends the PIN that the console made.
++// PHONE CONTROL (docs/COMPANION.md, "The PIN"): the phone plays the battle menus after it sends the PIN that the console made.
 +// Its warning also takes the header's place while the cursor is on the row.
 +static const u8 sText_CompanionControl[] = _("PHONE CONTROL");
 +static const u8 sText_CompanionControlPt[] = _("CONTROLE REMOTO");

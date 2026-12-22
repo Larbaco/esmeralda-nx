@@ -130,7 +130,7 @@ static struct {
     size_t text_size;
     int stored[PORT_SETTING_COUNT]; /* what the file holds, or will once written */
     int value[PORT_SETTING_COUNT];  /* in effect: stored, or a command-line value */
-    /* The phone control's PIN (docs/COMPANION.md 11.6.1): a string line of the file, companion_pin=DDDDDD, kept in
+    /* The phone control's PIN (docs/COMPANION.md, "The PIN"): a string line of the file, companion_pin=DDDDDD, kept in
      * plain text like a router's Wi-Fi password (the SD holds the save too). Not a setting: it is not a value from a
      * list, so it has its own accessors, and no log line ever prints it. */
     char pin[PIN_SIZE];
