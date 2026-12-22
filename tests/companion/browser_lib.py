@@ -1,8 +1,8 @@
 """A real browser against the companion server (tests/companion/e2e.py, browser-nx.py): the page must come up styled and live.
 
-Added after the first console test of v1 (2026-12-19): Chrome on a phone rendered the page's text with no style and nothing
-live, because the browser's follow-up connections (the stylesheet, the script) never reached the server. A curl-like client
-asks for one thing and never sees it; a browser opens a document, then several connections at once.
+Why a browser and not curl: Chrome on a phone once rendered the page's text with no style and nothing live, because its
+follow-up connections (the stylesheet, the script) never reached the server. A curl-like client asks for one thing and never
+sees that; a browser opens a document, then several connections at once.
 """
 import json
 import pathlib

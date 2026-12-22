@@ -3,7 +3,7 @@
 
 usage: tools/companion/mock-server.py [--port N] [--bind ADDR]
            [--fixture NAME_OR_PATH] [--select] [--interval SECONDS]
-           [--no-sse] [--sse-drop SECONDS] [--max-sse N]
+           [--no-sse] [--max-sse N]
            [--ping SECONDS] [--mute-first SECONDS]
 
 Serves web/companion/ and the game's API (docs/COMPANION.md section 4.3) on
@@ -32,7 +32,7 @@ http://127.0.0.1:8765/ :
 /api/do takes the commands of docs/COMPANION.md 11.4.1 and answers as the game thread would (ok, dup, stale, bad, busy, timeout), POST
 /api/unpair forgets a token, five wrong PINs lock the address (--lock-seconds), and GET /__log lists what the mock saw. The snapshots
 are then tests/companion/fixtures/control/ (the questions of each touch menu and the map); --advance moves to the next one when a
-command is accepted, as the game moves to the next question; --hold-ms delays each answer (the page's "no answer from the console").
+command is accepted, as the game moves to the next question.
 Without --control every POST is 405, as the game has it with control off.
 --select loads every snapshot of the folder, keeps the first and never rotates; GET /__select/NAME (a file name, its stem or the
 part before its first dash: c5) makes that snapshot the current one and sends it to the open streams, as the game moves to its
@@ -45,8 +45,7 @@ when the game restarts. --fixture pins one (a file path, or a name or stem
 inside the fixtures folder), so a screenshot is deterministic.
 
 --no-sse answers /api/events with 503 (the page must fall back to polling).
---sse-drop S closes every event stream after S seconds (the page must
-reconnect). --max-sse N answers a client over the limit with 503 (the game
+--max-sse N answers a client over the limit with 503 (the game
 allows 4). --max-clients N answers a request that arrives while N are in
 flight (event streams count) with 503, as the game does (default 4). --ping S
 sets the heartbeat period (default 15). --mute-first S makes the first event
@@ -148,14 +147,13 @@ ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"
 class Control:
     """Phone control as the game has it (platform/companion_net.c, companion_auth.c, companion_control.c), in a few lines."""
 
-    def __init__(self, hub, advance, hold_ms, lock_seconds):
-        self.hub, self.advance, self.hold_ms, self.lock_seconds = hub, advance, hold_ms, lock_seconds
+    def __init__(self, hub, advance, lock_seconds):
+        self.hub, self.advance, self.lock_seconds = hub, advance, lock_seconds
         self.lock = threading.Lock()
         self.tokens = {}       # token -> highest n seen
         self.wrong = 0
         self.locked_until = 0.0
         self.log = []          # what the mock saw, for the tests
-        self.running = None    # the command being pressed: (n, until) while --hold-ms holds the next ones as "busy"
 
     def pair(self, pin):
         with self.lock:
@@ -201,10 +199,6 @@ class Control:
             else:
                 r = "bad"
             self.log.append({"n": n, "q": q, "a": act, "m": cmd.get("m"), "t": cmd.get("t"), "r": r, "at": name})
-        if self.hold_ms:
-            time.sleep(self.hold_ms / 1000.0)
-            if self.hold_ms >= 500:
-                return 200, {"v": 2, "n": n, "r": "timeout"}
         if r == "ok" and self.advance:
             with self.hub.cond:
                 self.hub.index = (self.hub.index + 1) % len(self.hub.docs)
@@ -629,8 +623,6 @@ class Handler(BaseHTTPRequestHandler):
                     self.wfile.write(HEARTBEAT)
                     self.wfile.flush()
                     next_ping = now + cfg.ping
-                if cfg.sse_drop and now - started >= cfg.sse_drop:
-                    return
                 if self.client_gone():
                     return
         except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
@@ -656,23 +648,21 @@ def main():
     ap.add_argument("--interval", type=float, default=1.0, help="seconds per snapshot when replaying")
     ap.add_argument("--select", action="store_true", help="every snapshot loaded, none rotates; GET /__select/NAME makes one current (for tests)")
     ap.add_argument("--no-sse", action="store_true", help="answer /api/events with 503")
-    ap.add_argument("--sse-drop", type=float, default=0, help="close each event stream after this many seconds")
     ap.add_argument("--max-sse", type=int, default=4, help="event streams allowed at once (default 4)")
     ap.add_argument("--max-clients", type=int, default=4, help="requests in flight at once, event streams included (default 4, the game's; 0 = no limit)")
     ap.add_argument("--ping", type=float, default=PING_SECONDS, help="heartbeat period in seconds (default 15)")
     ap.add_argument("--mute-first", type=float, default=0, help="the first event stream goes silent after this many seconds")
     ap.add_argument("--control", action="store_true", help="phone control on: the POST routes of v2, and the fixtures of fixtures/control")
     ap.add_argument("--advance", action="store_true", help="with --control: an accepted command moves to the next snapshot")
-    ap.add_argument("--hold-ms", type=int, default=0, help="with --control: each answer waits this long (500 or more: 'timeout')")
     ap.add_argument("--lock-seconds", type=float, default=30, help="with --control: how long five wrong PINs lock the address")
     a = ap.parse_args()
     if a.control and a.fixtures == ROOT / "tests/companion/fixtures":
         a.fixtures = a.fixtures / "control"
 
     hub = Hub(load_docs(a.fixtures, a.fixture), a.interval, rotate=not a.fixture and not a.select)
-    control = Control(hub, a.advance, a.hold_ms, a.lock_seconds) if a.control else None
+    control = Control(hub, a.advance, a.lock_seconds) if a.control else None
     srv = Server((a.bind, a.port), Handler)
-    srv.cfg = argparse.Namespace(hub=hub, web=a.web, no_sse=a.no_sse, sse_drop=a.sse_drop, max_sse=a.max_sse,
+    srv.cfg = argparse.Namespace(hub=hub, web=a.web, no_sse=a.no_sse, max_sse=a.max_sse,
                                  streams=0, clients=0, opened=0, max_clients=a.max_clients, lock=threading.Lock(), ping=a.ping, mute_first=a.mute_first, control=control, select=a.select)
     threading.Thread(target=hub.run, daemon=True).start()
     host, port = srv.server_address[:2]
