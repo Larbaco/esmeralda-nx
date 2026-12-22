@@ -189,6 +189,7 @@ def scan_c(path: Path, rel: str) -> list[Entry]:
     decl: list[str] = []          # tokens of the current top-level declaration
     stack: list[_Frame] = []
     body_ordinal: dict[str, int] = {}
+    cur_name, cur_static = '?', False  # the top-level declaration the stack is inside; set where its first `{` opens
     i = 0
     n = len(toks)
     while i < n:
