@@ -926,7 +926,7 @@ set into a folder you name: screenshots of each tab at `phone-` (390x844),
 both languages and the four themes, the touch menus, the PIN box and the map,
 all with `?art=off`, and `server-*.log` with addresses redacted.
 `docs/evidence/companion/` keeps a dozen of those screenshots and the
-`state-*.json` fixtures the state group checks; `COMPANION_FIXTURES=DIR
+`state-*.json` fixtures the state group checks against the schema; `COMPANION_FIXTURES=DIR
 tests/companion/state.sh` writes the fixtures again.
 
 ### The layout check

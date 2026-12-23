@@ -42,5 +42,5 @@ Those projects, and the ports in `docs/PRIOR_ART.md`, are reference only.
 - `docs/TRANSLATION.md`: the Portuguese (pt-BR) translation: approach, catalog, fonts, fit checker, waves (`translations/`, `tools/translation/`, patch 0110).
 - `docs/PRIOR_ART.md`: existing ports, per-subsystem approaches, licenses.
 - `docs/DW3_LESSONS.md`: what to copy or learn from the owner's dw3-switch (MIT, same owner, copying allowed).
-- `docs/walkthrough/`: the Portuguese walkthrough. `docs/evidence/`: the pictures and logs the gates compare (`p1`, `g1`, `g3`, `menus`, `settings`, `companion/state-*.json`), the sheets `tools/check-saves.sh` (`g4`) and `tools/evidence/g7.sh` (`g7`) draw again for a look at `git diff`, and a few pictures per feature; `docs/evidence/d5/` is the history audit.
+- `docs/walkthrough/`: the Portuguese walkthrough. `docs/evidence/`: the pictures and logs the gates compare (`p1`, `g1`, `g3`, `menus`, `settings`), the snapshots checked against the schema (`companion/state-*.json`), the sheets `tools/check-saves.sh` (`g4`) and `tools/evidence/g7.sh` (`g7`) draw again for a look at `git diff`, and a few pictures per feature; `docs/evidence/d5/` is the history audit.
 - `THIRD_PARTY.md`: copied code and its licenses.
