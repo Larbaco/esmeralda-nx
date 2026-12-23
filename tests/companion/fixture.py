@@ -36,10 +36,9 @@ ROOT = Path(__file__).resolve().parents[2]
 layout = runpy.run_path(str(ROOT / "tools/save-facts.py"))
 Slot, edit_newest = layout["Slot"], layout["edit_newest"]
 sf = runpy.run_path(str(ROOT / "tools/save-fixture.py"))  # pret's constants and tables
-C, PRET, POCKETS, SUBSTRUCT_ORDERS = sf["C"], sf["PRET"], sf["POCKETS"], sf["SUBSTRUCT_ORDERS"]
+C, PRET, POCKETS, POCKET_IDS, SUBSTRUCT_ORDERS = sf["C"], sf["PRET"], sf["POCKETS"], sf["POCKET_IDS"], sf["SUBSTRUCT_ORDERS"]
 
 PARTY, MON_SIZE = 0x238, 100  # SaveBlock1
-POCKET_IDS = {"POCKET_ITEMS": 1, "POCKET_POKE_BALLS": 2, "POCKET_TM_HM": 3, "POCKET_BERRIES": 4, "POCKET_KEY_ITEMS": 5}
 
 
 def charmap():

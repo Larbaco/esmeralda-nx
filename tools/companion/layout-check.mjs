@@ -143,6 +143,7 @@ for (const s of opt.states) if (!STATES[s]) { console.error(`unknown state ${s}`
 
 /* ---- the page under test ---- */
 const work = mkdtempSync(join(TMP, 'companion-layout-'));
+process.on('exit', () => rmSync(work, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 })); // also when Chrome or a mock does not start
 let webDir = opt.web ? resolve(process.cwd(), opt.web) : join(ROOT, 'web/companion');
 if (opt.webRev) {
   webDir = join(work, 'web');
@@ -188,7 +189,6 @@ async function cleanup() {
   cleaned = true;
   for (const { p } of mocks.values()) p.kill();
   await close();
-  rmSync(work, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
 }
 for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { cleanup().then(() => process.exit(130)); });
 const evaluate = async (expression) => {

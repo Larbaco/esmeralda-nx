@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# QoL W3, items 1 to 8 (docs/FEATURES.md, "The QOL page"), headless. From the menus replay's
+# QoL W3, part one (patches 0250-0259; docs/FEATURES.md, "The QOL page"), headless. From the menus replay's
 # save in Petalburg, fixtures made by fixture.py, each scenario with every
 # toggle off (the original game: no "qol:" line) and with its toggle on (the
 # replay asserts the change, the log has the action). The scenarios are the

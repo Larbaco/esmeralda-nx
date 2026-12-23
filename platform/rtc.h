@@ -55,8 +55,8 @@ typedef int64_t (*rtc_time_source)(void);
 
 /* Starts the clock. source NULL means the system clock. offset_file_path NULL
  * means no persistence; otherwise it names the file holding the offset (one
- * decimal integer and a newline): a missing file is offset zero, a corrupt
- * one is an error. Calling it again while initialised replaces the state. */
+ * decimal integer and a newline): without one
+ * the clock starts at the host's local time; a corrupt file is an error. Calling it again while initialised replaces the state. */
 int rtc_init(rtc_time_source source, const char *offset_file_path);
 
 /* As rtc_init, but a first run (no offset file, or none given) starts with

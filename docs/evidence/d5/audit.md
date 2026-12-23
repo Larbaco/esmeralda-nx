@@ -4,7 +4,8 @@ Read-only audit of this repository before it becomes public
 (`docs/DISTRIBUTION.md`, D5). Nothing was deleted, rewritten or force-pushed
 by the audit itself. The owner then chose the rewrite; see "The rewrite as
 run" at the end. The rewrite also replaced the values in this file, so a few
-passages below read as placeholders.
+passages below read as placeholders. Paths are those of the audited revision:
+some of the files it names are gone.
 The fixes below are the owner's decisions. Personal values are masked here
 (`<owner-email>`, `<switch-ip>`, `<user-id>`), so this file does not
 add another copy of them.

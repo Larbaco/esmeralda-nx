@@ -52,8 +52,9 @@ back to the defaults so navigation and reset stay reachable.
 A missing file, a missing key, a value it does not know (`screen=banana`),
 binary bytes or a file over 16 KiB give the default. A write keeps every line
 that is not one of its settings (comments and keys from a newer build
-included) and is atomic like the save (`host_file_replace`: a temporary, then
-remove, then rename). The file is written when a setting changes. A replay
+included) and survives an interruption, like the save (`host_file_replace`: a
+temporary, then remove, then rename; `host_file_recover` finishes the rename at
+the next start). The file is written when a setting changes. A replay
 starts from the defaults in its output folder, and a `--headless` run keeps
 the defaults and writes nothing unless `--settings` names a file: test runs
 never read a player's file.
@@ -264,8 +265,8 @@ its end in the background and the music resumes after it.
 | bag L/R, EFFECTIVENESS | `tests/qol-ui/run.sh` | the page and its file lines; the bag ON, OFF, with L=A and X bound to R; the first-gym route with the icons ON in English wide, English GBA and Portuguese (run log equal to G1's), the move menu shot against a TAILLOW (✕), a LOTAD (▼) and Roxanne's GEODUDE (▲); OFF at the same frames, where ON changes only pixels inside the move names' windows |
 | text, field and battle rows | `tests/qol/run.sh` | the page, then each scenario from the menus replay's save in Petalburg with its toggle off and on. `bars.replay` fails without the fix for the HP number |
 | REUSABLE TMs, evolutions, forget HMs | `tests/qol-w2/run.sh` | a fixture save (`w2-save.py`: an ONIX that knows STRENGTH, a KADABRA, TM06, a METAL COAT, a RARE CANDY); the Petalburg Mart's SELL, TM06 taught, the METAL COAT and RARE CANDY, each off, on, written off, and with the other scenario's toggles on. The battle's and evolution scenes' HM checks share `QolHmCantBeForgotten` but no replay reaches them |
-| items 1 to 8 | `tests/qol-w3a/run.sh` | fixtures from `fixture.py` (items, badges, a registered item, HP), off and on; `summary-keep.replay` fails without patch 0259. Untested at runtime: CUT, STRENGTH, ROCK SMASH, WATERFALL, DIVE and FLASH from the bag (the same hook as SURF and FLY), the Gold Card nurse, double battles, the Battle Pyramid, BUTTON MODE LR |
-| items 9 to 16 | `tests/qol-w3b/run.sh` | the page from START and from the title screen; fixtures from `fixture.py` (a HEART SCALE and a forgotten GROWL, a poisoned Mudkip at 2 HP, berry trees on Route 104, a continue-game warp to Lilycove's lobby with a POKéBLOCK CASE, CALVIN registered, a full ITEMS pocket) |
+| HMs FROM BAG, SURE BITE, SUMMARY IV/EV, R SWAPS BIKE, REPEAT MEDICINE, FAST NURSE, B TO RUN, R: LAST BALL | `tests/qol-w3a/run.sh` | fixtures from `fixture.py` (items, badges, a registered item, HP), off and on; `summary-keep.replay` fails without patch 0259. Untested at runtime: CUT, STRENGTH, ROCK SMASH, WATERFALL, DIVE and FLASH from the bag (the same hook as SURF and FLY), the Gold Card nurse, double battles, the Battle Pyramid, BUTTON MODE LR |
+| PARTY/PC MENUS, PC: B DROPS, PARTY RELEARN, SKIP INTRO, QUICK SAVE, POISON: 1 HP, QUICK BERRIES, REMATCH CALLS, FULL BAG TO PC, EVENT TICKETS | `tests/qol-w3b/run.sh` | the page from START and from the title screen; fixtures from `fixture.py` (a HEART SCALE and a forgotten GROWL, a poisoned Mudkip at 2 HP, berry trees on Route 104, a continue-game warp to Lilycove's lobby with a POKéBLOCK CASE, CALVIN registered, a full ITEMS pocket) |
 | INSTANT TEXT and fanfares | `tests/qol-fanfare/run.sh` | two berry trees on Route 104 (the second picked during the first fanfare), the POKé BALL on Route 104, a RARE CANDY on Wurmple, off and on at 1× and 8×: off the player moves after the fanfare, on before it, and the music plays again at the end. Then `first-gym.replay` with the toggle on. Replay facts: `bgm_paused`, `se2_playing`, `u16:VARIABLE`, `MUS_*` names |
 | sound at every speed | `tests/settings/run.sh` check 8 | the sound at 2×, 3× and 2× equals the 1× sound sample for sample |
 

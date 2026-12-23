@@ -1,4 +1,4 @@
-# QoL W3 item 3, the summary screen (qol_summary_ivs): stats colored by
+# QoL W3a, the summary screen (qol_summary_ivs): stats colored by
 # nature, A cycling STATS/IVs/EVs on the skills page, the view kept across
 # Pokemon, pages and screens, HIDDEN POWER's real type.
 # Sourced by run.sh. Rectangles for summary-pixels.py are in GBA frame dots.

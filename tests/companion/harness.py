@@ -1,12 +1,16 @@
 """What the companion's end-to-end scripts (e2e.py, e2e-nx.py, ctl.py, browser-nx.py) share: the PASS/FAIL line,
-one HTTP request, and an /api/events client. `failed` is the scripts' exit status: read it as harness.failed."""
+one HTTP request, an /api/events client, and the port's folder on the emulated SD card (RYU_ROOT as tools/ryu-run.sh).
+`failed` is the scripts' exit status: read it as harness.failed."""
 import http.client
 import json
+import os
+import pathlib
 import socket
 import threading
 import time
 
 failed = 0
+SD = pathlib.Path(os.environ.get("RYU_ROOT") or (os.environ.get("TMPDIR") or "/tmp") + "/esmeralda-ryu") / "sdcard/switch/esmeralda-nx"
 
 
 def check(name, ok, detail=""):

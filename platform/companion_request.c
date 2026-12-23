@@ -67,7 +67,7 @@ static bool header_is(const char *p, size_t name_len, const char *lower)
 
 static bool header_line(const char *p, size_t n, struct request *r)
 {
-    const char *colon;
+    const char *colon, *v, *end;
     size_t name, i;
 
     if (n == 0 || p[0] == ' ' || p[0] == '\t')
@@ -82,49 +82,41 @@ static bool header_line(const char *p, size_t n, struct request *r)
     for (i = 0; i < name; i++)
         if (!token_char((unsigned char)p[i]))
             return false;
-    if (name == 4 && (p[0] | 0x20) == 'h' && (p[1] | 0x20) == 'o' && (p[2] | 0x20) == 's' && (p[3] | 0x20) == 't') {
-        const char *v = colon + 1, *end = p + n;
-
-        while (v < end && (*v == ' ' || *v == '\t'))
-            v++;
-        while (end > v && (end[-1] == ' ' || end[-1] == '\t'))
-            end--;
+    v = colon + 1;
+    end = p + n;
+    while (v < end && (*v == ' ' || *v == '\t'))
+        v++;
+    while (end > v && (end[-1] == ' ' || end[-1] == '\t'))
+        end--;
+    if (header_is(p, name, "host")) {
         r->host = v;
         r->host_len = (size_t)(end - v);
         r->hosts++;
-    } else {
-        const char *v = colon + 1, *end = p + n;
+    } else if (header_is(p, name, "content-length")) {
+        long len = 0;
 
-        while (v < end && (*v == ' ' || *v == '\t'))
-            v++;
-        while (end > v && (end[-1] == ' ' || end[-1] == '\t'))
-            end--;
-        if (header_is(p, name, "content-length")) {
-            long len = 0;
-
-            r->content_length = end == v || end - v > 9 ? -2 : 0;
-            for (const char *d = v; r->content_length != -2 && d < end; d++) {
-                if (*d < '0' || *d > '9') {
-                    r->content_length = -2; /* not a number: refused later */
-                    break;
-                }
-                len = len * 10 + (*d - '0');
+        r->content_length = end == v || end - v > 9 ? -2 : 0;
+        for (const char *d = v; r->content_length != -2 && d < end; d++) {
+            if (*d < '0' || *d > '9') {
+                r->content_length = -2; /* not a number: refused later */
+                break;
             }
-            if (r->content_length != -2)
-                r->content_length = len;
-        } else if (header_is(p, name, "origin")) {
-            r->origin = v;
-            r->origin_len = (size_t)(end - v);
-            r->origins++;
-        } else if (header_is(p, name, "x-companion-token")) {
-            r->token = v;
-            r->token_len = (size_t)(end - v);
-        } else if (header_is(p, name, "content-type")) {
-            static const char json[] = "application/json";
-
-            r->json = (size_t)(end - v) >= sizeof json - 1 && strncasecmp(v, json, sizeof json - 1) == 0
-                      && ((size_t)(end - v) == sizeof json - 1 || v[sizeof json - 1] == ';');
+            len = len * 10 + (*d - '0');
         }
+        if (r->content_length != -2)
+            r->content_length = len;
+    } else if (header_is(p, name, "origin")) {
+        r->origin = v;
+        r->origin_len = (size_t)(end - v);
+        r->origins++;
+    } else if (header_is(p, name, "x-companion-token")) {
+        r->token = v;
+        r->token_len = (size_t)(end - v);
+    } else if (header_is(p, name, "content-type")) {
+        static const char json[] = "application/json";
+
+        r->json = (size_t)(end - v) >= sizeof json - 1 && strncasecmp(v, json, sizeof json - 1) == 0
+                  && ((size_t)(end - v) == sizeof json - 1 || v[sizeof json - 1] == ';');
     }
     return true;
 }

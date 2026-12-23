@@ -57,7 +57,7 @@ static uintptr_t TrackAddress(const struct MusicPlayerTrack *track)
 
 /*
  * voice_keysplit (asm/macros/music_voice.inc) stores the key-split table's
- * address in attack..release, where the assembly loads it as one word.
+ * address in attack..release, where the GBA assembly loads it as one word.
  */
 static const u8 *KeySplitTable(const struct ToneData *tone)
 {

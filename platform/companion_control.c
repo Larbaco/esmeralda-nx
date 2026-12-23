@@ -1,6 +1,6 @@
 /*
- * companion_control.c: the game thread's half of phone control (companion_control.h), docs/COMPANION.md, "The input path" and "Threads and rings"
- * and 11.5.
+ * companion_control.c: the game thread's half of phone control (companion_control.h), docs/COMPANION.md, "The input path",
+ * "Threads and rings" and "The judgement of a command".
  *
  * Reads pret's own battle globals through its headers, as replay_game.c does (that file's automatic player is the
  * model: it too tells the controller's states apart by the address of pret's static HandleInput* functions, found
@@ -369,11 +369,6 @@ static bool drop_log_due(uint32_t now_ms)
     return true;
 }
 
-static const char *drop_note(void)
-{
-    return drop_text;
-}
-
 static void drain(uint32_t frame)
 {
     struct companion_cmd c;
@@ -400,7 +395,7 @@ static void drain(uint32_t frame)
             g.ex.start = frame;
         if (r == RES_OK || drop_log_due(now_ms))
             say("ctl %s n=%u q=%u act=%s arg=%u at kind=%u q=%u -> %s%s", r == RES_OK ? "accept" : "drop", c.n, c.q, act_name(c.act),
-                c.arg, g.kind, g.q, result_name(r), r == RES_OK ? "" : drop_note());
+                c.arg, g.kind, g.q, result_name(r), r == RES_OK ? "" : drop_text);
         res_push(c.ticket, r);
     }
 }

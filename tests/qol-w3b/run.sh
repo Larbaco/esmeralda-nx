@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# QoL W3, items 9-16 (docs/FEATURES.md "The QOL page"), headless. Each scenario is played
+# QoL W3, part two (patches 0230-0233; docs/FEATURES.md, "The QOL page"), headless. Each scenario is played
 # with every toggle off (the original game: no "qol:" line) and with its
 # toggle on (the replay asserts the change, the log has the action):
 #   page      the QOL page's nine rows and EVENT TICKETS (asked, declined,

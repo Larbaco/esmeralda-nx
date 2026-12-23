@@ -10,7 +10,6 @@ guest's own count of what it served (the "stats" and "client closed" lines of bo
 A page that is not styled and live, or a request the server never saw, fails. Writes OUT_DIR/browser-*.json and
 OUT_DIR/browser-*.png (private: they may show the game's art; keep them out of the repo).
 """
-import os
 import pathlib
 import re
 import shutil
@@ -20,12 +19,10 @@ import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 NRO, SAVE, OUT = (pathlib.Path(a).resolve() for a in sys.argv[1:4])
-RYU_ROOT = pathlib.Path(os.environ.get("RYU_ROOT") or (os.environ.get("TMPDIR") or "/tmp") + "/esmeralda-ryu")
-SD = RYU_ROOT / "sdcard/switch/esmeralda-nx"
 GUEST = "sdmc:/switch/esmeralda-nx"
 sys.path.insert(0, str(ROOT / "tests/companion"))
 import harness  # noqa: E402
-from harness import check  # noqa: E402
+from harness import SD, check  # noqa: E402
 
 shutil.rmtree(OUT, ignore_errors=True)
 OUT.mkdir(parents=True)

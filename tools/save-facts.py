@@ -45,7 +45,7 @@ def checksum(data):
 
 
 def read_slot(image, slot):
-    """{sector id: data bytes} and the counter, or None if a sector fails."""
+    """{sector id: data bytes} and the counter, or None if a sector fails or is missing."""
     blocks, counter = {}, None
     for i in range(SECTORS_PER_SLOT):
         sector = image[(slot * SECTORS_PER_SLOT + i) * SECTOR:][:SECTOR]
@@ -54,6 +54,8 @@ def read_slot(image, slot):
             return None, None
         blocks[sid] = sector[:SIZES[sid]]
         counter = count
+    if len(blocks) != SECTORS_PER_SLOT:  # one id twice, so another is missing
+        return None, None
     return blocks, counter
 
 

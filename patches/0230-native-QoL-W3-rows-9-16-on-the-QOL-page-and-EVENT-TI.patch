@@ -41,7 +41,7 @@ index 000000000..a66fab826
 +#ifndef GUARD_PORT_QOL_W3B_H
 +#define GUARD_PORT_QOL_W3B_H
 +
-+// esmeralda-nx's QoL W3 actions, items 9-16 of docs/FEATURES.md, "The QOL page" (the toggles are
++// esmeralda-nx's QoL W3 actions, docs/FEATURES.md, "The QOL page" (the toggles are
 +// in include/platform/port_settings.h). Native only.
 +
 +// EVENT TICKETS on the QOL page: only with a game loaded (OPTION opened from
@@ -262,7 +262,7 @@ index 000000000..c02b8c7af
 --- /dev/null
 +++ b/src/port_qol_w3b.c
 @@ -0,0 +1,145 @@
-+// esmeralda-nx: QoL W3 actions, items 9-16 (include/port_qol_w3b.h). Each
++// esmeralda-nx: QoL W3 actions (include/port_qol_w3b.h). Each
 +// runs only with its toggle on (include/platform/port_settings.h).
 +#ifdef PLATFORM_NATIVE
 +#include "global.h"

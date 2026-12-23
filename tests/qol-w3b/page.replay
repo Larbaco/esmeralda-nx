@@ -1,4 +1,4 @@
-# The QOL page's W3 rows 9-16 (tests/qol-w3b/run.sh), from the menus
+# The QOL page's W3 rows, part two (patch 0230; tests/qol-w3b/run.sh), from the menus
 # replay's save, OPTION opened from START: each toggle turned ON from the
 # list's end upwards (UP from the first row wraps to CANCEL), then EVENT
 # TICKETS: A asks, B declines; A, RIGHT to YES, A gives the four tickets.

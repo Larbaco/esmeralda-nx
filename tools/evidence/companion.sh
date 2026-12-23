@@ -78,8 +78,8 @@ control_shots() {
 }
 if ((MOCK_ONLY)); then control_shots; ls "$OUT"/*-ctl-*.png "$OUT"/*-map-*.png | wc -l; exit 0; fi
 
-PRIVATE="${COMPANION_PRIVATE_OUT:-}"
-case "$PRIVATE" in "$ROOT"/*) echo "COMPANION_PRIVATE_OUT must be outside the repository: it holds the game's art" >&2; exit 2 ;; esac
+PRIVATE="${COMPANION_PRIVATE_OUT:+$(realpath -m "$COMPANION_PRIVATE_OUT")}"
+case "$PRIVATE/" in "$(realpath "$ROOT")"/*) echo "COMPANION_PRIVATE_OUT must be outside the repository: it holds the game's art" >&2; exit 2 ;; esac
 [[ -z "$PRIVATE" ]] || mkdir -p "$PRIVATE"
 "$ROOT/tests/companion/make-field-save.sh" "$BUILD" "$WORK"
 python3 -I "$ROOT/tools/save-fixture.py" "$WORK/field.sav" "$WORK/nav.sav" flag:FLAG_SYS_POKENAV_GET

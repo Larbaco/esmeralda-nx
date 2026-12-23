@@ -21,7 +21,7 @@ enum parse { PARSE_MORE, PARSE_OK, PARSE_BAD, PARSE_LINE, PARSE_HEADERS };
 
 struct request {
     bool get;
-    const char *path; /* the target up to '?' */
+    const char *path; /* the target up to '?' or '#' */
     size_t path_len;
     const char *host;
     size_t host_len;
@@ -55,7 +55,7 @@ struct target {
 /* Whether the n bytes at p are exactly lit. */
 bool path_is(const char *p, size_t n, const char *lit);
 
-/* The route of a path (up to '?'); false if it is none of the fixed routes. */
+/* The route of a path (up to '?' or '#'); false if it is none of the fixed routes. */
 bool resolve(const char *p, size_t n, struct target *t);
 
 struct kv {

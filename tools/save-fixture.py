@@ -43,6 +43,7 @@ PLAYER_NAME, PLAYER_GENDER, SPECIAL_WARP_FLAGS, TRAINER_ID = 0x00, 0x08, 0x09, 0
 CONTINUE_WARP = 0x0C
 PARTY_COUNT, PARTY, MON_SIZE = 0x234, 0x238, 100
 MONEY = 0x490
+POCKET_IDS = {"POCKET_ITEMS": 1, "POCKET_POKE_BALLS": 2, "POCKET_TM_HM": 3, "POCKET_BERRIES": 4, "POCKET_KEY_ITEMS": 5}
 POCKETS = {1: (0x560, 30), 2: (0x650, 16), 3: (0x690, 64), 4: (0x790, 46), 5: (0x5D8, 30)}
 FLAGS, VARS = 0x1270, 0x139C
 SUBSTRUCT_ORDERS = ["GAEM", "GAME", "GEAM", "GEMA", "GMAE", "GMEA", "AGEM", "AGME", "AEGM", "AEMG", "AMGE", "AMEG",
@@ -273,8 +274,7 @@ POCKET_OF = {}
 for _chunk in (PRET / "src/data/items.h").read_text().split("[ITEM_")[1:]:
     _m = re.search(r"\.pocket = (POCKET_\w+)", _chunk)
     if _m:
-        POCKET_OF["ITEM_" + _chunk.split("]")[0]] = {"POCKET_ITEMS": 1, "POCKET_POKE_BALLS": 2, "POCKET_TM_HM": 3,
-                                                     "POCKET_BERRIES": 4, "POCKET_KEY_ITEMS": 5}[_m.group(1)]
+        POCKET_OF["ITEM_" + _chunk.split("]")[0]] = POCKET_IDS[_m.group(1)]
 
 
 def main():

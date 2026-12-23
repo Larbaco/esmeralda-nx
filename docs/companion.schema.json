@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "esmeralda-nx companion snapshot, wire format v1 (docs/COMPANION.md sections 4.1 and 11.4.2)",
+  "title": "esmeralda-nx companion snapshot, wire format v1 (docs/COMPANION.md, \"The snapshot (wire format)\" and \"Phone control\")",
   "description": "One snapshot text. The checker tools/companion/check-schema.py reads a subset of draft-07 (type, properties, required, items, enum, minimum, maximum, minItems, maxItems, additionalProperties, plus $ref/definitions and oneOf) and adds the rules a schema cannot say: tools/companion/check-schema.py --help.",
   "type": "object",
   "additionalProperties": false,

@@ -186,7 +186,7 @@ the assembly's layout, which `m4a_layout.h` asserts (its second group, under
 what is reconciled, not the engine:
 
 - **Struct layout.** The macros that emit the sound data write the C structs'
-  layout under `.ifdef NATIVE_POINTER_SIZE_8` (`asm/macros/m4a.inc`,
+  layout under `.ifdef PLATFORM_NATIVE` (`asm/macros/m4a.inc`,
   `asm/macros/music_voice.inc`, `sound/music_player_table.inc`'s `TRACK_SIZE`
   of 112, the table alignments in `sound/song_table.inc` and
   `sound/cry_tables.inc`; patch 0006), and `tools/asm/asm_filter.py` does the
@@ -194,9 +194,9 @@ what is reconciled, not the engine:
 - **`Clear64byte`.** It clears 64 bytes at both widths, as the assembly does;
   `m4a_layout.h` asserts at both widths that this stops short of a track's
   `cmdPtr`.
-- **Key-split voices.** The table's address stays a 4-byte word in
-  `ToneData.attack..release` (`voice_keysplit`). `KeySplitTable` zero-extends
-  it (`m4a_note.c`).
+- **Key-split voices.** The table's address is a whole pointer, in
+  `ToneData.attack..release` and the 4 bytes of padding after them
+  (`voice_keysplit`). `KeySplitTable` copies it out (`m4a_note.c`).
 - **Song data.** Track bytecode holds 4-byte addresses (`GOTO`, `PATT`, `REPT`),
   which the songs are assembled as offsets from the slot (patch 0002, D1 in
   `docs/DECISIONS.md`); `JumpToAddressAt` adds the slot back (`m4a_commands.c`).
