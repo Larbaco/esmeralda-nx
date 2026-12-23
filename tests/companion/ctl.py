@@ -112,7 +112,8 @@ KEY_NAMES = [(0x001, "A"), (0x002, "B"), (0x004, "SELECT"), (0x008, "START"), (0
 
 def keys_to_replay(key_log, last_frame, path):
     """A replay script that presses, as plain buttons, exactly the keys of a key log ("frame keys synthetic", one line
-    for each frame the keys changed), so that frame N reads what frame N read in the run that made the log."""
+    for each frame the keys changed), so that frame N reads what frame N read in the run that made the log,
+    and the replay ends at last_frame too."""
     name = lambda k: "+".join(n for b, n in KEY_NAMES if k & b)  # noqa: E731
     events = [(int(f), int(k, 16)) for f, k, _ in (line.split() for line in pathlib.Path(key_log).read_text().splitlines())]
     segs, t, state = [], 1, 0
@@ -120,8 +121,8 @@ def keys_to_replay(key_log, last_frame, path):
         if f > t:
             segs.append((state, f - t))
         t, state = f, k
-    if last_frame + 1 - t > 0:
-        segs.append((state, last_frame + 1 - t))
+    if last_frame > t:
+        segs.append((state, last_frame - t))
     out = ["# every frame's keys of a run, as taps and holds (made by tests/companion/ctl.py from ESM_KEYLOG)"]
     i = 0
     while i < len(segs):
@@ -283,12 +284,14 @@ def play(phone, policy, label, limit=150, wait_s=0.0):
 
 def equivalence(game, label, name):
     """3. the HTTP run's keys, replayed as plain buttons: the same game."""
-    end_frame = int(re.findall(r"^\s*(\d+)  PASS", game.text("stdout"), re.M)[-1])
+    end_of = lambda g: int((re.findall(r"^\s*(\d+)  PASS", g.text("stdout"), re.M) or [-1])[-1])  # noqa: E731
+    end_frame = end_of(game)
     n_lines = keys_to_replay(game.dir / "keys.log", end_frame, OUT / f"{name}-keys.replay")
     print(f"   {label}: the key log of the HTTP run ({len((game.dir / 'keys.log').read_text().splitlines())} frames of change) is a replay of {n_lines} lines")
     btn = Game(f"{name}-buttons", game.save, OUT / f"{name}-keys.replay", [])
     rc = btn.finish()
     check(f"5 {label}: the replay of the HTTP run's keys, as plain buttons with no phone and no control, passes", rc == 0 and "PASS" in btn.text("stdout"), f"rc={rc}")
+    check(f"5 {label}: both runs end at the same frame", end_of(btn) == end_frame, f"{end_frame} vs {end_of(btn)}")
     check(f"5 {label}: no listener, no pairing, no ctl line in that run", not re.search(r"companion: (listening|pair|ctl)", btn.text("stderr")))
     keys_of = lambda p: [" ".join(line.split()[:2]) for line in pathlib.Path(p).read_text().splitlines()]  # noqa: E731 (the third column is the phone's)
     check(f"5 {label}: the game was given the same keys at every frame", keys_of(game.dir / "keys.log") == keys_of(btn.dir / "keys.log"))
